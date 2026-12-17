@@ -24,7 +24,7 @@ primary_topic: "ai-architecture"
 ai_sidecar: "/ai/pages/labs--ai-ready--video-lessons--agent-platform-beyond-model-harness.json"
 semantic_links:
   - type: "parent_context"
-    title: "AI Engineering video lessons for SAP teams"
+    title: "AI Engineering: From First Agent to Production"
     url: "/labs/ai-ready/video-lessons/"
   - type: "same_domain"
     title: "A Cheap Model Can Still Run an Expensive Agent"

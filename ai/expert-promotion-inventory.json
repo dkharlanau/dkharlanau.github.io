@@ -7407,7 +7407,7 @@
       "indexable": true,
       "verified": true,
       "status": "reviewed",
-      "title": "AI Engineering video lessons for SAP teams",
+      "title": "AI Engineering: From First Agent to Production",
       "expert_domain": "sap-architecture",
       "decision": "excluded",
       "reason": "Reviewed and indexable, but treated as navigation, template, thin, or non-article content."

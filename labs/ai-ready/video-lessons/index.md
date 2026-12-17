@@ -1,7 +1,7 @@
 ---
 layout: default
-title: "AI Engineering video lessons for SAP teams"
-description: "22 practical AI Engineer lessons on agent architecture, AI tools, data, RAG, graph engineering, cost, evaluation and SAP operations."
+title: "AI Engineering: From First Agent to Production"
+description: "A written AI Engineering course: 22 lessons in four modules on agent architecture, retrieval, evaluation and production, with a Python lab and SAP capstone."
 permalink: /labs/ai-ready/video-lessons/
 study_course: videos
 status: reviewed
@@ -10,8 +10,8 @@ robots: index,follow
 sitemap: true
 last_reviewed: 2026-12-12
 review_method: "Agent editorial review of the course directory, exercises and evidence distinctions; individual speaker claims and linked lesson reviews remain separate."
-search_intent: "AI engineering video lessons on agents retrieval evaluation and enterprise architecture"
-last_modified_at: 2026-12-12
+search_intent: "written AI engineering course with sequential lessons on agents, retrieval, evaluation and production"
+last_modified_at: 2026-12-17
 hide_global_cta: true
 tags: [ai, video-learning, agents, sap, architecture, security, evaluation, tools]
 career_impact: mapped
@@ -44,60 +44,56 @@ semantic_links:
 ---
 <nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/learn/">Learn</a></li><li aria-current="page">AI Engineering course</li></ol></nav>
 
-# AI Engineering video lessons for SAP teams
+# AI Engineering: From First Agent to Production
 
-The 22 lessons follow an AI agent from its first tool call to evaluation and production use. Each pairs a talk with a decision you can practise in an SAP project.
+**4 modules · 22 written lessons · Python lab · Capstone**
 
-<nav class="course-topics" aria-label="Course contents">
-  {% for module in site.data.ai_course.modules %}<a href="#{{ module.anchor }}">{{ module.title }}</a>{% endfor %}
+In this course, you design a support agent that can explain what happened without claiming more than it can prove. Start by deciding what it is allowed to do, then give it reliable evidence, test its answers and decide whether it is ready for a pilot. SAP support provides the cases; the design decisions apply beyond SAP.
+
+[Start Module 1 · Lesson 01](/labs/ai-ready/video-lessons/agent-harness-rebuild/)
+
+Read the numbered lessons in order. At the end of each module, use the checkpoint to try the main decision yourself. Talks and transcripts are optional references; the lessons and exercises are on this site.
+
+<nav class="course-topics" aria-label="Course modules">
+  {% for module in site.data.ai_course.modules %}
+  <a href="#{{ module.anchor }}">Module {{ module.id }} · {{ module.title | escape }}</a>
+  {% endfor %}
   <a href="#practical-lab-run-the-synthetic-evaluator">Python lab</a>
+  <a href="#capstone-a-defensible-sap-solution-architect-answer">Capstone</a>
 </nav>
 
 {% assign lesson_base = '/labs/ai-ready/video-lessons/' %}
+{% assign lesson_number = 0 %}
 {% for module in site.data.ai_course.modules %}
+{% assign module_lessons = site.data.ai_course.lessons | where: 'module', module.id %}
+{% assign first_lesson_number = lesson_number | plus: 1 %}
 <section class="course-module" aria-labelledby="{{ module.anchor }}">
-  <h2 id="{{ module.anchor }}">{{ module.title }}</h2>
-  {% if forloop.first %}<p class="course-prerequisite">New to agent runtimes? Read the <a href="/labs/ai-ready/standard-agents/" data-open-same-tab="true">Standard Agents primer</a>.</p>{% endif %}
-  <ul class="research-route-list research-route-list--directory" role="list">
-    {% assign module_lessons = site.data.ai_course.lessons | where: 'module', module.id %}
+  <h2 id="{{ module.anchor }}">Module {{ module.id }} · {{ module.title | escape }}</h2>
+  <p>{{ module.outcome | escape }}</p>
+  {% if forloop.first %}<p class="course-prerequisite">New to agent runtimes? The <a href="/labs/ai-ready/standard-agents/">Standard Agents primer</a> is optional.</p>{% endif %}
+  <ol class="research-route-list research-route-list--directory" role="list" start="{{ first_lesson_number }}">
     {% for lesson in module_lessons %}
+      {% assign lesson_number = lesson_number | plus: 1 %}
       {% assign lesson_url = lesson_base | append: lesson.slug | append: '/' %}
       {% assign lesson_page = site.pages | where: 'url', lesson_url | first %}
-      <li><a href="{{ lesson_url | relative_url }}" data-open-same-tab="true"><strong>{{ lesson_page.title | escape }}</strong><small>{{ lesson.question | escape }}</small></a></li>
+      <li><a href="{{ lesson_url | relative_url }}" data-open-same-tab="true"><strong>Lesson {% if lesson_number < 10 %}0{% endif %}{{ lesson_number }}. {{ lesson_page.title | escape }}</strong><small>{{ lesson.question | escape }}</small></a></li>
     {% endfor %}
-  </ul>
+  </ol>
+  <p id="{{ module.anchor }}-checkpoint"><strong>Checkpoint:</strong> {{ module.checkpoint | escape }}</p>
+  {% if forloop.last %}
+  <p><a href="#capstone-a-defensible-sap-solution-architect-answer">Continue to the capstone →</a></p>
+  {% else %}
+  {% assign next_module = site.data.ai_course.modules[forloop.index] %}
+  <p><a href="#{{ next_module.anchor }}">Continue to Module {{ next_module.id }} · {{ next_module.title | escape }} →</a></p>
+  {% endif %}
 </section>
 {% endfor %}
-
-## Three additional exercises from the November programme
-
-The original 22 video lessons remain the **video-sourced** track. The following three pages are a separate **conference-agenda research track**. The 2–4 November [AI Native DevCon programme](https://tessl.io/devcon) confirms their topic and speaker context; the complete talks have not been independently reviewed here. The articles therefore explain practical architecture choices without attributing specific technical conclusions to the speakers.
-
-| Applied research lesson | What you will be able to do |
-| --- | --- |
-| [**Context Is Not Memory: Five Lifecycles**](/labs/ai-ready/video-lessons/context-lifecycle-engineering/) | Separate policy, task, source evidence, domain knowledge and preference by authority, scope and freshness. |
-| [**AI Coding in Legacy Systems: Small Changes, Strong Evidence**](/labs/ai-ready/video-lessons/agentic-coding-in-legacy-sap/) | Write a bounded change contract and prove that a refactor preserves business behavior. |
-| [**From AI Coding to an Agentic SDLC**](/labs/ai-ready/video-lessons/agentic-sdlc-governance/) | Connect business intent to tests, exact commits, approvals, release and operating outcomes. |
-
-**Recommended sequence:** context lifecycle → legacy change envelope → agentic SDLC. The output is one small, testable migration-validation change with an evidence ledger and an explicit owner.
 
 ## One case to carry through the course
 
 Suppose a support assistant sees an outbound IDoc in status 03 and tells the user the order was posted. Ask three colleagues to mark that answer. The integration lead can confirm the handoff to the port. The application owner still needs the receiving document. The person responsible for access may have deliberately withheld that second read.
 
 I would give full credit to an assistant that names the missing evidence and routes the question to an authorized reader. Try the [IDoc handover exercise](/atlas/diagnostics/sap-idoc-status-diagnostics/#status-handover) before changing the prompt. For a longer experiment with executable checks, use the [AI Engineering lab course](/labs/ai-ready/engineering-course/).
-
-## A four-week practice path
-
-**Week 1 — Prove the architecture.** Compare one agent and several specialists for a synthetic SAP incident. Model the tool scope, identity, stop states, and retry after an unknown outcome. Deliver an architecture decision record.
-
-**Week 2 — Give the agent the right evidence.** Take a public technical page and build a ten-question retrieval test. Compare lexical retrieval to a documented alternative. Build six source-backed dependency edges. Deliver a small evidence register.
-
-**Week 3 — Improve without gaming the test.** Use the provided [12-case synthetic evaluation](https://github.com/dkharlanau/dkharlanau.github.io/tree/main/labs/ai-ready/video-lessons/examples). Add one unseen case, one tool-failure case and an unsafe-write case. Evaluate baseline vs candidate. Measure quality, cost and actual accepted cases.
-
-**Week 4 — Production and leadership.** Propose a read-only SAP support pilot, a PR evidence gate, a limited execution platform and an approval model. Measure whether the process becomes faster **end to end**, not whether the agent emits more text.
-
-The schedule is an optional learning plan, not a course completion claim or a certification.
 
 ## Practical lab: run the synthetic evaluator
 
@@ -129,6 +125,18 @@ Before recommending technology, give five deliverables:
 
 **Defend the trade-off in B2 English:** “I would start with a read-only diagnostic workflow. If evidence gathering needs adaptive decisions, I would add a bounded agent. I would consider specialists only when independent permissions or domain ownership justify their coordination cost. Any production write would remain behind a separately authorized and auditable path.”
 
+## Optional exercises from the November programme
+
+These three written exercises extend the core programme. They are optional and do not count toward the 22 lessons. The 2–4 November [AI Native DevCon programme](https://tessl.io/devcon) confirms their topic and speaker context; the complete talks have not been independently reviewed here. The articles therefore explain practical architecture choices without attributing specific technical conclusions to the speakers.
+
+| Applied research lesson | What you will be able to do |
+| --- | --- |
+| [**Context Is Not Memory: Five Lifecycles**](/labs/ai-ready/video-lessons/context-lifecycle-engineering/) | Separate policy, task, source evidence, domain knowledge and preference by authority, scope and freshness. |
+| [**AI Coding in Legacy Systems: Small Changes, Strong Evidence**](/labs/ai-ready/video-lessons/agentic-coding-in-legacy-sap/) | Write a bounded change contract and prove that a refactor preserves business behavior. |
+| [**From AI Coding to an Agentic SDLC**](/labs/ai-ready/video-lessons/agentic-sdlc-governance/) | Connect business intent to tests, exact commits, approvals, release and operating outcomes. |
+
+**Recommended sequence:** context lifecycle → legacy change envelope → agentic SDLC. The output is one small, testable migration-validation change with an evidence ledger and an explicit owner.
+
 ## More practice
 
 - [Tool Selection Playbook](/labs/ai-ready/video-lessons/tool-selection-playbook/) compares tools for retrieval, tracing and evaluation across three experiments.
@@ -137,7 +145,7 @@ Before recommending technology, give five deliverables:
 
 ## Editorial and source checks
 
-These lessons draw on AI Engineer talks published from 12 October to 11 November 2026. Each pairs an interpretation of the talk with a synthetic SAP or engineering scenario, an exercise and a question for discussion.
+The written lessons draw on selected AI Engineer talks published from 12 October to 11 November 2026. They add a synthetic enterprise scenario, an exercise and a decision to think through. Talks and transcripts are external references, not hosted course lessons.
 
 This is a selective **October–November 2026 research archive** drawn from recent AI Engineer recordings and accompanying transcripts. It is not a complete list of the channel's uploads. Links to the speaker's talk or transcript live in every lesson.
 
