@@ -6,11 +6,11 @@
   "source": "scripts/generate_atlas_artifacts.py",
   "description": "Cluster-aware Markdown inventory for AI search routing. Readiness is structural; retrieval eligibility still requires the repository's reviewed, verified, indexable policy.",
   "summary": {
-    "markdown_pages": 1122,
-    "indexable_pages": 723,
-    "reviewed_retrieval_pages": 509,
+    "markdown_pages": 1123,
+    "indexable_pages": 724,
+    "reviewed_retrieval_pages": 510,
     "routing_pages": 7,
-    "ready_pages": 716,
+    "ready_pages": 717,
     "needs_metadata": 1,
     "needs_depth": 6,
     "deferred_pages": 399
@@ -1875,10 +1875,10 @@
     {
       "id": "pages",
       "label": "Public site pages",
-      "page_count": 125,
-      "indexable_count": 64,
-      "retrieval_count": 49,
-      "ready_count": 63,
+      "page_count": 126,
+      "indexable_count": 65,
+      "retrieval_count": 50,
+      "ready_count": 64,
       "urls": [
         "https://dkharlanau.github.io/atlas/glossary/available-to-promise/",
         "https://dkharlanau.github.io/atlas/glossary/clean-core/",
@@ -1904,6 +1904,7 @@
         "https://dkharlanau.github.io/labs/ai-ready/engineering/what-should-drive-the-next-change/",
         "https://dkharlanau.github.io/labs/ai-ready/engineering/when-a-better-score-hides-a-worse-decision/",
         "https://dkharlanau.github.io/labs/ai-ready/engineering/when-the-record-is-not-enough/",
+        "https://dkharlanau.github.io/labs/ai-ready/engineering/when-to-reuse-an-ai-answer/",
         "https://dkharlanau.github.io/labs/ai-ready/evals-reliability/",
         "https://dkharlanau.github.io/labs/ai-ready/labs/production-readiness/",
         "https://dkharlanau.github.io/labs/ai-ready/labs/rag-evals/",
@@ -32496,6 +32497,47 @@
       }
     },
     {
+      "source_file": "labs/ai-ready/engineering/when-to-reuse-an-ai-answer.md",
+      "canonical_url": "https://dkharlanau.github.io/labs/ai-ready/engineering/when-to-reuse-an-ai-answer/",
+      "title": "When Can You Reuse an AI Answer?",
+      "description": "Test when a saved assistant answer can be reused across policy scope, revisions and time, and when it must be fetched again.",
+      "content_type": "labs",
+      "section": "ai-ready",
+      "clusters": [
+        "pages"
+      ],
+      "primary_cluster": "pages",
+      "tags": [
+        "ai",
+        "engineering",
+        "caching",
+        "business-rules"
+      ],
+      "related_urls": [],
+      "permalink": "/labs/ai-ready/engineering/when-to-reuse-an-ai-answer/",
+      "status": "reviewed",
+      "verified": true,
+      "sitemap": true,
+      "readiness": {
+        "title_present": true,
+        "description_present": true,
+        "permalink_present": true,
+        "h1_present": true,
+        "substantive": true,
+        "body_characters": 4156,
+        "heading_count": 1,
+        "headings": [
+          "After listening: change the rule before the clock runs out"
+        ],
+        "internal_link_count": 2,
+        "decision": "ready",
+        "reason": "Markdown has the minimum title, description, permalink, heading, and substantive-content signals.",
+        "indexable": true,
+        "reviewed_retrieval_eligible": true,
+        "routing_eligible": false
+      }
+    },
+    {
       "source_file": "labs/ai-ready/evals-reliability.md",
       "canonical_url": "https://dkharlanau.github.io/labs/ai-ready/evals-reliability/",
       "title": "AI Ready — Evals and Reliability",
@@ -34268,7 +34310,7 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 15303,
+        "body_characters": 15431,
         "heading_count": 10,
         "headings": [
           "Module ·",
@@ -34282,7 +34324,7 @@
           "More practice",
           "Editorial and source checks"
         ],
-        "internal_link_count": 32,
+        "internal_link_count": 33,
         "decision": "ready",
         "reason": "Markdown has the minimum title, description, permalink, heading, and substantive-content signals.",
         "indexable": true,
