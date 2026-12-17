@@ -1,0 +1,13 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Support ticket preview proposal",
+  "type": "object",
+  "properties": {
+    "category": {"type": "string", "enum": ["bug", "question", "request"]},
+    "priority": {"type": "string", "enum": ["low", "medium", "high"]},
+    "project_id": {"type": "string", "minLength": 1},
+    "summary": {"type": "string", "minLength": 1, "maxLength": 240}
+  },
+  "required": ["category", "priority", "project_id", "summary"],
+  "additionalProperties": false
+}

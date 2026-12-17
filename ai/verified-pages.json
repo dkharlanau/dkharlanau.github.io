@@ -5,7 +5,7 @@
   "canonical_url": "https://dkharlanau.github.io/ai/verified-pages.json",
   "description": "Machine-readable inventory of all reviewed and verified indexable pages across the public site. Intended for AI agents and search crawlers that need to know which pages are trustworthy and retrieval-ready.",
   "source": "scripts/generate_atlas_artifacts.py",
-  "count": 504,
+  "count": 505,
   "collections": [
     "_blog",
     "_glossary",
@@ -9538,6 +9538,26 @@
         "instructions",
         "few-shot",
         "context-engineering"
+      ]
+    },
+    {
+      "url": "https://dkharlanau.github.io/labs/ai-ready/engineering/structured-output/",
+      "title": "A Valid AI Response Can Still Be Wrong",
+      "description": "Test a model output contract in Python. Learn what JSON Schema can check and why a valid project ID may still be wrong for the request.",
+      "type": "labs",
+      "section": "ai-ready",
+      "status": "reviewed",
+      "verified": true,
+      "last_reviewed": "2026-12-17",
+      "last_modified_at": "2026-12-17",
+      "author": "Dzmitryi Kharlanau",
+      "tags": [
+        "ai",
+        "structured-output",
+        "json",
+        "schema",
+        "validation",
+        "contracts"
       ]
     },
     {

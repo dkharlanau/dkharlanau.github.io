@@ -94,7 +94,9 @@ I update the course as the field changes. I select recent engineering talks, doc
     {% endfor %}
   </ol>
   <p id="{{ module.anchor }}-checkpoint"><strong>Checkpoint:</strong> {{ module.checkpoint | escape }}</p>
-  {% if module.id == 2 %}
+  {% if module.id == 1 %}
+  <p><strong>Build lesson:</strong> <a href="/labs/ai-ready/engineering/structured-output/">A Valid AI Response Can Still Be Wrong</a>. Validate the format, then check that the response belongs to the confirmed request.</p>
+  {% elsif module.id == 2 %}
   <p><strong>Workshop:</strong> <a href="/labs/ai-ready/engineering/when-the-record-is-not-enough/">When the Record Is Not Enough</a>. Write the rule for when a record can support an answer, then replay a good record and two misleading ones.</p>
   {% elsif module.id == 3 %}
   <p><strong>Build lesson:</strong> <a href="/labs/ai-ready/engineering/when-a-better-score-hides-a-worse-decision/">When a Better Score Hides a Worse Decision</a>. Compare the same cases by behaviour before approving a change.</p>
