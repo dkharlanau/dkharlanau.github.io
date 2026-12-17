@@ -27,7 +27,7 @@ semantic_links:
     title: "Not Every Agent Decision Needs a Language Model"
     url: "/labs/ai-ready/video-lessons/decision-models-before-llms/"
   - type: "parent_context"
-    title: "AI Engineering video lessons for SAP teams"
+    title: "AI Engineering: Design, Test and Operate AI Agents"
     url: "/labs/ai-ready/video-lessons/"
   - type: "same_domain"
     title: "A Cheap Model Can Still Run an Expensive Agent"

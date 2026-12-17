@@ -1,18 +1,18 @@
 ---
 layout: course-lesson
 title: "Three Graphs Behind a Dependable Agent"
-description: "Three graphs for predictable agents: execution, context and procedure, with a synthetic SAP exception walkthrough."
+description: "Three graphs for predictable agents: execution, context and procedure, with a SAP exception walkthrough."
 permalink: /labs/ai-ready/video-lessons/graph-engineering-execution-context/
 study_course: videos
 status: reviewed
 verified: true
 robots: index,follow
 sitemap: true
-last_reviewed: 2026-12-12
+last_reviewed: 2026-12-17
 evidence_review_mode: selective_or_heuristic
-review_method: "Agent page-level editorial review: Review execution/context/procedure semantics and observed versus inferred relationships; graph examples remain illustrative. Original recordings were not independently rechecked; no live SAP or vendor experiment claimed."
+review_method: "Agent editorial review of the official AI Engineer transcript and timestamped demo notes, with a local routing lab. No live SAP test or independent reproduction of the vendor demo."
 search_intent: "execution context and procedural graphs for SAP diagnostic agents"
-last_modified_at: 2026-11-11
+last_modified_at: 2026-12-17
 hide_global_cta: true
 tags: [ai, video-learning, architecture, sap, evaluation]
 career_impact: mapped
@@ -24,7 +24,7 @@ primary_topic: "ai-architecture"
 ai_sidecar: "/ai/pages/labs--ai-ready--video-lessons--graph-engineering-execution-context.json"
 semantic_links:
   - type: "parent_context"
-    title: "AI Engineering video lessons for SAP teams"
+    title: "AI Engineering: Design, Test and Operate AI Agents"
     url: "/labs/ai-ready/video-lessons/"
   - type: "same_domain"
     title: "A Cheap Model Can Still Run an Expensive Agent"
@@ -49,7 +49,7 @@ semantic_links:
 
 A graph of SAP systems looks impressive. But does it help an agent **choose and verify the next action**? If the answer is no, it may be only a diagram.
 
-Zach Blumenfeld's [Make Your AI Agents Predictable With Graph Engineering](https://aietalks.com/talks/make-your-ai-agents-predictable-with-graph-engineering) separates three uses of graphs: execution, context and procedure. The components are familiar from state machines, workflow engines and knowledge graphs. The useful advance is connecting them to AI tasks without losing deterministic behavior.
+In [Make Your AI Agents Predictable With Graph Engineering](https://ai.engineer/talks/g_NgCLTibiM-make-your-ai-agents-predictable-graph-engineering), Zachary Blumenfeld of Neo4j separates three jobs: running steps, recording what happened and specifying what is allowed. I would start by deciding which of those jobs we need. The same project can use all three, and none requires choosing a graph database first.
 
 ## Do not mix these three graphs
 
@@ -60,6 +60,17 @@ Zach Blumenfeld's [Make Your AI Agents Predictable With Graph Engineering](https
 | **Procedural graph** | How a repeatable skill is performed | Process/rules owner | Validate fields → compare snapshots → request review |
 
 A graph node should not be created just because a label sounds technical. A useful model defines **node identity, ownership, edge semantics, observation time, and evidence**.
+
+## What the loan demo actually shows
+
+At [11:00](https://www.youtube.com/watch?v=g_NgCLTibiM&t=660s) the demo shows two runs that reach a decision through different paths. One finds a useful precedent. That difference makes sense; I would not try to make every run take the same steps. The question is whether a run can take a shortcut around a rule that must always apply.
+
+At [14:30](https://www.youtube.com/watch?v=g_NgCLTibiM&t=870s), the team turns earlier successful runs into a reusable YAML procedure backed by scripts and policy references. Hard checks run before the model handles cases that are still open. Some outcomes go to a person for review. The important change is who owns the branch: the procedure decides when a check is mandatory, rather than asking the model to remember the instruction in every run.
+
+At [17:42](https://www.youtube.com/watch?v=g_NgCLTibiM&t=1062s), the inspector compares what the procedure allows with what individual runs actually did. That gives me a useful question to ask of any successful demo: **which allowed branch has not been tried yet?** A trace lets me find the gap. It does not prove the policy is right, the cited record is current, or an untested branch is safe.
+
+The speaker describes faster earlier runs, but the live run was delayed and the later comparison also changes the model. I would treat the figures as observations about that demonstration, not as a speed or cost estimate for SAP.
+
 
 ## One SAP diagnostic seen through three lenses
 
@@ -112,18 +123,27 @@ The talk describes turning procedural graph logic into execution steps. This is 
 
 A graph database is one way to store relationships. A small YAML/JSON model and a graph renderer may be simpler for a bounded pilot. Do not adopt a graph database because the diagram has arrows.
 
-## 60-minute practical task
+## Try it: can the agent distinguish missing evidence from disagreement?
 
-Use a **synthetic** Order-to-Cash exception and draw six nodes and eight edges. Mark each edge as observed, configured, inferred or proposed. Then answer one question: *"Where did the first incorrect value enter the process?"*
+Take the missing-route example above. If the source and target values differ on the **same mapped record** at a comparable point in time, check replication first. If both values agree, move the investigation to the values on the order and the rules that selected the route. Neither result authorizes a write. If access is denied or the snapshots cannot be compared, stop before drawing a conclusion from them.
 
-Try solving it with plain retrieval versus traversing explicit relations. Evaluate: number of source reads, wrong links, missing provenance and time to a defensible conclusion. A model that produces a beautiful graph with unproven edges has failed.
+The [local Python exercise](/labs/ai-ready/video-lessons/examples/graph-routing-lab.py) deliberately uses a small decision table in code. No model, SAP system, graph database or account is required.
+
+~~~bash
+python3 labs/ai-ready/video-lessons/examples/graph-routing-lab.py
+~~~
+
+First look at the two ordinary cases. They both get the expected recommendation, yet they leave two branches untouched: **access denied** and **evidence missing or unfit for comparison**. Add the four exception cases, then compare the observed routes with the written policy. All four tests passed locally on the six practice inputs. This checks the expected recommendations and branch coverage in a toy procedure. It says nothing about model quality, live SAP behavior or production recovery.
+
+For a useful variation, imagine the target value is from yesterday while the source value is current. Should the agent report a replication defect? Change only the snapshot assumption and explain why the answer changes. Then ask what evidence would let it return to the replication branch.
+
+I would keep a small state machine or decision table if it makes the route and the evidence easy to inspect. I would add a graph store only if the team repeatedly needs to follow relationships across systems and time, such as tracing many orders through shared master data and earlier decisions, and can show that the extra store improves the investigation.
+
 
 If using the DK Harlanau ecosystem, compare [Visual Workbench](https://github.com/dkharlanau/visual-workbench) for semantic diagrams, [Data Relationship Map](https://github.com/dkharlanau/data-relationship-map) for lineage, and [Transformation Graph](https://github.com/dkharlanau/transformation-graph) for dependencies before building another renderer.
 
 **Architect challenge:** When should a graph be the source of truth, and when should it remain a projection of SAP and integration evidence?
 
-Related: [Agent Architecture](/labs/ai-ready/agent-architecture/) · [Source transcript](https://ainotes.us/summary/make-your-ai-agents-predictable-with-graph-engineering-zachary-blumenfeld-neo4j).
+Related: [Agent Architecture](/labs/ai-ready/agent-architecture/) · [Official talk and transcript](https://ai.engineer/talks/g_NgCLTibiM-make-your-ai-agents-predictable-graph-engineering).
 
-**Source boundary:** Graph distinctions and demonstration are drawn from the speaker. The SAP structures and contracts are independent synthetic examples.
-
-*Agent-reviewed educational interpretation; all SAP scenarios are synthetic. Speaker reports are not independent findings.*
+**Source boundary:** Graph distinctions and demonstration are drawn from the speaker. The SAP case is a training example, not a report from a live deployment. The speaker’s demo was not independently reproduced.

@@ -24,7 +24,7 @@ primary_topic: "ai-architecture"
 ai_sidecar: "/ai/pages/labs--ai-ready--video-lessons--agent-harness-rebuild.json"
 semantic_links:
   - type: "parent_context"
-    title: "AI Engineering video lessons for SAP teams"
+    title: "AI Engineering: Design, Test and Operate AI Agents"
     url: "/labs/ai-ready/video-lessons/"
   - type: "parent_context"
     title: "AI engineering and architecture"
@@ -45,13 +45,13 @@ semantic_links:
 ---
 # Before You Add Another AI Agent
 
+Decide what a finished case looks like before you decide how many agents to build. If the checks always follow the same steps, a workflow may be enough. If the next check depends on what you find, start with one agent and give it a clear finish line. Add a specialist only when you can name a separate judgment it needs to make.
+
 At 8:54, six minutes before her first project meeting, Maya gets a message from IT: “Your access request is complete.” She clicks the link. The workspace says, “You don’t have access.”
 
 Put those two messages next to each other. Which one do you believe?
 
 I’d believe both, at least for now. They come from different systems and may describe different things. The request system knows that a step was finished. The workspace decides whether Maya can get in. Before I draw an AI architecture, I want to know what the word *complete* means in each place.
-
-That’s where I’d start the design: give one owner the whole question, and decide what evidence lets that owner call it answered. The number of agents comes later.
 
 ## What would you actually check?
 
@@ -69,6 +69,8 @@ I’d consider another agent if it could answer a question the first one shouldn
 
 Here’s the test I’d use: give both designs the same ticket, then remove access to the membership list. Which design tells Maya something useful without pretending it verified the fix? Can the support analyst trace the answer back to the records? Does the extra agent reduce the work for the team, or just add another message to read?
 
+Here’s where I’d use this in SAP. The warehouse team says a delivery change isn’t showing up. I’d check the delivery in SAP, the outbound event or API call in the integration monitor, and the delivery record the warehouse system actually uses. If a workflow can run those lookups the same way every time, I’d automate them as ordinary steps. I’d use AI where a support note is unclear and an analyst needs help deciding which check to run next.
+
 That’s the conversation I want before anyone asks, “How many agents should we build?” Show me where the case ends, and then show me what the extra agent adds.
 
 ---
@@ -77,10 +79,10 @@ That’s the conversation I want before anyone asks, “How many agents should w
 
 **Problem and operating context.** This is support triage, not account administration. The goal is to explain why access is blocked and identify the next owner without granting access or passing private account records between teams. For a fair comparison, hold these constraints constant across designs: the same permitted fields, the same lookup budget, and no account changes.
 
-Use the same fictional cases for a fixed workflow, one bounded agent, and three specialists. Try a valid work account with confirmed membership, an invitation opened under a different account, and a case where permission to read membership is withheld. Decide the expected outcomes before running either agent design. Count supported conclusions, unsupported claims, tool calls, elapsed time, and cases that need a human. Do not grant access or use live identity records for the exercise.
+Use the same practice cases for a fixed workflow, one bounded agent, and three specialists. Try a valid work account with confirmed membership, an invitation opened under a different account, and a case where permission to read membership is withheld. Decide the expected outcomes before running either agent design. Count supported conclusions, unsupported claims, tool calls, elapsed time, and cases that need a human. Do not grant access or use live identity records for the exercise.
 
-The same comparison works for a fictional SAP order that didn’t reach the next system: check the order, its master data and the integration trace; preserve each source reference. Keep permissions and the finish condition outside the model. Separate agents can be justified by real ownership or access boundaries, not just different job titles in a diagram.
+The same comparison works for an SAP order in a test environment that didn’t reach the next system: check the order, its master data and the integration trace; preserve each source reference. Keep permissions and the finish condition outside the model. Separate agents can be justified by real ownership or access boundaries, not just different job titles in a diagram.
 
-**Source:** [Fuad Ali (Arize AI), “We Kept Rebuilding Our AI Agent. Here’s What Survived” (AI Engineer)](https://www.youtube.com/watch?v=YIhvrvHtonk) · [Searchable transcript](https://ainotes.us/summary/we-kept-rebuilding-our-ai-agent-here-s-what-survived-fuad-ali-arize-ai). Arize’s experience is speaker-reported and specific to that system. The examples are fictional; this rewrite did not independently recheck the original recording or run an SAP experiment.
+**Source:** [Fuad Ali (Arize AI), “We Kept Rebuilding Our AI Agent. Here’s What Survived” (AI Engineer)](https://www.youtube.com/watch?v=YIhvrvHtonk) · [Searchable transcript](https://ainotes.us/summary/we-kept-rebuilding-our-ai-agent-here-s-what-survived-fuad-ali-arize-ai). Arize’s experience is speaker-reported and specific to that system. These are teaching examples, not results from a live project. The original recording was not independently rechecked.
 
 **Related:** [Agent Architecture](/labs/ai-ready/agent-architecture/) · [Evals and Reliability](/labs/ai-ready/evals-reliability/) · [Memory and State](/labs/ai-ready/engineering/memory-state/) · [Standard Agents](/labs/ai-ready/standard-agents/).

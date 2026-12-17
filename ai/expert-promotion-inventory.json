@@ -4,7 +4,7 @@
   "canonical_url": "https://dkharlanau.github.io/ai/expert-promotion-inventory.json",
   "summary": {
     "enabled": 307,
-    "excluded": 191,
+    "excluded": 192,
     "deferred": 575
   },
   "entries": [
@@ -7209,6 +7209,18 @@
       "reason": "Not promoted until human verification and indexability requirements are met."
     },
     {
+      "source_file": "labs/ai-ready/engineering/what-should-drive-the-next-change.md",
+      "content_type": "labs",
+      "canonical_url": "https://dkharlanau.github.io/labs/ai-ready/engineering/what-should-drive-the-next-change/",
+      "indexable": true,
+      "verified": true,
+      "status": "reviewed",
+      "title": "What Should Drive the Next Change?",
+      "expert_domain": "sap-architecture",
+      "decision": "excluded",
+      "reason": "Reviewed and indexable, but treated as navigation, template, thin, or non-article content."
+    },
+    {
       "source_file": "labs/ai-ready/evals-reliability.md",
       "content_type": "labs",
       "canonical_url": "https://dkharlanau.github.io/labs/ai-ready/evals-reliability/",
@@ -7407,8 +7419,8 @@
       "indexable": true,
       "verified": true,
       "status": "reviewed",
-      "title": "AI Engineering video lessons for SAP teams",
-      "expert_domain": "sap-architecture",
+      "title": "AI Engineering: Design, Test and Operate AI Agents",
+      "expert_domain": "ai-sap-operations",
       "decision": "excluded",
       "reason": "Reviewed and indexable, but treated as navigation, template, thin, or non-article content."
     },

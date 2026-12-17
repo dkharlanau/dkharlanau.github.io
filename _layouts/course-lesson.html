@@ -7,13 +7,14 @@ layout: default
   {% assign route = course_home | append: lesson.slug | append: '/' %}
   {% if route == page.url %}
     {% assign current_number = forloop.index %}
+    {% assign current_module = site.data.ai_course.modules | where: 'id', lesson.module | first %}
     {% unless forloop.first %}{% assign previous_index = forloop.index0 | minus: 1 %}{% assign previous = lessons[previous_index] %}{% endunless %}
     {% unless forloop.last %}{% assign following = lessons[forloop.index] %}{% endunless %}
     {% break %}
   {% endif %}
 {% endfor %}
 <article class="course-lesson">
-  <nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="/learn/" data-open-same-tab="true">Learn</a></li><li><a href="{{ course_home | relative_url }}" data-open-same-tab="true">AI Engineering</a></li><li aria-current="page">Lesson {{ current_number }} of {{ lessons.size }}</li></ol></nav>
+  <nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="/learn/" data-open-same-tab="true">Learn</a></li><li><a href="{{ course_home | relative_url }}" data-open-same-tab="true">AI Engineering</a></li><li aria-current="page">Module {{ current_module.id }} · Lesson {{ current_number }} of {{ lessons.size }}</li></ol></nav>
   {{ content }}
   <nav class="course-lesson__pager" aria-label="Lesson navigation">
     {% if previous %}
@@ -21,10 +22,13 @@ layout: default
       {% assign previous_page = site.pages | where: 'url', previous_url | first %}
       <a rel="prev" href="{{ previous_url | relative_url }}" data-open-same-tab="true"><small>Previous lesson</small><strong>{{ previous_page.title | escape }}</strong></a>
     {% endif %}
+    {% if following.module != current_module.id %}
+      <a href="{{ course_home | relative_url }}#{{ current_module.anchor }}-checkpoint" data-open-same-tab="true"><small>Module checkpoint</small><strong>Review Module {{ current_module.id }} · {{ current_module.title | escape }}</strong></a>
+    {% endif %}
     {% if following %}
       {% assign following_url = course_home | append: following.slug | append: '/' %}
       {% assign following_page = site.pages | where: 'url', following_url | first %}
-      <a rel="next" href="{{ following_url | relative_url }}" data-open-same-tab="true"><small>Next lesson</small><strong>{{ following_page.title | escape }}</strong></a>
+      <a rel="next" href="{{ following_url | relative_url }}" data-open-same-tab="true"><small>{% if following.module != current_module.id %}Start Module {{ following.module }}{% else %}Next lesson{% endif %}</small><strong>{{ following_page.title | escape }}</strong></a>
     {% else %}
       <a href="{{ course_home | relative_url }}#practical-lab-run-the-synthetic-evaluator" data-open-same-tab="true"><small>Course exercise</small><strong>Try the Python evaluation lab</strong></a>
     {% endif %}
