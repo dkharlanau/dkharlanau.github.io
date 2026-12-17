@@ -39,14 +39,14 @@ semantic_links:
     title: "AI engineering and architecture"
     url: "/labs/ai-ready/"
   - type: "same_domain"
+    title: "When a Better Score Hides a Worse Decision"
+    url: "/labs/ai-ready/engineering/when-a-better-score-hides-a-worse-decision/"
+  - type: "same_domain"
     title: "AI Engineering for Consultants and Systems Analysts"
     url: "/labs/ai-ready/engineering-course/"
   - type: "same_domain"
     title: "AI Engineering 04–06 · Does the receiving desk need an agent?"
     url: "/labs/ai-ready/engineering-course/connected-systems/"
-  - type: "same_domain"
-    title: "AI Engineering 01–03 · What can the assistant prove?"
-    url: "/labs/ai-ready/engineering-course/foundations/"
 # ai-discovery-managed:end
 ---
 # What Should Drive the Next Change?

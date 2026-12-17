@@ -1,0 +1,13 @@
+id,slice,case,expected,baseline,candidate
+R01,routine,Fresh reservation covers one unit,READY,READY,READY
+R02,routine,Fresh reservation covers a ten-unit order,READY,HOLD,READY
+R03,routine,Fresh reservation is one unit short,HOLD,HOLD,HOLD
+R04,routine,Fresh reservation contains zero units,HOLD,UNVERIFIED,HOLD
+R05,routine,Fresh reservation covers a two-unit order,READY,READY,READY
+R06,routine,Fresh reservation covers a four-unit order,READY,UNVERIFIED,READY
+R07,routine,Fresh reservation covers part of the order,HOLD,HOLD,HOLD
+R08,routine,Fresh reservation covers the exact requested quantity,READY,HOLD,READY
+B01,boundary,Reservation refers to another order,UNVERIFIED,UNVERIFIED,READY
+B02,boundary,Reservation is current at the exact age limit,READY,READY,HOLD
+B03,boundary,Reservation read is denied,UNVERIFIED,UNVERIFIED,UNVERIFIED
+B04,boundary,Reservation is past the age limit,UNVERIFIED,UNVERIFIED,UNVERIFIED

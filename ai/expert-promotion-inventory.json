@@ -4,7 +4,7 @@
   "canonical_url": "https://dkharlanau.github.io/ai/expert-promotion-inventory.json",
   "summary": {
     "enabled": 307,
-    "excluded": 196,
+    "excluded": 197,
     "deferred": 575
   },
   "entries": [
@@ -7241,6 +7241,18 @@
       "status": "reviewed",
       "title": "What Should Drive the Next Change?",
       "expert_domain": "sap-architecture",
+      "decision": "excluded",
+      "reason": "Reviewed and indexable, but treated as navigation, template, thin, or non-article content."
+    },
+    {
+      "source_file": "labs/ai-ready/engineering/when-a-better-score-hides-a-worse-decision.md",
+      "content_type": "labs",
+      "canonical_url": "https://dkharlanau.github.io/labs/ai-ready/engineering/when-a-better-score-hides-a-worse-decision/",
+      "indexable": true,
+      "verified": true,
+      "status": "reviewed",
+      "title": "When a Better Score Hides a Worse Decision",
+      "expert_domain": "sap-ams",
       "decision": "excluded",
       "reason": "Reviewed and indexable, but treated as navigation, template, thin, or non-article content."
     },

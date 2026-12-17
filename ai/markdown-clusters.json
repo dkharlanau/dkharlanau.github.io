@@ -6,11 +6,11 @@
   "source": "scripts/generate_atlas_artifacts.py",
   "description": "Cluster-aware Markdown inventory for AI search routing. Readiness is structural; retrieval eligibility still requires the repository's reviewed, verified, indexable policy.",
   "summary": {
-    "markdown_pages": 1118,
-    "indexable_pages": 717,
-    "reviewed_retrieval_pages": 503,
+    "markdown_pages": 1119,
+    "indexable_pages": 718,
+    "reviewed_retrieval_pages": 504,
     "routing_pages": 7,
-    "ready_pages": 710,
+    "ready_pages": 711,
     "needs_metadata": 1,
     "needs_depth": 6,
     "deferred_pages": 401
@@ -1875,10 +1875,10 @@
     {
       "id": "pages",
       "label": "Public site pages",
-      "page_count": 121,
-      "indexable_count": 60,
-      "retrieval_count": 45,
-      "ready_count": 59,
+      "page_count": 122,
+      "indexable_count": 61,
+      "retrieval_count": 46,
+      "ready_count": 60,
       "urls": [
         "https://dkharlanau.github.io/atlas/glossary/available-to-promise/",
         "https://dkharlanau.github.io/atlas/glossary/clean-core/",
@@ -1899,6 +1899,7 @@
         "https://dkharlanau.github.io/labs/ai-ready/engineering/models/",
         "https://dkharlanau.github.io/labs/ai-ready/engineering/prompt-context/",
         "https://dkharlanau.github.io/labs/ai-ready/engineering/what-should-drive-the-next-change/",
+        "https://dkharlanau.github.io/labs/ai-ready/engineering/when-a-better-score-hides-a-worse-decision/",
         "https://dkharlanau.github.io/labs/ai-ready/engineering/when-the-record-is-not-enough/",
         "https://dkharlanau.github.io/labs/ai-ready/evals-reliability/",
         "https://dkharlanau.github.io/labs/ai-ready/labs/production-readiness/",
@@ -32291,6 +32292,47 @@
       }
     },
     {
+      "source_file": "labs/ai-ready/engineering/when-a-better-score-hides-a-worse-decision.md",
+      "canonical_url": "https://dkharlanau.github.io/labs/ai-ready/engineering/when-a-better-score-hides-a-worse-decision/",
+      "title": "When a Better Score Hides a Worse Decision",
+      "description": "Compare AI changes on the same cases, read results by behaviour, and detect an unsafe regression that a better average hides.",
+      "content_type": "labs",
+      "section": "ai-ready",
+      "clusters": [
+        "pages"
+      ],
+      "primary_cluster": "pages",
+      "tags": [
+        "ai",
+        "engineering",
+        "testing",
+        "evaluation"
+      ],
+      "related_urls": [],
+      "permalink": "/labs/ai-ready/engineering/when-a-better-score-hides-a-worse-decision/",
+      "status": "reviewed",
+      "verified": true,
+      "sitemap": true,
+      "readiness": {
+        "title_present": true,
+        "description_present": true,
+        "permalink_present": true,
+        "h1_present": true,
+        "substantive": true,
+        "body_characters": 5055,
+        "heading_count": 1,
+        "headings": [
+          "After listening: compare by behaviour"
+        ],
+        "internal_link_count": 7,
+        "decision": "ready",
+        "reason": "Markdown has the minimum title, description, permalink, heading, and substantive-content signals.",
+        "indexable": true,
+        "reviewed_retrieval_eligible": true,
+        "routing_eligible": false
+      }
+    },
+    {
       "source_file": "labs/ai-ready/engineering/when-the-record-is-not-enough.md",
       "canonical_url": "https://dkharlanau.github.io/labs/ai-ready/engineering/when-the-record-is-not-enough/",
       "title": "When the Record Is Not Enough",
@@ -34104,7 +34146,7 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 14408,
+        "body_characters": 14560,
         "heading_count": 10,
         "headings": [
           "Module ·",
@@ -34118,7 +34160,7 @@
           "More practice",
           "Editorial and source checks"
         ],
-        "internal_link_count": 26,
+        "internal_link_count": 27,
         "decision": "ready",
         "reason": "Markdown has the minimum title, description, permalink, heading, and substantive-content signals.",
         "indexable": true,

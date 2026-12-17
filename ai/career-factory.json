@@ -7,11 +7,11 @@
   "summary": {
     "skills": 43,
     "tracks": 6,
-    "lab_pages": 407,
-    "mapped": 216,
+    "lab_pages": 408,
+    "mapped": 217,
     "excluded": 4,
     "needs_decision": 187,
-    "decision_coverage_percent": 54.1
+    "decision_coverage_percent": 54.2
   },
   "track_stats": {
     "sales": {
@@ -482,6 +482,18 @@
       "skills": [
         "ai-evaluation",
         "delivery-lifecycle",
+        "delivery-testing"
+      ],
+      "reason": ""
+    },
+    {
+      "source_file": "labs/ai-ready/engineering/when-a-better-score-hides-a-worse-decision.md",
+      "route": "/labs/ai-ready/engineering/when-a-better-score-hides-a-worse-decision/",
+      "title": "When a Better Score Hides a Worse Decision",
+      "state": "mapped",
+      "career_impact": "mapped",
+      "skills": [
+        "ai-evaluation",
         "delivery-testing"
       ],
       "reason": ""
