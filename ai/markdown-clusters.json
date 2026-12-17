@@ -6,11 +6,11 @@
   "source": "scripts/generate_atlas_artifacts.py",
   "description": "Cluster-aware Markdown inventory for AI search routing. Readiness is structural; retrieval eligibility still requires the repository's reviewed, verified, indexable policy.",
   "summary": {
-    "markdown_pages": 1117,
-    "indexable_pages": 716,
-    "reviewed_retrieval_pages": 502,
+    "markdown_pages": 1118,
+    "indexable_pages": 717,
+    "reviewed_retrieval_pages": 503,
     "routing_pages": 7,
-    "ready_pages": 709,
+    "ready_pages": 710,
     "needs_metadata": 1,
     "needs_depth": 6,
     "deferred_pages": 401
@@ -251,10 +251,10 @@
     {
       "id": "sap-integration",
       "label": "SAP integration and interoperability",
-      "page_count": 278,
-      "indexable_count": 178,
-      "retrieval_count": 160,
-      "ready_count": 174,
+      "page_count": 279,
+      "indexable_count": 179,
+      "retrieval_count": 161,
+      "ready_count": 175,
       "urls": [
         "https://dkharlanau.github.io/blog/build-a-sap-aif-fiori-mass-validation-workbench/",
         "https://dkharlanau.github.io/blog/centralized-or-federated-sap-integration-architecture-how-to-divide/",
@@ -395,6 +395,7 @@
         "https://dkharlanau.github.io/frameworks/meddpicc/",
         "https://dkharlanau.github.io/",
         "https://dkharlanau.github.io/knowledge/",
+        "https://dkharlanau.github.io/labs/ai-ready/engineering/one-deadline-for-the-whole-request/",
         "https://dkharlanau.github.io/labs/ai-ready/engineering/structured-output/",
         "https://dkharlanau.github.io/labs/ai-ready/labs/mcp-readonly/",
         "https://dkharlanau.github.io/labs/ai-ready/tools-mcp/",
@@ -32093,6 +32094,49 @@
       }
     },
     {
+      "source_file": "labs/ai-ready/engineering/one-deadline-for-the-whole-request.md",
+      "canonical_url": "https://dkharlanau.github.io/labs/ai-ready/engineering/one-deadline-for-the-whole-request/",
+      "title": "One Deadline for the Whole Request",
+      "description": "Give an AI workflow one time budget, limit retries, and keep enough time to send an honest fallback.",
+      "content_type": "labs",
+      "section": "ai-ready",
+      "clusters": [
+        "sap-integration"
+      ],
+      "primary_cluster": "sap-integration",
+      "tags": [
+        "ai",
+        "engineering",
+        "integration",
+        "reliability",
+        "retries"
+      ],
+      "related_urls": [],
+      "permalink": "/labs/ai-ready/engineering/one-deadline-for-the-whole-request/",
+      "status": "reviewed",
+      "verified": true,
+      "sitemap": true,
+      "readiness": {
+        "title_present": true,
+        "description_present": true,
+        "permalink_present": true,
+        "h1_present": true,
+        "substantive": true,
+        "body_characters": 4591,
+        "heading_count": 2,
+        "headings": [
+          "After listening: build a tiny time budget",
+          "Choose the implementation"
+        ],
+        "internal_link_count": 5,
+        "decision": "ready",
+        "reason": "Markdown has the minimum title, description, permalink, heading, and substantive-content signals.",
+        "indexable": true,
+        "reviewed_retrieval_eligible": true,
+        "routing_eligible": false
+      }
+    },
+    {
       "source_file": "labs/ai-ready/engineering/prompt-context.md",
       "canonical_url": "https://dkharlanau.github.io/labs/ai-ready/engineering/prompt-context/",
       "title": "AI Ready — Prompt and Context",
@@ -34060,7 +34104,7 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 14297,
+        "body_characters": 14408,
         "heading_count": 10,
         "headings": [
           "Module ·",
@@ -34074,7 +34118,7 @@
           "More practice",
           "Editorial and source checks"
         ],
-        "internal_link_count": 25,
+        "internal_link_count": 26,
         "decision": "ready",
         "reason": "Markdown has the minimum title, description, permalink, heading, and substantive-content signals.",
         "indexable": true,
