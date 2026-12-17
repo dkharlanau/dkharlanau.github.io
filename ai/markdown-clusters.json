@@ -7,13 +7,13 @@
   "description": "Cluster-aware Markdown inventory for AI search routing. Readiness is structural; retrieval eligibility still requires the repository's reviewed, verified, indexable policy.",
   "summary": {
     "markdown_pages": 1119,
-    "indexable_pages": 718,
-    "reviewed_retrieval_pages": 504,
+    "indexable_pages": 719,
+    "reviewed_retrieval_pages": 505,
     "routing_pages": 7,
-    "ready_pages": 711,
+    "ready_pages": 712,
     "needs_metadata": 1,
     "needs_depth": 6,
-    "deferred_pages": 401
+    "deferred_pages": 400
   },
   "clusters": [
     {
@@ -251,7 +251,7 @@
     {
       "id": "sap-integration",
       "label": "SAP integration and interoperability",
-      "page_count": 279,
+      "page_count": 278,
       "indexable_count": 179,
       "retrieval_count": 161,
       "ready_count": 175,
@@ -396,7 +396,6 @@
         "https://dkharlanau.github.io/",
         "https://dkharlanau.github.io/knowledge/",
         "https://dkharlanau.github.io/labs/ai-ready/engineering/one-deadline-for-the-whole-request/",
-        "https://dkharlanau.github.io/labs/ai-ready/engineering/structured-output/",
         "https://dkharlanau.github.io/labs/ai-ready/labs/mcp-readonly/",
         "https://dkharlanau.github.io/labs/ai-ready/tools-mcp/",
         "https://dkharlanau.github.io/labs/ai-ready/video-lessons/agent-harness-rebuild/",
@@ -1875,10 +1874,10 @@
     {
       "id": "pages",
       "label": "Public site pages",
-      "page_count": 122,
-      "indexable_count": 61,
-      "retrieval_count": 46,
-      "ready_count": 60,
+      "page_count": 123,
+      "indexable_count": 62,
+      "retrieval_count": 47,
+      "ready_count": 61,
       "urls": [
         "https://dkharlanau.github.io/atlas/glossary/available-to-promise/",
         "https://dkharlanau.github.io/atlas/glossary/clean-core/",
@@ -1898,6 +1897,7 @@
         "https://dkharlanau.github.io/labs/ai-ready/engineering/memory-state/",
         "https://dkharlanau.github.io/labs/ai-ready/engineering/models/",
         "https://dkharlanau.github.io/labs/ai-ready/engineering/prompt-context/",
+        "https://dkharlanau.github.io/labs/ai-ready/engineering/structured-output/",
         "https://dkharlanau.github.io/labs/ai-ready/engineering/what-should-drive-the-next-change/",
         "https://dkharlanau.github.io/labs/ai-ready/engineering/when-a-better-score-hides-a-worse-decision/",
         "https://dkharlanau.github.io/labs/ai-ready/engineering/when-the-record-is-not-enough/",
@@ -32197,14 +32197,14 @@
     {
       "source_file": "labs/ai-ready/engineering/structured-output.md",
       "canonical_url": "https://dkharlanau.github.io/labs/ai-ready/engineering/structured-output/",
-      "title": "AI Ready — Structured Output",
-      "description": "A practical guide to JSON schemas, validation, enums, identifiers, business checks, repair, and reliable model-to-software interfaces.",
+      "title": "A Valid AI Response Can Still Be Wrong",
+      "description": "Test a model output contract in Python. Learn what JSON Schema can check and why a valid project ID may still be wrong for the request.",
       "content_type": "labs",
       "section": "ai-ready",
       "clusters": [
-        "sap-integration"
+        "pages"
       ],
-      "primary_cluster": "sap-integration",
+      "primary_cluster": "pages",
       "tags": [
         "ai",
         "structured-output",
@@ -32215,33 +32215,34 @@
       ],
       "related_urls": [],
       "permalink": "/labs/ai-ready/engineering/structured-output/",
-      "status": "draft",
-      "verified": false,
-      "sitemap": false,
+      "status": "reviewed",
+      "verified": true,
+      "sitemap": true,
       "readiness": {
         "title_present": true,
         "description_present": true,
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 3373,
-        "heading_count": 9,
+        "body_characters": 6923,
+        "heading_count": 10,
         "headings": [
+          "After listening: build the contract",
           "Start from the consumer",
           "Schema-valid is not business-valid",
           "Prefer enums over vague labels",
           "Separate data from explanation",
           "Repair carefully",
           "Structured output vs tool call",
-          "Decision card",
           "Runnable example",
-          "Test cases"
+          "Test cases",
+          "Decision card"
         ],
-        "internal_link_count": 5,
-        "decision": "deferred",
-        "reason": "Noindex or sitemap-disabled content is not exposed as a retrieval candidate.",
-        "indexable": false,
-        "reviewed_retrieval_eligible": false,
+        "internal_link_count": 8,
+        "decision": "ready",
+        "reason": "Markdown has the minimum title, description, permalink, heading, and substantive-content signals.",
+        "indexable": true,
+        "reviewed_retrieval_eligible": true,
         "routing_eligible": false
       }
     },
@@ -34146,7 +34147,7 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 14560,
+        "body_characters": 14729,
         "heading_count": 10,
         "headings": [
           "Module ·",
@@ -34160,7 +34161,7 @@
           "More practice",
           "Editorial and source checks"
         ],
-        "internal_link_count": 27,
+        "internal_link_count": 28,
         "decision": "ready",
         "reason": "Markdown has the minimum title, description, permalink, heading, and substantive-content signals.",
         "indexable": true,

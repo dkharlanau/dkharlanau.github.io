@@ -4,8 +4,8 @@
   "canonical_url": "https://dkharlanau.github.io/ai/expert-promotion-inventory.json",
   "summary": {
     "enabled": 307,
-    "excluded": 197,
-    "deferred": 575
+    "excluded": 198,
+    "deferred": 574
   },
   "entries": [
     {
@@ -7224,13 +7224,13 @@
       "source_file": "labs/ai-ready/engineering/structured-output.md",
       "content_type": "labs",
       "canonical_url": "https://dkharlanau.github.io/labs/ai-ready/engineering/structured-output/",
-      "indexable": false,
-      "verified": false,
-      "status": "draft",
-      "title": "AI Ready — Structured Output",
-      "expert_domain": "",
-      "decision": "deferred",
-      "reason": "Not promoted until human verification and indexability requirements are met."
+      "indexable": true,
+      "verified": true,
+      "status": "reviewed",
+      "title": "A Valid AI Response Can Still Be Wrong",
+      "expert_domain": "sap-ams",
+      "decision": "excluded",
+      "reason": "Reviewed and indexable, but treated as navigation, template, thin, or non-article content."
     },
     {
       "source_file": "labs/ai-ready/engineering/what-should-drive-the-next-change.md",

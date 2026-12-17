@@ -1,0 +1,89 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "id": "https://dkharlanau.github.io/labs/ai-ready/engineering/structured-output/#knowledge",
+  "url": "https://dkharlanau.github.io/labs/ai-ready/engineering/structured-output/",
+  "title": "A Valid AI Response Can Still Be Wrong",
+  "description": "Test a model output contract in Python. Learn what JSON Schema can check and why a valid project ID may still be wrong for the request.",
+  "language": "en",
+  "author": {
+    "id": "https://dkharlanau.github.io/#dkharlanau",
+    "name": "Dzmitryi Kharlanau",
+    "profile": "https://dkharlanau.github.io/about/"
+  },
+  "publication": {
+    "status": "reviewed",
+    "verified": true,
+    "last_reviewed": "2026-12-17",
+    "last_modified_at": "2026-12-17",
+    "evidence_review_mode": "selective_or_heuristic",
+    "publication_wave": null,
+    "date_published": null,
+    "content_updated_at": "2026-12-17",
+    "last_reviewed_at": "2026-12-17",
+    "schema_updated_at": null,
+    "significant_lastmod": "2026-12-17"
+  },
+  "search": {
+    "intent": "validate structured AI output against JSON Schema and trusted application context",
+    "canonical": "https://dkharlanau.github.io/labs/ai-ready/engineering/structured-output/",
+    "robots": "index,follow"
+  },
+  "primary_entity": {
+    "key": "ai-architecture",
+    "id": "https://dkharlanau.github.io/entities/#ai-architecture",
+    "name": "Practical AI Architecture",
+    "type": "Thing",
+    "description": "RAG, tools, MCP, agents, evals, security and deployment patterns for practical AI systems.",
+    "same_as": []
+  },
+  "mentions": [],
+  "tags": [
+    "ai",
+    "contracts",
+    "json",
+    "schema",
+    "structured-output",
+    "validation"
+  ],
+  "relationships": [
+    {
+      "type": "parent_context",
+      "title": "AI engineering and architecture",
+      "url": "/labs/ai-ready/"
+    },
+    {
+      "type": "same_domain",
+      "title": "AI Ready — Agent Architecture",
+      "url": "/labs/ai-ready/agent-architecture/"
+    },
+    {
+      "type": "same_domain",
+      "title": "AI Engineering for Consultants and Systems Analysts",
+      "url": "/labs/ai-ready/engineering-course/"
+    },
+    {
+      "type": "same_domain",
+      "title": "AI Engineering 04–06 · Does the receiving desk need an agent?",
+      "url": "/labs/ai-ready/engineering-course/connected-systems/"
+    },
+    {
+      "type": "same_domain",
+      "title": "AI Engineering 01–03 · What can the assistant prove?",
+      "url": "/labs/ai-ready/engineering-course/foundations/"
+    },
+    {
+      "type": "same_domain",
+      "title": "AI Engineering 10–12 · Would you approve the pilot?",
+      "url": "/labs/ai-ready/engineering-course/production/"
+    }
+  ],
+  "sources": [],
+  "factual_review": {
+    "status": null,
+    "claim_count": null,
+    "source_supported_count": null,
+    "source_conflict_count": null,
+    "evidence_classes": []
+  },
+  "machine_readable": []
+}
