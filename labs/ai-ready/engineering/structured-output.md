@@ -63,7 +63,9 @@ Think of a parcel label. It can have a street, a postcode and a name in all the 
 
 ## After listening: build the contract
 
-**Problem and scope.** Accept a draft for preview only when its project matches context that did not come from the model. The exercise checks recorded proposals without calling a model, looking up real projects or creating a ticket. It does not verify that a well-formed summary is true or that a person can write to the project.
+**Problem and scope.** Accept a draft for preview only when its project matches context that did not come from the model. The exercise checks recorded proposals without calling a model, looking up real projects or creating a ticket.
+
+**Constraints.** The validator can reject a malformed proposal or a project mismatch. It cannot tell whether the report is accurate, whether high priority is justified, or whether the requester may create a ticket. Keep those decisions outside the preview path: verify claims against the source and check permissions immediately before any write.
 
 **Operating context.** Use a response contract when another component will read the model's output. If the result is only an explanation for a person, start with plain text. Add a contract when you know which fields the application needs and what it will do if one is missing.
 
