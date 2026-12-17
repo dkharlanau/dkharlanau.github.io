@@ -95,7 +95,7 @@ I update the course as the field changes. I select recent engineering talks, doc
 
 ## One case to carry through the course
 
-A warehouse service accepts a delivery update. The planner wants to know whether it can be used for the next pick. The integration team can trace the request through the service; the warehouse team can check the delivery record that drives the pick. An assistant should say which of those facts it actually checked, and ask for the second one when it has only the first.
+A warehouse service accepts a delivery update. The planner wants to know whether it can be used for the next pick. The integration team can trace the request through the service; the warehouse team can check the delivery record that drives the pick. An assistant should say which of those facts it actually checked, and ask for the second one when it has only the first. For example, if the service confirms acceptance but the warehouse record is not visible, the assistant can say, “Update accepted; warehouse result not checked.” It can then give the warehouse team the original request reference to check.
 
 Use [Lesson 2](/labs/ai-ready/video-lessons/safe-multi-agent-handoffs/) to decide when to wait, when to investigate and what would justify another attempt. For a longer experiment with executable checks, use the [AI Engineering lab course](/labs/ai-ready/engineering-course/).
 
