@@ -679,7 +679,7 @@ body[data-page="/learn/"] .page-content { width: min(calc(100% - 2 * var(--space
 
 /* Homepage route collection: a teaching diagram, title and outcome per programme. */
 .home-programmes { margin-top: clamp(2rem, 5vw, 3.5rem); }
-.focus-home .home-programmes__list {
+:is(.focus-home, .product-course-programmes) .home-programmes__list {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: var(--space-6);
@@ -708,5 +708,32 @@ body[data-page="/learn/"] .page-content { width: min(calc(100% - 2 * var(--space
 .home-learning-links { margin-block: var(--space-6); }
 .home-learning-links h2 { margin-bottom: var(--space-3); }
 @media (max-width: 42rem) {
-  .focus-home .home-programmes__list { grid-template-columns: minmax(0, 1fr); }
+  :is(.focus-home, .product-course-programmes) .home-programmes__list { grid-template-columns: minmax(0, 1fr); }
 }
+
+/* The product course uses the home programme grid, with one link per tile. */
+.product-course-programmes { margin-block: var(--space-5); }
+.product-course-programmes .home-programmes__list { gap: var(--space-4) var(--space-6); }
+.product-course-programmes .product-course-programmes__tile {
+  display: grid;
+  gap: .25rem;
+  align-content: start;
+  color: var(--color-text);
+  text-decoration: none;
+}
+.product-course-programmes .product-course-programmes__tile:is(:hover, :focus-visible) strong {
+  color: var(--color-accent-hover);
+  text-decoration: underline;
+  text-underline-offset: .18em;
+}
+.product-course-programmes .product-course-programmes__tile:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 4px;
+}
+.product-course-programmes__number {
+  margin-top: var(--space-1);
+  color: var(--color-text-muted);
+  font-size: .8125rem;
+}
+.product-course-programmes__description { color: var(--color-text-muted); }
+.course-module > h2[id^="module-"] { scroll-margin-top: calc(var(--header-height) + 1rem); }

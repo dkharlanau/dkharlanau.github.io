@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="160" viewBox="0 0 400 160" role="img" aria-labelledby="title desc">
+<title id="title">Prove the new implementation preserves the business result.</title><desc id="desc">Legacy and new paths reach a comparison of their observable business effects.</desc>
+<defs>
+ <pattern id="grid" width="12" height="12" patternUnits="userSpaceOnUse"><path d="M12 0H0V12" fill="none" stroke="#e2ebf8"/></pattern>
+ <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.75" markerHeight="5.75" orient="auto"><path d="M0 0 10 5 0 10Z" fill="#537caf"/></marker>
+</defs>
+<rect width="400" height="160" fill="#f7faff"/><rect x="9" y="9" width="382" height="142" rx="7" fill="url(#grid)"/>
+<text x="18" y="23" fill="#44678f" font-family="system-ui,sans-serif" font-size="10" font-weight="700" letter-spacing="1.2">LESSON 13</text>
+<path d="M200 142H337" stroke="#1254f5" stroke-width="2" stroke-dasharray="3 5"/>
+<g font-family="system-ui,sans-serif">
+<path d="M103.0 48H136.0V81H169.0" fill="none" stroke="#537caf" stroke-width="1.9" marker-end="url(#arrow)"/>
+<path d="M103.0 114H136.0V81H169.0" fill="none" stroke="#537caf" stroke-width="1.9" marker-end="url(#arrow)"/>
+<path d="M235.0 81H266.5V81H298.0" fill="none" stroke="#537caf" stroke-width="1.9" marker-end="url(#arrow)"/>
+<rect x="41.0" y="33" width="62" height="30" rx="6" fill="#fff" stroke="#afc3e2"/>
+<text x="72" y="52.5" text-anchor="middle" font-size="13" font-weight="700" fill="#18355c">Legacy</text>
+<rect x="41.0" y="99" width="62" height="30" rx="6" fill="#e8f1ff" stroke="#7aa4e1"/>
+<text x="72" y="118.5" text-anchor="middle" font-size="13" font-weight="700" fill="#18355c">New</text>
+<rect x="173.0" y="66" width="62" height="30" rx="6" fill="#fff" stroke="#afc3e2"/>
+<text x="204" y="85.5" text-anchor="middle" font-size="13" font-weight="700" fill="#18355c">Replay</text>
+<rect x="302.0" y="66" width="62" height="30" rx="6" fill="#e8f1ff" stroke="#7aa4e1"/>
+<text x="333" y="85.5" text-anchor="middle" font-size="13" font-weight="700" fill="#18355c">Parity</text>
+</g>
+</svg>

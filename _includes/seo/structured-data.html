@@ -21,8 +21,18 @@ Rules:
 {% assign author_github_url = 'https://github.com/dkharlanau' %}
 {% assign organization_id = resume.schema.worksFor.url | default: 'https://www.epam.com' | append: '#organization' %}
 {% assign og_image = page.og_image | default: '/assets/og/diagnostic-signal-default.jpg' | absolute_url %}
+{% assign explicit_article_image = page.og_image %}
+{% if page.study_course == 'videos' %}
+  {% assign structured_lesson_slug = page.url | split: '/' | last %}
+  {% assign structured_lesson_art = site.data.ai_course_illustrations[structured_lesson_slug] %}
+  {% if structured_lesson_art.share %}
+    {% if explicit_article_image == nil or explicit_article_image == '/assets/og/diagnostic-signal-default.jpg' %}
+      {% assign explicit_article_image = structured_lesson_art.share %}
+    {% endif %}
+  {% endif %}
+{% endif %}
 {% assign article_image = '' %}
-{% if page.og_image %}{% assign article_image = page.og_image | absolute_url %}{% endif %}
+{% if explicit_article_image %}{% assign article_image = explicit_article_image | absolute_url %}{% endif %}
 {% assign default_description = 'Lead SAP Consultant for AMS improvement, SAP transformation planning, SD/MM and logistics processes, master data, integrations, AI readiness, and practical automation.' %}
 {% if page.home_locale %}
 {% assign default_description = localized_home.meta.description | default: default_description %}

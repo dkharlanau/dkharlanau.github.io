@@ -12,7 +12,7 @@ last_reviewed: 2026-12-12
 evidence_review_mode: selective_or_heuristic
 review_method: "Agent page-level editorial review: Review task-oriented interfaces, sandbox isolation and deterministic composition; SAP interfaces are hypothetical. Original recordings and external product references were not independently rechecked; no live SAP or vendor experiment claimed."
 search_intent: "design task oriented MCP tools and code mode for enterprise agents"
-last_modified_at: 2026-11-11
+last_modified_at: 2026-12-17
 hide_global_cta: true
 tags: [ai, video-learning, architecture, sap, evaluation]
 career_impact: mapped
@@ -45,13 +45,23 @@ semantic_links:
 ---
 # Stop Exposing Every API Method as an Agent Tool
 
-**The interface problem:** Exposing every low-level endpoint separately makes a model invent orchestration and business checks that should be owned by code. A task-oriented tool keeps the boundary clear.
+**Give the agent a tool for the job the user needs done.** Keep the steps that must happen in a fixed order inside the tool, where you can test them together.
 
-A SAP integration has twenty technical endpoints. It is tempting to expose all twenty to an LLM and ask it to assemble a customer-update workflow. The demonstration looks impressive; the first real user says only "fix this customer's address," and the agent builds a workflow that nobody can explain.
+Here’s a question that sounds easy: did a customer’s new address reach the warehouse? The message monitor says the update was accepted. The warehouse still shows the old street. Both screens may be right. The monitor is talking about the message. The warehouse is showing the record people will actually use.
 
-That is close to the failure described by Abhi Arya (Reducto) in [Why We Deleted Our MCP Server and Rebuilt It](https://aietalks.com/talks/why-we-deleted-our-mcp-server-and-rebuilt-it). A related talk by Mikyo King (Arize AI), [Stop Giving Your Agent Tools. Give It a Sandbox](https://aietalks.com/talks/stop-giving-your-agent-tools-give-it-a-sandbox), explores **code mode**: let the agent discover and compose tools in an isolated programming environment instead of placing huge tool menus and results into the prompt.
+I could let the agent search through every customer operation and work out which ones to call. But if we always need the same three things, I’d put them in one read-only check: the source address, the message record, and the destination address. The check should show when each was read. If it cannot read the warehouse record, it should say that the destination is unverified. I wouldn’t give this tool the ability to resend the message or change the address. The user asked what happened, and that’s the scope I’d build for.
 
-These two proposals complement each other, but they are **not identical**.
+Now suppose people also bring two large files and ask which rows disagree. The best next step might depend on what the files contain. An agent running a small program in an isolated workspace can help with that kind of work. It still needs a narrow set of approved actions. For a single known lookup, all of that machinery buys very little.
+
+Ask yourself what must always be true of a useful answer to the user's question. Put those checks in the tool. Let the agent choose how to investigate only where the work really changes from one case to the next.
+
+---
+
+**After listening**
+
+**Tool design problem.** Raw methods let a model choose too much: which records to fetch, which fields to combine, and which credentials to use. For a repeated business task, first give it one narrow read-only tool that returns evidence an owner can check.
+
+Abhi Arya (Reducto) describes a redesign in [Why We Deleted Our MCP Server and Rebuilt It](https://aietalks.com/talks/why-we-deleted-our-mcp-server-and-rebuilt-it). Mikyo King (Arize AI) looks at isolated execution in [Stop Giving Your Agent Tools. Give It a Sandbox](https://aietalks.com/talks/stop-giving-your-agent-tools-give-it-a-sandbox). One changes the tool interface; the other changes where and how work runs.
 
 ## Two engineering levers
 
@@ -81,7 +91,7 @@ validate_order_readiness(order_ref)
 
 These are **design names, not released SAP APIs or transactions**. The real implementation may call approved OData APIs, integration-monitoring services or existing internal adapters. Its business contract must not imply that a successful message proves an updated customer record.
 
-A task-oriented wrapper can turn five noisy low-level responses into one small, typed result. That is valuable even without an LLM. But do not hide critical errors in a generic "OK" result.
+For the address check, name the source record, destination record and the time each was read. Return a different status when the destination is unavailable. Try a case in which the message was accepted but the warehouse record cannot be read. The result should say that the destination is unverified, not that the address arrived. This check is useful even without a model.
 
 ## When code mode is appropriate
 
@@ -103,6 +113,8 @@ Then compare:
 Measure which produces the most accurate evidence, fewest model tokens, clear error states and smallest permission surface. **Do not add resend or change-field actions to the experimental agent.**
 
 **Architect question:** When should a tool return a structured state snapshot rather than let the LLM query all underlying APIs individually?
+
+**Takeaway:** Give the agent an operation it can name, evidence it can inspect, and no permission beyond the job.
 
 Related: [Tools and MCP](/labs/ai-ready/tools-mcp/) · [Agent with Approval](/labs/ai-ready/labs/agent-approval/) · [Reducto transcript](https://aietalks.com/talks/why-we-deleted-our-mcp-server-and-rebuilt-it).
 

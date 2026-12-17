@@ -12,7 +12,7 @@ last_reviewed: 2026-12-12
 evidence_review_mode: selective_or_heuristic
 review_method: "Agent page-level editorial review: Review rubric calibration, judge disagreement and critical safety checks; Netflix process remains attributed. Original recordings were not independently rechecked; no live SAP or vendor experiment claimed."
 search_intent: "evaluate subjective AI architecture answers with calibrated human rubrics"
-last_modified_at: 2026-11-11
+last_modified_at: 2026-12-17
 hide_global_cta: true
 tags: [ai, video-learning, architecture, sap, evaluation]
 career_impact: mapped
@@ -45,7 +45,17 @@ semantic_links:
 ---
 # How Do You Evaluate an AI Answer with No Single Right Answer?
 
-An agent suggests an architecture for a customer. Is it good? Two architects may disagree. One values simplicity; another worries about availability; a third sees a missing FI/CO dependency. A unit test cannot choose the winner.
+**Agree on what good looks like before you automate the score.** When a decision has more than one reasonable answer, judge how well each answer works under the stated conditions.
+
+A warehouse asks for a better way to receive order changes. One proposal sends a message whenever an order changes. Another sends a list once an hour. The first gives the warehouse fresher information but creates more messages to handle. The second is simpler to operate. If the warehouse starts packing five minutes after an order arrives, an hourly list may reach the worker after the box is closed. If orders stay in a review queue until the next morning, the same list might be entirely good enough. The useful answer notices what changes the decision. It doesn't just make one option sound modern.
+
+I would ask two people who know the work to review a few answers together. They don't need to prefer the same design. They do need to agree on what counts as evidence. Did the answer identify when packing starts? If it didn't know, did it say what to ask? Give them one polished proposal that misses the timing and one plain proposal that handles it. If they score those in the wrong order, or can't explain the difference, improve the review criteria first.
+
+For a one-off decision, that human review may be enough. For repeated reviews, a model can help with a first pass. But I wouldn't let its score affect a release until it can handle new examples and people have checked where they disagree. We are still measuring the argument against the situation. We haven't turned a design judgment into a universal right answer.
+
+---
+
+**After listening**
 
 In [How Netflix Evaluates AI When There's No Right Answer](https://aietalks.com/talks/how-netflix-evaluates-ai-when-theres-no-right-answer), Cameron Wolfe describes an evaluation loop for subjective output: human criteria, calibrated judges, offline tests, production signals and statistical caution. The transferable insight is **to define quality before automating its measurement**.
 
@@ -56,7 +66,7 @@ In [How Netflix Evaluates AI When There's No Right Answer](https://aietalks.com/
 
 ## The first evaluator must be calibrated people
 
-Ask two SAP Leads to grade the same five architectural proposals without a rubric. They may use entirely different standards. The problem is not only the model—**the definition of a good answer is unstable**.
+Start with two people who know the work. Ask them to score the same proposals independently. When they disagree, find the sentence or missing fact that drove the difference. If one assumed the warehouse starts packing immediately and the other assumed it waits, fix the scenario before you decide which score is fair.
 
 Define five criteria for a design recommendation:
 
@@ -70,7 +80,7 @@ Define five criteria for a design recommendation:
 
 Use a scale of 0–2 for each criterion with examples. A score of **0** means missing or wrong; **1** means partial; **2** means precise and supported. This gives a possible ten-point result, **but the score is a project-specific teaching rubric**. It is not a Netflix evaluation standard.
 
-Have two qualified reviewers grade ten diverse examples, compare differences and resolve unclear criteria. Only then use those examples to calibrate a model judge.
+Have two qualified reviewers grade ten varied examples, compare differences and resolve unclear criteria. For a small, one-time review, those two people and the rubric may be all you need. Add a model judge when there's enough repeated work to justify checking how well it follows the rubric. Test it on new examples before you let its scores influence a decision.
 
 ## An LLM judge is a measuring instrument—not truth
 
@@ -95,16 +105,18 @@ Qualified humans define quality
 
 ## A 60-minute exercise
 
-Create 12 synthetic architecture recommendations: four strong, four mediocre, four misleading. Include at least two that sound confident but hide missing master-data or integration dependencies.
+Write 12 practice architecture recommendations: four strong, four mediocre, four misleading. Include at least two that sound confident but hide missing master-data or integration dependencies.
 
-Have two reviewers grade them using the rubric above. Record their agreement **per criterion**, not just an overall average. Then ask an LLM to grade the same text with citations to the relevant sentence. Compare differences, revise the rubric and repeat on new cases.
+Have two reviewers grade them using the rubric above. Record their agreement **per criterion**, not just an overall average. Then ask an LLM to grade the same text and cite the sentence it used. Include two answers with the same substance but different writing styles. If the judge passes the more fluent answer and rejects the plain one, a person should review that difference before you trust the scores.
 
 **Success:** a judge that reliably escalates unsupported claims and agrees with experts on critical boundaries. **Failure:** high average scores for attractive but technically empty prose.
 
 **Architect question:** If customer satisfaction improves but expert safety ratings worsen, which signal would govern rollout, and why?
 
+**Takeaway:** Let a judge speed up scoring only after it can explain its scores on cases people have checked.
+
 Related: [Assessment Practice](/labs/assessment/) · [Evals and Reliability](/labs/ai-ready/evals-reliability/) · [Full speaker transcript](https://ainotes.us/summary/how-netflix-evaluates-ai-when-there-s-no-right-answer-cameron-wolfe-netflix).
 
 **Source boundary:** The evaluation loop is described by Netflix's speaker. The SAP rubric and numerical exercise are original suggestions.
 
-*Agent-reviewed educational interpretation; all SAP scenarios are synthetic. Speaker reports are not independent findings.*
+*Agent-reviewed educational interpretation; the SAP scenarios are practice cases, not measured results. Speaker reports are not independent findings.*

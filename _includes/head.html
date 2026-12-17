@@ -3,7 +3,18 @@
 {% else %}
 {% assign canonical_url = page.url | absolute_url %}
 {% endif %}
-{% assign og_image = page.og_image | default: '/assets/og/diagnostic-signal-default.jpg' | absolute_url %}
+{% assign lesson_share_art = nil %}
+{% if page.study_course == 'videos' %}
+  {% assign lesson_share_slug = page.url | split: '/' | last %}
+  {% assign lesson_share_art = site.data.ai_course_illustrations[lesson_share_slug] %}
+{% endif %}
+{% assign og_image_path = page.og_image %}
+{% if lesson_share_art.share %}
+  {% if og_image_path == nil or og_image_path == '/assets/og/diagnostic-signal-default.jpg' %}
+    {% assign og_image_path = lesson_share_art.share %}
+  {% endif %}
+{% endif %}
+{% assign og_image = og_image_path | default: '/assets/og/diagnostic-signal-default.jpg' | absolute_url %}
 {% assign site_name = 'Dzmitryi Kharlanau' %}
 {% assign asset_version = site.time | date: '%s' %}
 {% assign computed_title = page.seo_title | default: page.title | default: site.title %}
@@ -112,13 +123,13 @@ normalize_whitespace %}
 <meta property="og:image" content="{{ og_image }}" />
 <meta property="og:image:width" content="{{ page.og_image_width | default: 1200 }}" />
 <meta property="og:image:height" content="{{ page.og_image_height | default: 630 }}" />
-<meta property="og:image:alt" content="{{ page.og_image_alt | default: social_title | strip_html | normalize_whitespace | escape }}" />
+<meta property="og:image:alt" content="{{ page.og_image_alt | default: lesson_share_art.alt | default: social_title | strip_html | normalize_whitespace | escape }}" />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:site" content="@{{ site.twitter.username | default: 'dkharlanau' }}" />
 <meta name="twitter:title" content="{{ social_title | strip_html | normalize_whitespace | escape }}" />
 <meta name="twitter:description" content="{{ social_description | escape }}" />
 <meta name="twitter:image" content="{{ og_image }}" />
-<meta name="twitter:image:alt" content="{{ page.og_image_alt | default: social_title | strip_html | normalize_whitespace }}" />
+<meta name="twitter:image:alt" content="{{ page.og_image_alt | default: lesson_share_art.alt | default: social_title | strip_html | normalize_whitespace | escape }}" />
 {% assign modified_raw = page.significant_lastmod | default: page.content_updated_at | default: page.schema_updated_at | default: page.last_modified_at | default: page.updated %}
 {% assign modified_test = modified_raw | date: '%s' %}
 {% if modified_test != modified_raw %}

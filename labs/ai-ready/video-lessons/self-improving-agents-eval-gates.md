@@ -12,7 +12,7 @@ last_reviewed: 2026-12-12
 evidence_review_mode: selective_or_heuristic
 review_method: "Agent page-level editorial review: Review trace labels, failure categories, independent safety evaluation and release approval; speaker's production results remain attributed. Original recordings and external product references were not independently rechecked; no live SAP or vendor experiment claimed."
 search_intent: "controlled agent self improvement with regression tests and release gates"
-last_modified_at: 2026-12-12
+last_modified_at: 2026-12-17
 hide_global_cta: true
 tags: [ai, video-learning, architecture, sap, evaluation]
 career_impact: mapped
@@ -45,7 +45,19 @@ semantic_links:
 ---
 # Can an Agent Improve Itself Without Breaking Production?
 
-A support agent repeatedly misclassifies an integration timeout. Someone says: "Let the agent edit its own prompt until the problem disappears." That may help—or optimize the agent into a new failure mode.
+**Let an agent propose a fix, but keep release outside that loop.** The agent can suggest what to change. It shouldn't decide that its own change is safe to deploy.
+
+Suppose a team sends a delivery update to a warehouse. The warehouse saves it, but the reply never reaches the sender. All the assistant sees is a timeout. It suggests sending the update again. In the morning the team finds two copies of a message it expected to send once. Someone proposes a prompt fix: “Don't retry after a timeout.” That solves the example the team has just seen, but it can leave work stuck if the warehouse rejected the request and a corrected retry really is needed.
+
+I would start by finding out what happened on both sides of the handoff. Give the assistant one case where the outcome is unknown and a second where the warehouse has explicitly rejected the message. In the first case, the next step is to check what the warehouse recorded. In the second, find out why it rejected the message and use the agreed procedure. If a second send is blocked until the first outcome is known, that boundary belongs in the workflow. A nicer explanation doesn't make an unsafe tool call acceptable.
+
+Then compare the proposed fix with the version already in use on cases the agent didn't see while making the change. Read the tool trace, not just the answer. If it gives better advice but still sends a second message on one unknown outcome, hold the release. A person should be able to point to what changed, replay the incident, and restore the earlier version if needed. That's how the team can benefit from the agent's suggestions without asking it to sign off on its own work.
+
+---
+
+**After listening**
+
+**Release context.** Treat the agent as an author of a candidate change, not the owner of promotion. Compare with the currently approved version on held-out cases, using the same inputs and authorization boundaries.
 
 In [An Agent That Fixes Its Own Mistakes](https://aietalks.com/talks/an-agent-that-fixes-its-own-mistakes), LinkedIn engineers Saloni Gandhi and Ziwei Guo describe an iterative loop that inspects agent traces, identifies causes, proposes changes with GEPA-style prompt optimization and validates candidates on held-out cases. Their production account includes **human review**, not unlimited autonomous modification.
 
@@ -63,7 +75,9 @@ Production trace
    -> monitor new version
 ~~~
 
-A trace is **not automatically a correct label**. A bad user answer, a wrong system observation or an inaccurate judge can contaminate the feedback loop. Before changing prompts, decide whether the failure came from retrieval, tool authorization, incorrect mapping, stale context, model reasoning or process design.
+Start with one trace: what the assistant saw, what it said, and which tools it called. Check it against a source that can confirm the outcome. A user complaint or a wrong answer is a reason to investigate, not a reliable label on its own.
+
+Use the simplest fix that matches what you find. If a lookup never ran, correct the workflow. If the lookup ran and the assistant misread its result, test one prompt change. If a second write must be blocked until the first outcome is known, enforce that in code regardless of what the assistant says.
 
 ## Where to use a model and where not to
 
@@ -77,11 +91,11 @@ A trace is **not automatically a correct label**. A bad user answer, a wrong sys
 | Evaluate nuanced explanation | Calibrated human/LLM rubric | Quality is partly subjective |
 | Release changed behavior | Change control and human approval | Accountability remains explicit |
 
-For a synthetic SAP case, the regression could say: when a message retry times out after the target has accepted it, the system must return **unknown/reconcile**, not **retry immediately**. A prompt that learns to answer those words but still invokes a second write has not fixed the problem.
+For the delivery example, write a check that covers what the agent says and what it does: when a message retry times out after the target has accepted it, the system must return **unknown/reconcile**, not **retry immediately**. A prompt that learns to answer those words but still invokes a second write has not fixed the problem.
 
 ## Avoid the overfitting trap
 
-A self-improving system can see every failure in the development set and optimize specifically for them. Keep an independent **validation set** whose contents the revising agent cannot inspect, and reserve a separate final holdout for the chosen candidate. Repeatedly using validation scores to select changes makes those scores part of development. Preserve adversarial examples and realistic recent production cases. Compare success, severity-weighted misses, cost, latency and number of required human corrections.
+Keep the observed failure in development once the agent has seen it. Compare revisions on separate cases the revising agent can't inspect, and reserve a final holdout for the chosen candidate. If you keep tuning to a validation score, it has become part of development. Look at what got better and what got worse, with critical failures listed separately from the average. Keep a record of cost, response time, and how often a person has to intervene.
 
 GEPA is a technique for optimizing prompts and instructions through feedback. It is not a substitute for governance of a live system, nor a reason to give the revising agent write access to its own production deployment.
 
@@ -93,14 +107,16 @@ I would hold the release. Give the team the four improvements and the single reg
 
 ## Build one useful loop in 45 minutes
 
-Start with 20 synthetic incidents. Intentionally make one classifier confuse **missing configuration** with **failed replication**. Capture the wrong trace and its expected evidence. Ask a model to propose *one narrow change*. Run all tests, then compare previously unseen cases.
+Start with 20 practice incidents. Intentionally make one classifier confuse **missing configuration** with **failed replication**. Capture the wrong trace and its expected evidence. Ask a model to propose *one narrow change*. Run all tests, then compare previously unseen cases.
 
-Only create a PR with the exact diff and test evidence; never auto-merge based only on the same LLM's self-assessment. Record a rollback revision.
+Open a PR with the exact change, the test results and the previous revision you can restore. A reviewer should be able to replay the original incident and see that the agent now makes the right checks. Keep the manual loop until the team can repeat this process. Consider automating candidate generation only if there are enough confirmed failures to justify it. The optimizer doesn't get deployment access.
 
 **Architect question:** Your agent becomes 10% better on its train set, unchanged on holdout, but faster. Is that a production improvement? What business metric would confirm it?
+
+**Takeaway:** A candidate can suggest a change; the tool trace and independent checks decide whether it's ready for review.
 
 Related: [Evidence-backed PRs](/labs/ai-ready/video-lessons/evidence-backed-ai-prs/) · [Agent Architecture](/labs/ai-ready/agent-architecture/) · [Speaker talk](https://aietalks.com/talks/an-agent-that-fixes-its-own-mistakes).
 
 **Source boundary:** LinkedIn's system and reported improvements are speaker accounts. SAP incidents, safeguards and tests are independent recommendations.
 
-*Agent-reviewed educational interpretation; all SAP scenarios are synthetic. Speaker reports are not independent findings.*
+*Agent-reviewed educational interpretation; the SAP scenarios are practice cases, not production results. Speaker reports are not independent findings.*

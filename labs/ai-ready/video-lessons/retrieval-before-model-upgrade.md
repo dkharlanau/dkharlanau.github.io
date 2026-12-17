@@ -12,7 +12,7 @@ last_reviewed: 2026-12-12
 evidence_review_mode: selective_or_heuristic
 review_method: "Agent page-level editorial review: Review retrieval routing, freshness and evidence versus reasoning failure; vendor accuracy claim is not a general result. Original recordings were not independently rechecked; no live SAP or vendor experiment claimed."
 search_intent: "diagnose retrieval failures before upgrading enterprise language models"
-last_modified_at: 2026-11-17
+last_modified_at: 2026-12-17
 hide_global_cta: true
 tags: [ai, video-learning, architecture, sap, evaluation]
 career_impact: mapped
@@ -45,11 +45,21 @@ semantic_links:
 ---
 # Fix Retrieval Before Buying a Smarter Model
 
-**Problem and context:** In an enterprise RAG assistant, the model can only work with evidence that survives ingestion, search and version filtering. Missing or stale evidence often matters more than model size.
+**Check which evidence reached the model before you replace it.** If the current record never made it into the answer, a different model is still being asked to work with the wrong material.
 
-An AI agent answers a question about a supplier contract. It produces a reasonable answer, but quotes conditions from **last year's version**. A larger model may make the answer sound better without finding the right document.
+Say a colleague wants to cancel a service. The assistant says they need to give thirty days' notice, and it quotes a contract. The answer looks solid. Then the colleague opens the signed renewal and finds a clause that says sixty days. Both documents are real, and both numbers appear in the file. The question is which clause applies to the proposed cancellation date.
 
-In [Better Search Took This AI Agent From 36% to 98% Accuracy](https://www.youtube.com/watch?v=3Ad73Onx3Aw), Aamir Shakir (Mixedbread) argues that retrieval is often the bottleneck. He attributes a reported customer improvement to a change in its retrieval stack. This is a **speaker-reported vendor/customer result**, not a benchmark you should expect on SAP content.
+I would first search by contract number and check the effective dates. Then I would look at the actual passage the assistant received. If it only saw the old clause, look for the point where the renewal dropped out. It may never have been indexed, or an older version may have ranked above it. If the assistant had both clauses and still chose thirty days, give it the verified renewal and the relevant date and ask again. Now you can see whether the main problem is finding the evidence or applying it. If the renewal is restricted, a better search match is not a reason to show it. The assistant can say that it could not verify the applicable clause from the records it was allowed to use.
+
+Start with the smallest test you can repeat: one question, two versions, and a clearly agreed answer. Once the right evidence reaches the answer step, it makes sense to compare models. Until then, change the part of the system that lost the clause.
+
+---
+
+**After listening**
+
+**Review context.** Start with a question whose applicable source and effective date are known. Run the same model with the quoted source supplied directly and with normal retrieval, so you can separate search errors from interpretation errors.
+
+In [Better Search Took This AI Agent From 36% to 98% Accuracy](https://www.youtube.com/watch?v=3Ad73Onx3Aw), Aamir Shakir (Mixedbread) attributes a reported customer improvement to retrieval changes. The figure comes from the speaker. It does not tell us how a different corpus or SAP setup will perform.
 
 ## A retrieval pipeline loses information at each boundary
 
@@ -79,7 +89,7 @@ The hard part is **retrieval routing** and evidence preservation. Use a structur
 
 ## The SAP master-data example
 
-**Synthetic scenario:** The target system has a blank delivery-related field. Your knowledge assistant retrieves a guide saying the field must be filled for certain sales scenarios. That guide is *not* proof of the field's value, nor of which master-data change request updated it.
+**SAP practice case:** The target system has a blank delivery-related field. Your knowledge assistant retrieves a guide saying the field must be filled for certain sales scenarios. That guide is *not* proof of the field's value, nor of which master-data change request updated it.
 
 Separate three sources: policy ("when required"), observation ("what the system currently contains") and history ("what changed and when"). The answer should name each source and say what remains unverified.
 
@@ -105,12 +115,16 @@ Build a **30-question golden set**: ten exact identifiers, ten semantic question
 
 Test three candidates on the same corpus: lexical search, ordinary hybrid RAG, and layout-/multimodal-aware retrieval. Track **Hit@3**, evidence span correctness, answer correctness, stale version errors, median latency and total cost per correct answer. Review the actual citations manually for a subset. Next, check that each cited result points to the correct document version before comparing the answers.
 
+Run a small diagnostic before the larger experiment: keep the question fixed and give the model the verified renewal clause directly. Compare that answer with normal retrieval. Record whether the clause was missing, present but misread, or present and correctly applied. This tells you which change to try next.
+
 The key diagnostic is not "which model scored highest?" Ask: "Was the evidence absent from the retrieved set, or did the model misread available evidence?" Those are different root causes and require different fixes.
 
 **Architect challenge:** A supplier of retrieval software promises a 98% accuracy score. Which five questions would you ask before recommending it to a customer?
 
 Related: [Data and RAG](/labs/ai-ready/data-rag/) · [Retrieval Benchmark](/labs/ai-ready/practice/retrieval-benchmark/) · [Speaker transcript](https://ainotes.us/summary/better-search-took-this-ai-agent-from-36-to-98-accuracy-aamir-shakir-mixedbread).
 
+**Remember:** Find it, then read it. Test those two jobs separately.
+
 **Source boundary:** The headline improvement and retrieval architecture are speaker claims; all SAP examples and test targets are illustrative.
 
-*Agent-reviewed educational interpretation; all SAP scenarios are synthetic. Speaker reports are not independent findings.*
+*Agent-reviewed educational interpretation; SAP cases are for practice. Speaker reports are not independent findings.*

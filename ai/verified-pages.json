@@ -5,7 +5,7 @@
   "canonical_url": "https://dkharlanau.github.io/ai/verified-pages.json",
   "description": "Machine-readable inventory of all reviewed and verified indexable pages across the public site. Intended for AI agents and search crawlers that need to know which pages are trustworthy and retrieval-ready.",
   "source": "scripts/generate_atlas_artifacts.py",
-  "count": 499,
+  "count": 500,
   "collections": [
     "_blog",
     "_glossary",
@@ -9572,7 +9572,7 @@
       "status": "reviewed",
       "verified": true,
       "last_reviewed": "2026-12-12",
-      "last_modified_at": "2026-12-12",
+      "last_modified_at": "2026-12-17",
       "author": "Dzmitryi Kharlanau",
       "tags": [
         "ai",
@@ -9591,7 +9591,7 @@
       "status": "reviewed",
       "verified": true,
       "last_reviewed": "2026-12-12",
-      "last_modified_at": "2026-11-11",
+      "last_modified_at": "2026-12-17",
       "author": "Dzmitryi Kharlanau",
       "tags": [
         "ai",
@@ -9604,7 +9604,7 @@
     {
       "url": "https://dkharlanau.github.io/labs/ai-ready/video-lessons/agent-harness-rebuild/",
       "title": "Before You Add Another AI Agent",
-      "description": "A spoken introduction to choosing a workflow, one bounded AI agent or several specialists, with a clear test for when to add complexity.",
+      "description": "Choose between a workflow and an AI agent. Build and test a read-only warehouse packing check in Python, without an API key.",
       "type": "labs",
       "section": "ai-ready",
       "status": "reviewed",
@@ -9631,7 +9631,7 @@
       "status": "reviewed",
       "verified": true,
       "last_reviewed": "2026-12-12",
-      "last_modified_at": "2026-12-12",
+      "last_modified_at": "2026-12-17",
       "author": "Dzmitryi Kharlanau",
       "tags": [
         "ai",
@@ -9652,7 +9652,7 @@
       "status": "reviewed",
       "verified": true,
       "last_reviewed": "2026-12-12",
-      "last_modified_at": "2026-12-12",
+      "last_modified_at": "2026-12-17",
       "author": "Dzmitryi Kharlanau",
       "tags": [
         "ai",
@@ -9671,7 +9671,7 @@
       "status": "reviewed",
       "verified": true,
       "last_reviewed": "2026-12-12",
-      "last_modified_at": "2026-11-11",
+      "last_modified_at": "2026-12-17",
       "author": "Dzmitryi Kharlanau",
       "tags": [
         "ai",
@@ -9751,7 +9751,7 @@
       "status": "reviewed",
       "verified": true,
       "last_reviewed": "2026-12-12",
-      "last_modified_at": "2026-12-12",
+      "last_modified_at": "2026-12-17",
       "author": "Dzmitryi Kharlanau",
       "tags": [
         "ai",
@@ -9793,7 +9793,7 @@
       "status": "reviewed",
       "verified": true,
       "last_reviewed": "2026-12-12",
-      "last_modified_at": "2026-11-11",
+      "last_modified_at": "2026-12-17",
       "author": "Dzmitryi Kharlanau",
       "tags": [
         "ai",
@@ -9815,7 +9815,7 @@
       "status": "reviewed",
       "verified": true,
       "last_reviewed": "2026-12-12",
-      "last_modified_at": "2026-11-11",
+      "last_modified_at": "2026-12-17",
       "author": "Dzmitryi Kharlanau",
       "tags": [
         "ai",
@@ -9834,7 +9834,7 @@
       "status": "reviewed",
       "verified": true,
       "last_reviewed": "2026-12-12",
-      "last_modified_at": "2026-11-17",
+      "last_modified_at": "2026-12-17",
       "author": "Dzmitryi Kharlanau",
       "tags": [
         "ai",
@@ -9855,7 +9855,7 @@
       "status": "reviewed",
       "verified": true,
       "last_reviewed": "2026-12-12",
-      "last_modified_at": "2026-12-12",
+      "last_modified_at": "2026-12-17",
       "author": "Dzmitryi Kharlanau",
       "tags": [
         "ai",
@@ -9893,7 +9893,7 @@
       "status": "reviewed",
       "verified": true,
       "last_reviewed": "2026-12-12",
-      "last_modified_at": "2026-11-11",
+      "last_modified_at": "2026-12-17",
       "author": "Dzmitryi Kharlanau",
       "tags": [
         "ai",
@@ -9912,7 +9912,7 @@
       "status": "reviewed",
       "verified": true,
       "last_reviewed": "2026-12-12",
-      "last_modified_at": "2026-11-11",
+      "last_modified_at": "2026-12-17",
       "author": "Dzmitryi Kharlanau",
       "tags": [
         "ai",
@@ -9931,7 +9931,7 @@
       "status": "reviewed",
       "verified": true,
       "last_reviewed": "2026-12-12",
-      "last_modified_at": "2026-11-11",
+      "last_modified_at": "2026-12-17",
       "author": "Dzmitryi Kharlanau",
       "tags": [
         "ai",
@@ -9954,7 +9954,7 @@
       "status": "reviewed",
       "verified": true,
       "last_reviewed": "2026-12-12",
-      "last_modified_at": "2026-12-12",
+      "last_modified_at": "2026-12-17",
       "author": "Dzmitryi Kharlanau",
       "tags": [
         "ai",
@@ -9973,7 +9973,7 @@
       "status": "reviewed",
       "verified": true,
       "last_reviewed": "2026-12-12",
-      "last_modified_at": "2026-11-11",
+      "last_modified_at": "2026-12-17",
       "author": "Dzmitryi Kharlanau",
       "tags": [
         "ai",
@@ -9992,7 +9992,7 @@
       "status": "reviewed",
       "verified": true,
       "last_reviewed": "2026-12-12",
-      "last_modified_at": "2026-11-17",
+      "last_modified_at": "2026-12-17",
       "author": "Dzmitryi Kharlanau",
       "tags": [
         "ai",
@@ -10032,7 +10032,7 @@
       "status": "reviewed",
       "verified": true,
       "last_reviewed": "2026-12-12",
-      "last_modified_at": "2026-11-11",
+      "last_modified_at": "2026-12-17",
       "author": "Dzmitryi Kharlanau",
       "tags": [
         "ai",
@@ -10051,7 +10051,7 @@
       "status": "reviewed",
       "verified": true,
       "last_reviewed": "2026-12-12",
-      "last_modified_at": "2026-12-12",
+      "last_modified_at": "2026-12-17",
       "author": "Dzmitryi Kharlanau",
       "tags": [
         "ai",
@@ -10093,7 +10093,7 @@
       "status": "reviewed",
       "verified": true,
       "last_reviewed": "2026-12-12",
-      "last_modified_at": "2026-11-11",
+      "last_modified_at": "2026-12-17",
       "author": "Dzmitryi Kharlanau",
       "tags": [
         "ai",
@@ -10896,19 +10896,37 @@
     {
       "url": "https://dkharlanau.github.io/labs/from-electronics-to-product/",
       "title": "From Electronics to Product",
-      "description": "A practical design lab for building useful physical devices with Arduino, ESP32, sensors, kinetic interfaces, 3D-printed enclosures and local AI.",
+      "description": "A course for architects, analysts and consultants: learn electronics, firmware, industrial design and connected product engineering through practical exercises.",
       "type": "labs",
       "section": "from-electronics-to-product",
       "status": "reviewed",
       "verified": true,
       "last_reviewed": "2026-12-16",
-      "last_modified_at": "2026-12-16",
+      "last_modified_at": "2026-12-17",
       "author": "Dzmitryi Kharlanau",
       "tags": [
         "electronics",
         "embedded-systems",
         "industrial-design",
         "edge-ai",
+        "product-engineering"
+      ]
+    },
+    {
+      "url": "https://dkharlanau.github.io/labs/from-electronics-to-product/what-the-circuit-is-doing/",
+      "title": "What the Circuit Is Doing",
+      "description": "Build a one-LED circuit with an Arduino UNO R3, learn what the resistor does, and trace the current before adding a sensor.",
+      "type": "labs",
+      "section": "from-electronics-to-product",
+      "status": "reviewed",
+      "verified": true,
+      "last_reviewed": "2026-12-17",
+      "last_modified_at": "2026-12-17",
+      "author": "Dzmitryi Kharlanau",
+      "tags": [
+        "electronics",
+        "embedded-systems",
+        "industrial-design",
         "product-engineering"
       ]
     },

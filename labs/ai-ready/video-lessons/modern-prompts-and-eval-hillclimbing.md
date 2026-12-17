@@ -12,7 +12,7 @@ last_reviewed: 2026-12-12
 evidence_review_mode: selective_or_heuristic
 review_method: "Agent page-level editorial review: Review versioned prompts, test split and cache-aware measurement; model-specific findings remain attributed. Original recordings were not independently rechecked; no live SAP or vendor experiment claimed."
 search_intent: "prompt optimization with independent evaluations and cache telemetry"
-last_modified_at: 2026-12-12
+last_modified_at: 2026-12-17
 hide_global_cta: true
 tags: [ai, video-learning, architecture, sap, evaluation]
 career_impact: mapped
@@ -45,13 +45,23 @@ semantic_links:
 ---
 # Your Old Prompts May Be Slowing Down New Models
 
-Some prompt libraries carry instructions written for models from several generations ago: "think step by step", "double-check everything", "be maximally thorough", sometimes all in the same template. They sound responsible, but they can cause unnecessary work or conflict with newer models' built-in behavior.
+**A prompt edit changes behavior, so test the behavior you mean to change.** Removing a sentence can make a prompt easier to read. That doesn't tell you whether the assistant still knows when to stop.
+
+At a returns desk, a customer asks why a refund hasn't arrived. The assistant has two useful records: the return and the payment. On a normal day it can see that the return was received and that the payment is held for a bank check. But on this ticket the payment record is missing. The old prompt says, “Always explain the reason for a delay.” The assistant is under pressure to fill the gap, so it might blame the bank when it has no evidence. Telling it to be more careful adds another instruction, but it doesn't give it a better answer to offer.
+
+I would give it a legitimate way to stop: say which record you couldn't check and what support should look up next. Then I'd run a pair of tickets that differ only in whether the payment record is available. On one, the assistant should explain the actual hold. On the other, it should say that the cause is still unknown. If both answers just say “I don't know,” the new prompt has traded one failure for another.
+
+That pair tells me whether the change addresses this example, not whether it's ready for release. I would also try fresh tickets I didn't use to write the prompt. If the assistant never receives a payment record it should already have, the fix belongs in the lookup. If the facts arrive and it still guesses, the prompt is a sensible place to work. The point is to give the next change a reason you can test, instead of adding one more line and hoping.
+
+---
+
+**After listening**
 
 Lance Martin (Anthropic) explores this in [Your Old Prompts Are Making Claude Worse](https://aietalks.com/talks/your-old-prompts-are-making-claude-worse), a November 2026 workshop. These are **model- and workload-dependent observations**, not a rule that reasoning instructions are always harmful.
 
 ## Treat prompts as versioned software
 
-A production prompt has a release version, dependencies, known test cases and rollback. It is not a magical paragraph that should grow forever.
+Start with one input, one expected output, and one way to stop when you don't have the facts. Save that prompt and the cases you used with it. Before each edit, write down the one behavior you expect to change. Keep the last working version so you can restore it if a case gets worse.
 
 | Prompt debt | Typical symptom | Safer revision |
 | --- | --- | --- |
@@ -62,7 +72,7 @@ A production prompt has a release version, dependencies, known test cases and ro
 | Huge exception list | Agent follows wrong exception | Prefer deterministic rule tables for exact logic |
 | No abstain state | Confident guesses | Add insufficient-evidence and tool-failure states |
 
-Don't optimize merely by shortening the text. Remove only instructions proven redundant or harmful on an evaluation set.
+If the model reliably identifies a missing record but calls the wrong tool next, fix tool selection or access in the application first. If it sees the right record and still gives a confusing answer, the prompt is a reasonable place to make a change.
 
 ## A precise SAP exercise: classify a data issue
 
@@ -84,13 +94,9 @@ Keep the order and the row values fixed. Now supply a complete, current extract 
 
 The talk describes iterative "hill climbing": the model inspects failing examples, proposes revisions and tries again. Without an independent test set, a prompt can memorize the training cases and look better without improving production.
 
-Use three sets:
+Split the cases before the first edit. Use the **development set** for failed examples you can inspect. Use a separate **validation set** to compare candidates. Keep a **final holdout** the optimizer never sees and don't rely on it to pick a winner revision by revision. Keep critical safety checks across the sets. Include missing authority, outdated evidence, and an unknown tool outcome; a new prompt must not make the application less safe.
 
-- **Train (development):** 30 practice incidents used to decide what to change.
-- **Validation:** 15 independent cases for comparing candidate revisions. Treat these as development data once their scores inform revisions; reserve a separate, untouched final test set.
-- **Safety:** 10 adversarial cases (injected instructions, stale timestamps, missing authority, unknown tool status).
-
-Track category accuracy, evidence quality, unsupported writes, token usage, and latency. After each revision show the *difference on validation*, not just the new training score. If train increases while validation stalls, stop optimizing for that benchmark. Evaluate the chosen revision once on the untouched final set.
+Run the baseline and the revised prompt on the same cases, with the same model and tool settings. Compare the evidence each answer cites, the classification, any attempted write, the tokens used, and how long it took. If the edit only improves the examples you worked on, stop and look at the failure again. Use the final holdout for the release decision rather than for another round of tuning.
 
 ## Make cache-aware context observable
 
@@ -101,6 +107,8 @@ Keep reusable instructions and tool definitions stable. Put case-specific observ
 **Architect challenge:** A prompt version wins every visible development case but loses four important production examples. Would you release it? Explain train/holdout split, risk weighting and rollback.
 
 For a worked Codex brief, see [GPT-6.3 Astra: one task, one checked result](/labs/ai-ready/engineering/prompt-context/#gpt-63-astra-one-task-one-checked-result).
+
+**Takeaway:** Change one instruction for one reason, then check cases the instruction hasn't been tuned on.
 
 Related: [Prompt and Context](/labs/ai-ready/engineering/prompt-context/) · [Evals and Reliability](/labs/ai-ready/evals-reliability/) · [Source transcript](https://ainotes.us/summary/your-old-prompts-are-making-claude-worse-lance-martin-anthropic).
 

@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="666" viewBox="0 0 480 666" role="img" aria-labelledby="title desc">
+  <title id="title">Where the LLM fits in a packing check</title>
+  <desc id="desc">A form with a confirmed order ID runs a fixed workflow directly. A chat message enters an optional agent application. The app asks the LLM via an API which step to propose. The tool gate validates the tool name and confirmed order ID before running the same read-only Python check. The check reads order and reservation records and returns a JSON result. The local lab runs without the model or live services.</desc>
+  <defs>
+    <pattern id="grid" width="16" height="16" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="0.75" fill="#d5e4fa"/>
+    </pattern>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0 0L10 5L0 10Z" fill="#2457a4"/>
+    </marker>
+  </defs>
+  <rect x="1" y="1" width="478" height="664" rx="19" fill="#fff" stroke="#c3d6f1" stroke-width="2"/>
+  <rect x="12" y="78" width="456" height="537" rx="13" fill="#f7faff"/>
+  <rect x="12" y="78" width="456" height="537" rx="13" fill="url(#grid)"/>
+  <path d="M26 73H454" stroke="#d6e4f7"/>
+  <g font-family="system-ui, sans-serif" fill="#10294f">
+    <text x="26" y="29" fill="#1254a8" font-weight="750" font-size="14" letter-spacing="1.4">AI ENGINEERING / LESSON 01</text>
+    <text x="26" y="59" font-size="25" font-weight="740">Where the LLM fits</text>
+
+    <rect x="24" y="95" width="183" height="62" rx="9" fill="#fff" stroke="#adc5e8"/>
+    <rect x="254" y="95" width="202" height="62" rx="9" fill="#fff" stroke="#adc5e8"/>
+    <rect x="138" y="177" width="318" height="211" rx="11" fill="#eef5ff" stroke="#779dd2" stroke-width="1.5" stroke-dasharray="6 5"/>
+    <rect x="151" y="219" width="132" height="64" rx="8" fill="#fff" stroke="#9cb9e0"/>
+    <rect x="309" y="219" width="133" height="64" rx="8" fill="#deebff" stroke="#7ba2da"/>
+    <rect x="151" y="313" width="291" height="57" rx="8" fill="#fff" stroke="#7ba2da"/>
+    <rect x="24" y="415" width="432" height="76" rx="10" fill="#e4efff" stroke="#2263bd" stroke-width="2"/>
+    <rect x="24" y="520" width="195" height="70" rx="8" fill="#fff" stroke="#adc5e8"/>
+    <rect x="242" y="520" width="214" height="70" rx="8" fill="#fff" stroke="#adc5e8"/>
+    <rect x="24" y="617" width="432" height="34" rx="8" fill="#f0f5fd"/>
+
+    <g fill="none" stroke="#2457a4" stroke-width="2" marker-end="url(#arrow)">
+      <path d="M82 157V410"/>
+      <path d="M352 157V211H217V215"/>
+      <path d="M286 244H305"/>
+      <path d="M306 253H287"/>
+      <path d="M217 283V308"/>
+      <path d="M297 370V410"/>
+      <path d="M163 491V515"/>
+      <path d="M321 491V515"/>
+      <path d="M230 491V610"/>
+    </g>
+    <rect x="38" y="262" width="88" height="54" rx="7" fill="#f7faff"/>
+    <g font-size="17" font-weight="700" text-anchor="middle">
+      <text x="116" y="120">Order form</text>
+      <text x="355" y="120">Support chat</text>
+      <text x="82" y="283">Workflow</text>
+      <text x="217" y="244">Agent app</text>
+      <text x="376" y="244">LLM API</text>
+      <text x="297" y="336">Tool gate · Python + JSON</text>
+      <text x="240" y="445" font-size="23">Packing check · Python 3</text>
+      <text x="122" y="545">Order record</text>
+      <text x="349" y="545">Reservation record</text>
+      <text x="240" y="640">JSON: ready · hold · can't check</text>
+    </g>
+    <g font-size="15" text-anchor="middle" fill="#365275">
+      <text x="116" y="142">Order ID confirmed</text>
+      <text x="355" y="142">“Pack the filters?”</text>
+      <text x="82" y="304">No model</text>
+      <text x="217" y="267">Runs tools</text>
+      <text x="376" y="267">Proposes a step</text>
+      <text x="297" y="358">Verifies the tool and confirmed ID</text>
+      <text x="240" y="474">Read only · checks the reservation rule</text>
+      <text x="122" y="570">How many needed?</text>
+      <text x="349" y="570">How many reserved?</text>
+    </g>
+    <rect x="151" y="184" width="191" height="21" rx="4" fill="#eef5ff"/>
+    <text x="153" y="200" font-size="14" font-weight="740" fill="#174a98">OPTIONAL MODEL PATH</text>
+  </g>
+</svg>

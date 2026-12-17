@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 160" width="400" height="160">
+<defs><pattern id="grid" width="12" height="12" patternUnits="userSpaceOnUse"><path d="M12 0H0v12" fill="none" stroke="#e6eaf0" stroke-width="1"/></pattern></defs>
+<rect width="400" height="160" fill="#f7f8fa"/><rect x="12" y="12" width="376" height="120" fill="url(#grid)"/>
+<g fill="none" stroke="#374151" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m40 78 76-30 70 23-78 32zm0 0v15l68 24 78-32V71m-78 32v14m-65-62 72-31 70 23-77 31zm0 0v8l65 22 77-31v-7m-77 31v8"/><path d="M116 25v23m-8 37v18m71-50v18m17-7h38m-39 24h36" class="dim"/><circle cx="159" cy="79" r="6" class="blue"/><path d="M238 87l53-22 68 21-52 24zm0 0v8l69 23 52-22V86m-52 24v8" class="blue"/><path d="m259 87 33-14 45 14-31 14zm19 1 14-6 19 6-15 6z"/></g>
+<style>.blue{stroke:#1254f5;stroke-width:2.4}.dim{stroke:#7b8595;stroke-dasharray:4 5}</style>
+<path d="M13 132h374" stroke="#d6dce5"/>
+<g fill="#394456" font-family="system-ui,sans-serif" font-size="14" font-weight="600" text-anchor="middle"><text x="72" y="151">Shell</text><text x="200" y="151">Pivot</text><text x="328" y="151">Tray</text></g>
+</svg>

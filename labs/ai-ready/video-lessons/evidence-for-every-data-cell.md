@@ -12,7 +12,7 @@ last_reviewed: 2026-12-12
 evidence_review_mode: selective_or_heuristic
 review_method: "Agent page-level editorial review: Review distinction between detection, recommendation and execution and synthetic review ledger; reported productivity is not a general result. Original recordings were not independently rechecked; no live SAP or vendor experiment claimed."
 search_intent: "audit evidence for individual SAP master data changes"
-last_modified_at: 2026-12-12
+last_modified_at: 2026-12-17
 hide_global_cta: true
 tags: [ai, video-learning, architecture, sap, evaluation]
 career_impact: mapped
@@ -45,13 +45,21 @@ semantic_links:
 ---
 # One Changed Cell, One Defensible Decision
 
-**Problem and context:** In bulk master-data migration, a detected difference is not an approved correction. A reviewer needs the authoritative source, a versioned business rule and the owner of each proposed value.
+**Make each proposed data change easy to check on its own.** A difference tells you where to look. Before changing a value, you still need to know that both records describe the same thing and that the rule applies to the record in front of you.
 
-A bulk spreadsheet contains 15,000 records. Some cells are wrong, some are blank, and some are legitimately different between systems. A tool can find differences in seconds. **Deciding which differences should be changed** is a different job.
+Take one row in a spreadsheet for a customer migration. The delivery rule is blank in the new system. The old system shows a value of A. Filling in the blank looks like the obvious fix until you check the sales area. The source row may be for another part of the business, where a different delivery rule is allowed. Copying a real value from the wrong row won't make the new record more accurate.
 
-In [How Agents Cut Hour-Long Data Checks to 5 Minutes](https://aietalks.com/talks/how-agents-cut-hour-long-data-checks-to-5-minutes), Amol Kapoor and Clifford Ressel (Nori Agentic) describe an AI-assisted review process for complex financial master data: collect evidence, explain each proposed cell change and ask an accountable owner to accept or reject it. The reported time reduction is their case study, not a generic productivity forecast.
+I would begin with a read-only comparison and a review sheet. For this row, show the two record references, the current and proposed values, the rule that supports the change, and who can approve it. If the sales area cannot be matched, the row should stay open for review and stay out of the upload. Keeping it visible matters as much as leaving it alone: someone still needs to resolve it.
 
-This pattern transfers well to SAP data migration without copying private finance use cases.
+There is one last check just before applying an approved change. The target should still hold the value the reviewer saw. If another person entered B after the review, the loader should report a conflict and keep B. Try that on three rows before preparing a large batch. What I want from the design is simple: a reviewer can explain why each change belongs in the upload, and an approved change cannot quietly erase newer work.
+
+---
+
+**After listening**
+
+**Problem and context.** A blank target cell can look like a request to copy the source value. First confirm the record and organizational context match. If you cannot prove the match, keep the item in review rather than proposing a correction.
+
+In [How Agents Cut Hour-Long Data Checks to 5 Minutes](https://aietalks.com/talks/how-agents-cut-hour-long-data-checks-to-5-minutes), Amol Kapoor and Clifford Ressel (Nori Agentic) describe an AI-assisted review process for financial master data. Their reported time reduction is a case study, not a generic productivity forecast.
 
 ## Distinguish three data operations
 
@@ -81,7 +89,7 @@ Many migration utilities combine the first and third steps and skip the second. 
 }
 ~~~
 
-This is a **synthetic review contract**, not a SAP API. Preserve enough identity to find the field while minimizing private data in logs.
+This is a **practice review contract**, not a SAP API. Preserve enough identity to find the field while minimizing private data in logs.
 
 The key is an **explainable recommendation**: "Target is blank, source is A, rule v2 permits the value for this segment; source extraction was observed at time T." Avoid "AI says A is correct." If business exceptions exist, they should be represented as separate rules or review states.
 
@@ -106,7 +114,7 @@ Do not use the LLM to decide exact equality, file format, mapping precedence or 
 
 ## Build a practical review workbook
 
-Create a synthetic extract with 100 records, five fields, an authoritative source column and an exception rule table. Produce two outputs:
+Create a practice extract with 100 records, five fields, an authoritative source column and an exception rule table. Produce two outputs:
 
 1. **Review ledger:** record, field, old, proposed, reason, evidence, risk, owner and decision.
 2. **Upload template:** exact approved target format, built **only from approved updates**.
@@ -115,10 +123,14 @@ Highlight changed cells for the reviewer, but don't encode change meaning only w
 
 Run three checks before calling the process complete: source/target identity matching, exact upload template structure and downstream verification after controlled execution.
 
+Before increasing volume, check your three cases against both exports. The unsupported row must remain visible in the review ledger and absent from the upload. Then rerun after changing the target value between approval and apply: the validated upload must preserve the new value rather than silently overriding it.
+
 **Architect question:** Can the AI recommend changing 15,000 cells if only 500 have source-backed evidence? How would you make the remaining 14,500 visible and safe?
 
 Related: [Data Quality Atlas](/atlas/data-quality/) · [Reusable Data Procedures](/reusable-data-procedures/) · [Talk transcript](https://ainotes.us/summary/how-agents-cut-hour-long-data-checks-to-5-minutes-amol-kapoor-clifford-ressel).
 
-**Source boundary:** Nori Agentic's production description and time savings are speaker-reported. The SAP workbook design is synthetic.
+**Remember:** A difference opens a case. Evidence makes a proposal. Approval lets it move.
 
-*Agent-reviewed educational interpretation; all SAP scenarios are synthetic. Speaker reports are not independent findings.*
+**Source boundary:** Nori Agentic's production description and time savings are speaker-reported. The SAP workbook is a practice design.
+
+*Agent-reviewed educational interpretation; SAP cases are for practice. Speaker reports are not independent findings.*

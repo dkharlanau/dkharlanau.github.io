@@ -7,11 +7,11 @@
   "summary": {
     "skills": 43,
     "tracks": 6,
-    "lab_pages": 403,
-    "mapped": 212,
+    "lab_pages": 404,
+    "mapped": 213,
     "excluded": 4,
     "needs_decision": 187,
-    "decision_coverage_percent": 53.6
+    "decision_coverage_percent": 53.7
   },
   "track_stats": {
     "sales": {
@@ -7497,6 +7497,17 @@
       "skills": [
         "ai-evaluation",
         "delivery-lifecycle",
+        "delivery-testing"
+      ],
+      "reason": ""
+    },
+    {
+      "source_file": "labs/from-electronics-to-product/what-the-circuit-is-doing.md",
+      "route": "/labs/from-electronics-to-product/what-the-circuit-is-doing/",
+      "title": "What the Circuit Is Doing",
+      "state": "mapped",
+      "career_impact": "mapped",
+      "skills": [
         "delivery-testing"
       ],
       "reason": ""

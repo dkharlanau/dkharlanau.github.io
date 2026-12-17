@@ -12,7 +12,7 @@ last_reviewed: 2026-12-12
 evidence_review_mode: selective_or_heuristic
 review_method: "Agent page-level editorial review: Review inference workload assumptions, overload and fairness; no hardware performance claim. Original recordings were not independently rechecked; no live SAP or vendor experiment claimed."
 search_intent: "LLM inference admission control goodput and enterprise workload priorities"
-last_modified_at: 2026-11-11
+last_modified_at: 2026-12-17
 hide_global_cta: true
 tags: [ai, inference, admission-control, kv-cache, latency, cost, gpu, sap, video-learning]
 career_impact: mapped
@@ -45,15 +45,21 @@ semantic_links:
 ---
 # Your Self-Hosted LLM Must Learn to Say No
 
-*Why letting every agent request through can destroy the performance of the tasks that matter.*
+**Protect the work that must finish, not the number of requests you accept.** A service can accept every request and still let the people who need it most down. The useful test is whether they get their result while they can still use it.
+
+Think of three teams sharing one printer. Two teams need thick training packs by tomorrow, while someone from shipping needs a customs form in five minutes. The printer isn't broken. It may print every page perfectly. But if those training packs fill the queue first, the truck may have to wait.
+
+The same thing can happen on a server that runs language models. A background job sends in many requests, and a short support investigation gets stuck behind them. I'd start by limiting how much work runs at once and how long a request can wait. Then I'd decide which kinds of work are allowed to go first. That decision belongs in a policy the application controls. A request shouldn't jump the queue just because it contains the word “urgent.”
+
+To check the design, I'd take one busy stretch of arrivals and replay it with and without the priority rule. I'd count how many tasks finished before their deadlines. I'd also include the requests that waited too long or never ran. It matters if support gets faster, but it also matters if nobody's background work ever finishes.
+
+The first sign of a good policy isn't a shorter queue on a dashboard. It's that the right people get what they need in time, without making everyone else wait indefinitely.
+
+---
+
+**After listening**
 
 **Source:** [Harshul Jain (Audible) and Parv Khatri (SAP), "Your Self-Hosted LLM Needs to Say No"](https://www.youtube.com/watch?v=ntVpbyDTYaQ), AI Engineer, 9 November 2026 (52 min). [Searchable transcript](https://ainotes.us/summary/your-self-hosted-llm-needs-to-say-no-harshul-jain-parv-khatri-audible-sap) · [Talk overview](https://aietalks.com/talks/your-self-hosted-llm-needs-to-say-no).
-
-One user asks an AI coding assistant to fix a test. The assistant launches many model calls: read a file, interpret an error, plan a change, inspect logs, repeat. Other agents do the same. Within seconds, a self-hosted inference server can have far more work than its GPU capacity can serve.
-
-A simple API gateway might see many perfectly valid requests. The GPU sees a growing backlog, rising memory pressure, and tasks missing deadlines.
-
-The speakers' main proposal is **admission control at the inference boundary**: decide to **admit, defer or reject** a request before it consumes expensive serving capacity. This is not a safety refusal based on the words in a prompt. It is **capacity and workload management**.
 
 ## Why request counts are misleading
 
@@ -79,7 +85,7 @@ This explains why **request rate** alone is a weak capacity signal. A workload-a
 | **Defer** | Ask the caller to try later or wait in a bounded queue | The task is valid but not urgent; capacity may return | A delayed task misses a business deadline |
 | **Reject** | Decline now without allocating GPU memory | A request cannot be served acceptably under current constraints | Over-rejection hurts availability and customer experience |
 
-A queue is not free. It stores waiting work and hides the fact that requests cannot complete soon enough. A well-operated system needs a queue limit, a timeout and a caller contract that distinguishes **retryable overload** from permanent rejection.
+A queue can hide missed deadlines. Limit its size and how long a task can wait. Tell the caller which refusals are temporary, and bound retries so they don’t add another burst. If a late result is useless, say so rather than keeping the caller waiting.
 
 The talk discusses HTTP responses as practical signals. Do not assume a single status code, retry header or provider extension has universal semantics across all LLM frameworks.
 
@@ -171,6 +177,8 @@ Open risk: Long generation may exceed its estimated memory budget.
 *“I would not solve inference overload by simply increasing rate limits or adding GPUs. First, I would characterize the workload: prompt length, output tokens, concurrent sessions, deadlines and tenant priority. Then I would compare bounded queues, workload-aware admission, and extra capacity against the same trace. For urgent SAP investigations, I would protect a measured latency objective without starving routine workloads. I would also define how clients handle deferral or rejection. Only after these results would I decide whether self-hosting and additional GPU spend are justified.”*
 
 **A harder question:** What if rejecting 20% of requests improves P95 model latency but causes 10% of business incidents to miss their resolution SLA? Which metric should decide the architecture?
+
+**Takeaway:** Count late, deferred and declined tasks too. A fast model response only helps if the whole task finishes in time.
 
 **Related:** [Agent Architecture](/labs/ai-ready/agent-architecture/) · [Token Economics](/labs/ai-ready/build-operate/#token-economics) · [Evals and Reliability](/labs/ai-ready/evals-reliability/) · [AI On-Call for SAP AMS](/labs/ai-ready/video-lessons/ai-oncall-sap-ams/).
 

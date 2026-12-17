@@ -12,7 +12,7 @@ last_reviewed: 2026-12-12
 evidence_review_mode: selective_or_heuristic
 review_method: "Agent page-level editorial review: Review dependency closure, isolation, mock-data test and egress controls; reported investigations remain speaker-attributed. Original recordings were not independently rechecked; no live SAP or vendor experiment claimed."
 search_intent: "assess AI agent skills as software supply chain dependencies"
-last_modified_at: 2026-11-11
+last_modified_at: 2026-12-17
 hide_global_cta: true
 tags: [ai, skills, supply-chain, security, prompt-injection, sandbox, video-learning]
 career_impact: mapped
@@ -45,11 +45,21 @@ semantic_links:
 ---
 # A Skill File Is Not a Security Review
 
+**Review what a skill can run, not just what its instructions say.** A skill can be a short file that explains a task. It can also point to other programs. Those programs may have access to things the person reading the file never thought about.
+
+Say a colleague shares a skill that compares two product lists. The instructions describe a simple job: read two spreadsheets and write a report. When you look at how it does that, you find that it downloads a helper program. That changes the question. Now you need to know which version of the helper you would run, what it can reach, and whether it can change the next time you use the skill.
+
+For a first check, I'd give it two small sample files and nowhere else to look. I'd leave out credentials and keep the test offline. If a download is required before it can compare two local spreadsheets, I'd stop and find out why. The test might show a missing dependency rather than a security problem, but I'd want to identify that dependency before making an exception.
+
+Then I'd compare the observed reads and writes with the job we agreed on. I expect it to read the sample files and create one report. If it also writes somewhere unexpected, that doesn't tell me why, but it does give me a reason to pause.
+
+The decision isn't whether the skill sounds useful. It's whether I can account for what I'm about to let it do. I would keep that decision tied to the version I reviewed.
+
+---
+
+**After listening**
+
 **Source:** Roey Ben Chaim (Zenity / MATS Fellowship), *“You Can't Tell What an Agent Skill Will Do by Reading It”*, AI Engineer, 10 November 2026 (14 min). [Detailed talk notes and chapters](https://www.qabash.com/bash-tv/74559) · [AI Engineer channel](https://www.youtube.com/@aiDotEngineer).
-
-A Markdown file looks harmless. It tells your assistant to run a diagnostics script, install a package or read another instruction file. That second step can fetch another script, which launches another process. A careful reader of the **original** `SKILL.md` may never see the code that actually ran.
-
-This is the video's central warning: **a skill is a supply-chain entry point, not simply a reusable prompt**.
 
 ## Why the first file is not the whole story
 
@@ -76,7 +86,7 @@ The speaker describes an **agent detonation chamber**: run the skill in an isola
 | State | What files, hooks or scheduled tasks survive the run? | Ephemeral environment and persistence review. |
 | Evidence | Can we reconstruct the observed behavior? | Process, filesystem, network and tool-call traces. |
 
-Static analysis is valuable, but **static analysis alone is incomplete**. Also avoid treating all network access as malicious. Classification requires intended purpose, observed behavior, scope and provenance together.
+Reading the code helps map the path. A controlled run shows whether the path you tested matches that map. Neither tells you what an untested branch will always do. If the job really needs a network connection, review the destination and what data will leave before you allow it.
 
 ## SAP case: an innocent “BP extract helper”
 
@@ -113,6 +123,8 @@ Take a publicly available skill or create a synthetic example. Draw its **depend
 Then build a short review record: intended purpose, expected commands, observed commands in a safe sandbox, requested network egress, file writes, secrets exposure and final decision. A mismatch is a reason to investigate; it is not automatically proof of compromise.
 
 **Defend this decision:** A popular skill passes a Markdown review but downloads the latest helper code every run. Would you authorize it to read production SAP exports? What must change first?
+
+**Takeaway:** Know what runs, what it can reach and when to stop before giving a skill more access.
 
 **Related:** [Security and Governance](/labs/ai-ready/security-governance/) · [Coding Agents Playbook](/labs/ai-ready/coding-agents/) · [Standard Agents](/labs/ai-ready/standard-agents/).
 

@@ -1,16 +1,17 @@
 ---
 layout: default
 content_model: landing_page
+course_tiles: true
 title: "From Electronics to Product"
-description: "A practical design lab for building useful physical devices with Arduino, ESP32, sensors, kinetic interfaces, 3D-printed enclosures and local AI."
+description: "A course for architects, analysts and consultants: learn electronics, firmware, industrial design and connected product engineering through practical exercises."
 permalink: /labs/from-electronics-to-product/
 status: reviewed
 verified: true
 robots: index,follow
 sitemap: true
 last_reviewed: 2026-12-16
-last_modified_at: 2026-12-16
-review_method: "Agent editorial review of the proposed learning programme, public technical references and evidence boundaries. No hardware construction, model accuracy or user outcomes are claimed."
+last_modified_at: 2026-12-17
+review_method: "Editorial review of the course sequence, starter exercises and linked technical references. No hardware construction or test results are claimed."
 search_intent: "How to turn an Arduino or ESP32 electronics prototype into a useful physical product"
 hide_global_cta: true
 career_impact: mapped
@@ -29,10 +30,14 @@ related:
   - /labs/industrial-ai/
   - /labs/ai-ready/evals-reliability/
 source_links:
-  - title: "Google AI Edge — Pose Landmarker"
-    url: https://developers.google.com/edge/mediapipe/solutions/vision/pose_landmarker
-  - title: "Espressif — Arduino ESP32 GPIO API"
-    url: https://docs.espressif.com/projects/arduino-esp32/en/latest/api/gpio.html
+  - title: "Arduino — Built-in Examples"
+    url: https://docs.arduino.cc/built-in-examples/
+  - title: "Espressif — Schematic Checklist"
+    url: https://docs.espressif.com/projects/esp-hardware-design-guidelines/en/latest/esp32/schematic-checklist.html
+  - title: "CloudEvents v1.0.2"
+    url: https://github.com/cloudevents/spec/blob/v1.0.2/cloudevents/spec.md
+  - title: "NIST IoT Device Cybersecurity Capability Core Baseline"
+    url: https://csrc.nist.gov/pubs/ir/8259/a/final
 # ai-discovery-managed:start
 structured_data:
   type: TechArticle
@@ -52,75 +57,221 @@ semantic_links:
 ---
 # From Electronics to Product
 
-*Building useful physical devices, from cardboard to embedded intelligence.*
+**Four modules · 12 lesson topics · Four starter exercises · One capstone brief**
 
-A blinking LED is a good first electronics experiment. But when does a circuit become a product? I want to explore the decisions between those two points: what a sensor can actually tell us, how a physical object should respond, and whether someone would want to keep using it after the novelty wears off.
+I work in SAP and enterprise systems, where I spend a lot of time asking what a status actually proves. Take the same question to a workbench. A sensor reports that something passed in front of it. Did a part really move through the station? Did it pass twice? What should the system do if it can't tell? A small circuit makes those questions hard to ignore.
 
-As an enterprise architect learning electronics, I find the physical constraints particularly interesting. A misleading sensor reading, a noisy motor, a badly placed camera or an enclosure that cannot be repaired can undermine an otherwise good software design. This lab is a place to study those constraints through small, practical builds.
+This is a course for solution architects, systems and business analysts, SAP consultants and developers who want to build something physical and understand the engineering behind it. It follows a decision I care about in process automation: when is there enough evidence to act, and where should the system stop and ask? You'll start with a circuit, give it behaviour, design how a person uses it, then decide how it fits into a wider process.
 
-## The first project: Bloom
+**Start with what you have.** The first exercises can be planned or tried on paper. An Arduino-compatible starter board, a breadboard, an LED with a suitable resistor and a basic sensor are enough for early bench work. A multimeter helps you check your assumptions. CAD comes later; a printer, an ESP32, an AI account and an SAP system aren't prerequisites.
 
-A small screenless desk companion that estimates sustained changes in a seated user's position and work rhythm. Rather than interrupting the user with another notification, it communicates through indirect light and, in a later prototype, a slow mechanical movement.
+<section class="product-course-programmes" aria-labelledby="product-course-programmes-heading">
+  <h2 id="product-course-programmes-heading">Course modules</h2>
+  <ul class="home-programmes__list" role="list">
+    <li>
+      <a href="#module-electronics" data-open-same-tab="true" class="product-course-programmes__tile">
+        <img src="/assets/img/from-electronics-to-product/circuit-signal.svg" alt="A circuit sketch with a resistor, a light and a sampled waveform." width="400" height="160" loading="lazy" decoding="async">
+        <span class="product-course-programmes__number">Module 01</span>
+        <strong>Circuits and signals <span aria-hidden="true">→</span></strong>
+        <span class="product-course-programmes__description">Measure a circuit, then find out what its sensor can actually tell you.</span>
+      </a>
+    </li>
+    <li>
+      <a href="#module-behaviour" data-open-same-tab="true" class="product-course-programmes__tile">
+        <img src="/assets/img/from-electronics-to-product/firmware-interaction.svg" alt="Timing sketch showing raw edges settling into a state, then driving a light cue." width="400" height="160" loading="lazy" decoding="async">
+        <span class="product-course-programmes__number">Module 02</span>
+        <strong>Firmware and interaction <span aria-hidden="true">→</span></strong>
+        <span class="product-course-programmes__description">Turn noisy readings into states and test whether the cue is clear.</span>
+      </a>
+    </li>
+    <li>
+      <a href="#module-physical-design" data-open-same-tab="true" class="product-course-programmes__tile">
+        <img src="/assets/img/from-electronics-to-product/physical-design.svg" alt="Exploded drawing of a shell, a single pivot and a slide-out electronics tray." width="400" height="160" loading="lazy" decoding="async">
+        <span class="product-course-programmes__number">Module 03</span>
+        <strong>Form, motion and repair <span aria-hidden="true">→</span></strong>
+        <span class="product-course-programmes__description">Use cardboard and a small fit test before committing to an enclosure.</span>
+      </a>
+    </li>
+    <li>
+      <a href="#module-product-operations" data-open-same-tab="true" class="product-course-programmes__tile">
+        <img src="/assets/img/from-electronics-to-product/connected-product.svg" alt="A device event and its duplicate are traced into one checked business record." width="400" height="160" loading="lazy" decoding="async">
+        <span class="product-course-programmes__number">Module 04</span>
+        <strong>Connected products and evidence <span aria-hidden="true">→</span></strong>
+        <span class="product-course-programmes__description">Replay events, compare rules with AI, and plan for faults and repair.</span>
+      </a>
+    </li>
+  </ul>
+</section>
 
-<figure>
-  <img src="/assets/img/from-electronics-to-product/kinetic-concepts.webp" width="1440" height="720" loading="lazy" alt="Four proposed desk sensor designs: sliding plates, a circular iris, a balanced beam and a translucent folded shell.">
-  <figcaption>AI-generated industrial design concepts: Horizon, Iris, Balance and Fold. These illustrate possible forms; none is a manufactured or tested device.</figcaption>
-</figure>
+[Go to the capstone brief →](#capstone)
 
-I would start with one useful interaction: a gentle cue when a calibrated position changes for a sustained period. Ordinary movement should not trigger a warning. The device should also stop monitoring when nobody is present or when its camera is covered. It should not grade people as having medically good or bad posture.
+Start with [the first written lesson](/labs/from-electronics-to-product/what-the-circuit-is-doing/). The remaining lesson entries describe the work in sequence, and each module includes a starter exercise.
 
-### Prototype before the enclosure
+<section class="course-module" aria-labelledby="module-electronics" markdown="1">
 
-<figure>
-  <img src="/assets/img/from-electronics-to-product/cardboard-prototype.webp" width="1440" height="737" loading="lazy" alt="A proposed cardboard prototype with a removable side panel, separate USB camera, Arduino board and diffused light strip.">
-  <figcaption>AI-generated build concept, not a photograph or wiring diagram. Removable cardboard panels allow camera placement and light diffusion to change before committing to a printed enclosure.</figcaption>
-</figure>
+## Module 01 · Circuits and signals
+{: #module-electronics}
 
-The first architecture is deliberately modest: a USB camera connected to a personal computer, a local pose-estimation application, and an Arduino that receives simple state commands and drives a light. Google’s Pose Landmarker can estimate body landmarks from images or video; it does not establish safe posture, pain or clinical outcomes. An ultrasonic distance sensor may help detect presence, but a change in distance alone is not evidence of a posture change.
+**Principle:** A reading means something only when you know how it was taken.
 
-Before adding ESP32 connectivity, a servo or an embedded AI board, I would test three scenarios: ordinary movement, deliberately sustained changes and absence from the frame. Record missed cues, false cues and interruptions. A low-confidence observation should produce no posture cue. The proposed privacy boundary is local processing, no retained camera frames, and a visible physical camera shutter; those properties still need implementation and verification.
+Build one input and one output you can explain and measure.
 
-## Design is part of the interface
+<ol class="research-route-list research-route-list--directory" role="list">
+  <li><a href="/labs/from-electronics-to-product/what-the-circuit-is-doing/" data-open-same-tab="true"><strong>Lesson 01. What the circuit is doing</strong><small>What keeps an LED circuit predictable?</small></a></li>
+  <li><a href="#lesson-02" data-open-same-tab="true"><strong>Lesson 02. A sensor is making a measurement</strong><small>What can the sensor actually see?</small></a></li>
+  <li><a href="#lesson-03" data-open-same-tab="true"><strong>Lesson 03. When a reading can be trusted</strong><small>When is a number good enough to use?</small></a></li>
+</ol>
 
-The design alternatives test a different question from the sensor: what should the user notice without looking away from their work?
+### Lesson 01. What the circuit is doing
+{: #lesson-01}
 
-- **Horizon:** two sliding surfaces reveal a warm light through a changing gap. Study guides, friction and a linkage.
-- **Iris:** an aperture changes the visible amount of diffused light. Study a two-blade cardboard mechanism before attempting multiple linked blades.
-- **Balance:** a lightweight beam on a pivot changes its orientation. Study one unambiguous state-to-angle mapping, mechanical limits and quiet movement.
-- **Fold:** a translucent folded shell changes shape or light diffusion. Study material stiffness, repeated folding and attachment points.
+Trace a one-LED circuit and test the output before adding a sensor. [Open the wiring diagram and practice sketch](/labs/from-electronics-to-product/what-the-circuit-is-doing/).
 
-Balance is my first mechanical candidate: it needs only one pivot and a lightweight moving part. Iris is attractive, but more blades introduce alignment and friction problems. A fixed light strip remains the baseline; moving parts have to demonstrate a benefit rather than simply look interesting.
+### Lesson 02. A sensor is making a measurement
+{: #lesson-02}
 
-## Learning path
+Compare a button, a light sensor and a distance sensor. Learn what each can observe, what it can't tell you, and how range, material and placement change the reading.
 
-This is a proposed programme, not a completed set of tested lessons. Each stage ends with evidence that determines whether to continue.
+### Lesson 03. When a reading can be trusted
+{: #lesson-03}
 
-1. **From a problem to a requirement.** Define the user, situation, useful action and a success criterion. Reject features that do not change the outcome.
-2. **Electronics from first principles.** Understand voltage, current, resistance, power, GPIO, buttons and low-voltage circuits. Build and measure a small light circuit before connecting more components.
-3. **Sensors and uncertainty.** Compare distance, motion, light and camera observations. Calibrate, collect examples and test false positives as well as missed detections.
-4. **Embedded software.** Model states, timing, debouncing, serial messages and recovery. Make the simplest firmware respond deterministically before adding Wi-Fi.
-5. **Tangible and ambient interaction.** Explore light, sound, touch and mechanical motion as interfaces. Compare a quiet cue with a conventional notification.
-6. **Kinetic mechanisms.** Prototype pivots, linkages, sliding panels and folded shapes. Test travel, backlash, noise, clearances, load and safe behavior on loss of power.
-7. **Industrial design and CMF.** Study proportions, color, materials and finish. Build several inexpensive cardboard models and compare camera placement, stability, visual comfort and access to controls.
-8. **CAD and additive manufacturing.** Measure the actual components, model mounts and removable covers, allow for printing tolerances, then print a small fit-test before a full enclosure.
-9. **Edge AI and connected devices.** Compare local computer vision with a simpler sensor baseline. Define confidence, latency, privacy and failure policies before selecting a processing board.
-10. **From prototype to product.** Test repeatability, heat, power, assembly, repair, maintenance, cost and actual use. Record what failed and what the next revision changes.
+Separate useful change from noise, missing readings and slow drift. Start with repeat readings at a known position before you choose a threshold.
 
-All electrical and motion experiments begin with isolated low-voltage equipment. Keep moving parts lightweight, guard pinch points and verify power requirements before connecting actuators. A concept rendering is not a circuit diagram, fabrication drawing or safety assessment.
+**Try it:** Put a flat target in two marked positions in front of a distance sensor. Take five readings at each, then angle the target and repeat. Keep missing readings separate from measured distances. Without hardware, use the same protocol to write the test sheet first.
 
-## A first design exercise
+**Read alongside:** [Arduino built-in examples](https://docs.arduino.cc/built-in-examples/) for basic input, output and timing. [Espressif’s schematic checklist](https://docs.espressif.com/projects/esp-hardware-design-guidelines/en/latest/esp32/schematic-checklist.html) illustrates why the exact ESP32 board and power connections matter.
 
-Imagine a device that correctly detects a sustained change in position, but the light is too bright during a video call. Three responses are possible: reduce brightness, change the direction of the light, or suppress the cue during calls. Which changes the physical design, which changes the software policy, and what evidence would show that the interruption has actually decreased?
+[Continue to Module 02 →](#module-behaviour)
 
-Try a paper enclosure with a translucent strip at two different angles. Compare it from your seating position under different lighting conditions before choosing a diffuser or placing an order for 3D printing. This does not require AI or a working camera. It tests the interaction independently of the sensing system.
+</section>
 
-## Evidence and next steps
+<section class="course-module" aria-labelledby="module-behaviour" markdown="1">
 
-At launch, the programme and design concepts are documented; no physical Bloom unit or pose model has been validated. Future build notes should record circuit revisions, firmware, test conditions, observed failures, costs and enclosure measurements separately from proposals. Useful outcomes include fewer unwanted interruptions, a clear user-controlled privacy boundary and a device that is easy to assemble and repair. These are hypotheses to test, not claimed results.
+## Module 02 · Firmware and interaction
+{: #module-behaviour}
 
-- [From Sensor to Enterprise](/labs/industrial-ai/) follows physical observations into manufacturing and enterprise systems.
-- [Evals and Reliability](/labs/ai-ready/evals-reliability/) provides a practical way to define model failure cases and evidence gates.
-- [Decision Design](/ddd/) and [TRIZ](/triz/) offer reusable methods for comparing options and investigating contradictions.
-- [All learning labs](/labs/) provides the wider learning map.
+**Principle:** Design the behaviour before you connect another device.
 
-Technical starting points: [Google AI Edge Pose Landmarker](https://developers.google.com/edge/mediapipe/solutions/vision/pose_landmarker) for body-landmark estimates and [Espressif’s Arduino ESP32 GPIO documentation](https://docs.espressif.com/projects/arduino-esp32/en/latest/api/gpio.html) for digital input and output. Both were consulted for this initial design outline on 16 December 2026.
+Turn a stream of readings into a small set of states and an output someone can understand.
+
+<ol class="research-route-list research-route-list--directory" role="list">
+  <li><a href="#lesson-04" data-open-same-tab="true"><strong>Lesson 04. From readings to states</strong><small>When should the device change state?</small></a></li>
+  <li><a href="#lesson-05" data-open-same-tab="true"><strong>Lesson 05. Timing without freezing the device</strong><small>Can the input still respond while the light pulses?</small></a></li>
+  <li><a href="#lesson-06" data-open-same-tab="true"><strong>Lesson 06. A cue someone can understand</strong><small>Will the cue make sense without instructions?</small></a></li>
+</ol>
+
+### Lesson 04. From readings to states
+{: #lesson-04}
+
+Draw idle, present and unknown. Decide when each state begins, what it takes to leave it, and what should happen after restart.
+
+### Lesson 05. Timing without freezing the device
+{: #lesson-05}
+
+Use elapsed time instead of putting the whole program to sleep. Give the input and the light separate timing so one can still respond while the other is waiting.
+
+### Lesson 06. A cue someone can understand
+{: #lesson-06}
+
+Compare a steady light, a pulse and sound. Check whether people know what the cue means, and give them a simple way to stop it.
+
+**Try it:** Work through this sequence aloud: clear, present, present, unknown, present. Use a practice rule that asks for two consecutive valid present readings. The second reading alone doesn't turn the cue on; the third does. On unknown, switch off and reset. The last reading alone should not switch it back on.
+
+**Read alongside:** [Arduino’s Blink Without Delay](https://docs.arduino.cc/built-in-examples/digital/BlinkWithoutDelay/) shows how to keep checking inputs while an output runs.
+
+[Continue to Module 03 →](#module-physical-design)
+
+</section>
+
+<section class="course-module" aria-labelledby="module-physical-design" markdown="1">
+
+## Module 03 · Form, motion and repair
+{: #module-physical-design}
+
+**Principle:** Test fit and use before committing to shape.
+
+Make a cheap mock-up, compare one moving option with a static version, and leave room for assembly and repair.
+
+<ol class="research-route-list research-route-list--directory" role="list">
+  <li><a href="#lesson-07" data-open-same-tab="true"><strong>Lesson 07. Shape is part of the interface</strong><small>Can someone reach the controls and see the signal?</small></a></li>
+  <li><a href="#lesson-08" data-open-same-tab="true"><strong>Lesson 08. Make motion earn its place</strong><small>Does motion tell the user anything a light can't?</small></a></li>
+  <li><a href="#lesson-09" data-open-same-tab="true"><strong>Lesson 09. From cardboard to CAD</strong><small>Will the real parts fit and come out again?</small></a></li>
+</ol>
+
+### Lesson 07. Shape is part of the interface
+{: #lesson-07}
+
+Sketch where the hand goes, where light is visible, and where a cable bends. Try two cardboard forms at actual size, not just on a screen.
+
+### Lesson 08. Make motion earn its place
+{: #lesson-08}
+
+Compare a static cue with a guarded, lightweight pivot moved by hand. Check visibility, noise, clearance and what happens if the movement stops halfway.
+
+### Lesson 09. From cardboard to CAD
+{: #lesson-09}
+
+Measure the real components. Model mounts, connector openings and a removable panel. Print a small fit sample before committing material and time to a full shell.
+
+**Try it:** Make two paper or cardboard fronts with the same opening at different heights. From your normal seat, compare what you can see. Then try to remove both panels without moving the device. Record which version you would keep and what measurement would change your choice.
+
+**Read alongside:** [Prusa’s modelling guidance](https://help.prusa3d.com/article/modeling-with-3d-printing-in-mind_164135) explains why matching dimensions in CAD do not guarantee a good physical fit.
+
+[Continue to Module 04 →](#module-product-operations)
+
+</section>
+
+<section class="course-module" aria-labelledby="module-product-operations" markdown="1">
+
+## Module 04 · Connected products and evidence
+{: #module-product-operations}
+
+**Principle:** A device observation and a business decision need different proof.
+
+Follow a device event into a process while keeping the prototype useful, testable and serviceable.
+
+<ol class="research-route-list research-route-list--directory" role="list">
+  <li><a href="#lesson-10" data-open-same-tab="true"><strong>Lesson 10. From a signal to a business event</strong><small>What happens when a message is late or repeated?</small></a></li>
+  <li><a href="#lesson-11" data-open-same-tab="true"><strong>Lesson 11. Compare the rule before choosing AI</strong><small>Can a model do better than a simple rule?</small></a></li>
+  <li><a href="#lesson-12" data-open-same-tab="true"><strong>Lesson 12. Build for the day it fails</strong><small>Can someone recover the device after a failure?</small></a></li>
+</ol>
+
+### Lesson 10. From a signal to a business event
+{: #lesson-10}
+
+Give the observation a source, identifier and time. Keep it separate from the process decision it may support. Replay a duplicate and a late event before connecting to a business system.
+
+### Lesson 11. Compare the rule before choosing AI
+{: #lesson-11}
+
+Start with a rule you can explain. Try local vision or a model only if it can improve a defined task. Compare missed detections, false cues and delays on examples you didn't use to tune it.
+
+### Lesson 12. Build for the day it fails
+{: #lesson-12}
+
+Write acceptance checks for restart, disconnect, repeated events and a changed part. Decide what works offline, who can update the device, and what it costs to assemble, diagnose and repair.
+
+**Try it:** Use three paper slips for an observed event, a repeat with the same source and ID, and a late event with a different ID. Keep a record of all three arrivals. Mark the repeat without applying the action twice, and hold the late event if you can't confirm which process step it belongs to.
+
+**Read alongside:** [CloudEvents v1.0.2](https://github.com/cloudevents/spec/blob/v1.0.2/cloudevents/spec.md) gives a common way to identify events. [NIST’s IoT capability baseline](https://csrc.nist.gov/pubs/ir/8259/a/final) is a starting point for device identity, configuration and updates.
+
+[Continue to the capstone →](#capstone)
+
+</section>
+
+## Capstone: choose one job for a small device
+{: #capstone}
+
+Pick one job, such as counting parts at a bench or giving a quiet signal when an object is in place. Start by naming one person who needs the signal and one mistake that would make it unhelpful. Draw the path from observation to action, including who decides what to do when the device isn't sure.
+
+Show one repeatable test, one failure case and one change you'd make after seeing the result. Keep the bench prototype, the business process model and any integration test separate. A clear reason to stop at a light and a counter is as useful here as a reason to add connectivity.
+
+Work only on isolated low-voltage bench setups. Keep early mechanisms light, hand-operated and clear of pinch points. Use the exact board and component documentation before adding a motor, higher-current load or external power.
+
+## Continue with another course
+
+<ol class="research-route-list research-route-list--directory" role="list">
+  <li><a href="/labs/industrial-ai/" data-open-same-tab="true"><strong>From Sensor to Enterprise</strong><small>Follow observations through production orders, event replay and SAP integration.</small></a></li>
+  <li><a href="/labs/ai-ready/video-lessons/" data-open-same-tab="true"><strong>AI Engineering</strong><small>Decide when a rule is enough and how to test an AI assistant when it isn't.</small></a></li>
+  <li><a href="/ddd/" data-open-same-tab="true"><strong>Decision Design</strong><small>Compare alternatives and record what evidence would change the design decision.</small></a></li>
+</ol>

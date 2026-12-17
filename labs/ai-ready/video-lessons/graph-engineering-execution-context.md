@@ -45,11 +45,21 @@ semantic_links:
 ---
 # Three Graphs Behind a Dependable Agent
 
-**The graph problem:** A diagram of connected systems does not prove which execution step is allowed next. We need clear edge meaning, evidence and ownership before using a graph to drive an agent.
+**Decide what each line means before asking a graph to guide an agent.** A line that connects two records tells you where to look. It does not, by itself, tell you what the system is allowed to do.
 
-A graph of SAP systems looks impressive. But does it help an agent **choose and verify the next action**? If the answer is no, it may be only a diagram.
+A customer reports that a parcel never arrived. The dispatch record points to a loading scan. That gives the support team a place to investigate. It doesn't prove the parcel reached the customer, and it doesn't give anyone the right to issue a refund.
 
-In [Make Your AI Agents Predictable With Graph Engineering](https://ai.engineer/talks/g_NgCLTibiM-make-your-ai-agents-predictable-graph-engineering), Zachary Blumenfeld of Neo4j separates three jobs: running steps, recording what happened and specifying what is allowed. I would start by deciding which of those jobs we need. The same project can use all three, and none requires choosing a graph database first.
+Now follow that case through three kinds of work. First, support needs to find the records that belong together: the parcel number, the scan and any delivery confirmation. Next, the team needs a procedure for comparing those records. It might say to check that the scan belongs to this parcel and that it was taken at the right stage. Finally, there is the workflow: who runs the check, what happens when a record is missing and when the case may go to a supervisor. The same drawing could have arrows for all three jobs. If we treat all the arrows alike, we might mistake a useful lead for a decision.
+
+I would start with a short rule for each state and test two cases: one with a matching delivery confirmation and one with only a loading scan. The second case should stay open for investigation. A graph can help later if the team regularly has to follow several records across different systems. The test I would keep is this: joining two records should make an investigation easier without quietly giving the agent permission to close it.
+
+---
+
+**After listening**
+
+**Modeling problem.** An edge that locates a source record and an edge that permits a next step answer different questions. Test the missing-evidence case before letting either edge influence execution.
+
+In [Make Your AI Agents Predictable With Graph Engineering](https://ai.engineer/talks/g_NgCLTibiM-make-your-ai-agents-predictable-graph-engineering), Zachary Blumenfeld of Neo4j separates three jobs: running steps, recording what happened and specifying what is allowed. The distinctions below let us reason about those jobs without choosing a graph database first.
 
 ## Do not mix these three graphs
 
@@ -74,7 +84,7 @@ The speaker describes faster earlier runs, but the live run was delayed and the 
 
 ## One SAP diagnostic seen through three lenses
 
-**Synthetic case:** A route is missing from an order. We want to distinguish source data, copied order fields, target master data, and route-determination configuration.
+**SAP practice case:** A route is missing from an order. We want to distinguish source data, copied order fields, target master data, and route-determination configuration.
 
 **Execution:** Validate the order ID. Read the actual order values. Choose the next read based on what is missing. Stop if you lack authorization.
 
@@ -145,5 +155,7 @@ If using the DK Harlanau ecosystem, compare [Visual Workbench](https://github.co
 **Architect challenge:** When should a graph be the source of truth, and when should it remain a projection of SAP and integration evidence?
 
 Related: [Agent Architecture](/labs/ai-ready/agent-architecture/) · [Official talk and transcript](https://ai.engineer/talks/g_NgCLTibiM-make-your-ai-agents-predictable-graph-engineering).
+
+**Remember:** Follow relationships for evidence. Follow the workflow for permission.
 
 **Source boundary:** Graph distinctions and demonstration are drawn from the speaker. The SAP case is a training example, not a report from a live deployment. The speaker’s demo was not independently reproduced.
