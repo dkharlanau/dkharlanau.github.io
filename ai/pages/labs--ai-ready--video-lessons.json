@@ -2,8 +2,8 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "id": "https://dkharlanau.github.io/labs/ai-ready/video-lessons/#knowledge",
   "url": "https://dkharlanau.github.io/labs/ai-ready/video-lessons/",
-  "title": "AI Engineering video lessons for SAP teams",
-  "description": "22 practical AI Engineer lessons on agent architecture, AI tools, data, RAG, graph engineering, cost, evaluation and SAP operations.",
+  "title": "AI Engineering: From First Agent to Production",
+  "description": "A written AI Engineering course: 22 lessons in four modules on agent architecture, retrieval, evaluation and production, with a Python lab and SAP capstone.",
   "language": "en",
   "author": {
     "id": "https://dkharlanau.github.io/#dkharlanau",
@@ -14,17 +14,17 @@
     "status": "reviewed",
     "verified": true,
     "last_reviewed": "2026-12-12",
-    "last_modified_at": "2026-12-12",
+    "last_modified_at": "2026-12-17",
     "evidence_review_mode": null,
     "publication_wave": null,
     "date_published": null,
-    "content_updated_at": "2026-12-12",
+    "content_updated_at": "2026-12-17",
     "last_reviewed_at": "2026-12-12",
     "schema_updated_at": null,
-    "significant_lastmod": "2026-12-12"
+    "significant_lastmod": "2026-12-17"
   },
   "search": {
-    "intent": "AI engineering video lessons on agents retrieval evaluation and enterprise architecture",
+    "intent": "written AI engineering course with sequential lessons on agents, retrieval, evaluation and production",
     "canonical": "https://dkharlanau.github.io/labs/ai-ready/video-lessons/",
     "robots": "index,follow"
   },

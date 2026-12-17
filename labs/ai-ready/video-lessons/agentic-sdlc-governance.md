@@ -26,7 +26,7 @@ semantic_links:
     title: "AI engineering and architecture"
     url: "/labs/ai-ready/"
   - type: "parent_context"
-    title: "AI Engineering video lessons for SAP teams"
+    title: "AI Engineering: From First Agent to Production"
     url: "/labs/ai-ready/video-lessons/"
   - type: "same_domain"
     title: "AI Ready — Agent Architecture"

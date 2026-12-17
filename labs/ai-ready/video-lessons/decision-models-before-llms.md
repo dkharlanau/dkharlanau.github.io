@@ -27,7 +27,7 @@ semantic_links:
     title: "Your Self-Hosted LLM Must Learn to Say No"
     url: "/labs/ai-ready/video-lessons/llm-admission-control/"
   - type: "parent_context"
-    title: "AI Engineering video lessons for SAP teams"
+    title: "AI Engineering: From First Agent to Production"
     url: "/labs/ai-ready/video-lessons/"
   - type: "same_domain"
     title: "A Cheap Model Can Still Run an Expensive Agent"

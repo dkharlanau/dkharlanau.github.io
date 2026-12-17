@@ -22,7 +22,7 @@ primary_topic: "ai-architecture"
 ai_sidecar: "/ai/pages/labs--ai-ready.json"
 semantic_links:
   - type: "deep_dive"
-    title: "AI Engineering video lessons for SAP teams"
+    title: "AI Engineering: From First Agent to Production"
     url: "/labs/ai-ready/video-lessons/"
   - type: "deep_dive"
     title: "AI Engineering for Consultants and Systems Analysts"
@@ -109,7 +109,7 @@ semantic_links:
       <a href="/labs/ai-ready/data-rag/"><strong>Data and RAG</strong><small>Sources, metadata, lexical/vector/hybrid retrieval, reranking, citations, permissions.</small><i class="material-symbols-outlined" aria-hidden="true">database</i></a>
       <a href="/labs/ai-ready/tools-mcp/"><strong>Tools and MCP</strong><small>Typed tools, resources, prompts, transport, authorization, write safety, reuse.</small><i class="material-symbols-outlined" aria-hidden="true">hub</i></a>
       <a href="/labs/ai-ready/agent-architecture/"><strong>Agent Architecture</strong><small>Workflow, router, bounded tool loop, workers, budgets, termination, approval.</small><i class="material-symbols-outlined" aria-hidden="true">account_tree</i></a>
-      <a href="/labs/ai-ready/video-lessons/"><span>VID</span><strong>AI Engineer Practical Video Curriculum (Draft)</strong><small>22 evidence-bound lessons with SAP exercises: identity, autonomy, multi-agent reliability, skills, PR proof and cost.</small><i class="material-symbols-outlined" aria-hidden="true">ondemand_video</i></a>
+      <a href="/labs/ai-ready/video-lessons/"><span>READ</span><strong>AI Engineering: From First Agent to Production</strong><small>22 written lessons in four modules, with a Python evaluation lab and an SAP capstone.</small><i class="material-symbols-outlined" aria-hidden="true">menu_book</i></a>
       <a href="/labs/ai-ready/evals-reliability/"><strong>Evals and Reliability</strong><small>Golden cases, deterministic graders, model graders, trajectory tests, regressions.</small><i class="material-symbols-outlined" aria-hidden="true">fact_check</i></a>
       <a href="/labs/ai-ready/security-governance/"><strong>Security and Governance</strong><small>Prompt injection, least privilege, secrets, sensitive data, approvals, audit.</small><i class="material-symbols-outlined" aria-hidden="true">shield</i></a>
       <a href="/labs/ai-ready/build-operate/"><strong>Build and Operate</strong><small>Versions, deployment, traces, budgets, token economics, retries, degraded modes, rollback.</small><i class="material-symbols-outlined" aria-hidden="true">rocket_launch</i></a>

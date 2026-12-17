@@ -2,15 +2,23 @@ modules:
   - id: 1
     title: Agent architecture
     anchor: 1-agent-architecture-and-safe-execution
+    outcome: "Choose between a fixed workflow, one bounded agent and several specialists. Define the permissions, handoffs and stop rules before adding autonomy."
+    checkpoint: "Write a short decision record for a fictional SAP incident. Explain who owns the case and what happens if a tool times out."
   - id: 2
     title: Retrieval and business data
     anchor: 2-knowledge-retrieval-graphs-and-business-data
+    outcome: "Trace an answer back to the documentation, records and decisions that support it. Diagnose missing evidence before changing the model."
+    checkpoint: "Build a ten-question retrieval test from a public technical page. Identify one missing source and one answer the evidence does not support."
   - id: 3
     title: Evaluation
     anchor: 3-measure-and-improve-the-whole-agent
+    outcome: "Choose what to measure beyond accuracy: evidence quality, review effort, cost and the consequences of a wrong answer."
+    checkpoint: "Run the Python lab. Add an unfamiliar case, a failing tool and an attempted write that must be blocked. Compare the baseline and candidate."
   - id: 4
     title: Engineering practice
     anchor: 4-engineering-productivity-and-real-adoption
+    outcome: "Decide what a team needs to run the agent reliably: credible PR evidence, ownership of failures and a path to a limited rollout."
+    checkpoint: "Propose a read-only SAP support pilot. Name its owner, approval boundary, rollback plan and one measure of end-to-end improvement."
 lessons:
   - slug: agent-harness-rebuild
     module: 1
