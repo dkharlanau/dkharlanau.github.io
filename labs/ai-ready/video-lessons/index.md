@@ -102,6 +102,7 @@ I update the course as the field changes. I select recent engineering talks, doc
   <p><strong>Build lesson:</strong> <a href="/labs/ai-ready/engineering/what-does-the-system-mean-by-ready/">What Does the System Mean by Ready?</a> Separate reservation, release policy and permission, then test what changes when you add a credit hold.</p>
   {% elsif module.id == 3 %}
   <p><strong>Build lesson:</strong> <a href="/labs/ai-ready/engineering/when-a-better-score-hides-a-worse-decision/">When a Better Score Hides a Worse Decision</a>. Compare the same cases by behaviour before approving a change.</p>
+  <p><strong>Build lesson:</strong> <a href="/labs/ai-ready/engineering/a-citation-is-not-the-whole-answer/">A Citation Is Not the Whole Answer</a>. Keep the link and remove the exception to test what the evidence actually supports.</p>
   {% elsif module.id == 4 %}
   <p><strong>Build lesson:</strong> <a href="/labs/ai-ready/engineering/observability/">Follow One Request Before You Change the Model</a>. Use two identical replies to practise finding the right team to call.</p>
   <p><strong>Build lesson:</strong> <a href="/labs/ai-ready/engineering/one-deadline-for-the-whole-request/">One Deadline for the Whole Request</a>. Budget a tool retry without borrowing time from the reply.</p>

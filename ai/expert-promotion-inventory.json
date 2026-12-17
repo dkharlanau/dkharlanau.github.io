@@ -4,7 +4,7 @@
   "canonical_url": "https://dkharlanau.github.io/ai/expert-promotion-inventory.json",
   "summary": {
     "enabled": 307,
-    "excluded": 201,
+    "excluded": 202,
     "deferred": 573
   },
   "entries": [
@@ -7135,6 +7135,18 @@
       "expert_domain": "",
       "decision": "deferred",
       "reason": "Not promoted until human verification and indexability requirements are met."
+    },
+    {
+      "source_file": "labs/ai-ready/engineering/a-citation-is-not-the-whole-answer.md",
+      "content_type": "labs",
+      "canonical_url": "https://dkharlanau.github.io/labs/ai-ready/engineering/a-citation-is-not-the-whole-answer/",
+      "indexable": true,
+      "verified": true,
+      "status": "reviewed",
+      "title": "A Citation Is Not the Whole Answer",
+      "expert_domain": "sap-ams",
+      "decision": "excluded",
+      "reason": "Reviewed and indexable, but treated as navigation, template, thin, or non-article content."
     },
     {
       "source_file": "labs/ai-ready/engineering/embeddings-vector-search.md",
