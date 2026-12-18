@@ -45,17 +45,29 @@ semantic_links:
 ---
 # The Code Is Correct. Is It the Right Change?
 
-**Before changing a rule, find out what it was put there to protect.** A passing test can show that a new feature works as written. It can’t tell you whether the feature still serves the people who use it.
+**Before you ask an agent to change a rule, tell it what the rule protects.** An agent can implement the request exactly as you wrote it and still undo a decision the business needs. A test proves the behaviour you specified. It cannot tell you whether you specified the right thing.
 
-A team asks for a “Confirm all” button on an order screen. There are forty orders in a queue, and confirming them one at a time is slow. A coding agent could add the button and write a test showing that all forty orders change status. Then a reviewer finds an old issue. The team removed the same button because people were confirming orders they hadn’t opened. The request makes sense, but going back to the old behaviour would bring the same problem back.
+## Forty orders and one tempting button
 
-I’d take the current request and the old decision to the person who owns order review. Is the aim to confirm checked orders faster, or has the team actually decided that some orders no longer need individual checks? Those are different changes. In the first case, the button could confirm only the orders the reviewer has already opened and checked. In the second case, we need a new decision about which orders can skip a check and who accepts the risk.
+Imagine a team with forty orders waiting for confirmation. Opening each row and pressing the same button is slow. The team asks for “Confirm all.” A coding agent adds it and writes a test that checks all forty orders change status. The test passes. During review, someone finds the issue that removed the old button. Reviewers had used it to confirm orders they had not checked, including orders with a delivery exception. The agent solved the request as stated. It had no reason to know the original decision.
 
-For the narrower change, I’d give the agent the old decision and two cases to test. A checked order can be confirmed in the group. An unchecked order stays in the queue. If the old documents disagree about what counts as checked, I'd get an answer before the agent writes code that silently picks one meaning.
+The important question is whether we are removing forty clicks or removing forty checks. Those are not the same change. I would take the request and the old decision to whoever owns the order process. If the goal is to save clicks, allow batch confirmation for orders already reviewed. If the business wants certain orders to skip review, that is a policy change. Someone needs to name the eligible orders and decide what happens when an exception appears.
 
-Before you approve a feature, ask what an earlier version taught the team. One example that preserves that lesson can tell you more than another happy-path test.
+I would also ask what “reviewed” means. Opening a row is not necessarily a review. Use the approved record of a completed check, and attach it to the version of the order that was checked if later edits can change the result. Otherwise an order can be marked ready using a review of an address that no longer exists. That is easy to miss in a demo because the test orders never change between review and confirmation.
 
-I'd keep the old decision beside the new example, not bury it in a conversation the next developer won't find. The issue can explain why review matters; a test can prove that an unchecked order stays pending. They do different jobs. If the policy changes later, update the decision and the test together so the next reader can tell what changed and why.
+## Give the agent the decision and its limits
+
+I would put four things in the work item: the user need, the existing rule, the approved scope of the change, and a case that must not pass. A short decision record with its owner and a link to the older issue is enough. Do not hand over a folder of old conversations and ask the agent to decide which decision still applies. If two records conflict, resolve the conflict with the current owner or keep it out of the change.
+
+For the first version, I'd use a mixed selection: one checked order, one unchecked order, and one that changed after it was checked. Under a policy that ties the check to an order version, only the first should be eligible. Tell the operator what was skipped and why. Put that eligibility check in the service that changes the status, not only in the screen that shows the selection. Two reviewers can change the same order between the moment the screen loads and the moment somebody presses the button.
+
+Start with the work tracker, a decision note in the repo, and ordinary tests. Check the rule close to the status change with a service test. Use a screen test to check whether the operator can see what happened to each row. Nothing in this requires a particular agent or a large context store. What matters is that the team can find the same decision next time and that a failing test points to a rule someone understands.
+
+## Check the decision as well as the diff
+
+I would review the change against two questions. Did it save repetitive work for the reviewer? Did it preserve the review the business still requires? The test that changes forty statuses cannot answer the second question. The mixed selection can. If the team later decides to exempt some orders, keep the old record as history and link the new decision to it. Update the tests so a later reviewer can see exactly what was relaxed and what remains protected.
+
+The short version is **read the rule, find its reason, test the boundary**. It is worth giving that to the agent before the first patch. It is even more useful when someone asks you to approve the last one.
 
 ---
 
@@ -136,5 +148,6 @@ Related: [Evidence-backed PRs](/labs/ai-ready/video-lessons/evidence-backed-ai-p
 ## Update log
 
 <ul class="ai-lesson-log" role="list" aria-labelledby="update-log">
+  <li><time datetime="2026-12-18">2026-12-18</time><span>Expanded the spoken lesson with a bulk-confirmation decision and tests for unchecked or subsequently edited orders.</span></li>
   <li><time datetime="2026-12-18">2026-12-18</time><span>Connected the previous product decision to a regression test for the new change. Added an English speaking exercise with a new decision to explain and a self-check.</span></li>
 </ul>
