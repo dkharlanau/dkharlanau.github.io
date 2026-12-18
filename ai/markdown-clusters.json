@@ -6,11 +6,11 @@
   "source": "scripts/generate_atlas_artifacts.py",
   "description": "Cluster-aware Markdown inventory for AI search routing. Readiness is structural; retrieval eligibility still requires the repository's reviewed, verified, indexable policy.",
   "summary": {
-    "markdown_pages": 1124,
-    "indexable_pages": 725,
-    "reviewed_retrieval_pages": 511,
+    "markdown_pages": 1125,
+    "indexable_pages": 726,
+    "reviewed_retrieval_pages": 512,
     "routing_pages": 7,
-    "ready_pages": 718,
+    "ready_pages": 719,
     "needs_metadata": 1,
     "needs_depth": 6,
     "deferred_pages": 399
@@ -1875,10 +1875,10 @@
     {
       "id": "pages",
       "label": "Public site pages",
-      "page_count": 127,
-      "indexable_count": 66,
-      "retrieval_count": 51,
-      "ready_count": 65,
+      "page_count": 128,
+      "indexable_count": 67,
+      "retrieval_count": 52,
+      "ready_count": 66,
       "urls": [
         "https://dkharlanau.github.io/atlas/glossary/available-to-promise/",
         "https://dkharlanau.github.io/atlas/glossary/clean-core/",
@@ -1895,6 +1895,7 @@
         "https://dkharlanau.github.io/labs/ai-ready/engineering-course/progress/",
         "https://dkharlanau.github.io/labs/ai-ready/engineering/a-citation-is-not-the-whole-answer/",
         "https://dkharlanau.github.io/labs/ai-ready/engineering/a-human-edit-is-not-always-a-correction/",
+        "https://dkharlanau.github.io/labs/ai-ready/engineering/a-rollback-does-not-empty-the-queue/",
         "https://dkharlanau.github.io/labs/ai-ready/engineering/embeddings-vector-search/",
         "https://dkharlanau.github.io/labs/ai-ready/engineering/give-the-pilot-a-stop-rule/",
         "https://dkharlanau.github.io/labs/ai-ready/engineering/memory-state/",
@@ -31874,6 +31875,47 @@
       }
     },
     {
+      "source_file": "labs/ai-ready/engineering/a-rollback-does-not-empty-the-queue.md",
+      "canonical_url": "https://dkharlanau.github.io/labs/ai-ready/engineering/a-rollback-does-not-empty-the-queue/",
+      "title": "A Rollback Does Not Empty the Queue",
+      "description": "Decide what happens to queued AI drafts after a rollback, and test which items can move forward.",
+      "content_type": "labs",
+      "section": "ai-ready",
+      "clusters": [
+        "pages"
+      ],
+      "primary_cluster": "pages",
+      "tags": [
+        "ai",
+        "engineering",
+        "release",
+        "queues"
+      ],
+      "related_urls": [],
+      "permalink": "/labs/ai-ready/engineering/a-rollback-does-not-empty-the-queue/",
+      "status": "reviewed",
+      "verified": true,
+      "sitemap": true,
+      "readiness": {
+        "title_present": true,
+        "description_present": true,
+        "permalink_present": true,
+        "h1_present": true,
+        "substantive": true,
+        "body_characters": 3643,
+        "heading_count": 1,
+        "headings": [
+          "After listening: roll back with work still in the queue"
+        ],
+        "internal_link_count": 2,
+        "decision": "ready",
+        "reason": "Markdown has the minimum title, description, permalink, heading, and substantive-content signals.",
+        "indexable": true,
+        "reviewed_retrieval_eligible": true,
+        "routing_eligible": false
+      }
+    },
+    {
       "source_file": "labs/ai-ready/engineering/embeddings-vector-search.md",
       "canonical_url": "https://dkharlanau.github.io/labs/ai-ready/engineering/embeddings-vector-search/",
       "title": "AI Ready — Embeddings and Vector Search",
@@ -34352,7 +34394,7 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 15545,
+        "body_characters": 15655,
         "heading_count": 10,
         "headings": [
           "Module ·",
@@ -34366,7 +34408,7 @@
           "More practice",
           "Editorial and source checks"
         ],
-        "internal_link_count": 34,
+        "internal_link_count": 35,
         "decision": "ready",
         "reason": "Markdown has the minimum title, description, permalink, heading, and substantive-content signals.",
         "indexable": true,

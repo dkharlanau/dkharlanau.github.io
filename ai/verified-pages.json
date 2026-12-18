@@ -5,7 +5,7 @@
   "canonical_url": "https://dkharlanau.github.io/ai/verified-pages.json",
   "description": "Machine-readable inventory of all reviewed and verified indexable pages across the public site. Intended for AI agents and search crawlers that need to know which pages are trustworthy and retrieval-ready.",
   "source": "scripts/generate_atlas_artifacts.py",
-  "count": 511,
+  "count": 512,
   "collections": [
     "_blog",
     "_glossary",
@@ -9517,6 +9517,24 @@
         "engineering",
         "evaluation",
         "human-review"
+      ]
+    },
+    {
+      "url": "https://dkharlanau.github.io/labs/ai-ready/engineering/a-rollback-does-not-empty-the-queue/",
+      "title": "A Rollback Does Not Empty the Queue",
+      "description": "Decide what happens to queued AI drafts after a rollback, and test which items can move forward.",
+      "type": "labs",
+      "section": "ai-ready",
+      "status": "reviewed",
+      "verified": true,
+      "last_reviewed": "2026-12-18",
+      "last_modified_at": "2026-12-18",
+      "author": "Dzmitryi Kharlanau",
+      "tags": [
+        "ai",
+        "engineering",
+        "release",
+        "queues"
       ]
     },
     {

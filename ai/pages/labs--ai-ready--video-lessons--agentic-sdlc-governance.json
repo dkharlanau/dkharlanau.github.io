@@ -58,6 +58,11 @@
     },
     {
       "type": "same_domain",
+      "title": "A Rollback Does Not Empty the Queue",
+      "url": "/labs/ai-ready/engineering/a-rollback-does-not-empty-the-queue/"
+    },
+    {
+      "type": "same_domain",
       "title": "AI Ready — Agent Architecture",
       "url": "/labs/ai-ready/agent-architecture/"
     },
@@ -70,11 +75,6 @@
       "type": "same_domain",
       "title": "AI Engineering 04–06 · Does the receiving desk need an agent?",
       "url": "/labs/ai-ready/engineering-course/connected-systems/"
-    },
-    {
-      "type": "same_domain",
-      "title": "AI Engineering 01–03 · What can the assistant prove?",
-      "url": "/labs/ai-ready/engineering-course/foundations/"
     }
   ],
   "sources": [],
