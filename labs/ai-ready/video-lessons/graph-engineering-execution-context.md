@@ -10,7 +10,7 @@ robots: index,follow
 sitemap: true
 last_reviewed: 2026-12-18
 evidence_review_mode: selective_or_heuristic
-review_method: "Editorial read-aloud and four existing local routing tests. No live SAP test or independent reproduction of the vendor demo."
+review_method: "Editorial read-aloud, four local routing tests and seven SQLite delivery cases. No live SAP test or independent reproduction of the vendor demo."
 search_intent: "execution context and procedural graphs for SAP diagnostic agents"
 last_modified_at: 2026-12-18
 hide_global_cta: true
@@ -136,6 +136,24 @@ This is **not** a Neo4j schema or SAP interface payload. It illustrates the miss
 The talk describes turning procedural graph logic into execution steps. This is particularly useful when the sequence is stable and compliance-sensitive. If the procedure says **every write needs approval**, the generated workflow should enforce it in code, not only repeat it to the model.
 
 A graph database is one way to store relationships. A small YAML/JSON model and a graph renderer may be simpler for a bounded pilot. Do not adopt a graph database because the diagram has arrows.
+
+## Try it: follow the parcel, then check the proof
+
+**Use a direct join when the path is fixed. Follow typed links when the number of steps can change. In both cases, get the list of required records from an independent source.**
+
+Two parcels leave on the same order. One is reissued under a new label. The dispatch manifest now expects parcels P1 and P3, but the original order still points to P1 and P2. There is a carrier handover for P2 in the records. It cannot stand in for P3.
+
+In the [Python and SQLite exercise](/labs/ai-ready/video-lessons/examples/delivery-lineage.py), the first query joins the original order links to the carrier records. That is enough when neither parcel changes. The second query starts in the same place and keeps following links marked “reissued as.” SQL calls this a [recursive common table expression](https://www.sqlite.org/lang_with.html#recursive_common_table_expressions): each result can lead to the next lookup. You can test that idea in SQLite before choosing a separate graph database.
+
+Now remove the link between P2 and P3. The carrier still has the handover for P3, but this lookup can no longer connect it to the order. If you count only the parcels you found, the result can look complete. Compare it with the dispatch manifest instead. It tells you exactly which parcel is still missing proof in this lookup. The right conclusion is “P3 not verified,” not “P3 was not delivered.”
+
+~~~bash
+python3 labs/ai-ready/video-lessons/examples/delivery-lineage.py
+~~~
+
+The script prints what each query could not verify. Before running it, predict the result for the unchanged split, the reissue and the missing link. Then change the P3 carrier handover to a loading scan. The path is still there, but the proof is no longer there. Seven local cases check this distinction without SAP, an AI model or a separate database server.
+
+The exercise uses one prepared snapshot. In a real integration, keep the source and observation time on each link, scope every lookup to records the caller may read, and flag conflicting evidence rather than picking a convenient match. A graph can find more records. It cannot decide on its own that you have found enough.
 
 ## Try it: can the agent distinguish missing evidence from disagreement?
 
