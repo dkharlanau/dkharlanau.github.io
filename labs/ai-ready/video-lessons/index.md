@@ -52,6 +52,8 @@ When a warehouse has ten filters on the shelf, it can sound obvious that someone
 
 The course is for architects, consultants, analysts and developers who want to turn those questions into designs they can test. Start with a lesson and listen for the rule it teaches. Then use **After listening** to work through the design or try a case yourself. The Python lab and two module workshops work without a company account, an AI key or access to SAP.
 
+**Lesson 0 · Start here:** [AI Engineering Foundations](/labs/ai-ready/engineering/field-guide/). Follow one request from question to answer. See what the model, tools and MCP server do before you build the workflow in Lesson 1.
+
 [Start Module 1 · Lesson 01](/labs/ai-ready/video-lessons/agent-harness-rebuild/)
 
 The four modules build on each other: design the agent, give it evidence, evaluate its answers, then decide whether it is ready for a limited pilot. At each checkpoint, try the idea on a different case. Can you explain why your design works, what could break it, and how you would find out?

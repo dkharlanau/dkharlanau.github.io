@@ -134,3 +134,9 @@ Related: [Data Quality Atlas](/atlas/data-quality/) · [Reusable Data Procedures
 **Source boundary:** Nori Agentic's production description and time savings are speaker-reported. The SAP workbook is a practice design.
 
 *Agent-reviewed educational interpretation; SAP cases are for practice. Speaker reports are not independent findings.*
+
+## Update log
+
+<ul class="ai-lesson-log" role="list" aria-labelledby="update-log">
+  <li><time datetime="2026-12-17">2026-12-17</time> <span>Added a sales-area mismatch to show when a proposed data change belongs in review rather than an upload.</span></li>
+</ul>

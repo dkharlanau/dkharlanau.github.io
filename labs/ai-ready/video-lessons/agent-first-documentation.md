@@ -53,6 +53,10 @@ I would put the decision on one page under the question people ask at the desk: 
 
 Then I would ask the same question twice, first with the seal intact and then with it torn. I want to see the answer change for the right reason, with both answers pointing to the same rule. If search still finds the wrong paragraph, fix the headings or search result before building a separate documentation system. The aim is for someone at the desk to get the right instruction, even when they read only the part that applies to their parcel.
 
+There are two different edits here. Moving the torn-seal exception closer to the rule is a documentation change; sending torn parcels back to stock would be a policy change. If I edit the document, I expect the clerk to reach the same decisions as before, with less searching. I would ask the process owner to agree on the decisions first. Then I would ask a colleague to read only the part our search tool returns. That tells us whether the document still works when someone lands in the middle of it.
+
+The third parcel is worth keeping in the test: nobody checked its seal. A shorter guide might make the usual instruction sound like a default, but we still have to check. You don't need a model to spot that mistake. If the decision changes after an edit, find out whether the rule changed, the relevant line went missing, or the reader had to guess.
+
 ---
 
 **After listening**
@@ -113,6 +117,20 @@ API documentation is the lower layer. An agent may access it through an SDK, dir
 
 Do **not** optimize for minimum tokens at any cost. Removing context that changes the decision makes a document shorter and more dangerous. Measure whether a qualified reader can find the correct answer.
 
+## Try it in five minutes: move the exception beside the rule
+
+A returns assistant receives just one excerpt in each round. Keep the question and the parcels the same. Change only what the excerpt contains. You can practise on paper; no model or search service is needed.
+
+**Before:** “A returned parcel with an intact seal and a completed intake check may go back on the shelf.” The inspection rule for torn seals is on a different page and is not in the excerpt.
+
+**After:** “A returned parcel with an intact seal and a completed intake check may go back on the shelf. A returned parcel with a torn seal must go to inspection.” Both rules are now under the same returns question.
+
+For each excerpt, answer “Where should this parcel go?” for three parcels: one with an intact seal and a completed intake check, one with a torn seal, and one whose seal nobody checked. Write down the words that support each answer. If the excerpt or the intake record is missing a fact you need, say what you still need to check.
+
+**Answer key.** The intact parcel may go back on the shelf in both rounds. The torn parcel cannot be routed from the first excerpt alone; it goes to inspection in the second. The unknown-seal parcel still needs a seal check in both rounds. If your rewrite changes the intact case or sends the unexamined parcel back to stock, you changed the rule rather than making it easier to find.
+
+In a real documentation system, keep the owner and effective date with the rule, then inspect the exact excerpt delivered to the assistant. This paper exercise checks the wording of two excerpts, not whether a search tool will select the right one.
+
 ## A 45-minute experiment on DK Harlanau Labs
 
 Pick one long article (for example, a SAP integration explanation). Before rewriting, prepare **ten questions**: three direct facts, three comparison questions, two failure diagnoses, two "not enough information" cases.
@@ -132,3 +150,10 @@ Further reading: [AI Ready — Data & RAG](/labs/ai-ready/data-rag/) · [Prompt 
 **Source boundary:** Traffic and product direction are speakers' accounts. The SAP documentation contract and exercise were created for practice.
 
 *Editorial review covers the educational reasoning and practice examples. Speaker reports are not independent findings; no live SAP experiment was performed.*
+
+## Update log
+
+<ul class="ai-lesson-log" role="list" aria-labelledby="update-log">
+  <li><time datetime="2026-12-18">2026-12-18</time> <span>Explained the difference between a documentation edit and a policy change, and added a five-minute exercise to check that moving an exception closer does not change the rule.</span></li>
+  <li><time datetime="2026-12-17">2026-12-17</time> <span>Added a torn-seal example to show why a rule and its exception should be found together.</span></li>
+</ul>

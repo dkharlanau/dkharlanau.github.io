@@ -135,3 +135,9 @@ Related: [Data Relationship Map](https://github.com/dkharlanau/data-relationship
 **Source boundary:** Robinhood's metrics, architecture and past incidents are speaker-reported. The SAP file case and release gate are practice designs.
 
 *Agent-reviewed educational interpretation; SAP cases are for practice. Speaker reports are not independent findings.*
+
+## Update log
+
+<ul class="ai-lesson-log" role="list" aria-labelledby="update-log">
+  <li><time datetime="2026-12-17">2026-12-17</time> <span>Added a blank-cell example to show what code can check and what the process owner must decide.</span></li>
+</ul>
