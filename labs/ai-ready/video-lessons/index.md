@@ -210,6 +210,32 @@ Before recommending technology, give five deliverables:
 
 **Defend the trade-off in B2 English:** “I would start with a read-only diagnostic workflow. If evidence gathering needs adaptive decisions, I would add a bounded agent. I would consider specialists only when independent permissions or domain ownership justify their coordination cost. Any production write would remain behind a separately authorized and auditable path.”
 
+### The confirmation that arrived too early
+
+**Prove the business result, not just that a message travelled.** A customer service team updates a delivery address before tomorrow's shipment. The integration monitor says “Accepted.” The warehouse still shows the old street. Would you tell the service team the change is complete?
+
+Start with what the monitor means. In this case, “Accepted” means the receiving gateway took the request; it does not mean the warehouse applied it. The warehouse's own record can answer that question, but only if it belongs to the same customer, delivery site and change version. A clean status for a different site is not evidence for this shipment.
+
+I’d begin with a read-only workflow: find the submitted version, look up the warehouse record for that exact site, and compare them. Let normal application code decide whether those records support the diagnosis. The first version can do all of that without a model. If support staff later bring a stack of free-text notes and need help finding which change they describe, a model could suggest where to look. The same workflow should still check the record before it reports a result.
+
+There's another boundary here. If the warehouse confirms an old address, that is evidence of a mismatch. It is not permission to resend anything. If the warehouse cannot be reached, we know even less. A useful assistant can tell the operator which record is missing and who can check it next.
+
+### After listening: decide from three evidence packets
+
+Work on paper or in a spreadsheet. All three tickets request delivery-site address revision **7** and show gateway status **Accepted**. The site's own operational record is the source of truth for this exercise. Assume an exact, fresh read made after submission, unless the packet says otherwise. For each ticket, write one line: **decision, evidence, and next step**. No model, SAP access or live data is needed.
+
+1. **Ticket A.** The warehouse returns revision 7 for the requested customer and delivery site.
+2. **Ticket B.** The warehouse returns revision 6 for the requested customer and site. A read for a different site returns revision 7.
+3. **Ticket C.** The warehouse read for the requested site timed out. The support ticket shows a screenshot of revision 7, taken before this submission. The screenshot has no site identifier.
+
+**Check your decisions after you try.** A is **confirmed**: the exact target has the submitted revision. B is a **verified mismatch**: the correct site is still one revision behind; record the difference for the owner, but don't claim why it happened or resubmit it. C is **not verified**: request a current target read. Neither the screenshot nor the gateway status can replace it.
+
+Now test a shortcut: treat “Accepted” as “Confirmed.” It looks right on A and falsely closes B and C. Then test the opposite shortcut, holding all three cases. It avoids the false closure but sends A for unnecessary review. Compare designs on both errors rather than just asking which one sounds more cautious.
+
+**Speak it through:** In one minute, tell the operator why you would ship read-only diagnosis first, what you would measure against the current manual process, and which observation would force you to halt the pilot. A concrete answer might track false closures and the time until an operator accepts a diagnosis. It should treat even one false confirmation on these test cases as a release blocker, not as an acceptable drop in an average.
+
+**Update log · 2026-12-18:** Added a three-ticket exercise so readers can test a capstone design before defending it.
+
 ## Optional exercises from the November programme
 
 These three written exercises extend the core programme. They are optional and do not count toward the 22 lessons. The 2–4 November [AI Native DevCon programme](https://tessl.io/devcon) confirms their topic and speaker context; the complete talks have not been independently reviewed here. The articles therefore explain practical architecture choices without attributing specific technical conclusions to the speakers.
