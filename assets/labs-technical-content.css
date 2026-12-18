@@ -231,3 +231,43 @@ body[data-page^="/labs/enterprise-context/mdg/"] #content:has(> .lab-contents) >
   .lab-contents ul { columns: auto; }
   .lab-contents a { min-height: 44px; padding-block: .55rem; }
 }
+
+/* AI Engineering: a dated editorial record, separate from the lesson. */
+#content .ai-lesson-log {
+  margin: 0 0 var(--space-6);
+  padding: var(--space-1) var(--space-4);
+  list-style: none;
+  color: var(--color-text);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-inline-start: 3px solid var(--color-accent);
+  border-radius: var(--radius-md);
+  font-size: var(--text-sm);
+  line-height: 1.55;
+}
+
+#content .ai-lesson-log > li {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  gap: var(--space-3);
+  align-items: start;
+  margin: 0;
+  padding: var(--space-3) 0;
+}
+
+#content .ai-lesson-log > li + li {
+  border-block-start: 1px solid var(--color-border);
+}
+
+#content .ai-lesson-log time {
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+  color: var(--color-accent-hover);
+}
+
+@media (max-width: 38rem) {
+  #content .ai-lesson-log > li {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-1);
+  }
+}

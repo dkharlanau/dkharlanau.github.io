@@ -51,11 +51,13 @@ semantic_links:
 
 A customer says a delivery never arrived. The order points to a parcel, and the parcel points to a loading scan. Those links help support find a record worth checking. They don't show that the driver handed over the parcel. To prove that, the team needs a matching delivery confirmation.
 
-I'd draw three things, but I wouldn't use the same kind of arrow. The first drawing connects the order, parcel, and records. That's the context graph: what belongs together? The second sets out the checks, like comparing the parcel number on both records. That's the procedure: what should you check? The third shows where the case can go next. That is the execution graph: who can take the next step, and under which condition?
+I would ask three questions before drawing a single arrow. First, what belongs to this order? The order and parcel links give us a place to look. Second, what counts as proof? The carrier's confirmation must match the current parcel number. Third, what can we do when proof is missing? The agent can ask for a check. It cannot mark the parcel as delivered.
 
-For example, if the order always leads directly to one delivery record, a database join may be enough. A graph becomes worth comparing when the route to the evidence varies: an order was split between two parcels, one parcel was reissued, or several systems refer to it by different IDs. The useful test is whether following those links finds the evidence without skipping the confirmation check. If a link is missing, the agent should say what it couldn't establish.
+Those questions help me keep three kinds of graph apart. The context graph connects records. The procedural graph puts the checks in order. The execution graph shows which step the application lets the agent take next. A trace is different: it records which path the agent actually took. If I want to know why the agent closed a case, I need the trace as well as the rule.
 
-The line I'd remember is this: **follow relationships to find evidence; follow the workflow to decide what may happen next.**
+Start with a database join when every order takes the same route to a confirmation. Now imagine the warehouse prints a replacement label. The old parcel points to the new one, and the carrier confirms only the new number. Following that link can find the right record. If the link is missing, the answer should be “I couldn't verify delivery,” not “It didn't arrive.” A better language model can't recover a fact your application never found.
+
+**Find the record, check the proof, then choose the next step.**
 
 ---
 
@@ -103,7 +105,7 @@ Observed order
 Target BP --replicated-from--> Source BP
    | transport data                 | source version
    v                                v
-Route-determination inputs <--- Message evidence
+Route-determination inputs ←── Message evidence
    |
    v
 Candidate route / no match
@@ -181,3 +183,9 @@ Related: [Agent Architecture](/labs/ai-ready/agent-architecture/) · [Official t
 **Remember:** Follow relationships for evidence. Follow the workflow for permission.
 
 **Source boundary:** Graph distinctions and demonstration are drawn from the speaker. The SAP case is a training example, not a report from a live deployment. The speaker’s demo was not independently reproduced.
+
+## Update log
+
+<ul class="ai-lesson-log" role="list" aria-labelledby="update-log">
+  <li><time datetime="2026-12-18">2026-12-18</time><span>Rewrote the opening around a parcel with a replacement label. Use it to tell apart finding a record, checking proof and choosing the next step.</span></li>
+</ul>

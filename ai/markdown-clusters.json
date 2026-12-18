@@ -34162,8 +34162,8 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 8943,
-        "heading_count": 7,
+        "body_characters": 9106,
+        "heading_count": 8,
         "headings": [
           "The core distinction",
           "Example: a three-stage incident router",
@@ -34171,7 +34171,8 @@
           "Why recursive decisions can go wrong",
           "Try it: route six incidents without a model",
           "Take it further: compare three routing designs",
-          "What this changes in a real architecture"
+          "What this changes in a real architecture",
+          "Update log"
         ],
         "internal_link_count": 3,
         "decision": "ready",
@@ -34349,8 +34350,8 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 11687,
-        "heading_count": 7,
+        "body_characters": 12074,
+        "heading_count": 8,
         "headings": [
           "Do not mix these three graphs",
           "What the loan demo actually shows",
@@ -34358,7 +34359,8 @@
           "A small portable graph contract",
           "Graph as code: when to compile a procedure",
           "Try it: follow the parcel, then check the proof",
-          "Try it: can the agent distinguish missing evidence from disagreement?"
+          "Try it: can the agent distinguish missing evidence from disagreement?",
+          "Update log"
         ],
         "internal_link_count": 4,
         "decision": "ready",
@@ -34547,8 +34549,8 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 13032,
-        "heading_count": 10,
+        "body_characters": 13214,
+        "heading_count": 11,
         "headings": [
           "Why request counts are misleading",
           "The three decisions",
@@ -34559,7 +34561,8 @@
           "Try it: replay four requests on one worker",
           "Take it further: test burst traffic",
           "Decision record to produce",
-          "Explain it in a two-minute architecture interview"
+          "Explain it in a two-minute architecture interview",
+          "Update log"
         ],
         "internal_link_count": 5,
         "decision": "ready",
