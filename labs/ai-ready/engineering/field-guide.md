@@ -51,6 +51,12 @@ semantic_links:
 
 [Models](#models-and-inference) · [Instructions and evidence](#instructions-and-evidence) · [Agents and tools](#agents-and-tools) · [Testing](#testing-the-answer) · [Running the system](#running-the-system)
 
+## One request, three different jobs
+
+The problem is easy to miss: a clear reply can sound as if the order has already been checked. In this example, a colleague asks about order 42. The order needs ten filters, but the current reservation shows eight. Code can compare the two numbers and report a shortage of two. A language model can explain that result in a short reply. If the lookup times out instead, there is no shortage figure to report.
+
+Two constraints matter throughout this guide: the application may read only records the caller is allowed to see, and a verified reservation does not authorize anyone to release the order. Those checks belong in the application, even when a model writes the reply.
+
 ## Models and inference
 
 **LLM and inference.** A large language model can read the colleague's message and suggest a follow-up question. *Inference* is using the trained model to produce that result. *Training* is the earlier work that changes what the model has learned. Calling a model again with a better prompt is another inference call, not another training run.

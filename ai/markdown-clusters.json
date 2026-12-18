@@ -31997,9 +31997,10 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 7419,
-        "heading_count": 6,
+        "body_characters": 8133,
+        "heading_count": 7,
         "headings": [
+          "One request, three different jobs",
           "Models and inference",
           "Instructions and evidence",
           "Agents and tools",
