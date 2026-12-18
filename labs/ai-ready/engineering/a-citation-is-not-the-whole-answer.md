@@ -27,6 +27,9 @@ semantic_links:
     title: "A Human Edit Is Not Always a Correction"
     url: "/labs/ai-ready/engineering/a-human-edit-is-not-always-a-correction/"
   - type: "same_domain"
+    title: "AI Engineering Terms: A Field Guide"
+    url: "/labs/ai-ready/engineering/field-guide/"
+  - type: "same_domain"
     title: "Split by Case, Not by Row"
     url: "/labs/ai-ready/engineering/split-by-case-not-by-row/"
   - type: "same_domain"
@@ -38,9 +41,6 @@ semantic_links:
   - type: "same_domain"
     title: "AI Engineering for Consultants and Systems Analysts"
     url: "/labs/ai-ready/engineering-course/"
-  - type: "same_domain"
-    title: "AI Engineering 04–06 · Does the receiving desk need an agent?"
-    url: "/labs/ai-ready/engineering-course/connected-systems/"
 # ai-discovery-managed:end
 ---
 # A Citation Is Not the Whole Answer

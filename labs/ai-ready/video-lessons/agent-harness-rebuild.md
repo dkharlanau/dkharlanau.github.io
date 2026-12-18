@@ -30,6 +30,9 @@ semantic_links:
     title: "AI engineering and architecture"
     url: "/labs/ai-ready/"
   - type: "same_domain"
+    title: "AI Engineering Terms: A Field Guide"
+    url: "/labs/ai-ready/engineering/field-guide/"
+  - type: "same_domain"
     title: "A Cheap Model Can Still Run an Expensive Agent"
     url: "/labs/ai-ready/video-lessons/agent-caching-task-economics/"
   - type: "same_domain"
@@ -38,9 +41,6 @@ semantic_links:
   - type: "same_domain"
     title: "The Agent Was Fine. The Platform Failed."
     url: "/labs/ai-ready/video-lessons/agent-platform-beyond-model-harness/"
-  - type: "same_domain"
-    title: "How Do You Evaluate an AI Answer with No Single Right Answer?"
-    url: "/labs/ai-ready/video-lessons/evaluating-answers-with-no-ground-truth/"
 # ai-discovery-managed:end
 ---
 # Before You Add Another AI Agent

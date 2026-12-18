@@ -5,7 +5,7 @@
   "canonical_url": "https://dkharlanau.github.io/ai/verified-pages.json",
   "description": "Machine-readable inventory of all reviewed and verified indexable pages across the public site. Intended for AI agents and search crawlers that need to know which pages are trustworthy and retrieval-ready.",
   "source": "scripts/generate_atlas_artifacts.py",
-  "count": 513,
+  "count": 514,
   "collections": [
     "_blog",
     "_glossary",
@@ -9535,6 +9535,25 @@
         "engineering",
         "release",
         "queues"
+      ]
+    },
+    {
+      "url": "https://dkharlanau.github.io/labs/ai-ready/engineering/field-guide/",
+      "title": "AI Engineering Terms: A Field Guide",
+      "description": "Understand LLMs, inference, harnesses, RAG, agents and evals through one warehouse example, with practical links to the AI Engineering course.",
+      "type": "labs",
+      "section": "ai-ready",
+      "status": "reviewed",
+      "verified": true,
+      "last_reviewed": "2026-12-18",
+      "last_modified_at": "2026-12-18",
+      "author": "Dzmitryi Kharlanau",
+      "tags": [
+        "ai",
+        "architecture",
+        "agents",
+        "retrieval",
+        "evaluation"
       ]
     },
     {

@@ -51,7 +51,7 @@ Take a support inbox for warehouse orders. One message comes with a record showi
 
 For those less clear messages, I might try a classifier. Its job would be to suggest a category from a short list or say that it can't choose. A language model might then help someone work through the cases that still need investigation. For example, it could suggest checking whether the order exists in the source before looking at the receiving system. Neither suggestion gives it permission to change an order.
 
-I'd build the rule and the handoff for unclear cases first. Then I'd replay the same inbox with a classifier and look at the mistakes, not just the average score. If it saves time on common cases but sends an important issue to the wrong team, that trade-off needs a decision. When a category can't be supported by the evidence, I'd rather see a clear handoff than a confident guess.
+I'd build the rule and the handoff for unclear cases first. Then I'd replay the same inbox with a classifier and look at the mistakes, not just the average score. If it saves time on common cases but sends an important issue to the wrong team, that trade-off needs a decision. When a category can't be supported by the evidence, I'd rather see a clear handoff than a confident guess. Here is the shortcut I use: **check with code, sort with a classifier, investigate with a model. If the evidence runs out, hand the question back.**
 
 ---
 
@@ -119,7 +119,22 @@ The approach may lower per-step latency, but recursion creates its own costs: de
 
 For SAP, the expensive failure is not merely a wrong sentence. It is a wrong business action based on incorrectly classified evidence. A router should **never** bypass the authorization and business control layer.
 
-## 50-minute practical experiment
+## Try it: route six incidents without a model
+
+Use four routes: **rule**, **classification**, **investigate**, or **ask first**. A rule uses a trusted field. Classification suggests a category for a person; it doesn't decide a fix. Investigation is read-only. Cover the key and choose a route for each incident.
+
+1. The order ID is present and the connector returns a verified processing failure.
+2. The incident says “The postcode is blank in the customer record.” There is no matching code in the ticket, but a likely team would help.
+3. The ticket says “This order went to the wrong warehouse.” Two authorized systems are available, and the records disagree.
+4. The message says “It's broken again,” without an order number or process name.
+5. The reservation record is current and shows zero units reserved for the confirmed order.
+6. The same sentence as case 2 appears, but now the sender asks the assistant to update the customer record.
+
+**Answer key.** Use a rule for 1 and 5: the trusted fields already support the next step. Suggest a master-data category for 2, for review only. Investigate 3 by finding which record owns the warehouse decision and checking the versions. Ask for a reference in 4. In 6 you may still suggest a category, but you cannot authorize the requested change from the wording. Hand it to the approval workflow. The route and the right to act are two different decisions.
+
+A sheet or even paper is enough for this pass. If a classifier later reduces triage effort on an unseen set, use it for that narrow job. Compare an LLM only where the next read depends on what earlier checks reveal. Keep the same permission checks either way.
+
+## Take it further: compare three routing designs
 
 Create 30 practice incidents: ten master-data defects, ten configuration or process-rule defects, and ten integration failures. Write some descriptions that sound alike even though they belong to different categories. Reserve new examples for a final check after you have made your routing choices.
 
