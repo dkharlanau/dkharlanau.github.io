@@ -45,17 +45,31 @@ semantic_links:
 ---
 # A Skill File Is Not a Security Review
 
-**Review what a skill can run, not just what its instructions say.** A skill can be a short file that explains a task. It can also point to other programs. Those programs may have access to things the person reading the file never thought about.
+**Review what a skill can run, not just what its instructions say.** A skill can make repeated work easier by telling an assistant which files to read and which steps to follow. The review gets more important when those steps include running software you didn't write.
 
-Say a colleague shares a skill that compares two product lists. The instructions describe a simple job: read two spreadsheets and write a report. When you look at how it does that, you find that it downloads a helper program. That changes the question. Now you need to know which version of the helper you would run, what it can reach, and whether it can change the next time you use the skill.
+## The comparison that took a detour
 
-For a first check, I'd give it two small sample files and nowhere else to look. I'd leave out credentials and keep the test offline. If a download is required before it can compare two local spreadsheets, I'd stop and find out why. The test might show a missing dependency rather than a security problem, but I'd want to identify that dependency before making an exception.
+Suppose a colleague gives you a skill to compare two lists of products. One list comes from the sales system, the other from the warehouse. You want a short report of products that appear in only one list. The skill's description is exactly what you'd hope to see: open the two spreadsheets, match them by product reference, and write the differences to a file.
 
-Then I'd compare the observed reads and writes with the job we agreed on. I expect it to read the sample files and create one report. If it also writes somewhere unexpected, that doesn't tell me why, but it does give me a reason to pause.
+Then you follow one line in the instructions. It says to run a helper that isn't in the repository. The helper will be downloaded when the skill runs. Maybe it's a perfectly good library for reading Excel files. But if it arrives at run time, what exactly would you be approving today? Would the next run use those same bytes? And does this small comparison really need a network connection once the two files are already on the computer?
 
-The decision isn't whether the skill sounds useful. It's whether I can account for what I'm about to let it do. I would keep that decision tied to the version I reviewed.
+I don't need to decide whether the author had good intentions to answer those questions. I need to decide which code the team is willing to run and what that code will be able to reach. A description is a claim about the job. A versioned helper is something we can examine. A restriction in the environment is something that can still hold if the instructions are mistaken.
 
-I'd keep the review small enough to repeat. Write down which files the skill needs and which result it should leave behind. After an update, check the version of each helper before repeating the same run. A restriction that prevents a download is doing its job; turning off that restriction just to make the test pass would hide the very decision we need to make.
+## Make the first run deliberately small
+
+For a local spreadsheet comparison, I'd write down the expected boundary first. It can read two practice files and write one report. It doesn't need company login details, other folders or a network connection. Use a disposable workspace with no production records. Let the runtime enforce that boundary; don't rely on a sentence in the skill saying it will behave.
+
+Before running anything unfamiliar, follow the references from the instructions into the scripts and libraries they depend on. Check where they come from, which versions are used, and whether setup and runtime use the same environment. If this is work we repeat every week, I would prefer a small package with a fixed version over a download that changes every time. If the job really needs a dependency, somebody has to review that dependency and decide how to obtain it. The spreadsheet itself gives us no reason to turn on unrestricted network access.
+
+I would then run the reviewed version on two small files. Give it one product on both lists, one that's missing from the second, and a repeated reference with two different descriptions. I'd expect it to report the missing product and flag the repeated reference for review rather than quietly choosing one description. Those examples help me see whether the report is useful; the environment's access record tells me whether the run stayed within its bounds. If the helper asks for another folder or fails because the network is off, stop to understand why. A restriction getting in the way may expose a legitimate requirement or an unnecessary step. Turning it off immediately would hide the distinction.
+
+## Decide what the test actually bought you
+
+At this point I'd compare what I expected with what I saw. Did the comparison produce the right three outcomes? Did it read just the files we permitted, and write only the report? If a feature of the skill wasn't used in this run, I can't claim we observed that path. A test with sample data gives me evidence about the version and cases I tried under those restrictions. It doesn't make logging in to a production system the next automatic step.
+
+The practical choice might be to keep using a small script the team controls. Or it might be to accept the external helper after pinning its version and checking that it's useful within the boundary. Either way, record the decision with the versions you reviewed. When an update replaces a dependency, repeat the relevant checks rather than carrying over the old approval. If the comparison later needs a live product lookup, I'd add that as a separate, reviewed tool. Give it the product reference it needs rather than sending both spreadsheets to it.
+
+Here's a way to explain the review in your own words: **what runs, what can it reach, and what remains after it stops?** If you're not sure about one of those, don't give the skill more access just to find out. First make the job smaller and decide what evidence would let you trust it.
 
 ---
 
@@ -144,6 +158,7 @@ Then build a short review record: intended purpose, expected commands, observed 
 ## Update log
 
 <ul class="ai-lesson-log" role="list" aria-labelledby="update-log">
+  <li><time datetime="2026-12-18">2026-12-18</time><span>Expanded the spoken lesson with a spreadsheet comparison, a dependency review and a small test with explicit access limits.</span></li>
   <li><time datetime="2026-12-18">2026-12-18</time><span>Explained how to repeat a restricted skill review after a dependency changes. Added an English speaking exercise with a new decision to explain and a self-check.</span></li>
   <li><time datetime="2026-12-17">2026-12-17</time><span>Added a spreadsheet comparison example to show what to check before granting a shared skill access.</span></li>
 </ul>
