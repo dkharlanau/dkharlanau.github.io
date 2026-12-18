@@ -7,11 +7,11 @@
   "summary": {
     "skills": 43,
     "tracks": 6,
-    "lab_pages": 415,
-    "mapped": 226,
+    "lab_pages": 416,
+    "mapped": 227,
     "excluded": 4,
     "needs_decision": 185,
-    "decision_coverage_percent": 55.4
+    "decision_coverage_percent": 55.5
   },
   "track_stats": {
     "sales": {
@@ -281,6 +281,19 @@
           ]
         }
       ]
+    },
+    {
+      "source_file": "labs/ai-ready/engineering/field-guide.md",
+      "route": "/labs/ai-ready/engineering/field-guide/",
+      "title": "AI Engineering Terms: A Field Guide",
+      "state": "mapped",
+      "career_impact": "mapped",
+      "skills": [
+        "ai-agents-mcp",
+        "ai-evaluation",
+        "ai-retrieval"
+      ],
+      "reason": ""
     },
     {
       "source_file": "labs/ai-ready/engineering/give-the-pilot-a-stop-rule.md",

@@ -171,7 +171,9 @@ Find the stale and denied cases in the output. For each, say which fact is known
 
 The receipt records the observed steps separately from the answer key, and fingerprints the cases, key and decision code. If any expected check disagrees with the observed run, the script exits with a hold. A passing receipt only describes these local cases; it does not authorize a real order release. To take the idea further, name the production evidence you would need and one failure that would make you stop the pilot.
 
-## How to develop the next change
+## AI Engineering terms and methods
+
+- [AI Engineering Terms: A Field Guide](/labs/ai-ready/engineering/field-guide/): see what the model, evidence, harness and tests each do in one warehouse example.
 
 - [What Should Drive the Next Change?](/labs/ai-ready/engineering/what-should-drive-the-next-change/): choose a development method based on what you still need to find out. The text is written to read aloud.
 
