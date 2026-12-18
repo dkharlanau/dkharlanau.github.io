@@ -49,9 +49,15 @@ semantic_links:
 
 Say a colleague wants to cancel a service. The assistant says they need to give thirty days' notice, and it quotes a contract. The answer looks solid. Then the colleague opens the signed renewal and finds a clause that says sixty days. Both documents are real, and both numbers appear in the file. The question is which clause applies to the proposed cancellation date.
 
-I would first search by contract number and check the effective dates. Then I would look at the actual passage the assistant received. If it only saw the old clause, look for the point where the renewal dropped out. It may never have been indexed, or an older version may have ranked above it. If the assistant had both clauses and still chose thirty days, give it the verified renewal and the relevant date and ask again. Now you can see whether the main problem is finding the evidence or applying it. If the renewal is restricted, a better search match is not a reason to show it. The assistant can say that it could not verify the applicable clause from the records it was allowed to use.
+I would start with something we can settle without a model. Both versions refer to the same contract, but only one applies on the date we care about. I would ask the person who owns the contract to confirm that date and the clause. Now I have an answer I can check against. Otherwise I might spend an afternoon tuning search and still be testing the wrong rule.
 
-Start with the smallest test you can repeat: one question, two versions, and a clearly agreed answer. Once the right evidence reaches the answer step, it makes sense to compare models. Until then, change the part of the system that lost the clause.
+Next I would look at three things: what the system was allowed to search, what search actually returned, and what reached the model. Those are different checkpoints. The renewal might be in the system but not available to this user. It might come back from search, then get dropped when the application shortens the context. And if the model receives the right clause and still answers thirty days, that's a different problem. I would check whether the cancellation date was clear and whether the answer used the right version before trying a stronger model.
+
+Here's how I would choose the first fix. If I know the contract number and the date, I want an exact lookup: find that contract, then select the version that was in force. I don't need a passage that sounds like the question. But if the person only remembers something about leaving the service early, searching by meaning can help find the relevant clause. Even then, I want the system to confirm the contract and date before it uses what it found.
+
+To test that choice, I would keep the question and model the same. First I run the request as it normally works. Then, with the same permissions, I give it the confirmed clause and date directly. If that fixes the answer, I have a reason to inspect the path that supplies evidence. If it still gets the answer wrong, there is no point adjusting search until I understand how it read that clause. And if the user is not allowed to see the renewal, I don't give it to the model for that user's request. The useful answer is that the applicable clause could not be verified from the available records.
+
+Think of retrieval as choosing which page lands on your desk. Reading it correctly is a separate job. Test both before replacing the reader.
 
 ---
 
@@ -134,5 +140,6 @@ Related: [Data and RAG](/labs/ai-ready/data-rag/) · [Retrieval Benchmark](/labs
 ## Update log
 
 <ul class="ai-lesson-log" role="list" aria-labelledby="update-log">
+  <li><time datetime="2026-12-18">2026-12-18</time> <span>Expanded the contract example to show where the renewal can disappear and how to test search separately from interpretation.</span></li>
   <li><time datetime="2026-12-17">2026-12-17</time> <span>Added two contract versions to help separate missing evidence from a model reading the right evidence incorrectly.</span></li>
 </ul>

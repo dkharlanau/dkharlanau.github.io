@@ -222,6 +222,36 @@ These three written exercises extend the core programme. They are optional and d
 
 **Recommended sequence:** context lifecycle → legacy change envelope → agentic SDLC. The output is one small, testable migration-validation change with an evidence ledger and an explicit owner.
 
+## AI engineering trends worth trying
+
+*December 2026 · Four directions to try, not a list of products to buy.*
+
+A useful trend changes a decision you have to make. The question here is not what to install next. It is what each approach would let you do better and how you could tell.
+
+### Connect tools without giving up control
+
+[MCP](https://modelcontextprotocol.io/docs/learn/architecture) gives compatible applications a shared way to discover and call tools. Start with one read-only operation that has a clear job. A reservation lookup needs a confirmed order number; it does not need permission to release the order. If only one application calls one function, a direct call may be simpler.
+
+**Try it:** In [Lesson 20](/labs/ai-ready/video-lessons/work-oriented-mcp-and-code-mode/), compare exposing several raw lookups with one tool that returns the facts for a single task.
+
+### Treat context as an engineering input
+
+A prompt states the task. [Context engineering](https://www.anthropic.com/research/effective-context-engineering-for-ai-agents) also asks which records, instructions and tool results should reach the model at this step. Start with the same question and two versions of a policy. If the answer cites the older one, check which version actually reached the model before changing the prompt or model.
+
+**Try it:** Use [Prompt and Context Engineering](/labs/ai-ready/engineering/prompt-context/) to separate instructions from evidence and decide what to leave out.
+
+### Follow relationships when a direct lookup falls short
+
+[GraphRAG](https://microsoft.github.io/graphrag/) is one approach to organizing and retrieving connected evidence. You don't need a graph just to look up an order by number. But when a parcel gets a replacement label, following the link to the new parcel can find a confirmation that a direct join on the old label misses. The new link helps find proof; it is not proof itself.
+
+**Try it:** [Follow the Parcel, Then Check the Proof](/labs/ai-ready/video-lessons/graph-engineering-execution-context/#try-it-follow-the-parcel-then-check-the-proof) compares a direct join with a graph walk. It does not install or benchmark GraphRAG.
+
+### Test behaviour before you release
+
+[Eval-driven development](https://developers.openai.com/api/docs/guides/evaluation-best-practices) starts with cases that can change a release decision. A higher average can hide a new mistake, such as saying an order is ready using another order’s reservation. Keep that case visible, and keep a trace so you can see which record the system used.
+
+**Try it:** In [When a Better Score Hides a Worse Decision](/labs/ai-ready/engineering/when-a-better-score-hides-a-worse-decision/), replay the same cases before and after a change. Decide which mistake should stop the release.
+
 ## More practice
 
 - [Tool Selection Playbook](/labs/ai-ready/video-lessons/tool-selection-playbook/) compares tools for retrieval, tracing and evaluation across three experiments.
