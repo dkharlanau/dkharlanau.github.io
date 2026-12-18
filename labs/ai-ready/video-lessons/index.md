@@ -103,6 +103,7 @@ I update the course as the field changes. I select recent engineering talks, doc
   {% elsif module.id == 3 %}
   <p><strong>Build lesson:</strong> <a href="/labs/ai-ready/engineering/when-a-better-score-hides-a-worse-decision/">When a Better Score Hides a Worse Decision</a>. Compare the same cases by behaviour before approving a change.</p>
   <p><strong>Build lesson:</strong> <a href="/labs/ai-ready/engineering/a-citation-is-not-the-whole-answer/">A Citation Is Not the Whole Answer</a>. Keep the link and remove the exception to test what the evidence actually supports.</p>
+  <p><strong>Build lesson:</strong> <a href="/labs/ai-ready/engineering/a-human-edit-is-not-always-a-correction/">A Human Edit Is Not Always a Correction</a>. Decide which reviewer edits belong in an evaluation set.</p>
   {% elsif module.id == 4 %}
   <p><strong>Build lesson:</strong> <a href="/labs/ai-ready/engineering/when-to-reuse-an-ai-answer/">When Can You Reuse an AI Answer?</a> Test whether a saved reply still matches the current policy before reusing it.</p>
   <p><strong>Build lesson:</strong> <a href="/labs/ai-ready/engineering/observability/">Follow One Request Before You Change the Model</a>. Use two identical replies to practise finding the right team to call.</p>

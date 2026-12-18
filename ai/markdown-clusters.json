@@ -1,16 +1,16 @@
 {
   "schema": "dkharlanau.markdown_clusters",
   "schema_version": "1.0",
-  "generated_at": "2026-12-17T00:00:00Z",
+  "generated_at": "2026-12-18T00:00:00Z",
   "canonical_url": "https://dkharlanau.github.io/ai/markdown-clusters.json",
   "source": "scripts/generate_atlas_artifacts.py",
   "description": "Cluster-aware Markdown inventory for AI search routing. Readiness is structural; retrieval eligibility still requires the repository's reviewed, verified, indexable policy.",
   "summary": {
-    "markdown_pages": 1123,
-    "indexable_pages": 724,
-    "reviewed_retrieval_pages": 510,
+    "markdown_pages": 1124,
+    "indexable_pages": 725,
+    "reviewed_retrieval_pages": 511,
     "routing_pages": 7,
-    "ready_pages": 717,
+    "ready_pages": 718,
     "needs_metadata": 1,
     "needs_depth": 6,
     "deferred_pages": 399
@@ -1875,10 +1875,10 @@
     {
       "id": "pages",
       "label": "Public site pages",
-      "page_count": 126,
-      "indexable_count": 65,
-      "retrieval_count": 50,
-      "ready_count": 64,
+      "page_count": 127,
+      "indexable_count": 66,
+      "retrieval_count": 51,
+      "ready_count": 65,
       "urls": [
         "https://dkharlanau.github.io/atlas/glossary/available-to-promise/",
         "https://dkharlanau.github.io/atlas/glossary/clean-core/",
@@ -1894,6 +1894,7 @@
         "https://dkharlanau.github.io/labs/ai-ready/data-rag/",
         "https://dkharlanau.github.io/labs/ai-ready/engineering-course/progress/",
         "https://dkharlanau.github.io/labs/ai-ready/engineering/a-citation-is-not-the-whole-answer/",
+        "https://dkharlanau.github.io/labs/ai-ready/engineering/a-human-edit-is-not-always-a-correction/",
         "https://dkharlanau.github.io/labs/ai-ready/engineering/embeddings-vector-search/",
         "https://dkharlanau.github.io/labs/ai-ready/engineering/give-the-pilot-a-stop-rule/",
         "https://dkharlanau.github.io/labs/ai-ready/engineering/memory-state/",
@@ -31832,6 +31833,47 @@
       }
     },
     {
+      "source_file": "labs/ai-ready/engineering/a-human-edit-is-not-always-a-correction.md",
+      "canonical_url": "https://dkharlanau.github.io/labs/ai-ready/engineering/a-human-edit-is-not-always-a-correction/",
+      "title": "A Human Edit Is Not Always a Correction",
+      "description": "Tell model mistakes apart from later policy changes and order-specific exceptions before using reviewer edits as evaluation examples.",
+      "content_type": "labs",
+      "section": "ai-ready",
+      "clusters": [
+        "pages"
+      ],
+      "primary_cluster": "pages",
+      "tags": [
+        "ai",
+        "engineering",
+        "evaluation",
+        "human-review"
+      ],
+      "related_urls": [],
+      "permalink": "/labs/ai-ready/engineering/a-human-edit-is-not-always-a-correction/",
+      "status": "reviewed",
+      "verified": true,
+      "sitemap": true,
+      "readiness": {
+        "title_present": true,
+        "description_present": true,
+        "permalink_present": true,
+        "h1_present": true,
+        "substantive": true,
+        "body_characters": 3469,
+        "heading_count": 1,
+        "headings": [
+          "After listening: route the edit before you score it"
+        ],
+        "internal_link_count": 2,
+        "decision": "ready",
+        "reason": "Markdown has the minimum title, description, permalink, heading, and substantive-content signals.",
+        "indexable": true,
+        "reviewed_retrieval_eligible": true,
+        "routing_eligible": false
+      }
+    },
+    {
       "source_file": "labs/ai-ready/engineering/embeddings-vector-search.md",
       "canonical_url": "https://dkharlanau.github.io/labs/ai-ready/engineering/embeddings-vector-search/",
       "title": "AI Ready — Embeddings and Vector Search",
@@ -34310,7 +34352,7 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 15431,
+        "body_characters": 15545,
         "heading_count": 10,
         "headings": [
           "Module ·",
@@ -34324,7 +34366,7 @@
           "More practice",
           "Editorial and source checks"
         ],
-        "internal_link_count": 33,
+        "internal_link_count": 34,
         "decision": "ready",
         "reason": "Markdown has the minimum title, description, permalink, heading, and substantive-content signals.",
         "indexable": true,
