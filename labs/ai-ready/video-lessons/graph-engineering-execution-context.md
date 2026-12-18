@@ -105,7 +105,7 @@ Observed order
 Target BP --replicated-from--> Source BP
    | transport data                 | source version
    v                                v
-Route-determination inputs <--- Message evidence
+Route-determination inputs ←── Message evidence
    |
    v
 Candidate route / no match
@@ -186,4 +186,6 @@ Related: [Agent Architecture](/labs/ai-ready/agent-architecture/) · [Official t
 
 ## Update log
 
-- **2026-12-18:** Rewrote the opening around a parcel with a replacement label. Use it to tell apart finding a record, checking proof and choosing the next step.
+<ul class="ai-lesson-log" role="list" aria-labelledby="update-log">
+  <li><time datetime="2026-12-18">2026-12-18</time><span>Rewrote the opening around a parcel with a replacement label. Use it to tell apart finding a record, checking proof and choosing the next step.</span></li>
+</ul>

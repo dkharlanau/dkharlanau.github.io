@@ -202,4 +202,6 @@ Open risk: Long generation may exceed its estimated memory budget.
 
 ## Update log
 
-- **2026-12-18:** Rewrote the printer example around three choices: start, wait, or decline. Added a four-request Python replay so you can compare how many finish on time.
+<ul class="ai-lesson-log" role="list" aria-labelledby="update-log">
+  <li><time datetime="2026-12-18">2026-12-18</time><span>Rewrote the printer example around three choices: start, wait, or decline. Added a four-request Python replay so you can compare how many finish on time.</span></li>
+</ul>

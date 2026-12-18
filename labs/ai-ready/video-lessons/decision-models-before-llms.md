@@ -160,4 +160,6 @@ A language model is excellent at synthesis, ambiguity and explanation. It should
 
 ## Update log
 
-- **2026-12-18:** Added six incidents and an answer key. Practise choosing a rule, a classifier, a language model, or a handoff without running a model.
+<ul class="ai-lesson-log" role="list" aria-labelledby="update-log">
+  <li><time datetime="2026-12-18">2026-12-18</time><span>Added six incidents and an answer key. Practise choosing a rule, a classifier, a language model, or a handoff without running a model.</span></li>
+</ul>
