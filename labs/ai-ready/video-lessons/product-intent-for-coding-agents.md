@@ -55,9 +55,20 @@ For the narrower change, I’d give the agent the old decision and two cases to 
 
 Before you approve a feature, ask what an earlier version taught the team. One example that preserves that lesson can tell you more than another happy-path test.
 
+I'd keep the old decision beside the new example, not bury it in a conversation the next developer won't find. The issue can explain why review matters; a test can prove that an unchecked order stays pending. They do different jobs. If the policy changes later, update the decision and the test together so the next reader can tell what changed and why.
+
 ---
 
 **After listening**
+
+<h2 id="speak-it-through">Speak it through</h2>
+
+Close the article and take about a minute to answer aloud in English. A team wants a Confirm all button back. A previous decision removed it because people confirmed orders they hadn't reviewed. Explain a narrower design and the two cases you'd test.
+
+<details>
+<summary>What to listen for in your answer</summary>
+<p>Verify with the process owner that the goal is to confirm already checked orders faster. A checked order can be included; an unchecked order must stay in the queue. If the business wants to allow skipped checks, that is a new policy decision.</p>
+</details>
 
 Tom Moor (Linear) discusses missing product context in [What Your Coding Agent Can't See in the Code](https://aietalks.com/talks/what-your-coding-agent-cant-see-in-the-code). The same problem matters in long-lived ERP systems.
 
@@ -121,3 +132,9 @@ Related: [Evidence-backed PRs](/labs/ai-ready/video-lessons/evidence-backed-ai-p
 **Source boundary:** Linear workflow details are drawn from the speaker's account. The SAP scenario and decision record are synthetic.
 
 *Agent-reviewed educational interpretation; all SAP scenarios are synthetic. Speaker reports are not independent findings.*
+
+## Update log
+
+<ul class="ai-lesson-log" role="list" aria-labelledby="update-log">
+  <li><time datetime="2026-12-18">2026-12-18</time><span>Connected the previous product decision to a regression test for the new change. Added an English speaking exercise with a new decision to explain and a self-check.</span></li>
+</ul>

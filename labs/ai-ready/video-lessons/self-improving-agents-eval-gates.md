@@ -53,9 +53,20 @@ I would start by finding out what happened on both sides of the handoff. Give th
 
 Then compare the proposed fix with the version already in use on cases the agent didn't see while making the change. Read the tool trace, not just the answer. If it gives better advice but still sends a second message on one unknown outcome, hold the release. A person should be able to point to what changed, replay the incident, and restore the earlier version if needed. That's how the team can benefit from the agent's suggestions without asking it to sign off on its own work.
 
+I would keep the proposal, the test cases and the release decision in separate places. The proposal can change the instructions or suggest a workflow rule. A versioned set of checks can then compare old and new behavior. The people who own releases decide what ships, and an urgent fix still has to satisfy the rule that protects the shipment.
+
 ---
 
 **After listening**
+
+<h2 id="speak-it-through">Speak it through</h2>
+
+Close the article and take about a minute to answer aloud in English. An agent proposes to ban retries after a duplicate shipment update. Explain how you would check whether its fix solves the incident without breaking legitimate retries.
+
+<details>
+<summary>What to listen for in your answer</summary>
+<p>Use cases for both an unknown outcome and a confirmed rejection, plus unseen cases. Inspect the next action in the trace, not just the reply. The workflow must keep unsafe resends blocked, while release approval and rollback stay outside the agent.</p>
+</details>
 
 **Release context.** Treat the agent as an author of a candidate change, not the owner of promotion. Compare with the currently approved version on held-out cases, using the same inputs and authorization boundaries.
 
@@ -120,3 +131,9 @@ Related: [Evidence-backed PRs](/labs/ai-ready/video-lessons/evidence-backed-ai-p
 **Source boundary:** LinkedIn's system and reported improvements are speaker accounts. SAP incidents, safeguards and tests are independent recommendations.
 
 *Agent-reviewed educational interpretation; the SAP scenarios are practice cases, not production results. Speaker reports are not independent findings.*
+
+## Update log
+
+<ul class="ai-lesson-log" role="list" aria-labelledby="update-log">
+  <li><time datetime="2026-12-18">2026-12-18</time><span>Explained how to separate a proposed fix, comparison checks and release approval. Added an English speaking exercise with a new decision to explain and a self-check.</span></li>
+</ul>

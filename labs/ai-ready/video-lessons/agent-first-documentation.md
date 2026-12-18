@@ -61,6 +61,15 @@ The third parcel is worth keeping in the test: nobody checked its seal. A shorte
 
 **After listening**
 
+<h2 id="speak-it-through">Speak it through</h2>
+
+Close the article and take about a minute to answer aloud in English. Search returns only the paragraph saying a parcel may go back on the shelf. Explain what you would change in the guide and how to check that you didn't change the underlying policy.
+
+<details>
+<summary>What to listen for in your answer</summary>
+<p>Put the broken-seal exception beside the rule and identify who owns it. Compare intact, torn and unchecked seals before and after. The expected decisions stay the same; somebody reading only the search result should no longer have to guess.</p>
+</details>
+
 That is how I read [Most of Your Docs Readers Are Now AI Agents](https://aietalks.com/talks/most-of-your-docs-readers-are-now-ai-agents), a discussion with Hahnbee Lee (Mintlify) and Lincoln Murr (Coinbase). The speakers report that agent visits rose on Mintlify-hosted docs. That describes their observations, not the audience of every website.
 
 <figure>
@@ -154,6 +163,7 @@ Further reading: [AI Ready — Data & RAG](/labs/ai-ready/data-rag/) · [Prompt 
 ## Update log
 
 <ul class="ai-lesson-log" role="list" aria-labelledby="update-log">
+  <li><time datetime="2026-12-18">2026-12-18</time><span>Added an English speaking exercise with a new decision to explain and a self-check.</span></li>
   <li><time datetime="2026-12-18">2026-12-18</time> <span>Explained the difference between a documentation edit and a policy change, and added a five-minute exercise to check that moving an exception closer does not change the rule.</span></li>
   <li><time datetime="2026-12-17">2026-12-17</time> <span>Added a torn-seal example to show why a rule and its exception should be found together.</span></li>
 </ul>

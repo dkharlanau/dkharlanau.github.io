@@ -55,9 +55,20 @@ I'd compare this read-only version with the team's normal checklist on one type 
 
 Even when the proposal is good, someone still owns the decision to carry it out. Only after a narrow action has its own approval, stop control and recovery plan would I consider letting the software execute it.
 
+I'd give the support lead three distinct choices: let the assistant gather evidence, let it draft a proposed action, or let a controlled workflow execute an approved action. A draft is a useful middle step. The engineer can see whether the assistant picked the right record without having to recover from a wrong resend.
+
 ---
 
 **After listening**
+
+<h2 id="speak-it-through">Speak it through</h2>
+
+Close the article and take about a minute to answer aloud in English. A monitor reports success, yet the buyer still sees an old address. Explain the first role you would give an AI teammate and the evidence needed before it could do more.
+
+<details>
+<summary>What to listen for in your answer</summary>
+<p>Let it collect the source change, destination value and document reference without writing. Compare its diagnosis with the team's checklist, including a missing destination record. A useful diagnosis isn't authorization; a controlled write needs separate approval and recovery.</p>
+</details>
 
 **Source:** Swaapnika Motapothula, Chinmay Gandhi and Vlad Tsvang (Meta), *“Give Your On-Call Its Own AI Teammate”*, AI Engineer, 10 November 2026 (15 min). [Original talk and presentation](https://ai.engineer/talks/_NBx2NNOuA4-give-your-on-call-its-own-ai).
 
@@ -133,5 +144,6 @@ Test a read-only assistant against a fixed manual checklist. Require the agent t
 ## Update log
 
 <ul class="ai-lesson-log" role="list" aria-labelledby="update-log">
+  <li><time datetime="2026-12-18">2026-12-18</time><span>Explained why drafting a proposed action is a separate step before execution. Added an English speaking exercise with a new decision to explain and a self-check.</span></li>
   <li><time datetime="2026-12-17">2026-12-17</time><span>Reworked the supplier-address case to separate a message marked sent from a confirmed change in the receiving system.</span></li>
 </ul>

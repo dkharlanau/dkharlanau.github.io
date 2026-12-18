@@ -55,9 +55,20 @@ Now suppose people also bring two large files and ask which rows disagree. The b
 
 Ask yourself what must always be true of a useful answer to the user's question. Put those checks in the tool. Let the agent choose how to investigate only where the work really changes from one case to the next.
 
+If this check must work with several agent clients, I'd consider the Model Context Protocol as a way to publish the same tool interface. For one application, a normal function or a small web service may be enough. In either case, define which user the service is acting for and what counts as a usable answer. The protocol doesn't settle those questions for you.
+
 ---
 
 **After listening**
+
+<h2 id="speak-it-through">Speak it through</h2>
+
+Close the article and take about a minute to answer aloud in English. An agent needs to verify an address change, then a different team asks it to compare two large files. Explain which task belongs in one read-only tool and where isolated code might be worth it.
+
+<details>
+<summary>What to listen for in your answer</summary>
+<p>The address check has known steps: read the source, message and destination, and report an unverified destination when needed. File exploration may benefit from small programs in an isolated workspace with approved access. Neither job grants permission to change the address.</p>
+</details>
 
 **Tool design problem.** Raw methods let a model choose too much: which records to fetch, which fields to combine, and which credentials to use. For a repeated business task, first give it one narrow read-only tool that returns evidence an owner can check.
 
@@ -121,3 +132,9 @@ Related: [Tools and MCP](/labs/ai-ready/tools-mcp/) · [Agent with Approval](/la
 **Source boundary:** Tool redesign and sandbox benefits are speaker-reported. SAP tools and interface names above are synthetic architecture sketches.
 
 *Agent-reviewed educational interpretation; all SAP scenarios are synthetic. Speaker reports are not independent findings.*
+
+## Update log
+
+<ul class="ai-lesson-log" role="list" aria-labelledby="update-log">
+  <li><time datetime="2026-12-18">2026-12-18</time><span>Explained when a normal tool interface is enough and when MCP can help. Added an English speaking exercise with a new decision to explain and a self-check.</span></li>
+</ul>

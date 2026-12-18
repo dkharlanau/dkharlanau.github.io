@@ -53,9 +53,24 @@ To find out, I would give both assistants the same batch of tickets and agree in
 
 The decision depends on where the cost is. If most of the time goes into filling in a reference we already have, a simple lookup might save more than a different model. If repeated instructions are the expensive part, I would test whether we can reuse them without sharing customer information. Either way, the comparison ends when the next person can do their job, not when the assistant stops talking.
 
+But a cheaper result is not the same as a good investment. Say we compare the new assistant with the work the team already does. We handle two hundred similar tickets per month, and both routes produce one hundred and eighty answers the warehouse can use. The new route saves ten hours after review, failed attempts and handoffs. At sixty euros an hour, that's six hundred euros of possible capacity value. It isn't six hundred euros back in the budget. If only half of that time can be used for work we would otherwise have to pay for or leave undone, I would count three hundred euros as economic value and show the assumption.
+
+Now put that beside the bill. The assistant costs two hundred euros each month to run, and the setup cost is a thousand. After six months, the estimated value is eighteen hundred euros, and the investment has cost twenty-two hundred. We are four hundred euros short, even though every month looks better once the system is running. At that same rate it would take ten months to recover the setup cost. If the team has no use for the freed time, the economic case gets weaker. If we can show a reduction in paid overtime, I would report that separately as a cash effect. I would never count the same hour as both.
+
+There's one result I would not trade away for that saving. If the new route sends an urgent delivery to the wrong queue and the baseline does not, I would stop to find out why, even if the average looks good. Keep the same definition of an accepted ticket, look at failures separately, and ask the team where the freed hours actually went. That's the difference between timing a task and making a case for investment.
+
 ---
 
 **After listening**
+
+<h2 id="speak-it-through">Speak it through</h2>
+
+Close the article and take about a minute to answer aloud in English. An AI pilot frees ten hours a month but changes no salaries or overtime. Explain how you would present the result, the costs you would subtract, and what result could make you stop even with a positive estimate.
+
+<details>
+<summary>What to listen for in your answer</summary>
+<p>Report the hours as capacity; assign value only to the share that can be put to useful work. Report cash effects separately and don't count the same hour twice. Compare with setup and operating costs at the same quality bar; a serious new misroute can stop the pilot regardless of return.</p>
+</details>
 
 **Problem to measure.** A low token bill can hide costly follow-up. Use the same definition of an accepted case across both designs, and keep retry and reviewer time in the comparison.
 
@@ -77,6 +92,26 @@ For one accepted case, separate:
 | Human correction | Minutes per case | Improve grounding, UI and acceptance criteria |
 
 **Working formula:** cost per accepted case = (model + tools + hosting + rework cost) / accepted cases. State the period and dataset. Do not divide by all calls if most calls did not produce an accepted business result.
+
+## Calculate the return on an AI pilot
+
+Start with the actual alternative: today's process, or a simpler workflow you could deploy instead. Compare like-for-like case volumes and difficulty. If possible, alternate comparable tickets between routes, or replay the same de-identified cases with different reviewers to reduce learning effects. Measure from intake to an accepted result, include manual fallback and every retry, and report the accepted count and critical misses separately. The study [Generative AI at Work](https://doi.org/10.1093/qje/qjae044) uses issues resolved per hour as a productivity measure. That is a useful example of measuring completed work; its reported gains are not inputs to this exercise.
+
+For this short, undiscounted practice case:
+
+- **Monthly economic benefit** = (baseline minutes − pilot minutes) ÷ 60 × cost per hour × share of saved time put to use.
+- **Incremental cost over the period** = one-time setup + months × recurring cost. Include only additional costs here: evaluation and integration during setup, then tools, hosting, maintenance and monitoring as applicable. If reviewer time is already in the pilot minutes, do not add it again.
+- **Economic ROI** = (benefit over the period − incremental cost) ÷ incremental cost. Show cash savings separately; a capacity estimate is not a payroll saving. Simple payback is setup cost divided by positive monthly net benefit, assuming a steady run rate. It is not a discounted forecast or a promise.
+
+Download [the calculator](/assets/examples/ai-roi/ai_roi.py) and [the editable warehouse inputs](/assets/examples/ai-roi/warehouse.json) to the same folder. Run with Python 3, without network access or an AI account:
+
+~~~bash
+python3 ai_roi.py warehouse.json
+~~~
+
+The default case should show ten hours freed, EUR 300 of valued capacity per month, EUR 400 of negative value over six months, **−18.2% economic ROI** and a ten-month simple payback. Now change `usable_share` from 0.5 to 0 and to 1. Expect no payback in the first case and approximately +63.6% six-month ROI in the second. Leave the numbers unchanged and set `critical_quality_pass` to false. The estimate stays the same, but the quality gate fails. The calculator checks reported inputs; it cannot verify the quality of a real pilot.
+
+For an actual pilot, track minutes, quality and cost for a comparable batch before estimating monthly volume. Keep observed results separate from forecasts. For longer or uneven cash flows, compare discounted incremental cash flows as well; don't annualize a good week.
 
 ## Understand the prompt-cache boundary
 
@@ -126,3 +161,10 @@ Related: [Token Economics](/labs/ai-ready/build-operate/#token-economics) · [Ag
 **Source boundary:** The headline cost comparison is reported by Artificial Analysis; formulas and SAP experiments are independent teaching proposals.
 
 *Editorial review covers the educational reasoning and practice examples. Speaker reports are not independent findings; no live SAP experiment was performed.*
+
+## Update log
+
+<ul class="ai-lesson-log" role="list" aria-labelledby="update-log">
+  <li><time datetime="2026-12-18">2026-12-18</time><span>Added an English speaking exercise with a new decision to explain and a self-check.</span></li>
+  <li><time datetime="2026-12-18">2026-12-18</time> <span>Added a worked AI investment decision and an editable local calculator for economic return, payback and a separate quality gate.</span></li>
+</ul>

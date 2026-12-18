@@ -55,9 +55,20 @@ That doesn’t mean we need to rerun every check after someone corrects a typo i
 
 When you review the next change, look at the claim that would change your decision and ask which result supports it. If the result belongs to a different version, you know exactly what to ask for.
 
+A short record is enough to start: what claim the reviewer should trust, which commit produced the evidence, and where to find the result. A build system can fill in the commit reference when it runs. If someone pushes another revision, the old record stays useful as history, but the reviewer can see that it no longer belongs to the current one.
+
 ---
 
 **After listening**
+
+<h2 id="speak-it-through">Speak it through</h2>
+
+Close the article and take about a minute to answer aloud in English. A pull request says tests passed, but the last edit changed how the import handles spaces. Explain what evidence you would ask for before approving and when a wider test is justified.
+
+<details>
+<summary>What to listen for in your answer</summary>
+<p>Ask for results tied to the proposed commit, covering a blank cell, a spaces-only value and a valid number. If the shared rule serves several imports, check affected callers too. Say what was not rerun rather than treating old results as new proof.</p>
+</details>
 
 A pull request can show that a change passed the cases the team agreed to run. It cannot tell you what to do when a new failure shows up in a pilot. In the [Module 4 workshop](/labs/ai-ready/engineering/give-the-pilot-a-stop-rule/) you can write and rehearse that decision before rollout.
 
@@ -141,3 +152,9 @@ Classify each claim **supported**, **contradicted**, **not tested**, or **unknow
 **Related:** [Evals and Reliability](/labs/ai-ready/evals-reliability/) · [Build and Operate](/labs/ai-ready/build-operate/) · [Coding Agents Playbook](/labs/ai-ready/coding-agents/).
 
 *Evidence boundary: Tracetoon and Relate features are described by the presenters and public project summaries; they are not independently benchmarked here. The evidence ledger and SAP file example are original, synthetic exercises. The educational design was agent-reviewed; the recording was not independently rechecked.*
+
+## Update log
+
+<ul class="ai-lesson-log" role="list" aria-labelledby="update-log">
+  <li><time datetime="2026-12-18">2026-12-18</time><span>Turned exact-version test evidence into a practical review record. Added an English speaking exercise with a new decision to explain and a self-check.</span></li>
+</ul>

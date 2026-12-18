@@ -123,9 +123,14 @@ For a Python exercise with one application and one function, I would skip MCP at
 
 **Trace and idempotency.** A [trace](https://opentelemetry.io/docs/concepts/signals/traces/) follows the steps of a request across services. It can show that a delivery update was sent, not necessarily that the destination applied it. An idempotent operation can be repeated with the same intended effect as one attempt. A key helps only if the receiving system enforces that rule for the operation. Start with [Lesson 2: Before You Ask an AI Agent to Try Again](/labs/ai-ready/video-lessons/safe-multi-agent-handoffs/).
 
-## Try to explain it without the guide
+## Speak it through
 
-A user names the right order. The model calls the right tool. The reservation service times out, and the reply still says “ready.” What would you change first? Would adding an MCP server fix this? Start with the harness and the outcome it gives the model; a new connection would not change what the timeout means. Then add a test that checks the exact timeout case and expects an unknown result. Do not buy a bigger model to fix a rule the application can enforce.
+Close the guide and explain this in your own words. A colleague names the right order. The model calls the right tool. The reservation service times out, but the reply says it's ready. Which part would you change first, and why wouldn't adding an MCP server fix the answer?
+
+<details>
+<summary>What to listen for in your answer</summary>
+<p>Start with the application code that handles the tool result. A timeout means the reservation is unknown, so the harness should return that state and keep it separate from a confirmed shortage. MCP can connect the application to a tool; it cannot change what the timeout means. Add a test that expects an unknown result when the reservation service times out.</p>
+</details>
 
 Remember: **instructions set the job; evidence supports the answer; code controls the action; tests check the result.**
 
@@ -134,5 +139,6 @@ Remember: **instructions set the job; evidence supports the answer; code control
 ## Update log
 
 <ul class="ai-lesson-log" role="list" aria-labelledby="update-log">
+  <li><time datetime="2026-12-18">2026-12-18</time><span>Separated the spoken recall question from its answer so readers can practise before checking.</span></li>
   <li><time datetime="2026-12-18">2026-12-18</time> <span>Added a read-aloud introduction before Lesson 1. It follows a packing request and shows what a model, a workflow and an MCP server each do.</span></li>
 </ul>

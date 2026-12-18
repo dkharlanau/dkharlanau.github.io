@@ -57,6 +57,15 @@ There is also a choice to make when the old system itself produces a disputed re
 
 **After listening**
 
+<h2 id="speak-it-through">Speak it through</h2>
+
+Close the article and take about a minute to answer aloud in English. The old and new systems both produce the same invoice total, but only one reaches reconciliation. Explain how you would choose between preserving the existing behavior and correcting it.
+
+<details>
+<summary>What to listen for in your answer</summary>
+<p>Follow both outputs to the consumer and compare identifiers, timing and effects, including replay. Keep a leading zero if the agreed interface treats it as part of the identifier. If legacy behavior is disputed, get the expected result from the owner before baking it into tests.</p>
+</details>
+
 **Parity problem.** Translated code can return the same value and still emit the wrong event, assign it to the wrong order, or post twice. Compare business effects across the old and new paths before retiring the old one.
 
 In [How We Mapped a 35-Million-Line Mainframe in 4 Days](https://aietalks.com/talks/how-we-mapped-a-35-million-line-mainframe-in-4-days), Stephen Chin (Neo4j) and Neeraj Deshmukh (Blitzy) describe mapping a legacy estate as a graph. The reported speed and scale come from the presenters. The transferable idea is to find dependencies and test observable outcomes as you go.
@@ -141,5 +150,6 @@ Related: [SAP Enterprise](/labs/enterprise-context/) · [Graph Engineering](/lab
 ## Update log
 
 <ul class="ai-lesson-log" role="list" aria-labelledby="update-log">
+  <li><time datetime="2026-12-18">2026-12-18</time><span>Added an English speaking exercise with a new decision to explain and a self-check.</span></li>
   <li><time datetime="2026-12-17">2026-12-17</time> <span>Added a leading-zero invoice example to show why matching totals is not enough.</span></li>
 </ul>

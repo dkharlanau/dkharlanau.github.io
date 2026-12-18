@@ -55,9 +55,20 @@ Then I'd compare the observed reads and writes with the job we agreed on. I expe
 
 The decision isn't whether the skill sounds useful. It's whether I can account for what I'm about to let it do. I would keep that decision tied to the version I reviewed.
 
+I'd keep the review small enough to repeat. Write down which files the skill needs and which result it should leave behind. After an update, check the version of each helper before repeating the same run. A restriction that prevents a download is doing its job; turning off that restriction just to make the test pass would hide the very decision we need to make.
+
 ---
 
 **After listening**
+
+<h2 id="speak-it-through">Speak it through</h2>
+
+Close the article and take about a minute to answer aloud in English. A spreadsheet skill works offline on Monday. On Tuesday it needs a helper it downloads when it runs. Explain three things you would check before trusting Tuesday's version.
+
+<details>
+<summary>What to listen for in your answer</summary>
+<p>Identify the exact helper and version, check what it can read or write, and compare a restricted run with the agreed job. A clean Monday result can't approve changed dependencies. Find out why it needs the new helper before granting network access.</p>
+</details>
 
 **Source:** Roey Ben Chaim (Zenity / MATS Fellowship), *“You Can't Tell What an Agent Skill Will Do by Reading It”*, AI Engineer, 10 November 2026 (14 min). [Detailed talk notes and chapters](https://www.qabash.com/bash-tv/74559) · [AI Engineer channel](https://www.youtube.com/@aiDotEngineer).
 
@@ -133,5 +144,6 @@ Then build a short review record: intended purpose, expected commands, observed 
 ## Update log
 
 <ul class="ai-lesson-log" role="list" aria-labelledby="update-log">
+  <li><time datetime="2026-12-18">2026-12-18</time><span>Explained how to repeat a restricted skill review after a dependency changes. Added an English speaking exercise with a new decision to explain and a self-check.</span></li>
   <li><time datetime="2026-12-17">2026-12-17</time><span>Added a spreadsheet comparison example to show what to check before granting a shared skill access.</span></li>
 </ul>

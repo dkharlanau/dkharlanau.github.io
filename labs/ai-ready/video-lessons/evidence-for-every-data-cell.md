@@ -57,6 +57,15 @@ There is one last check just before applying an approved change. The target shou
 
 **After listening**
 
+<h2 id="speak-it-through">Speak it through</h2>
+
+Close the article and take about a minute to answer aloud in English. A reviewer approves replacing a blank delivery rule with A. Before the upload, someone enters B. Explain what to show before approval and what the loader should do now.
+
+<details>
+<summary>What to listen for in your answer</summary>
+<p>Match the customer and sales area, show source, expected current value, proposed value and the governing rule. Just before applying the change, compare the target to what was approved. Keep B and report a conflict instead of overwriting newer work.</p>
+</details>
+
 **Problem and context.** A blank target cell can look like a request to copy the source value. First confirm the record and organizational context match. If you cannot prove the match, keep the item in review rather than proposing a correction.
 
 In [How Agents Cut Hour-Long Data Checks to 5 Minutes](https://aietalks.com/talks/how-agents-cut-hour-long-data-checks-to-5-minutes), Amol Kapoor and Clifford Ressel (Nori Agentic) describe an AI-assisted review process for financial master data. Their reported time reduction is a case study, not a generic productivity forecast.
@@ -138,5 +147,6 @@ Related: [Data Quality Atlas](/atlas/data-quality/) · [Reusable Data Procedures
 ## Update log
 
 <ul class="ai-lesson-log" role="list" aria-labelledby="update-log">
+  <li><time datetime="2026-12-18">2026-12-18</time><span>Added an English speaking exercise with a new decision to explain and a self-check.</span></li>
   <li><time datetime="2026-12-17">2026-12-17</time> <span>Added a sales-area mismatch to show when a proposed data change belongs in review rather than an upload.</span></li>
 </ul>

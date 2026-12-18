@@ -59,9 +59,20 @@ Start with a database join when every order takes the same route to a confirmati
 
 **Find the record, check the proof, then choose the next step.**
 
+That distinction changes what I'd build. I can keep the parcel relationships in an ordinary database and write a small decision table for the allowed next steps. I would only reach for a graph tool when the number or shape of those links starts to make the lookup hard to explain. The delivery proof still comes from the same confirmation record.
+
 ---
 
 **After listening**
+
+<h2 id="speak-it-through">Speak it through</h2>
+
+Close the article and take about a minute to answer aloud in English. The warehouse has reprinted a parcel label. Explain which graph helps find the new number, which graph orders the checks, and what you need to show that the agent actually took an allowed step.
+
+<details>
+<summary>What to listen for in your answer</summary>
+<p>The context graph connects the old and new records; the procedural graph orders the checks; the execution graph describes allowed transitions. The trace records the actual path. Use a matching confirmation as proof, not the link between labels.</p>
+</details>
 
 **Modeling problem.** An edge that locates a source record and an edge that permits a next step answer different questions. Test the missing-evidence case before letting either edge influence execution.
 
@@ -187,5 +198,6 @@ Related: [Agent Architecture](/labs/ai-ready/agent-architecture/) · [Official t
 ## Update log
 
 <ul class="ai-lesson-log" role="list" aria-labelledby="update-log">
+  <li><time datetime="2026-12-18">2026-12-18</time><span>Connected the three graphs to a first implementation with a database and a decision table. Added an English speaking exercise with a new decision to explain and a self-check.</span></li>
   <li><time datetime="2026-12-18">2026-12-18</time><span>Rewrote the opening around a parcel with a replacement label. Use it to tell apart finding a record, checking proof and choosing the next step.</span></li>
 </ul>
