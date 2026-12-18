@@ -55,9 +55,20 @@ Then try it with two people on comparable cases. Keep the same review standard. 
 
 Look at where the next person has to wait or ask again. That will usually give you a better first job for automation than the task with the most impressive demo.
 
+You don't need a dashboard to find the first delay. A small sheet with those three times and a reason for each return is enough for the pilot. Keep complete cases and cases still waiting separate. Otherwise the slowest work can disappear from the calculation just because it hasn't finished yet.
+
 ---
 
 **After listening**
+
+<h2 id="speak-it-through">Speak it through</h2>
+
+Close the article and take about a minute to answer aloud in English. An assistant cuts drafting time from forty minutes to ten, but tickets still wait overnight for review. Explain what you would measure and what you would try before buying another tool.
+
+<details>
+<summary>What to listen for in your answer</summary>
+<p>Track arrival, first review submission and final acceptance, plus returns and reviewer effort. If missing references cause rework, agree a checklist; if references point to the wrong record, test a fixed validation. Compare similar tickets under the same review standard.</p>
+</details>
 
 Mitchell Troyanovsky (Basis) discusses this problem in [Why AI Makes You 100x Faster but Not Your Company](https://aietalks.com/talks/why-ai-makes-you-100x-faster-but-not-your-company). The title is not an improvement to assume in a business case.
 
@@ -112,3 +123,9 @@ Related: [Business AI](/labs/business-ai/) · [Decision Design](/ddd/) · [Talk 
 **Source boundary:** The organizational thesis is drawn from the talk. Quantified gains are not assumed. SAP scenarios and the experiment are proposals, not reported project results.
 
 *Agent-reviewed educational interpretation; all SAP scenarios are synthetic. Speaker reports are not independent findings.*
+
+## Update log
+
+<ul class="ai-lesson-log" role="list" aria-labelledby="update-log">
+  <li><time datetime="2026-12-18">2026-12-18</time><span>Added a lightweight measurement method that keeps unfinished work visible. Added an English speaking exercise with a new decision to explain and a self-check.</span></li>
+</ul>

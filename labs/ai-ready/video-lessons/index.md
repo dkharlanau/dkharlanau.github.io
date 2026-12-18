@@ -50,7 +50,7 @@ semantic_links:
 
 When a warehouse has ten filters on the shelf, it can sound obvious that someone can pack an order for ten. The answer changes when you find out the stock is set aside for another customer. An AI assistant can read a perfectly accurate number and still give the wrong advice, because the number answers a different question. That's where I like to start an engineering discussion: what do we need to know before we can act?
 
-The course is for architects, consultants, analysts and developers who want to turn those questions into designs they can test. Start with a lesson and listen for the rule it teaches. Then use **After listening** to work through the design or try a case yourself. The Python lab and two module workshops work without a company account, an AI key or access to SAP.
+The course is for architects, consultants, analysts and developers who want to turn those questions into designs they can test. Start with a lesson and listen for the rule it teaches. Then use **After listening** to work through the design. Each core lesson opens that section with **Speak it through**: close the article, explain your decision aloud in English, then open the self-check before trying the practical exercise. The Python lab and two module workshops work without a company account, an AI key or access to SAP.
 
 **Lesson 0 · Start here:** [AI Engineering Foundations](/labs/ai-ready/engineering/field-guide/). Follow one request from question to answer. See what the model, tools and MCP server do before you build the workflow in Lesson 1.
 

@@ -57,6 +57,15 @@ What I would look for first is not how many changes the team can approve faster.
 
 **After listening**
 
+<h2 id="speak-it-through">Speak it through</h2>
+
+Close the article and take about a minute to answer aloud in English. Two teams disagree about what an empty Action cell means. Green checks say the spreadsheet format is valid. Explain what code can decide, what AI can help with, and which decision still needs an owner.
+
+<details>
+<summary>What to listen for in your answer</summary>
+<p>Code checks structure and rules already agreed. The assistant can locate conflicting instructions but can't settle the policy. The process owner decides whether blank means leave alone or clear, then the team tests that behavior at release.</p>
+</details>
+
 In [60% of Our Data PRs Now Merge With No Human Review](https://aietalks.com/talks/60-of-our-data-prs-now-merge-with-no-human-review), Chetas Joshi (Robinhood) describes deterministic checks, contextual agent review and protected human decisions. The reported proportion applies to eligible PRs in that account. It is not a threshold to copy.
 
 <figure>
@@ -139,5 +148,6 @@ Related: [Data Relationship Map](https://github.com/dkharlanau/data-relationship
 ## Update log
 
 <ul class="ai-lesson-log" role="list" aria-labelledby="update-log">
+  <li><time datetime="2026-12-18">2026-12-18</time><span>Added an English speaking exercise with a new decision to explain and a self-check.</span></li>
   <li><time datetime="2026-12-17">2026-12-17</time> <span>Added a blank-cell example to show what code can check and what the process owner must decide.</span></li>
 </ul>

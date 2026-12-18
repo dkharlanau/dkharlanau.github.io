@@ -55,9 +55,20 @@ Change one detail. Instead of saving a report, the worker submits an order to an
 
 Before you add a new platform component, interrupt one job on purpose. Try one interruption before the action and one just after it. A good recovery design gives the next worker enough evidence to continue or enough reason to stop.
 
+I'd start with a durable job record, which just means the next worker can still read it after a restart. Store the input references there and save the finished comparison with the same job reference. That gives us a simple recovery check before we add a larger platform. An external write needs its own record of what was sent and what the receiving system did.
+
 ---
 
 **After listening**
+
+<h2 id="speak-it-through">Speak it through</h2>
+
+Close the article and take about a minute to answer aloud in English. A worker stops after saving a comparison file. Another stops after submitting an order and losing the reply. Explain why the recovery path isn't the same.
+
+<details>
+<summary>What to listen for in your answer</summary>
+<p>Check that the file belongs to the original job and input versions; if needed, rerun the read-only comparison on those inputs. For the order, reconcile the original reference with the receiving system before any replay. Stop for review if the outcome can't be established.</p>
+</details>
 
 **Recovery problem.** A worker can finish a side effect before it saves a completion status. A replacement worker needs the original request ID and an authoritative way to check that result before it retries.
 
@@ -121,3 +132,9 @@ Related: [Build and Operate](/labs/ai-ready/build-operate/) · [Safe Handoffs](/
 **Source boundary:** Harvey/Modal product experience is speaker-reported; all SAP restrictions, platform choices and failure drills are independent architecture exercises.
 
 *Editorial review covers the educational reasoning and synthetic examples. Speaker reports are not independent findings; no live SAP experiment was performed.*
+
+## Update log
+
+<ul class="ai-lesson-log" role="list" aria-labelledby="update-log">
+  <li><time datetime="2026-12-18">2026-12-18</time><span>Explained how a durable job record supports recovery and why writes need reconciliation. Added an English speaking exercise with a new decision to explain and a self-check.</span></li>
+</ul>

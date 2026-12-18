@@ -63,6 +63,15 @@ Think of retrieval as choosing which page lands on your desk. Reading it correct
 
 **After listening**
 
+<h2 id="speak-it-through">Speak it through</h2>
+
+Close the article and take about a minute to answer aloud in English. The assistant quotes an older contract correctly but ignores the signed renewal. Explain how you'd tell a search problem from a reading problem, without granting the caller extra access.
+
+<details>
+<summary>What to listen for in your answer</summary>
+<p>Follow the evidence from allowed sources to search results to the actual model input. With authorized evidence, rerun the same question with the confirmed clause and date. If that doesn't fix it, inspect how the model reads or applies the clause; if access is denied, report it as unverified.</p>
+</details>
+
 **Review context.** Start with a question whose applicable source and effective date are known. Run the same model with the quoted source supplied directly and with normal retrieval, so you can separate search errors from interpretation errors.
 
 Write down what a source has to prove before you change the model. A fresh stock count may be useful and still be the wrong evidence for an order. The [Module 2 workshop](/labs/ai-ready/engineering/when-the-record-is-not-enough/) lets you test that distinction.
@@ -140,6 +149,7 @@ Related: [Data and RAG](/labs/ai-ready/data-rag/) · [Retrieval Benchmark](/labs
 ## Update log
 
 <ul class="ai-lesson-log" role="list" aria-labelledby="update-log">
+  <li><time datetime="2026-12-18">2026-12-18</time><span>Added an English speaking exercise with a new decision to explain and a self-check.</span></li>
   <li><time datetime="2026-12-18">2026-12-18</time> <span>Expanded the contract example to show where the renewal can disappear and how to test search separately from interpretation.</span></li>
   <li><time datetime="2026-12-17">2026-12-17</time> <span>Added two contract versions to help separate missing evidence from a model reading the right evidence incorrectly.</span></li>
 </ul>

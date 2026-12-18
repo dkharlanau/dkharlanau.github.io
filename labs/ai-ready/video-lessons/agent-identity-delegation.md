@@ -57,9 +57,20 @@ Here's a test I'd run before letting the assistant send anything. Ask someone to
 
 That tells me something a valid token never could. It tells me that the action the software was about to take matched, or didn't match, what someone had actually agreed to.
 
+Here's how I'd build that boundary. The invoice service can give the assistant a credential for reading. The mail service needs a separate action, so I'd have the application check the approved invoice version and recipient immediately before dispatch. The model can draft a message; it can't make an approval valid by describing it.
+
 ---
 
 **After listening**
+
+<h2 id="speak-it-through">Speak it through</h2>
+
+Close the article and take about a minute to answer aloud in English. A colleague approves emailing invoice version two. Before dispatch, the invoice changes to version three. Explain why a valid service credential isn't enough and what the dispatcher should record.
+
+<details>
+<summary>What to listen for in your answer</summary>
+<p>The credential identifies the caller; the approval limits the action to a specific version and recipient. Block the mismatched send, keep the original approval record, and ask for approval of version three. Check that the mail service recorded no send.</p>
+</details>
 
 **Source:** [Kamil Potrec (Keycard), “Who Is Making This Request? Agent Auth 101” — AI Engineer, 28 October 2026](https://www.youtube.com/watch?v=58ulJViGFgU) (18 min). [Searchable transcript](https://ainotes.us/summary/who-is-making-this-request-agent-auth-101-kamil-potrec-keycard).
 
@@ -147,5 +158,6 @@ Your answer should name the additional approval, technical write authorization, 
 ## Update log
 
 <ul class="ai-lesson-log" role="list" aria-labelledby="update-log">
+  <li><time datetime="2026-12-18">2026-12-18</time><span>Expanded the spoken explanation of the approval check at dispatch. Added an English speaking exercise with a new decision to explain and a self-check.</span></li>
   <li><time datetime="2026-12-17">2026-12-17</time><span>Added an invoice example that separates read access from approval to send a specific version.</span></li>
 </ul>

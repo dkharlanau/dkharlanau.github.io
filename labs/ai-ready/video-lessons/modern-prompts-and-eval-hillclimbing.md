@@ -63,6 +63,15 @@ My rule for the next edit is simple: name the behavior you want to change and ke
 
 **After listening**
 
+<h2 id="speak-it-through">Speak it through</h2>
+
+Close the article and take about a minute to answer aloud in English. A shorter prompt stops guessing the reason for missing refunds, but it also stops explaining a confirmed bank hold. Explain whether to ship it and what single comparison you would run next.
+
+<details>
+<summary>What to listen for in your answer</summary>
+<p>Don't release on the average alone. Keep the same model and evidence, and compare the two prompts on known holds, confirmed missing records and timeouts, including cases you didn't use to edit the prompt. Find out whether the application sent the right state before editing again.</p>
+</details>
+
 Lance Martin (Anthropic) explores this in [Your Old Prompts Are Making Claude Worse](https://aietalks.com/talks/your-old-prompts-are-making-claude-worse), a November 2026 workshop. These are **model- and workload-dependent observations**, not a rule that reasoning instructions are always harmful.
 
 ## Treat prompts as versioned software
@@ -125,5 +134,6 @@ Related: [Prompt and Context](/labs/ai-ready/engineering/prompt-context/) · [Ev
 ## Update log
 
 <ul class="ai-lesson-log" role="list" aria-labelledby="update-log">
+  <li><time datetime="2026-12-18">2026-12-18</time><span>Added an English speaking exercise with a new decision to explain and a self-check.</span></li>
   <li><time datetime="2026-12-18">2026-12-18</time> <span>Expanded the refund example to distinguish a confirmed hold, a failed lookup and a confirmed missing record before changing the prompt.</span></li>
 </ul>

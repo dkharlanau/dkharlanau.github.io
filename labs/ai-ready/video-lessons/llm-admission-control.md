@@ -61,6 +61,15 @@ The first sign of a good policy isn't a shorter queue on a dashboard. It's that 
 
 **After listening**
 
+<h2 id="speak-it-through">Speak it through</h2>
+
+Close the article and take about a minute to answer aloud in English. A batch queue is full. A short urgent job can still finish on time if it starts now, while another request cannot meet its deadline even on an idle worker. Tell a product manager how you would handle the two.
+
+<details>
+<summary>What to listen for in your answer</summary>
+<p>Apply a priority set by the application, not by wording in the request. Start the feasible urgent job if it fits without violating the policy; decline the impossible deadline early. Check deadline misses and whether lower-priority work still gets served.</p>
+</details>
+
 **Source:** [Harshul Jain (Audible) and Parv Khatri (SAP), "Your Self-Hosted LLM Needs to Say No"](https://www.youtube.com/watch?v=ntVpbyDTYaQ), AI Engineer, 9 November 2026 (52 min). [Searchable transcript](https://ainotes.us/summary/your-self-hosted-llm-needs-to-say-no-harshul-jain-parv-khatri-audible-sap) · [Talk overview](https://aietalks.com/talks/your-self-hosted-llm-needs-to-say-no).
 
 ## Why request counts are misleading
@@ -203,5 +212,6 @@ Open risk: Long generation may exceed its estimated memory budget.
 ## Update log
 
 <ul class="ai-lesson-log" role="list" aria-labelledby="update-log">
+  <li><time datetime="2026-12-18">2026-12-18</time><span>Added an English speaking exercise with a new decision to explain and a self-check.</span></li>
   <li><time datetime="2026-12-18">2026-12-18</time><span>Rewrote the printer example around three choices: start, wait, or decline. Added a four-request Python replay so you can compare how many finish on time.</span></li>
 </ul>

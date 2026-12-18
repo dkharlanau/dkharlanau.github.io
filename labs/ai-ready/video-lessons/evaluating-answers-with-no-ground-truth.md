@@ -63,6 +63,15 @@ The rule I would keep: measure the answer against the conditions, not against my
 
 **After listening**
 
+<h2 id="speak-it-through">Speak it through</h2>
+
+Close the article and take about a minute to answer aloud in English. An hourly batch is simpler; an event can arrive sooner. Give a recommendation first with a two-minute rule and then without a known deadline. Explain how you would check whether a judge rewards good writing instead of good engineering.
+
+<details>
+<summary>What to listen for in your answer</summary>
+<p>An hourly batch alone cannot meet two minutes; test the event path against actual delivery. Without a deadline, make the recommendation conditional. Compare answers with the same facts and different writing styles, then equally fluent answers where only one meets the rule.</p>
+</details>
+
 In [How Netflix Evaluates AI When There's No Right Answer](https://aietalks.com/talks/how-netflix-evaluates-ai-when-theres-no-right-answer), Cameron Wolfe describes an evaluation loop for subjective output: human criteria, calibrated judges, offline tests, production signals and statistical caution. The transferable insight is **to define quality before automating its measurement**.
 
 <figure>
@@ -141,5 +150,6 @@ Related: [Assessment Practice](/labs/assessment/) · [Evals and Reliability](/la
 ## Update log
 
 <ul class="ai-lesson-log" role="list" aria-labelledby="update-log">
+  <li><time datetime="2026-12-18">2026-12-18</time><span>Added an English speaking exercise with a new decision to explain and a self-check.</span></li>
   <li><time datetime="2026-12-18">2026-12-18</time> <span>Added a timed warehouse example and a short exercise to separate an unmet requirement from missing evidence and reviewer preference.</span></li>
 </ul>
