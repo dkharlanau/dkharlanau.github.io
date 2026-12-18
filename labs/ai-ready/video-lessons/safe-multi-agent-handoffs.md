@@ -45,33 +45,35 @@ semantic_links:
 ---
 # Before You Ask an AI Agent to Try Again
 
-**A timeout means you stopped waiting for the reply. It doesn't tell you whether the action happened.** Before asking an AI assistant to try again, give the application a way to find out what happened to the first request. That matters whenever the action changes something outside the conversation.
+**Principle: check the first attempt before you repeat an action that can change something.** A timeout tells you that the reply did not arrive in time. It does not tell you that the action failed.
+
+**What you will build:** a small Python replay of a lost reply, with two ways to recover. One checks the original request. The other sends again. You will count the sends and see what the application can honestly report in each case. You need no mail account or AI key.
 
 ## The email that might already be on its way
 
-Imagine you're helping to run a workshop tomorrow. A participant says their confirmation email never arrived. The assistant finds the booking and asks the mail service to send a confirmation. The service doesn't reply before the assistant's time limit. For the person operating the system, there's now an awkward choice. If you do nothing, a participant may show up without confirmation. If you send again, they may get two messages and wonder whether there are two bookings.
+Sam is running a workshop tomorrow. A participant asks, “Did you send my confirmation? I can't find it.” Notice what they did not ask: “Please send another one.” A language model can help Sam tell those requests apart and draft a clear reply. But it has no way to know whether a message left the system unless the application gives it evidence. This is an important difference from Lesson 1. A packing check reads a record. A confirmation send changes something outside the conversation.
 
-From the assistant's side, several events look exactly the same. The request might not have reached the mail service. It might be waiting in a queue. The mail service might even have recorded a send just before the connection dropped. The assistant received no answer in all three cases. A model can explain these possibilities, but it can't choose among them by reading the timeout message.
+Suppose the booking app has already tried to send the message. It waited for the mail service and then timed out. Put yourself in Sam's place for a moment. Would you rather send again or wait? Now imagine the mail service accepted the message just before the connection dropped. Would you make the same choice? The point is that the app sees the same timeout in both situations. Better wording in the prompt won't give it facts the mail service never returned.
 
-I would prepare for that before sending the first email. Give this send a reference and record the booking and operation it belongs to. Keep the same reference in the request and in the application record. If the connection drops, the next step is to look for that reference in the service that owns the send. It helps to know what the status actually means. For example, “accepted” might mean only that the service took the job into its queue. Even “sent” in a provider's log does not tell you that the person opened the email. For our decision, the question is narrower: should we ask the service to send the same confirmation again?
+Before the first attempt, I would have the booking app save a reference for this particular confirmation. The booking number tells you who and what the message belongs to. The request reference tells you which action you're checking. If the participant later changes sessions and needs an updated confirmation, that's a new action for the same booking. If the first reply was simply lost, keep the original reference. Giving a repeat a new reference makes it much harder to tell whether you've sent the same message twice.
 
 ## Decide who gets to act
 
-If the service confirms that the original request was sent, there's no reason to repeat it in this flow. If it's still queued, wait and check again within a limit agreed with the service owner. If it was rejected before any send, check the reason first. A bad address doesn't become a good address on the second attempt. If you can fix the cause and the team's policy allows another attempt, then a retry might make sense.
+Here's how I'd split the work. The booking app owns the send decision. It gives one worker, a program that handles the send outside the conversation, the booking and the original request reference. The worker calls the mail service. If the reply is lost, it uses the same reference to check the service's status. The status comes back to the app as data. A language model can turn it into a helpful sentence, but it cannot turn “I don't know” into permission to send.
 
-The harder case is when you still can't get an answer. Some services let you send the same request again with the same key and guarantee, for that operation and for a defined period, that the repeat won't cause a second effect. The term for that is idempotency. Think of handing over the same claim ticket twice. You still expect only one parcel to be handed out. Don't assume that sending a reference makes the service behave this way. Find out whether it actually enforces the guarantee, and what happens when the key is older than the period it remembers. If you have neither a reliable status nor a guarantee for a repeat, keep the outcome open and send the case to someone who can check it.
+What should the worker do with the status? If the mail service confirms the send, stop. That does not mean the participant opened or even received the email. It means repeating the same send isn't the right first move. If the service says the send is queued, wait and check again within a limit. If the service confirms it rejected the request before sending, fix the reason first. Sending the same request to an invalid address is not recovery.
 
-This is why I would give the send decision to one part of the application. A second assistant may be useful for reading booking records or answering the participant's question, but it shouldn't have a separate route to send the email. Two assistants following the same reasonable instructions can both decide to act on the same incomplete information. The application needs one place where the evidence, permission and retry rule meet.
+The hard case is when there is no matching record, or the worker isn't allowed to see it. Don't turn either result into “nothing happened.” It may take time for a record to show up, or you may be checking from the wrong account. A repeat can be safe if the provider explicitly promises to treat the same request key as the same operation within a known window. That's called idempotency. Think of showing the same claim ticket twice: there is still only one parcel to collect. Writing a reference into our own log doesn't make the provider honor it. If we cannot verify the outcome and we have no such guarantee, leave it unknown and hand it over.
 
 ## What the next person needs to hear
 
-A good handoff says what was tried and what's still unknown. Try reading these two messages aloud. “I think it went through.” Now try: “I requested the workshop confirmation at ten. The mail service didn't reply. I have the request reference, but I haven't confirmed a send. Please check that request before trying again.” The second version gives the next person somewhere to start. It also leaves room for them to disagree when they have better evidence.
+Compare two messages Sam could get. “I think the confirmation went out” sounds reassuring, but there is nothing to act on. “The send for booking 42 timed out. I checked for the original request, but this app can't read the provider's log. There has been no retry here. Please check with the mail service before resending.” Now Sam knows which action to look for, why the answer is uncertain, and who should decide next. That is a handoff: the next person gets the state of the work, not just the previous person's guess.
+
+You don't need another agent to make this reliable. One worker can submit, check and hand back an outcome. If you later add a helper that reads booking records or explains the delay, it should use that outcome. It shouldn't gain its own send button. Adding a second opinion is useful when the language is unclear. Adding a second writer doesn't resolve what happened to the first write.
 
 ## One thing to try
 
-I would put that same distinction into a test. Make the mail service record a send and then drop the reply. The assistant should check the original request, and the service should show one send, not two. Next, remove access to the status record. The result should be unknown, with no additional send. Finally, try a clear rejection before sending, so you can check that your rule doesn't block every legitimate recovery.
-
-You can carry the same test over to a warehouse update. Imagine a change sent from SAP to a separate warehouse service. Check whether the receiving system applied the original update instead of treating the sender's silence as proof that nothing happened. What counts as confirmation will depend on the process. The rule I'd keep is the same: **find the first action before you repeat it.** Once you can say that clearly, explain who owns the decision when the evidence runs out.
+Before running the exercise, predict the result when the service records a send but the reply never comes back. Checking the original request finds one send. Repeating blindly creates a second one. Now keep the same timeout and take away access to the sending log. The test can still see that one send happened, because it owns the mock records. Sam's app cannot see it and must report “unknown.” The takeaway is simple: **same action, same reference, check before repeating.**
 
 ---
 
@@ -85,6 +87,8 @@ Close the article and take about a minute to answer aloud in English. The mail r
 <summary>What to listen for in your answer</summary>
 <p>Wait on the pending send. For a confirmed rejection, fix the cause and retry only under the agreed policy. When the outcome is unknown, look up the original request or escalate; don't assume that silence is permission to send again.</p>
 </details>
+
+**Build the flow.** Save the action reference before calling the mail service. Give the worker separate submit and lookup functions. Route a timeout to lookup, not back to submit. Return the request reference, the known status and the next owner to the app. If the worker cannot read the provider's status, return unknown and keep the original reference. The Python example keeps records in memory so you can see the decisions. A real app needs persistent storage for the reference and authorized status access.
 
 **Problem to reproduce.** The mail service records the send but drops its reply. Run one lookup using the original request ID, then confirm that the service received no second send. If the lookup is unavailable, the caller must leave the outcome open.
 
@@ -100,9 +104,24 @@ python3 confirmation-replay.py
 
 Before running it, predict the send count in two cases. First, the service records the send but loses the reply. Reading the record should confirm one send. Second, the same lookup is denied. The system should report an unknown outcome, still with one send. The script can count the send because it owns the practice records; a denied caller cannot see that count.
 
+In the file, follow `replay`, then `MailLog.submit`, then `after_timeout`. Look for the point where the worker stops waiting but a send is already in the list. The trace below reports the final status plus the test's own count, not what a caller with a denied lookup could know.
+
+~~~text
+reply lost after send: confirmed; sends=1
+same timeout, lookup denied: unknown; sends=1
+no record for this request: unknown; sends=0
+reply lost, blind retry: confirmed; sends=2
+~~~
+
 Compare both with a blind retry after the same lost reply. It records two sends for the same booking. Then check the case with no matching record: another booking exists, but it cannot confirm this one. Five local tests check the outcomes and counts. The script uses only Python and makes no network requests. It does not test your mail provider, concurrent helpers or how long real records take to appear.
 
 [HTTP 202 Accepted](https://www.rfc-editor.org/rfc/rfc9110.html#section-15.3.3) is not confirmation of completed processing. If the flow uses SAP Cloud Integration, [Monitor Message Processing](https://help.sap.com/docs/integration-suite/sap-integration-suite/monitor-message-processing) can help trace the request. Verify the business result in the receiving system or its authoritative status endpoint.
+
+### Check the assumption before releasing a retry
+
+Suppose Sam changes the address on booking 42 while the first send is still unconfirmed. A colleague suggests trying again with the original request key and the new address. Would you allow it?
+
+Not as a retry. The key identifies one action with one set of inputs. If you change the address, you cannot rely on a guarantee for repeating the same action. The app should keep the first outcome open and have the authorized owner decide whether to start a new send with a new reference. In a real implementation, save the message version and an internal recipient reference with the request so the worker can detect that the inputs have changed. Avoid putting raw addresses or message text in a general-purpose application log. That comparison is a release check for the production design, not behavior implemented by this mock.
 
 **Further reading.** The four handover habits adapt Girish Konda’s SAFE proposal from his AI Engineer talk, [Your Sub-Agents Are a Distributed System. Treat Them Like One](https://ainotes.us/summary/your-sub-agents-are-a-distributed-system-treat-them-like-one-girish-konda). It is a design heuristic, not a delivery guarantee. These examples are for practice. The original recording was not independently rechecked.
 
@@ -111,6 +130,7 @@ Compare both with a blind retry after the same lost reply. It records two sends 
 ## Update log
 
 <ul class="ai-lesson-log" role="list" aria-labelledby="update-log">
+  <li><time datetime="2026-12-18">2026-12-18</time><span>Started with what the learner will build, followed one confirmation through the app and worker, and showed the exact replay results.</span></li>
   <li><time datetime="2026-12-18">2026-12-18</time><span>Expanded the read-aloud lesson to follow a timed-out action through service status, safe retry, ownership, handoff and verification.</span></li>
   <li><time datetime="2026-12-18">2026-12-18</time><span>Added an English speaking exercise with a new decision to explain and a self-check.</span></li>
   <li><time datetime="2026-12-18">2026-12-18</time><span>Added an offline Python replay so you can compare checking the original request with a blind retry and count the resulting sends.</span></li>
