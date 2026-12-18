@@ -45,27 +45,33 @@ semantic_links:
 ---
 # Before You Ask an AI Agent to Try Again
 
-**A timeout tells you the reply is missing, not that the action failed.** If an agent asks another system to do something and hears nothing back, check what happened to the first request before you repeat it.
+**A timeout means you stopped waiting for the reply. It doesn't tell you whether the action happened.** Before asking an AI assistant to try again, give the application a way to find out what happened to the first request. That matters whenever the action changes something outside the conversation.
 
-You're running a workshop tomorrow. A participant says their confirmation email never arrived. The assistant finds the booking, doesn't see a send in yesterday's report and asks the mail service to send a confirmation. Then the service stops responding. Should the assistant try again?
+## The email that might already be on its way
 
-The first request may never have reached the service, or it may still be waiting in a queue. The service could even have sent the email just before the connection dropped. All three situations look like silence to the assistant. To the participant, the difference is another empty inbox or two copies of the same message.
+Imagine you're helping to run a workshop tomorrow. A participant says their confirmation email never arrived. The assistant finds the booking and asks the mail service to send a confirmation. The service doesn't reply before the assistant's time limit. For the person operating the system, there's now an awkward choice. If you do nothing, a participant may show up without confirmation. If you send again, they may get two messages and wonder whether there are two bookings.
+
+From the assistant's side, several events look exactly the same. The request might not have reached the mail service. It might be waiting in a queue. The mail service might even have recorded a send just before the connection dropped. The assistant received no answer in all three cases. A model can explain these possibilities, but it can't choose among them by reading the timeout message.
+
+I would prepare for that before sending the first email. Give this send a reference and record the booking and operation it belongs to. Keep the same reference in the request and in the application record. If the connection drops, the next step is to look for that reference in the service that owns the send. It helps to know what the status actually means. For example, “accepted” might mean only that the service took the job into its queue. Even “sent” in a provider's log does not tell you that the person opened the email. For our decision, the question is narrower: should we ask the service to send the same confirmation again?
 
 ## Decide who gets to act
 
-I'd start with one workflow and give one person or service ownership of sending. The workflow can check the booking, look up the original send, and decide whether the agreed retry policy applies. An agent is useful when the participant's message is unclear. It can work out whether they're asking about confirmation or something else, but that shouldn't let it skip the check before sending.
+If the service confirms that the original request was sent, there's no reason to repeat it in this flow. If it's still queued, wait and check again within a limit agreed with the service owner. If it was rejected before any send, check the reason first. A bad address doesn't become a good address on the second attempt. If you can fix the cause and the team's policy allows another attempt, then a retry might make sense.
 
-If you later split the work across helpers because they have different evidence or permissions, keep the send decision in one place. Otherwise two helpers can make the same reasonable decision from the same incomplete evidence.
+The harder case is when you still can't get an answer. Some services let you send the same request again with the same key and guarantee, for that operation and for a defined period, that the repeat won't cause a second effect. The term for that is idempotency. Think of handing over the same claim ticket twice. You still expect only one parcel to be handed out. Don't assume that sending a reference makes the service behave this way. Find out whether it actually enforces the guarantee, and what happens when the key is older than the period it remembers. If you have neither a reliable status nor a guarantee for a repeat, keep the outcome open and send the case to someone who can check it.
+
+This is why I would give the send decision to one part of the application. A second assistant may be useful for reading booking records or answering the participant's question, but it shouldn't have a separate route to send the email. Two assistants following the same reasonable instructions can both decide to act on the same incomplete information. The application needs one place where the evidence, permission and retry rule meet.
 
 ## What the next person needs to hear
 
-Put yourself on the support desk. “I think it went through” gives you almost nothing to work with. “The send request was made at ten, and we didn't get a reply” tells you what happened. Include the reference and the time of the last check so the next person can look up the request instead of starting over.
-
-If the mail log shows it was sent, don't send again. If it shows the request is still waiting, give it time. A retry is only an option if you can show the first attempt finished without sending, or if the service has a tested way to make repeated requests count as one. When you still can't tell, hand the open question to the service owner.
+A good handoff says what was tried and what's still unknown. Try reading these two messages aloud. “I think it went through.” Now try: “I requested the workshop confirmation at ten. The mail service didn't reply. I have the request reference, but I haven't confirmed a send. Please check that request before trying again.” The second version gives the next person somewhere to start. It also leaves room for them to disagree when they have better evidence.
 
 ## One thing to try
 
-Pick a process that matters to you, such as an expense approval or a warehouse update. Where would you look if the receiving system did its work but the reply never came back? For an update from SAP to a warehouse service, I'd trace the original request and then check the delivery record in the receiving system. If that record isn't available, I'd say what we checked and leave the result open. The rule I'd take from the exercise is simple: find the first action before asking anyone to repeat it.
+I would put that same distinction into a test. Make the mail service record a send and then drop the reply. The assistant should check the original request, and the service should show one send, not two. Next, remove access to the status record. The result should be unknown, with no additional send. Finally, try a clear rejection before sending, so you can check that your rule doesn't block every legitimate recovery.
+
+You can carry the same test over to a warehouse update. Imagine a change sent from SAP to a separate warehouse service. Check whether the receiving system applied the original update instead of treating the sender's silence as proof that nothing happened. What counts as confirmation will depend on the process. The rule I'd keep is the same: **find the first action before you repeat it.** Once you can say that clearly, explain who owns the decision when the evidence runs out.
 
 ---
 
@@ -105,6 +111,7 @@ Compare both with a blind retry after the same lost reply. It records two sends 
 ## Update log
 
 <ul class="ai-lesson-log" role="list" aria-labelledby="update-log">
+  <li><time datetime="2026-12-18">2026-12-18</time><span>Expanded the read-aloud lesson to follow a timed-out action through service status, safe retry, ownership, handoff and verification.</span></li>
   <li><time datetime="2026-12-18">2026-12-18</time><span>Added an English speaking exercise with a new decision to explain and a self-check.</span></li>
   <li><time datetime="2026-12-18">2026-12-18</time><span>Added an offline Python replay so you can compare checking the original request with a blind retry and count the resulting sends.</span></li>
   <li><time datetime="2026-12-17">2026-12-17</time><span>Added a workshop confirmation example to show why a missing reply is not a reason to send again.</span></li>

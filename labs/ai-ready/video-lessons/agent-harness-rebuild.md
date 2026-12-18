@@ -45,21 +45,35 @@ semantic_links:
 ---
 # Before You Add Another AI Agent
 
-**Put the rule in code and give the model only the work that needs judgment.** Start by asking what facts would settle the question. If you know which records to check and how to read them, you can build a workflow for that part. An agent can still help with a request that doesn't arrive in the form you expected.
+**Put the rule in code and use the model where the next step really needs judgment.** That is the principle I would start with before choosing an agent framework or drawing a group of agents on a whiteboard. In this lesson, I want to show where I would draw that line in a small warehouse application, and what I would test before trusting it.
 
 ## Ten filters on the shelf
 
-A warehouse colleague asks whether they can start packing an order for ten filters. The stock screen shows ten filters on the shelf. That sounds like a yes until you open the reservation record and see that those ten belong to another order. The stock screen was right. It just answered a different question.
+Imagine that Maya is getting an order ready for a customer. She needs ten filters and sees ten in stock. She asks the warehouse assistant, “Can I pack the order now?” If the assistant reads the stock screen and says yes, the answer sounds reasonable. Then Maya opens the reservation record and sees that all ten filters belong to a different order. The stock figure was accurate. The assistant used it to answer a question it couldn't settle.
 
-Suppose the warehouse only starts packing once the entire order is reserved. That makes the check straightforward. If ten filters are reserved for this order, it meets that rule. If none are reserved for it, the order has to wait. If the reservation service doesn't answer, we don't know yet. I'd keep those outcomes separate because the warehouse can act on a shortage, while a missing record gives support something to investigate.
+A reservation tells the warehouse who has a claim on part of the stock. For this exercise, the warehouse starts packing only when the full order has been reserved for that order. With that rule, I need two records: the order, which tells me what is required, and its reservation, which tells me what is set aside. I also need to check that both refer to the same order. There is no benefit in asking a language model to guess whether those ten filters are enough if the service can tell us they belong to someone else.
+
+There are three possible answers here. The order meets the reservation rule, it does not meet the rule, or we could not check the rule. The last two feel similar to Maya because she can't start packing either way, but they are different pieces of information. If the reservation is short, the warehouse can deal with the shortage. If the reservation service didn't reply, someone needs to check the service or use an approved backup. I wouldn't say “nothing is reserved” just because a screen failed to load. And I wouldn't let this check release the order. It answers one question about packing, not every question the business might ask before a shipment leaves.
+
+## Start with the order form
+
+Here's how I would build the first version. Give Maya an order form with the reference already filled in. When she asks for a packing check, the application reads the order, looks up its reservation, then applies the rule. These steps are known in advance and can run in the same order each time. That's a workflow. You could put it in a small Python function backed by two read-only service calls. The exercise later uses local records, so you can see the rule work without an account or a model.
+
+Now let Maya use chat instead. She types, “Can we pack the filters from yesterday?” Three orders might fit. That changes the work. The system may need to ask which customer she means or ask her to confirm an order number. That's where a language model can help: it can use the conversation to decide which question to ask next. If a simple lookup or selection list handles the same situation well, I'd still use that. But when the questions arrive in many forms, the model can make the conversation easier without changing the packing rule.
+
+So the order form and the chat don't need two different checks. The form already has the reference. The chat helps Maya confirm it. After that, both arrive at the same piece of code. If the answer differs between the two routes for the same confirmed order and evidence, I want to know why.
 
 ## What would the agent do here?
 
-If the person gives you the order number, the workflow can check it directly. Things change when the message says, “Can we pack the filters from yesterday?” Several orders might fit that description. An agent can ask which order the person means. If you later give it permission to search, it can find a possible match and ask the person to confirm it. Once the number is confirmed, it uses the same check as the order form.
+In the chat version, the language model can ask a question or propose a tool call. A tool call is a request for ordinary software to do a named job, such as checking an order. The model doesn't get to run that job directly. The application checks which tools are available and whether the requested order matches the one Maya confirmed. The code around the model that controls those steps is often called the harness. In this system, it can refuse a request for the wrong order, and there's no tool for moving stock in the first place.
 
-Behind that conversation, the model proposes an action and the application checks whether it can run. The application makes sure the lookup uses the confirmed number. We often call the code that enforces these limits a harness. In this example it never gives the model a tool that releases an order or moves stock.
+That makes it easier to decide whether to add another agent. Suppose the only next step is to read the reservation service. That's a known lookup, so I'd keep it inside the workflow. Now suppose several sites have stopped receiving reservations and the support team must decide which records to compare across systems with different access rules. That is a different investigation. I would start by giving it a clear owner and a separate read-only job. A second agent is worth considering only if that separate job calls for its own decisions and the handoff is clearer with it than without it.
 
-I would look for a second agent only if there's a separate investigation that needs its own judgment and access. If the warehouse team can give me the answer through a read-only service, I don't need another model. Before adding one, I'd make the reservation record unavailable in a test and check that both routes report the same gap. The useful design is one where the agent can clarify the question and the same rule still decides the outcome.
+## What I'd check before calling it useful
+
+Run the form and chat routes against the same order. Give them one reservation that is complete, one that is short, and one that cannot be read. Then try a chat request for a different order after Maya has confirmed the first one. I would look at the application's record of which tool ran, not just whether the reply sounded sensible. The first three cases should agree across both routes. The last should be refused before any lookup for the different order.
+
+That's the test I'd take to an architecture review. Can the chat make a messy request easier to handle without quietly changing how the business makes its decision? If you remember one thing, remember the three steps: **confirm the order, check the reservation, report what you know.** Give each of those jobs to the simplest part of the system that can do it well.
 
 ---
 
@@ -115,7 +129,7 @@ python3 packing_check.py tool A101
 python3 packing_check.py tool
 ```
 
-The first command sends a sample tool request for the confirmed order. It produces the same result as the workflow. The second has no order number and returns **ask_for_order_id**. Try adding **--requested-order A102** to the first command: the program rejects the mismatch. Try **--tool release_order**: the program refuses that tool. The check never writes to the order.
+The first command sends a sample tool request for the confirmed order. It produces the same result as the workflow. The second has no order number and returns **ask_for_order_id**. Try adding `--requested-order A102` to the first command: the program rejects the mismatch. Try `--tool release_order`: the program refuses that tool. The check never writes to the order.
 
 ### 3. Connect a model when the request really needs one
 
@@ -135,6 +149,7 @@ Before calling a connected version ready, repeat the lab cases, then add a stale
 ## Update log
 
 <ul class="ai-lesson-log" role="list" aria-labelledby="update-log">
+  <li><time datetime="2026-12-18">2026-12-18</time><span>Expanded the read-aloud lesson into a full walkthrough of the packing rule, workflow, agent, harness and tests. Fixed the two command flags for copying.</span></li>
   <li><time datetime="2026-12-18">2026-12-18</time><span>Added an English speaking exercise with a new decision to explain and a self-check.</span></li>
   <li><time datetime="2026-12-17">2026-12-17</time><span>Reworked the packing case to show where a fixed workflow is enough and where an agent can clarify the order.</span></li>
 </ul>
