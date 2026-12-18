@@ -49,9 +49,15 @@ semantic_links:
 
 A warehouse asks for a better way to receive order changes. One proposal sends a message whenever an order changes. Another sends a list once an hour. The first gives the warehouse fresher information but creates more messages to handle. The second is simpler to operate. If the warehouse starts packing five minutes after an order arrives, an hourly list may reach the worker after the box is closed. If orders stay in a review queue until the next morning, the same list might be entirely good enough. The useful answer notices what changes the decision. It doesn't just make one option sound modern.
 
-I would ask two people who know the work to review a few answers together. They don't need to prefer the same design. They do need to agree on what counts as evidence. Did the answer identify when packing starts? If it didn't know, did it say what to ask? Give them one polished proposal that misses the timing and one plain proposal that handles it. If they score those in the wrong order, or can't explain the difference, improve the review criteria first.
+Before I compare the proposals, I would write down the rule the warehouse needs to meet. Say an address correction has to reach the packing station within two minutes of being accepted. An hourly list on its own cannot meet that rule. An event that tells the warehouse about a change might, but the proposal still needs to show what happens if that event arrives late or never arrives. It is possible to reject one option on timing without pretending we have proved the other one works.
 
-For a one-off decision, that human review may be enough. For repeated reviews, a model can help with a first pass. But I wouldn't let its score affect a release until it can handle new examples and people have checked where they disagree. We are still measuring the argument against the situation. We haven't turned a design judgment into a universal right answer.
+Now take away one piece of information: nobody has told us how late is too late. One reviewer assumes staff start packing as soon as the order appears. Another thinks there is a review queue. They score the same hourly proposal differently. I would not average those scores. I would ask the warehouse to settle the timing, or ask both reviewers to score how well the proposal handles the uncertainty. A good answer could say, “I would start with the hourly list if orders wait overnight. If changes must arrive in two minutes, I would test an event and check delivery at the packing station.” Notice that the recommendation is conditional, but it is still useful.
+
+That gives me two separate checks. First, can the proposal respect a condition we know matters? Second, does it say what to verify when that condition is unknown? I would ask two reviewers to mark those checks independently and point to the sentence they relied on. Give them one polished proposal that skips the timing question and one plain proposal that handles it. If the polished one wins, find out which criterion rewarded the style rather than the engineering.
+
+For a one-off decision, two reviewers and a clear rubric may be enough. For repeated reviews, a model can help flag answers for a closer look. I would test it on new cases before using its scores. In particular, try two versions with the same facts and a different writing style, then try two equally fluent answers where only one meets the timing rule. If the judge changes its mind for the first pair but not the second, I would not use it to screen out proposals.
+
+The rule I would keep: measure the answer against the conditions, not against my favourite solution.
 
 ---
 
@@ -103,6 +109,17 @@ Qualified humans define quality
 
 **Deterministic gates still win for checkable facts.** Does a file match a migration template? Use code. Is a mandatory field blank? Use a rule. Is an explanation understandable and honest about uncertainty? That may need a calibrated human or judge.
 
+## Try two proposals before scoring at scale
+
+Use the two-minute practice rule: an accepted address correction must reach the packing station within two minutes. You are assessing a proposal, not measuring a real system.
+
+- **Proposal A:** “Publish a secure, reliable hourly change feed. The packing station reads the list on each update.”
+- **Proposal B:** “Publish an event after an accepted change. Check when the packing station applies it. Alert an operator if the station has not confirmed it within two minutes.”
+
+Mark each one as **violates the stated rule**, **could meet it but needs evidence**, or **not enough information to judge**. Point to the wording that decides your mark. Then remove the two-minute requirement and score the proposals again without assuming it was replaced with an overnight queue.
+
+**Check your reasoning:** A can wait nearly an hour for the next list, so it violates the stated rule. B has a plausible path and a check, not proof of delivery or recovery. Without a timing requirement, neither proposal can be selected on timing alone. Ask what an acceptable delay is before treating either approach as sufficient. This small check needs no model and does not measure any judge's accuracy.
+
 ## A 60-minute exercise
 
 Write 12 practice architecture recommendations: four strong, four mediocre, four misleading. Include at least two that sound confident but hide missing master-data or integration dependencies.
@@ -120,3 +137,9 @@ Related: [Assessment Practice](/labs/assessment/) · [Evals and Reliability](/la
 **Source boundary:** The evaluation loop is described by Netflix's speaker. The SAP rubric and numerical exercise are original suggestions.
 
 *Agent-reviewed educational interpretation; the SAP scenarios are practice cases, not measured results. Speaker reports are not independent findings.*
+
+## Update log
+
+<ul class="ai-lesson-log" role="list" aria-labelledby="update-log">
+  <li><time datetime="2026-12-18">2026-12-18</time> <span>Added a timed warehouse example and a short exercise to separate an unmet requirement from missing evidence and reviewer preference.</span></li>
+</ul>

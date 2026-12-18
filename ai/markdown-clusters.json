@@ -34221,13 +34221,15 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 6660,
-        "heading_count": 4,
+        "body_characters": 9416,
+        "heading_count": 6,
         "headings": [
           "The first evaluator must be calibrated people",
           "An LLM judge is a measuring instrument—not truth",
           "A practical SAP evaluation ladder",
-          "A 60-minute exercise"
+          "Try two proposals before scoring at scale",
+          "A 60-minute exercise",
+          "Update log"
         ],
         "internal_link_count": 2,
         "decision": "ready",
