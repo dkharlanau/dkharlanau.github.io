@@ -34568,8 +34568,8 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 19398,
-        "heading_count": 15,
+        "body_characters": 23015,
+        "heading_count": 16,
         "headings": [
           "Module ·",
           "One case to carry through the course",
@@ -34578,14 +34578,15 @@
           "AI Engineering terms and methods",
           "Practical lab: run the practice evaluator",
           "Capstone: a defensible SAP Solution Architect answer",
+          "The confirmation that arrived too early",
+          "After listening: decide from three evidence packets",
           "Optional exercises from the November programme",
           "AI engineering trends worth trying",
           "Connect tools without giving up control",
           "Treat context as an engineering input",
           "Follow relationships when a direct lookup falls short",
           "Test behaviour before you release",
-          "More practice",
-          "Editorial and source checks"
+          "More practice"
         ],
         "internal_link_count": 45,
         "decision": "ready",
