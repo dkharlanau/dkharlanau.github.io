@@ -47,17 +47,31 @@ semantic_links:
 ---
 # Your AI Agent Used a Token. Who Actually Did the Work?
 
-**Check permission for the exact action, not just whether the token works.** When a service recognizes a credential, it knows something about who's calling. It doesn't necessarily know what a person agreed to.
+**Give an assistant permission for the action the person actually asked for.** It's not enough to know that the service recognizes its credential. We also need to know whose request it's carrying out, what that request allows, and whether the action still matches what was approved.
 
-A colleague sends you a short message: “Can you check this invoice?” You look it up and see that the amount matches the order. You can answer the question without sending anything. An assistant may reach the same conclusion about the amount and then offer to email the invoice. That's a different action. The question is whether the colleague wanted it sent, who should receive it, and which version they meant.
+## A useful suggestion can still be the wrong action
 
-I'd start with a lookup that can read the invoice but can't send it. I want the record of that lookup to tell me who asked, which application made the request, and what it was allowed to see. If sending becomes part of the job later, I'd give it a separate approval step. The approval needs to name the recipient and the version of the invoice, because both can change while someone is waiting.
+Maya at the warehouse is looking at a delivery for tomorrow. The receiving system shows the old street address. She asks the support assistant, “Can you check why the address hasn't changed?” The assistant reads the source record and sees a newer address. It could tell her what it found. Instead, let's say it proposes to send the new address again, just in case the original update was lost.
 
-Here's a test I'd run before letting the assistant send anything. Ask someone to approve version two, then save a corrected version three before the assistant tries to send. It should stop and ask for a new approval. I would look at both records: the approval should still refer to version two, and the mail service should show no new send.
+Maybe a resend is the right repair, but we haven't proved that yet. The receiver might already have the new address on the customer record while the open delivery still holds an older copy. And Maya asked for an investigation, not for the system to send another update. The ability to call a service doesn't make the repair necessary or authorized.
 
-That tells me something a valid token never could. It tells me that the action the software was about to take matched, or didn't match, what someone had actually agreed to.
+That's the distinction I want the application to preserve. First, identify Maya. She may be allowed to see orders for her warehouse, not every delivery in the company. Next, identify the software doing the work. The receiving service might see a support tool's identity, not Maya's name. Then check whether that tool may perform the requested action on Maya's behalf. Those are three separate questions. For an action that changes a record, there is a fourth: what exactly did the receiving system do in the end?
 
-Here's how I'd build that boundary. The invoice service can give the assistant a credential for reading. The mail service needs a separate action, so I'd have the application check the approved invoice version and recipient immediately before dispatch. The model can draft a message; it can't make an approval valid by describing it.
+## Read, propose, then authorize
+
+Here's how I'd build the first version. The assistant gets one read-only tool for deliveries within the person's allowed scope. The application takes the user's identity from the signed-in session, then checks whether that user can read this delivery. The model can ask for another detail, but it can't make a lookup legitimate by supplying a different user name. We keep the account that makes the read separate from the identity of the person who requested it, so a later reviewer can follow both sides. The credential can have a short lifetime and permission to call only the delivery lookup. That limits what the software can do, but the application still has to check which records Maya may see. A time limit alone doesn't narrow the set of records.
+
+A proposal is a useful next step. The assistant can prepare a short explanation: which delivery is affected, what the two systems show, what change it recommends and what might go wrong. That text is not permission. To let anything go out, I'd add a different tool and put the decision in code before that tool can run. The check would name the action, the record and its version, the destination, and the authorized person who approved it. If the business doesn't permit an assistant to execute that sort of change at all, the application should leave the proposal for a person to handle.
+
+Now suppose a supervisor approves sending address version two. Before the service picks up the request, another colleague corrects the postcode, creating version three. Sending “the latest version” looks convenient. In this situation it would replace what was approved with something the supervisor hasn't seen. The application checks the exact version and destination it will send, not just what the screen showed when someone clicked approve. If they differ, it stops and asks for a new decision. It shouldn't erase the old approval or claim that it covered the new address.
+
+## What the record should let you explain
+
+I'd ask a reviewer to answer three questions after the test. Who asked for the check? What action was authorized? And what did the receiving system actually record? A line saying “the assistant made a successful call” does not answer any of them on its own. An activity record should connect the request, the application identity, the policy result and the relevant outcome without printing reusable credentials or the full address into general logs.
+
+Start with three cases. In the first, the right person reads an order inside their scope. In the second, the service credential is valid but the order is outside that scope. In the third, a send request names the wrong version by the time it reaches the dispatcher. The first needs a useful answer. The other two must stop for different reasons. For the last case, check the receiving service or the test stand and show that no new send happened. Don't score the test based only on what the chat said it had done.
+
+When I review this kind of architecture, I ask the designer to finish one sentence: **this person allowed this action on this version.** If the system cannot supply those details, a longer prompt or a stronger model isn't going to fill in the missing permission.
 
 ---
 
@@ -158,6 +172,7 @@ Your answer should name the additional approval, technical write authorization, 
 ## Update log
 
 <ul class="ai-lesson-log" role="list" aria-labelledby="update-log">
+  <li><time datetime="2026-12-18">2026-12-18</time><span>Expanded the spoken lesson with an address investigation, a version-bound approval and the evidence to verify what happened.</span></li>
   <li><time datetime="2026-12-18">2026-12-18</time><span>Expanded the spoken explanation of the approval check at dispatch. Added an English speaking exercise with a new decision to explain and a self-check.</span></li>
   <li><time datetime="2026-12-17">2026-12-17</time><span>Added an invoice example that separates read access from approval to send a specific version.</span></li>
 </ul>
