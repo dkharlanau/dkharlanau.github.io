@@ -45,19 +45,29 @@ semantic_links:
 ---
 # How Do You Evaluate an AI Answer with No Single Right Answer?
 
-**Agree on what good looks like before you automate the score.** When a decision has more than one reasonable answer, judge how well each answer works under the stated conditions.
+**Agree on what a useful answer does before you automate the score.** When several recommendations can make sense, compare them against the decision people actually have to make. Don't score them against a hidden preference for one design.
 
-A warehouse asks for a better way to receive order changes. One proposal sends a message whenever an order changes. Another sends a list once an hour. The first gives the warehouse fresher information but creates more messages to handle. The second is simpler to operate. If the warehouse starts packing five minutes after an order arrives, an hourly list may reach the worker after the box is closed. If orders stay in a review queue until the next morning, the same list might be entirely good enough. The useful answer notices what changes the decision. It doesn't just make one option sound modern.
+## Two reasonable proposals until we know the deadline
 
-Before I compare the proposals, I would write down the rule the warehouse needs to meet. Say an address correction has to reach the packing station within two minutes of being accepted. An hourly list on its own cannot meet that rule. An event that tells the warehouse about a change might, but the proposal still needs to show what happens if that event arrives late or never arrives. It is possible to reject one option on timing without pretending we have proved the other one works.
+A warehouse asks the architecture team how to receive corrections to orders. One proposal sends an event each time an order changes. The other sends a list once an hour. The event route can bring a change to the warehouse sooner. It also gives the team more deliveries to monitor and recover. The hourly list is simpler to operate. Neither recommendation tells me enough until I know when the packing station needs the correction.
 
-Now take away one piece of information: nobody has told us how late is too late. One reviewer assumes staff start packing as soon as the order appears. Another thinks there is a review queue. They score the same hourly proposal differently. I would not average those scores. I would ask the warehouse to settle the timing, or ask both reviewers to score how well the proposal handles the uncertainty. A good answer could say, “I would start with the hourly list if orders wait overnight. If changes must arrive in two minutes, I would test an event and check delivery at the packing station.” Notice that the recommendation is conditional, but it is still useful.
+Suppose the warehouse says an accepted address correction must arrive at the packing station within two minutes. An hourly feed by itself cannot meet that requirement. It could miss the next run by seconds and wait almost an hour. An event route might meet the requirement, but we haven't proved it merely because the proposal uses events. I'd want to measure when the change is applied at the packing station, and know what the team does if a message is delayed or never arrives. One proposal fails a stated condition. The other has a plausible route and still needs evidence. Those are useful and distinct grades.
 
-That gives me two separate checks. First, can the proposal respect a condition we know matters? Second, does it say what to verify when that condition is unknown? I would ask two reviewers to mark those checks independently and point to the sentence they relied on. Give them one polished proposal that skips the timing question and one plain proposal that handles it. If the polished one wins, find out which criterion rewarded the style rather than the engineering.
+Now remove the deadline from the case. One reviewer assumes staff start packing immediately. Another assumes the orders sit in a queue overnight. They could score the same hourly design differently without either reviewer being careless. I would first find out whether they were reviewing the same problem. If the timing is genuinely unknown, give credit to an answer that states the assumption, names what would change the choice and asks the warehouse to verify it. That's useful even though it doesn't name one final design.
 
-For a one-off decision, two reviewers and a clear rubric may be enough. For repeated reviews, a model can help flag answers for a closer look. I would test it on new cases before using its scores. In particular, try two versions with the same facts and a different writing style, then try two equally fluent answers where only one meets the timing rule. If the judge changes its mind for the first pair but not the second, I would not use it to screen out proposals.
+## Define checks people can disagree about clearly
 
-The rule I would keep: measure the answer against the conditions, not against my favourite solution.
+I'd prepare a short review guide with two separate tests. First, did the proposal meet a hard condition we actually know? Second, when something important is unknown, did it make the recommendation conditional and suggest what to check? Keep an unmet requirement separate from missing proof. A written promise that the event service is fast isn't a timed observation from the packing station. Give a reviewer somewhere to record that gap without having to mark the whole design simply good or bad.
+
+Ask two people who understand the work to review the same proposals separately, before seeing each other's answers. Have each point to the line that decided their mark. If they disagree, ask whether the case was ambiguous, the criterion was vague, or one reviewer counted a claim as evidence. Fix the case or guide where appropriate. Don't average away a disagreement that changes which solution the warehouse should choose.
+
+## See whether the model is grading the engineering
+
+For a one-off design review I might stop there. For many repeated reviews, a model judge can apply the guide as a first pass. Before relying on it, give it some cases that the reviewers have already checked and some they didn't use to adjust the guide. Try two proposals with the same substance, one written plainly and one written elegantly. The judge should not pass one and fail the other solely because of style. Then give it two equally fluent proposals: one clearly misses the two-minute rule, while the other offers a possible route with a check at the packing station. The judge should reject the first without claiming that the second has already been proved.
+
+Compare its remarks with the people’s decisions criterion by criterion. Mark cases where the judge approves a proposal people would hold. That error matters more than a disagreement over whether a paragraph could be clearer. If the judge misses a hard condition, use it to collect observations for a person, not to clear the release. If prompt or model versions change, replay the same checks and see whether that failure returns.
+
+The useful question isn't “Did the judge like this answer?” It's **did it check the conditions, ask for evidence where needed, and leave the right questions open?** If you can show those decisions, you have a way to compare several reasonable proposals without pretending there was only one correct sentence.
 
 ---
 
@@ -150,6 +160,7 @@ Related: [Assessment Practice](/labs/assessment/) · [Evals and Reliability](/la
 ## Update log
 
 <ul class="ai-lesson-log" role="list" aria-labelledby="update-log">
+  <li><time datetime="2026-12-18">2026-12-18</time><span>Expanded the spoken lesson with a packing deadline, independent review and tests that distinguish writing style from a requirement failure.</span></li>
   <li><time datetime="2026-12-18">2026-12-18</time><span>Added an English speaking exercise with a new decision to explain and a self-check.</span></li>
   <li><time datetime="2026-12-18">2026-12-18</time> <span>Added a timed warehouse example and a short exercise to separate an unmet requirement from missing evidence and reviewer preference.</span></li>
 </ul>
