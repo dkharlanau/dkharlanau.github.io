@@ -45,13 +45,33 @@ semantic_links:
 ---
 # One Changed Cell, One Defensible Decision
 
-**Make each proposed data change easy to check on its own.** A difference tells you where to look. Before changing a value, you still need to know that both records describe the same thing and that the rule applies to the record in front of you.
+**Make every proposed data change small enough to defend.** A difference tells you where to look. It doesn't tell you which value is right, who may change it, or whether the target still looks the way it did when somebody reviewed it.
 
-Take one row in a spreadsheet for a customer migration. The delivery rule is blank in the new system. The old system shows a value of A. Filling in the blank looks like the obvious fix until you check the sales area. The source row may be for another part of the business, where a different delivery rule is allowed. Copying a real value from the wrong row won't make the new record more accurate.
+## One customer, two different places to sell
 
-I would begin with a read-only comparison and a review sheet. For this row, show the two record references, the current and proposed values, the rule that supports the change, and who can approve it. If the sales area cannot be matched, the row should stay open for review and stay out of the upload. Keeping it visible matters as much as leaving it alone: someone still needs to resolve it.
+Imagine a data steward named Alex preparing customer records for a new system. The review sheet shows a blank delivery rule on one row and a value of A in the old export. A suggested fix appears: copy A. It looks tidy, and both rows have the same customer number. But the source export gives A for one sales area, while the empty cell belongs to another. The customer is the same; the rule may not be.
 
-There is one last check just before applying an approved change. The target should still hold the value the reviewer saw. If another person entered B after the review, the loader should report a conflict and keep B. Try that on three rows before preparing a large batch. What I want from the design is simple: a reviewer can explain why each change belongs in the upload, and an approved change cannot quietly erase newer work.
+Start by deciding what makes this row the same business record in both systems. For this lesson, the customer and the sales area both matter. If the identifiers changed during the migration, keep the approved mapping that tells you which old reference corresponds to which new one. If the mapping is missing or two source rows fit, keep the item open for review. Choosing whichever row comes first would give you a value. It wouldn't tell you that the value belongs there.
+
+I'd check separately whether blank is even wrong. Sometimes a field is optional for this part of the business. Sometimes a blank means another setting supplies the default. Before preparing a change, ask for the rule that says what should happen in this sales area. A trustworthy source row plus a clear rule can support a recommendation. Neither can replace the other.
+
+## Build a review sheet someone can disagree with
+
+I'd use a read-only comparison first. For each difference, show the business record, the field, the old and current values, the proposed value and a reference to the rule. Keep the two export references so Alex can find the relevant evidence. Add a reason short enough to read in a review: “The target is blank. The approved source and target rows refer to the same sales area. Rule seven requires A under this condition.” For another row, the useful reason might be “No matching sales-area record. Do not include this row in the upload.”
+
+That second row should not vanish when we create the approved file. Put it in the review ledger with an owner and an open question. Otherwise you can report that all rows in the upload passed while quietly losing a large part of the work. I would keep approved rows, rows that need more evidence and rows that should stay unchanged easy to count separately.
+
+A language model can help explain a complicated difference or point a reviewer to a policy passage. I would leave exact matching, equality and the shape of the upload to code. A model describing why A looks plausible is not enough to turn the recommendation into a write. The person who owns the decision has to be able to find the same evidence without trusting the explanation.
+
+## The blank you approved is no longer blank
+
+Suppose Alex approves A at noon. Three minutes later another colleague enters B in the target. When the loader handles the file, it sees a valid approval. It can still do the wrong thing if it treats approval as an instruction to write regardless of what happened since.
+
+I would make the expected old value part of the update. If the target interface supports a version check, keep that version with the approved row. If it supports a conditional write, make the target system check the approved version or expected value as part of the update. Where a version is available, use it to spot changes that a value comparison alone would miss. A read followed by a separate unconditional write still leaves time for another change in between. If we can't enforce the condition through the interface, don't pretend the review sheet solved the race. Agree a controlled change window or leave the item for manual review.
+
+Test three rows before testing a large file. Let one match and have a clear rule. Give one the wrong sales area. For the third, change the target after approval and check that B survives. I would ask the reviewer to explain what happened to all three, not only to the row that made it into the upload.
+
+The line I'd keep is **match the record, prove the rule, protect the current value.** If you can't show those three things for a change, make it visible for review instead of making the spreadsheet look complete.
 
 ---
 
@@ -147,6 +167,7 @@ Related: [Data Quality Atlas](/atlas/data-quality/) · [Reusable Data Procedures
 ## Update log
 
 <ul class="ai-lesson-log" role="list" aria-labelledby="update-log">
+  <li><time datetime="2026-12-18">2026-12-18</time><span>Expanded the spoken lesson with a mismatched sales area, a reviewer’s evidence ledger and a target value changed after approval.</span></li>
   <li><time datetime="2026-12-18">2026-12-18</time><span>Added an English speaking exercise with a new decision to explain and a self-check.</span></li>
   <li><time datetime="2026-12-17">2026-12-17</time> <span>Added a sales-area mismatch to show when a proposed data change belongs in review rather than an upload.</span></li>
 </ul>

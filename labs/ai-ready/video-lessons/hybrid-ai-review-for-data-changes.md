@@ -45,13 +45,33 @@ semantic_links:
 ---
 # Let Rules Prove Facts, AI Review Context, and Humans Own Risk
 
-**Give each part of a data review to whoever can make that decision well.** Code can check a known format. A model can help spot a possible change in meaning. The person who owns the process still has to decide what the new instruction means.
+**Let code check agreed rules, let AI surface uncertainty, and let the process owner make the decisions nobody has agreed yet.** A review can be perfectly automated and still apply the wrong rule to every row.
 
-A team adds a column called Action to a spreadsheet used for customer updates. The file opens and the checks are green. The migration team says a blank cell means leave the record alone. The team loading the file reads the same blank as permission to clear the current value. There is no header check that can settle that argument. The file can be well formed and still tell the two teams to do different things.
+## The blank cell with two meanings
 
-Here I would make the basic checks non-negotiable before introducing an AI reviewer. Check the fields and record protections on the exact version that will be used. If one of those checks never runs, the release has not earned a green light. Then let a read-only assistant compare the change with the instructions and point to conflicting passages. Ask the process owner to choose a meaning and record it. Once the rule is agreed, add an example where a blank could clear an existing value by mistake. It should stop the release if the file and rule no longer agree.
+Suppose two teams are preparing a customer update file. The migration team added a column called Action. Their notes say an empty cell means keep the current value. The receiving team reads the same blank as permission to clear the field. Both teams open the sheet. The column is visible. The file validator passes.
 
-What I would look for first is not how many changes the team can approve faster. It is whether the review sends the right issue to the right person and stops the file when an important decision has not been made.
+That is a useful test result, but it only tells us that the file fits the shape the program expects. It does not settle the disagreement. If the receiving tool works the way the second team describes, a valid upload could remove delivery rules that the first team intended to leave in place. There isn't much value in approving that file faster.
+
+I'd start by making the disagreement visible. Show a row with an existing rule and an empty Action cell. Ask each team to say what they expect the target to contain after upload. Then give the two answers to whoever owns the process. They need to agree what blank means, or rule that blank is not allowed. No model, and no majority vote in a review system, should substitute for that decision.
+
+## Give each reviewer a job they can do well
+
+Once the rule is agreed, put the straightforward checks in code. Verify that the file has the required columns, that protected records aren't included, and that the values match the allowed actions. Test the essential case: a blank never clears the current value if the agreed policy says it means no change. Test an explicit clear separately if clearing is allowed. Otherwise a check that blocks all clears might seem safe and still prevent legitimate work.
+
+A read-only assistant can contribute before or during review. It can compare the changed template with the approved instructions and point to the two passages that appear to conflict. It can ask which version of the rule is still in force. It cannot decide that one passage wins because it was written more clearly or appeared higher in search. I'd expect it to quote or link to the exact evidence and name what it can't establish.
+
+Then give the release reviewer evidence tied to the file they are about to use. If someone edits the workbook after checks ran, those results still tell us about the earlier file. They don't certify the edited one. For a first version I'd record a file fingerprint, which is a short value computed from its contents, beside the test result and approval. If the file changes, ask for a fresh run on the actual release copy.
+
+I would also have the release step check which tests ran. A green schema result doesn't tell me whether the protected-record check ran. If the second job timed out, the release is still waiting on evidence. Keep “passed”, “failed” and “did not run” separate. That lets a reviewer see the difference between a broken check and a check that found a broken file.
+
+## Test more than the average approval rate
+
+Try one unchanged row, one valid update, and one case where the loader would clear a value against the agreed rule. Then add a case where the team has never agreed what a blank means. I want the first two to move through, the third to stop with evidence, and the fourth to reach the process owner. A system that rejects everything may prevent bad edits and still fail the people trying to do their work. A system that approves quickly but treats unresolved policy as a normal case can be worse.
+
+For a pilot, compare the new review with the work people do today. Count important mistakes that were stopped, valid changes that got stuck, and time until the owner could make a decision. Keep these measures separate. If the new review saves minutes but adds unresolved decisions to the release file, the speed isn't the result I care about.
+
+On the next review, ask **what can we prove, what should we investigate, and who must decide?** Code is good at the first when the rule is explicit. An assistant can help with the second when it keeps the evidence attached. The last stays with the person responsible for how the process works.
 
 ---
 
@@ -148,6 +168,7 @@ Related: [Data Relationship Map](https://github.com/dkharlanau/data-relationship
 ## Update log
 
 <ul class="ai-lesson-log" role="list" aria-labelledby="update-log">
+  <li><time datetime="2026-12-18">2026-12-18</time><span>Expanded the spoken lesson to separate a valid file, an agreed business rule, a check that did not run and evidence for the exact release file.</span></li>
   <li><time datetime="2026-12-18">2026-12-18</time><span>Added an English speaking exercise with a new decision to explain and a self-check.</span></li>
   <li><time datetime="2026-12-17">2026-12-17</time> <span>Added a blank-cell example to show what code can check and what the process owner must decide.</span></li>
 </ul>
