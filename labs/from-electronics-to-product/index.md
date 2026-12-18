@@ -125,7 +125,7 @@ Build one input and one output you can explain and measure.
 ### Lesson 01. What the circuit is doing
 {: #lesson-01}
 
-Trace a one-LED circuit and test the output before adding a sensor. [Open the wiring diagram and practice sketch](/labs/from-electronics-to-product/what-the-circuit-is-doing/).
+Find the Arduino pins and the breadboard’s hidden connections, then trace and test a one-LED circuit. [Open the diagrams and practice sketch](/labs/from-electronics-to-product/what-the-circuit-is-doing/).
 
 ### Lesson 02. A sensor is making a measurement
 {: #lesson-02}
