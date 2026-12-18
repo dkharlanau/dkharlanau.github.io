@@ -45,17 +45,29 @@ semantic_links:
 ---
 # Your PR Says Tests Passed. Show the Evidence.
 
-**Attach the proof to the version you want someone to approve.** When the version changes, the old test result still means something, but it may no longer answer the question in front of you.
+**Ask for the evidence that belongs to the version you are about to approve.** A passing test is good news. Before relying on it, ask which code ran, what the test actually checked and whether a later change touched that same behavior.
 
-Say a colleague fixes a spreadsheet import that accepts rows without customer numbers. You watch them run a test with an empty cell. The import rejects the row. An hour later, they tidy up the code that handles spaces, push the final version, and leave a note saying the tests passed. You open the change just before lunch, ready to approve it. What would you want to see?
+## The customer number that looked empty
 
-I’d check which version ran the test. Then I’d look for a row whose customer number contains only spaces. A blank cell and a cell full of spaces can look identical on screen, but the program can treat them differently. If the last edit changed how it handles spaces, the earlier test can be both correct and beside the point. I’d want the changed version to reject both bad rows and still accept an ordinary row with a valid number.
+Picture a spreadsheet import that accepts a row without a customer number. A developer fixes the validation and adds a test with a blank cell. The test passes: the row is rejected. Later in the morning, the developer moves the code that removes spaces, pushes the new version and leaves a note saying, “Tests passed.” When you open the pull request, the note is still true of a previous run. What you don't know is whether it supports approving the current change.
 
-That doesn’t mean we need to rerun every check after someone corrects a typo in a comment. The scope of the change matters. For a small edit, the relevant test run and a clear note about what wasn't checked may be enough. If the same rule is used by several imports, one test on the spreadsheet is too narrow. Find the other callers and decide which ones need their own checks.
+The detail is easy to miss. A blank cell and a cell with three spaces can look identical in a spreadsheet. To a program, one might come in as a missing value and the other as text. If the check runs before the text is cleaned, the spaces can slip through. I would ask to run three rows on the proposed revision: a blank cell, a spaces-only value and a real customer number. The first two should be rejected and the third should still import. That last row matters. A rule that rejects everything can look excellent if all the tests contain bad data.
 
-When you review the next change, look at the claim that would change your decision and ask which result supports it. If the result belongs to a different version, you know exactly what to ask for.
+If this is a file for a business-partner upload, I'd make one more distinction. A passing import test can show that a local validator rejects the bad row. It does not show that the target application accepted the output, or that the row was assigned to the correct business partner. Those are different claims, and they should not borrow the same proof.
 
-A short record is enough to start: what claim the reviewer should trust, which commit produced the evidence, and where to find the result. A build system can fill in the commit reference when it runs. If someone pushes another revision, the old record stays useful as history, but the reviewer can see that it no longer belongs to the current one.
+## Make the claim easy to check
+
+I would start the review note with the decision, not with a list of tools. For example: “This change rejects missing customer numbers without rejecting valid ones.” Put the link to the run next to the claim. Record the Git commit the run actually tested, the fixture or test names, and the observed result. If the build system tested a temporary merge of the proposal with the target branch, identify that revision too. The point is to let the reviewer tell exactly which version and integration state produced the result.
+
+You can begin with a short pull request template and your existing continuous integration system. Let the job record the tested commit automatically and keep the test report in the place reviewers can inspect. For a local experiment, save the command and its output, and state that the result was local. A note drafted by an AI assistant can help people find these facts. It cannot supply a missing run or turn a test command into a result.
+
+I would also show one useful failure. Run the spaces-only example on the old logic if you can do so safely in a test environment. If it is accepted there and rejected on the proposed version, the reviewer can see what changed. If it already fails on the old version, the test may still be useful, but it does not reproduce the defect you said you fixed. Find the actual input or narrow the claim.
+
+## Decide when old evidence is enough
+
+It would be wasteful to rerun a long integration suite after correcting a spelling error in a comment. Look at the exact diff. If the final edit touched the order in which values are cleaned and validated, rerun the relevant cases. If it changed a shared function, find the other import routes that call it and choose tests for the affected routes. If the change is only editorial, say why the existing run is still relevant. Do not relabel that run as a fresh test of the new revision.
+
+The review habit I would keep is **claim, run, revision**. First, say what you want the reviewer to believe. Then show what happened, and on which version. If one piece is missing, ask for that piece rather than a larger report. Good evidence makes a decision easier to challenge and faster to make.
 
 ---
 
@@ -149,6 +161,8 @@ Classify each claim **supported**, **contradicted**, **not tested**, or **unknow
 
 **Takeaway:** If the code changed after the test, show a new run or name the evidence that is now stale.
 
+The [previous lesson on agent improvement](/labs/ai-ready/video-lessons/self-improving-agents-eval-gates/) shows how to produce this kind of evidence before asking someone to approve an agent change.
+
 **Related:** [Evals and Reliability](/labs/ai-ready/evals-reliability/) · [Build and Operate](/labs/ai-ready/build-operate/) · [Coding Agents Playbook](/labs/ai-ready/coding-agents/).
 
 *Evidence boundary: Tracetoon and Relate features are described by the presenters and public project summaries; they are not independently benchmarked here. The evidence ledger and SAP file example are original, synthetic exercises. The educational design was agent-reviewed; the recording was not independently rechecked.*
@@ -156,5 +170,6 @@ Classify each claim **supported**, **contradicted**, **not tested**, or **unknow
 ## Update log
 
 <ul class="ai-lesson-log" role="list" aria-labelledby="update-log">
+  <li><time datetime="2026-12-18">2026-12-18</time><span>Expanded the spoken lesson with a spaces-only customer number and a review method that ties each claim to the tested revision.</span></li>
   <li><time datetime="2026-12-18">2026-12-18</time><span>Turned exact-version test evidence into a practical review record. Added an English speaking exercise with a new decision to explain and a self-check.</span></li>
 </ul>
