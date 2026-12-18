@@ -6,11 +6,11 @@
   "source": "scripts/generate_atlas_artifacts.py",
   "description": "Cluster-aware Markdown inventory for AI search routing. Readiness is structural; retrieval eligibility still requires the repository's reviewed, verified, indexable policy.",
   "summary": {
-    "markdown_pages": 1125,
-    "indexable_pages": 726,
-    "reviewed_retrieval_pages": 512,
+    "markdown_pages": 1126,
+    "indexable_pages": 727,
+    "reviewed_retrieval_pages": 513,
     "routing_pages": 7,
-    "ready_pages": 719,
+    "ready_pages": 720,
     "needs_metadata": 1,
     "needs_depth": 6,
     "deferred_pages": 399
@@ -1875,10 +1875,10 @@
     {
       "id": "pages",
       "label": "Public site pages",
-      "page_count": 128,
-      "indexable_count": 67,
-      "retrieval_count": 52,
-      "ready_count": 66,
+      "page_count": 129,
+      "indexable_count": 68,
+      "retrieval_count": 53,
+      "ready_count": 67,
       "urls": [
         "https://dkharlanau.github.io/atlas/glossary/available-to-promise/",
         "https://dkharlanau.github.io/atlas/glossary/clean-core/",
@@ -1901,6 +1901,7 @@
         "https://dkharlanau.github.io/labs/ai-ready/engineering/memory-state/",
         "https://dkharlanau.github.io/labs/ai-ready/engineering/models/",
         "https://dkharlanau.github.io/labs/ai-ready/engineering/prompt-context/",
+        "https://dkharlanau.github.io/labs/ai-ready/engineering/split-by-case-not-by-row/",
         "https://dkharlanau.github.io/labs/ai-ready/engineering/structured-output/",
         "https://dkharlanau.github.io/labs/ai-ready/engineering/what-does-the-system-mean-by-ready/",
         "https://dkharlanau.github.io/labs/ai-ready/engineering/what-should-drive-the-next-change/",
@@ -32359,6 +32360,51 @@
       }
     },
     {
+      "source_file": "labs/ai-ready/engineering/split-by-case-not-by-row.md",
+      "canonical_url": "https://dkharlanau.github.io/labs/ai-ready/engineering/split-by-case-not-by-row/",
+      "title": "Split by Case, Not by Row",
+      "description": "Keep related AI evaluation examples together and check whether the same underlying case crosses from development into your test set.",
+      "content_type": "labs",
+      "section": "ai-ready",
+      "clusters": [
+        "pages"
+      ],
+      "primary_cluster": "pages",
+      "tags": [
+        "ai",
+        "engineering",
+        "evaluation",
+        "dataset-splits"
+      ],
+      "related_urls": [],
+      "permalink": "/labs/ai-ready/engineering/split-by-case-not-by-row/",
+      "status": "reviewed",
+      "verified": true,
+      "sitemap": true,
+      "readiness": {
+        "title_present": true,
+        "description_present": true,
+        "permalink_present": true,
+        "h1_present": true,
+        "substantive": true,
+        "body_characters": 4836,
+        "heading_count": 5,
+        "headings": [
+          "After listening",
+          "Problem",
+          "When to use it",
+          "Practice",
+          "Constraints"
+        ],
+        "internal_link_count": 1,
+        "decision": "ready",
+        "reason": "Markdown has the minimum title, description, permalink, heading, and substantive-content signals.",
+        "indexable": true,
+        "reviewed_retrieval_eligible": true,
+        "routing_eligible": false
+      }
+    },
+    {
       "source_file": "labs/ai-ready/engineering/structured-output.md",
       "canonical_url": "https://dkharlanau.github.io/labs/ai-ready/engineering/structured-output/",
       "title": "A Valid AI Response Can Still Be Wrong",
@@ -34394,7 +34440,7 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 15655,
+        "body_characters": 15767,
         "heading_count": 10,
         "headings": [
           "Module ·",
@@ -34408,7 +34454,7 @@
           "More practice",
           "Editorial and source checks"
         ],
-        "internal_link_count": 35,
+        "internal_link_count": 36,
         "decision": "ready",
         "reason": "Markdown has the minimum title, description, permalink, heading, and substantive-content signals.",
         "indexable": true,

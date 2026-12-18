@@ -7,11 +7,11 @@
   "summary": {
     "skills": 43,
     "tracks": 6,
-    "lab_pages": 414,
-    "mapped": 225,
+    "lab_pages": 415,
+    "mapped": 226,
     "excluded": 4,
     "needs_decision": 185,
-    "decision_coverage_percent": 55.3
+    "decision_coverage_percent": 55.4
   },
   "track_stats": {
     "sales": {
@@ -455,6 +455,18 @@
         "ai-evaluation",
         "ai-retrieval",
         "ai-security"
+      ],
+      "reason": ""
+    },
+    {
+      "source_file": "labs/ai-ready/engineering/split-by-case-not-by-row.md",
+      "route": "/labs/ai-ready/engineering/split-by-case-not-by-row/",
+      "title": "Split by Case, Not by Row",
+      "state": "mapped",
+      "career_impact": "mapped",
+      "skills": [
+        "ai-agents-mcp",
+        "ai-evaluation"
       ],
       "reason": ""
     },

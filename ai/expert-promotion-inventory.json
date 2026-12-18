@@ -4,7 +4,7 @@
   "canonical_url": "https://dkharlanau.github.io/ai/expert-promotion-inventory.json",
   "summary": {
     "enabled": 307,
-    "excluded": 205,
+    "excluded": 206,
     "deferred": 573
   },
   "entries": [
@@ -7264,6 +7264,18 @@
       "verified": true,
       "status": "reviewed",
       "title": "AI Ready — Prompt and Context",
+      "expert_domain": "sap-ams",
+      "decision": "excluded",
+      "reason": "Reviewed and indexable, but treated as navigation, template, thin, or non-article content."
+    },
+    {
+      "source_file": "labs/ai-ready/engineering/split-by-case-not-by-row.md",
+      "content_type": "labs",
+      "canonical_url": "https://dkharlanau.github.io/labs/ai-ready/engineering/split-by-case-not-by-row/",
+      "indexable": true,
+      "verified": true,
+      "status": "reviewed",
+      "title": "Split by Case, Not by Row",
       "expert_domain": "sap-ams",
       "decision": "excluded",
       "reason": "Reviewed and indexable, but treated as navigation, template, thin, or non-article content."

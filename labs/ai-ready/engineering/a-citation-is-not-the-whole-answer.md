@@ -27,6 +27,9 @@ semantic_links:
     title: "A Human Edit Is Not Always a Correction"
     url: "/labs/ai-ready/engineering/a-human-edit-is-not-always-a-correction/"
   - type: "same_domain"
+    title: "Split by Case, Not by Row"
+    url: "/labs/ai-ready/engineering/split-by-case-not-by-row/"
+  - type: "same_domain"
     title: "When a Better Score Hides a Worse Decision"
     url: "/labs/ai-ready/engineering/when-a-better-score-hides-a-worse-decision/"
   - type: "parent_context"
@@ -38,9 +41,6 @@ semantic_links:
   - type: "same_domain"
     title: "AI Engineering 04–06 · Does the receiving desk need an agent?"
     url: "/labs/ai-ready/engineering-course/connected-systems/"
-  - type: "same_domain"
-    title: "AI Engineering 01–03 · What can the assistant prove?"
-    url: "/labs/ai-ready/engineering-course/foundations/"
 # ai-discovery-managed:end
 ---
 # A Citation Is Not the Whole Answer
