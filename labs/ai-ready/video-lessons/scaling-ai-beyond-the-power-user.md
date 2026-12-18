@@ -45,17 +45,29 @@ semantic_links:
 ---
 # One Consultant Gets Faster. Why Does the Team Still Work the Same?
 
-**Measure the work from the first request to the result the team can accept.** If the handoff takes two days, making the first draft faster may leave the main problem untouched.
+**Measure when the next person can accept the result, not when the first person finishes a draft.** A faster draft matters. But it is only one step in the work, and it can make the next step harder if reviewers have to recreate the evidence.
 
-A consultant used to spend forty minutes preparing a diagnosis for a failed customer update. With an assistant, it takes ten. By the next afternoon, the ticket is still waiting for review: the draft doesn’t name the message reference or say which record the consultant checked. The reviewer asks for both, and the ticket goes back to the queue. Thirty minutes were saved at the start. The person waiting for an answer may never notice.
+## The diagnosis that saved thirty minutes and waited overnight
 
-I’d take a few similar tickets and mark when each arrived, when someone first sent it for review, and when the reviewer accepted it. Keep the return reasons with those times. If missing references are common, agree on a short checklist first. If a reference is present but often belongs to the wrong customer, a fixed check may solve that. If getting to a good answer still takes a long time because people must read unfamiliar records and compare them, that’s a more useful place to try an assistant.
+Imagine a consultant investigating why a customer's details did not reach another system. It used to take forty minutes to prepare a diagnosis. With an assistant, a draft is ready in ten. It says the update probably failed during replication, but it doesn't identify the message or the destination record. The reviewer asks for both. The ticket comes back at the end of the day and goes into tomorrow's queue. The drafting gain is real. So is the delay.
 
-Then try it with two people on comparable cases. Keep the same review standard. Compare the time to an accepted result, and count the tickets the reviewer had to send back. If the draft got faster but the reviewer now spends longer checking it, you’ve moved the work. If both can finish sooner and the evidence stays sound, you have a reason to keep going.
+I would follow a few tickets from arrival to acceptance. Write down when the ticket arrived, when it first reached a reviewer and when the evidence was accepted. Keep a separate record of the minutes people actively spent preparing and reviewing it. Those numbers tell different stories. A ticket can wait six hours for somebody who needs only five minutes to review it. Making that person two minutes faster will not remove the six-hour queue.
 
-Look at where the next person has to wait or ask again. That will usually give you a better first job for automation than the task with the most impressive demo.
+Also write down why tickets come back. For missing references, start with a shared checklist. For a message reference that points to the wrong customer, use a fixed validation that compares the records. If the consultant still spends most of the time reading unfamiliar records and forming a plausible explanation, then try an assistant there. Ask it to separate observations from hypotheses and to name what it couldn't confirm. You can run that experiment without letting it change data or close tickets.
 
-You don't need a dashboard to find the first delay. A small sheet with those three times and a reason for each return is enough for the pilot. Keep complete cases and cases still waiting separate. Otherwise the slowest work can disappear from the calculation just because it hasn't finished yet.
+## Compare work under the same review standard
+
+I'd start with one repeated task and two people. Agree that an accepted diagnosis must identify the business record and the relevant message, state what the destination confirmed, and show the next action if evidence is missing. Use comparable cases for the baseline and pilot. Keep normal updates separate from difficult exceptions so a week of easy cases doesn't turn into a claim that the assistant was faster. If possible, let the same people try both approaches and vary which they use first.
+
+A spreadsheet is enough for the first round. Give each ticket a row with its case type, the three timestamps, preparation and review minutes, and a reason if it came back. Keep open tickets visible, with their age at the end of the pilot. If you compare only tickets that closed, the tickets that waited longest can drop out of the result. Report the number still waiting alongside the typical time for those accepted. A small pilot can tell you where to look next, not promise the same gain to every team.
+
+Consider two ways the pilot might turn out. In one, drafting falls by thirty minutes but review takes an extra twenty because the evidence jumps between sources. Keeping the tool and improving the handoff may make sense. In the other, review effort doesn't change and every ticket waits until a single weekly review. That is mainly a scheduling problem. Buying another model is unlikely to help either case until we know which delay we are trying to remove.
+
+## Make the next experiment smaller than the next purchase
+
+If review is the constraint, try handing over one evidence packet with stable references and a plain statement of what remains unknown. If the team starts to accept sound diagnoses sooner, check whether that improvement holds on exception cases and with more than one consultant. If the acceptance rate falls or critical evidence goes missing, don't widen the pilot just because drafting is easier.
+
+My test is **faster for whom, up to which point, and with what evidence?** Use it in the next project meeting. It brings the conversation back from how quickly someone can fill a screen to how quickly the team can make a decision it can stand behind.
 
 ---
 
@@ -127,5 +139,6 @@ Related: [Business AI](/labs/business-ai/) · [Decision Design](/ddd/) · [Talk 
 ## Update log
 
 <ul class="ai-lesson-log" role="list" aria-labelledby="update-log">
+  <li><time datetime="2026-12-18">2026-12-18</time><span>Expanded the spoken lesson with a handoff case and a team pilot that measures review effort and time to acceptance.</span></li>
   <li><time datetime="2026-12-18">2026-12-18</time><span>Added a lightweight measurement method that keeps unfinished work visible. Added an English speaking exercise with a new decision to explain and a self-check.</span></li>
 </ul>
