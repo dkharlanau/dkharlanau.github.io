@@ -49,6 +49,8 @@ semantic_links:
 
 Think of three teams sharing one printer. Two teams need thick training packs by tomorrow, while someone from shipping needs a customs form in five minutes. The printer isn't broken. It may print every page perfectly. But if those training packs fill the queue first, the truck may have to wait.
 
+Now give the printer four jobs at once. The customs form takes two minutes and is due in three, so start it now. The stock report takes another two minutes and is due in four, so hold it in the queue. The training pack can wait behind both. A fourth job needs four minutes but is due in three. Even an idle printer could not finish it in time, so tell the requester now instead of making them wait. That's the difference between starting, queueing and declining.
+
 The same thing can happen on a server that runs language models. A background job sends in many requests, and a short support investigation gets stuck behind them. I'd start by limiting how much work runs at once and how long a request can wait. Then I'd decide which kinds of work are allowed to go first. That decision belongs in a policy the application controls. A request shouldn't jump the queue just because it contains the word “urgent.”
 
 To check the design, I'd take one busy stretch of arrivals and replay it with and without the priority rule. I'd count how many tasks finished before their deadlines. I'd also include the requests that waited too long or never ran. It matters if support gets faster, but it also matters if nobody's background work ever finishes.
@@ -147,7 +149,21 @@ The speakers present experimental results, including a notable latency improveme
 
 For a first SAP AI pilot, **a hosted model with clear task budgets may be simpler**. Self-hosting is a product and operating-model decision, not an automatic security or cost advantage.
 
-## A 50-minute experiment with no production SAP system
+## Try it: replay four requests on one worker
+
+Download [admission-queue.py](/labs/ai-ready/video-lessons/examples/admission-queue.py) to a folder, open a terminal there and run:
+
+~~~bash
+python3 admission-queue.py
+~~~
+
+All four requests arrive together; the worker can run one at a time and cannot pause a job once it starts. The training pack takes five minutes and is due at minute nine. The customs form takes two and is due at three. Stock takes two and is due at four. The late export takes four and is due at three. Predict the outcomes before you run the script.
+
+With first-in, first-out, the training pack finishes on time; the other three miss their deadlines. The second policy starts the customs form, queues stock and training, and declines the late export. It finishes three of the four original jobs on time, not three out of three. The declined request stays in the count. Here, “queue” means the service holds a job. It does not tell the caller to keep retrying.
+
+Now change the customs form from two to three minutes. The customs form still meets its deadline, but stock can no longer finish by minute four. The script also checks this variation. If capacity estimates are uncertain, leave room for that uncertainty rather than promising every queued result. This is a fixed batch with known durations, not a production model server or a GPU benchmark.
+
+## Take it further: test burst traffic
 
 Start with **synthetic arrivals**, not real customer records. Design three types of requests: urgent incident, ordinary support question, and batch data classification.
 
@@ -182,4 +198,4 @@ Open risk: Long generation may exceed its estimated memory budget.
 
 **Related:** [Agent Architecture](/labs/ai-ready/agent-architecture/) · [Token Economics](/labs/ai-ready/build-operate/#token-economics) · [Evals and Reliability](/labs/ai-ready/evals-reliability/) · [AI On-Call for SAP AMS](/labs/ai-ready/video-lessons/ai-oncall-sap-ams/).
 
-*Evidence boundary: presentation examples and reported performance come from the speakers. The SAP workload, sample request contract, experiment and decision are original synthetic learning material. The educational design was agent-reviewed; the original recording was not independently rechecked.*
+*Evidence boundary: presentation examples and reported performance come from the speakers. The SAP workload, sample request contract, experiment and decision are original synthetic learning material. The written exercise was checked locally on a fixed queue and a one-minute duration change. The original recording was not independently rechecked.*
