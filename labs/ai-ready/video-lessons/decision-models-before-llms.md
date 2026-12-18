@@ -45,13 +45,27 @@ semantic_links:
 ---
 # Not Every Agent Decision Needs a Language Model
 
-**Choose the simplest method that can make the decision reliably.** Writing a rule for one decision doesn't commit you to hard-coding the whole system. It just means you don't ask a model to guess at something you already know how to check.
+**Choose the simplest method you can test for each decision.** An application can use a fixed rule for one step, a classifier for another, and a language model for the part that needs investigation. The problem starts when routing, diagnosis and approval all look like one decision. A good guess about which team should look first is not proof of what went wrong, and it is not permission to fix it.
 
-Take a support inbox for warehouse orders. One message comes with a record showing that an integration failed. If all you need to do is open the integration checklist, a rule can read that status and send the case there. Another message says, “Orders from our new branch aren't appearing.” That could be missing data, a setup problem or a break in the integration. There isn't enough in the sentence to recommend a fix.
+## Three messages in the same inbox
 
-For those less clear messages, I might try a classifier. Its job would be to suggest a category from a short list or say that it can't choose. A language model might then help someone work through the cases that still need investigation. For example, it could suggest checking whether the order exists in the source before looking at the receiving system. Neither suggestion gives it permission to change an order.
+An operations team receives support requests about shipments. The first message comes with a record from the integration service. It says a shipment update was rejected because a required reference was missing. The team already has a checklist for that status. To route the request, a program can read the status and open the checklist. There is no useful second opinion for a language model to offer on that step. We have a decision the team has agreed and evidence the application can read.
 
-I'd build the rule and the handoff for unclear cases first. Then I'd replay the same inbox with a classifier and look at the mistakes, not just the average score. If it saves time on common cases but sends an important issue to the wrong team, that trade-off needs a decision. When a category can't be supported by the evidence, I'd rather see a clear handoff than a confident guess. Here is the shortcut I use: **check with code, sort with a classifier, investigate with a model. If the evidence runs out, hand the question back.**
+The second message says, “The warehouse isn't seeing orders from our new branch.” There's no error code. A support specialist may have a rough idea of which team should look first, but the words alone don't tell us what failed. Has the order been created at the source? Do we know the new branch's reference in the receiving system? Is the user looking at the right warehouse? If the next decision is only which team should take a first look, that's a smaller job than diagnosing the incident.
+
+A classifier can help with that smaller job. It suggests a label from an agreed list, such as order entry, integration or warehouse support. Start with examples marked by the people who handle the inbox. A small classification model or even a few simple text rules may be enough if these labels are stable. Keep an option for cases that don't fit. If the model has to choose a label for every message, it will send something somewhere even when the person didn't give it enough to go on.
+
+Now consider a third message. The source has the order, the integration service says it delivered an update, and the warehouse still sees nothing. Picking a team isn't enough here. Someone needs to compare the evidence and decide which fact to check next. A language model can help frame that investigation, especially when the notes aren't written in one standard format. I would let it propose a read-only check and show which record led to the suggestion. It doesn't get to correct the order or declare the incident closed just because it's helping with the investigation.
+
+## Build a route for the cases you cannot settle
+
+I would keep the boundary between those steps visible in the application. A known failure status goes to the agreed checklist. A text classification can suggest a queue, and the application records that it was a suggestion. A harder case gets an evidence check or a handoff to support. If there isn't enough evidence to act, give the next person the last confirmed fact and the first question that's still open.
+
+That last route is part of the design. Suppose the suggestion from the classifier is “integration”, but the order record shows the source never created any order. I would give the verified record more weight. Conversely, a classifier that sends nearly everything to people might avoid routing errors but add no value. Both failure modes belong in the test, not just the one that looks bad on a dashboard.
+
+Here is the comparison I'd run. Start with the fixed routing rule and a handoff for everything else. Run the same saved tickets again with the classifier added, while keeping the destination list the same. Ask the reviewer to mark the right first owner from the evidence before seeing either recommendation. Then count accepted routes, cases sent back, and time until the right team can start work. Review both cases where automation helped and cases where it added a handoff. Include a rare but urgent case and a message that does not belong in this inbox at all. If the common cases move faster, but the rare urgent case goes to a slow queue, the average doesn't settle the decision. Look at what you can do to keep that urgent case visible before expanding the pilot.
+
+A good result might be to stop after the rule and a clear handoff. It might also be to keep the classifier for a few common categories and use a language model only when someone needs help checking evidence. The shortcut I use is **check with code, sort with a classifier, investigate with a model.** If none can settle the question from the available facts, the right next step is a useful handoff.
 
 ---
 
@@ -170,6 +184,7 @@ A language model is excellent at synthesis, ambiguity and explanation. It should
 ## Update log
 
 <ul class="ai-lesson-log" role="list" aria-labelledby="update-log">
+  <li><time datetime="2026-12-18">2026-12-18</time><span>Expanded the spoken lesson with three support messages and a comparison that looks at accepted routes, handoffs and rare urgent cases.</span></li>
   <li><time datetime="2026-12-18">2026-12-18</time><span>Added an English speaking exercise with a new decision to explain and a self-check.</span></li>
   <li><time datetime="2026-12-18">2026-12-18</time><span>Added six incidents and an answer key. Practise choosing a rule, a classifier, a language model, or a handoff without running a model.</span></li>
 </ul>

@@ -45,17 +45,29 @@ semantic_links:
 ---
 # Documentation for Humans and Agents: Small, Clear, Verifiable
 
-**Write the rule once, with its exceptions beside it, in a place both people and tools can find.** A short answer that leaves out the detail that changes the decision is not a good answer.
+**Write the rule and the exception where a person can find both in one visit.** The instruction should still work when someone sees it in a search result rather than reading the whole manual from the beginning.
 
-At the returns desk, a clerk turns over a parcel and notices that the seal is torn. The returns guide says stock can go back on the shelf. Farther down, in a section about damaged products, it says stock with a broken seal must go to inspection. The assistant finds the first line and repeats it. Nothing in that line is false, but if the clerk follows it, the parcel goes to the wrong place.
+## The instruction the returns desk actually needs
 
-I would put the decision on one page under the question people ask at the desk: can I put this parcel back on the shelf? The first answer would cover both cases. An intact seal may allow a return to stock under the normal rules. A broken seal means inspection. The same page would say who owns the rule and when this version takes effect. Search can point to that page instead of keeping another explanation someone has to remember to update.
+At the returns desk, a clerk notices that the seal on a parcel is torn. They search the guide and find a paragraph saying that returned stock can go back on the shelf. The assistant finds the same paragraph and repeats it. Farther down the guide, under a heading about damaged goods, there's an exception: if the seal is broken, send the item to inspection.
 
-Then I would ask the same question twice, first with the seal intact and then with it torn. I want to see the answer change for the right reason, with both answers pointing to the same rule. If search still finds the wrong paragraph, fix the headings or search result before building a separate documentation system. The aim is for someone at the desk to get the right instruction, even when they read only the part that applies to their parcel.
+The team may have written both parts correctly. The problem is how people reach them. The clerk is not reading a manual during a quiet afternoon. They have one parcel in front of them and need a decision. Search has taken them to a paragraph that answers the usual case and leaves out the detail that changes this one. Making the reply friendlier would make that mistake easier to follow.
 
-There are two different edits here. Moving the torn-seal exception closer to the rule is a documentation change; sending torn parcels back to stock would be a policy change. If I edit the document, I expect the clerk to reach the same decisions as before, with less searching. I would ask the process owner to agree on the decisions first. Then I would ask a colleague to read only the part our search tool returns. That tells us whether the document still works when someone lands in the middle of it.
+I would start with the question the clerk asks: “Can I put this parcel back on the shelf?” Put the relevant conditions next to the decision. If the seal is intact, follow the normal returns checks. If it's broken, send the parcel to inspection. If nobody checked it, check it before choosing either route. The third case matters. Otherwise an assistant might quietly treat an unchecked seal as an intact one, especially if a short summary makes the usual route sound automatic.
 
-The third parcel is worth keeping in the test: nobody checked its seal. A shorter guide might make the usual instruction sound like a default, but we still have to check. You don't need a model to spot that mistake. If the decision changes after an edit, find out whether the rule changed, the relevant line went missing, or the reader had to guess.
+## Keep one place where the rule can change
+
+I would give that instruction a single owner, a stable address and an effective date. If two warehouses use different rules, say which location the instruction covers instead of keeping two pages with the same title and hoping search picks the right one. You don't have to move to a new documentation platform to do this. One maintained page and a direct link can be enough. If a team also needs a checklist in the returns screen, link it to the maintained rule or generate it from the same source instead of copying the prose into another page.
+
+Then decide what search should bring back. Some systems split a page into smaller passages before they index it. If the passage about the normal route doesn't include the exception, the best written page can still produce a wrong answer downstream. Keep the decision and exceptions close, and check the actual passage the assistant receives. If a search result is cropped after the first sentence, adjust the excerpt or direct the user to the section rather than letting the assistant complete the missing policy from memory.
+
+There's also a change-control question here. Moving a torn-seal exception next to its rule is an editorial change; letting those parcels return to stock is a policy change. If I'm only rewriting the guide, I expect each of the existing cases to lead to the same action afterward. If the policy has changed, I want the process owner to confirm the new behavior and when it applies. A smoother paragraph should not silently change what happens to a parcel.
+
+## Check the page the way people use it
+
+Before changing the whole guide, I would ask two people to try three parcels: intact, torn, and unchecked. One person can read the full page; the other can use only the passage search returned. Ask for a decision and the sentence that supports it. If they both reach the right outcome, try it again with an out-of-date version in the results. If the older rule applied on the date of the return, it might still be the right one. On a new return, it might be wrong. Give each document version a date and a scope, and test both cases before treating the latest search result as the latest policy.
+
+The same check works without a language model. You can do it with a browser, the guide your team already uses and a colleague at the desk. Add an assistant only if it helps people find the right question or read the applicable part faster without losing the conditions. The phrase I'd use in a review is **keep the exception within reach of the rule.** A reader arriving halfway down a page should still know what to do with the parcel in front of them.
 
 ---
 
@@ -163,6 +175,7 @@ Further reading: [AI Ready — Data & RAG](/labs/ai-ready/data-rag/) · [Prompt 
 ## Update log
 
 <ul class="ai-lesson-log" role="list" aria-labelledby="update-log">
+  <li><time datetime="2026-12-18">2026-12-18</time><span>Expanded the spoken lesson with a returns decision, search excerpts, effective dates and the difference between an editorial and a policy change.</span></li>
   <li><time datetime="2026-12-18">2026-12-18</time><span>Added an English speaking exercise with a new decision to explain and a self-check.</span></li>
   <li><time datetime="2026-12-18">2026-12-18</time> <span>Explained the difference between a documentation edit and a policy change, and added a five-minute exercise to check that moving an exception closer does not change the rule.</span></li>
   <li><time datetime="2026-12-17">2026-12-17</time> <span>Added a torn-seal example to show why a rule and its exception should be found together.</span></li>
