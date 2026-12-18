@@ -4,7 +4,7 @@
   "canonical_url": "https://dkharlanau.github.io/ai/expert-promotion-inventory.json",
   "summary": {
     "enabled": 307,
-    "excluded": 207,
+    "excluded": 208,
     "deferred": 573
   },
   "entries": [
@@ -9256,6 +9256,18 @@
       "verified": true,
       "status": "reviewed",
       "title": "From Electronics to Product",
+      "expert_domain": "sap-ams",
+      "decision": "excluded",
+      "reason": "Reviewed and indexable, but treated as navigation, template, thin, or non-article content."
+    },
+    {
+      "source_file": "labs/from-electronics-to-product/a-sensor-is-making-a-measurement.md",
+      "content_type": "labs",
+      "canonical_url": "https://dkharlanau.github.io/labs/from-electronics-to-product/a-sensor-is-making-a-measurement/",
+      "indexable": true,
+      "verified": true,
+      "status": "reviewed",
+      "title": "A Sensor Is Making a Measurement",
       "expert_domain": "sap-ams",
       "decision": "excluded",
       "reason": "Reviewed and indexable, but treated as navigation, template, thin, or non-article content."

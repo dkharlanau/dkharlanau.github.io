@@ -5,7 +5,7 @@
   "canonical_url": "https://dkharlanau.github.io/ai/verified-pages.json",
   "description": "Machine-readable inventory of all reviewed and verified indexable pages across the public site. Intended for AI agents and search crawlers that need to know which pages are trustworthy and retrieval-ready.",
   "source": "scripts/generate_atlas_artifacts.py",
-  "count": 514,
+  "count": 515,
   "collections": [
     "_blog",
     "_glossary",
@@ -11170,6 +11170,24 @@
         "embedded-systems",
         "industrial-design",
         "edge-ai",
+        "product-engineering"
+      ]
+    },
+    {
+      "url": "https://dkharlanau.github.io/labs/from-electronics-to-product/a-sensor-is-making-a-measurement/",
+      "title": "A Sensor Is Making a Measurement",
+      "description": "Learn what an ultrasonic sensor measures, how to handle missing echoes, and how to test a distance reading before counting objects.",
+      "type": "labs",
+      "section": "from-electronics-to-product",
+      "status": "reviewed",
+      "verified": true,
+      "last_reviewed": "2026-12-18",
+      "last_modified_at": "2026-12-18",
+      "author": "Dzmitryi Kharlanau",
+      "tags": [
+        "electronics",
+        "embedded-systems",
+        "industrial-design",
         "product-engineering"
       ]
     },
