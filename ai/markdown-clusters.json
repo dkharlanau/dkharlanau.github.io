@@ -33727,8 +33727,8 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 7469,
-        "heading_count": 8,
+        "body_characters": 7606,
+        "heading_count": 9,
         "headings": [
           "Ten filters on the shelf",
           "What would the agent do here?",
@@ -33737,7 +33737,8 @@
           "What you need",
           "1. Run the rule without AI",
           "2. Run the same check through a tool",
-          "3. Connect a model when the request really needs one"
+          "3. Connect a model when the request really needs one",
+          "Update log"
         ],
         "internal_link_count": 4,
         "decision": "ready",
@@ -33779,8 +33780,8 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 7455,
-        "heading_count": 7,
+        "body_characters": 7577,
+        "heading_count": 8,
         "headings": [
           "Four identities are not one",
           "The credential trap",
@@ -33788,7 +33789,8 @@
           "An audit record worth keeping",
           "Would you still honour the approval?",
           "The architect's options",
-          "30-minute practical workshop"
+          "30-minute practical workshop",
+          "Update log"
         ],
         "internal_link_count": 3,
         "decision": "ready",
@@ -33875,13 +33877,14 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 6105,
-        "heading_count": 4,
+        "body_characters": 6233,
+        "heading_count": 5,
         "headings": [
           "Why the first file is not the whole story",
           "A practical trust model",
           "SAP case: an innocent “BP extract helper”",
-          "35-minute exercise: inspect without executing"
+          "35-minute exercise: inspect without executing",
+          "Update log"
         ],
         "internal_link_count": 3,
         "decision": "ready",
@@ -34063,15 +34066,16 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 7514,
-        "heading_count": 6,
+        "body_characters": 7660,
+        "heading_count": 7,
         "headings": [
           "The autonomy ladder",
           "SAP example: replication looks healthy, the business disagrees",
           "Change just one fact in the incident",
           "What should the agent remember?",
           "Pilot design: start with one recurring incident type",
-          "45-minute hands-on exercise"
+          "45-minute hands-on exercise",
+          "Update log"
         ],
         "internal_link_count": 4,
         "decision": "ready",
@@ -34738,15 +34742,16 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 5075,
-        "heading_count": 4,
+        "body_characters": 5862,
+        "heading_count": 5,
         "headings": [
           "Decide who gets to act",
           "What the next person needs to hear",
           "One thing to try",
-          "After listening: try it with two mock services"
+          "After listening: try it with two mock services",
+          "Update log"
         ],
-        "internal_link_count": 3,
+        "internal_link_count": 4,
         "decision": "ready",
         "reason": "Markdown has the minimum title, description, permalink, heading, and substantive-content signals.",
         "indexable": true,
