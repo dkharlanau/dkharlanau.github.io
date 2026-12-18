@@ -49,9 +49,15 @@ semantic_links:
 
 At a returns desk, a customer asks why a refund hasn't arrived. The assistant has two useful records: the return and the payment. On a normal day it can see that the return was received and that the payment is held for a bank check. But on this ticket the payment record is missing. The old prompt says, “Always explain the reason for a delay.” The assistant is under pressure to fill the gap, so it might blame the bank when it has no evidence. Telling it to be more careful adds another instruction, but it doesn't give it a better answer to offer.
 
-I would give it a legitimate way to stop: say which record you couldn't check and what support should look up next. Then I'd run a pair of tickets that differ only in whether the payment record is available. On one, the assistant should explain the actual hold. On the other, it should say that the cause is still unknown. If both answers just say “I don't know,” the new prompt has traded one failure for another.
+Before I change the wording, I want to know what “missing” means. Did the payment service confirm that no payment exists, or did the request time out? One is a business fact. The other tells me only that the assistant couldn't check. I would have the application pass those two states separately. If it sends the same empty field in both cases, a longer prompt cannot recover the difference.
 
-That pair tells me whether the change addresses this example, not whether it's ready for release. I would also try fresh tickets I didn't use to write the prompt. If the assistant never receives a payment record it should already have, the fix belongs in the lookup. If the facts arrive and it still guesses, the prompt is a sensible place to work. The point is to give the next change a reason you can test, instead of adding one more line and hoping.
+Once those states are clear, I would change one instruction: explain the delay only when the payment record gives a reason. Otherwise, say what you couldn't confirm and what support should check next. I would keep the rest of the prompt, the data and the model unchanged. That way, if something improves or breaks, I know which change to investigate.
+
+Now try three tickets. On the first, the return is received and the payment record shows a bank check. A useful answer explains the hold. On the second, the payment service times out. The answer should say that the payment status could not be checked. On the third, the service explicitly confirms there is no payment record. That is different from a timeout, but it still does not tell us why a payment was not created. If every answer becomes “I don't know,” we have removed the guess but also made the assistant less useful.
+
+I would keep a copy of the old prompt and check both versions on a few tickets I did not use to write the change. Suppose the new prompt handles timeouts but stops explaining known holds. I wouldn't release it on the strength of a higher overall score. Support still needs a useful answer when the facts are there. And if the application keeps dropping payment records it should have included, I would spend the time on that lookup, not on another rewrite.
+
+My rule for the next edit is simple: name the behavior you want to change and keep a case that shows what you must not lose.
 
 ---
 
@@ -115,3 +121,9 @@ Related: [Prompt and Context](/labs/ai-ready/engineering/prompt-context/) · [Ev
 **Source boundary:** Model-specific findings and reported optimization effects are attributed to the speaker. The training sets and prompts are illustrative, not a measured SAP benchmark.
 
 *Agent-reviewed educational interpretation; the SAP cases are teaching examples, not live incident results. Speaker reports are not independent findings.*
+
+## Update log
+
+<ul class="ai-lesson-log" role="list" aria-labelledby="update-log">
+  <li><time datetime="2026-12-18">2026-12-18</time> <span>Expanded the refund example to distinguish a confirmed hold, a failed lookup and a confirmed missing record before changing the prompt.</span></li>
+</ul>
