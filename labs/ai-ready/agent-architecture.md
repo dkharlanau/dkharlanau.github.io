@@ -24,7 +24,7 @@ primary_topic: "ai-architecture"
 ai_sidecar: "/ai/pages/labs--ai-ready--agent-architecture.json"
 semantic_links:
   - type: "related_topic"
-    title: "AI Ready — Prompt and Context"
+    title: "Prompt and Context | AI Engineering"
     url: "/labs/ai-ready/engineering/prompt-context/"
   - type: "diagnose_with"
     title: "AI Ready — Evals and Reliability"

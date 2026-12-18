@@ -27,7 +27,7 @@ semantic_links:
     title: "AI Ready — Agent Architecture"
     url: "/labs/ai-ready/agent-architecture/"
   - type: "related_topic"
-    title: "AI Ready — Prompt and Context"
+    title: "Prompt and Context | AI Engineering"
     url: "/labs/ai-ready/engineering/prompt-context/"
   - type: "parent_context"
     title: "AI engineering and architecture"
