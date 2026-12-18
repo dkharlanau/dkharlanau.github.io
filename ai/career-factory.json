@@ -7,11 +7,11 @@
   "summary": {
     "skills": 43,
     "tracks": 6,
-    "lab_pages": 416,
-    "mapped": 227,
+    "lab_pages": 417,
+    "mapped": 228,
     "excluded": 4,
     "needs_decision": 185,
-    "decision_coverage_percent": 55.5
+    "decision_coverage_percent": 55.6
   },
   "track_stats": {
     "sales": {
@@ -7583,6 +7583,17 @@
         "delivery-testing",
         "integration-recovery",
         "logistics-master-data"
+      ],
+      "reason": ""
+    },
+    {
+      "source_file": "labs/from-electronics-to-product/a-sensor-is-making-a-measurement.md",
+      "route": "/labs/from-electronics-to-product/a-sensor-is-making-a-measurement/",
+      "title": "A Sensor Is Making a Measurement",
+      "state": "mapped",
+      "career_impact": "mapped",
+      "skills": [
+        "delivery-testing"
       ],
       "reason": ""
     },
