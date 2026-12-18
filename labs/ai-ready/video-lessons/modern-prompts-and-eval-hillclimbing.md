@@ -45,19 +45,31 @@ semantic_links:
 ---
 # Your Old Prompts May Be Slowing Down New Models
 
-**A prompt edit changes behavior, so test the behavior you mean to change.** Removing a sentence can make a prompt easier to read. That doesn't tell you whether the assistant still knows when to stop.
+**Treat a prompt edit like a change to software.** Name the behavior you want to change, keep the rest of the system steady for the comparison, and test that you haven't lost behavior people still need. A shorter prompt is easier to read. That doesn't mean it is better at the job.
 
-At a returns desk, a customer asks why a refund hasn't arrived. The assistant has two useful records: the return and the payment. On a normal day it can see that the return was received and that the payment is held for a bank check. But on this ticket the payment record is missing. The old prompt says, “Always explain the reason for a delay.” The assistant is under pressure to fill the gap, so it might blame the bank when it has no evidence. Telling it to be more careful adds another instruction, but it doesn't give it a better answer to offer.
+## The assistant that always had a reason
 
-Before I change the wording, I want to know what “missing” means. Did the payment service confirm that no payment exists, or did the request time out? One is a business fact. The other tells me only that the assistant couldn't check. I would have the application pass those two states separately. If it sends the same empty field in both cases, a longer prompt cannot recover the difference.
+Imagine a customer asks why a refund hasn't arrived. The assistant reads the return record and sees that the parcel was received. Normally it reads a payment record as well. In this case the payment service hasn't replied. The assistant says the bank is checking the refund. That explanation sounds ordinary, and there's a reason it keeps appearing. In the prompt, somebody wrote, “Always explain the reason for a delay.”
 
-Once those states are clear, I would change one instruction: explain the delay only when the payment record gives a reason. Otherwise, say what you couldn't confirm and what support should check next. I would keep the rest of the prompt, the data and the model unchanged. That way, if something improves or breaks, I know which change to investigate.
+I wouldn't start by replacing that line with “Be careful and never guess.” The first question is what the model actually received. What if the application stores an empty payment field both when the service times out and when the service confirms that there isn't a payment record? No wording can turn that one field into two different facts. I would give the application a way to pass these results separately. A timeout says we couldn't check the payment. A confirmed missing record says that we looked and did not find one. Neither tells us that the bank is the reason.
 
-Now try three tickets. On the first, the return is received and the payment record shows a bank check. A useful answer explains the hold. On the second, the payment service times out. The answer should say that the payment status could not be checked. On the third, the service explicitly confirms there is no payment record. That is different from a timeout, but it still does not tell us why a payment was not created. If every answer becomes “I don't know,” we have removed the guess but also made the assistant less useful.
+This is a useful way to decide whether a fix belongs in the prompt. If the application collapsed two states into one, fix that boundary. If the application gave the model the correct state and the response still invented a reason, try changing the instruction. And if the next action is fixed by policy, such as not issuing a refund when the reference is unknown, enforce that rule in code. The prompt can explain what is missing. It should not be the only thing preventing a write.
 
-I would keep a copy of the old prompt and check both versions on a few tickets I did not use to write the change. Suppose the new prompt handles timeouts but stops explaining known holds. I wouldn't release it on the strength of a higher overall score. Support still needs a useful answer when the facts are there. And if the application keeps dropping payment records it should have included, I would spend the time on that lookup, not on another rewrite.
+## Change one behavior, not everything at once
 
-My rule for the next edit is simple: name the behavior you want to change and keep a case that shows what you must not lose.
+Now that the input makes sense, I'd try an instruction that names the difference: explain a hold only if the payment record gives a reason. If we couldn't check, say that. If the lookup was successful and found no payment, explain what was and was not confirmed, without guessing why no payment was created.
+
+Keep the older prompt and the new one. Run them against the same records, with the same model version, tools and settings. If we're changing the data contract as well, first check that the new state reaches the model. Then compare the instructions using that same new input. Otherwise a better answer could come from the data change, the wording or both. If the results vary from run to run, repeat a few cases before treating an improvement as reliable.
+
+I'd ask support for three clear examples. One refund is held for a bank check; the answer should say so. One lookup times out; the answer should say the status could not be checked. One lookup completes and finds no payment record; the answer should say what it found without giving a reason it doesn't have. The review can start there, but I'd also find a few comparable tickets that we did not use to write the new prompt. A test built from the exact sentences in the instruction tells less about what happens with a real request.
+
+## Keep the answer people still need
+
+Suppose the new prompt never guesses the bank's involvement, but it stops reporting confirmed bank holds as well. You can present that as an improvement on missing records. You can't present it as a release win. Support still needs an answer when the facts are there. I'd write down the two checks separately: don't invent a reason on missing evidence, and do tell the customer the reason when there is evidence. That lets the team discuss both effects instead of hiding one in an average score.
+
+If the new prompt is shorter, measure whether it actually costs less or is easier to maintain after those behavior checks pass. If you're also moving to another model, repeat the comparison there as a separate change. A useful instruction for one version might be redundant for another, or the reverse. It's the behavior that matters, not the age of the wording.
+
+The review question I'd keep is **what should change, what must still work, and how will we know the difference?** If you can answer those three questions with cases the team understands, you have a better reason to keep the edit than “the prompt looks cleaner.”
 
 ---
 
@@ -134,6 +146,7 @@ Related: [Prompt and Context](/labs/ai-ready/engineering/prompt-context/) · [Ev
 ## Update log
 
 <ul class="ai-lesson-log" role="list" aria-labelledby="update-log">
+  <li><time datetime="2026-12-18">2026-12-18</time><span>Expanded the spoken lesson with a refund investigation, controlled prompt comparison and a regression that hides a confirmed reason.</span></li>
   <li><time datetime="2026-12-18">2026-12-18</time><span>Added an English speaking exercise with a new decision to explain and a self-check.</span></li>
   <li><time datetime="2026-12-18">2026-12-18</time> <span>Expanded the refund example to distinguish a confirmed hold, a failed lookup and a confirmed missing record before changing the prompt.</span></li>
 </ul>
