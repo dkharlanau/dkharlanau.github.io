@@ -33743,8 +33743,8 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 11533,
-        "heading_count": 12,
+        "body_characters": 12028,
+        "heading_count": 13,
         "headings": [
           "Ten filters on the shelf",
           "Start with the order form",
@@ -33756,6 +33756,7 @@
           "What you need",
           "1. Run the rule without AI",
           "2. Run the same check through a tool",
+          "Read one result before changing the code",
           "3. Connect a model when the request really needs one",
           "Update log"
         ],
