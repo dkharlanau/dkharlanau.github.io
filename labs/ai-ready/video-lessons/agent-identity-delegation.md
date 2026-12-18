@@ -47,31 +47,35 @@ semantic_links:
 ---
 # Your AI Agent Used a Token. Who Actually Did the Work?
 
-**Give an assistant permission for the action the person actually asked for.** It's not enough to know that the service recognizes its credential. We also need to know whose request it's carrying out, what that request allows, and whether the action still matches what was approved.
+**Principle: authorize the exact action, not just the software that can perform it.** A service credential tells the receiving system who is calling. It does not tell you whether the person who started the task asked for that action, or whether the action still matches what was approved. By the end of this lesson, you should be able to draw that distinction on an architecture diagram and turn it into a check that runs before a write.
 
 ## A useful suggestion can still be the wrong action
 
-Maya at the warehouse is looking at a delivery for tomorrow. The receiving system shows the old street address. She asks the support assistant, “Can you check why the address hasn't changed?” The assistant reads the source record and sees a newer address. It could tell her what it found. Instead, let's say it proposes to send the new address again, just in case the original update was lost.
+Maya sees an old address on tomorrow's delivery. The customer record already shows a new street, so she asks the support assistant to explain the difference. Here's the first design question: what should the assistant be allowed to do on that request? It should read enough to investigate. It should not send an address update just because a write tool is available.
 
-Maybe a resend is the right repair, but we haven't proved that yet. The receiver might already have the new address on the customer record while the open delivery still holds an older copy. And Maya asked for an investigation, not for the system to send another update. The ability to call a service doesn't make the repair necessary or authorized.
+There may not even be a missing update. An open delivery might keep its own copy of an address while the customer record changes. Sending the new value could fix the delivery, change a record that was deliberately left alone, or do nothing at all. You can give Maya a useful answer without settling that question on her behalf. Show her what each record says, explain why the two can differ, and say what would support a correction.
 
-That's the distinction I want the application to preserve. First, identify Maya. She may be allowed to see orders for her warehouse, not every delivery in the company. Next, identify the software doing the work. The receiving service might see a support tool's identity, not Maya's name. Then check whether that tool may perform the requested action on Maya's behalf. Those are three separate questions. For an action that changes a record, there is a fourth: what exactly did the receiving system do in the end?
+Now imagine the integration service uses the same credential for both lookups and writes. Its logs can show that the credential was valid, but they cannot explain why Maya's question became a write. The problem started earlier, when we made it possible for the assistant to turn a suggestion into an instruction for the integration. To fix that, we need to separate who asks, who calls, and who allows the action.
 
 ## Read, propose, then authorize
 
-Here's how I'd build the first version. The assistant gets one read-only tool for deliveries within the person's allowed scope. The application takes the user's identity from the signed-in session, then checks whether that user can read this delivery. The model can ask for another detail, but it can't make a lookup legitimate by supplying a different user name. We keep the account that makes the read separate from the identity of the person who requested it, so a later reviewer can follow both sides. The credential can have a short lifetime and permission to call only the delivery lookup. That limits what the software can do, but the application still has to check which records Maya may see. A time limit alone doesn't narrow the set of records.
+Start with the route a request takes. Maya signs in to the support application. The application takes her identity from the authenticated session rather than from a name typed into the chat. The agent is the software that manages the conversation and calls available tools. Its large language model, or LLM, reads Maya's question and helps identify what she wants to know. The model can ask for a delivery number or propose a lookup; it cannot decide that Maya has access to that delivery.
 
-A proposal is a useful next step. The assistant can prepare a short explanation: which delivery is affected, what the two systems show, what change it recommends and what might go wrong. That text is not permission. To let anything go out, I'd add a different tool and put the decision in code before that tool can run. The check would name the action, the record and its version, the destination, and the authorized person who approved it. If the business doesn't permit an assistant to execute that sort of change at all, the application should leave the proposal for a person to handle.
+The delivery tool receives a record number from the agent and the requester identity from the application. It checks that Maya can read that record, then calls the source with a separate service credential limited to the read operation. The same tool must refuse a record outside Maya's scope even if the service account itself could see it. A shorter credential lifetime helps limit exposure if the credential leaks, but a short lifetime does not turn a broad permission into a narrow one. We have to make the two checks separately.
 
-Now suppose a supervisor approves sending address version two. Before the service picks up the request, another colleague corrects the postcode, creating version three. Sending “the latest version” looks convenient. In this situation it would replace what was approved with something the supervisor hasn't seen. The application checks the exact version and destination it will send, not just what the screen showed when someone clicked approve. If they differ, it stops and asks for a new decision. It shouldn't erase the old approval or claim that it covered the new address.
+Next, give the agent a place to put a proposal. Say the records point to an update that is worth reviewing. The model can explain the discrepancy and draft a change request. The application stores the target delivery, the exact version of the address, the destination system, and the operation to perform. A supervisor sees those details before approving. If a team only needs advice, stop here. An existing operations screen can handle the change, and there's no reason to give an AI tool permission to write.
+
+Suppose volume later justifies a dispatch step. The dispatcher is a background service that takes approved requests and carries them out. It loads the proposed update and the approval from the application, checks that the approver still has authority under the applicable policy, and compares the intended operation, version and destination with what will be sent. It only calls the integration if those details match. If the destination supports version checks, pass the expected version with the write so the receiver can reject a record that changed after the dispatcher's last check.
 
 ## What the record should let you explain
 
-I'd ask a reviewer to answer three questions after the test. Who asked for the check? What action was authorized? And what did the receiving system actually record? A line saying “the assistant made a successful call” does not answer any of them on its own. An activity record should connect the request, the application identity, the policy result and the relevant outcome without printing reusable credentials or the full address into general logs.
+Put yourself in the dispatcher's place. A supervisor approved address version two. Just before dispatch, another colleague corrected the postcode and created version three. A request to send the latest address sounds helpful, but it isn't what the supervisor reviewed. I would refuse the changed request and show the owner the difference. A valid token and a helpful suggestion don't change the decision. If the intended version can no longer be sent safely, it needs a new decision.
 
-Start with three cases. In the first, the right person reads an order inside their scope. In the second, the service credential is valid but the order is outside that scope. In the third, a send request names the wrong version by the time it reaches the dispatcher. The first needs a useful answer. The other two must stop for different reasons. For the last case, check the receiving service or the test stand and show that no new send happened. Don't score the test based only on what the chat said it had done.
+The resulting record needs to say who requested the work, which software acted, the scope that was checked, why the rule allowed or refused the call, and what the destination actually recorded if it was called. A refusal before dispatch is not a failed delivery. It means the external action never started. Keep that distinction clear and save identifiers or references where possible, rather than putting a full address or credential in a general log.
 
-When I review this kind of architecture, I ask the designer to finish one sentence: **this person allowed this action on this version.** If the system cannot supply those details, a longer prompt or a stronger model isn't going to fill in the missing permission.
+Here's how I'd test the design before adding a model. Run the same request with an allowed reader, then a reader from another warehouse, without changing the service credential. Only the first should see the record. Next, give the dispatcher a real matching approval in the test stand, and then change only the version. Count how often the test adapter receives a call. That last number tells you more than an assistant saying, “I did not update it.”
+
+**Remember: name the caller, bind the approval, check the result.** If you can only name the first, you know who was able to make the call. You still don't know who authorized what happened.
 
 ---
 
@@ -112,7 +116,7 @@ The risks compound: a single agent can accumulate access across tools; static cr
 
 The architecture alternative is to give the agent its own runtime identity and issue **short-lived, scoped access** only for an approved request. OAuth and workload identity federation can support this pattern where the systems and identity provider permit it. They do not automatically configure SAP authorization, ABAP roles, or a specific S/4HANA API.
 
-## Synthetic SAP scenario: resend an outbound message
+<h2 id="synthetic-sap-scenario-resend-an-outbound-message">SAP example: resend an outbound message</h2>
 
 Request: *“Check why customer data is missing in the target system.”*
 
@@ -169,9 +173,88 @@ Your answer should name the additional approval, technical write authorization, 
 
 *Evidence boundary: the speaker describes the identity problem and possible authorization approaches. Specific SAP integration mechanisms depend on release, landscape and implementation. This page uses agent-reviewed synthetic examples; the original talk was not independently rechecked in this review.*
 
+### Build a local authorization check
+
+Save the following as `approved_action.py` and run `python3 approved_action.py`. The list of adapter calls stands in for the receiving service. The tests keep it empty for a missing approval, a changed operation, delivery, version or destination, or an approver who no longer has permission. An exact match records one call. A separate check uses the same delivery under two different read scopes.
+
+```python
+"""Local design exercise: only fixture records and an in-memory adapter."""
+from dataclasses import dataclass, replace
+import unittest
+
+
+@dataclass(frozen=True)
+class Change:
+    delivery: str
+    version: int
+    destination: str
+    operation: str = "send_address"
+
+
+@dataclass(frozen=True)
+class Approval:
+    change: Change
+    approver: str
+
+
+def may_read(requester_sites, delivery_site):
+    return delivery_site in requester_sites
+
+
+def dispatch(change, approval, current_approvers, adapter_calls):
+    if approval is None:
+        return "no approval"
+    if approval.approver not in current_approvers:
+        return "approval no longer valid"
+    if change != approval.change:
+        return "different action"
+    adapter_calls.append(change)
+    return "dispatched"
+
+
+class AuthorityChecks(unittest.TestCase):
+    def setUp(self):
+        self.change = Change("D-42", 2, "receiving")
+        self.approval = Approval(self.change, "workshop-supervisor")
+        self.approvers = {"workshop-supervisor"}
+        self.calls = []
+
+    def test_read_same_delivery_under_two_scopes(self):
+        self.assertTrue(may_read({"north"}, "north"))
+        self.assertFalse(may_read({"south"}, "north"))
+
+    def test_proposal_alone_does_not_dispatch(self):
+        self.assertEqual(dispatch(self.change, None, self.approvers, self.calls), "no approval")
+        self.assertEqual(self.calls, [])
+
+    def test_exact_match_reaches_adapter(self):
+        self.assertEqual(dispatch(self.change, self.approval, self.approvers, self.calls), "dispatched")
+        self.assertEqual(self.calls, [self.change])
+
+    def test_changed_delivery_version_destination_or_operation_stops(self):
+        for field, value in (("delivery", "D-43"), ("version", 3),
+                             ("destination", "other-system"), ("operation", "cancel")):
+            with self.subTest(field=field):
+                self.assertEqual(dispatch(replace(self.change, **{field: value}), self.approval,
+                                          self.approvers, self.calls), "different action")
+        self.assertEqual(self.calls, [])
+
+    def test_revoked_approver_stops(self):
+        self.assertEqual(dispatch(self.change, self.approval, set(), self.calls),
+                         "approval no longer valid")
+        self.assertEqual(self.calls, [])
+
+
+if __name__ == "__main__":
+    unittest.main()
+```
+
+On a match, the exercise records a call, not a completed update in another system. A real implementation also needs authenticated session and approver data, reliable storage, audit records, request deduplication and a receiver that can enforce version checks if required. The example does not implement those pieces or contact a model.
+
 ## Update log
 
 <ul class="ai-lesson-log" role="list" aria-labelledby="update-log">
+  <li><time datetime="2026-12-18">2026-12-18</time><span>Rewrote the spoken lesson around one delivery investigation and added a local check for the exact approved action.</span></li>
   <li><time datetime="2026-12-18">2026-12-18</time><span>Expanded the spoken lesson with an address investigation, a version-bound approval and the evidence to verify what happened.</span></li>
   <li><time datetime="2026-12-18">2026-12-18</time><span>Expanded the spoken explanation of the approval check at dispatch. Added an English speaking exercise with a new decision to explain and a self-check.</span></li>
   <li><time datetime="2026-12-17">2026-12-17</time><span>Added an invoice example that separates read access from approval to send a specific version.</span></li>
