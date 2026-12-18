@@ -47,19 +47,31 @@ semantic_links:
 
 [AI Engineering course](/labs/ai-ready/video-lessons/) · Module 2, Lesson 10: Graph Engineering
 
-**Give each connection one job. A link that helps you find evidence is not a rule that lets you act.**
+**A relationship that helps you find a record is not a rule that lets you act.** Graphs are useful when they make that difference visible. They cause trouble when all the arrows look alike and nobody can say what each arrow means.
 
-A customer says a delivery never arrived. The order points to a parcel, and the parcel points to a loading scan. Those links help support find a record worth checking. They don't show that the driver handed over the parcel. To prove that, the team needs a matching delivery confirmation.
+## Follow the parcel, not just the first label
 
-I would ask three questions before drawing a single arrow. First, what belongs to this order? The order and parcel links give us a place to look. Second, what counts as proof? The carrier's confirmation must match the current parcel number. Third, what can we do when proof is missing? The agent can ask for a check. It cannot mark the parcel as delivered.
+Imagine that a customer says part of an order never arrived. The order left in two parcels. The system links it to parcel one and parcel two. The warehouse replaced the second label before dispatch, so the carrier knows that parcel as parcel three. A simple query might find a loading scan for parcel two and stop there. The scan is a real event, but it doesn't show the parcel was handed over under its current label. What we need is a matching carrier confirmation for parcel three.
 
-Those questions help me keep three kinds of graph apart. The context graph connects records. The procedural graph puts the checks in order. The execution graph shows which step the application lets the agent take next. A trace is different: it records which path the agent actually took. If I want to know why the agent closed a case, I need the trace as well as the rule.
+I'd start by asking which parcels ought to be there in the first place. Use the dispatch list for that, not just the list of parcels the search happened to find. If the dispatch list expects two parcels and the search can only link one to the order, there is still an open question. It would be tempting to say, “Everything I found has a confirmation.” That is not the same as verifying the whole delivery.
 
-Start with a database join when every order takes the same route to a confirmation. Now imagine the warehouse prints a replacement label. The old parcel points to the new one, and the carrier confirms only the new number. Following that link can find the right record. If the link is missing, the answer should be “I couldn't verify delivery,” not “It didn't arrive.” A better language model can't recover a fact your application never found.
+A graph is one way to describe this. A point represents something, like an order or a parcel label. A connection says how two points are related. The phrase “reissued as” matters because it tells us how to follow the next link. “Loaded onto a truck” is a different relationship. If we treat both as a generic connection, it becomes easy to use the wrong record as proof. I'd keep the source and time of the link as well, so a reviewer can see whether it belongs to this shipment.
 
-**Find the record, check the proof, then choose the next step.**
+## Three diagrams that answer different questions
 
-That distinction changes what I'd build. I can keep the parcel relationships in an ordinary database and write a small decision table for the allowed next steps. I would only reach for a graph tool when the number or shape of those links starts to make the lookup hard to explain. The delivery proof still comes from the same confirmation record.
+The first diagram is the context graph. It says what relates to what, such as which label replaced an earlier label. It helps the assistant find candidate records. It doesn't decide whether a particular record proves delivery. That's a check the team has to define.
+
+The second is the procedure. It describes how support should investigate: read the dispatch list, resolve the parcel labels, then check the confirmation for each expected parcel. If the problem comes back next week, the same procedure gives a different person a stable way to work through it. The procedure sets the checks. The application still needs to decide which step it may take in each state.
+
+That brings us to the execution graph. After reading the dispatch list, the application can look up a parcel. If the confirmation is missing, it may ask a person to review the case. It must not jump straight to closing the case as delivered. I want that restriction in the application, not just in a prompt. A trace is different from all three diagrams. It shows what happened on one run: which parcel the application looked up, what evidence it got, and how it reached its next step. The diagram describes what may happen. The trace lets us check what did.
+
+## Start with the smallest thing you can explain
+
+If each order has a fixed path to a current parcel number and its confirmation, I would start with a normal database join. That's a query that puts records together using a common reference. It is enough when the relationships are known and the number of steps doesn't change. If the first replacement label can itself be replaced, the path may be longer. Then I'd try a query that follows the “reissued as” link repeatedly. You can do that in SQLite for this exercise. You don't need a new graph database just because the relationship has a name.
+
+Before adding a graph service, compare the two ways of finding the confirmation. Try a delivery where the labels don't change, a delivery with a replacement label, and one where the link to the new label is missing. In the last case the carrier may have a confirmation that the application can't connect to the order. The answer should say “not verified,” not “not delivered.” Then keep the link but change the carrier confirmation to a loading scan. Now the search works but the proof is wrong. I want the test to tell those failures apart.
+
+A larger graph may be worth it if the team repeatedly follows changing relationships across several systems and the simpler queries are becoming hard to maintain. Even then, it doesn't own the decision to close a case. My rule in a review is **follow the link to find the record, check what the record proves, and consult the workflow before acting.** If one arrow is supposed to do all three jobs, I'd start by splitting it.
 
 ---
 
@@ -198,6 +210,7 @@ Related: [Agent Architecture](/labs/ai-ready/agent-architecture/) · [Official t
 ## Update log
 
 <ul class="ai-lesson-log" role="list" aria-labelledby="update-log">
+  <li><time datetime="2026-12-18">2026-12-18</time><span>Expanded the spoken lesson with parcel reissue, an independent dispatch list and a concrete distinction between three graphs and one execution trace.</span></li>
   <li><time datetime="2026-12-18">2026-12-18</time><span>Connected the three graphs to a first implementation with a database and a decision table. Added an English speaking exercise with a new decision to explain and a self-check.</span></li>
   <li><time datetime="2026-12-18">2026-12-18</time><span>Rewrote the opening around a parcel with a replacement label. Use it to tell apart finding a record, checking proof and choosing the next step.</span></li>
 </ul>

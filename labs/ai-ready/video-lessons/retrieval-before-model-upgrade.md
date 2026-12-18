@@ -45,19 +45,31 @@ semantic_links:
 ---
 # Fix Retrieval Before Buying a Smarter Model
 
-**Check which evidence reached the model before you replace it.** If the current record never made it into the answer, a different model is still being asked to work with the wrong material.
+**Check what reached the model before deciding that you need a better one.** A weak answer can come from missing evidence, the wrong evidence, or a model that reads good evidence badly. Those failures look similar in a chat window. They are different pieces of engineering work.
 
-Say a colleague wants to cancel a service. The assistant says they need to give thirty days' notice, and it quotes a contract. The answer looks solid. Then the colleague opens the signed renewal and finds a clause that says sixty days. Both documents are real, and both numbers appear in the file. The question is which clause applies to the proposed cancellation date.
+## The citation that looked good
 
-I would start with something we can settle without a model. Both versions refer to the same contract, but only one applies on the date we care about. I would ask the person who owns the contract to confirm that date and the clause. Now I have an answer I can check against. Otherwise I might spend an afternoon tuning search and still be testing the wrong rule.
+Imagine a colleague asks an assistant how much notice the company needs to give before cancelling a warehouse service. The answer says thirty days and quotes a sentence from the agreement. At first glance this looks like a success. It names a source and the quotation is accurate. Then the colleague opens the signed renewal and finds sixty days. Both numbers are printed in genuine documents. The problem is deciding which version applies to the planned cancellation.
 
-Next I would look at three things: what the system was allowed to search, what search actually returned, and what reached the model. Those are different checkpoints. The renewal might be in the system but not available to this user. It might come back from search, then get dropped when the application shortens the context. And if the model receives the right clause and still answers thirty days, that's a different problem. I would check whether the cancellation date was clear and whether the answer used the right version before trying a stronger model.
+Before touching search, I'd ask the contract owner to confirm the agreement, the relevant date and the clause that applies in this example. That gives us an expected answer that doesn't come from the assistant we're testing. If the owner can't settle it, I wouldn't turn a preferred answer into a test just to get a green result. The application should leave the decision open or ask for the missing date.
 
-Here's how I would choose the first fix. If I know the contract number and the date, I want an exact lookup: find that contract, then select the version that was in force. I don't need a passage that sounds like the question. But if the person only remembers something about leaving the service early, searching by meaning can help find the relevant clause. Even then, I want the system to confirm the contract and date before it uses what it found.
+Now follow the renewal through the application. First, was that person allowed to see it? If not, finding a way to send it to the model is not a search fix. Second, did the search find it and put it high enough on the list to use? Third, did the application include the clause in the text it sent to the model? The results screen could list the correct renewal while the model sees only the old agreement. The answer might even cite a real document in either case. That's why I want to see the version and the actual passage at each step, not just the document title.
 
-To test that choice, I would keep the question and model the same. First I run the request as it normally works. Then, with the same permissions, I give it the confirmed clause and date directly. If that fixes the answer, I have a reason to inspect the path that supplies evidence. If it still gets the answer wrong, there is no point adjusting search until I understand how it read that clause. And if the user is not allowed to see the renewal, I don't give it to the model for that user's request. The useful answer is that the applicable clause could not be verified from the available records.
+## Choose a lookup that fits the question
 
-Think of retrieval as choosing which page lands on your desk. Reading it correctly is a separate job. Test both before replacing the reader.
+If I already have the contract number and the date, I'd start with an exact lookup. Find that agreement and select the version whose effective period covers the date. The right document may not sound more like the question than the wrong one. A similarity score can't tell you by itself which agreement was in force.
+
+The search is different if a colleague only remembers that a clause mentioned leaving the service early. Here I'd try a combination of keyword search and search by meaning. The keyword part can find a reference or a distinctive phrase. The meaning-based part can find “ending the agreement” when the person said “cancelling”. Once we have a plausible match, I still want to confirm which agreement and date it belongs to. Searching by meaning can find a place to look. The version check is what lets us use the result.
+
+I'd also look at how the passage reached the model. Some applications split long documents into smaller pieces and select only a few. That can be useful, but in our case it might send the notice period without the line that says when the change took effect. Start by showing the reviewer exactly what's missing. You may only need to keep the effective date and clause together or give the search a proper version filter. Buying a different model won't put a missing sentence into its input.
+
+## Change one thing and run the same request
+
+My first experiment is small. Take an authorized test case with a known date. Run it normally, then run the same question and model with the confirmed clause and date supplied directly. Don't treat one successful reply as proof of the cause. Compare the actual inputs and repeat if the answers vary. If the normal request missed the renewal and the controlled run answers correctly, investigate how the application selects evidence. If both runs had the right material and the answer still uses the old period, look at how the question, instructions or model handle the date. That's when comparing models becomes a useful experiment.
+
+Before making the change permanent, I'd keep a few cases where the old agreement is the right answer. Add one where the renewal is missing and one where access is denied. Don't reward the assistant for guessing the latest number every time. Check whether it cites the right version, applies the date correctly and says what remains unverified when it can't complete the lookup.
+
+The mental picture I'd keep is a desk with two pages on it. Search decides which pages land there. The model decides what to make of the pages it gets. **Find the right page, then check how it is read.** Test those two jobs separately before paying to replace the reader.
 
 ---
 
@@ -149,6 +161,7 @@ Related: [Data and RAG](/labs/ai-ready/data-rag/) · [Retrieval Benchmark](/labs
 ## Update log
 
 <ul class="ai-lesson-log" role="list" aria-labelledby="update-log">
+  <li><time datetime="2026-12-18">2026-12-18</time><span>Expanded the spoken lesson with a contract renewal, three evidence checkpoints and a controlled comparison that separates retrieval from interpretation.</span></li>
   <li><time datetime="2026-12-18">2026-12-18</time><span>Added an English speaking exercise with a new decision to explain and a self-check.</span></li>
   <li><time datetime="2026-12-18">2026-12-18</time> <span>Expanded the contract example to show where the renewal can disappear and how to test search separately from interpretation.</span></li>
   <li><time datetime="2026-12-17">2026-12-17</time> <span>Added two contract versions to help separate missing evidence from a model reading the right evidence incorrectly.</span></li>
