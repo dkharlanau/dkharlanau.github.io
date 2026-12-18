@@ -29,6 +29,9 @@ semantic_links:
     title: "AI Engineering: Design, Test and Operate AI Agents"
     url: "/labs/ai-ready/video-lessons/"
   - type: "same_domain"
+    title: "A Rollback Does Not Empty the Queue"
+    url: "/labs/ai-ready/engineering/a-rollback-does-not-empty-the-queue/"
+  - type: "same_domain"
     title: "AI Ready — Agent Architecture"
     url: "/labs/ai-ready/agent-architecture/"
   - type: "same_domain"
@@ -37,9 +40,6 @@ semantic_links:
   - type: "same_domain"
     title: "AI Engineering 04–06 · Does the receiving desk need an agent?"
     url: "/labs/ai-ready/engineering-course/connected-systems/"
-  - type: "same_domain"
-    title: "AI Engineering 01–03 · What can the assistant prove?"
-    url: "/labs/ai-ready/engineering-course/foundations/"
 # ai-discovery-managed:end
 ---
 [AI Ready](/labs/ai-ready/) / [Video Lessons](/labs/ai-ready/video-lessons/)

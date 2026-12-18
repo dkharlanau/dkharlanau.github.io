@@ -4,7 +4,7 @@
   "canonical_url": "https://dkharlanau.github.io/ai/expert-promotion-inventory.json",
   "summary": {
     "enabled": 307,
-    "excluded": 204,
+    "excluded": 205,
     "deferred": 573
   },
   "entries": [
@@ -7156,6 +7156,18 @@
       "verified": true,
       "status": "reviewed",
       "title": "A Human Edit Is Not Always a Correction",
+      "expert_domain": "sap-ams",
+      "decision": "excluded",
+      "reason": "Reviewed and indexable, but treated as navigation, template, thin, or non-article content."
+    },
+    {
+      "source_file": "labs/ai-ready/engineering/a-rollback-does-not-empty-the-queue.md",
+      "content_type": "labs",
+      "canonical_url": "https://dkharlanau.github.io/labs/ai-ready/engineering/a-rollback-does-not-empty-the-queue/",
+      "indexable": true,
+      "verified": true,
+      "status": "reviewed",
+      "title": "A Rollback Does Not Empty the Queue",
       "expert_domain": "sap-ams",
       "decision": "excluded",
       "reason": "Reviewed and indexable, but treated as navigation, template, thin, or non-article content."
