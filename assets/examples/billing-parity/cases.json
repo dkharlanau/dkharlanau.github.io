@@ -1,0 +1,56 @@
+[
+  {
+    "id": "normal-invoice",
+    "expected": {
+      "amount_minor": 12000,
+      "customer_ref": "0042",
+      "posting_count": 1
+    },
+    "legacy": {
+      "amount_minor": 12000,
+      "customer_ref": "0042",
+      "posting_count": 1
+    },
+    "candidate": {
+      "amount_minor": 12000,
+      "customer_ref": "0042",
+      "posting_count": 1
+    }
+  },
+  {
+    "id": "same-total-wrong-customer-reference",
+    "expected": {
+      "amount_minor": 12000,
+      "customer_ref": "0042",
+      "posting_count": 1
+    },
+    "legacy": {
+      "amount_minor": 12000,
+      "customer_ref": "0042",
+      "posting_count": 1
+    },
+    "candidate": {
+      "amount_minor": 12000,
+      "customer_ref": "42",
+      "posting_count": 1
+    }
+  },
+  {
+    "id": "approved-fix-do-not-repeat-posting",
+    "expected": {
+      "amount_minor": 12000,
+      "customer_ref": "0042",
+      "posting_count": 1
+    },
+    "legacy": {
+      "amount_minor": 12000,
+      "customer_ref": "0042",
+      "posting_count": 2
+    },
+    "candidate": {
+      "amount_minor": 12000,
+      "customer_ref": "0042",
+      "posting_count": 1
+    }
+  }
+]

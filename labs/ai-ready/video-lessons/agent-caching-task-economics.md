@@ -45,19 +45,29 @@ semantic_links:
 ---
 # A Cheap Model Can Still Run an Expensive Agent
 
-**Count the cost of a result someone can use.** The price of a model call is only one part of the work. You also pay for the calls that go nowhere and for the person who has to finish the job.
+**Count what it costs to finish a piece of work that someone can use.** A cheap model call can lead to a costly ticket. An expensive model call can be a good choice if it removes enough work from the rest of the process. The place to compare them is where the next person can act.
 
-Take a delivery ticket that says, “This order didn't arrive.” A low-cost assistant sends it to the warehouse queue, but leaves out the delivery reference. The queue looks right, so the answer seems finished. The warehouse worker now has to search for the order, check whether the customer has another open delivery, and sometimes send the ticket back. A second assistant costs more to run. It uses the original order reference to find the delivery and includes a link the worker can open. The first assistant was cheaper at the point where the software stopped. The second may be cheaper at the point where the worker can act.
+## Follow the ticket all the way to the warehouse
 
-To find out, I would give both assistants the same batch of tickets and agree in advance on what counts as usable. A correct queue is a start. The worker also needs to open the right delivery and see why the ticket came to them. Count the reviewer time and the attempts that failed, even if those attempts don't earn credit for a completed task.
+Take a delivery ticket that says, “This order didn't arrive.” An assistant reads the note and sends it to the warehouse queue. On its dashboard, a ticket has been handled. The warehouse worker opens it and finds no delivery reference. They now have to search for the order, check which delivery the customer means, and sometimes send it back. The first assistant was cheap at the point where its work stopped. Some of its cost landed on someone else's desk.
 
-The decision depends on where the cost is. If most of the time goes into filling in a reference we already have, a simple lookup might save more than a different model. If repeated instructions are the expensive part, I would test whether we can reuse them without sharing customer information. Either way, the comparison ends when the next person can do their job, not when the assistant stops talking.
+A second assistant uses the order reference to find the delivery and includes a link. It costs more to run. I wouldn't assume that makes it better either. The link must open the right delivery for the clerk, and the evidence must explain why the ticket belongs in that queue. If two open deliveries could match, I'd rather see a request for clarification than a confident link to the first result.
 
-But a cheaper result is not the same as a good investment. Say we compare the new assistant with the work the team already does. We handle two hundred similar tickets per month, and both routes produce one hundred and eighty answers the warehouse can use. The new route saves ten hours after review, failed attempts and handoffs. At sixty euros an hour, that's six hundred euros of possible capacity value. It isn't six hundred euros back in the budget. If only half of that time can be used for work we would otherwise have to pay for or leave undone, I would count three hundred euros as economic value and show the assumption.
+Before comparing the tools, I would ask the warehouse team to agree what counts as an accepted ticket. Set that rule once for both routes. Measure the time until someone can act, and include retries, review, corrections and back-and-forth. Keep unresolved cases in the cost total even though they don't earn credit for a result. If one route handles hard cases and the other only sees simple ones, the cost per accepted ticket won't tell a fair story. Compare similar work or replay the same cases in a test.
 
-Now put that beside the bill. The assistant costs two hundred euros each month to run, and the setup cost is a thousand. After six months, the estimated value is eighteen hundred euros, and the investment has cost twenty-two hundred. We are four hundred euros short, even though every month looks better once the system is running. At that same rate it would take ten months to recover the setup cost. If the team has no use for the freed time, the economic case gets weaker. If we can show a reduction in paid overtime, I would report that separately as a cash effect. I would never count the same hour as both.
+## A better ticket is not automatically a good investment
 
-There's one result I would not trade away for that saving. If the new route sends an urgent delivery to the wrong queue and the baseline does not, I would stop to find out why, even if the average looks good. Keep the same definition of an accepted ticket, look at failures separately, and ask the team where the freed hours actually went. That's the difference between timing a task and making a case for investment.
+Here's a small example. Suppose the team gets two hundred comparable tickets a month. Both routes produce one hundred and eighty answers the warehouse can use. After counting review and corrections, the AI route frees ten hours. At sixty euros an hour, the time has a possible value of six hundred euros a month. No one has put six hundred euros back in the bank. If the team can actually use only half the time to clear a backlog or take on work that matters, I'd count three hundred euros of economic value. I'd also ask the team what that useful extra work is, instead of taking the assumption on faith.
+
+Now compare it with the money the project needs. Say setup costs a thousand euros and ongoing operation costs two hundred a month. In six months, we get eighteen hundred euros of estimated value, and the extra costs amount to twenty-two hundred. That leaves us four hundred euros short. Once it's running, the monthly estimated benefit is a hundred euros higher than the monthly cost, so it would take ten months to recover the setup cost if the assumptions hold. A good month and a good investment are not quite the same thing.
+
+For the decision, I'd show the hours, the value we think the team can use, and any cash actually saved as separate numbers. If paid overtime goes down, that's something we can check against the bills. Don't count those same hours again as extra capacity. I'd also compare the pilot with a plain lookup that fills in the missing delivery reference. If most of the delay came from a missing field the order service already has, that simple fix may do more for the team than switching models.
+
+## Know when the average doesn't matter
+
+There is one result I wouldn't trade away for a better average. If an urgent delivery goes to the wrong queue on the new route and the old method would have caught it, stop and find out why. A model can reduce the average time by handling easy cases quickly while creating a costly failure on the edge. Set a separate quality check for that before you start, with a named person who can stop the pilot.
+
+Once the process works, look at what still takes money or time. If the main cost is rereading the same long, stable instructions, it may be worth testing whether the provider can reuse that part of the input. If the cost is people checking delivery references, reducing token use won't fix it. Keep the same case mix and acceptance rule when you try a change. **Count accepted work, price the delay and rework, then ask where the freed time went.** The calculator below gives you a way to challenge those assumptions with your own numbers.
 
 ---
 
@@ -165,6 +175,7 @@ Related: [Token Economics](/labs/ai-ready/build-operate/#token-economics) · [Ag
 ## Update log
 
 <ul class="ai-lesson-log" role="list" aria-labelledby="update-log">
+  <li><time datetime="2026-12-18">2026-12-18</time><span>Expanded the spoken lesson to follow accepted delivery tickets, price review and rework, and distinguish usable capacity from cash and payback.</span></li>
   <li><time datetime="2026-12-18">2026-12-18</time><span>Added an English speaking exercise with a new decision to explain and a self-check.</span></li>
   <li><time datetime="2026-12-18">2026-12-18</time> <span>Added a worked AI investment decision and an editable local calculator for economic return, payback and a separate quality gate.</span></li>
 </ul>
