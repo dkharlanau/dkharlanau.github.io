@@ -6,11 +6,11 @@
   "source": "scripts/generate_atlas_artifacts.py",
   "description": "Cluster-aware Markdown inventory for AI search routing. Readiness is structural; retrieval eligibility still requires the repository's reviewed, verified, indexable policy.",
   "summary": {
-    "markdown_pages": 1127,
-    "indexable_pages": 728,
-    "reviewed_retrieval_pages": 514,
+    "markdown_pages": 1128,
+    "indexable_pages": 729,
+    "reviewed_retrieval_pages": 515,
     "routing_pages": 7,
-    "ready_pages": 721,
+    "ready_pages": 722,
     "needs_metadata": 1,
     "needs_depth": 6,
     "deferred_pages": 399
@@ -1876,10 +1876,10 @@
     {
       "id": "pages",
       "label": "Public site pages",
-      "page_count": 129,
-      "indexable_count": 68,
-      "retrieval_count": 53,
-      "ready_count": 67,
+      "page_count": 130,
+      "indexable_count": 69,
+      "retrieval_count": 54,
+      "ready_count": 68,
       "urls": [
         "https://dkharlanau.github.io/atlas/glossary/available-to-promise/",
         "https://dkharlanau.github.io/atlas/glossary/clean-core/",
@@ -1961,6 +1961,7 @@
         "https://dkharlanau.github.io/labs/enterprise-context/procurement/suppliers/automatic-payments/",
         "https://dkharlanau.github.io/labs/enterprise-context/procurement/suppliers/bank-clearing/",
         "https://dkharlanau.github.io/labs/enterprise-context/procurement/suppliers/rejections-recovery/",
+        "https://dkharlanau.github.io/labs/from-electronics-to-product/a-sensor-is-making-a-measurement/",
         "https://dkharlanau.github.io/labs/from-electronics-to-product/",
         "https://dkharlanau.github.io/labs/from-electronics-to-product/what-the-circuit-is-doing/",
         "https://dkharlanau.github.io/labs/industrial-ai/",
@@ -40826,6 +40827,53 @@
       }
     },
     {
+      "source_file": "labs/from-electronics-to-product/a-sensor-is-making-a-measurement.md",
+      "canonical_url": "https://dkharlanau.github.io/labs/from-electronics-to-product/a-sensor-is-making-a-measurement/",
+      "title": "A Sensor Is Making a Measurement",
+      "description": "Learn what an ultrasonic sensor measures, how to handle missing echoes, and how to test a distance reading before counting objects.",
+      "content_type": "labs",
+      "section": "from-electronics-to-product",
+      "clusters": [
+        "pages"
+      ],
+      "primary_cluster": "pages",
+      "tags": [
+        "electronics",
+        "embedded-systems",
+        "industrial-design",
+        "product-engineering"
+      ],
+      "related_urls": [
+        "/labs/from-electronics-to-product/",
+        "/labs/industrial-ai/",
+        "/labs/industrial-ai/local-lab/"
+      ],
+      "permalink": "/labs/from-electronics-to-product/a-sensor-is-making-a-measurement/",
+      "status": "reviewed",
+      "verified": true,
+      "sitemap": true,
+      "readiness": {
+        "title_present": true,
+        "description_present": true,
+        "permalink_present": true,
+        "h1_present": true,
+        "substantive": true,
+        "body_characters": 4830,
+        "heading_count": 3,
+        "headings": [
+          "When to use each kind of sensor",
+          "After listening",
+          "Update log"
+        ],
+        "internal_link_count": 3,
+        "decision": "ready",
+        "reason": "Markdown has the minimum title, description, permalink, heading, and substantive-content signals.",
+        "indexable": true,
+        "reviewed_retrieval_eligible": true,
+        "routing_eligible": false
+      }
+    },
+    {
       "source_file": "labs/from-electronics-to-product/index.md",
       "canonical_url": "https://dkharlanau.github.io/labs/from-electronics-to-product/",
       "title": "From Electronics to Product",
@@ -40858,7 +40906,7 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 10453,
+        "body_characters": 10586,
         "heading_count": 16,
         "headings": [
           "Course modules",
@@ -40878,7 +40926,7 @@
           "Lesson 10. From a signal to a business event",
           "Lesson 11. Compare the rule before choosing AI"
         ],
-        "internal_link_count": 6,
+        "internal_link_count": 8,
         "decision": "ready",
         "reason": "Markdown has the minimum title, description, permalink, heading, and substantive-content signals.",
         "indexable": true,

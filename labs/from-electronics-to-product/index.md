@@ -105,7 +105,7 @@ This is a course for solution architects, systems and business analysts, SAP con
 
 [Go to the capstone brief →](#capstone)
 
-Start with [the first written lesson](/labs/from-electronics-to-product/what-the-circuit-is-doing/). The remaining lesson entries describe the work in sequence, and each module includes a starter exercise.
+Start with [the first written lesson](/labs/from-electronics-to-product/what-the-circuit-is-doing/). The module lists link to the available lessons and show the topics that follow, and each module includes a starter exercise.
 
 <section class="course-module" aria-labelledby="module-electronics" markdown="1">
 
@@ -118,7 +118,7 @@ Build one input and one output you can explain and measure.
 
 <ol class="research-route-list research-route-list--directory" role="list">
   <li><a href="/labs/from-electronics-to-product/what-the-circuit-is-doing/" data-open-same-tab="true"><strong>Lesson 01. What the circuit is doing</strong><small>What keeps an LED circuit predictable?</small></a></li>
-  <li><a href="#lesson-02" data-open-same-tab="true"><strong>Lesson 02. A sensor is making a measurement</strong><small>What can the sensor actually see?</small></a></li>
+  <li><a href="/labs/from-electronics-to-product/a-sensor-is-making-a-measurement/" data-open-same-tab="true"><strong>Lesson 02. A sensor is making a measurement</strong><small>What can the sensor actually see?</small></a></li>
   <li><a href="#lesson-03" data-open-same-tab="true"><strong>Lesson 03. When a reading can be trusted</strong><small>When is a number good enough to use?</small></a></li>
 </ol>
 
@@ -130,7 +130,7 @@ Find the Arduino pins and the breadboard’s hidden connections, then trace and 
 ### Lesson 02. A sensor is making a measurement
 {: #lesson-02}
 
-Compare a button, a light sensor and a distance sensor. Learn what each can observe, what it can't tell you, and how range, material and placement change the reading.
+Compare a button, a light sensor and a distance sensor. Learn what each can observe, what it can't tell you, and how range, material and placement change the reading. [Read Lesson 02 and try the echo exercise](/labs/from-electronics-to-product/a-sensor-is-making-a-measurement/).
 
 ### Lesson 03. When a reading can be trusted
 {: #lesson-03}
