@@ -253,6 +253,7 @@
     "/labs/ai-ready/engineering/observability/": true,
     "/labs/ai-ready/engineering/one-deadline-for-the-whole-request/": true,
     "/labs/ai-ready/engineering/prompt-context/": true,
+    "/labs/ai-ready/engineering/split-by-case-not-by-row/": true,
     "/labs/ai-ready/engineering/structured-output/": true,
     "/labs/ai-ready/engineering/what-does-the-system-mean-by-ready/": true,
     "/labs/ai-ready/engineering/what-should-drive-the-next-change/": true,

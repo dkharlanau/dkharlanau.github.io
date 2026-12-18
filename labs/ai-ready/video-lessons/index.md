@@ -104,6 +104,7 @@ I update the course as the field changes. I select recent engineering talks, doc
   <p><strong>Build lesson:</strong> <a href="/labs/ai-ready/engineering/when-a-better-score-hides-a-worse-decision/">When a Better Score Hides a Worse Decision</a>. Compare the same cases by behaviour before approving a change.</p>
   <p><strong>Build lesson:</strong> <a href="/labs/ai-ready/engineering/a-citation-is-not-the-whole-answer/">A Citation Is Not the Whole Answer</a>. Keep the link and remove the exception to test what the evidence actually supports.</p>
   <p><strong>Build lesson:</strong> <a href="/labs/ai-ready/engineering/a-human-edit-is-not-always-a-correction/">A Human Edit Is Not Always a Correction</a>. Decide which reviewer edits belong in an evaluation set.</p>
+  <p><strong>Build lesson:</strong> <a href="/labs/ai-ready/engineering/split-by-case-not-by-row/">Split by Case, Not by Row</a>. Keep related cases together before trusting a score on new examples.</p>
   {% elsif module.id == 4 %}
   <p><strong>Build lesson:</strong> <a href="/labs/ai-ready/engineering/a-rollback-does-not-empty-the-queue/">A Rollback Does Not Empty the Queue</a>. Decide what happens to drafts created before a rollback.</p>
   <p><strong>Build lesson:</strong> <a href="/labs/ai-ready/engineering/when-to-reuse-an-ai-answer/">When Can You Reuse an AI Answer?</a> Test whether a saved reply still matches the current policy before reusing it.</p>

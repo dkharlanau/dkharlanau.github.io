@@ -55,6 +55,11 @@
       "url": "/labs/ai-ready/engineering/a-human-edit-is-not-always-a-correction/"
     },
     {
+      "type": "same_domain",
+      "title": "Split by Case, Not by Row",
+      "url": "/labs/ai-ready/engineering/split-by-case-not-by-row/"
+    },
+    {
       "type": "parent_context",
       "title": "AI engineering and architecture",
       "url": "/labs/ai-ready/"
@@ -68,11 +73,6 @@
       "type": "same_domain",
       "title": "AI Engineering 04–06 · Does the receiving desk need an agent?",
       "url": "/labs/ai-ready/engineering-course/connected-systems/"
-    },
-    {
-      "type": "same_domain",
-      "title": "AI Engineering 01–03 · What can the assistant prove?",
-      "url": "/labs/ai-ready/engineering-course/foundations/"
     }
   ],
   "sources": [],
