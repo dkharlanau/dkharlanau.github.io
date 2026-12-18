@@ -40857,7 +40857,7 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 10425,
+        "body_characters": 10453,
         "heading_count": 16,
         "headings": [
           "Course modules",
@@ -40889,7 +40889,7 @@
       "source_file": "labs/from-electronics-to-product/what-the-circuit-is-doing.md",
       "canonical_url": "https://dkharlanau.github.io/labs/from-electronics-to-product/what-the-circuit-is-doing/",
       "title": "What the Circuit Is Doing",
-      "description": "Build a one-LED circuit with an Arduino UNO R3, learn what the resistor does, and trace the current before adding a sensor.",
+      "description": "Read the hidden connections on a breadboard, then build and check a one-LED circuit with an Arduino UNO R3.",
       "content_type": "labs",
       "section": "from-electronics-to-product",
       "clusters": [
@@ -40917,14 +40917,16 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 4953,
-        "heading_count": 3,
+        "body_characters": 7948,
+        "heading_count": 5,
         "headings": [
+          "Read the breadboard before you wire it",
           "Why the resistor is there",
           "Build and test one output",
-          "What this proves"
+          "What this proves",
+          "Update log"
         ],
-        "internal_link_count": 2,
+        "internal_link_count": 3,
         "decision": "ready",
         "reason": "Markdown has the minimum title, description, permalink, heading, and substantive-content signals.",
         "indexable": true,

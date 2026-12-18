@@ -3,7 +3,7 @@
   "id": "https://dkharlanau.github.io/labs/from-electronics-to-product/what-the-circuit-is-doing/#knowledge",
   "url": "https://dkharlanau.github.io/labs/from-electronics-to-product/what-the-circuit-is-doing/",
   "title": "What the Circuit Is Doing",
-  "description": "Build a one-LED circuit with an Arduino UNO R3, learn what the resistor does, and trace the current before adding a sensor.",
+  "description": "Read the hidden connections on a breadboard, then build and check a one-LED circuit with an Arduino UNO R3.",
   "language": "en",
   "author": {
     "id": "https://dkharlanau.github.io/#dkharlanau",
@@ -13,15 +13,15 @@
   "publication": {
     "status": "reviewed",
     "verified": true,
-    "last_reviewed": "2026-12-17",
-    "last_modified_at": "2026-12-17",
-    "evidence_review_mode": "Editorial and source review of the 5 V UNO R3 circuit and host-side timing check. No physical board validation or measured current claimed.",
+    "last_reviewed": "2026-12-18",
+    "last_modified_at": "2026-12-18",
+    "evidence_review_mode": "Editorial and source review of UNO R3 pins, the breadboard connections and the 5 V LED path. No physical board validation or measured current claimed.",
     "publication_wave": null,
     "date_published": null,
-    "content_updated_at": "2026-12-17",
-    "last_reviewed_at": "2026-12-17",
+    "content_updated_at": "2026-12-18",
+    "last_reviewed_at": "2026-12-18",
     "schema_updated_at": null,
-    "significant_lastmod": "2026-12-17"
+    "significant_lastmod": "2026-12-18"
   },
   "search": {
     "intent": "how to build and understand a current-limited external Arduino LED circuit",
@@ -68,6 +68,10 @@
     {
       "title": "Arduino UNO R3 — Blink",
       "url": "https://docs.arduino.cc/tutorials/uno-rev3/Blink/"
+    },
+    {
+      "title": "Adafruit: Breadboards for Beginners",
+      "url": "https://learn.adafruit.com/breadboards-for-beginners/breadboards"
     }
   ],
   "factual_review": {

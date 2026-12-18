@@ -11176,13 +11176,13 @@
     {
       "url": "https://dkharlanau.github.io/labs/from-electronics-to-product/what-the-circuit-is-doing/",
       "title": "What the Circuit Is Doing",
-      "description": "Build a one-LED circuit with an Arduino UNO R3, learn what the resistor does, and trace the current before adding a sensor.",
+      "description": "Read the hidden connections on a breadboard, then build and check a one-LED circuit with an Arduino UNO R3.",
       "type": "labs",
       "section": "from-electronics-to-product",
       "status": "reviewed",
       "verified": true,
-      "last_reviewed": "2026-12-17",
-      "last_modified_at": "2026-12-17",
+      "last_reviewed": "2026-12-18",
+      "last_modified_at": "2026-12-18",
       "author": "Dzmitryi Kharlanau",
       "tags": [
         "electronics",
