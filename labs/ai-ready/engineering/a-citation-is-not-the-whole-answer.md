@@ -24,6 +24,9 @@ primary_topic: "ai-architecture"
 ai_sidecar: "/ai/pages/labs--ai-ready--engineering--a-citation-is-not-the-whole-answer.json"
 semantic_links:
   - type: "same_domain"
+    title: "A Human Edit Is Not Always a Correction"
+    url: "/labs/ai-ready/engineering/a-human-edit-is-not-always-a-correction/"
+  - type: "same_domain"
     title: "When a Better Score Hides a Worse Decision"
     url: "/labs/ai-ready/engineering/when-a-better-score-hides-a-worse-decision/"
   - type: "parent_context"
@@ -38,9 +41,6 @@ semantic_links:
   - type: "same_domain"
     title: "AI Engineering 01–03 · What can the assistant prove?"
     url: "/labs/ai-ready/engineering-course/foundations/"
-  - type: "same_domain"
-    title: "AI Engineering 10–12 · Would you approve the pilot?"
-    url: "/labs/ai-ready/engineering-course/production/"
 # ai-discovery-managed:end
 ---
 # A Citation Is Not the Whole Answer

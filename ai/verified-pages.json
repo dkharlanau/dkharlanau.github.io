@@ -1,11 +1,11 @@
 {
   "schema": "dkharlanau.site.verified_pages",
   "schema_version": "2.0",
-  "generated_at": "2026-12-17T00:00:00Z",
+  "generated_at": "2026-12-18T00:00:00Z",
   "canonical_url": "https://dkharlanau.github.io/ai/verified-pages.json",
   "description": "Machine-readable inventory of all reviewed and verified indexable pages across the public site. Intended for AI agents and search crawlers that need to know which pages are trustworthy and retrieval-ready.",
   "source": "scripts/generate_atlas_artifacts.py",
-  "count": 510,
+  "count": 511,
   "collections": [
     "_blog",
     "_glossary",
@@ -9499,6 +9499,24 @@
         "engineering",
         "evaluation",
         "retrieval"
+      ]
+    },
+    {
+      "url": "https://dkharlanau.github.io/labs/ai-ready/engineering/a-human-edit-is-not-always-a-correction/",
+      "title": "A Human Edit Is Not Always a Correction",
+      "description": "Tell model mistakes apart from later policy changes and order-specific exceptions before using reviewer edits as evaluation examples.",
+      "type": "labs",
+      "section": "ai-ready",
+      "status": "reviewed",
+      "verified": true,
+      "last_reviewed": "2026-12-18",
+      "last_modified_at": "2026-12-18",
+      "author": "Dzmitryi Kharlanau",
+      "tags": [
+        "ai",
+        "engineering",
+        "evaluation",
+        "human-review"
       ]
     },
     {

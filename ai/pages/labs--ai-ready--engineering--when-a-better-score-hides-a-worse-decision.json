@@ -50,6 +50,11 @@
       "url": "/labs/ai-ready/engineering/a-citation-is-not-the-whole-answer/"
     },
     {
+      "type": "same_domain",
+      "title": "A Human Edit Is Not Always a Correction",
+      "url": "/labs/ai-ready/engineering/a-human-edit-is-not-always-a-correction/"
+    },
+    {
       "type": "parent_context",
       "title": "AI engineering and architecture",
       "url": "/labs/ai-ready/"
@@ -68,11 +73,6 @@
       "type": "same_domain",
       "title": "AI Engineering 01–03 · What can the assistant prove?",
       "url": "/labs/ai-ready/engineering-course/foundations/"
-    },
-    {
-      "type": "same_domain",
-      "title": "AI Engineering 10–12 · Would you approve the pilot?",
-      "url": "/labs/ai-ready/engineering-course/production/"
     }
   ],
   "sources": [],

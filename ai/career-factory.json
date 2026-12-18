@@ -7,11 +7,11 @@
   "summary": {
     "skills": 43,
     "tracks": 6,
-    "lab_pages": 412,
-    "mapped": 223,
+    "lab_pages": 413,
+    "mapped": 224,
     "excluded": 4,
     "needs_decision": 185,
-    "decision_coverage_percent": 55.1
+    "decision_coverage_percent": 55.2
   },
   "track_stats": {
     "sales": {
@@ -219,6 +219,18 @@
       "skills": [
         "ai-evaluation",
         "ai-retrieval"
+      ],
+      "reason": ""
+    },
+    {
+      "source_file": "labs/ai-ready/engineering/a-human-edit-is-not-always-a-correction.md",
+      "route": "/labs/ai-ready/engineering/a-human-edit-is-not-always-a-correction/",
+      "title": "A Human Edit Is Not Always a Correction",
+      "state": "mapped",
+      "career_impact": "mapped",
+      "skills": [
+        "ai-agents-mcp",
+        "ai-evaluation"
       ],
       "reason": ""
     },
