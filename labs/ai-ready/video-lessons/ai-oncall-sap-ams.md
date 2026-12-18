@@ -45,17 +45,29 @@ semantic_links:
 ---
 # Give Your On-Call an AI Teammate, Not a Production Password
 
-**Give the on-call assistant more responsibility only after it earns it.** An assistant that finds the right evidence can save time. That is a different claim from saying it can safely fix the issue.
+**Give an on-call assistant more responsibility only after you have evidence that it can handle the job.** Finding the right record and fixing a production issue are different jobs. I'd make the first one useful before giving the assistant a way to do the second.
 
-It's early in the shift, and a buyer says their purchasing system still shows a supplier's old address. The integration monitor says the update was sent successfully. It sounds tempting to send it again, but you haven't checked what the receiving system did. The new value might already be there while the document the buyer has open still uses the old one. Another send wouldn't explain that.
+## Two screens, two different answers
 
-The first job I'd give the assistant is to put the facts in order. When did the address change? What does the receiving record show? Which document is the buyer looking at? It can give the on-call engineer links or references to what it checked. If a record is inaccessible, it should say which one and leave the conclusion open.
+Imagine you're on support when a buyer calls about a purchase order. The supplier's address was corrected this morning, but the open order still shows the old street. The integration monitor says the update succeeded. The buyer wants to know whether to send the order now, and someone suggests sending the address update again.
 
-I'd compare this read-only version with the team's normal checklist on one type of incident. One useful test is to run the same case twice, then remove the target record on the second run. If the assistant still says the update is confirmed, it hasn't learned to tell evidence from a guess. I wouldn't let it move on to drafting a change until it can make that distinction.
+Before I touch the integration, I'd ask which screen the buyer is looking at. A transport acknowledgement might mean that the message arrived, not that the target applied the new address. But suppose we read the target supplier record and it already has the correct street. That changes the next step. The open purchase order might keep the address it copied when it was created. In that case, another update to the supplier record might not change the document the buyer actually needs. The target record and the purchase order can disagree without giving us a reason to resend anything.
 
-Even when the proposal is good, someone still owns the decision to carry it out. Only after a narrow action has its own approval, stop control and recovery plan would I consider letting the software execute it.
+I'd give the assistant a narrow first job. Collect the reference for the change, the target supplier record and the purchase order the buyer has open. Keep the time of each observation and link back to the source. If one record isn't available, say which one and why it matters. A useful answer could be: “The target supplier record shows the new street. The open order still shows the old one. I haven't confirmed whether changes are meant to update orders that are already open. Please check that with the purchasing owner before sending this order.” That's more helpful than a confident diagnosis that leaves the buyer to guess what is safe.
 
-I'd give the support lead three distinct choices: let the assistant gather evidence, let it draft a proposed action, or let a controlled workflow execute an approved action. A draft is a useful middle step. The engineer can see whether the assistant picked the right record without having to recover from a wrong resend.
+## Run it beside the current process
+
+I would compare that read-only assistant with what the support team already does. Use a few similar incidents and let someone who knows the process check both sets of answers. Time the work until the engineer has an answer they can use, not just until the assistant sends a reply. If it finds an incident number quickly but the engineer spends five minutes checking that it belongs to the right order, count those five minutes.
+
+Then change one fact at a time. Let the receiving record be current in one case and behind in another. In a third, remove permission to read it. Can the assistant explain why the next owner changes between those cases? Does it ever turn “I couldn't check” into “nothing changed”? Put one ordinary case in the set as well. A system that escalates everything might avoid a wrong answer and still make the support desk slower.
+
+If the support lead sees consistent value, I'd let the assistant draft a proposed action. It could prepare a ticket for the purchasing owner with the evidence and the narrow question they need to answer. It could also suggest a test in a non-production system. A person checks the proposal before it becomes an action. If the draft adds no clarity or takes longer to review than writing the ticket by hand, there is no reason to move further.
+
+## If the team wants to let it act
+
+I'd start with something narrow and easy to stop. For instance, an agreed workflow could create an internal follow-up task for a verified known incident type. Check who owns the task, whether one already exists, and what to do if the task service doesn't reply. Changing a purchase order is a different action, with its own authority, checks and recovery plan. A successful read-only pilot doesn't approve that change.
+
+Before expanding the assistant's role, I'd ask for two things: fewer minutes to useful evidence and no loss of the distinction between a verified fact and a missing record. I'd also ask the on-call lead who can stop the pilot if it starts giving the wrong advice. That's the ladder I'd remember: **gather the evidence, draft the next step, authorize the action.** It's fine to stop on the first or second rung if that's where the system is useful.
 
 ---
 
@@ -144,6 +156,7 @@ Test a read-only assistant against a fixed manual checklist. Require the agent t
 ## Update log
 
 <ul class="ai-lesson-log" role="list" aria-labelledby="update-log">
+  <li><time datetime="2026-12-18">2026-12-18</time><span>Expanded the spoken lesson with a purchase-order investigation and criteria for widening a support assistant’s responsibilities.</span></li>
   <li><time datetime="2026-12-18">2026-12-18</time><span>Explained why drafting a proposed action is a separate step before execution. Added an English speaking exercise with a new decision to explain and a self-check.</span></li>
   <li><time datetime="2026-12-17">2026-12-17</time><span>Reworked the supplier-address case to separate a message marked sent from a confirmed change in the receiving system.</span></li>
 </ul>

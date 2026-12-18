@@ -45,17 +45,29 @@ semantic_links:
 ---
 # Your Self-Hosted LLM Must Learn to Say No
 
-**Protect the work that must finish, not the number of requests you accept.** A service can accept every request and still let the people who need it most down. The useful test is whether they get their result while they can still use it.
+**Decide whether to start a request by asking whether it can still finish in time.** A model server can accept every request and still fail the people who need it most. A successful response that arrives after someone has made the decision may be worth no more than an honest refusal sent early.
 
-Think of three teams sharing one printer. Two teams need thick training packs by tomorrow, while someone from shipping needs a customs form in five minutes. The printer isn't broken. It may print every page perfectly. But if those training packs fill the queue first, the truck may have to wait.
+## What the warehouse needs before the truck leaves
 
-Now give the printer four jobs at once. The customs form takes two minutes and is due in three, so start it now. The stock report takes another two minutes and is due in four, so hold it in the queue. The training pack can wait behind both. A fourth job needs four minutes but is due in three. Even an idle printer could not finish it in time, so tell the requester now instead of making them wait. That's the difference between starting, queueing and declining.
+Picture a warehouse near the end of a shift. One person needs a short explanation of a failed dispatch before a truck leaves. In the background, another team is generating summaries for tomorrow's stock review. Both use the same language model service. If the service takes requests in arrival order, today's dispatch can sit behind dozens of summaries. Nothing has crashed. The service might finish every request and still miss the one deadline that mattered.
 
-The same thing can happen on a server that runs language models. A background job sends in many requests, and a short support investigation gets stuck behind them. I'd start by limiting how much work runs at once and how long a request can wait. Then I'd decide which kinds of work are allowed to go first. That decision belongs in a policy the application controls. A request shouldn't jump the queue just because it contains the word “urgent.”
+I'd start by separating two measurements. How long does the model take once it starts? How long does the person wait from the time they ask until they get an answer they can use? The second includes time in the queue, plus any lookups and follow-up calls the application has to make. If the truck is leaving in three minutes, a model call that could finish in two minutes doesn't help if the request has already waited for two.
 
-To check the design, I'd take one busy stretch of arrivals and replay it with and without the priority rule. I'd count how many tasks finished before their deadlines. I'd also include the requests that waited too long or never ran. It matters if support gets faster, but it also matters if nobody's background work ever finishes.
+The check at the entrance is called admission control. It decides what to start, what can wait and what needs another route. It's easier to see with a shared printer. Suppose a dispatch document takes two minutes and is due in three. Start it first. A second job takes two minutes and is due in four. It can wait for the first, but leaves no time to spare in this simple example. Tomorrow's training pack can wait. A fourth job needs four minutes and is due in three. Even an idle printer couldn't make it in time. The useful response to that request is to say so now, not after it has waited in the queue.
 
-The first sign of a good policy isn't a shorter queue on a dashboard. It's that the right people get what they need in time, without making everyone else wait indefinitely.
+## Put priority in the application
+
+A model request isn't as predictable as a print job. Some responses are long, some need to read another service, and the system has to estimate how much time remains. I'd start with limits the application controls: how many requests can run together, how long they may wait, and which types can use a reserved share of capacity. The dispatch job gets its priority from what the workflow knows about the task. A request shouldn't move to the front because somebody typed “urgent” into a box.
+
+For the background summaries, postponing work might be fine as long as people can see when it will resume. For a dispatch request that can't be served in time, I'd return a clear status and offer the next approved route, such as opening the standard incident checklist. A smaller model might help if the team has already checked that it can handle that specific job. I wouldn't silently replace a model and turn a questionable answer into a time-saving statistic.
+
+There's another trade-off. If we keep moving new support work ahead of everything, tomorrow's stock review might never finish. Give long-running work its own share or let a waiting job gain priority within the limits the team has agreed. Then check whether the policy helped the people it was intended to help without making everybody else's waiting time unpredictable.
+
+## Measure the result people could use
+
+I'd replay the same busy stretch twice, once with the original queue and once with the proposed limits. Start with sample arrivals, durations and deadlines. Record what finished in time, what finished too late and what was turned away. Keep refused jobs in the comparison. Otherwise a policy can appear to perform better simply because it dropped the cases it struggled with. Look at the two groups separately, and try one burst that lasts longer than expected.
+
+That tells me whether the queue policy is worth testing with real operating measurements. It doesn't tell me what capacity a particular model server will provide in production. The shortcut I'd keep is **start, wait, or redirect while there is still time to act.** If you can't name the point when a result stops being useful, decide that with the person who needs it before optimizing the queue.
 
 ---
 
@@ -212,6 +224,7 @@ Open risk: Long generation may exceed its estimated memory budget.
 ## Update log
 
 <ul class="ai-lesson-log" role="list" aria-labelledby="update-log">
+  <li><time datetime="2026-12-18">2026-12-18</time><span>Expanded the spoken lesson with a dispatch deadline, queue priorities and a comparison that counts late and refused work.</span></li>
   <li><time datetime="2026-12-18">2026-12-18</time><span>Added an English speaking exercise with a new decision to explain and a self-check.</span></li>
   <li><time datetime="2026-12-18">2026-12-18</time><span>Rewrote the printer example around three choices: start, wait, or decline. Added a four-request Python replay so you can compare how many finish on time.</span></li>
 </ul>
