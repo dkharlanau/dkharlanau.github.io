@@ -45,15 +45,29 @@ semantic_links:
 ---
 # Can an Agent Improve Itself Without Breaking Production?
 
-**Let an agent propose a fix, but keep release outside that loop.** The agent can suggest what to change. It shouldn't decide that its own change is safe to deploy.
+**Let the agent propose a change. Give release authority to someone who can say no.** The work of finding a better answer and the work of deciding what runs in production need different evidence. If the same agent gets to write the fix, choose the test and approve the release, a green result tells you less than it appears to.
 
-Suppose a team sends a delivery update to a warehouse. The warehouse saves it, but the reply never reaches the sender. All the assistant sees is a timeout. It suggests sending the update again. In the morning the team finds two copies of a message it expected to send once. Someone proposes a prompt fix: “Don't retry after a timeout.” That solves the example the team has just seen, but it can leave work stuck if the warehouse rejected the request and a corrected retry really is needed.
+## The update that arrived without a reply
 
-I would start by finding out what happened on both sides of the handoff. Give the assistant one case where the outcome is unknown and a second where the warehouse has explicitly rejected the message. In the first case, the next step is to check what the warehouse recorded. In the second, find out why it rejected the message and use the agreed procedure. If a second send is blocked until the first outcome is known, that boundary belongs in the workflow. A nicer explanation doesn't make an unsafe tool call acceptable.
+Imagine that a dispatch service sends a delivery update to a warehouse. The warehouse saves the update, but its reply is lost. At dispatch, the request times out. An assistant looking at the incident sees the timeout and calls the same tool again. The warehouse receives a second update for a delivery that needed only one. In a system without duplicate protection, that second request can create real work for the warehouse.
 
-Then compare the proposed fix with the version already in use on cases the agent didn't see while making the change. Read the tool trace, not just the answer. If it gives better advice but still sends a second message on one unknown outcome, hold the release. A person should be able to point to what changed, replay the incident, and restore the earlier version if needed. That's how the team can benefit from the agent's suggestions without asking it to sign off on its own work.
+After the incident, an agent reading the trace proposes a simple fix: “Never retry after a timeout.” It sounds reasonable while the duplicate is fresh in everyone's mind. But there is another case worth trying. What if a status check later shows that the first request was rejected before the warehouse saved anything? The job is still unfinished. A rule that treats every timeout as permanent failure can prevent a valid recovery.
 
-I would keep the proposal, the test cases and the release decision in separate places. The proposal can change the instructions or suggest a workflow rule. A versioned set of checks can then compare old and new behavior. The people who own releases decide what ships, and an urgent fix still has to satisfy the rule that protects the shipment.
+A timeout tells me what the sender heard, not what the receiver did. On an unknown outcome, I would check the receiving system using the original operation reference. If it confirms the change was saved, there is nothing to resend. If it confirms a rejection before any change, the team can correct the request and follow its retry policy. If the receiving system is unavailable and the outcome remains unknown, hold the write and send the case for reconciliation. A second attempt is only a safe default when the receiving service actually guarantees that the same operation key cannot create a second effect.
+
+## Fix the part that allowed the mistake
+
+Now we have enough information to choose a fix. If the assistant never received a status it could use, change the tool or workflow so it can tell unknown from rejected. If it received the right status but explained it badly, try a narrow prompt change. If it had no business sending the second update in the first place, enforce the rule in the application that owns the write. I would not try to enforce an important shipping rule by adding a sentence to a prompt.
+
+A small version of the design needs four things: a trace that records the call, a status lookup, a check that can count the write attempts, and a release process with a separate approver. You can test the first three without connecting to a live warehouse. Use a test double that saves the first update and then returns a timeout. Replay that same input through the current version and the candidate. Count calls and inspect the resulting state. I want to see one saved change and no unapproved second write, not just a helpful sentence about being careful.
+
+Try the opposite case too. The first call is confirmed rejected, and a corrected request is allowed. A useful fix must let the legitimate job finish. Add a third case where the status lookup fails as well. If the candidate treats that empty result as a confirmed rejection, it has made the original mistake in a different place.
+
+## Keep a test the proposer has not seen
+
+Keep the incident as a regression test once everyone has read it. Do not count it as new evidence that the agent generalizes. Use a separate set of cases for the release check, with variations the agent did not use to tune its proposal. Compare the same inputs, tool permissions and settings. If the candidate handles more tickets but makes one prohibited resend, record the gain and the failure separately. I would hold that release.
+
+The review should end with a version a person can name and restore. Keep the current approved version available; if a monitored pilot starts doing something unexpected, the team needs a stop decision and a path back. The phrase I remember is **propose, replay, release**. The agent can help propose. The replay needs evidence outside its explanation. Release stays with the people who own the outcome.
 
 ---
 
@@ -135,5 +149,6 @@ Related: [Evidence-backed PRs](/labs/ai-ready/video-lessons/evidence-backed-ai-p
 ## Update log
 
 <ul class="ai-lesson-log" role="list" aria-labelledby="update-log">
+  <li><time datetime="2026-12-18">2026-12-18</time><span>Expanded the spoken lesson with a lost warehouse reply, a safe recovery decision and a test that counts actual writes.</span></li>
   <li><time datetime="2026-12-18">2026-12-18</time><span>Explained how to separate a proposed fix, comparison checks and release approval. Added an English speaking exercise with a new decision to explain and a self-check.</span></li>
 </ul>
