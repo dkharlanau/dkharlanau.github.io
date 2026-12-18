@@ -45,17 +45,29 @@ semantic_links:
 ---
 # The Agent Was Fine. The Platform Failed.
 
-**Design for the worker to disappear.** Before a job starts, decide what the next worker will need to know if the first one stops halfway through.
+**Design the job so another worker can finish it.** A model can choose the right next step and still leave the business in an awkward position if the process that runs it disappears. Recovery starts with what the system saved before the crash, not with what the next model can guess.
 
-A colleague asks an agent to compare two sales reports and save the differences. The agent writes the file just before the computer restarts. When the job comes back, the screen says it’s still running. One person wants to run it again. Another asks if they can use the file that’s already in the folder. The file has a familiar name, but nobody knows which copy of the reports it used.
+## The report with the right name and the wrong inputs
 
-I’d give the job a reference and record the two input versions before it starts. Then I’d save the result somewhere the next worker can reach. On restart, the worker can check whether a finished file belongs to that job and those inputs. If the file can't be verified, this read-only comparison can usually run again from the saved inputs. It doesn’t need a more capable model to make that choice.
+Imagine a sales analyst asks for a comparison of two monthly reports. The worker saves a file called “April differences.” Just then, the machine restarts. The dashboard still says the job is running. There is a file in the output folder, but an analyst replaced one of the input sheets during the morning. Did this run use the old sheet or the new one? The file name does not tell us.
 
-Change one detail. Instead of saving a report, the worker submits an order to another system. It sends the order, then loses the reply. Now a repeat could create a second order. I’d first look for the original order using a reference assigned before the send. If there’s no reliable way to do that, I’d stop and leave a clear record for the process owner. Scheduling more workers cannot repair that gap.
+I would give the job a stable reference and record the two input versions when the request is accepted. If the files don't already have version IDs, a fingerprint of each saved file can identify the exact bytes. Save the finished report with the job reference and those input versions. Now the next worker can decide whether the output is complete and belongs to this run. It does not have to ask a model whether the file looks finished.
 
-Before you add a new platform component, interrupt one job on purpose. Try one interruption before the action and one just after it. A good recovery design gives the next worker enough evidence to continue or enough reason to stop.
+There is a second detail here. What if the worker stops halfway through writing the report? For a first implementation I'd write to a temporary file and, on a local filesystem that supports it, replace the final file in one operation when the write is complete. For object storage I'd store the output under its own key, then publish the reference only when it's ready. The job record can point to the finished result. If there is no usable result, a read-only comparison can run again against the original inputs. It should not silently pick up newer ones.
 
-I'd start with a durable job record, which just means the next worker can still read it after a restart. Store the input references there and save the finished comparison with the same job reference. That gives us a simple recovery check before we add a larger platform. An external write needs its own record of what was sent and what the receiving system did.
+## Leave the recovery decision outside the model
+
+Start with a small queue, a database for job records and storage the next worker can reach. The agent harness is the part that passes context to the model and runs its approved tools. The worker is the process or container where that harness runs. The queue and job record live outside that worker so the work does not disappear with it. You might use one local process and SQLite for a rehearsal, and a managed queue and shared database later. The boundary matters more than the choice of provider.
+
+I would keep the job states simple at first: waiting, running, complete and needs review. A worker claims a job for a limited period. If it stops renewing its claim, another worker may take over. That doesn't prove the first worker is gone. It could have paused and then resumed. For shared results, make sure a worker whose claim expired cannot overwrite the current output. And for an external write, don't treat an expired claim as permission to repeat the action.
+
+Suppose the same worker submits an order instead of producing a report. It sends the request and never receives the reply. Now there may already be an order in the receiving system. Save the operation reference before the send and check for the result there before replaying it. If the destination cannot confirm the outcome and does not guarantee duplicate protection, stop and leave the case with the process owner. A queue can deliver a job again; it cannot tell you whether the customer already has an order.
+
+## Rehearse the break before choosing the platform
+
+Run the report job twice in a test workspace. Stop it once before the final file is ready and once after the file is ready but before the dashboard says complete. A replacement worker should either create the right report from the same inputs or recognize the finished file. Then try an order simulator that saves the request but drops the reply. Check the receiving record, not just the worker log. One order is the expected result.
+
+The shorthand I'd use is **job, inputs, outcome**. Can the next worker find the job, retrieve the same inputs and check what actually happened? If the answer is no, fix that first. A larger model or another worker won't put the missing evidence back.
 
 ---
 
@@ -136,5 +148,6 @@ Related: [Build and Operate](/labs/ai-ready/build-operate/) · [Safe Handoffs](/
 ## Update log
 
 <ul class="ai-lesson-log" role="list" aria-labelledby="update-log">
+  <li><time datetime="2026-12-18">2026-12-18</time><span>Expanded the spoken lesson with durable job records, input versions and a recovery rehearsal.</span></li>
   <li><time datetime="2026-12-18">2026-12-18</time><span>Explained how a durable job record supports recovery and why writes need reconciliation. Added an English speaking exercise with a new decision to explain and a self-check.</span></li>
 </ul>
