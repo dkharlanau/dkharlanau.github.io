@@ -45,41 +45,77 @@ semantic_links:
 ---
 # The Agent Was Fine. The Platform Failed.
 
-**Design the job so another worker can finish it.** A model can choose the right next step and still leave the business in an awkward position if the process that runs it disappears. Recovery starts with what the system saved before the crash, not with what the next model can guess.
+**Principle: save the result before you call the job finished.** If a program stops, the next copy should be able to tell whether to do the work or show the result it already has. It should not ask the language model to guess.
 
-## The report with the right name and the wrong inputs
+## The problem: a good answer can disappear
 
-Imagine a sales analyst asks for a comparison of two monthly reports. The worker saves a file called “April differences.” Just then, the machine restarts. The dashboard still says the job is running. There is a file in the output folder, but an analyst replaced one of the input sheets during the morning. Did this run use the old sheet or the new one? The file name does not tell us.
+Imagine you ask an AI assistant to compare two monthly sales reports. April shows 128 units of one product; May shows 117. The answer is simple: May is down by 11 units. The assistant works it out, but the program restarts before the answer reaches your screen. When you come back, the page still says “Running.”
 
-I would give the job a stable reference and record the two input versions when the request is accepted. If the files don't already have version IDs, a fingerprint of each saved file can identify the exact bytes. Save the finished report with the job reference and those input versions. Now the next worker can decide whether the output is complete and belongs to this run. It does not have to ask a model whether the file looks finished.
+The arithmetic was right. The problem is that the answer existed only in the memory of the program that had just stopped. Another copy of that program needs a place to look for the result. To see where that place belongs, let's give each part of the system a name.
 
-There is a second detail here. What if the worker stops halfway through writing the report? For a first implementation I'd write to a temporary file and, on a local filesystem that supports it, replace the final file in one operation when the write is complete. For object storage I'd store the output under its own key, then publish the reference only when it's ready. The job record can point to the finished result. If there is no usable result, a read-only comparison can run again against the original inputs. It should not silently pick up newer ones.
+## Where the LLM, agent and worker fit
 
-## Leave the recovery decision outside the model
+The **LLM**, or large language model, reads your request and can suggest using a comparison tool. The **agent** is the part of the application that talks to the model, checks which tool it is allowed to use, and calls that tool. Python, not the model, subtracts the two numbers. If the request always comes from a form that already identifies both reports, you can skip the LLM and call the same Python function directly.
 
-Start with a small queue, a database for job records and storage the next worker can reach. The agent harness is the part that passes context to the model and runs its approved tools. The worker is the process or container where that harness runs. The queue and job record live outside that worker so the work does not disappear with it. You might use one local process and SQLite for a rehearsal, and a managed queue and shared database later. The boundary matters more than the choice of provider.
+The **worker** is a running program that takes a job and runs the agent or the simpler workflow. It can run as a Python process on your laptop. A server or a container is another place to run it later; neither is a prerequisite. The **platform** is the part around the worker that accepts jobs and keeps their records. In our first build, a SQLite database file is enough to keep the record when the Python process ends.
 
-I would keep the job states simple at first: waiting, running, complete and needs review. A worker claims a job for a limited period. If it stops renewing its claim, another worker may take over. That doesn't prove the first worker is gone. It could have paused and then resumed. For shared results, make sure a worker whose claim expired cannot overwrite the current output. And for an external write, don't treat an expired claim as permission to repeat the action.
+Here is the sequence. The app creates a job with an ID and saves which versions of the reports to compare. The worker reads that job. The agent chooses the comparison tool, and the tool returns the result. Then the worker saves the result and marks the job complete together. Now the screen can read the answer even if that worker is gone.
 
-Suppose the same worker submits an order instead of producing a report. It sends the request and never receives the reply. Now there may already be an order in the receiving system. Save the operation reference before the send and check for the result there before replaying it. If the destination cannot confirm the outcome and does not guarantee duplicate protection, stop and leave the case with the process owner. A queue can deliver a job again; it cannot tell you whether the customer already has an order.
+## What the hook saves
 
-## Rehearse the break before choosing the platform
+A **hook** is a function your application calls at a named point. Here we call it `after_compare`: the comparison tool has returned, but the worker has not yet told the user that it is done. At that point the hook stores the result under the job ID and marks the same job complete, using one database transaction. A transaction means both changes are saved together or neither is. The LLM does not call this hook and cannot decide to skip it.
 
-Run the report job twice in a test workspace. Stop it once before the final file is ready and once after the file is ready but before the dashboard says complete. A replacement worker should either create the right report from the same inputs or recognize the finished file. Then try an order simulator that saves the request but drops the reply. Check the receiving record, not just the worker log. One order is the expected result.
+If the worker stops before that save, there is no confirmed result. A new worker can run the same read-only comparison again, using the same report versions. If it stops after that save, the next worker reads the stored result instead of running the tool again. Notice what the hook does not do: it cannot run after a process has already crashed. Recovery is a separate step that reads the job record when a new worker starts.
 
-The shorthand I'd use is **job, inputs, outcome**. Can the next worker find the job, retrieve the same inputs and check what actually happened? If the answer is no, fix that first. A larger model or another worker won't put the missing evidence back.
+The example uses a read-only comparison on purpose. If your tool sends a message or changes an order in another system, its action can succeed before your local hook runs. A local save does not prove what happened there. Give the operation a stable reference before sending it. On recovery, check that reference with the receiving system or hold the job for review if you cannot establish the outcome. Don't turn a lost reply into a duplicate order.
+
+Keep this rule in mind: **the model proposes, the tool does the work, and the worker saves the proof.**
 
 ---
 
 **After listening**
 
+## Build it: one worker and one database
+
+~~~text
+Request -> job record in SQLite
+                    |
+                    v
+              Python worker
+                    |
+                    v
+    Agent -> LLM suggests a tool
+      |       (saved suggestion in this lab)
+      v
+    Approved Python tool: compare reports
+      |
+      v
+    after_compare hook -> save result + complete in SQLite
+                    |
+                    v
+        Next worker reads before it decides to run again
+~~~
+
+Save [report_worker.py](/assets/examples/agent-worker-recovery/report_worker.py) in an empty practice folder. You only need Python 3. The example uses a saved model suggestion and two numbers, not a live LLM, a queue server, or business data. It runs one worker at a time.
+
+~~~sh
+python3 report_worker.py before.sqlite --stop before-hook
+python3 report_worker.py before.sqlite
+python3 report_worker.py after.sqlite --stop after-hook
+python3 report_worker.py after.sqlite
+~~~
+
+The first command stops before the save. The second must print **Running comparison** and then **May change: -11**. The third command stops after the save but before printing a final answer. The fourth must print **Saved result: -11** without printing **Running comparison** again. The two database files keep the rehearsals separate. Use fresh file names if you want to repeat them.
+
+In the code, find `choose_comparison`, `compare_reports` and `after_compare` in that order. Then find the check at the top of the worker that reads a saved result before doing work. For a real service with parallel workers, add a job claim with an expiry and prevent an old worker from changing a job after it loses its claim. This exercise tests the save and recovery boundary, not concurrent claims or external writes. See the [Python SQLite reference](https://docs.python.org/3/library/sqlite3.html#transaction-control).
+
 <h2 id="speak-it-through">Speak it through</h2>
 
-Close the article and take about a minute to answer aloud in English. A worker stops after saving a comparison file. Another stops after submitting an order and losing the reply. Explain why the recovery path isn't the same.
+Close the article and take about a minute to explain the path aloud: request, worker, agent, model, tool and hook. Then say what a new worker should do if the hook already saved the result. What changes if the tool submitted an order instead?
 
 <details>
 <summary>What to listen for in your answer</summary>
-<p>Check that the file belongs to the original job and input versions; if needed, rerun the read-only comparison on those inputs. For the order, reconcile the original reference with the receiving system before any replay. Stop for review if the outcome can't be established.</p>
+<p>The worker runs the agent; the LLM suggests a tool; Python compares the reports; the hook saves the result. Reopen the job record first. Reuse a complete result or rerun the read-only tool on the saved versions. For an order, verify the original reference with the receiving system or stop for review.</p>
 </details>
 
 **Recovery problem.** A worker can finish a side effect before it saves a completion status. A replacement worker needs the original request ID and an authoritative way to check that result before it retries.
@@ -148,6 +184,7 @@ Related: [Build and Operate](/labs/ai-ready/build-operate/) · [Safe Handoffs](/
 ## Update log
 
 <ul class="ai-lesson-log" role="list" aria-labelledby="update-log">
+  <li><time datetime="2026-12-18">2026-12-18</time><span>Explained the LLM, agent, worker and hook through one report job; added a runnable SQLite exercise that stops before and after the save.</span></li>
   <li><time datetime="2026-12-18">2026-12-18</time><span>Expanded the spoken lesson with durable job records, input versions and a recovery rehearsal.</span></li>
   <li><time datetime="2026-12-18">2026-12-18</time><span>Explained how a durable job record supports recovery and why writes need reconciliation. Added an English speaking exercise with a new decision to explain and a self-check.</span></li>
 </ul>
