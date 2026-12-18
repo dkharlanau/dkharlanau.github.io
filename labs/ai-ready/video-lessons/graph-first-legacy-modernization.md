@@ -137,3 +137,9 @@ Related: [SAP Enterprise](/labs/enterprise-context/) · [Graph Engineering](/lab
 **Source boundary:** Mapping scale, duration and vendor workflow are reported by the presenters. The SAP migration case is a practice example, not a certification of process parity.
 
 *Agent-reviewed educational interpretation; SAP cases are for practice. Speaker reports are not independent findings.*
+
+## Update log
+
+<ul class="ai-lesson-log" role="list" aria-labelledby="update-log">
+  <li><time datetime="2026-12-17">2026-12-17</time> <span>Added a leading-zero invoice example to show why matching totals is not enough.</span></li>
+</ul>

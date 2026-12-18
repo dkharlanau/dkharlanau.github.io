@@ -31997,18 +31997,22 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 8133,
-        "heading_count": 7,
+        "body_characters": 13618,
+        "heading_count": 11,
         "headings": [
-          "One request, three different jobs",
+          "Start here: follow one request from question to answer {#one-request-three-different-jobs}",
+          "When do you need a workflow, an agent or retrieval?",
+          "Where an MCP server fits",
+          "After listening: the terms at a glance",
           "Models and inference",
           "Instructions and evidence",
           "Agents and tools",
           "Testing the answer",
           "Running the system",
-          "Try to explain it without the guide"
+          "Try to explain it without the guide",
+          "Update log"
         ],
-        "internal_link_count": 12,
+        "internal_link_count": 13,
         "decision": "ready",
         "reason": "Markdown has the minimum title, description, permalink, heading, and substantive-content signals.",
         "indexable": true,
@@ -33679,13 +33683,15 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 6907,
-        "heading_count": 4,
+        "body_characters": 9719,
+        "heading_count": 6,
         "headings": [
           "The real failure: a precise question finds the wrong paragraph",
           "One source, not two conflicting manuals",
           "Five changes to make in an existing knowledge site",
-          "A 45-minute experiment on DK Harlanau Labs"
+          "Try it in five minutes: move the exception beside the rule",
+          "A 45-minute experiment on DK Harlanau Labs",
+          "Update log"
         ],
         "internal_link_count": 2,
         "decision": "ready",
@@ -34308,14 +34314,15 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 6639,
-        "heading_count": 5,
+        "body_characters": 6773,
+        "heading_count": 6,
         "headings": [
           "Distinguish three data operations",
           "The evidence package for one cell",
           "The value changed while the spreadsheet was open",
           "Which changes are safe to automate?",
-          "Build a practical review workbook"
+          "Build a practical review workbook",
+          "Update log"
         ],
         "internal_link_count": 2,
         "decision": "ready",
@@ -34403,14 +34410,15 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 6923,
-        "heading_count": 5,
+        "body_characters": 7032,
+        "heading_count": 6,
         "headings": [
           "Translation is not modernization",
           "Apply the method to an SAP migration",
           "Parity testing: compare the business effects",
           "A useful graph contract",
-          "60-minute practical exercise"
+          "60-minute practical exercise",
+          "Update log"
         ],
         "internal_link_count": 2,
         "decision": "ready",
@@ -34449,14 +34457,15 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 6340,
-        "heading_count": 5,
+        "body_characters": 6464,
+        "heading_count": 6,
         "headings": [
           "Draw the three boundaries before installing an AI reviewer",
           "SAP-style case: master-data upload template change",
           "A compact PR risk record",
           "Two metrics, not one success percentage",
-          "A 60-minute lab for data architecture"
+          "A 60-minute lab for data architecture",
+          "Update log"
         ],
         "internal_link_count": 1,
         "decision": "ready",
@@ -34498,7 +34507,7 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 16208,
+        "body_characters": 16438,
         "heading_count": 10,
         "headings": [
           "Module ·",
@@ -34512,7 +34521,7 @@
           "More practice",
           "Editorial and source checks"
         ],
-        "internal_link_count": 40,
+        "internal_link_count": 41,
         "decision": "ready",
         "reason": "Markdown has the minimum title, description, permalink, heading, and substantive-content signals.",
         "indexable": true,
@@ -34695,13 +34704,14 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 7088,
-        "heading_count": 4,
+        "body_characters": 7232,
+        "heading_count": 5,
         "headings": [
           "A retrieval pipeline loses information at each boundary",
           "Route each question to the right evidence access",
           "The SAP master-data example",
-          "An experiment worth running"
+          "An experiment worth running",
+          "Update log"
         ],
         "internal_link_count": 3,
         "decision": "ready",

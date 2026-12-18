@@ -130,3 +130,9 @@ Related: [Data and RAG](/labs/ai-ready/data-rag/) · [Retrieval Benchmark](/labs
 **Source boundary:** The headline improvement and retrieval architecture are speaker claims; all SAP examples and test targets are illustrative.
 
 *Agent-reviewed educational interpretation; SAP cases are for practice. Speaker reports are not independent findings.*
+
+## Update log
+
+<ul class="ai-lesson-log" role="list" aria-labelledby="update-log">
+  <li><time datetime="2026-12-17">2026-12-17</time> <span>Added two contract versions to help separate missing evidence from a model reading the right evidence incorrectly.</span></li>
+</ul>
