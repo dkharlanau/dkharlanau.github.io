@@ -45,17 +45,29 @@ semantic_links:
 ---
 # Stop Exposing Every API Method as an Agent Tool
 
-**Give the agent a tool for the job the user needs done.** Keep the steps that must happen in a fixed order inside the tool, where you can test them together.
+**Give the agent a tool that answers a business question, not a tour of your APIs.** When the same checks are needed every time, put those checks in one tool. Save flexible investigation for the cases where the next step genuinely depends on what you find.
 
-Here’s a question that sounds easy: did a customer’s new address reach the warehouse? The message monitor says the update was accepted. The warehouse still shows the old street. Both screens may be right. The monitor is talking about the message. The warehouse is showing the record people will actually use.
+## The address that reached the monitor, not the warehouse
 
-I could let the agent search through every customer operation and work out which ones to call. But if we always need the same three things, I’d put them in one read-only check: the source address, the message record, and the destination address. The check should show when each was read. If it cannot read the warehouse record, it should say that the destination is unverified. I wouldn’t give this tool the ability to resend the message or change the address. The user asked what happened, and that’s the scope I’d build for.
+A customer corrects their delivery address from number forty-two to number twenty-four. Their online account shows the new number. The integration monitor shows that it accepted the update. But the warehouse record still shows forty-two. Support asks a reasonable question: did the change reach the warehouse?
 
-Now suppose people also bring two large files and ask which rows disagree. The best next step might depend on what the files contain. An agent running a small program in an isolated workspace can help with that kind of work. It still needs a narrow set of approved actions. For a single known lookup, all of that machinery buys very little.
+If I give the model a list of raw customer and delivery endpoints, it may find the accepted message and finish there. That is an understandable move if the tools don't explain what acceptance means. What we actually need is evidence about three things: what the source currently says, what the message monitor knows and what the warehouse can confirm. A message can be accepted without its contents being applied to the record someone will use.
 
-Ask yourself what must always be true of a useful answer to the user's question. Put those checks in the tool. Let the agent choose how to investigate only where the work really changes from one case to the next.
+I'd build a read-only address check. It takes a customer or delivery reference and looks up those three observations. The service verifies that all three refer to the same delivery, not just to someone with the same name. It returns what each source says and when it was read. If the message was accepted and the warehouse still shows forty-two, the answer should say so plainly. If the warehouse lookup timed out, the result is different: we couldn't verify the destination. An empty field is not a sensible way to represent both cases.
 
-If this check must work with several agent clients, I'd consider the Model Context Protocol as a way to publish the same tool interface. For one application, a normal function or a small web service may be enough. In either case, define which user the service is acting for and what counts as a usable answer. The protocol doesn't settle those questions for you.
+## Write the contract before publishing the tool
+
+Start with a normal function or a small web service. Give it typed inputs and results that distinguish a match, a mismatch and a result you couldn't verify. Record the source references and timestamps as part of the response. Then build three fixtures: the warehouse has the new address, the warehouse still has the old one, and the warehouse is unavailable. Add a fourth where the message belongs to another delivery. You can test the service without a model and check that it never reports success just because it found a message.
+
+The tool runs under the permissions allowed for the person making the request. That decision belongs in the service, not in the model's prompt. The service should not return records the person cannot access, and I wouldn't add a resend or edit option to this tool. Support asked what happened. If an authorized person later needs to correct the address, that is a separate operation with its own rules.
+
+If several agent clients need the same check, the Model Context Protocol, or MCP, can give them a common way to discover and call it. I'd expose the existing function through an MCP server rather than rewrite the checks there. The server can describe the input and what the result means. It does not turn an incomplete result into proof or grant a user access just because a client can see the tool name.
+
+## Know when a fixed tool is too narrow
+
+Now the same team brings two large exports. They don't know which columns match, and the useful comparisons might depend on what each file contains. This is where an agent could write a small program to inspect and compare the approved files. Run that code in a workspace with only the necessary files, restricted network access and a time limit. Have it save a compact result with enough examples for a person to verify. It doesn't need a credential that can update a warehouse record.
+
+I would not build that workspace to answer one fixed address question. Equally, I wouldn't publish thirty separate file operations and force the model to make every comparison through them. Match the tool to the shape of the work. **If the checks stay the same, build them into the tool. If the investigation changes, give it a controlled place to run.** In both cases, start by defining the evidence the user needs.
 
 ---
 
@@ -136,5 +148,6 @@ Related: [Tools and MCP](/labs/ai-ready/tools-mcp/) · [Agent with Approval](/la
 ## Update log
 
 <ul class="ai-lesson-log" role="list" aria-labelledby="update-log">
+  <li><time datetime="2026-12-18">2026-12-18</time><span>Expanded the spoken lesson with an address verification tool, four test cases and a comparison with isolated code.</span></li>
   <li><time datetime="2026-12-18">2026-12-18</time><span>Explained when a normal tool interface is enough and when MCP can help. Added an English speaking exercise with a new decision to explain and a self-check.</span></li>
 </ul>
