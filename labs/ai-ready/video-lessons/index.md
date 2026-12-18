@@ -95,9 +95,11 @@ I update the course as the field changes. I select recent engineering talks, doc
   </ol>
   <p id="{{ module.anchor }}-checkpoint"><strong>Checkpoint:</strong> {{ module.checkpoint | escape }}</p>
   {% if module.id == 1 %}
+  <p><strong>Build lesson:</strong> <a href="/labs/ai-ready/engineering/prompt-context/#prompt-engineering">Prompt Engineering</a>. Write a brief that tells an agent what to do, when to stop, and how to check its work.</p>
   <p><strong>Build lesson:</strong> <a href="/labs/ai-ready/engineering/structured-output/">A Valid AI Response Can Still Be Wrong</a>. Validate the format, then check that the response belongs to the confirmed request.</p>
   <p><strong>Build lesson:</strong> <a href="/labs/ai-ready/engineering/keep-the-tool-contract-stable/">Keep the Meaning When a Tool Changes</a>. Test a change from minutes to seconds with old and new callers before switching the provider.</p>
   {% elsif module.id == 2 %}
+  <p><strong>Build lesson:</strong> <a href="/labs/ai-ready/engineering/prompt-context/#context-engineering">Context Engineering</a>. Decide which records the model may see and which one actually answers the question. Then apply that test to the relationships in <a href="/labs/ai-ready/video-lessons/graph-engineering-execution-context/">Lesson 10: Graph Engineering</a>.</p>
   <p><strong>Workshop:</strong> <a href="/labs/ai-ready/engineering/when-the-record-is-not-enough/">When the Record Is Not Enough</a>. Write the rule for when a record can support an answer, then replay a good record and two misleading ones.</p>
   <p><strong>Build lesson:</strong> <a href="/labs/ai-ready/engineering/what-does-the-system-mean-by-ready/">What Does the System Mean by Ready?</a> Separate reservation, release policy and permission, then test what changes when you add a credit hold.</p>
   {% elsif module.id == 3 %}
@@ -168,9 +170,8 @@ Find the stale and denied cases in the output. For each, say which fact is known
 
 The receipt records the observed steps separately from the answer key, and fingerprints the cases, key and decision code. If any expected check disagrees with the observed run, the script exits with a hold. A passing receipt only describes these local cases; it does not authorize a real order release. To take the idea further, name the production evidence you would need and one failure that would make you stop the pilot.
 
-## Two guides to keep nearby
+## How to develop the next change
 
-- [Prompt engineering with GPT-6.3 Astra](/labs/ai-ready/engineering/prompt-context/#gpt-63-astra-one-task-one-checked-result): write a clear brief and choose how to verify the result.
 - [What Should Drive the Next Change?](/labs/ai-ready/engineering/what-should-drive-the-next-change/): choose a development method based on what you still need to find out. The text is written to read aloud.
 
 ## Practical lab: run the practice evaluator

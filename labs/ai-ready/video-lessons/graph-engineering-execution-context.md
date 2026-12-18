@@ -8,11 +8,11 @@ status: reviewed
 verified: true
 robots: index,follow
 sitemap: true
-last_reviewed: 2026-12-17
+last_reviewed: 2026-12-18
 evidence_review_mode: selective_or_heuristic
-review_method: "Agent editorial review of the official AI Engineer transcript and timestamped demo notes, with a local routing lab. No live SAP test or independent reproduction of the vendor demo."
+review_method: "Editorial read-aloud and four existing local routing tests. No live SAP test or independent reproduction of the vendor demo."
 search_intent: "execution context and procedural graphs for SAP diagnostic agents"
-last_modified_at: 2026-12-17
+last_modified_at: 2026-12-18
 hide_global_cta: true
 tags: [ai, video-learning, architecture, sap, evaluation]
 career_impact: mapped
@@ -45,13 +45,17 @@ semantic_links:
 ---
 # Three Graphs Behind a Dependable Agent
 
-**Decide what each line means before asking a graph to guide an agent.** A line that connects two records tells you where to look. It does not, by itself, tell you what the system is allowed to do.
+[AI Engineering course](/labs/ai-ready/video-lessons/) · Module 2, Lesson 10: Graph Engineering
 
-A customer reports that a parcel never arrived. The dispatch record points to a loading scan. That gives the support team a place to investigate. It doesn't prove the parcel reached the customer, and it doesn't give anyone the right to issue a refund.
+**Give each connection one job. A link that helps you find evidence is not a rule that lets you act.**
 
-Now follow that case through three kinds of work. First, support needs to find the records that belong together: the parcel number, the scan and any delivery confirmation. Next, the team needs a procedure for comparing those records. It might say to check that the scan belongs to this parcel and that it was taken at the right stage. Finally, there is the workflow: who runs the check, what happens when a record is missing and when the case may go to a supervisor. The same drawing could have arrows for all three jobs. If we treat all the arrows alike, we might mistake a useful lead for a decision.
+A customer says a delivery never arrived. The order points to a parcel, and the parcel points to a loading scan. Those links help support find a record worth checking. They don't show that the driver handed over the parcel. To prove that, the team needs a matching delivery confirmation.
 
-I would start with a short rule for each state and test two cases: one with a matching delivery confirmation and one with only a loading scan. The second case should stay open for investigation. A graph can help later if the team regularly has to follow several records across different systems. The test I would keep is this: joining two records should make an investigation easier without quietly giving the agent permission to close it.
+I'd draw three things, but I wouldn't use the same kind of arrow. The first drawing connects the order, parcel, and records. That's the context graph: what belongs together? The second sets out the checks, like comparing the parcel number on both records. That's the procedure: what should you check? The third shows where the case can go next. That is the execution graph: who can take the next step, and under which condition?
+
+For example, if the order always leads directly to one delivery record, a database join may be enough. A graph becomes worth comparing when the route to the evidence varies: an order was split between two parcels, one parcel was reissued, or several systems refer to it by different IDs. The useful test is whether following those links finds the evidence without skipping the confirmation check. If a link is missing, the agent should say what it couldn't establish.
+
+The line I'd remember is this: **follow relationships to find evidence; follow the workflow to decide what may happen next.**
 
 ---
 

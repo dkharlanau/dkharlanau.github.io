@@ -9616,14 +9616,14 @@
     },
     {
       "url": "https://dkharlanau.github.io/labs/ai-ready/engineering/prompt-context/",
-      "title": "AI Ready — Prompt and Context",
+      "title": "Prompt and Context | AI Engineering",
       "description": "A practical guide to instructions, examples, context selection, evidence packing, prompt boundaries, and prompt evaluation.",
       "type": "labs",
       "section": "ai-ready",
       "status": "reviewed",
       "verified": true,
-      "last_reviewed": "2026-12-12",
-      "last_modified_at": "2026-12-17",
+      "last_reviewed": "2026-12-18",
+      "last_modified_at": "2026-12-18",
       "author": "Dzmitryi Kharlanau",
       "tags": [
         "ai",
@@ -10115,8 +10115,8 @@
       "section": "ai-ready",
       "status": "reviewed",
       "verified": true,
-      "last_reviewed": "2026-12-17",
-      "last_modified_at": "2026-12-17",
+      "last_reviewed": "2026-12-18",
+      "last_modified_at": "2026-12-18",
       "author": "Dzmitryi Kharlanau",
       "tags": [
         "ai",
