@@ -33,6 +33,8 @@ last_modified_at: 2026-12-17
       "hasPart": [{"@id": "{{ '/cv/' | absolute_url }}#expertise"}]
     },
     {% include seo/professional-evidence.html %},
+    {% include seo/publication-register.html %},
+    {% include seo/published-works.html %},
     {
       "@type": "Organization",
       "@id": "{{ site.data.identity.role.organization_url }}#organization",
@@ -78,6 +80,7 @@ last_modified_at: 2026-12-17
       "url": {{ site.data.identity.canonical_url | jsonify }},
       "name": {{ profile_page.seo_title | default: profile_page.title | jsonify }},
       "description": {{ profile_page.description | jsonify }},
+      "relatedLink": [{{ '/publications/' | absolute_url | jsonify }}, {{ '/cv/#expertise' | absolute_url | jsonify }}],
       "mainEntity": {
         "@id": {{ site.data.identity.entity_id | jsonify }}
       },

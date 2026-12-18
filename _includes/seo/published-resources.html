@@ -1,0 +1,54 @@
+{% assign works = site.data.publications %}
+{% assign author_ref = site.data.identity.entity_id %}
+{% assign collection_page = '/publications/#webpage' | absolute_url %}
+[
+    {% assign groups = 'courses,programs' | split: ',' %}
+    {% for group in groups %}
+    {
+      "@type": "WebPageElement",
+      "@id": {{ '/publications/#' | append: group | absolute_url | jsonify }},
+      "name": {% if group == 'courses' %}"Courses"{% else %}"Practice programs and guides"{% endif %},
+      "isPartOf": {"@id": {{ collection_page | jsonify }}},
+      "hasPart": [
+        {% for work in works[group] %}
+        {% assign route = work.path | default: site.data.study_courses[work.syllabus].path %}
+        {% assign topic = site.data.knowledge_entities.entities[work.topic] %}
+        {
+          {% if group == 'courses' %}
+          "@type": "Course",
+          "@id": {{ route | absolute_url | append: '#course' | jsonify }},
+          "provider": {"@id": {{ author_ref | jsonify }}},
+          {% else %}
+          "@type": "LearningResource",
+          "@id": {{ route | absolute_url | append: '#article' | jsonify }},
+          {% endif %}
+          "url": {{ route | absolute_url | jsonify }},
+          "name": {{ work.name | jsonify }},
+          "description": {{ work.description | jsonify }},
+          "author": {"@id": {{ author_ref | jsonify }}},
+          "about": {"@id": {{ topic.id | absolute_url | jsonify }}, "name": {{ topic.name | jsonify }}}
+        }{% unless forloop.last %},{% endunless %}
+        {% endfor %}
+      ]
+    },
+    {% endfor %}
+    {
+      "@type": "WebPageElement",
+      "@id": {{ '/publications/#software' | absolute_url | jsonify }},
+      "name": "Tools and source code",
+      "isPartOf": {"@id": {{ collection_page | jsonify }}},
+      "hasPart": [
+        {% for tool in site.data.enterprise_engineering_toolkit.tools %}
+        {
+          "@type": "SoftwareSourceCode",
+          "@id": {{ tool.source_url | append: '#source' | jsonify }},
+          "name": {{ tool.name | jsonify }},
+          "url": {{ tool.source_url | jsonify }},
+          "codeRepository": {{ 'https://github.com/' | append: tool.repo | jsonify }},
+          "subjectOf": {"@id": {{ '/lab/#' | append: tool.id | absolute_url | jsonify }}, "url": {{ '/lab/#' | append: tool.id | absolute_url | jsonify }}},
+          "author": {"@id": {{ author_ref | jsonify }}}
+        }{% unless forloop.last %},{% endunless %}
+        {% endfor %}
+      ]
+    }
+  ]

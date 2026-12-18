@@ -1,49 +1,85 @@
 ---
 layout: default
 title: "Publications | Dzmitryi Kharlanau"
-description: "Public articles, SAP technical notes, architecture writing, and machine-readable knowledge surfaces by Dzmitryi Kharlanau."
+description: "Courses, SAP articles, engineering tools and practice programs by Dzmitryi Kharlanau, with direct links to each work and its source."
 permalink: /publications/
 sitemap: true
-last_modified_at: 2026-11-17
-schema_updated_at: 2026-12-04
+last_modified_at: 2026-12-17
+schema_updated_at: 2026-12-17
 ---
 
 {% assign publications = site.data.publications.items %}
-{% assign sap_count = publications | where: "category", "SAP technical notes" | size %}
-{% assign knowledge_count = publications | where: "category", "Datasets and knowledge surfaces" | size %}
-{% assign architecture_count = publications | where: "category", "Architecture and product thinking" | size %}
 {% assign grouped = publications | group_by: "category" %}
-{% assign publishers = publications | group_by: "publisher" %}
+{% assign catalog = site.data.publications %}
+{% assign projects = site.data.enterprise_engineering_toolkit.tools %}
 
 <main class="evidence-canvas publications-page" data-evidence-canvas>
   <section class="evidence-canvas__hero section" aria-labelledby="publication-title">
     <div>
-      <p class="evidence-canvas__eyebrow">Public record / writing</p>
-      <h1 id="publication-title">Technical writing that can be checked.</h1>
-      <p>Public SAP notes, architecture writing, and machine-readable knowledge surfaces. Each item retains its source and date where available.</p>
-      <div class="evidence-canvas__actions">
-        <a href="#publication-register">Browse the register <span class="material-symbols-outlined" aria-hidden="true">arrow_downward</span></a>
-        <a href="/ai/publications/">Open the Markdown dataset <span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span></a>
-      </div>
+      <p class="evidence-canvas__eyebrow"><a href="/about/" rel="author">Dzmitryi Kharlanau</a></p>
+      <h1 id="publication-title">Published work</h1>
+      <p>I write about the decisions behind SAP processes and AI systems. Start with a course, work through a case or run an example with sample data.</p>
+      <nav class="evidence-canvas__actions" aria-label="Published work">
+        <a href="#courses">Courses</a>
+        <a href="#programs">Practice programs</a>
+        <a href="#software">Tools</a>
+        <a href="#publication-register">Articles and datasets</a>
+      </nav>
     </div>
     <dl class="evidence-ledger" aria-label="Publication summary">
-      <div><dt>Records</dt><dd>{{ publications | size }}</dd></div>
-      <div><dt>Publishers</dt><dd>{{ publishers | size }}</dd></div>
-      <div><dt>SAP notes</dt><dd>{{ sap_count }}</dd></div>
-      <div><dt>Knowledge assets</dt><dd>{{ knowledge_count }}</dd></div>
+      <div><dt>Courses</dt><dd>{{ catalog.courses | size }}</dd></div>
+      <div><dt>Practice programs and guides</dt><dd>{{ catalog.programs | size }}</dd></div>
+      <div><dt>Tools</dt><dd>{{ projects | size }}</dd></div>
+      <div><dt>Articles and datasets</dt><dd>{{ publications | size }}</dd></div>
     </dl>
   </section>
 
-  <section class="evidence-canvas__section section" aria-labelledby="publication-scope-title">
+  <section class="evidence-canvas__section section" id="courses" aria-labelledby="course-heading">
     <header class="evidence-canvas__heading">
-      <p class="evidence-canvas__eyebrow">What the record covers</p>
-      <h2 id="publication-scope-title">Writing follows the work.</h2>
+      <p class="evidence-canvas__eyebrow">Independent study</p>
+      <h2 id="course-heading">Courses</h2>
     </header>
-    <div class="evidence-signals">
-      <article><span>01</span><div><h3>SAP technical work</h3><p>Configuration, debugging, extension, and process-support notes.</p></div></article>
-      <article><span>02</span><div><h3>Architecture and delivery</h3><p>Event-driven systems, bounded contexts, and implementation choices.</p></div></article>
-      <article><span>03</span><div><h3>Public knowledge assets</h3><p>Structured material for readers, search, and AI retrieval.</p></div></article>
-    </div>
+    <ul>
+      {% for work in catalog.courses %}
+      {% assign route = work.path | default: site.data.study_courses[work.syllabus].path %}
+      <li><a href="{{ route | relative_url }}">{{ work.name | escape }}</a> — {{ work.description | escape }}</li>
+      {% endfor %}
+    </ul>
+  </section>
+
+  <section class="evidence-canvas__section section" id="programs" aria-labelledby="program-heading">
+    <header class="evidence-canvas__heading">
+      <p class="evidence-canvas__eyebrow">SAP, architecture and AI</p>
+      <h2 id="program-heading">Practice programs and guides</h2>
+    </header>
+    <ul>
+      {% for work in catalog.programs %}
+      <li><a href="{{ work.path | relative_url }}">{{ work.name | escape }}</a> — {{ work.description | escape }}</li>
+      {% endfor %}
+    </ul>
+    <details>
+      <summary>Practice material in development</summary>
+      <p>I also publish draft exercises for feedback. These use synthetic cases and are still under review.</p>
+      <ul>
+        {% for pack in site.data.learning_packs.packs %}{% if pack.status == "draft" %}
+        <li><a href="{{ pack.href | relative_url }}">{{ pack.title | escape }}</a> — pilot with {{ pack.case_count }} cases.</li>
+        {% endif %}{% endfor %}
+        <li><a href="/labs/assessment/">SAP Lead Assessment</a> — draft practice questions.</li>
+      </ul>
+    </details>
+  </section>
+
+  <section class="evidence-canvas__section section" id="software" aria-labelledby="software-heading">
+    <header class="evidence-canvas__heading">
+      <p class="evidence-canvas__eyebrow">Enterprise Engineering Toolkit</p>
+      <h2 id="software-heading">Tools and source code</h2>
+    </header>
+    <p>Each tool opens at its example in the <a href="/lab/">engineering lab</a>. Use the source links to inspect the code and sample inputs.</p>
+    <ul>
+      {% for tool in projects %}
+      <li><a href="/lab/#{{ tool.id }}">{{ tool.name | escape }}</a> · <a href="{{ tool.source_url | escape }}" aria-label="Source code for {{ tool.name | escape }}">Source code</a></li>
+      {% endfor %}
+    </ul>
   </section>
 
   <section class="evidence-canvas__section section" aria-labelledby="selected-site-writing">
@@ -58,8 +94,8 @@ schema_updated_at: 2026-12-04
 
   <section class="evidence-canvas__section section" id="publication-register" aria-labelledby="publication-register-title">
     <header class="evidence-canvas__heading evidence-canvas__heading--split">
-      <div><p class="evidence-canvas__eyebrow">Source register</p><h2 id="publication-register-title">Publication records</h2></div>
-      <p>{{ site.data.publications.privacy_note }}</p>
+      <div><p class="evidence-canvas__eyebrow">Source register</p><h2 id="publication-register-title">Articles and datasets</h2></div>
+      <p>{{ catalog.privacy_note }} <a href="/ai/publications/">View the complete list</a>.</p>
     </header>
     <div class="evidence-filter" role="toolbar" aria-label="Filter publication records">
       <button type="button" data-evidence-filter="all" aria-pressed="true">All <span>{{ publications | size }}</span></button>
@@ -69,10 +105,10 @@ schema_updated_at: 2026-12-04
     <ol class="evidence-register">
       {% for item in publications %}
       <li data-evidence-record data-evidence-category="{{ item.category | escape }}">
-        <time datetime="{{ item.published | default: '' }}">{{ item.published | default: "No date" }}</time>
+        {% if item.published %}<time datetime="{{ item.published }}">{{ item.published }}</time>{% else %}<span>Undated</span>{% endif %}
         <div><p>{{ item.publisher }}</p><h3>{{ item.name }}</h3>{% if item.description %}<small>{{ item.description }}</small>{% endif %}</div>
         <span>{{ item.category }}</span>
-        <a href="{{ item.url }}" target="_blank" rel="noopener noreferrer">Open <span class="material-symbols-outlined" aria-hidden="true">north_east</span></a>
+        <a href="{{ item.url | escape }}" aria-label="Open {{ item.name | escape }}" target="_blank" rel="noopener noreferrer">Open <span class="material-symbols-outlined" aria-hidden="true">north_east</span></a>
       </li>
       {% endfor %}
     </ol>

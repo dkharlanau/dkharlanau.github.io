@@ -23,6 +23,21 @@
         {"@id": {{ subject.id | absolute_url | jsonify }}, "name": {{ subject.name | jsonify }}}{% unless forloop.last %},{% endunless %}
         {% endfor %}
       ],
+      {% assign related_works = site.data.publications.courses | concat: site.data.publications.programs | concat: site.data.publications.items | where: 'cv_area', area.id %}
+      {% if related_works.size > 0 %}
+      "hasPart": [{
+        "@type": "WebPageElement",
+        "@id": {{ cv_url | append: '#' | append: area.id | append: '-reading' | jsonify }},
+        "name": "More of my work in this area",
+        "citation": [
+          {% for work in related_works %}
+          {% assign route = work.url | default: work.path | default: site.data.study_courses[work.syllabus].path %}
+          {% if work.url %}{% assign fragment = '#work' %}{% elsif work.syllabus %}{% assign fragment = '#course' %}{% else %}{% assign fragment = '#article' %}{% endif %}
+          {"@id": {{ route | absolute_url | append: fragment | jsonify }}, "url": {{ route | absolute_url | jsonify }}, "name": {{ work.name | jsonify }}, "author": {"@id": {{ site.data.identity.entity_id | jsonify }}}}{% unless forloop.last %},{% endunless %}
+          {% endfor %}
+        ]
+      }],
+      {% endif %}
       "citation": [
         {% for entry in area.articles %}
         {% assign key = entry[0] %}
