@@ -59,10 +59,12 @@ The question I'd keep is simple: **Was the answer wrong then, or did something c
 
 ## After listening: route the edit before you score it
 
+**Problem.** The edit log shows what changed, but it does not say whether the original draft was wrong. Your goal is to decide what should go into the evaluation set, not to count every change as a failure.
+
 Download [the Python exercise](/assets/examples/ai-review-edits/review_edits.py). Use Python 3.10 or newer with no extra packages and run `python3 review_edits.py`. The records carry a review reason and whether a reviewer checked the supporting evidence. For the same three-to-five-day edit, predict the next action for each of the three cases above. Also check what happens when the supporting record is missing. The expected outcome is a request for review, not an automatic pass or fail.
 
-Then replace the routing function with a rule that sends every changed answer to the evaluation set. Run the checks again. The policy update will now be counted as a model error even though the earlier answer was correct at the time. In a real system, retain a restricted reference to the original evidence rather than copying customer data into an evaluation log. A reason supplied by a reviewer is still a claim to verify.
+Then replace the routing function with a rule that sends every changed answer to the evaluation set. Run the checks again. The policy update will now be counted as a model error even though the earlier answer was correct at the time.
 
-The exercise shows how to sort already-reviewed cases. It does not infer why someone made an edit or validate the original source. The [NIST AI Risk Management Framework Playbook](https://airc.nist.gov/airmf-resources/playbook/measure/) describes how to collect feedback in context and assess it alongside internal measures. The routing rules here are specific to this exercise.
+**Constraints.** Only use an edit as an evaluation candidate when you can check the evidence available at draft time. If that evidence cannot be recovered, keep the case unresolved rather than making up a label. In a real system, store a restricted evidence reference instead of copying customer data into the evaluation log. The exercise routes already-reviewed cases; it does not infer reasons or verify sources. The [NIST AI Risk Management Framework Playbook](https://airc.nist.gov/airmf-resources/playbook/measure/) describes how to collect feedback in context and assess it alongside internal measures. The routing rules here are specific to this exercise.
 
 **Next:** [Return to Module 3](/labs/ai-ready/video-lessons/#3-measure-and-improve-the-whole-agent).
