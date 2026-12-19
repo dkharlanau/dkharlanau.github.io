@@ -12,7 +12,7 @@ last_reviewed: 2026-12-12
 evidence_review_mode: selective_or_heuristic
 review_method: "Agent page-level editorial review: Review decision provenance, rejected alternatives and ownership; product workflow remains speaker-attributed. Original recordings were not independently rechecked; no live SAP or vendor experiment claimed."
 search_intent: "preserve product intent and architecture decision history in AI coding"
-last_modified_at: 2026-12-17
+last_modified_at: 2026-12-19
 hide_global_cta: true
 tags: [ai, video-learning, architecture, sap, evaluation]
 career_impact: mapped
@@ -55,17 +55,23 @@ The important question is whether we are removing forty clicks or removing forty
 
 I would also ask what “reviewed” means. Opening a row is not necessarily a review. Use the approved record of a completed check, and attach it to the version of the order that was checked if later edits can change the result. Otherwise an order can be marked ready using a review of an address that no longer exists. That is easy to miss in a demo because the test orders never change between review and confirmation.
 
+There is a second side to this. Suppose the agent takes the safest route it can think of and disables the button whenever a selection includes an unchecked order. Nobody gets confirmed by mistake. But a reviewer now has to find the unchecked row and build the selection again. That is not the workflow we meant to improve. A good example must show what the system allows as well as what it blocks. Here, the checked order moves forward and the unchecked one stays put. Neither “confirm everything” nor “confirm nothing” meets that promise.
+
 ## Give the agent the decision and its limits
 
 I would put four things in the work item: the user need, the existing rule, the approved scope of the change, and a case that must not pass. A short decision record with its owner and a link to the older issue is enough. Do not hand over a folder of old conversations and ask the agent to decide which decision still applies. If two records conflict, resolve the conflict with the current owner or keep it out of the change.
 
 For the first version, I'd use a mixed selection: one checked order, one unchecked order, and one that changed after it was checked. Under a policy that ties the check to an order version, only the first should be eligible. Tell the operator what was skipped and why. Put that eligibility check in the service that changes the status, not only in the screen that shows the selection. Two reviewers can change the same order between the moment the screen loads and the moment somebody presses the button.
 
+Before the first edit, I'd ask the coding agent to repeat the change back in its own words. “I'll add one batch action. The service will still check every selected order. I won't change who can approve an order or what counts as a review.” That is a useful reply because a reviewer can correct it in thirty seconds. A promise to “respect existing behaviour” is harder to check. The model helps read the issue, find the relevant code and propose a patch. It is the process owner who settles the rule and the service code that enforces it.
+
 Start with the work tracker, a decision note in the repo, and ordinary tests. Check the rule close to the status change with a service test. Use a screen test to check whether the operator can see what happened to each row. Nothing in this requires a particular agent or a large context store. What matters is that the team can find the same decision next time and that a failing test points to a rule someone understands.
 
 ## Check the decision as well as the diff
 
 I would review the change against two questions. Did it save repetitive work for the reviewer? Did it preserve the review the business still requires? The test that changes forty statuses cannot answer the second question. The mixed selection can. If the team later decides to exempt some orders, keep the old record as history and link the new decision to it. Update the tests so a later reviewer can see exactly what was relaxed and what remains protected.
+
+One last detail: if you check the order and write the new status in separate steps, the order can change in between. In the real service, make the update conditional on the version you checked, or do the read and write within a transaction that prevents a conflicting edit. Treat a failed conditional update as a reason to check the order again, not a reason to confirm it anyway. The practice below models the business rule at a single point in time. It does not prove that a database handles concurrent updates correctly.
 
 The short version is **read the rule, find its reason, test the boundary**. It is worth giving that to the agent before the first patch. It is even more useful when someone asks you to approve the last one.
 
@@ -131,9 +137,86 @@ This record is synthetic. A useful decision history holds only **current** desig
 
 ## A 40-minute practice loop
 
-Choose one real **public** PR in a project you own. Compare its description with the original issue, previous related PRs and any documented decision. Add a five-line "why this is the right change" section—not a generic AI summary.
+Start with ten minutes of Python. Compare two changes that look identical on an all-reviewed batch but act differently when the selected orders are mixed. The expected outcomes come from the business rule, not from either implementation.
 
-Then give a coding agent the same task with and without the decision history. Evaluate which version respects the product boundary and which introduces unnecessary functionality. The agent's final answer is not sufficient; inspect the diff and tests.
+**Work item:** Confirm the selected orders that have a review for their current version. Leave unchecked or changed orders in the queue and return a reason for each. An order already confirmed must not be counted as newly confirmed. Keep the existing rule on who may confirm; the exercise assumes the caller is already authorized and shows no database or real order writes.
+
+Save this as `confirm_reviewed.py` and run `python3 confirm_reviewed.py`. Each returned value describes what would happen to that row.
+
+~~~python
+from dataclasses import dataclass
+
+
+@dataclass(frozen=True)
+class Order:
+    version: int
+    reviewed_version: int | None
+    already_confirmed: bool = False
+
+
+def decision(order):
+    if order.already_confirmed:
+        return "already confirmed"
+    if order.reviewed_version is None:
+        return "needs review"
+    if order.reviewed_version != order.version:
+        return "changed after review"
+    return "confirm"
+
+
+def confirm_reviewed(orders):
+    return {ref: decision(order) for ref, order in orders.items()}
+
+
+def confirm_all(orders):
+    return {ref: "confirm" for ref in orders}
+
+
+def require_every_order_to_be_ready(orders):
+    outcomes = confirm_reviewed(orders)
+    if any(value != "confirm" for value in outcomes.values()):
+        return {
+            ref: "blocked by another row" if value == "confirm" else value
+            for ref, value in outcomes.items()
+        }
+    return outcomes
+
+
+ready = Order(2, 2)
+unchecked = Order(2, None)
+edited = Order(3, 2)
+finished = Order(2, 2, already_confirmed=True)
+
+cases = [
+    ({"A": ready, "B": ready}, {"A": "confirm", "B": "confirm"}),
+    (
+        {"A": ready, "B": unchecked, "C": edited, "D": finished},
+        {"A": "confirm", "B": "needs review",
+         "C": "changed after review", "D": "already confirmed"},
+    ),
+    ({"A": unchecked}, {"A": "needs review"}),
+    ({"A": edited}, {"A": "changed after review"}),
+    ({"A": finished}, {"A": "already confirmed"}),
+    ({}, {}),
+]
+
+for selection, expected in cases:
+    assert confirm_reviewed(selection) == expected
+
+happy_path, expected = cases[0]
+mixed, expected_mixed = cases[1]
+assert confirm_all(happy_path) == expected
+assert confirm_all(mixed) != expected_mixed
+assert require_every_order_to_be_ready(happy_path) == expected
+assert require_every_order_to_be_ready(mixed) != expected_mixed
+print("6 acceptance examples passed; both wrong designs failed the mixed case.")
+~~~
+
+Both wrong designs pass the first example. In the mixed batch, one confirms orders it should leave alone. The other blocks an order it should confirm. Try replacing the version comparison with a check that any review exists. The mixed case should fail: the test will catch the attempt to confirm the order after its address changed.
+
+For the remaining thirty minutes, choose a public pull request you own. Read the request and its linked decision before reading the implementation. Describe one action that must become easier and one action that must remain impossible. Turn those into two examples. You can write them in plain English first; [Cucumber's Gherkin reference](https://cucumber.io/docs/gherkin/reference/) shows how to express the starting state, action and visible outcome as Given, When and Then. Python assertions are enough to try this lesson. Use the format your team can review and maintain.
+
+If you later compare agent runs with and without the decision record, keep the same starting code and the same acceptance examples for both. Inspect the actual diff and run the examples independently of the agent's own tests. Keep the rejected option and its reason in the decision record. The exercise here compares three functions, not three agent runs and not the time saved by a production workflow.
 
 **Lead question:** When the best code implementation conflicts with a previously approved architecture decision, who can authorize the exception? What evidence would justify reopening that decision?
 
@@ -148,6 +231,7 @@ Related: [Evidence-backed PRs](/labs/ai-ready/video-lessons/evidence-backed-ai-p
 ## Update log
 
 <ul class="ai-lesson-log" role="list" aria-labelledby="update-log">
+  <li><time datetime="2026-12-19">2026-12-19</time><span>Compared two green but incorrect batch designs with the approved rule. Added a runnable mixed-order exercise and explained how the service checks order versions.</span></li>
   <li><time datetime="2026-12-18">2026-12-18</time><span>Expanded the spoken lesson with a bulk-confirmation decision and tests for unchecked or subsequently edited orders.</span></li>
   <li><time datetime="2026-12-18">2026-12-18</time><span>Connected the previous product decision to a regression test for the new change. Added an English speaking exercise with a new decision to explain and a self-check.</span></li>
 </ul>
