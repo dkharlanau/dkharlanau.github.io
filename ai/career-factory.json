@@ -7,11 +7,11 @@
   "summary": {
     "skills": 43,
     "tracks": 6,
-    "lab_pages": 417,
-    "mapped": 228,
+    "lab_pages": 418,
+    "mapped": 229,
     "excluded": 4,
     "needs_decision": 185,
-    "decision_coverage_percent": 55.6
+    "decision_coverage_percent": 55.7
   },
   "track_stats": {
     "sales": {
@@ -7614,6 +7614,17 @@
       "source_file": "labs/from-electronics-to-product/what-the-circuit-is-doing.md",
       "route": "/labs/from-electronics-to-product/what-the-circuit-is-doing/",
       "title": "What the Circuit Is Doing",
+      "state": "mapped",
+      "career_impact": "mapped",
+      "skills": [
+        "delivery-testing"
+      ],
+      "reason": ""
+    },
+    {
+      "source_file": "labs/from-electronics-to-product/when-a-reading-can-be-trusted.md",
+      "route": "/labs/from-electronics-to-product/when-a-reading-can-be-trusted/",
+      "title": "When a Reading Can Be Trusted",
       "state": "mapped",
       "career_impact": "mapped",
       "skills": [
