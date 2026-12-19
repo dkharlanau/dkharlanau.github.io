@@ -12,7 +12,7 @@ last_reviewed: 2026-12-12
 evidence_review_mode: selective_or_heuristic
 review_method: "Agent page-level editorial review: Review exact-SHA evidence, stale tests and deterministic migration checks; vendor tools not benchmarked. Original recordings were not independently rechecked; no live SAP or vendor experiment claimed."
 search_intent: "verify AI generated pull request claims with exact commit evidence"
-last_modified_at: 2026-12-17
+last_modified_at: 2026-12-19
 hide_global_cta: true
 tags: [ai, pull-requests, github, testing, evidence, provenance, video-learning]
 career_impact: mapped
@@ -45,29 +45,33 @@ semantic_links:
 ---
 # Your PR Says Tests Passed. Show the Evidence.
 
-**Ask for the evidence that belongs to the version you are about to approve.** A passing test is good news. Before relying on it, ask which code ran, what the test actually checked and whether a later change touched that same behavior.
+**Make each important claim in a pull request point to a result the reviewer can check.** “Tests passed” is not a claim about what the software does. It is a claim about a run. To connect the two, you need to see which revision ran and what the tests observed.
 
 ## The customer number that looked empty
 
-Picture a spreadsheet import that accepts a row without a customer number. A developer fixes the validation and adds a test with a blank cell. The test passes: the row is rejected. Later in the morning, the developer moves the code that removes spaces, pushes the new version and leaves a note saying, “Tests passed.” When you open the pull request, the note is still true of a previous run. What you don't know is whether it supports approving the current change.
+Picture a spreadsheet that a support team uses to import customer records. The first row has a blank customer number, the second contains three spaces, and the third has a valid identifier: zero, zero, four, two. In the spreadsheet, the first two cells look empty. The import program sees two different things: a missing value and a string of spaces. The third case matters too. Those leading zeros are part of the identifier. If a new cleaning step turns the number into forty-two, the import may accept the row and still get the wrong result.
 
-The detail is easy to miss. A blank cell and a cell with three spaces can look identical in a spreadsheet. To a program, one might come in as a missing value and the other as text. If the check runs before the text is cleaned, the spaces can slip through. I would ask to run three rows on the proposed revision: a blank cell, a spaces-only value and a real customer number. The first two should be rejected and the third should still import. That last row matters. A rule that rejects everything can look excellent if all the tests contain bad data.
+A coding assistant proposes a fix. It changes the validator, runs a small test, and drafts a pull request that says, “Missing customer numbers are rejected.” Later, it spots what looks like a tidy-up and moves the cleaning step below the check that rejects an empty value. It pushes that revision. The green result from the first run still exists, and the sentence in the description has not changed. If you are reviewing this pull request, what can you honestly say?
 
-If this is a file for a business-partner upload, I'd make one more distinction. A passing import test can show that a local validator rejects the bad row. It does not show that the target application accepted the output, or that the row was assigned to the correct business partner. Those are different claims, and they should not borrow the same proof.
+You can say a check passed on the first revision. You can also read the new diff and see why that result may no longer apply. When the blank check moves before the cleaning step, a blank field may still be rejected. The field with three spaces may pass the check because it is not empty yet. The test that matters is not another run with a blank cell. It is a run on the current revision that includes the case the change could break.
 
-## Make the claim easy to check
+## Read the diff before reading the summary
 
-I would start the review note with the decision, not with a list of tools. For example: “This change rejects missing customer numbers without rejecting valid ones.” Put the link to the run next to the claim. Record the Git commit the run actually tested, the fixture or test names, and the observed result. If the build system tested a temporary merge of the proposal with the target branch, identify that revision too. The point is to let the reviewer tell exactly which version and integration state produced the result.
+A pull request is a place to discuss a proposed code change. Its **head** is the newest commit on that proposal. A test runner might check that commit directly. It might instead test a temporary commit that combines the proposal with the destination branch. Both results can help. They answer different questions: does this proposal work by itself, and does it work with the version we're about to merge into? Write down what ran. If it was a combined version, record the source and target commits it combined. A green check on last week's combination need not answer today's integration question.
 
-You can begin with a short pull request template and your existing continuous integration system. Let the job record the tested commit automatically and keep the test report in the place reviewers can inspect. For a local experiment, save the command and its output, and state that the result was local. A note drafted by an AI assistant can help people find these facts. It cannot supply a missing run or turn a test command into a result.
+I would ask for three observations from the import test. Did the program reject the missing value? Did it reject the value made only of spaces? Did it preserve the valid number with its two leading zeros? The first two checks show that the bad rows stop. The third makes it harder to hide damage behind a stricter validator. If a report says only “three tests passed,” open the tests. A check with a good name can still make a weak assertion. For this example, “the row was accepted” is weaker than “the exact customer number was preserved.”
 
-I would also show one useful failure. Run the spaces-only example on the old logic if you can do so safely in a test environment. If it is accepted there and rejected on the proposed version, the reviewer can see what changed. If it already fails on the old version, the test may still be useful, but it does not reproduce the defect you said you fixed. Find the actual input or narrow the claim.
+Then look at what happens before and after the fix. If the spaces-only row was already rejected before the change, this example does not reproduce the defect. If the final revision accepts the row, the evidence contradicts the description. If the case was never run, leave it as untested. These are different findings, and the next step depends on which one you have.
 
-## Decide when old evidence is enough
+## Give the assistant a useful job
 
-It would be wasteful to rerun a long integration suite after correcting a spelling error in a comment. Look at the exact diff. If the final edit touched the order in which values are cleaned and validated, rerun the relevant cases. If it changed a shared function, find the other import routes that call it and choose tests for the affected routes. If the change is only editorial, say why the existing run is still relevant. Do not relabel that run as a fresh test of the new revision.
+The continuous integration job, or CI job, is the program that runs tests when code changes. Let it produce the run reference, the tested revision and the results. For work tested on a laptop, record the revision, command, inputs and result there; say plainly that it was a local run. The language model can read that record, explain why a test is relevant and draft a shorter description. It should not fill in a missing result. If there is no record for the spaces-only case, the helpful sentence is “not tested on this revision.”
 
-The review habit I would keep is **claim, run, revision**. First, say what you want the reviewer to believe. Then show what happened, and on which version. If one piece is missing, ask for that piece rather than a larger report. Good evidence makes a decision easier to challenge and faster to make.
+I would not build an evidence graph for one import and one reviewer. Start with a short claim and a link to the run next to it. Reuse the team's test runner. An index becomes useful when people need to follow the same requirement across several services and cannot do it from the pull request alone. Even then, a graph can connect records; it cannot make a weak test stronger.
+
+One last distinction: passing this test does not prove that a downstream application accepted the uploaded file or assigned it to the right customer. It proves only what the validator observed. If the review is about the validator, that may be enough. If the proposal changes a shared parser or an upload format, test the affected callers and the file boundary as well. A spelling correction in a comment may not justify rerunning a long suite, but say why an older result is still relevant instead of claiming a new run happened.
+
+My review cue is **claim, case, commit**. What do we say works? Which example would expose a mistake? And did that example run on the code we are reviewing?
 
 ---
 
@@ -104,7 +108,7 @@ Start with the claim that would change the reviewer's decision. Add one regressi
 
 ~~~yaml
 pull_request:
-  title: "Add synthetic BP data validation"
+  title: "Validate customer identifiers on import"
   head_sha: "<actual commit from GitHub>"
   change_scope:
     - "validator rule"
@@ -153,9 +157,52 @@ The model may summarize the test evidence and identify a gap. It should not inve
 
 ## 30-minute review exercise
 
-Take one completed PR in a sample repository. Write down five claims from its description. For each claim locate the exact proof: changed file, test name, run ID, commit SHA, timestamp and result.
+Start with the spreadsheet import in this lesson. Save the example as `pr_evidence.py` and run `python3 pr_evidence.py`. The letters stand in for three actual Git revisions. A passes; B moves the check before cleanup; C puts the steps back in order. The expected outputs are written independently of the validator. In particular, rejection is `None`, not empty text, and acceptance must preserve the exact identifier.
 
-Classify each claim **supported**, **contradicted**, **not tested**, or **unknown**. Rewrite the PR in plain English using only supported statements.
+~~~python
+CASES = {"blank": None, "spaces": "   ", "valid": "0042"}
+EXPECTED = {"blank": None, "spaces": None, "valid": "0042"}
+
+def validator(value, revision):
+    value = "" if value is None else value
+    if revision == "B":  # Later edit: the check moved before cleanup.
+        return value.strip() if value else None
+    cleaned = value.strip()
+    return cleaned or None
+
+def run(revision, names):
+    return revision, {name: validator(CASES[name], revision) for name in names}
+
+def classify(head, evidence):
+    if evidence is None:
+        return "not captured"
+    revision, observations = evidence
+    if revision != head:
+        return "stale"
+    if any(name in observations and observations[name] != want
+           for name, want in EXPECTED.items()):
+        return "contradicted"
+    if not EXPECTED.keys() <= observations.keys():
+        return "partial"
+    return "supported"
+
+all_cases = tuple(CASES)
+assert classify("A", run("A", all_cases)) == "supported"
+assert classify("B", run("A", all_cases)) == "stale"
+assert classify("B", run("B", all_cases)) == "contradicted"
+assert classify("C", run("C", ("blank",))) == "partial"
+assert classify("C", run("C", all_cases)) == "supported"
+assert classify("C", None) == "not captured"
+assert classify("C", ("C", dict(EXPECTED, valid="42"))) == "contradicted"
+assert classify("C", ("C", dict(EXPECTED, valid=None))) == "contradicted"
+print("8 evidence checks passed")
+~~~
+
+Expect `8 evidence checks passed`. Predict the result for B before running it: the old report is stale; the fresh one is contradicted. Remove the revision comparison and rerun: the stale-evidence assertion should now fail. Put it back, then omit the check for `valid` by skipping that case in the first `any` expression. The leading-zero and reject-all assertions are there to expose that weaker review.
+
+For a real pull request, get the run and tested code identity from the CI provider rather than from the PR description. For GitHub, the [check run API](https://docs.github.com/en/rest/checks/runs) exposes the reported check status, conclusion and associated commit. Inspect the job log or have the test job capture the revision actually checked out, especially if the workflow uses a temporary merge or overrides the checkout. A green conclusion is not a substitute for a test report that shows the cases and observations. The local exercise does not contact GitHub, run a model or test a downstream upload.
+
+Now rewrite the claim for C in one sentence: “The validator rejected a missing and a spaces-only customer number and preserved `0042` in the local fixture run on C; the downstream upload was not tested.”
 
 **Architect challenge:** A code-generation agent tested commit A, then changed one line and pushed commit B. Can the PR say “CI passed”? What tests are now stale, and who is authorized to merge?
 
@@ -165,11 +212,12 @@ The [previous lesson on agent improvement](/labs/ai-ready/video-lessons/self-imp
 
 **Related:** [Evals and Reliability](/labs/ai-ready/evals-reliability/) · [Build and Operate](/labs/ai-ready/build-operate/) · [Coding Agents Playbook](/labs/ai-ready/coding-agents/).
 
-*Evidence boundary: Tracetoon and Relate features are described by the presenters and public project summaries; they are not independently benchmarked here. The evidence ledger and SAP file example are original, synthetic exercises. The educational design was agent-reviewed; the recording was not independently rechecked.*
+*Evidence boundary: Tracetoon and Relate features are described by the presenters and public project summaries; they are not independently benchmarked here. The evidence ledger and SAP file example are independent practice exercises. The educational design was agent-reviewed; the recording was not independently rechecked.*
 
 ## Update log
 
 <ul class="ai-lesson-log" role="list" aria-labelledby="update-log">
+  <li><time datetime="2026-12-19">2026-12-19</time><span>Rewrote the spoken review walkthrough and added a Python exercise that separates stale, partial and contradictory proof from a supported claim.</span></li>
   <li><time datetime="2026-12-18">2026-12-18</time><span>Expanded the spoken lesson with a spaces-only customer number and a review method that ties each claim to the tested revision.</span></li>
   <li><time datetime="2026-12-18">2026-12-18</time><span>Turned exact-version test evidence into a practical review record. Added an English speaking exercise with a new decision to explain and a self-check.</span></li>
 </ul>
