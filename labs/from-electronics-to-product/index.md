@@ -119,7 +119,7 @@ Build one input and one output you can explain and measure.
 <ol class="research-route-list research-route-list--directory" role="list">
   <li><a href="/labs/from-electronics-to-product/what-the-circuit-is-doing/" data-open-same-tab="true"><strong>Lesson 01. What the circuit is doing</strong><small>What keeps an LED circuit predictable?</small></a></li>
   <li><a href="/labs/from-electronics-to-product/a-sensor-is-making-a-measurement/" data-open-same-tab="true"><strong>Lesson 02. A sensor is making a measurement</strong><small>What can the sensor actually see?</small></a></li>
-  <li><a href="#lesson-03" data-open-same-tab="true"><strong>Lesson 03. When a reading can be trusted</strong><small>When is a number good enough to use?</small></a></li>
+  <li><a href="/labs/from-electronics-to-product/when-a-reading-can-be-trusted/" data-open-same-tab="true"><strong>Lesson 03. When a reading can be trusted</strong><small>When is a number good enough to use?</small></a></li>
 </ol>
 
 ### Lesson 01. What the circuit is doing
@@ -135,7 +135,7 @@ Compare a button, a light sensor and a distance sensor. Learn what each can obse
 ### Lesson 03. When a reading can be trusted
 {: #lesson-03}
 
-Separate useful change from noise, missing readings and slow drift. Start with repeat readings at a known position before you choose a threshold.
+Separate useful change from noise, missing readings and slow drift. Start with repeat readings at a known position before you choose a threshold. [Read Lesson 03 and test a decision band](/labs/from-electronics-to-product/when-a-reading-can-be-trusted/).
 
 **Try it:** Put a flat target in two marked positions in front of a distance sensor. Take five readings at each, then angle the target and repeat. Keep missing readings separate from measured distances. Without hardware, use the same protocol to write the test sheet first.
 

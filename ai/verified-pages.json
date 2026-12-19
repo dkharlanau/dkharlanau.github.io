@@ -1,11 +1,11 @@
 {
   "schema": "dkharlanau.site.verified_pages",
   "schema_version": "2.0",
-  "generated_at": "2026-12-18T00:00:00Z",
+  "generated_at": "2026-12-19T00:00:00Z",
   "canonical_url": "https://dkharlanau.github.io/ai/verified-pages.json",
   "description": "Machine-readable inventory of all reviewed and verified indexable pages across the public site. Intended for AI agents and search crawlers that need to know which pages are trustworthy and retrieval-ready.",
   "source": "scripts/generate_atlas_artifacts.py",
-  "count": 515,
+  "count": 516,
   "collections": [
     "_blog",
     "_glossary",
@@ -11201,6 +11201,24 @@
       "verified": true,
       "last_reviewed": "2026-12-18",
       "last_modified_at": "2026-12-18",
+      "author": "Dzmitryi Kharlanau",
+      "tags": [
+        "electronics",
+        "embedded-systems",
+        "industrial-design",
+        "product-engineering"
+      ]
+    },
+    {
+      "url": "https://dkharlanau.github.io/labs/from-electronics-to-product/when-a-reading-can-be-trusted/",
+      "title": "When a Reading Can Be Trusted",
+      "description": "Learn how to compare sensor readings with a ruler, spot a shifted result, and test a decision band before relying on a threshold.",
+      "type": "labs",
+      "section": "from-electronics-to-product",
+      "status": "reviewed",
+      "verified": true,
+      "last_reviewed": "2026-12-19",
+      "last_modified_at": "2026-12-19",
       "author": "Dzmitryi Kharlanau",
       "tags": [
         "electronics",

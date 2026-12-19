@@ -4,7 +4,7 @@
   "canonical_url": "https://dkharlanau.github.io/ai/expert-promotion-inventory.json",
   "summary": {
     "enabled": 307,
-    "excluded": 208,
+    "excluded": 209,
     "deferred": 573
   },
   "entries": [
@@ -9280,6 +9280,18 @@
       "verified": true,
       "status": "reviewed",
       "title": "What the Circuit Is Doing",
+      "expert_domain": "sap-ams",
+      "decision": "excluded",
+      "reason": "Reviewed and indexable, but treated as navigation, template, thin, or non-article content."
+    },
+    {
+      "source_file": "labs/from-electronics-to-product/when-a-reading-can-be-trusted.md",
+      "content_type": "labs",
+      "canonical_url": "https://dkharlanau.github.io/labs/from-electronics-to-product/when-a-reading-can-be-trusted/",
+      "indexable": true,
+      "verified": true,
+      "status": "reviewed",
+      "title": "When a Reading Can Be Trusted",
       "expert_domain": "sap-ams",
       "decision": "excluded",
       "reason": "Reviewed and indexable, but treated as navigation, template, thin, or non-article content."

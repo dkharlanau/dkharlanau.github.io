@@ -1,16 +1,16 @@
 {
   "schema": "dkharlanau.markdown_clusters",
   "schema_version": "1.0",
-  "generated_at": "2026-12-18T00:00:00Z",
+  "generated_at": "2026-12-19T00:00:00Z",
   "canonical_url": "https://dkharlanau.github.io/ai/markdown-clusters.json",
   "source": "scripts/generate_atlas_artifacts.py",
   "description": "Cluster-aware Markdown inventory for AI search routing. Readiness is structural; retrieval eligibility still requires the repository's reviewed, verified, indexable policy.",
   "summary": {
-    "markdown_pages": 1128,
-    "indexable_pages": 729,
-    "reviewed_retrieval_pages": 515,
+    "markdown_pages": 1129,
+    "indexable_pages": 730,
+    "reviewed_retrieval_pages": 516,
     "routing_pages": 7,
-    "ready_pages": 722,
+    "ready_pages": 723,
     "needs_metadata": 1,
     "needs_depth": 6,
     "deferred_pages": 399
@@ -1876,10 +1876,10 @@
     {
       "id": "pages",
       "label": "Public site pages",
-      "page_count": 130,
-      "indexable_count": 69,
-      "retrieval_count": 54,
-      "ready_count": 68,
+      "page_count": 131,
+      "indexable_count": 70,
+      "retrieval_count": 55,
+      "ready_count": 69,
       "urls": [
         "https://dkharlanau.github.io/atlas/glossary/available-to-promise/",
         "https://dkharlanau.github.io/atlas/glossary/clean-core/",
@@ -1964,6 +1964,7 @@
         "https://dkharlanau.github.io/labs/from-electronics-to-product/a-sensor-is-making-a-measurement/",
         "https://dkharlanau.github.io/labs/from-electronics-to-product/",
         "https://dkharlanau.github.io/labs/from-electronics-to-product/what-the-circuit-is-doing/",
+        "https://dkharlanau.github.io/labs/from-electronics-to-product/when-a-reading-can-be-trusted/",
         "https://dkharlanau.github.io/labs/industrial-ai/",
         "https://dkharlanau.github.io/labs/industrial-ai/local-lab/",
         "https://dkharlanau.github.io/labs/industrial-ai/order-handover/",
@@ -40907,7 +40908,7 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 10586,
+        "body_characters": 10695,
         "heading_count": 16,
         "headings": [
           "Course modules",
@@ -40927,7 +40928,7 @@
           "Lesson 10. From a signal to a business event",
           "Lesson 11. Compare the rule before choosing AI"
         ],
-        "internal_link_count": 8,
+        "internal_link_count": 10,
         "decision": "ready",
         "reason": "Markdown has the minimum title, description, permalink, heading, and substantive-content signals.",
         "indexable": true,
@@ -40974,6 +40975,53 @@
           "Why the resistor is there",
           "Build and test one output",
           "What this proves",
+          "Update log"
+        ],
+        "internal_link_count": 3,
+        "decision": "ready",
+        "reason": "Markdown has the minimum title, description, permalink, heading, and substantive-content signals.",
+        "indexable": true,
+        "reviewed_retrieval_eligible": true,
+        "routing_eligible": false
+      }
+    },
+    {
+      "source_file": "labs/from-electronics-to-product/when-a-reading-can-be-trusted.md",
+      "canonical_url": "https://dkharlanau.github.io/labs/from-electronics-to-product/when-a-reading-can-be-trusted/",
+      "title": "When a Reading Can Be Trusted",
+      "description": "Learn how to compare sensor readings with a ruler, spot a shifted result, and test a decision band before relying on a threshold.",
+      "content_type": "labs",
+      "section": "from-electronics-to-product",
+      "clusters": [
+        "pages"
+      ],
+      "primary_cluster": "pages",
+      "tags": [
+        "electronics",
+        "embedded-systems",
+        "industrial-design",
+        "product-engineering"
+      ],
+      "related_urls": [
+        "/labs/from-electronics-to-product/",
+        "/labs/industrial-ai/",
+        "/labs/from-electronics-to-product/a-sensor-is-making-a-measurement/"
+      ],
+      "permalink": "/labs/from-electronics-to-product/when-a-reading-can-be-trusted/",
+      "status": "reviewed",
+      "verified": true,
+      "sitemap": true,
+      "readiness": {
+        "title_present": true,
+        "description_present": true,
+        "permalink_present": true,
+        "h1_present": true,
+        "substantive": true,
+        "body_characters": 7126,
+        "heading_count": 3,
+        "headings": [
+          "After listening",
+          "Try the decision rule in Python",
           "Update log"
         ],
         "internal_link_count": 3,
