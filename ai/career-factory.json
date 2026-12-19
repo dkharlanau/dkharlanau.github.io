@@ -7,11 +7,11 @@
   "summary": {
     "skills": 43,
     "tracks": 6,
-    "lab_pages": 424,
-    "mapped": 235,
+    "lab_pages": 425,
+    "mapped": 236,
     "excluded": 4,
     "needs_decision": 185,
-    "decision_coverage_percent": 56.4
+    "decision_coverage_percent": 56.5
   },
   "track_stats": {
     "sales": {
@@ -243,6 +243,19 @@
       "skills": [
         "ai-agents-mcp",
         "ai-evaluation"
+      ],
+      "reason": ""
+    },
+    {
+      "source_file": "labs/ai-ready/engineering/ai-elements.md",
+      "route": "/labs/ai-ready/engineering/ai-elements/",
+      "title": "AI Elements: What Runs Behind One Answer",
+      "state": "mapped",
+      "career_impact": "mapped",
+      "skills": [
+        "ai-agents-mcp",
+        "ai-evaluation",
+        "ai-retrieval"
       ],
       "reason": ""
     },
