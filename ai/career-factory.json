@@ -7,11 +7,11 @@
   "summary": {
     "skills": 43,
     "tracks": 6,
-    "lab_pages": 422,
-    "mapped": 233,
+    "lab_pages": 423,
+    "mapped": 234,
     "excluded": 4,
     "needs_decision": 185,
-    "decision_coverage_percent": 56.2
+    "decision_coverage_percent": 56.3
   },
   "track_stats": {
     "sales": {
@@ -7628,6 +7628,17 @@
       "skills": [
         "ai-evaluation",
         "delivery-lifecycle",
+        "delivery-testing"
+      ],
+      "reason": ""
+    },
+    {
+      "source_file": "labs/from-electronics-to-product/make-motion-earn-its-place.md",
+      "route": "/labs/from-electronics-to-product/make-motion-earn-its-place/",
+      "title": "Make Motion Earn Its Place",
+      "state": "mapped",
+      "career_impact": "mapped",
+      "skills": [
         "delivery-testing"
       ],
       "reason": ""
