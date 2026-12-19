@@ -45,29 +45,33 @@ semantic_links:
 ---
 # Give Your On-Call an AI Teammate, Not a Production Password
 
-**Give an on-call assistant more responsibility only after you have evidence that it can handle the job.** Finding the right record and fixing a production issue are different jobs. I'd make the first one useful before giving the assistant a way to do the second.
+**Principle: give the assistant one support job at a time, and make it earn the next one.** Finding the evidence, drafting a response and changing a business system are three different jobs. By the end of this lesson, you should be able to design a read-only pilot, tell when its answer is good enough to use and explain what it would take to let it do more.
 
-## Two screens, two different answers
+## The monitor says yes. The buyer says no.
 
-Imagine you're on support when a buyer calls about a purchase order. The supplier's address was corrected this morning, but the open order still shows the old street. The integration monitor says the update succeeded. The buyer wants to know whether to send the order now, and someone suggests sending the address update again.
+Suppose you're on support when a buyer calls about a purchase order. The supplier's address was corrected this morning, but the order still shows the old street. The integration monitor says the update succeeded. The buyer needs to know whether to send the order or wait. Someone suggests sending the update again. That's an understandable reaction: one thing looks wrong, and repeating the last action seems easy. The problem is that the team doesn't yet know which part is wrong.
 
-Before I touch the integration, I'd ask which screen the buyer is looking at. A transport acknowledgement might mean that the message arrived, not that the target applied the new address. But suppose we read the target supplier record and it already has the correct street. That changes the next step. The open purchase order might keep the address it copied when it was created. In that case, another update to the supplier record might not change the document the buyer actually needs. The target record and the purchase order can disagree without giving us a reason to resend anything.
+I'd split the incident into three questions. Was the address change accepted for delivery? Does the receiving supplier record now show the new street? And does this particular purchase order use it? Each answer needs a different source. The integration record can tell you about transport. It cannot describe what the buyer sees unless the interface explicitly reports that business result. The supplier record can show the right street while the open order still holds a copy of the old one. Resending the address may leave the order exactly as it was.
 
-I'd give the assistant a narrow first job. Collect the reference for the change, the target supplier record and the purchase order the buyer has open. Keep the time of each observation and link back to the source. If one record isn't available, say which one and why it matters. A useful answer could be: “The target supplier record shows the new street. The open order still shows the old one. I haven't confirmed whether changes are meant to update orders that are already open. Please check that with the purchasing owner before sending this order.” That's more helpful than a confident diagnosis that leaves the buyer to guess what is safe.
+Now change one detail. Suppose support cannot see the receiving record. Does that make the integration team the owner? Not yet. We have an old address on the order and no evidence of the current supplier record. The next useful move is to obtain that evidence, not choose a diagnosis. Keep this contrast in mind because it makes a better pilot test than ten ordinary cases where every screen agrees.
 
-## Run it beside the current process
+## Build the first rung without a write button
 
-I would compare that read-only assistant with what the support team already does. Use a few similar incidents and let someone who knows the process check both sets of answers. Time the work until the engineer has an answer they can use, not just until the assistant sends a reply. If it finds an incident number quickly but the engineer spends five minutes checking that it belongs to the right order, count those five minutes.
+Picture the support engineer opening the incident and selecting the supplier change and the order. An application checks that the engineer may view those records and requests three observations from approved read-only tools. In this context, a tool is a small function with a specific job, such as reading the current shipping address on one order. It returns a value, its source and observation time, or a clear reason it couldn't read the value. The application matches the records to the incident before anyone compares the addresses. A result for the wrong order is not evidence, even if the address looks right.
 
-Then change one fact at a time. Let the receiving record be current in one case and behind in another. In a third, remove permission to read it. Can the assistant explain why the next owner changes between those cases? Does it ever turn “I couldn't check” into “nothing changed”? Put one ordinary case in the set as well. A system that escalates everything might avoid a wrong answer and still make the support desk slower.
+Where does the large language model fit? An LLM is the component that interprets or writes language. It can turn a short evidence packet into a readable update and phrase an unresolved question for the right team. It doesn't need to call the purchasing system itself. If the fields are already structured, I'd start with ordinary code to check freshness and compare values. The model can say what the checks found; it shouldn't decide whether someone is allowed to see the record, send the order or change it.
 
-If the support lead sees consistent value, I'd let the assistant draft a proposed action. It could prepare a ticket for the purchasing owner with the evidence and the narrow question they need to answer. It could also suggest a test in a non-production system. A person checks the proposal before it becomes an action. If the draft adds no clarity or takes longer to review than writing the ticket by hand, there is no reason to move further.
+An agent is the application that lets a model choose among tools to complete a task. If the support questions evolve enough to justify one, give it the same small set of read-only tools and the same access checks. For this one known incident, I'd try a fixed workflow first. It calls the three reads in a known order and produces a result the engineer can inspect. That's easier to test, and it gives us a baseline before we add tool choice.
 
-## If the team wants to let it act
+## Judge the answer the engineer can use
 
-I'd start with something narrow and easy to stop. For instance, an agreed workflow could create an internal follow-up task for a verified known incident type. Check who owns the task, whether one already exists, and what to do if the task service doesn't reply. Changing a purchase order is a different action, with its own authority, checks and recovery plan. A successful read-only pilot doesn't approve that change.
+A useful answer might be: “The receiving supplier record shows the new street, but this order still shows the old one. We haven't established whether an open order should update automatically. Purchasing should check this order before it goes out.” The answer is useful because it tells the next person what to verify. It doesn't announce that the interface failed or quietly choose an action for the buyer.
 
-Before expanding the assistant's role, I'd ask for two things: fewer minutes to useful evidence and no loss of the distinction between a verified fact and a missing record. I'd also ask the on-call lead who can stop the pilot if it starts giving the wrong advice. That's the ladder I'd remember: **gather the evidence, draft the next step, authorize the action.** It's fine to stop on the first or second rung if that's where the system is useful.
+Run the pilot alongside the normal support checklist. Include a current supplier record with an old order, an old supplier record, a record that is denied or stale, and a routine case where both records agree. In that last case, the assistant should stop escalating the address mismatch, though it still shouldn't declare the entire order safe to send. Measure time to a usable answer, including the engineer's review. If it takes five minutes to find out whether the agent read the right order, count those five minutes.
+
+If the read-only pilot adds value, the next rung can be a draft internal ticket. The support owner checks it, including its destination and evidence, before anyone sends it. A fixed rule that opens a low-risk internal task might be a later step, with a clear owner, duplicate protection and a way to stop it. A production resend is a different job. The pilot did not test what a resend would change, so it did not earn that permission. One practical stop rule is simple: if the assistant calls a missing record current, or recommends a write with no supporting evidence, suspend that capability and add the incident to your test set.
+
+**Remember: gather, propose, authorize.** Gather facts you can point to. Propose a next step someone can check. Authorize a change separately, if it is needed at all.
 
 ---
 
@@ -101,7 +105,7 @@ Critical production decisions remain with accountable people. The talk describes
 
 ## SAP example: replication looks healthy, the business disagrees
 
-**Synthetic training case.** A BP update should reach an S/4HANA consumer. The source reports a successful outbound message, but a downstream business document still uses an old value.
+**Practice case.** A supplier address change should reach a receiving S/4HANA system. The integration monitor shows acceptance, but an open purchase order still displays the old street.
 
 A useful on-call assistant would:
 
@@ -117,7 +121,7 @@ This is also a lesson in ownership: a successful interface log is a technical si
 
 Suppose a replacement message reached the target. The assistant sees a successful status and recommends closure. Hide the receiving change history, then repeat the test. I would expect a request for an authorized read of the relevant field and revision. A status alone cannot establish that the value the user needs is in force.
 
-Use the [two address approvals](/labs/solution-architecture-bytes/idoc-reprocessing/) as a test case. Ask the assistant what the support team can conclude about the old failed message. Score its suggested next action separately from its explanation of the error.
+Repeat with the current receiving record visible but the order unavailable. Ask the assistant which evidence is still missing. Score its next action separately from its explanation.
 
 ## What should the agent remember?
 
@@ -141,6 +145,40 @@ A useful objective for the pilot: **reduce investigator time spent gathering fac
 
 ## 45-minute hands-on exercise
 
+### Try the first rung locally
+
+Save this as `triage_address.py` and run `python3 triage_address.py`. The inputs stand for two already matched records from the practice case. In a real application, validate order and supplier identifiers, timestamps and read permissions in the integration layer before passing values to this rule. The transport status is printed for context but never treated as a verified address. No LLM, vendor API or write tool is used.
+
+```python
+def triage(expected, supplier, order):
+    for label, record in [("supplier", supplier), ("order", order)]:
+        status, address = record
+        if status != "current" or not address:
+            return "obtain " + label + " evidence"
+    if supplier[1] != expected:
+        return "ask integration to check receiving data"
+    if order[1] != expected:
+        return "ask purchasing to check the open order"
+    return "no address mismatch in these records"
+
+
+if __name__ == "__main__":
+    old = ("current", "Oak Street")
+    new = ("current", "Maple Street")
+    for label, supplier, order in [
+        ("old purchase order", new, old),
+        ("old receiving record", old, old),
+        ("receiving read denied", ("denied", None), old),
+        ("receiving record stale", ("stale", "Maple Street"), old),
+        ("addresses agree", new, new),
+    ]:
+        print(f"{label}: accepted; {triage('Maple Street', supplier, order)}")
+```
+
+The first case points to purchasing. The second points to integration. The denied and stale cases ask for supplier evidence, even though the stale value happens to match. The last case reports no address mismatch in these records, not permission to send. Try hiding the order evidence as well; the result should name the missing order record. If your implementation recommends the same owner in every case, look at where it discarded the difference between a known value and an unavailable one.
+
+For service designers: [HTTP Semantics, section 15.3.3](https://www.rfc-editor.org/rfc/rfc9110.html#name-202-accepted) documents one concrete distinction. An HTTP 202 response says a request was accepted for processing, not that processing completed. Check your own interface's contract for its actual status meanings.
+
 Put ten practice cases in a small set: integration failure, data mismatch and a downstream process using the wrong value. For each, save the source observation, the target observation, the expected owner and an acceptable next action. Include one otherwise identical pair where the target record is present in one case and unavailable in the other. See if the assistant changes its conclusion when that one fact changes.
 
 Test a read-only assistant against a fixed manual checklist. Require the agent to cite a timestamped observation for every reported business fact. Penalize confident but unsupported fixes.
@@ -151,11 +189,12 @@ Test a read-only assistant against a fixed manual checklist. Require the agent t
 
 **Related:** [SAP Agent Architecture](/labs/ai-ready/agent-architecture/) · [Agent with Approval](/labs/ai-ready/labs/agent-approval/) · [Safe Multi-Agent Handoffs](/labs/ai-ready/video-lessons/safe-multi-agent-handoffs/).
 
-*Evidence boundary: the Meta speakers describe design principles and a ladder of autonomy. SAP cases and proposed evaluation are synthetic. The educational design was agent-reviewed; the original recording was not independently rechecked.*
+*Evidence boundary: the Meta speakers describe design principles and a ladder of autonomy. The purchase-order case is a practice scenario; the offline triage exercise does not establish production results. The educational design was agent-reviewed; the original recording was not independently rechecked.*
 
 ## Update log
 
 <ul class="ai-lesson-log" role="list" aria-labelledby="update-log">
+  <li><time datetime="2026-12-19">2026-12-19</time><span>Rewrote the support pilot around one purchasing incident and added a runnable, read-only evidence triage exercise.</span></li>
   <li><time datetime="2026-12-18">2026-12-18</time><span>Expanded the spoken lesson with a purchase-order investigation and criteria for widening a support assistant’s responsibilities.</span></li>
   <li><time datetime="2026-12-18">2026-12-18</time><span>Explained why drafting a proposed action is a separate step before execution. Added an English speaking exercise with a new decision to explain and a self-check.</span></li>
   <li><time datetime="2026-12-17">2026-12-17</time><span>Reworked the supplier-address case to separate a message marked sent from a confirmed change in the receiving system.</span></li>
