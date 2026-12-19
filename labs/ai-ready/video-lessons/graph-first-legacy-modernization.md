@@ -12,7 +12,7 @@ last_reviewed: 2026-12-12
 evidence_review_mode: selective_or_heuristic
 review_method: "Agent page-level editorial review: Review business parity and dependency evidence beyond code symbols; vendor scale and duration remain reported claims. Original recordings were not independently rechecked; no live SAP or vendor experiment claimed."
 search_intent: "legacy modernization business parity testing and dependency graphs"
-last_modified_at: 2026-12-17
+last_modified_at: 2026-12-19
 hide_global_cta: true
 tags: [ai, video-learning, architecture, sap, evaluation]
 career_impact: mapped
@@ -45,31 +45,33 @@ semantic_links:
 ---
 # AI Can Translate Code. Can It Preserve the Whole Business Process?
 
-**Before replacing old code, agree on what the business must still be able to do.** A translated program can calculate exactly the same number and still break the process that depends on it.
+**Principle: preserve the business result, not every detail of the old implementation.** Before you replace a system, name what the people who depend on it must still be able to do. Then check that result where they actually use it.
 
 ## The invoice that matched until finance opened it
 
-Imagine that a team replaces part of an old billing system. On the first test, both versions return an invoice for one hundred and twenty euros. The comparison report says the amounts match. The next morning, finance tries to match the invoice to the customer and fails. The old system exported a customer reference with two zeros at the front. The new code treated the reference as a number and removed the zeros. Nothing changed in the calculation, but the receiving system no longer recognized the customer.
+A team is moving one part of billing from an old system to a new service. Both paths take the same order and calculate an invoice for one hundred and twenty euros. The comparison report shows the same total. Would you let the new route handle the next invoice?
 
-I would take that invoice and follow it past the point where the new program finishes. Check the record the receiving system actually reads, not just the text returned by the calculation. Does the reference still identify the same customer? Does the amount arrive in the same currency and with the expected rounding? If the interface returns no reply, can we tell whether the old or new system posted it? The first comparison tells us whether the code produced the same total. Those other checks tell us whether finance can still do its work.
+I would ask to see what finance receives. In our case, the old service sends the customer reference as a string of four characters: zero, zero, four, two. The new code treats it as a number, so it sends four, two. A spreadsheet may display both as the same number. To the receiving system they identify different records, or the shorter one may not identify a record at all. Finance cannot match the invoice to its customer even though the calculation was correct.
 
-Start with a small map. Draw the input, the calculation, the message and the receiving application. Write down which connection you have seen in a trace or confirmed with the people who run the systems. Mark any connection that is only a hypothesis. An assistant can help find places in the code that refer to the customer number, but that's a list of places to inspect. It can't tell you from the names alone which consumer matters at month end or whether an old export is still used.
+Start your map at that failed task. The billing service calculates the amount and prepares a message. A connector delivers it to the finance application, which reads the customer reference and records the posting. A posting is the accounting record created by that operation. The last question is not “did billing send the message?” but “can finance find the right posting under the right customer?” It helps to choose one invoice reference that can be followed from intake to the consumer. Then the team can see where the record stopped or changed meaning.
+
+You do not need a graph database to draw four boxes. Start on paper. Label each connection with the field or event that crosses it and the evidence you have seen. A sample payload supports a claim about what was sent; the stored finance record supports a claim about what arrived and was used. An AI assistant can look through allowed code and suggest more consumers to check. I would treat that as a list of questions, not proof that those paths run. If it finds a reference in a year-end report, ask the owner or inspect a relevant trace before declaring the dependency obsolete or covered.
 
 ## Decide what should change on purpose
 
-Now change one fact. Suppose the old system sometimes posted the same invoice twice if the receiving service saved it but the reply was lost. Should the new system do that too? No, not if finance confirms that each approved invoice must produce just one posting. Keeping the leading zeros preserves a business agreement. Keeping two postings preserves a fault. Both behaviors happen in the old system, so you cannot derive the expected answer by copying everything it does.
+Now introduce a second observation from the same billing route. On a retry, the legacy service can post the invoice twice when finance saves the record but the reply never reaches billing. If the customer reference needs to stay as it was, should we also preserve the double posting? No, provided the process owner has agreed that one approved invoice must create just one posting. We want to retain the business meaning of the reference and correct the effect of a retry. “Match the old system” is too vague to tell us which of those to do.
 
-I'd make that distinction explicit in the test cases. For the customer reference, keep the exact string the receiver recognizes. For replay, run the same approved invoice again and check there is still one business effect. Use the agreed requirement as the expected result before comparing either version. If the old output disagrees with it, record the difference as an intentional correction. If the team hasn't agreed what ought to happen, don't hide that gap by making whichever implementation is easiest the answer key.
+I'd write the expected outcomes before asking an AI tool to translate code or generate regression tests. For this example, finance should find one posting for the approved invoice, assigned to customer zero, zero, four, two, with the agreed amount and currency. If the old system produces two postings, that is evidence of an old fault, not permission to repeat it. If the new system produces the right amount under the wrong customer, that is a new error and should hold the change. If all you have is a message and no access to the finance record, the posting count is unknown. It is also a hold, but the next step is to get evidence, not to fix a duplicate nobody has observed.
 
-Here is how I would review the first few cases. An ordinary invoice should reach the correct customer with the agreed total. A candidate that keeps the amount but changes the reference must fail. A candidate that stops a known duplicate may pass even though its outcome differs from the legacy output. That is what people mean by business parity in this lesson. It means preserving the behavior people rely on and proving the changes they intentionally chose.
+This is what **business parity** means here. You agree on the result that must still be true and name any correction you intend to make. The old and new systems are both compared with that agreement. Neither gets to decide the answer just because it ran first.
 
 ## Replace one route before replacing the whole process
 
-I would compare the two outputs on the same cases without letting both systems post a real invoice. Start with a narrow group; pick one where the team can find the downstream record and knows who owns it. If the result is good enough to switch, make it clear where new work will go and who can turn the route back. Keep a record of invoices that were already sent, because switching back doesn't undo them. Reconcile those effects before anyone tries to replay them.
+Start with a small trial where somebody can inspect the final record. Before any real switch, compare both versions on the same set of approved examples without letting both post. Keep the candidate in a separate test environment or capture what it proposes to send, without a connection that can make the real accounting entry. A trace can show which services took part. A contract test can check whether the sender and receiver agree on a field or response. Neither can replace checking the final accounting record when you are ready for a controlled pilot.
 
-For a first proof, a small table of expected results and a basic test runner are enough. A service trace can help when the handoff crosses several applications. If the consumer is operated by a different team, a contract test can check that both sides still agree about a particular interaction. Neither a trace nor a green contract test proves that finance has reconciled the right invoice. Keep that last check visible in the pilot.
+Decide what will stop the pilot before it begins. A missing leading zero or an unknown posting outcome might be enough to pause this route and ask finance to reconcile the affected invoices. Be precise about what “switch back” means. It moves new work to the old path; it does not undo a record already posted by the new path. Before any replay, check which invoices had a real effect, which are waiting, and which need a fresh decision. If you cannot tell, do not replay the whole batch and hope the totals balance.
 
-The question I'd take to a migration review is **what must stay the same, what are we changing on purpose, and where can someone see the result?** If the answer stops at “the new code runs,” you haven't yet tested the work the business needs to keep doing.
+I would begin the first meeting with three questions: **What must stay? What changes on purpose? Where do we check the result?** When the team can point to the same customer and posting in finance, it has something worth testing. Until then, a matching total is a clue, not an acceptance decision.
 
 ---
 
@@ -77,11 +79,11 @@ The question I'd take to a migration review is **what must stay the same, what a
 
 <h2 id="speak-it-through">Speak it through</h2>
 
-Close the article and take about a minute to answer aloud in English. The old and new systems both produce the same invoice total, but only one reaches reconciliation. Explain how you would choose between preserving the existing behavior and correcting it.
+Close the article and take about a minute to answer aloud in English. The total is right, the new customer reference is shorter, and nobody can find the finance posting after a retry. Explain which outcome is a confirmed mismatch, which is unknown, and what you would verify before replaying.
 
 <details>
 <summary>What to listen for in your answer</summary>
-<p>Follow both outputs to the consumer and compare identifiers, timing and effects, including replay. Keep a leading zero if the agreed interface treats it as part of the identifier. If legacy behavior is disputed, get the expected result from the owner before baking it into tests.</p>
+<p>Keep the exact reference if the interface defines it as part of customer identity. Missing posting evidence does not prove that no posting occurred. Use the invoice reference to check the receiving record before replay, and compare both paths against the approved one-posting requirement.</p>
 </details>
 
 **Parity problem.** Translated code can return the same value and still emit the wrong event, assign it to the wrong order, or post twice. Compare business effects across the old and new paths before retiring the old one.
@@ -116,6 +118,12 @@ Instead of asking an agent to "map everything", start from one concrete question
 Model relationships with four required properties: source reference, relation type, owning system, and observation/effective date. Every inferred edge stays marked **unverified** until supported by configuration, data or a test.
 
 ## Parity testing: compare the business effects
+
+<figure>
+  <img src="/assets/img/learning/ai-engineering/graph-first-legacy-modernization.svg" width="400" height="160" loading="lazy" decoding="async" alt="Legacy and new results feed one offline comparison against the agreed outcomes.">
+  <figcaption>Replay the same cases on both paths without posting twice. Compare the results against the agreed rule and keep the receiving finance record as separate evidence.</figcaption>
+</figure>
+
 
 For each practice case, run both implementations or an approved reference model and compare:
 
@@ -163,6 +171,16 @@ Before running it, decide which mismatch should hold the candidate. The normal c
 
 For a real switch, start with a [small dependency map](https://mermaid.js.org/syntax/flowchart.html) and compare it with an observed [service trace](https://opentelemetry.io/docs/concepts/signals/traces/). Use [consumer contract verification](https://docs.pact.io/implementation_guides/python/docs/provider) if teams deploy the interface separately. Keep the downstream reconciliation check: an interface contract is evidence about specified interactions, not proof that finance can use the posting.
 
+### Rehearse the missing observation
+
+After you repair the candidate reference, make a copy of the exercise JSON. In the third case, remove `posting_count` from the **candidate observation only**. Do not change the expected count, which stays at one. Run `python3 parity_check.py your-copy.json`. The comparator should hold and flag `posting_count`. Now enter two as the observed count and run it again. It should still hold. Inspect the observation to decide why:
+
+- **Missing:** the exercise does not have the finance record. Find it by the invoice reference and record the evidence before replaying.
+- **Two:** the exercise has a conflicting count. Investigate the observed duplicate and agree on remediation with the owner.
+- **One from the right receiving record:** this particular check is satisfied. It does not prove other routes or cases passed.
+
+For the team building the migration, use two separate review fields: **observed result** and **source of observation**. An absent count and a count of zero are different facts. This practice compares saved records; it does not produce or cancel a real posting.
+
 **Architect question:** What would convince you that an AI-generated modernization plan covers a business process rather than just code symbols?
 
 Related: [SAP Enterprise](/labs/enterprise-context/) · [Graph Engineering](/labs/ai-ready/video-lessons/graph-engineering-execution-context/) · [Source transcript](https://ainotes.us/summary/how-we-mapped-a-35-million-line-mainframe-in-4-days-stephen-chin-neo4j-neeraj).
@@ -176,6 +194,7 @@ Related: [SAP Enterprise](/labs/enterprise-context/) · [Graph Engineering](/lab
 ## Update log
 
 <ul class="ai-lesson-log" role="list" aria-labelledby="update-log">
+  <li><time datetime="2026-12-19">2026-12-19</time><span>Rebuilt the spoken modernization case and added a rehearsal that separates missing evidence from a confirmed duplicate posting.</span></li>
   <li><time datetime="2026-12-18">2026-12-18</time><span>Expanded the spoken lesson with an invoice that cannot reconcile, an explicitly approved duplicate correction, and a testable switch between billing routes. Added a downloadable practice comparator.</span></li>
   <li><time datetime="2026-12-18">2026-12-18</time><span>Added an English speaking exercise with a new decision to explain and a self-check.</span></li>
   <li><time datetime="2026-12-17">2026-12-17</time> <span>Added a leading-zero invoice example to show why matching totals is not enough.</span></li>
