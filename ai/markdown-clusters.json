@@ -41270,7 +41270,7 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 11316,
+        "body_characters": 16199,
         "heading_count": 16,
         "headings": [
           "Course modules",
@@ -41290,7 +41290,7 @@
           "Lesson 10. From a signal to a business event",
           "Lesson 11. Compare the rule before choosing AI"
         ],
-        "internal_link_count": 28,
+        "internal_link_count": 33,
         "decision": "ready",
         "reason": "Markdown has the minimum title, description, permalink, heading, and substantive-content signals.",
         "indexable": true,

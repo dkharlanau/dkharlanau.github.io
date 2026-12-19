@@ -10,7 +10,7 @@ verified: true
 robots: index,follow
 sitemap: true
 last_reviewed: 2026-12-16
-last_modified_at: 2026-12-17
+last_modified_at: 2026-12-19
 review_method: "Editorial review of the course sequence, starter exercises and linked technical references. No hardware construction or test results are claimed."
 search_intent: "How to turn an Arduino or ESP32 electronics prototype into a useful physical product"
 hide_global_cta: true
@@ -57,7 +57,7 @@ semantic_links:
 ---
 # From Electronics to Product
 
-**Four modules · 12 lesson topics · Four starter exercises · One capstone brief**
+**Four modules · 12 written lessons · Four starter exercises · One capstone**
 
 I work in SAP and enterprise systems, where I spend a lot of time asking what a status actually proves. Take the same question to a workbench. A sensor reports that something passed in front of it. Did a part really move through the station? Did it pass twice? What should the system do if it can't tell? A small circuit makes those questions hard to ignore.
 
@@ -103,7 +103,7 @@ This is a course for solution architects, systems and business analysts, SAP con
   </ul>
 </section>
 
-[Go to the capstone brief →](#capstone)
+[Go to the capstone →](#capstone)
 
 Start with [the first written lesson](/labs/from-electronics-to-product/what-the-circuit-is-doing/). The module lists link to the available lessons and show the topics that follow, and each module includes a starter exercise.
 
@@ -262,11 +262,36 @@ Write acceptance checks for restart, disconnect, repeated events and a changed p
 ## Capstone: choose one job for a small device
 {: #capstone}
 
-Pick one job, such as counting parts at a bench or giving a quiet signal when an object is in place. Start by naming one person who needs the signal and one mistake that would make it unhelpful. Draw the path from observation to action, including who decides what to do when the device isn't sure.
+**Principle: Prove the job, not just the signal.** A light can come on at exactly the right time and still fail to help if the person using the device cannot see it. This project asks you to test the device, the cue and the task separately, then change the part that failed.
 
-Show one repeatable test, one failure case and one change you'd make after seeing the result. Keep the bench prototype, the business process model and any integration test separate. A clear reason to stop at a light and a counter is as useful here as a reason to add connectivity.
+### Make a sorting station on paper first
 
-Work only on isolated low-voltage bench setups. Keep early mechanisms light, hand-operated and clear of pinch points. Use the exact board and component documentation before adding a motor, higher-current load or external power.
+Picture someone sliding small boxes along a cardboard guide. Stop one box at a marked inspection point. The job of the guide is to tell the operator when the box is in place and ready to inspect. It does not tell them that the inspection has passed. Start with a sheet of paper, a pencil and two folded cards: one for the box and one for the cue. A sensor, motor, network and CAD program can all wait.
+
+Draw the box path and two marks, **empty** and **inspection**. Mark where the sensor would sit and where the operator would normally stand. At the empty mark, check that the guide is clear. At the inspection mark, check the box against the line on the paper. Use those observations as your expected results before deciding what the device should report. On paper, hand the person playing the device a card marked **clear**, **present** or **unknown**. Later, at the bench, you can get those states from a sensor after [checking it at known positions](/labs/from-electronics-to-product/when-a-reading-can-be-trusted/). In both versions, a reading from the device is not the answer key.
+
+Start with a local cue. When an armed station first confirms a box at the mark, show **Inspect here**. Holding the box there does not start a second inspection. When the reading is missing, remove the inspection cue and show **Check position**. After a missing reading or a restart, wait for a new confirmed clear state before allowing the next arrival. If a box is still in the guide, the operator checks it; the device does not decide that a second box arrived. Use words or a visible shape alongside color so the next action is clear without relying on the light alone. [Lesson 06](/labs/from-electronics-to-product/a-cue-someone-can-understand/) explains why a dark light is not enough to communicate what happened.
+
+### Rehearse the job and one failure
+
+Run the cards in the following order. Each line gives the expected result, not a measured outcome. Use a new piece of paper for what actually happens.
+
+1. **Clear, then present.** Check the empty mark, then move the box to the inspection mark. The station should offer one inspection. From the operator position, point to the cue and say what to do next. Do not look at the card the device received.
+2. **Still present.** Leave the same box in place and show a second present card. The original cue may remain, but the operator should not get a second inspection to perform.
+3. **Unknown.** Leave the box at the mark and show the unknown card. The expected action is to check the position, not to inspect based on the last good reading. Keep the box still and rehearse a restart: a present card by itself must not start a fresh inspection.
+4. **Clear again, then a new arrival.** Remove the box, confirm clear, then bring a box to the mark. The cue should offer the next inspection now. For the reasoning behind this order, see [Lesson 12 on restarting and recovering](/labs/from-electronics-to-product/build-for-the-day-it-fails/).
+5. **Hide the cue.** Repeat the first case with a scrap of cardboard blocking the operator's view. The device's state can be correct while the person still misses the instruction. Move the cue into view, or change the opening in the guide, then repeat from the same position. This is the kind of fit decision tested in [Lesson 07](/labs/from-electronics-to-product/shape-is-part-of-the-interface/).
+
+Record each attempt on one line: **case and setup → expected device state and operator action → what you observed → pass, fix or not tested**. For example: *Cue behind front panel; box at inspection mark → present; operator should see and say “Inspect here” → observed: ___ → decision: ___*. Use the same line twice to compare before and after moving the cue. A solo rehearsal shows you whether your rules are clear enough to follow. To learn whether the cue makes sense to someone else, show it to a person who hasn't read the instructions and record what they say before you explain it.
+
+### Decide where the product stops
+
+If the operator only needs a local cue, keep the first version offline. A connected count becomes useful if another person needs to know how many inspections actually finished. For that job, use a separate confirmation from the operator: a box reaching the mark can start an inspection but cannot finish it. Rehearse with paper slips. One confirmation with a new source and ID should increase the recorded count once. Replay the same slip; the count must stay the same. If you never receive a confirmation, the arrival is not a completed inspection. [Lesson 10](/labs/from-electronics-to-product/from-a-signal-to-a-business-event/) shows how to track repeated messages without counting twice.
+
+Close with one change you would make and the check you would rerun after it. Keep your evidence labels honest: a paper rehearsal tests the rules and layout; a bench test checks the actual sensor and cue; a message replay checks what the receiver does with prepared events. None stands in for the next. For the bench version, stay with an isolated low-voltage setup and your exact board and component guides. Keep the guide hand-operated and clear of pinch points. No motor or external supply is needed for this project.
+
+*Capstone update, 19 December 2026: added a paper rehearsal, recovery checks and a result sheet. The outcomes above are expected; no hardware test is reported.*
+
 
 ## Continue with another course
 
