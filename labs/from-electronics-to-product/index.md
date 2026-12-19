@@ -156,7 +156,7 @@ Turn a stream of readings into a small set of states and an output someone can u
 
 <ol class="research-route-list research-route-list--directory" role="list">
   <li><a href="/labs/from-electronics-to-product/from-readings-to-states/" data-open-same-tab="true"><strong>Lesson 04. From readings to states</strong><small>When should the device change state?</small></a></li>
-  <li><a href="#lesson-05" data-open-same-tab="true"><strong>Lesson 05. Timing without freezing the device</strong><small>Can the input still respond while the light pulses?</small></a></li>
+  <li><a href="/labs/from-electronics-to-product/timing-without-freezing-the-device/" data-open-same-tab="true"><strong>Lesson 05. Timing without freezing the device</strong><small>Can the input still respond while the light pulses?</small></a></li>
   <li><a href="#lesson-06" data-open-same-tab="true"><strong>Lesson 06. A cue someone can understand</strong><small>Will the cue make sense without instructions?</small></a></li>
 </ol>
 
@@ -168,7 +168,7 @@ Build a clear, present and unknown decision rule. Use separate entry and exit li
 ### Lesson 05. Timing without freezing the device
 {: #lesson-05}
 
-Use elapsed time instead of putting the whole program to sleep. Give the input and the light separate timing so one can still respond while the other is waiting.
+Use elapsed time to keep the light responsive. Replay a moving box, a missed echo and a sensor that stops reporting. [Read Lesson 05](/labs/from-electronics-to-product/timing-without-freezing-the-device/).
 
 ### Lesson 06. A cue someone can understand
 {: #lesson-06}

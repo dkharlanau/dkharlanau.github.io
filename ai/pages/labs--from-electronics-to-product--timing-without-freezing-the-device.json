@@ -1,0 +1,81 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "id": "https://dkharlanau.github.io/labs/from-electronics-to-product/timing-without-freezing-the-device/#knowledge",
+  "url": "https://dkharlanau.github.io/labs/from-electronics-to-product/timing-without-freezing-the-device/",
+  "title": "Timing Without Freezing the Device",
+  "description": "Keep a parking guide responsive while its light pulses. Test elapsed-time checks and distinguish a missed reading from a silent input.",
+  "language": "en",
+  "author": {
+    "id": "https://dkharlanau.github.io/#dkharlanau",
+    "name": "Dzmitryi Kharlanau",
+    "profile": "https://dkharlanau.github.io/about/"
+  },
+  "publication": {
+    "status": "reviewed",
+    "verified": true,
+    "last_reviewed": "2026-12-19",
+    "last_modified_at": "2026-12-19",
+    "evidence_review_mode": "Editorial and Arduino reference review, with offline timestamp replay checks. No board run claimed.",
+    "publication_wave": null,
+    "date_published": null,
+    "content_updated_at": "2026-12-19",
+    "last_reviewed_at": "2026-12-19",
+    "schema_updated_at": null,
+    "significant_lastmod": "2026-12-19"
+  },
+  "search": {
+    "intent": "how to use elapsed time to blink an Arduino LED without ignoring sensor input",
+    "canonical": "https://dkharlanau.github.io/labs/from-electronics-to-product/timing-without-freezing-the-device/",
+    "robots": "index,follow"
+  },
+  "primary_entity": {
+    "key": "physical-product-engineering",
+    "id": "https://dkharlanau.github.io/entities/#physical-product-engineering",
+    "name": "Physical Product Engineering",
+    "type": "Thing",
+    "description": "Practical design, embedded electronics, sensing, tangible interfaces, mechanical prototyping and local AI for useful physical devices.",
+    "same_as": []
+  },
+  "mentions": [],
+  "tags": [
+    "electronics",
+    "embedded-systems",
+    "industrial-design",
+    "product-engineering"
+  ],
+  "relationships": [
+    {
+      "type": "related_topic",
+      "title": "From Electronics to Product",
+      "url": "/labs/from-electronics-to-product/"
+    },
+    {
+      "type": "related_topic",
+      "title": "From Sensor to Enterprise — SAP, ESP32 and the Shop Floor",
+      "url": "/labs/industrial-ai/"
+    },
+    {
+      "type": "related_topic",
+      "title": "From Readings to States",
+      "url": "/labs/from-electronics-to-product/from-readings-to-states/"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Arduino Built-In Examples: Blink Without Delay",
+      "url": "https://docs.arduino.cc/built-in-examples/digital/BlinkWithoutDelay/"
+    },
+    {
+      "title": "Arduino Language Reference: pulseIn()",
+      "url": "https://docs.arduino.cc/language-reference/en/functions/advanced-io/pulseIn/"
+    }
+  ],
+  "factual_review": {
+    "status": null,
+    "claim_count": null,
+    "source_supported_count": null,
+    "source_conflict_count": null,
+    "evidence_classes": []
+  },
+  "machine_readable": []
+}
