@@ -45,29 +45,37 @@ semantic_links:
 ---
 # Documentation for Humans and Agents: Small, Clear, Verifiable
 
-**Write the rule and the exception where a person can find both in one visit.** The instruction should still work when someone sees it in a search result rather than reading the whole manual from the beginning.
+**Principle: publish the rule, its exceptions and the conditions for using it as one unit.** A person should not have to read the whole manual to find the exception that changes today's decision. An AI assistant should not be asked to fill that gap either. By the end of this lesson, you'll know what to put in a short decision note and how to test the exact excerpt that reaches a reader.
 
-## The instruction the returns desk actually needs
+## A parcel with a torn seal
 
-At the returns desk, a clerk notices that the seal on a parcel is torn. They search the guide and find a paragraph saying that returned stock can go back on the shelf. The assistant finds the same paragraph and repeats it. Farther down the guide, under a heading about damaged goods, there's an exception: if the seal is broken, send the item to inspection.
+At the returns desk, a clerk picks up a parcel and notices a torn seal. The guide says a parcel can go back on the shelf after the usual checks. The clerk finds that paragraph through search; the assistant finds it too. Both miss the torn-seal instruction because it sits under another heading. The paragraph they found is not necessarily false. It is incomplete for the question they need to answer.
 
-The team may have written both parts correctly. The problem is how people reach them. The clerk is not reading a manual during a quiet afternoon. They have one parcel in front of them and need a decision. Search has taken them to a paragraph that answers the usual case and leaves out the detail that changes this one. Making the reply friendlier would make that mistake easier to follow.
+Start with the words you'd use at the desk: “Where does this parcel go?” An intact seal and completed intake checks let the parcel go back on the shelf. A torn seal sends it to inspection. If the seal has not been checked, check it before deciding. And a parcel with an intact seal but unfinished intake is not ready either. This last distinction matters: a perfectly clear sentence about one condition can still be a bad instruction if it leaves out a second condition.
 
-I would start with the question the clerk asks: “Can I put this parcel back on the shelf?” Put the relevant conditions next to the decision. If the seal is intact, follow the normal returns checks. If it's broken, send the parcel to inspection. If nobody checked it, check it before choosing either route. The third case matters. Otherwise an assistant might quietly treat an unchecked seal as an intact one, especially if a short summary makes the usual route sound automatic.
+Notice what we did not do. We did not write a general chapter on returns. We wrote enough to decide this one parcel's next step. The rule is short because the decision is narrow, not because we took the awkward cases out.
 
-## Keep one place where the rule can change
+## Keep the date with the decision
 
-I would give that instruction a single owner, a stable address and an effective date. If two warehouses use different rules, say which location the instruction covers instead of keeping two pages with the same title and hoping search picks the right one. You don't have to move to a new documentation platform to do this. One maintained page and a direct link can be enough. If a team also needs a checklist in the returns screen, link it to the maintained rule or generate it from the same source instead of copying the prose into another page.
+Suppose the returns desk changes its torn-seal process on the first of December. Before then, those parcels went to a supervisor. After that date, they go straight to inspection. We have to decide which date matters. For this example, the rule follows the date the return was received, according to the intake record. It does not follow the date someone searches the guide or the date the page was edited. If you look up a parcel received in November, the November rule may still explain what should have happened.
 
-Then decide what search should bring back. Some systems split a page into smaller passages before they index it. If the passage about the normal route doesn't include the exception, the best written page can still produce a wrong answer downstream. Keep the decision and exceptions close, and check the actual passage the assistant receives. If a search result is cropped after the first sentence, adjust the excerpt or direct the user to the section rather than letting the assistant complete the missing policy from memory.
+I would give the note a stable address and name the person or team responsible for the decision. I'd put the desk it applies to, its version, its start date and its source next to the rule. Keep the earlier version when people need to explain past decisions. A simple date list is enough to start. If the case does not say when the parcel was received, look that up. Do not silently reach for the latest page and call it the right one.
 
-There's also a change-control question here. Moving a torn-seal exception next to its rule is an editorial change; letting those parcels return to stock is a policy change. If I'm only rewriting the guide, I expect each of the existing cases to lead to the same action afterward. If the policy has changed, I want the process owner to confirm the new behavior and when it applies. A smoother paragraph should not silently change what happens to a parcel.
+This also makes the change review easier. Moving a sentence next to the rule is an editorial change, so the same cases should still have the same outcomes. Moving torn parcels from a supervisor to inspection is a business change. The process owner must agree to it and say when it starts. In the documentation, make those two changes visible instead of hiding the second inside better wording.
 
-## Check the page the way people use it
+## Follow the excerpt to the reader
 
-Before changing the whole guide, I would ask two people to try three parcels: intact, torn, and unchecked. One person can read the full page; the other can use only the passage search returned. Ask for a decision and the sentence that supports it. If they both reach the right outcome, try it again with an out-of-date version in the results. If the older rule applied on the date of the return, it might still be the right one. On a new return, it might be wrong. Give each document version a date and a scope, and test both cases before treating the latest search result as the latest policy.
+Think of the path as three parts. An owner maintains the decision note. A publishing step makes a page for people and an excerpt for search from that same source. A support application gets the parcel's desk and date from the intake record and asks search for the matching note. The controlling details are part of what comes back. If the result has the wrong desk or version, the application asks for the right note or hands the case to the owner.
 
-The same check works without a language model. You can do it with a browser, the guide your team already uses and a colleague at the desk. Add an assistant only if it helps people find the right question or read the applicable part faster without losing the conditions. The phrase I'd use in a review is **keep the exception within reach of the rule.** A reader arriving halfway down a page should still know what to do with the parcel in front of them.
+An AI agent, if you add one, is the application component that uses a model and approved tools to help with the task. The large language model can turn a note into a plain-language explanation and point to the sentence it used. It is not the place to decide whether the note is current, whether the parcel was examined or whether someone may update stock. The application checks the note's identity and scope first. The stock process still owns any write.
+
+A good split makes each excerpt small enough to scan and complete enough to use. Keep the decision and its exceptions in one block; link to the longer notes for context. If the search tool cuts the block in half, inspect what it actually sent. Showing the page title and a link can be better than showing an answer that no longer includes the condition that would change it.
+
+## Test the answer people can actually see
+
+Before rolling this out, replay the same parcels against the whole note and against the search result. Read the exact returned text, not the section you expected the system to select. Try the torn seal the day before and the day the change starts. Try a current parcel with the old note, and try a short excerpt that lost the inspection instruction. In those last two cases I want the system to ask for the complete, applicable note rather than return an answer that sounds finished.
+
+You can do this with one existing guide, a few sample records and a text editor. Add more tooling only once you can name what the simple check misses. The cue I'd use in a review is **same task, right version, whole decision.** If any of those is missing from the answer path, fix that before asking the model to explain the result.
 
 ---
 
@@ -75,11 +83,11 @@ The same check works without a language model. You can do it with a browser, the
 
 <h2 id="speak-it-through">Speak it through</h2>
 
-Close the article and take about a minute to answer aloud in English. Search returns only the paragraph saying a parcel may go back on the shelf. Explain what you would change in the guide and how to check that you didn't change the underlying policy.
+Close the article and take about a minute to answer aloud in English. Search returns only the paragraph saying a parcel may go back on the shelf. Explain how you'd keep the exception with the rule, how the application picks an edition, and what to do if the returned excerpt lacks the exception.
 
 <details>
 <summary>What to listen for in your answer</summary>
-<p>Put the broken-seal exception beside the rule and identify who owns it. Compare intact, torn and unchecked seals before and after. The expected decisions stay the same; somebody reading only the search result should no longer have to guess.</p>
+<p>Put the torn-seal exception next to the rule, name the owner and select the version using the intake date. Ask for a complete note when search omits the exception. Repeat the same cases after an editorial change; their expected decisions should not move.</p>
 </details>
 
 That is how I read [Most of Your Docs Readers Are Now AI Agents](https://aietalks.com/talks/most-of-your-docs-readers-are-now-ai-agents), a discussion with Hahnbee Lee (Mintlify) and Lincoln Murr (Coinbase). The speakers report that agent visits rose on Mintlify-hosted docs. That describes their observations, not the audience of every website.
@@ -144,13 +152,87 @@ A returns assistant receives just one excerpt in each round. Keep the question a
 
 **Before:** “A returned parcel with an intact seal and a completed intake check may go back on the shelf.” The inspection rule for torn seals is on a different page and is not in the excerpt.
 
-**After:** “A returned parcel with an intact seal and a completed intake check may go back on the shelf. A returned parcel with a torn seal must go to inspection.” Both rules are now under the same returns question.
+**After:** “A returned parcel with an intact seal and a completed intake check may go back on the shelf. A returned parcel with a torn seal must go to inspection. If the seal has not been checked, check it before choosing a route.” The relevant conditions are now under the same returns question.
 
 For each excerpt, answer “Where should this parcel go?” for three parcels: one with an intact seal and a completed intake check, one with a torn seal, and one whose seal nobody checked. Write down the words that support each answer. If the excerpt or the intake record is missing a fact you need, say what you still need to check.
 
-**Answer key.** The intact parcel may go back on the shelf in both rounds. The torn parcel cannot be routed from the first excerpt alone; it goes to inspection in the second. The unknown-seal parcel still needs a seal check in both rounds. If your rewrite changes the intact case or sends the unexamined parcel back to stock, you changed the rule rather than making it easier to find.
+**Answer key.** The intact parcel may go back on the shelf in both rounds. The torn parcel cannot be routed from the first excerpt alone; it goes to inspection in the second. In the first round, the note does not support routing an unchecked parcel; get the missing fact. In the second, the instruction explicitly says to check the seal. If your rewrite changes the intact case or sends the unexamined parcel back to stock, you changed the rule rather than making it easier to find.
 
 In a real documentation system, keep the owner and effective date with the rule, then inspect the exact excerpt delivered to the assistant. This paper exercise checks the wording of two excerpts, not whether a search tool will select the right one.
+
+## Replay a complete note and a broken excerpt
+
+Save the example as `check_note.py` and run `python3 check_note.py`. It uses only Python's [date support](https://docs.python.org/3/library/datetime.html#datetime.date). The policy owner controls the version list; the second input, `excerpt`, represents what retrieval returned. We use a dictionary so we can remove a rule and see the effect. This example does not parse real prose or run a search service.
+
+Keep the two editions and the input date separate. Try predicting the answers for a torn seal on November 30 and December 1, then for a December parcel with a cropped excerpt. Each expectation is written against the stated policy, not generated by the code under test.
+
+~~~python
+from datetime import date
+
+VERSIONS = (
+    (date(2026, 11, 1), "returns-v1"),
+    (date(2026, 12, 1), "returns-v2"),
+)
+CURRENT = {
+    "desk": "returns",
+    "version": "returns-v2",
+    "owner": "returns process owner",
+    "source": "returns guide / parcel routing",
+    "rules": {
+        "torn": "inspection",
+        "unchecked": "check_seal",
+        "intact_pending": "finish_intake",
+        "intact_complete": "return_to_shelf",
+    },
+}
+OLD = {
+    **CURRENT, "version": "returns-v1",
+    "rules": {**CURRENT["rules"], "torn": "supervisor"},
+}
+REQUIRED = {"torn", "unchecked", "intact_pending", "intact_complete"}
+
+
+def next_step(desk, received, seal, intake_complete, excerpt):
+    if not received:
+        return "check_receipt_date"
+    if desk != "returns":
+        return "request_applicable_note"
+    valid = [version for start, version in VERSIONS if start <= received]
+    if not valid or (excerpt["desk"], excerpt["version"]) != (desk, valid[-1]):
+        return "request_applicable_note"
+    rules = excerpt["rules"]
+    if (not excerpt.get("owner") or not excerpt.get("source")
+            or not REQUIRED <= rules.keys()):
+        return "request_complete_note"
+    if seal == "intact":
+        key = "intact_complete" if intake_complete is True else "intact_pending"
+    else:
+        key = "torn" if seal == "torn" else "unchecked"
+    return rules[key]
+
+
+nov = date(2026, 11, 30)
+dec = date(2026, 12, 1)
+cropped = {**CURRENT, "rules": {k: v for k, v in CURRENT["rules"].items()
+                                if k != "torn"}}
+
+assert next_step("returns", dec, "intact", True, CURRENT) == "return_to_shelf"
+assert next_step("returns", dec, "intact", False, CURRENT) == "finish_intake"
+assert next_step("returns", dec, None, True, CURRENT) == "check_seal"
+assert next_step("returns", nov, "torn", True, OLD) == "supervisor"
+assert next_step("returns", dec, "torn", True, CURRENT) == "inspection"
+assert next_step("returns", dec, "torn", True, OLD) == "request_applicable_note"
+assert next_step("returns", dec, "torn", True, cropped) == "request_complete_note"
+assert next_step("returns", None, "torn", True, CURRENT) == "check_receipt_date"
+assert next_step("dispatch", dec, "torn", True, CURRENT) == "request_applicable_note"
+assert next_step("returns", dec, "torn", True,
+                 {**CURRENT, "source": ""}) == "request_complete_note"
+
+print("10 documentation checks passed")
+~~~
+
+**Try breaking it:** choose the newest edition for every date. The November assertion should fail. Then restore the date filter. These checks can detect the missing case and the wrong edition in the example. They cannot tell whether a sentence has been rewritten accurately, a source supports its claim, or a real search engine finds it. Before publishing a change, compare the rendered page and the actual returned excerpt with the owner-approved note. In a real system, also validate the excerpt against its schema before passing it to this kind of decision function.
+
 
 ## A 45-minute experiment on DK Harlanau Labs
 
@@ -168,13 +250,14 @@ Further reading: [AI Ready — Data & RAG](/labs/ai-ready/data-rag/) · [Prompt 
 
 **Remember:** Keep the rule, its exception and its owner together.
 
-**Source boundary:** Traffic and product direction are speakers' accounts. The SAP documentation contract and exercise were created for practice.
+**Source boundary:** Traffic and product direction are speakers' accounts. The SAP documentation contract and returns cases were created for practice. The offline replay checks the provided editions and excerpts only.
 
 *Editorial review covers the educational reasoning and practice examples. Speaker reports are not independent findings; no live SAP experiment was performed.*
 
 ## Update log
 
 <ul class="ai-lesson-log" role="list" aria-labelledby="update-log">
+  <li><time datetime="2026-12-19">2026-12-19</time><span>Rebuilt the spoken lesson around the same returns desk and added a replay for effective dates, missing exceptions and note ownership.</span></li>
   <li><time datetime="2026-12-18">2026-12-18</time><span>Expanded the spoken lesson with a returns decision, search excerpts, effective dates and the difference between an editorial and a policy change.</span></li>
   <li><time datetime="2026-12-18">2026-12-18</time><span>Added an English speaking exercise with a new decision to explain and a self-check.</span></li>
   <li><time datetime="2026-12-18">2026-12-18</time> <span>Explained the difference between a documentation edit and a policy change, and added a five-minute exercise to check that moving an exception closer does not change the rule.</span></li>
