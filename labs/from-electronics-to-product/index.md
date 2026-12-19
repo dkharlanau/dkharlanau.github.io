@@ -155,7 +155,7 @@ Separate useful change from noise, missing readings and slow drift. Start with r
 Turn a stream of readings into a small set of states and an output someone can understand.
 
 <ol class="research-route-list research-route-list--directory" role="list">
-  <li><a href="#lesson-04" data-open-same-tab="true"><strong>Lesson 04. From readings to states</strong><small>When should the device change state?</small></a></li>
+  <li><a href="/labs/from-electronics-to-product/from-readings-to-states/" data-open-same-tab="true"><strong>Lesson 04. From readings to states</strong><small>When should the device change state?</small></a></li>
   <li><a href="#lesson-05" data-open-same-tab="true"><strong>Lesson 05. Timing without freezing the device</strong><small>Can the input still respond while the light pulses?</small></a></li>
   <li><a href="#lesson-06" data-open-same-tab="true"><strong>Lesson 06. A cue someone can understand</strong><small>Will the cue make sense without instructions?</small></a></li>
 </ol>
@@ -163,7 +163,7 @@ Turn a stream of readings into a small set of states and an output someone can u
 ### Lesson 04. From readings to states
 {: #lesson-04}
 
-Draw idle, present and unknown. Decide when each state begins, what it takes to leave it, and what should happen after restart.
+Build a clear, present and unknown decision rule. Use separate entry and exit limits, then trace what happens after a missed reading or restart. [Read Lesson 04](/labs/from-electronics-to-product/from-readings-to-states/).
 
 ### Lesson 05. Timing without freezing the device
 {: #lesson-05}

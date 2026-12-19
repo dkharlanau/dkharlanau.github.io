@@ -4,7 +4,7 @@
   "canonical_url": "https://dkharlanau.github.io/ai/expert-promotion-inventory.json",
   "summary": {
     "enabled": 307,
-    "excluded": 209,
+    "excluded": 210,
     "deferred": 573
   },
   "entries": [
@@ -9268,6 +9268,18 @@
       "verified": true,
       "status": "reviewed",
       "title": "A Sensor Is Making a Measurement",
+      "expert_domain": "sap-ams",
+      "decision": "excluded",
+      "reason": "Reviewed and indexable, but treated as navigation, template, thin, or non-article content."
+    },
+    {
+      "source_file": "labs/from-electronics-to-product/from-readings-to-states.md",
+      "content_type": "labs",
+      "canonical_url": "https://dkharlanau.github.io/labs/from-electronics-to-product/from-readings-to-states/",
+      "indexable": true,
+      "verified": true,
+      "status": "reviewed",
+      "title": "From Readings to States",
       "expert_domain": "sap-ams",
       "decision": "excluded",
       "reason": "Reviewed and indexable, but treated as navigation, template, thin, or non-article content."
