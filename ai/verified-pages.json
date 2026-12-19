@@ -10325,13 +10325,13 @@
     {
       "url": "https://dkharlanau.github.io/labs/ai-ready/video-lessons/self-improving-agents-eval-gates/",
       "title": "Can an Agent Improve Itself Without Breaking Production?",
-      "description": "Practical AI Engineer lesson: GEPA, self-improvement, replay, holdout, approvals. Includes source limitations, SAP decisions and measurable exercises.",
+      "description": "Learn to review an agent’s proposed fix, replay it against unseen cases, and approve only the version that passed. Try an offline release gate in Python.",
       "type": "labs",
       "section": "ai-ready",
       "status": "reviewed",
       "verified": true,
       "last_reviewed": "2026-12-12",
-      "last_modified_at": "2026-12-17",
+      "last_modified_at": "2026-12-19",
       "author": "Dzmitryi Kharlanau",
       "tags": [
         "ai",
