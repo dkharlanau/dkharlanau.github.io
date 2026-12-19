@@ -7,11 +7,11 @@
   "summary": {
     "skills": 43,
     "tracks": 6,
-    "lab_pages": 420,
-    "mapped": 231,
+    "lab_pages": 421,
+    "mapped": 232,
     "excluded": 4,
     "needs_decision": 185,
-    "decision_coverage_percent": 56.0
+    "decision_coverage_percent": 56.1
   },
   "track_stats": {
     "sales": {
@@ -7583,6 +7583,17 @@
         "delivery-testing",
         "integration-recovery",
         "logistics-master-data"
+      ],
+      "reason": ""
+    },
+    {
+      "source_file": "labs/from-electronics-to-product/a-cue-someone-can-understand.md",
+      "route": "/labs/from-electronics-to-product/a-cue-someone-can-understand/",
+      "title": "A Cue Someone Can Understand",
+      "state": "mapped",
+      "career_impact": "mapped",
+      "skills": [
+        "delivery-testing"
       ],
       "reason": ""
     },
