@@ -45,31 +45,31 @@ semantic_links:
 ---
 # A Skill File Is Not a Security Review
 
-**Review what a skill can run, not just what its instructions say.** A skill can make repeated work easier by telling an assistant which files to read and which steps to follow. The review gets more important when those steps include running software you didn't write.
+**Principle: approve what will run, not just what the instructions say.** If an AI skill relies on a helper script, a package or a service, deciding whether to run it means looking at that complete setup. By the end of this lesson, you should be able to turn a useful-looking skill into a short review record and decide which parts, if any, deserve a first run.
 
 ## The comparison that took a detour
 
-Suppose a colleague gives you a skill to compare two lists of products. One list comes from the sales system, the other from the warehouse. You want a short report of products that appear in only one list. The skill's description is exactly what you'd hope to see: open the two spreadsheets, match them by product reference, and write the differences to a file.
+Say your team has two exports from an inventory system. One lists quantities before a stock count and one lists the quantities after. The team wants a third file showing what changed. A colleague shares an AI skill that promises to compare the two files and explain the differences. Its instructions read well. They describe the input columns, how to match part numbers, and how to present the results. Is that enough to give it your real exports?
 
-Then you follow one line in the instructions. It says to run a helper that isn't in the repository. The helper will be downloaded when the skill runs. Maybe it's a perfectly good library for reading Excel files. But if it arrives at run time, what exactly would you be approving today? Would the next run use those same bytes? And does this small comparison really need a network connection once the two files are already on the computer?
+Start by asking how you would do the comparison without a skill. Given two well-formed files and a stable part number, a small program can match rows, report missing keys and show quantities that changed. It can also flag a duplicate key instead of quietly choosing one of two records. Those rules are open to inspection and easy to test with a few rows. The large language model, or LLM, might help make the report readable or suggest questions for the next count. It doesn't need authority to install software, and it shouldn't decide which duplicate row is right.
 
-I don't need to decide whether the author had good intentions to answer those questions. I need to decide which code the team is willing to run and what that code will be able to reach. A description is a claim about the job. A versioned helper is something we can examine. A restriction in the environment is something that can still hold if the instructions are mistaken.
+The skill is a set of instructions and resources. The agent is the application that reads it and decides which available tool to call. If the agent asks a runner to start a helper, the runner is the process that actually opens files and executes code. That distinction matters: the permission to read an export belongs to the running environment, not to the wording in the instructions. An instruction saying “only compare two files” won't prevent a helper from opening another file if the runner can access it.
 
 ## Make the first run deliberately small
 
-For a local spreadsheet comparison, I'd write down the expected boundary first. It can read two practice files and write one report. It doesn't need company login details, other folders or a network connection. Use a disposable workspace with no production records. Let the runtime enforce that boundary; don't rely on a sentence in the skill saying it will behave.
+Before running anything, trace the path from the instructions to the work. Find the entry point, the files it calls and the dependencies those files need. Write down the exact versions or approved package artifacts. If the first run would install an unspecified version or fetch a helper whose contents you have not reviewed, stop there. An unknown part belongs in the review record, not in the running environment. That applies even when someone you trust recommended the package: their review may cover a different release.
 
-Before running anything unfamiliar, follow the references from the instructions into the scripts and libraries they depend on. Check where they come from, which versions are used, and whether setup and runtime use the same environment. If this is work we repeat every week, I would prefer a small package with a fixed version over a download that changes every time. If the job really needs a dependency, somebody has to review that dependency and decide how to obtain it. The spreadsheet itself gives us no reason to turn on unrestricted network access.
+For this example, I'd choose one reviewed script and two tiny input files containing made-up part numbers. I'd leave networking and real credentials out of the test, give the runner read access to those inputs, and allow output only to a new results folder. Those limits belong in the execution environment. Asking the model not to use the network is not the same as taking the network away. If the available runner cannot enforce a narrow boundary, use a simpler local program that you control or stop before executing the skill.
 
-I would then run the reviewed version on two small files. Give it one product on both lists, one that's missing from the second, and a repeated reference with two different descriptions. I'd expect it to report the missing product and flag the repeated reference for review rather than quietly choosing one description. Those examples help me see whether the report is useful; the environment's access record tells me whether the run stayed within its bounds. If the helper asks for another folder or fails because the network is off, stop to understand why. A restriction getting in the way may expose a legitimate requirement or an unnecessary step. Turning it off immediately would hide the distinction.
+Now decide what you expect before pressing run. If part A12 goes from ten to eight units, the report should show minus two. If part B07 appears twice in the second file, it should be flagged for review instead of being counted twice. Compare that report with what the runner actually did: which process ran, what input it accessed and what output it wrote. A correct number with an unexpected network request is not an acceptable result. An unexpected request isn't automatic proof of wrongdoing either. It means the test did not match the behavior you agreed to allow.
 
 ## Decide what the test actually bought you
 
-At this point I'd compare what I expected with what I saw. Did the comparison produce the right three outcomes? Did it read just the files we permitted, and write only the report? If a feature of the skill wasn't used in this run, I can't claim we observed that path. A test with sample data gives me evidence about the version and cases I tried under those restrictions. It doesn't make logging in to a production system the next automatic step.
+A small successful test buys you evidence for that script with those inputs and those limits. It does not give the next version permission, and it does not tell you that the software handles every export. Keep the review record beside the exact version you tested. If a dependency changes, compare what changed and repeat the relevant checks before expanding access. If the tool stays useful only when it can see an entire shared drive, ask whether its convenience is worth that design choice. For a weekly count, the answer can be no.
 
-The practical choice might be to keep using a small script the team controls. Or it might be to accept the external helper after pinning its version and checking that it's useful within the boundary. Either way, record the decision with the versions you reviewed. When an update replaces a dependency, repeat the relevant checks rather than carrying over the old approval. If the comparison later needs a live product lookup, I'd add that as a separate, reviewed tool. Give it the product reference it needs rather than sending both spreadsheets to it.
+My first production choice would often be the boring one: a maintained comparator, an agreed file format, and a report that says what it could not resolve. Add the LLM after that if it helps the reader understand the result. The architecture is easier to defend because you can name what each part contributes. Code performs the match. A policy fixes what the process may read and write. A person decides what to do with ambiguous rows. The model explains the report rather than widening the job.
 
-Here's a way to explain the review in your own words: **what runs, what can it reach, and what remains after it stops?** If you're not sure about one of those, don't give the skill more access just to find out. First make the job smaller and decide what evidence would let you trust it.
+**Remember: list it, limit it, then observe it.** List what will run. Limit what it can reach. Observe what happens on harmless inputs. If an important part is still unknown, you have a reason to wait, not a reason to give the skill more access.
 
 ---
 
@@ -143,9 +143,50 @@ This YAML is an **illustrative policy document**, not configuration accepted by 
 
 ## 35-minute exercise: inspect without executing
 
-Take a publicly available skill or create a synthetic example. Draw its **dependency closure**: entry file → referenced files → install scripts → packages → external endpoints. Note every unknown.
+Use a small skill you own or read a public example offline without installing it. Draw its **dependency closure**: entry file → referenced files → install scripts → packages → external endpoints. Note every unknown.
 
-Then build a short review record: intended purpose, expected commands, observed commands in a safe sandbox, requested network egress, file writes, secrets exposure and final decision. A mismatch is a reason to investigate; it is not automatically proof of compromise.
+Then build a short review record: intended purpose, expected commands, commands observed only if a separate, restricted run was authorized, requested network egress, file writes, secrets exposure and final decision. A mismatch is a reason to investigate; it is not automatically proof of compromise.
+
+### Try the review decision without running a package
+
+Use Python 3 and save the block as `review_scope.py`. This is a review checklist expressed as code. It checks four sets of **declared** behavior against one proposed test boundary. It doesn't scan packages, launch processes, isolate software or prove the declarations are true.
+
+```python
+def review(plan):
+    expected = {
+        "versions": {"compare@1.2", "python@3.12"},
+        "reads": {"before.csv", "after.csv"},
+        "writes": {"results/summary.csv"},
+        "network": set(),
+    }
+    for field, allowed in expected.items():
+        if field not in plan:
+            return f"hold: unknown {field}"
+        actual = plan[field]
+        if field == "versions" and actual != allowed:
+            return "hold: unreviewed version or missing dependency"
+        if actual - allowed:
+            return f"hold: unexpected {field}"
+    return "eligible for a restricted test"
+
+
+candidate = {
+    "versions": {"compare@1.2", "python@3.12"},
+    "reads": {"before.csv", "after.csv"},
+    "writes": {"results/summary.csv"},
+    "network": set(),
+}
+for label, plan in [
+    ("reviewed plan", candidate),
+    ("helper changed", dict(candidate, versions={"compare@1.3", "python@3.12"})),
+    ("writes elsewhere", dict(candidate, writes={"results/summary.csv", "archive.csv"})),
+    ("network requested", dict(candidate, network={"internal-package-service"})),
+    ("network not stated", {key: value for key, value in candidate.items() if key != "network"}),
+]:
+    print(f"{label}: {review(plan)}")
+```
+
+Run `python3 review_scope.py`. The first plan is only eligible for a restricted test; the other four stay on hold. Now add a third input file to the read list. The expected result is `hold: unexpected reads`. If you later test software you own or have reviewed, compare what the runner actually reports against this plan. Only record things your environment can observe. See [NIST's Secure Software Development Framework](https://csrc.nist.gov/pubs/sp/800/218/final) for a broader approach to software provenance and review.
 
 **Defend this decision:** A popular skill passes a Markdown review but downloads the latest helper code every run. Would you authorize it to read production SAP exports? What must change first?
 
@@ -158,6 +199,7 @@ Then build a short review record: intended purpose, expected commands, observed 
 ## Update log
 
 <ul class="ai-lesson-log" role="list" aria-labelledby="update-log">
+  <li><time datetime="2026-12-19">2026-12-19</time><span>Rewrote the comparison example and added a local decision exercise that does not execute a package.</span></li>
   <li><time datetime="2026-12-18">2026-12-18</time><span>Expanded the spoken lesson with a spreadsheet comparison, a dependency review and a small test with explicit access limits.</span></li>
   <li><time datetime="2026-12-18">2026-12-18</time><span>Explained how to repeat a restricted skill review after a dependency changes. Added an English speaking exercise with a new decision to explain and a self-check.</span></li>
   <li><time datetime="2026-12-17">2026-12-17</time><span>Added a spreadsheet comparison example to show what to check before granting a shared skill access.</span></li>
