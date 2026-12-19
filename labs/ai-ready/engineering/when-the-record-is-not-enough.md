@@ -12,7 +12,7 @@ review_method: "Editorial review and local replay of published practice fixtures
 evidence_review_mode: selective_or_heuristic
 primary_topic: ai-architecture
 search_intent: "AI engineering evidence contract data freshness and business decisions"
-last_modified_at: 2026-12-17
+last_modified_at: 2026-12-19
 hide_global_cta: true
 career_impact: mapped
 career_skills: [ai-data-governance, ai-retrieval, ai-evaluation]
@@ -79,5 +79,97 @@ python3 packing_replay.py --verify
 **Check your reasoning.** A current shortfall is a known shortage. The stale or denied read cannot justify ready. Fifteen minutes is inside this exercise's limit; a mismatched order stays unverified. If the age cannot be established in a real system, ask for a fresh read rather than estimating it from when the reply appeared.
 
 **Design notes.** Keep source references and the decision reason in the application output so a reviewer can check them against the original record. The [NIST Generative AI Profile](https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.600-1.pdf) provides broader guidance on measuring and managing generative AI risk. The example above is a local decision exercise, not evidence about SAP configuration or model accuracy.
+
+## From PDF to evidence: keep the line with the number
+
+**Keep the part of the document that proves what a value means.** An assistant can read every digit correctly and still give the wrong answer. The mistake might be which row the number came from, which unit it uses, or what the column actually describes.
+
+A warehouse planner opens a packing slip for order P42. At the bottom it says the shipment contains one hundred and twenty units. On line seven, the quantity for filter F14 is twelve pieces. A colleague asks how many F14 filters the supplier says it shipped. If the assistant replies one hundred and twenty, telling it to read more carefully is not much help. Both numbers are printed clearly. We need the system to keep the row and the column attached to the value.
+
+I would first find out how the supplier sends these documents. If there is a structured feed with a stable line reference, I would use that before reading the PDF. If there is only a PDF, I would check whether the text can be selected. A digital PDF often gives you text directly, although a plain text export may put columns in an awkward order. A scan needs optical character recognition, or OCR, to turn an image into letters and numbers. In both cases, use a layout tool if reading the words alone loses the table structure. A model that can inspect images can help interpret a less regular layout, but I would still ask it to point to the source.
+
+Here is the record I want the application to produce. It should say which version of the document it read, which page contains the line, and where a reviewer can see the item, the number and its unit together. A page number is useful, but a page link alone won't distinguish the shipment total from the line quantity. If a tool can give us the area of the page for each part, we can show those parts next to the proposed result.
+
+Change the example a little. The scan still shows twelve, but a fold hides the unit. The last shipment used pieces. This one may use boxes. I would not fill that blank from habit. If the process has an approved way to recover the unit from another record for the same line, use that and record where it came from. Otherwise, send the row for review. And keep the answer within its scope. A packing slip tells us what the supplier says it shipped, not what the warehouse received.
+
+The check I keep in mind is simple: **point to the line, read the unit, name the claim.** If you can't do all three, the result isn't ready to use.
+
+### After listening: test the proposed reading
+
+Explain aloud why a tool that reads “120” correctly can still get the answer wrong. Then say what you would tell the planner if the quantity was visible but the unit was not.
+
+<details>
+<summary>Compare your explanation</summary>
+<p>The total belongs to the whole shipment. To answer for line seven, keep the item, quantity heading, value and unit together. If the unit is hidden, report that it needs review. Even a clear line records what the supplier reports shipping, not what the warehouse received.</p>
+</details>
+
+**Choose a reader before you choose a model.** Use a structured supplier feed if it contains the same line and has an agreed meaning. For a text PDF, try [pypdf text extraction](https://pypdf.readthedocs.io/en/stable/user/extract-text.html) and check how it preserves columns. A selectable text layer can also come from earlier OCR, so don't treat it as proof of accuracy. For an image-only page, use [OCR with position information](https://tesseract-ocr.github.io/tessdoc/Command-Line-Usage.html). If the layout varies enough to justify a layout tool or vision model, use it to propose a reading, not to approve the result. Put the source page and marked region beside the proposal for review. A regex over flattened text may be enough for a fixed template, but not if the export has mixed two columns.
+
+For order P42, the contract asks for the supplier-reported quantity and unit on line seven for F14. The page and region identify the part of this document revision that the proposal relies on. Use one-based page numbers so the person inspecting the original sees the same number. The region IDs below are shortcuts for labelled areas of the page, not coordinates computed by a tool.
+
+Save this as `packing_slip.py` and run `python3 packing_slip.py`. The inputs are pre-labelled observations. We are testing the rule after extraction, not how well a PDF reader or model reads a scan.
+
+~~~python
+from dataclasses import dataclass, replace
+
+
+@dataclass(frozen=True)
+class Row:
+    revision: str
+    page: int
+    region: str
+    line: int | None
+    item: str | None
+    quantity: int
+    unit: str | None
+
+
+def check(rows, proposal, claim="supplier_reported_shipped"):
+    if claim != "supplier_reported_shipped":
+        return "outside scope"
+    if proposal.revision != "P42-v2":
+        return "reject proposal"
+
+    # This request is for line 7, item F14, on revision P42-v2.
+    matches = [
+        row for row in rows
+        if (row.revision, row.line, row.item) == ("P42-v2", 7, "F14")
+    ]
+    if len(matches) != 1 or matches[0].unit is None:
+        return "needs review"
+
+    row = matches[0]
+    cited = (proposal.page, proposal.region) == (row.page, row.region)
+    fields_match = (
+        proposal.line, proposal.item, proposal.quantity, proposal.unit
+    ) == (row.line, row.item, row.quantity, row.unit)
+    return "supported" if cited and fields_match else "reject proposal"
+
+
+line = Row("P42-v2", 1, "quantity-row-7", 7, "F14", 12, "pieces")
+total = Row("P42-v2", 1, "shipment-summary", None, None, 120, "units")
+other_page = replace(line, page=2, quantity=120)
+faded = replace(line, unit=None)
+
+assert check([line, total], line) == "supported"
+assert check([line, total], total) == "reject proposal"
+assert check([line, total], replace(line, region=total.region)) == "reject proposal"
+assert check([line], replace(line, revision="P42-v1")) == "reject proposal"
+assert check([faded, total], line) == "needs review"
+assert check([line, other_page], line) == "needs review"
+assert check([total], line) == "needs review"
+assert check([line], line, "warehouse_received") == "outside scope"
+print("8 checks passed. The line is supported; the total is not.")
+~~~
+
+The main contrast is between a bad proposal and a missing fact. The shipment total is visible but does not answer the question. The hidden unit leaves the answer open. Try bypassing the region check or changing the missing-unit branch to return `supported`; the relevant assertion should fail. The checker also refuses to turn an accurate supplier statement into proof of warehouse receipt.
+
+In a real pilot, label a small set of pages by hand before trying an extractor. Include the same layout with a blurred unit, a repeated row, and a clear row that should pass. Review both types of error: numbers accepted for the wrong field and clear evidence sent for unnecessary review. Keep the document revision and the source region in the result. Avoid copying full documents into general application logs.
+
+## Update log
+
+<ul class="ai-lesson-log" role="list" aria-labelledby="update-log">
+  <li><time datetime="2026-12-19">2026-12-19</time><span>Added a packing-slip walkthrough and a local exercise that checks the exact line, unit, document revision and claim.</span></li>
+</ul>
 
 **Next:** [Return to Module 2](/labs/ai-ready/video-lessons/#2-knowledge-retrieval-graphs-and-business-data) or try [Give the Pilot a Stop Rule](/labs/ai-ready/engineering/give-the-pilot-a-stop-rule/).
