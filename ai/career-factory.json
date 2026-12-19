@@ -7,11 +7,11 @@
   "summary": {
     "skills": 43,
     "tracks": 6,
-    "lab_pages": 425,
-    "mapped": 236,
+    "lab_pages": 426,
+    "mapped": 237,
     "excluded": 4,
     "needs_decision": 185,
-    "decision_coverage_percent": 56.5
+    "decision_coverage_percent": 56.6
   },
   "track_stats": {
     "sales": {
@@ -7614,6 +7614,17 @@
       "source_file": "labs/from-electronics-to-product/a-sensor-is-making-a-measurement.md",
       "route": "/labs/from-electronics-to-product/a-sensor-is-making-a-measurement/",
       "title": "A Sensor Is Making a Measurement",
+      "state": "mapped",
+      "career_impact": "mapped",
+      "skills": [
+        "delivery-testing"
+      ],
+      "reason": ""
+    },
+    {
+      "source_file": "labs/from-electronics-to-product/from-a-signal-to-a-business-event.md",
+      "route": "/labs/from-electronics-to-product/from-a-signal-to-a-business-event/",
+      "title": "From a Signal to a Business Event",
       "state": "mapped",
       "career_impact": "mapped",
       "skills": [
