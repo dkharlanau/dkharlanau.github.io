@@ -34233,8 +34233,8 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 6679,
-        "heading_count": 7,
+        "body_characters": 12691,
+        "heading_count": 10,
         "headings": [
           "Why this problem is harder than it looks",
           "Five kinds of context",
@@ -34242,7 +34242,10 @@
           "Context graph without a graph database",
           "SAP exercise: find the stale claim",
           "Run the evidence gate locally",
-          "A practical architecture decision"
+          "A practical architecture decision",
+          "When the source is gone, follow the copies",
+          "After listening: run the removal check",
+          "Update log"
         ],
         "internal_link_count": 5,
         "decision": "ready",
@@ -34651,7 +34654,7 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 25508,
+        "body_characters": 25668,
         "heading_count": 16,
         "headings": [
           "Module ·",
@@ -34671,7 +34674,7 @@
           "Test behaviour before you release",
           "More practice"
         ],
-        "internal_link_count": 61,
+        "internal_link_count": 62,
         "decision": "ready",
         "reason": "Markdown has the minimum title, description, permalink, heading, and substantive-content signals.",
         "indexable": true,
