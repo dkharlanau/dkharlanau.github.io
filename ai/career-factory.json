@@ -7,11 +7,11 @@
   "summary": {
     "skills": 43,
     "tracks": 6,
-    "lab_pages": 421,
-    "mapped": 232,
+    "lab_pages": 422,
+    "mapped": 233,
     "excluded": 4,
     "needs_decision": 185,
-    "decision_coverage_percent": 56.1
+    "decision_coverage_percent": 56.2
   },
   "track_stats": {
     "sales": {
@@ -7628,6 +7628,17 @@
       "skills": [
         "ai-evaluation",
         "delivery-lifecycle",
+        "delivery-testing"
+      ],
+      "reason": ""
+    },
+    {
+      "source_file": "labs/from-electronics-to-product/shape-is-part-of-the-interface.md",
+      "route": "/labs/from-electronics-to-product/shape-is-part-of-the-interface/",
+      "title": "Shape Is Part of the Interface",
+      "state": "mapped",
+      "career_impact": "mapped",
+      "skills": [
         "delivery-testing"
       ],
       "reason": ""
