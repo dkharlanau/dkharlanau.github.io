@@ -157,7 +157,7 @@ Turn a stream of readings into a small set of states and an output someone can u
 <ol class="research-route-list research-route-list--directory" role="list">
   <li><a href="/labs/from-electronics-to-product/from-readings-to-states/" data-open-same-tab="true"><strong>Lesson 04. From readings to states</strong><small>When should the device change state?</small></a></li>
   <li><a href="/labs/from-electronics-to-product/timing-without-freezing-the-device/" data-open-same-tab="true"><strong>Lesson 05. Timing without freezing the device</strong><small>Can the input still respond while the light pulses?</small></a></li>
-  <li><a href="#lesson-06" data-open-same-tab="true"><strong>Lesson 06. A cue someone can understand</strong><small>Will the cue make sense without instructions?</small></a></li>
+  <li><a href="/labs/from-electronics-to-product/a-cue-someone-can-understand/" data-open-same-tab="true"><strong>Lesson 06. A cue someone can understand</strong><small>Will the cue make sense without instructions?</small></a></li>
 </ol>
 
 ### Lesson 04. From readings to states
@@ -173,7 +173,7 @@ Use elapsed time to keep the light responsive. Replay a moving box, a missed ech
 ### Lesson 06. A cue someone can understand
 {: #lesson-06}
 
-Compare a steady light, a pulse and sound. Check whether people know what the cue means, and give them a simple way to stop it.
+Make the parking guide's next action clear, even when the light is dark or the reading is missing. [Read Lesson 06](/labs/from-electronics-to-product/a-cue-someone-can-understand/).
 
 **Try it:** Work through this sequence aloud: clear, present, present, unknown, present. Use a practice rule that asks for two consecutive valid present readings. The second reading alone doesn't turn the cue on; the third does. On unknown, switch off and reset. The last reading alone should not switch it back on.
 
