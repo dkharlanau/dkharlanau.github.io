@@ -12,7 +12,7 @@ last_reviewed: 2026-12-12
 evidence_review_mode: selective_or_heuristic
 review_method: "Agent page-level editorial review: Compare cost per accepted task, cache-prefix constraints, and cross-tenant failure; benchmark remains speaker-reported. Original talk and transcript were not independently rechecked in this pass; no live SAP or vendor experiment claimed."
 search_intent: "cost per accepted AI agent task and prompt caching"
-last_modified_at: 2026-12-17
+last_modified_at: 2026-12-19
 hide_global_cta: true
 tags: [ai, video-learning, architecture, sap, evaluation]
 career_impact: mapped
@@ -45,29 +45,37 @@ semantic_links:
 ---
 # A Cheap Model Can Still Run an Expensive Agent
 
-**Count what it costs to finish a piece of work that someone can use.** A cheap model call can lead to a costly ticket. An expensive model call can be a good choice if it removes enough work from the rest of the process. The place to compare them is where the next person can act.
+**Compare the full cost of an accepted result, then check whether the change is worth the investment.** A model can get cheaper while the work gets more expensive. To see why, follow a delivery ticket past the point where the AI says it is done.
 
 ## Follow the ticket all the way to the warehouse
 
-Take a delivery ticket that says, “This order didn't arrive.” An assistant reads the note and sends it to the warehouse queue. On its dashboard, a ticket has been handled. The warehouse worker opens it and finds no delivery reference. They now have to search for the order, check which delivery the customer means, and sometimes send it back. The first assistant was cheap at the point where its work stopped. Some of its cost landed on someone else's desk.
+A customer writes, “The filters for order 482 haven't arrived.” The order has two deliveries. One carries the filters, and the other carries the brackets. The warehouse needs the delivery reference and the latest recorded status before it can investigate. A ticket routed to the right queue without the right reference looks complete on an AI dashboard. For the clerk, it is still an open question.
 
-A second assistant uses the order reference to find the delivery and includes a link. It costs more to run. I wouldn't assume that makes it better either. The link must open the right delivery for the clerk, and the evidence must explain why the ticket belongs in that queue. If two open deliveries could match, I'd rather see a request for clarification than a confident link to the first result.
+Start with the order service, an API that returns the deliveries linked to an order. If the ticket already has a structured order and item number, code can look up the delivery. If that lookup is the only missing step, build it first. It is easier to test than asking a language model to work out which record to use. Now take a note that says “the filters,” where the item is described in plain language. A large language model, or LLM, can help interpret the note and propose the matching item. It cannot know whether the delivery arrived just by reading what the customer wrote.
 
-Before comparing the tools, I would ask the warehouse team to agree what counts as an accepted ticket. Set that rule once for both routes. Measure the time until someone can act, and include retries, review, corrections and back-and-forth. Keep unresolved cases in the cost total even though they don't earn credit for a result. If one route handles hard cases and the other only sees simple ones, the cost per accepted ticket won't tell a fair story. Compare similar work or replay the same cases in a test.
+The workflow around the model calls the order service. It checks that the proposed reference belongs to this order and that the caller may see it. A clerk can then accept the routed ticket. If both deliveries contain filters and no other detail distinguishes them, the workflow should ask for clarification. Keep that case in the measurement. A careful handoff made because the evidence was missing is different from a wrong route, but it still takes work to finish.
+
+That is where I'd draw the line for the comparison. Count a delivery ticket as accepted when the warehouse can act on it without searching again, using the reference, status and evidence attached by the workflow. Track clarifications and misroutes separately. Use the same rule for the manual process, the lookup-only option and the AI-assisted version. Give each route comparable work, including the awkward cases. Measure review, retries and corrections as well as calls to the model. If a case goes to manual fallback, count the work there too. It should not disappear because it left the AI queue.
+
+Imagine two systems that have already run on the same set of cases. One has the lower model bill, but the reviewers spend longer checking which delivery the model chose. The other spends more on the model and shows the clerk the exact record that supports the route, so review takes less time. Which one is cheaper? Put the human work and the running costs in the same calculation, then divide by the number of results that passed the acceptance rule. If the review screen explains the difference, try improving the screen before buying a larger model.
 
 ## A better ticket is not automatically a good investment
 
-Here's a small example. Suppose the team gets two hundred comparable tickets a month. Both routes produce one hundred and eighty answers the warehouse can use. After counting review and corrections, the AI route frees ten hours. At sixty euros an hour, the time has a possible value of six hundred euros a month. No one has put six hundred euros back in the bank. If the team can actually use only half the time to clear a backlog or take on work that matters, I'd count three hundred euros of economic value. I'd also ask the team what that useful extra work is, instead of taking the assumption on faith.
+Cost per accepted ticket helps you compare how the routes run. It does not tell you whether to spend money changing them. For that decision, take the best alternative you could actually use. If the order lookup solves most of the problem, compare the AI pilot with that lookup, not with a slow manual process you would replace anyway.
 
-Now compare it with the money the project needs. Say setup costs a thousand euros and ongoing operation costs two hundred a month. In six months, we get eighteen hundred euros of estimated value, and the extra costs amount to twenty-two hundred. That leaves us four hundred euros short. Once it's running, the monthly estimated benefit is a hundred euros higher than the monthly cost, so it would take ten months to recover the setup cost if the assumptions hold. A good month and a good investment are not quite the same thing.
+Here is a worked decision. Suppose the team handles two hundred comparable tickets each month and accepts a hundred and eighty both before and after the change. The alternative takes twenty-six hours and forty minutes a month. The pilot takes sixteen hours and forty minutes, including review and correction, so it frees ten hours. At sixty euros per hour, that's up to six hundred euros of capacity. If the team can put only five hours to useful work, such as clearing a backlog, count three hundred euros of economic value. With the same salaries and overtime, this is not a cash saving.
 
-For the decision, I'd show the hours, the value we think the team can use, and any cash actually saved as separate numbers. If paid overtime goes down, that's something we can check against the bills. Don't count those same hours again as extra capacity. I'd also compare the pilot with a plain lookup that fills in the missing delivery reference. If most of the delay came from a missing field the order service already has, that simple fix may do more for the team than switching models.
+Now allow a thousand euros for setup and two hundred a month for running the pilot. Over six months, the value comes to eighteen hundred euros, against twenty-two hundred euros in extra costs. On these assumptions, the pilot is four hundred euros short of breaking even. It adds one hundred euros of estimated value in each steady month after running costs, so it may earn back the setup cost after ten months. That's an argument about the period and the assumptions. It isn't a promise.
+
+What would change the decision? At six months, a little over six of the ten hours must go to useful work each month just to break even. If the team can use seven and a half hours, the example has a positive economic return. Ask the team which work they will do in that time and check later that it was done. If the project is meant to reduce paid overtime instead, check actual overtime spending and don't count the same hours twice.
 
 ## Know when the average doesn't matter
 
-There is one result I wouldn't trade away for a better average. If an urgent delivery goes to the wrong queue on the new route and the old method would have caught it, stop and find out why. A model can reduce the average time by handling easy cases quickly while creating a costly failure on the edge. Set a separate quality check for that before you start, with a named person who can stop the pilot.
+Now suppose the cheaper route sends a time-sensitive ticket to the wrong warehouse. If finding that failure was part of the pilot, a positive return does not cancel it. Agree on critical failures and who can stop the rollout before seeing the numbers. Compare acceptance counts, but look at the cases behind them too. Two routes can both accept a hundred and eighty tickets while failing on very different orders.
 
-Once the process works, look at what still takes money or time. If the main cost is rereading the same long, stable instructions, it may be worth testing whether the provider can reuse that part of the input. If the cost is people checking delivery references, reducing token use won't fix it. Keep the same case mix and acceptance rule when you try a change. **Count accepted work, price the delay and rework, then ask where the freed time went.** The calculator below gives you a way to challenge those assumptions with your own numbers.
+Only then would I tune the model. If the bill comes from processing the same long instructions each time, check whether your provider can reuse work on the stable opening of the request. This is prompt caching. When a request matches an eligible opening, the service can reuse earlier computation for that part. It still generates a new answer. The current delivery status must still come from an allowed source. If an application instead serves yesterday's whole answer, it may tell the clerk that a delivery is in transit even though it was received this morning. That is a different design choice with different checks.
+
+If most of the time is spent looking up references or reviewing uncertain matches, a better cache may barely move the result. Improve the slow part, run the same cases again, and check that you have not lost the difficult tickets along the way. A useful way to remember the decision is: **count what finished, find where the time went, and keep a separate reason to stop.**
 
 ---
 
@@ -121,11 +129,19 @@ python3 ai_roi.py warehouse.json
 
 The default case should show ten hours freed, EUR 300 of valued capacity per month, EUR 400 of negative value over six months, **−18.2% economic ROI** and a ten-month simple payback. Now change `usable_share` from 0.5 to 0 and to 1. Expect no payback in the first case and approximately +63.6% six-month ROI in the second. Leave the numbers unchanged and set `critical_quality_pass` to false. The estimate stays the same, but the quality gate fails. The calculator checks reported inputs; it cannot verify the quality of a real pilot.
 
+### Decide whether to extend the pilot
+
+1. Start with the unchanged warehouse file. Look for `net_economic_value: -400.0` and `quality_gate_pass: true`. The example clears the quality gate but does not break even in six months.
+2. Change only `usable_share` to `0.75`. The six-month net economic value becomes EUR 500. This is usable capacity valued in euros, not a cash profit. The six-month break-even share is about 61.1%: divide EUR 2,200 by the EUR 3,600 that six months of fully used capacity would be worth.
+3. Keep that share, then set `critical_quality_pass` to `false`. EUR 500 remains on the finance side, but `quality_gate_pass` becomes false. Restore the quality flag to true and change `pilot_accepted` to `179`. The finance result is still EUR 500 and the example gate still fails. In a real pilot, where the missed case happened and how serious it was matter more than this simple count rule.
+
+Before extending a real pilot, write down one activity that could use the freed time, one outcome that would stop the rollout, and who can confirm each one. The local calculator checks this arithmetic and decision logic only. It has not measured model usage, people, warehouse operations, or actual savings.
+
 For an actual pilot, track minutes, quality and cost for a comparable batch before estimating monthly volume. Keep observed results separate from forecasts. For longer or uneven cash flows, compare discounted incremental cash flows as well; don't annualize a good week.
 
 ## Understand the prompt-cache boundary
 
-Many providers reuse a sufficiently stable **prefix** of a repeated prompt. Their match rules, minimum eligible size, price and expiration differ. A stable prefix helps only when the serving provider actually supports caching for your configuration.
+Many providers reuse a sufficiently stable **prefix** of a repeated prompt. Their match rules, minimum eligible size, price and expiration differ. A stable prefix helps only when the serving provider supports caching for your configuration. For a concrete implementation, see [Claude's prompt caching documentation](https://platform.claude.com/docs/en/build-with-claude/prompt-caching). Its usage response distinguishes cache reads and writes; use the measured counts and check current terms rather than assuming every eligible request is a hit.
 
 ~~~text
 Stable: tool contracts + system policy + domain definitions
@@ -152,7 +168,7 @@ Suppose A costs EUR 12 for a batch of 100 cases and B costs EUR 24. The team acc
 
 A needs 24 minutes of review. B needs six. At EUR 1 per minute the cost per accepted answer is EUR 36 / 80 = **EUR 0.45** for A and EUR 30 / 90 = **EUR 0.33** for B, rounded. Now suppose a better evidence display saves A four minutes. A still costs EUR 0.40 per acceptance.
 
-How much review time would A have to save to draw level? I get about **9 minutes 20 seconds** out of 24. I would time the review before negotiating a better token price. The comparison assumes the same acceptance rule and comparable case difficulty. Separately cost what happens to the 20 and 10 unresolved cases.
+How much review time would A have to save to draw level? I get about **9 minutes 20 seconds** out of 24. I would time the review before negotiating a better token price. The comparison assumes the same acceptance rule and comparable case difficulty. The numerator must already include all work measured for the batch, including work spent on those unresolved cases. If follow-up is needed after the measurement window, report its estimated cost separately rather than silently omitting it or counting it twice.
 
 ## A 45-minute spreadsheet exercise
 
@@ -175,6 +191,7 @@ Related: [Token Economics](/labs/ai-ready/build-operate/#token-economics) · [Ag
 ## Update log
 
 <ul class="ai-lesson-log" role="list" aria-labelledby="update-log">
+  <li><time datetime="2026-12-19">2026-12-19</time><span>Rewrote the spoken walkthrough around a delivery ticket, added a break-even exercise and tested two reasons to hold a positive-return pilot.</span></li>
   <li><time datetime="2026-12-18">2026-12-18</time><span>Expanded the spoken lesson to follow accepted delivery tickets, price review and rework, and distinguish usable capacity from cash and payback.</span></li>
   <li><time datetime="2026-12-18">2026-12-18</time><span>Added an English speaking exercise with a new decision to explain and a self-check.</span></li>
   <li><time datetime="2026-12-18">2026-12-18</time> <span>Added a worked AI investment decision and an editable local calculator for economic return, payback and a separate quality gate.</span></li>
