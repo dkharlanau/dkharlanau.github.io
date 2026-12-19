@@ -34644,7 +34644,7 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 24269,
+        "body_characters": 24404,
         "heading_count": 16,
         "headings": [
           "Module ·",
@@ -34664,7 +34664,7 @@
           "Test behaviour before you release",
           "More practice"
         ],
-        "internal_link_count": 53,
+        "internal_link_count": 54,
         "decision": "ready",
         "reason": "Markdown has the minimum title, description, permalink, heading, and substantive-content signals.",
         "indexable": true,
@@ -34988,7 +34988,7 @@
       "source_file": "labs/ai-ready/video-lessons/self-improving-agents-eval-gates.md",
       "canonical_url": "https://dkharlanau.github.io/labs/ai-ready/video-lessons/self-improving-agents-eval-gates/",
       "title": "Can an Agent Improve Itself Without Breaking Production?",
-      "description": "Practical AI Engineer lesson: GEPA, self-improvement, replay, holdout, approvals. Includes source limitations, SAP decisions and measurable exercises.",
+      "description": "Learn to review an agent’s proposed fix, replay it against unseen cases, and approve only the version that passed. Try an offline release gate in Python.",
       "content_type": "labs",
       "section": "ai-ready",
       "clusters": [
@@ -35013,12 +35013,12 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 10562,
+        "body_characters": 14668,
         "heading_count": 10,
         "headings": [
           "The update that arrived without a reply",
-          "Fix the part that allowed the mistake",
-          "Keep a test the proposer has not seen",
+          "Give each part one job",
+          "A green check is not an approval",
           "Speak it through",
           "Self-improvement is a controlled release pipeline",
           "Where to use a model and where not to",
