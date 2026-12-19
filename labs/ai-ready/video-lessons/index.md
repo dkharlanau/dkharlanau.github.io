@@ -132,6 +132,7 @@ I update the course as the field changes. I select recent engineering talks, doc
   <p><strong>Build lesson:</strong> <a href="/labs/ai-ready/engineering/observability/">Follow One Request Before You Change the Model</a>. Use two identical replies to practise finding the right team to call.</p>
   <p><strong>Build lesson:</strong> <a href="/labs/ai-ready/engineering/one-deadline-for-the-whole-request/">One Deadline for the Whole Request</a>. Budget a tool retry without borrowing time from the reply.</p>
   <p><strong>Workshop:</strong> <a href="/labs/ai-ready/engineering/give-the-pilot-a-stop-rule/">Give the Pilot a Stop Rule</a>. Rehearse a failed comparison and decide who turns the assistant off.</p>
+  <p><strong>Before switching the model:</strong> <a href="/labs/ai-ready/engineering/give-the-pilot-a-stop-rule/#change-the-model-not-the-test">Freeze the comparison and verify rollback</a>. Test a rare failure that a better average can hide.</p>
   {% endif %}
   {% if forloop.last %}
   <p><a href="#capstone-a-defensible-sap-solution-architect-answer">Continue to the capstone →</a></p>
