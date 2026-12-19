@@ -45,29 +45,33 @@ semantic_links:
 ---
 # Your Self-Hosted LLM Must Learn to Say No
 
-**Decide whether to start a request by asking whether it can still finish in time.** A model server can accept every request and still fail the people who need it most. A successful response that arrives after someone has made the decision may be worth no more than an honest refusal sent early.
+**Principle: only start work if the answer can still arrive in time to use it.** By the end of this lesson, you should be able to put a small decision in front of a language model: start now, keep the job in a queue, or tell the caller early enough to try another way. The model does not make that decision. The application does.
 
-## What the warehouse needs before the truck leaves
+## Four requests at the loading dock
 
-Picture a warehouse near the end of a shift. One person needs a short explanation of a failed dispatch before a truck leaves. In the background, another team is generating summaries for tomorrow's stock review. Both use the same language model service. If the service takes requests in arrival order, today's dispatch can sit behind dozens of summaries. Nothing has crashed. The service might finish every request and still miss the one deadline that mattered.
+A truck leaves in three minutes. A dispatcher has already opened the shipment record and needs a short explanation of what is missing from the customs form. A language model, or LLM, can turn the available evidence into a checklist someone can read quickly. It cannot clear the truck for departure. That decision still belongs to the dispatch workflow and the people who run it.
 
-I'd start by separating two measurements. How long does the model take once it starts? How long does the person wait from the time they ask until they get an answer they can use? The second includes time in the queue, plus any lookups and follow-up calls the application has to make. If the truck is leaving in three minutes, a model call that could finish in two minutes doesn't help if the request has already waited for two.
+Now add three more requests. The next shift needs a training pack by minute nine. The stock team needs a short report by minute four. Another export needs a four-minute comparison, but the answer is due at minute three. All four arrive together, and for this exercise the model service can handle one request at a time. The training pack happens to arrive first in the list. It would take five minutes.
 
-The check at the entrance is called admission control. It decides what to start, what can wait and what needs another route. It's easier to see with a shared printer. Suppose a dispatch document takes two minutes and is due in three. Start it first. A second job takes two minutes and is due in four. It can wait for the first, but leaves no time to spare in this simple example. Tomorrow's training pack can wait. A fourth job needs four minutes and is due in three. Even an idle printer couldn't make it in time. The useful response to that request is to say so now, not after it has waited in the queue.
+Before we pick a policy, ask what happens if we run the list in that order. The training pack is fine. The dispatcher is already two minutes past the departure window when the customs check even starts. No component needs to crash for this to happen. Every job can return an answer and only one answer can arrive in time to matter. The model's speed on its own cannot tell us whether the dispatcher was served.
 
-## Put priority in the application
+## Put the decision before the model
 
-A model request isn't as predictable as a print job. Some responses are long, some need to read another service, and the system has to estimate how much time remains. I'd start with limits the application controls: how many requests can run together, how long they may wait, and which types can use a reserved share of capacity. The dispatch job gets its priority from what the workflow knows about the task. A request shouldn't move to the front because somebody typed “urgent” into a box.
+Follow the customs request through the system. The dispatcher opens the shipment and clicks a button. The dispatch application reads the departure deadline and checks the user's access to the shipment. An agent, if the workflow needs one, is application code that can ask the model for a checklist and call approved tools for missing facts. For this first version, use a fixed workflow: fetch the permitted record, run known checks in code, then ask the model to explain any gaps that need interpretation. If code can already list the missing fields, skip the model.
 
-For the background summaries, postponing work might be fine as long as people can see when it will resume. For a dispatch request that can't be served in time, I'd return a clear status and offer the next approved route, such as opening the standard incident checklist. A smaller model might help if the team has already checked that it can handle that specific job. I wouldn't silently replace a model and turn a questionable answer into a time-saving statistic.
+Before the workflow sends the prompt, it asks the serving gateway for a slot. The gateway is the part of the application that can see how much work is running and waiting. It gets the task type, the time left, a service-time estimate, and the caller's capacity allowance. Those values come from the application and measured operating data, not from a sentence in the prompt. The gateway makes an admission decision: whether the request should enter this shared service at all. The identity check from Lesson 3 answers a different question. You can be allowed to read a shipment and still be told there is no time to run your model request.
 
-There's another trade-off. If we keep moving new support work ahead of everything, tomorrow's stock review might never finish. Give long-running work its own share or let a waiting job gain priority within the limits the team has agreed. Then check whether the policy helped the people it was intended to help without making everybody else's waiting time unpredictable.
+If the gate says yes, the worker takes the job and calls the model server. A worker is simply a process that runs one assigned job in this exercise. The server performs inference, meaning it runs the model to produce an output from the request. The worker returns the result to the dispatch application, which shows the checklist alongside the record. For monitoring, the gateway records the request identifier, the reason for the decision and the timestamps; it doesn't need to store the prompt.
 
-## Measure the result people could use
+## Decide what can wait
 
-I'd replay the same busy stretch twice, once with the original queue and once with the proposed limits. Start with sample arrivals, durations and deadlines. Record what finished in time, what finished too late and what was turned away. Keep refused jobs in the comparison. Otherwise a policy can appear to perform better simply because it dropped the cases it struggled with. Look at the two groups separately, and try one burst that lasts longer than expected.
+The customs request takes two minutes in the replay and is due at minute three. Give it the first slot. The stock report also takes two minutes, so it can wait and finish at minute four. The training pack can follow and finish at minute nine. Remember the other export? At four minutes of work for a three-minute window, it cannot make its deadline even on an idle worker. Decline it now and point its owner to the approved manual route. A backlog is not a solution to that request.
 
-That tells me whether the queue policy is worth testing with real operating measurements. It doesn't tell me what capacity a particular model server will provide in production. The shortcut I'd keep is **start, wait, or redirect while there is still time to act.** If you can't name the point when a result stops being useful, decide that with the person who needs it before optimizing the queue.
+This plan gets three useful results out of four, compared with one out of four in arrival order. But look at how close the stock report comes. If the customs request takes one minute longer, it still makes its deadline, while the stock report no longer fits. Make that prediction before you run the exercise. In practice, reserve time for responses to travel back and for a person to review them. If the estimates are unreliable, don't promise a time to a queued caller that the service has no way to defend.
+
+There's a second catch. What if a fresh customs request arrives every time a slot opens? Moving rush work to the front may be exactly right for this truck and still wrong for the next shift. Try keeping a share of capacity for routine work or explicitly setting hours for the batch. Look at the share of tasks that finish in time for each group. Otherwise you can improve the average and leave one team waiting all day.
+
+The decision I'd carry into a design review is simple: **Can it fit now? Can it fit later? If neither, what can the caller do instead?** Start with a fixed concurrency limit and a small queue. Make it more elaborate only when real measurements show which requests the simple version is failing, and why.
 
 ---
 
@@ -83,6 +87,14 @@ Close the article and take about a minute to answer aloud in English. A batch qu
 </details>
 
 **Source:** [Harshul Jain (Audible) and Parv Khatri (SAP), "Your Self-Hosted LLM Needs to Say No"](https://www.youtube.com/watch?v=ntVpbyDTYaQ), AI Engineer, 9 November 2026 (52 min). [Searchable transcript](https://ainotes.us/summary/your-self-hosted-llm-needs-to-say-no-harshul-jain-parv-khatri-audible-sap) · [Talk overview](https://aietalks.com/talks/your-self-hosted-llm-needs-to-say-no).
+
+## Build the decision before you connect a model
+
+In the dispatch case, the dispatcher uses the shipment application. The application checks access and sends the deadline and task class to the gateway. Only a scheduled job reaches the worker, which calls the model server and returns the result to the application. Put the gate inside the application if one client owns all the traffic. Give it a shared view of slots when several applications use the same serving pool.
+
+Start with a replay in Python; no packages, GPU, key or model server are needed. When moving to a real gateway, make capacity reservation and queue insertion atomic so two requests cannot both take the last slot. Recheck deadline and capacity when taking an item from the queue; enforce a queue age and output limit separately. Record estimated and actual completion times and the reason for any decline. Start with these measurements before adding a more complex scheduler.
+
+If the gateway exposes an HTTP interface, define three distinct outcomes. A service that retains a queued job should return a job identifier and a way to check its state. If it does not retain the job, don't give the caller the impression it will run. HTTP [429](https://www.rfc-editor.org/rfc/rfc6585.html#section-4) is for rate limiting; temporary service overload may be reported as [503](https://www.rfc-editor.org/rfc/rfc9110.html#section-15.6.4). Even if the server suggests when to retry, the caller should stop when there is no longer enough time.
 
 ## Why request counts are misleading
 
@@ -109,8 +121,6 @@ This explains why **request rate** alone is a weak capacity signal. A workload-a
 | **Reject** | Decline now without allocating GPU memory | A request cannot be served acceptably under current constraints | Over-rejection hurts availability and customer experience |
 
 A queue can hide missed deadlines. Limit its size and how long a task can wait. Tell the caller which refusals are temporary, and bound retries so they don’t add another burst. If a late result is useless, say so rather than keeping the caller waiting.
-
-The talk discusses HTTP responses as practical signals. Do not assume a single status code, retry header or provider extension has universal semantics across all LLM frameworks.
 
 ## Why the SLA belongs to the task, not only the model endpoint
 
@@ -219,11 +229,12 @@ Open risk: Long generation may exceed its estimated memory budget.
 
 **Related:** [Agent Architecture](/labs/ai-ready/agent-architecture/) · [Token Economics](/labs/ai-ready/build-operate/#token-economics) · [Evals and Reliability](/labs/ai-ready/evals-reliability/) · [AI On-Call for SAP AMS](/labs/ai-ready/video-lessons/ai-oncall-sap-ams/).
 
-*Evidence boundary: presentation examples and reported performance come from the speakers. The SAP workload, sample request contract, experiment and decision are original synthetic learning material. The written exercise was checked locally on a fixed queue and a one-minute duration change. The original recording was not independently rechecked.*
+*Evidence boundary: presentation examples and reported performance come from the speakers. The SAP workload, sample request contract, experiment and decision are original synthetic learning material. The written exercise was checked locally on a fixed queue and a one-minute duration change. This does not establish real throughput, response quality or fairness under a continuous load. The original recording was not independently rechecked.*
 
 ## Update log
 
 <ul class="ai-lesson-log" role="list" aria-labelledby="update-log">
+  <li><time datetime="2026-12-19">2026-12-19</time><span>Rebuilt the spoken lesson around the dispatch replay, showing where the model runs, how the gateway makes its decision and what a longer job changes.</span></li>
   <li><time datetime="2026-12-18">2026-12-18</time><span>Expanded the spoken lesson with a dispatch deadline, queue priorities and a comparison that counts late and refused work.</span></li>
   <li><time datetime="2026-12-18">2026-12-18</time><span>Added an English speaking exercise with a new decision to explain and a self-check.</span></li>
   <li><time datetime="2026-12-18">2026-12-18</time><span>Rewrote the printer example around three choices: start, wait, or decline. Added a four-request Python replay so you can compare how many finish on time.</span></li>
