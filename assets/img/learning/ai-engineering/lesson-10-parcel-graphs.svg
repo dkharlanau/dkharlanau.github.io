@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="384" viewBox="0 0 480 384" role="img" aria-labelledby="title desc">
+<title id="title">Three jobs for graph engineering</title>
+<desc id="desc">Context links the order through P2 to P3. Procedure asks for a receipt for every expected parcel. Execution keeps the case open when only handover is known.</desc>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0l10 5-10 5z" fill="#275c92"/></marker></defs>
+<rect width="480" height="384" rx="20" fill="#edf4fd"/>
+<g fill="#fff" stroke="#abc1d9" stroke-width="2">
+<rect x="20" y="14" width="440" height="108" rx="13"/><rect x="20" y="130" width="440" height="104" rx="13"/><rect x="20" y="242" width="440" height="128" rx="13"/>
+</g>
+<g fill="#142f4f" font-family="system-ui,sans-serif" font-size="20" font-weight="700">
+<text x="38" y="43">1. Context: find the current label</text>
+<text x="38" y="159">2. Procedure: check the proof</text>
+<text x="38" y="272">3. Execution: choose an allowed step</text>
+</g>
+<g fill="#dcecff" stroke="#a4bfdf" stroke-width="1.5">
+<rect x="39" y="77" width="87" height="30" rx="6"/><rect x="181" y="77" width="75" height="30" rx="6"/><rect x="363" y="77" width="75" height="30" rx="6"/>
+<rect x="39" y="178" width="150" height="36" rx="6"/><rect x="235" y="178" width="203" height="36" rx="6"/>
+<rect x="39" y="292" width="150" height="32" rx="6"/><rect x="235" y="292" width="203" height="32" rx="6"/>
+</g>
+<g fill="none" stroke="#275c92" stroke-width="2" marker-end="url(#arrow)">
+<path d="M128 92h49"/><path d="M259 92h99"/><path d="M190 195h40"/><path d="M190 308h40"/>
+</g>
+<g fill="#142f4f" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="650" font-size="17">
+<text x="82" y="98">Order</text><text x="218" y="98">P2</text><text x="400" y="98">P3</text>
+<text x="114" y="201">Dispatch list</text><text x="337" y="201">Receipt for each parcel</text>
+<text x="114" y="314">Handover only</text><text x="337" y="314">Keep the case open</text>
+</g>
+<g fill="#375776" font-family="system-ui,sans-serif" font-size="14" font-weight="650">
+<text x="267" y="76">Reissued as</text><text x="39" y="349">The model explains. The workflow enforces.</text>
+</g>
+</svg>
