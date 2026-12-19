@@ -34431,7 +34431,7 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 10425,
+        "body_characters": 16254,
         "heading_count": 10,
         "headings": [
           "One customer, two different places to sell",
@@ -34440,7 +34440,7 @@
           "Speak it through",
           "Distinguish three data operations",
           "The evidence package for one cell",
-          "The value changed while the spreadsheet was open",
+          "Try the write in a local database",
           "Which changes are safe to automate?",
           "Build a practical review workbook",
           "Update log"
@@ -34637,7 +34637,7 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 23388,
+        "body_characters": 23578,
         "heading_count": 16,
         "headings": [
           "Module ·",
@@ -34657,7 +34657,7 @@
           "Test behaviour before you release",
           "More practice"
         ],
-        "internal_link_count": 47,
+        "internal_link_count": 48,
         "decision": "ready",
         "reason": "Markdown has the minimum title, description, permalink, heading, and substantive-content signals.",
         "indexable": true,
