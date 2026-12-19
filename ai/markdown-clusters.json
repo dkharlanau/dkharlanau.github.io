@@ -34645,7 +34645,7 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 24719,
+        "body_characters": 24892,
         "heading_count": 16,
         "headings": [
           "Module ·",
@@ -34665,7 +34665,7 @@
           "Test behaviour before you release",
           "More practice"
         ],
-        "internal_link_count": 56,
+        "internal_link_count": 57,
         "decision": "ready",
         "reason": "Markdown has the minimum title, description, permalink, heading, and substantive-content signals.",
         "indexable": true,
@@ -35121,11 +35121,11 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 9986,
+        "body_characters": 15671,
         "heading_count": 9,
         "headings": [
           "The address that reached the monitor, not the warehouse",
-          "Write the contract before publishing the tool",
+          "Follow one request through the system",
           "Know when a fixed tool is too narrow",
           "Speak it through",
           "Two engineering levers",

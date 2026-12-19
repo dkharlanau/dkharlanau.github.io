@@ -12,7 +12,7 @@ last_reviewed: 2026-12-12
 evidence_review_mode: selective_or_heuristic
 review_method: "Agent page-level editorial review: Review task-oriented interfaces, sandbox isolation and deterministic composition; SAP interfaces are hypothetical. Original recordings and external product references were not independently rechecked; no live SAP or vendor experiment claimed."
 search_intent: "design task oriented MCP tools and code mode for enterprise agents"
-last_modified_at: 2026-12-17
+last_modified_at: 2026-12-19
 hide_global_cta: true
 tags: [ai, video-learning, architecture, sap, evaluation]
 career_impact: mapped
@@ -55,19 +55,23 @@ If I give the model a list of raw customer and delivery endpoints, it may find t
 
 I'd build a read-only address check. It takes a customer or delivery reference and looks up those three observations. The service verifies that all three refer to the same delivery, not just to someone with the same name. It returns what each source says and when it was read. If the message was accepted and the warehouse still shows forty-two, the answer should say so plainly. If the warehouse lookup timed out, the result is different: we couldn't verify the destination. An empty field is not a sensible way to represent both cases.
 
-## Write the contract before publishing the tool
+## Follow one request through the system
 
-Start with a normal function or a small web service. Give it typed inputs and results that distinguish a match, a mismatch and a result you couldn't verify. Record the source references and timestamps as part of the response. Then build three fixtures: the warehouse has the new address, the warehouse still has the old one, and the warehouse is unavailable. Add a fourth where the message belongs to another delivery. You can test the service without a model and check that it never reports success just because it found a message.
+Picture a support analyst typing, “Did the address correction for delivery D204 reach the warehouse?” The language model understands the question and proposes a call to the address check with that delivery reference. It doesn't contact the warehouse itself. A regular support screen could call the same check from a button, with no model at all.
 
-The tool runs under the permissions allowed for the person making the request. That decision belongs in the service, not in the model's prompt. The service should not return records the person cannot access, and I wouldn't add a resend or edit option to this tool. Support asked what happened. If an authorized person later needs to correct the address, that is a separate operation with its own rules.
+The application knows who is signed in. If it uses the Model Context Protocol, or MCP, it is the host. Its MCP client carries the tool call to the MCP server, where a small adapter invokes the address-check service. The service checks whether the caller can see this delivery before reading any records. It then reads the order, the message monitor and the warehouse, in that order. None of those three reads is a decision for the language model. The warehouse owns the record that staff will use to print the label.
 
-If several agent clients need the same check, the Model Context Protocol, or MCP, can give them a common way to discover and call it. I'd expose the existing function through an MCP server rather than rewrite the checks there. The server can describe the input and what the result means. It does not turn an incomplete result into proof or grant a user access just because a client can see the tool name.
+There is a detail worth slowing down for. A match on the street number alone tells us that the warehouse currently shows the same number. It doesn't tell us that this particular correction got there. The customer might have made another change since then. When both systems keep a change reference, check it alongside the delivery reference and the address. If the warehouse cannot tell you which change it applied, say what you know without claiming more. “The number matches; I can't confirm which update applied it” is a useful answer.
+
+The result goes back through the server and client to the application. The application displays the status the check returned. The model can help explain it, but it should not turn “we couldn't verify it” into “it probably worked.” I would keep the result and the evidence visible even if the explanation fails. The same rule applies to permissions: finding a tool in the catalog isn't permission to read a delivery. The signed-in user's access is enforced by the service, not by a name the model puts in the request.
+
+So build the check as a normal function first. If one application owns the whole workflow, a direct call may be all you need. Add MCP when you want different compatible clients to discover and reuse the same check without each team inventing its own tool interface. The protocol carries the request and the result; it doesn't decide what counts as delivery evidence.
 
 ## Know when a fixed tool is too narrow
 
-Now the same team brings two large exports. They don't know which columns match, and the useful comparisons might depend on what each file contains. This is where an agent could write a small program to inspect and compare the approved files. Run that code in a workspace with only the necessary files, restricted network access and a time limit. Have it save a compact result with enough examples for a person to verify. It doesn't need a credential that can update a warehouse record.
+Now suppose support has two approved exports and no single delivery to look up. One file uses a delivery reference, and the other stores a shipment reference that several deliveries can share. Which rows belong together isn't clear yet. A fixed “check this delivery” tool won't answer that question. I would first inspect a few rows and agree on the match rule. If the rule settles down, use a saved query or script. If it keeps changing as you inspect the files, code mode is an option: the agent proposes small programs to run in an isolated environment with only the approved files. The resulting comparison still needs examples someone can check.
 
-I would not build that workspace to answer one fixed address question. Equally, I wouldn't publish thirty separate file operations and force the model to make every comparison through them. Match the tool to the shape of the work. **If the checks stay the same, build them into the tool. If the investigation changes, give it a controlled place to run.** In both cases, start by defining the evidence the user needs.
+The choice isn't between a clever agent and an old-fashioned API. Ask what you already know about the next step. If you can name the same reads and checks every time, put them in code and expose the result. If you can't, give the investigation room to change without giving it more access than the job needs. For the address case, the phrase I'd take away is **find the change, then check the place where it matters.**
 
 ---
 
@@ -126,14 +130,93 @@ A programming shell with broad credentials, filesystem access and unrestricted n
 
 ## 50-minute exercise: redesign a tool catalog
 
-Take six synthetic operations: read source BP, read target BP, list message status, get trace, resend message, change field. Build a task-oriented interface for **diagnosis only**.
+Start with the **15-minute Python exercise** below. It compares a bad completion rule, “the monitor accepted it,” with a read-only tool contract that reports what the warehouse can actually confirm.
 
-Then compare:
-1. Six generic operations directly offered to an agent.
-2. One read-only snapshot tool that composes four reads in deterministic code.
-3. A sandbox script with only the four read functions.
+~~~text
+Support question → application → LLM proposes check(delivery)
+Application / MCP client → MCP server → address check
+Address check → order / monitor / warehouse
+Address check → application → status and evidence shown
+~~~
 
-Measure which produces the most accurate evidence, fewest model tokens, clear error states and smallest permission surface. **Do not add resend or change-field actions to the experimental agent.**
+Save the code as `address_check.py` and run `python3 address_check.py`. All records live in memory. An observation is a tuple: delivery reference, change reference and current number or monitor status. The local test uses a fixed access decision so you can see where validation belongs. It is not a login or a production access check.
+
+~~~python
+from dataclasses import dataclass
+
+
+@dataclass(frozen=True)
+class Snapshot:
+    source: tuple
+    message: tuple
+    warehouse: tuple | None
+
+
+def address_check(delivery, allowed_deliveries, load_snapshot):
+    if delivery not in allowed_deliveries:
+        return "denied", {}
+
+    evidence = load_snapshot(delivery)
+    src, msg, wh = evidence.source, evidence.message, evidence.warehouse
+    visible = {
+        "source_change": src[1] if src[0] == delivery else None,
+        "message": msg[2] if msg[:2] == src[:2] == (delivery, src[1])
+        else "unverified",
+        "warehouse_change": None,
+    }
+
+    if src[0] != delivery or wh is None or wh[0] != delivery:
+        return "unverified", visible
+
+    visible["warehouse_change"] = wh[1]
+    visible["warehouse_number"] = wh[2]
+    if wh[2] != src[2]:
+        return "different", visible
+    if wh[1] != src[1]:
+        return "value_only", visible
+    return "confirmed", visible
+
+
+source = ("D204", "C8", 24)
+accepted = ("D204", "C8", "accepted")
+old = ("D204", "C7", 42)
+new = ("D204", "C8", 24)
+cases = [
+    (Snapshot(source, accepted, new), "confirmed"),
+    (Snapshot(source, accepted, old), "different"),
+    (Snapshot(source, accepted, None), "unverified"),
+    (Snapshot(source, accepted, ("D205", "C8", 24)), "unverified"),
+    (Snapshot(source, accepted, ("D204", "C7", 24)), "value_only"),
+    (Snapshot(source, ("D204", "C7", "accepted"), old), "different"),
+    (Snapshot(("D205", "C8", 24), accepted, new), "unverified"),
+]
+
+for example, expected in cases:
+    decision, facts = address_check("D204", {"D204"}, lambda _: example)
+    assert decision == expected, (example, decision, expected)
+    if example.message[:2] != example.source[:2]:
+        assert facts["message"] == "unverified"
+
+
+def unexpected_read(_):
+    raise AssertionError("Denied callers must not trigger reads")
+
+
+assert address_check("D204", set(), unexpected_read) == ("denied", {})
+
+# A monitor-only rule gives the same answer for four different states.
+wrong_rule = lambda case: "confirmed" if case.message[2] == "accepted" else None
+assert sum(wrong_rule(case) != expected for case, expected in cases) == 6
+print("8 checks passed; the monitor-only rule missed 6 of 7 cases.")
+~~~
+
+The warehouse is authoritative for the address it will use. In this lab, the monitor is useful evidence for diagnosis, not a gate on a confirmed warehouse read. Matching addresses with different change references return `value_only`. A failed lookup returns `unverified`, not `different`. Try changing the timeout case to return `confirmed` and rerun the checks. The expected outcome is an assertion failure, even though the message was accepted.
+
+Use the rest of the exercise to move from the local function to a real interface design:
+
+1. **Define the result.** Record the source, destination, change reference and observation time. Agree which version marker proves application and how old a warehouse read can be before it must be reported as unverified. The in-memory exercise omits timing; don't assume it has solved that problem.
+2. **Try the adapter.** If another client needs the check, wrap it with an official MCP SDK. Give the tool one required argument, the delivery reference. Do not accept the user's identity as a model-supplied argument. Use [MCP Inspector](https://github.com/modelcontextprotocol/inspector) to inspect the schema and call the tool directly. [MCP Architecture](https://modelcontextprotocol.io/docs/learn/architecture) explains the host, client and server roles. The [MCP tools specification](https://modelcontextprotocol.io/specification/2025-11-25/server/tools) describes discovery, calls and structured results.
+3. **Compare the designs.** Sketch the original catalog: read order, read warehouse, read message, read trace, resend and edit. Keep resend and edit off both test surfaces. Compare the four-read catalog with the one read-only check on the same cases. If you later run the two with a model, record evidence completeness, incorrect confirmations, tool calls and token use separately. This exercise measures the checker and the monitor-only rule. It does not measure model accuracy or the latency of an MCP transport.
 
 **Architect question:** When should a tool return a structured state snapshot rather than let the LLM query all underlying APIs individually?
 
@@ -148,6 +231,7 @@ Related: [Tools and MCP](/labs/ai-ready/tools-mcp/) · [Agent with Approval](/la
 ## Update log
 
 <ul class="ai-lesson-log" role="list" aria-labelledby="update-log">
+  <li><time datetime="2026-12-19">2026-12-19</time><span>Followed one address check from the language model through MCP to the business service. Added an offline Python exercise on change references, unavailable evidence and access checks.</span></li>
   <li><time datetime="2026-12-18">2026-12-18</time><span>Expanded the spoken lesson with an address verification tool, four test cases and a comparison with isolated code.</span></li>
   <li><time datetime="2026-12-18">2026-12-18</time><span>Explained when a normal tool interface is enough and when MCP can help. Added an English speaking exercise with a new decision to explain and a self-check.</span></li>
 </ul>
