@@ -45,27 +45,31 @@ semantic_links:
 ---
 # Not Every Agent Decision Needs a Language Model
 
-**Choose the simplest method you can test for each decision.** An application can use a fixed rule for one step, a classifier for another, and a language model for the part that needs investigation. The problem starts when routing, diagnosis and approval all look like one decision. A good guess about which team should look first is not proof of what went wrong, and it is not permission to fix it.
+**Principle: use a model only for the part of a decision you cannot reliably specify in code.** When a trusted system already gives you the answer, look it up. When the wording is unclear but the next step is to pick a team, suggest a category. Save a large language model, or LLM, for the part that needs to compare evidence or explain what to check next. These are three different jobs, even if they all happen on the same support ticket.
 
-## Three messages in the same inbox
+## What is missing from this shipment?
 
-An operations team receives support requests about shipments. The first message comes with a record from the integration service. It says a shipment update was rejected because a required reference was missing. The team already has a checklist for that status. To route the request, a program can read the status and open the checklist. There is no useful second opinion for a language model to offer on that step. We have a decision the team has agreed and evidence the application can read.
+A warehouse operator opens a support ticket: “Order 418 is at the packing desk, but the dispatch screen will not let me complete it.” Start by asking what you want the system to do in the next minute. Is it choosing who should look at the ticket? Is it finding the cause? Or is it changing the order? If you do not separate those questions, a suggestion about the right team can end up looking like a decision to change stock.
 
-The second message says, “The warehouse isn't seeing orders from our new branch.” There's no error code. A support specialist may have a rough idea of which team should look first, but the words alone don't tell us what failed. Has the order been created at the source? Do we know the new branch's reference in the receiving system? Is the user looking at the right warehouse? If the next decision is only which team should take a first look, that's a smaller job than diagnosing the incident.
+Let's read the order's current record. The integration service says the dispatch update was rejected because the shipment reference is missing. The application confirms that the record belongs to order 418, that it is current, and that the reference field is empty. The support team already has a checklist for this case. A rule in the support service can send the ticket straight to that checklist. No model needs to translate “empty” into a second opinion. A model could make the wording friendlier later, but it adds nothing to the route.
 
-A classifier can help with that smaller job. It suggests a label from an agreed list, such as order entry, integration or warehouse support. Start with examples marked by the people who handle the inbox. A small classification model or even a few simple text rules may be enough if these labels are stable. Keep an option for cases that don't fit. If the model has to choose a label for every message, it will send something somewhere even when the person didn't give it enough to go on.
+Now rewind the same ticket. Suppose the authoritative record isn't available yet, and all we have is the operator's note and a confirmed order number. We still have a useful decision to make: which team should take a first look? A classifier reads text and suggests a label from a short list, such as shipping support, integration support or order entry. It cannot look up stock unless the application explicitly gives it that job, and it cannot infer a confirmed cause from a label. “Shipping support” means “start here,” not “shipping is at fault.”
 
-Now consider a third message. The source has the order, the integration service says it delivered an update, and the warehouse still sees nothing. Picking a team isn't enough here. Someone needs to compare the evidence and decide which fact to check next. A language model can help frame that investigation, especially when the notes aren't written in one standard format. I would let it propose a read-only check and show which record led to the suggestion. It doesn't get to correct the order or declare the incident closed just because it's helping with the investigation.
+I would make it easy for the support specialist to return the ticket or pick another queue. If the note just says “it's broken again” and has no identifiable order, ask for the order number before routing it. That choice has a name: abstention. The system says it does not have enough to suggest a route. A one-question handoff is usually more useful than a confident guess.
 
-## Build a route for the cases you cannot settle
+## When a model starts to earn its place
 
-I would keep the boundary between those steps visible in the application. A known failure status goes to the agreed checklist. A text classification can suggest a queue, and the application records that it was a suggestion. A harder case gets an evidence check or a handoff to support. If there isn't enough evidence to act, give the next person the last confirmed fact and the first question that's still open.
+Advance the clock. The operator refreshes the same ticket. The integration service now says it delivered the update, but the warehouse still shows the old state. A rule can spot that the records disagree. It cannot always tell you why. “Delivered” might mean the next service accepted the message, rather than that the warehouse applied it. Before saying either system failed, I'd check which service owns the warehouse state and whether the two records describe the same update.
 
-That last route is part of the design. Suppose the suggestion from the classifier is “integration”, but the order record shows the source never created any order. I would give the verified record more weight. Conversely, a classifier that sends nearly everything to people might avoid routing errors but add no value. Both failure modes belong in the test, not just the one that looks bad on a dashboard.
+Here's where I would consider an LLM. An agent is the application component that uses the model to propose the next step and invokes approved tools to carry it out. The support service sends it the confirmed order number, the two permitted records, and the question it needs to answer. The model can propose checking the receiving service's processing result and explain why that would help. The application checks that the proposed lookup is allowed, and an approved read-only tool asks the receiving service for the result. That tool returns a record, an empty result or a failure. If it times out, the agent should hand back what it knows so far. A timeout is not an empty record, and neither is permission to edit the order.
 
-Here is the comparison I'd run. Start with the fixed routing rule and a handoff for everything else. Run the same saved tickets again with the classifier added, while keeping the destination list the same. Ask the reviewer to mark the right first owner from the evidence before seeing either recommendation. Then count accepted routes, cases sent back, and time until the right team can start work. Review both cases where automation helped and cases where it added a handoff. Include a rare but urgent case and a message that does not belong in this inbox at all. If the common cases move faster, but the rare urgent case goes to a slow queue, the average doesn't settle the decision. Look at what you can do to keep that urgent case visible before expanding the pilot.
+Now try a slightly awkward question. Suppose the classifier gives a very high score to “integration,” but a fresh record shows that the source never created the dispatch update. What should take priority? The record can support a specific check, while the score tells us only how strongly the text resembled one of the labels. I would keep the record and its reason in the result, not let the text label quietly overwrite it. When two records that should agree do not agree, however, choosing the one with the nicer explanation does not resolve the conflict.
 
-A good result might be to stop after the rule and a clear handoff. It might also be to keep the classifier for a few common categories and use a language model only when someone needs help checking evidence. The shortcut I use is **check with code, sort with a classifier, investigate with a model.** If none can settle the question from the available facts, the right next step is a useful handoff.
+## Build a baseline, not a showcase
+
+I'd start with rules and a clear handoff, then replay the same tickets with one more option. If I add the classifier, I would check whether the right team starts sooner and how often the first team sends a ticket back. I'd keep the difficult and urgent cases in the comparison, including a case the system should leave with a person. If I add model-assisted investigation, the question is different: did it propose a permitted, useful next check and point to the evidence for it? Getting the team right does not prove it got the cause right.
+
+The design is good enough when it moves a ticket one reliable step forward. Sometimes that is a checklist. Sometimes it is a likely owner or a useful question instead of a guess. The memory cue I'd use is **check the fact, sort the request, investigate the gap.** In all three cases, approval for a change belongs to the business workflow.
 
 ---
 
@@ -103,19 +107,18 @@ A rule is not the same thing as a decision model. Start with ordinary code when 
 
 ~~~text
 Incoming incident
-  -> Rule gate
-       invalid ID?                  -> reject
-       explicit processing failure? -> known diagnostic workflow
-       ambiguous description?       -> classifier
-  -> Classifier with allowed labels
-       master_data / configuration / integration / unknown
-  -> Confidence and evidence gate
-       high enough on tested data?  -> selected read-only workflow
-       otherwise                    -> LLM-assisted analysis or human triage
-  -> Verified result with source references
+  -> Support service checks reference and separates any write request
+  -> Decision with the available evidence
+       confirmed rejection?          -> checklist selected by rule
+       conflicting current records?  -> approved read-only investigation
+       text only with a reference?   -> optional category suggestion
+       missing reference?            -> ask for the order
+       no useful route?              -> human triage
+  -> Show the next step, reason and any source reference
+Requested changes go to the approval workflow separately.
 ~~~
 
-Do not hardcode an arbitrary confidence threshold and call it “safe”. Calibrate routing on representative test cases, include out-of-distribution examples, monitor false routing, and keep an **abstain** state. A very confident model can still be wrong.
+If the team manages many stable rules outside the code, a decision table maintained with the process owner can help. The [Object Management Group's DMN overview](https://www.omg.org/dmn/index.htm) explains a standard for representing business decisions. Start with a Python function for the handful of routes here. Do not hardcode an arbitrary confidence threshold and call it “safe”. Calibrate routing on representative test cases, include out-of-distribution examples, monitor false routing, and keep an **abstain** state. A very confident model can still be wrong.
 
 ## One small contract
 
@@ -157,6 +160,54 @@ Use four routes: **rule**, **classification**, **investigate**, or **ask first**
 
 A sheet or even paper is enough for this pass. If a classifier later reduces triage effort on an unseen set, use it for that narrow job. Compare an LLM only where the next read depends on what earlier checks reveal. Keep the same permission checks either way.
 
+## Replay the decision in Python
+
+Save the following as `route_ticket.py` and run `python3 route_ticket.py`. Python's [unit-testing documentation](https://docs.python.org/3/library/unittest.html) is a next step if your team moves these cases into its test suite. The fixture named `evidence` represents an application check, not a field copied from a ticket. Before setting it in a real implementation, verify order identity, freshness and the relevant source. The classifier label is a prepared input. This exercise runs no classifier or LLM.
+
+Predict what happens when the same label is offered for a confirmed rejection, a text-only ticket and two conflicting records. Then run the eight independent expectations below. Both versions read the same inputs. Only the second version can use the optional label.
+
+~~~python
+LABELS = {"shipping", "integration", "order_entry"}
+
+
+def route(reference, evidence, label=None, *,
+          allow_suggestion=False, change_requested=False):
+    if not reference:
+        return "ask_for_order"
+    if change_requested:
+        return "approval_handoff"
+    if evidence == "confirmed_missing_reference":
+        return "reference_checklist"
+    if evidence == "conflicting_current_records":
+        return "propose_read_only_check"
+    if evidence == "text_only" and allow_suggestion and label in LABELS:
+        return "suggest_" + label
+    return "human_triage"
+
+
+assert route("418", "confirmed_missing_reference", "integration",
+             allow_suggestion=True) == "reference_checklist"
+assert route("418", "text_only", "shipping") == "human_triage"
+assert route("418", "text_only", "shipping",
+             allow_suggestion=True) == "suggest_shipping"
+assert route("418", "conflicting_current_records", "shipping",
+             allow_suggestion=True) == "propose_read_only_check"
+assert route("", "text_only", "integration",
+             allow_suggestion=True) == "ask_for_order"
+assert route("418", "text_only", "unrecognized",
+             allow_suggestion=True) == "human_triage"
+assert route("418", "lookup_timed_out", "shipping",
+             allow_suggestion=True) == "human_triage"
+assert route("418", "confirmed_missing_reference", "shipping",
+             change_requested=True) == "approval_handoff"
+print("8 routing checks passed")
+~~~
+
+**What to check in the output:** enabling suggestions changes the text-only ticket, not the confirmed checklist or the evidence conflict. The timeout and an unrecognized label still reach a person. The handoff never carries out a change. In a real design you can retain a routing suggestion for a reviewer alongside a write request, but the two outputs must stay separate.
+
+Make one mistake on purpose: move the optional label check above the evidence checks and let it run for all evidence values. Which assertion catches the problem first? The first case fails: a confirmed missing reference is sent to a suggested queue instead of the agreed checklist. Put the check back before continuing. This proves only the behavior of this small router on the published inputs. It does not measure classification quality, latency or production value.
+
+
 ## Take it further: compare three routing designs
 
 Create 30 practice incidents: ten master-data defects, ten configuration or process-rule defects, and ten integration failures. Write some descriptions that sound alike even though they belong to different categories. Reserve new examples for a final check after you have made your routing choices.
@@ -167,23 +218,24 @@ Evaluate three implementations on the **same cases**:
 2. Rules plus a constrained classifier.
 3. Rules plus a bounded LLM investigation.
 
-Record routing accuracy, dangerous false classifications, abstentions, time, tool calls, provider cost and reviewer interventions. A higher accuracy score is not enough if the design increases unauthorized writes or hides uncertainty.
+Compare the first two designs on the correct first owner, transfers, abstentions and time to the right team. For the third, score the usefulness, permission and evidence of the proposed read separately. Keep results for urgent and rare cases visible. Track time, tool calls, cost and reviewer work for each design. A change to an order is not a routing metric; test separately that routing cannot write.
 
 **Architect question:** A classifier is cheaper and faster but misroutes 2 of 30 cases. One case would trigger a production master-data change. Can it still be the default router? Separate routing suggestions from execution authority in your answer.
 
 ## What this changes in a real architecture
 
-A language model is excellent at synthesis, ambiguity and explanation. It should not become a replacement for equality checks, mappings, validation tables, policy rules or authorization decisions.
+A language model can help summarize permitted evidence and draft an explanation. Check its claims against the original records. It should not become a replacement for equality checks, mappings, validation tables, policy rules or authorization decisions.
 
 **Takeaway:** Code the decision you can specify. Use a model for the part you can’t, and keep the right to act outside the model.
 
 **Related:** [System Boundaries](/labs/ai-ready/system-boundaries/) · [Agent Architecture](/labs/ai-ready/agent-architecture/) · [Evals and Reliability](/labs/ai-ready/evals-reliability/).
 
-*Evidence boundary: RDM is the speaker's research and architectural proposal. The SAP routing design is illustrative, not a reported production result. The educational design was agent-reviewed; the recording was not independently rechecked.*
+*Evidence boundary: RDM is the speaker's research and architectural proposal. The SAP routing design is illustrative, not a reported production result. The offline Python exercise verifies routing rules on eight written cases; it does not evaluate a model. The educational design was agent-reviewed; the recording was not independently rechecked.*
 
 ## Update log
 
 <ul class="ai-lesson-log" role="list" aria-labelledby="update-log">
+  <li><time datetime="2026-12-19">2026-12-19</time><span>Rebuilt the spoken lesson around one dispatch ticket, with an offline routing replay and separate checks for routing and investigation.</span></li>
   <li><time datetime="2026-12-18">2026-12-18</time><span>Expanded the spoken lesson with three support messages and a comparison that looks at accepted routes, handoffs and rare urgent cases.</span></li>
   <li><time datetime="2026-12-18">2026-12-18</time><span>Added an English speaking exercise with a new decision to explain and a self-check.</span></li>
   <li><time datetime="2026-12-18">2026-12-18</time><span>Added six incidents and an answer key. Practise choosing a rule, a classifier, a language model, or a handoff without running a model.</span></li>
