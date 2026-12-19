@@ -122,6 +122,7 @@ I update the course as the field changes. I select recent engineering talks, doc
   <p><strong>Build lesson:</strong> <a href="/labs/ai-ready/engineering/split-by-case-not-by-row/">Split by Case, Not by Row</a>. Keep related cases together before trusting a score on new examples.</p>
   {% elsif module.id == 4 %}
   <p><strong>Before trusting a green check:</strong> In <a href="/labs/ai-ready/video-lessons/evidence-backed-ai-prs/">Lesson 18</a>, distinguish an old passing run from evidence that the new import handles blank, spaces-only and valid customer numbers.</p>
+  <p><strong>Before calling a job finished:</strong> In <a href="/labs/ai-ready/video-lessons/agent-platform-beyond-model-harness/">Lesson 19</a>, stop a Python worker before and after saving a report, then inspect what a fresh worker can recover.</p>
   <p><strong>Build lesson:</strong> <a href="/labs/ai-ready/engineering/a-rollback-does-not-empty-the-queue/">A Rollback Does Not Empty the Queue</a>. Decide what happens to drafts created before a rollback.</p>
   <p><strong>Build lesson:</strong> <a href="/labs/ai-ready/engineering/when-to-reuse-an-ai-answer/">When Can You Reuse an AI Answer?</a> Test whether a saved reply still matches the current policy before reusing it.</p>
   <p><strong>Build lesson:</strong> <a href="/labs/ai-ready/engineering/observability/">Follow One Request Before You Change the Model</a>. Use two identical replies to practise finding the right team to call.</p>

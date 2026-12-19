@@ -3,7 +3,7 @@
   "id": "https://dkharlanau.github.io/labs/ai-ready/video-lessons/agent-platform-beyond-model-harness/#knowledge",
   "url": "https://dkharlanau.github.io/labs/ai-ready/video-lessons/agent-platform-beyond-model-harness/",
   "title": "The Agent Was Fine. The Platform Failed.",
-  "description": "How to build reliable agent platforms with sandboxes, durable state, scheduling, tenancy and recovery for enterprise work.",
+  "description": "Follow one report through an LLM, agent, worker and save hook. Use Python and SQLite to see what a second worker can recover after a stop.",
   "language": "en",
   "author": {
     "id": "https://dkharlanau.github.io/#dkharlanau",
@@ -14,14 +14,14 @@
     "status": "reviewed",
     "verified": true,
     "last_reviewed": "2026-12-12",
-    "last_modified_at": "2026-12-17",
+    "last_modified_at": "2026-12-19",
     "evidence_review_mode": "selective_or_heuristic",
     "publication_wave": null,
     "date_published": null,
-    "content_updated_at": "2026-12-17",
+    "content_updated_at": "2026-12-19",
     "last_reviewed_at": "2026-12-12",
     "schema_updated_at": null,
-    "significant_lastmod": "2026-12-17"
+    "significant_lastmod": "2026-12-19"
   },
   "search": {
     "intent": "reliable enterprise agent platform sandbox state and recovery",

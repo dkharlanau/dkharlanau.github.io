@@ -33899,7 +33899,7 @@
       "source_file": "labs/ai-ready/video-lessons/agent-platform-beyond-model-harness.md",
       "canonical_url": "https://dkharlanau.github.io/labs/ai-ready/video-lessons/agent-platform-beyond-model-harness/",
       "title": "The Agent Was Fine. The Platform Failed.",
-      "description": "How to build reliable agent platforms with sandboxes, durable state, scheduling, tenancy and recovery for enterprise work.",
+      "description": "Follow one report through an LLM, agent, worker and save hook. Use Python and SQLite to see what a second worker can recover after a stop.",
       "content_type": "labs",
       "section": "ai-ready",
       "clusters": [
@@ -33924,12 +33924,13 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 11694,
-        "heading_count": 11,
+        "body_characters": 14364,
+        "heading_count": 12,
         "headings": [
           "The problem: a good answer can disappear",
           "Where the LLM, agent and worker fit",
           "What the hook saves",
+          "When the same rule is not enough",
           "Build it: one worker and one database",
           "Speak it through",
           "Separate three layers",
@@ -34644,7 +34645,7 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 24571,
+        "body_characters": 24719,
         "heading_count": 16,
         "headings": [
           "Module ·",
@@ -34664,7 +34665,7 @@
           "Test behaviour before you release",
           "More practice"
         ],
-        "internal_link_count": 55,
+        "internal_link_count": 56,
         "decision": "ready",
         "reason": "Markdown has the minimum title, description, permalink, heading, and substantive-content signals.",
         "indexable": true,

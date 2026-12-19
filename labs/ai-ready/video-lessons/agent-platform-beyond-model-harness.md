@@ -1,7 +1,7 @@
 ---
 layout: course-lesson
 title: "The Agent Was Fine. The Platform Failed."
-description: "How to build reliable agent platforms with sandboxes, durable state, scheduling, tenancy and recovery for enterprise work."
+description: "Follow one report through an LLM, agent, worker and save hook. Use Python and SQLite to see what a second worker can recover after a stop."
 permalink: /labs/ai-ready/video-lessons/agent-platform-beyond-model-harness/
 study_course: videos
 status: reviewed
@@ -12,7 +12,7 @@ last_reviewed: 2026-12-12
 evidence_review_mode: selective_or_heuristic
 review_method: "Agent page-level editorial review: Review harness versus runtime/control-plane responsibilities and four recovery cases; vendor experience remains attributed. Original talk and transcript were not independently rechecked in this pass; no live SAP or vendor experiment claimed."
 search_intent: "reliable enterprise agent platform sandbox state and recovery"
-last_modified_at: 2026-12-17
+last_modified_at: 2026-12-19
 hide_global_cta: true
 tags: [ai, video-learning, architecture, sap, evaluation]
 career_impact: mapped
@@ -45,31 +45,39 @@ semantic_links:
 ---
 # The Agent Was Fine. The Platform Failed.
 
-**Principle: save the result before you call the job finished.** If a program stops, the next copy should be able to tell whether to do the work or show the result it already has. It should not ask the language model to guess.
+**Save the result before you tell the user the job is done.** If the program stops halfway through, the next copy needs a reliable answer to a simple question: should I do the work, or is the result already there? A language model cannot answer that from a conversation. It needs a record that survives the process.
 
 ## The problem: a good answer can disappear
 
-Imagine you ask an AI assistant to compare two monthly sales reports. April shows 128 units of one product; May shows 117. The answer is simple: May is down by 11 units. The assistant works it out, but the program restarts before the answer reaches your screen. When you come back, the page still says “Running.”
+Say a sales analyst asks, “How did May compare with April for this product?” April shows 128 units and May shows 117. May is down by 11 units. It takes longer to open both reports than to do the subtraction.
 
-The arithmetic was right. The problem is that the answer existed only in the memory of the program that had just stopped. Another copy of that program needs a place to look for the result. To see where that place belongs, let's give each part of the system a name.
+Now put that comparison behind an assistant. The comparison finishes, but the program restarts just before it sends the answer to the browser. The analyst refreshes the page and still sees “Running.” Should we improve the prompt? Think about what went wrong. The system already had the correct number. What it lacked was a way to tell a new process that the number had been calculated.
+
+There are two different promises here. First, the app can say, “I have accepted your request.” That should mean it saved a job record and can give you its reference. Later, it can say, “Here is your result.” That should mean the result is available to read again. Returning a message is not what makes either promise true.
 
 ## Where the LLM, agent and worker fit
 
-The **LLM**, or large language model, reads your request and can suggest using a comparison tool. The **agent** is the part of the application that talks to the model, checks which tool it is allowed to use, and calls that tool. Python, not the model, subtracts the two numbers. If the request always comes from a form that already identifies both reports, you can skip the LLM and call the same Python function directly.
+Start at the web app. It receives the question and creates a job: a record with an ID, a product and the two report versions. Think of a version as the exact edition of the report. If someone replaces the May file while our job is waiting, using the latest file would quietly change the question. In this design the job refers to the original versions, so a later attempt compares the same inputs.
 
-The **worker** is a running program that takes a job and runs the agent or the simpler workflow. It can run as a Python process on your laptop. A server or a container is another place to run it later; neither is a prerequisite. The **platform** is the part around the worker that accepts jobs and keeps their records. In our first build, a SQLite database file is enough to keep the record when the Python process ends.
+A **worker** is a running program that picks up a saved job and does work for it. It can be a Python process on your laptop. In a service it could run in a container, but the container is just a place to run it. The worker opens the job record first. If there is a completed result, it can return that result without calling the comparison again. Otherwise it runs the workflow.
 
-Here is the sequence. The app creates a job with an ID and saves which versions of the reports to compare. The worker reads that job. The agent chooses the comparison tool, and the tool returns the result. Then the worker saves the result and marks the job complete together. Now the screen can read the answer even if that worker is gone.
+If users can ask different questions in plain English, this is where the **agent** can help. The agent is the part of the application that gives a **large language model**, or LLM, the request and the available tools. The model can propose a tool call, such as “compare April and May.” The agent checks the proposed tool and arguments against what this job allows, then invokes ordinary code to perform the comparison. Python reads the given numbers and subtracts them. If every request already comes from a form with two report versions selected, I would skip the model and call Python directly. Adding a worker does not require adding an agent.
+
+So where is the **platform**? In this example it is the part around the calculation: accept the job, store it, run it in a worker, and show the saved result on the next visit. A SQLite database file is enough to demonstrate that boundary. It does not replace all the scheduling or isolation a shared platform may need.
 
 ## What the hook saves
 
-A **hook** is a function your application calls at a named point. Here we call it `after_compare`: the comparison tool has returned, but the worker has not yet told the user that it is done. At that point the hook stores the result under the job ID and marks the same job complete, using one database transaction. A transaction means both changes are saved together or neither is. The LLM does not call this hook and cannot decide to skip it.
+A **hook** is a function that the application calls at a named point. Here the worker calls a hook named “after compare” when the comparison returns a number, before the worker reports success. It passes the job ID and the result. The hook writes minus eleven to that row and marks it complete in the same database transaction. In this case a transaction means the reader never has to accept a “complete” job with half its record missing. The worker reports success only after the save returns. The model neither calls the hook nor writes the status.
 
-If the worker stops before that save, there is no confirmed result. A new worker can run the same read-only comparison again, using the same report versions. If it stops after that save, the next worker reads the stored result instead of running the tool again. Notice what the hook does not do: it cannot run after a process has already crashed. Recovery is a separate step that reads the job record when a new worker starts.
+Predict what happens if we stop the program just before the hook. The database still says “waiting” and has no result. A new worker can repeat the read-only calculation on the same reports. Now move the stop just after the hook, before the answer reaches the analyst. The database says “complete” and holds minus eleven. This time a new worker should return the saved number without running the comparison. The hook does not run after a crash. Another process opens the record and makes the recovery decision.
 
-The example uses a read-only comparison on purpose. If your tool sends a message or changes an order in another system, its action can succeed before your local hook runs. A local save does not prove what happened there. Give the operation a stable reference before sending it. On recovery, check that reference with the receiving system or hold the job for review if you cannot establish the outcome. Don't turn a lost reply into a duplicate order.
+In practice, I would inspect the record at both stops, not rely only on a printed message. A useful extra test is to reject the database update and check that the worker does not announce success. If the platform cannot save an answer, saying “complete” would hide the actual failure from both the analyst and the next worker.
 
-Keep this rule in mind: **the model proposes, the tool does the work, and the worker saves the proof.**
+## When the same rule is not enough
+
+Comparing two reports is read-only. Doing it twice costs time, but it does not change the reports. Submitting a purchase order is different: the receiving system might accept the order before our worker saves anything locally. A local “waiting” state does not mean the order was never placed. Save a stable business reference before sending, then check that reference with the system that owns the order. If the outcome remains unclear, hold the job for review rather than guessing or sending again.
+
+A good way to remember the design is **accept, save, tell**. The app records what it accepted. The worker saves the outcome. Only then does it tell the user the work is finished.
 
 ---
 
@@ -106,6 +114,23 @@ python3 report_worker.py after.sqlite
 ~~~
 
 The first command stops before the save. The second must print **Running comparison** and then **May change: -11**. The third command stops after the save but before printing a final answer. The fourth must print **Saved result: -11** without printing **Running comparison** again. The two database files keep the rehearsals separate. Use fresh file names if you want to repeat them.
+
+To see what a new worker actually reads, inspect both databases **right after each stop, before the corresponding restart**. Save this as `inspect_job.py` and run `python3 inspect_job.py before.sqlite` or `python3 inspect_job.py after.sqlite` at that point.
+
+~~~python
+import sqlite3
+import sys
+from contextlib import closing
+
+with closing(sqlite3.connect(sys.argv[1])) as db:
+    row = db.execute(
+        "SELECT old_version, new_version, status, result FROM jobs WHERE id = ?",
+        ("compare-april-may",),
+    ).fetchone()
+print(row)
+~~~
+
+Before the hook, expect `('April-v1', 'May-v1', 'waiting', None)`. After the hook, even though no final answer was printed, expect `('April-v1', 'May-v1', 'complete', -11)`. The stop commands are deliberate process exits. They do not simulate a power failure or validate a database server.
 
 In the code, find `choose_comparison`, `compare_reports` and `after_compare` in that order. Then find the check at the top of the worker that reads a saved result before doing work. For a real service with parallel workers, add a job claim with an expiry and prevent an old worker from changing a job after it loses its claim. This exercise tests the save and recovery boundary, not concurrent claims or external writes. See the [Python SQLite reference](https://docs.python.org/3/library/sqlite3.html#transaction-control).
 
@@ -147,7 +172,7 @@ Authorized task request
    -> clean up workspace; retain governed evidence
 ~~~
 
-For SAP work, the workspace should receive **synthetic data by default**. Production read access requires an approved adapter, minimal scope and auditable identity; production write access is separate and narrowly approved. Avoid putting a privileged SAP credential into a general-purpose sandbox environment.
+For SAP work, the workspace should receive **purpose-built test data by default**. Production read access requires an approved adapter, minimal scope and auditable identity; production write access is separate and narrowly approved. Avoid putting a privileged SAP credential into a general-purpose sandbox environment.
 
 ## Four checks for an agent platform
 
@@ -167,7 +192,7 @@ Move the interruption back one line. The receiving system accepts the order and 
 
 ## 45-minute tabletop test
 
-Simulate four incidents in a synthetic agent platform: a sandbox crash after an output file is written, a lost result after a downstream tool call, two agents editing one file, and an overloaded queue.
+Simulate four incidents in a practice agent platform: a sandbox crash after an output file is written, a lost result after a downstream tool call, two agents editing one file, and an overloaded queue.
 
 For each, write the **durable state**, what is safe to retry, who owns recovery and what trace is required. Compare building the environment yourself against managed execution. Add estimated maintenance cost and operational ownership, not just instance pricing.
 
@@ -179,11 +204,12 @@ Related: [Build and Operate](/labs/ai-ready/build-operate/) · [Safe Handoffs](/
 
 **Source boundary:** Harvey/Modal product experience is speaker-reported; all SAP restrictions, platform choices and failure drills are independent architecture exercises.
 
-*Editorial review covers the educational reasoning and synthetic examples. Speaker reports are not independent findings; no live SAP experiment was performed.*
+*Editorial review covers the educational reasoning and practice examples. Speaker reports are not independent findings; no live SAP experiment was performed.*
 
 ## Update log
 
 <ul class="ai-lesson-log" role="list" aria-labelledby="update-log">
+  <li><time datetime="2026-12-19">2026-12-19</time><span>Rewrote the report walkthrough to show who accepts, runs, saves and reports the job. Added a separate database inspection at both stop points.</span></li>
   <li><time datetime="2026-12-18">2026-12-18</time><span>Explained the LLM, agent, worker and hook through one report job; added a runnable SQLite exercise that stops before and after the save.</span></li>
   <li><time datetime="2026-12-18">2026-12-18</time><span>Expanded the spoken lesson with durable job records, input versions and a recovery rehearsal.</span></li>
   <li><time datetime="2026-12-18">2026-12-18</time><span>Explained how a durable job record supports recovery and why writes need reconciliation. Added an English speaking exercise with a new decision to explain and a self-check.</span></li>
