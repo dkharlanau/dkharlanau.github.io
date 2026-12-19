@@ -4,7 +4,7 @@
   "canonical_url": "https://dkharlanau.github.io/ai/expert-promotion-inventory.json",
   "summary": {
     "enabled": 307,
-    "excluded": 218,
+    "excluded": 219,
     "deferred": 573
   },
   "entries": [
@@ -9292,6 +9292,18 @@
       "verified": true,
       "status": "reviewed",
       "title": "A Sensor Is Making a Measurement",
+      "expert_domain": "sap-ams",
+      "decision": "excluded",
+      "reason": "Reviewed and indexable, but treated as navigation, template, thin, or non-article content."
+    },
+    {
+      "source_file": "labs/from-electronics-to-product/build-for-the-day-it-fails.md",
+      "content_type": "labs",
+      "canonical_url": "https://dkharlanau.github.io/labs/from-electronics-to-product/build-for-the-day-it-fails/",
+      "indexable": true,
+      "verified": true,
+      "status": "reviewed",
+      "title": "Build for the Day It Fails",
       "expert_domain": "sap-ams",
       "decision": "excluded",
       "reason": "Reviewed and indexable, but treated as navigation, template, thin, or non-article content."

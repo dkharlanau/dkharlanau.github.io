@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="344" viewBox="0 0 480 344" role="img" aria-labelledby="title description">
+<title id="title">Three checks before resuming</title>
+<desc id="description">Check the guide sees a clear mark, reconcile the receiver count using the original event and verify physical references after changing a sensor.</desc>
+<rect width="480" height="344" rx="20" fill="#edf4fd"/>
+<g stroke="#9db6d1" stroke-width="2" fill="#fff"><rect x="16" y="50" width="448" height="82" rx="10"/><rect x="16" y="144" width="448" height="82" rx="10"/><rect x="16" y="238" width="448" height="82" rx="10"/></g>
+<g font-family="system-ui,sans-serif" fill="#152f50">
+  <text x="23" y="33" font-size="24" font-weight="700">After the guide restarts</text>
+  <g font-size="22" font-weight="700"><text x="40" y="81">1  Local cue</text><text x="40" y="175">2  Receiver count</text><text x="40" y="269">3  Sensor after repair</text></g>
+  <g font-size="19"><text x="40" y="109">Arm only after a fresh clear reading.</text><text x="40" y="203">Find the original arrival in the ledger.</text><text x="40" y="297">Check the empty and known positions.</text></g>
+</g>
+</svg>

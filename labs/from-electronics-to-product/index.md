@@ -233,7 +233,7 @@ Follow a device event into a process while keeping the prototype useful, testabl
 <ol class="research-route-list research-route-list--directory" role="list">
   <li><a href="/labs/from-electronics-to-product/from-a-signal-to-a-business-event/" data-open-same-tab="true"><strong>Lesson 10. From a signal to a business event</strong><small>What happens when a message is late or repeated?</small></a></li>
   <li><a href="/labs/from-electronics-to-product/compare-the-rule-before-choosing-ai/" data-open-same-tab="true"><strong>Lesson 11. Compare the rule before choosing AI</strong><small>Can a model do better than a simple rule?</small></a></li>
-  <li><a href="#lesson-12" data-open-same-tab="true"><strong>Lesson 12. Build for the day it fails</strong><small>Can someone recover the device after a failure?</small></a></li>
+  <li><a href="/labs/from-electronics-to-product/build-for-the-day-it-fails/" data-open-same-tab="true"><strong>Lesson 12. Build for the day it fails</strong><small>Can someone recover the device after a failure?</small></a></li>
 </ol>
 
 ### Lesson 10. From a signal to a business event
@@ -249,7 +249,7 @@ Start with a rule you can explain. Try local vision or a model only if it can im
 ### Lesson 12. Build for the day it fails
 {: #lesson-12}
 
-Write acceptance checks for restart, disconnect, repeated events and a changed part. Decide what works offline, who can update the device, and what it costs to assemble, diagnose and repair.
+Write acceptance checks for restart, disconnect, repeated events and a changed part. Decide what works offline, who can update the device, and what it costs to assemble, diagnose and repair. [Read Lesson 12](/labs/from-electronics-to-product/build-for-the-day-it-fails/).
 
 **Try it:** Use three paper slips for an observed event, a repeat with the same source and ID, and a late event with a different ID. Keep a record of all three arrivals. Mark the repeat without applying the action twice, and hold the late event if you can't confirm which process step it belongs to.
 
