@@ -81,6 +81,8 @@ On the other side, the **host** is the application you're using. The **MCP clien
 
 For a Python exercise with one application and one function, I would skip MCP at first. Use it when compatible clients need a shared way to discover and call the same tools. The job itself stays the same: confirm the order, fetch the right record and never turn a timeout into an answer that sounds certain.
 
+To see those parts work together in more technical detail, continue with [AI Elements: What Runs Behind One Answer](/labs/ai-ready/engineering/ai-elements/). It shows what passes between the model, the harness and the warehouse tool, then replays the request in Python.
+
 ## After listening: the terms at a glance
 
 **Constraints to keep in view:** a tool can read only the records the caller is allowed to see, and a reservation is not permission to release stock. For the protocol details, see the [official MCP architecture guide](https://modelcontextprotocol.io/docs/learn/architecture).

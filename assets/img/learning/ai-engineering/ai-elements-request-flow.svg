@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 380" width="480" height="380" role="img" aria-labelledby="title desc">
+<title id="title">Five handoffs behind one stock answer</title>
+<desc id="desc">The app builds context. The language model proposes a tool call. The harness checks the call. The warehouse returns stock and time. The app validates the result and decides what to show.</desc>
+<defs><marker id="down" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0l10 5-10 5z" fill="#245788"/></marker></defs>
+<rect width="480" height="380" rx="18" fill="#edf4fd"/>
+<g fill="white" stroke="#a6bed8" stroke-width="2">
+<rect x="20" y="12" width="440" height="56" rx="10"/>
+<rect x="20" y="86" width="440" height="56" rx="10"/>
+<rect x="20" y="160" width="440" height="56" rx="10"/>
+<rect x="20" y="234" width="440" height="56" rx="10"/>
+<rect x="20" y="308" width="440" height="56" rx="10"/>
+</g>
+<g stroke="#245788" stroke-width="2.5" marker-end="url(#down)">
+<path d="M45 70v12"/><path d="M45 144v12"/><path d="M45 218v12"/><path d="M45 292v12"/>
+</g>
+<g text-anchor="middle" fill="#fff" font-family="system-ui,sans-serif" font-size="16" font-weight="700">
+<circle cx="45" cy="40" r="15" fill="#245788"/><text x="45" y="46">1</text>
+<circle cx="45" cy="114" r="15" fill="#245788"/><text x="45" y="120">2</text>
+<circle cx="45" cy="188" r="15" fill="#245788"/><text x="45" y="194">3</text>
+<circle cx="45" cy="262" r="15" fill="#245788"/><text x="45" y="268">4</text>
+<circle cx="45" cy="336" r="15" fill="#245788"/><text x="45" y="342">5</text>
+</g>
+<g fill="#142f4f" font-family="system-ui,sans-serif" font-size="20" font-weight="700">
+<text x="73" y="37">App builds context</text><text x="73" y="111">LLM proposes a tool call</text>
+<text x="73" y="185">Harness checks the request</text><text x="73" y="259">Warehouse tool reads stock</text>
+<text x="73" y="333">App validates and decides</text>
+</g>
+<g fill="#375676" font-family="system-ui,sans-serif" font-size="16">
+<text x="73" y="57">Question, order and tool description</text>
+<text x="73" y="131">Read stock for F-12</text>
+<text x="73" y="205">Check access and the item on the order</text>
+<text x="73" y="279">Item, quantity and observation time</text>
+<text x="73" y="353">Show a verified status, or say it is unknown</text>
+</g>
+</svg>

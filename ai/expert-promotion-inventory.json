@@ -4,7 +4,7 @@
   "canonical_url": "https://dkharlanau.github.io/ai/expert-promotion-inventory.json",
   "summary": {
     "enabled": 307,
-    "excluded": 215,
+    "excluded": 216,
     "deferred": 573
   },
   "entries": [
@@ -7169,6 +7169,18 @@
       "status": "reviewed",
       "title": "A Rollback Does Not Empty the Queue",
       "expert_domain": "sap-ams",
+      "decision": "excluded",
+      "reason": "Reviewed and indexable, but treated as navigation, template, thin, or non-article content."
+    },
+    {
+      "source_file": "labs/ai-ready/engineering/ai-elements.md",
+      "content_type": "labs",
+      "canonical_url": "https://dkharlanau.github.io/labs/ai-ready/engineering/ai-elements/",
+      "indexable": true,
+      "verified": true,
+      "status": "reviewed",
+      "title": "AI Elements: What Runs Behind One Answer",
+      "expert_domain": "ai-sap-operations",
       "decision": "excluded",
       "reason": "Reviewed and indexable, but treated as navigation, template, thin, or non-article content."
     },
