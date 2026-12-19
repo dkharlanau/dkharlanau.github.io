@@ -113,6 +113,7 @@ I update the course as the field changes. I select recent engineering talks, doc
   <p><strong>Build lesson:</strong> <a href="/labs/ai-ready/engineering/what-does-the-system-mean-by-ready/">What Does the System Mean by Ready?</a> Separate reservation, release policy and permission, then test what changes when you add a credit hold.</p>
   {% elsif module.id == 3 %}
   <p><strong>Before extending a pilot:</strong> In <a href="/labs/ai-ready/video-lessons/agent-caching-task-economics/">Lesson 14</a>, calculate how much freed time the team must use and test when quality should stop the rollout.</p>
+  <p><strong>Before removing a prompt instruction:</strong> In <a href="/labs/ai-ready/video-lessons/modern-prompts-and-eval-hillclimbing/">Lesson 15</a>, replay two sets of saved replies and catch a refund explanation that disappeared on a new case.</p>
   <p><strong>Build lesson:</strong> <a href="/labs/ai-ready/engineering/when-a-better-score-hides-a-worse-decision/">When a Better Score Hides a Worse Decision</a>. Compare the same cases by behaviour before approving a change.</p>
   <p><strong>Build lesson:</strong> <a href="/labs/ai-ready/engineering/a-citation-is-not-the-whole-answer/">A Citation Is Not the Whole Answer</a>. Keep the link and remove the exception to test what the evidence actually supports.</p>
   <p><strong>Build lesson:</strong> <a href="/labs/ai-ready/engineering/a-human-edit-is-not-always-a-correction/">A Human Edit Is Not Always a Correction</a>. Decide which reviewer edits belong in an evaluation set.</p>
