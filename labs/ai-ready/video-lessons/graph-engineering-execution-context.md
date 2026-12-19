@@ -8,11 +8,11 @@ status: reviewed
 verified: true
 robots: index,follow
 sitemap: true
-last_reviewed: 2026-12-18
+last_reviewed: 2026-12-19
 evidence_review_mode: selective_or_heuristic
-review_method: "Editorial read-aloud, four local routing tests and seven SQLite delivery cases. No live SAP test or independent reproduction of the vendor demo."
+review_method: "Editorial and source review, eight offline proof/approval checks and rerun of both existing labs. No live SAP, carrier or model test."
 search_intent: "execution context and procedural graphs for SAP diagnostic agents"
-last_modified_at: 2026-12-18
+last_modified_at: 2026-12-19
 hide_global_cta: true
 tags: [ai, video-learning, architecture, sap, evaluation]
 career_impact: mapped
@@ -47,31 +47,49 @@ semantic_links:
 
 [AI Engineering course](/labs/ai-ready/video-lessons/) · Module 2, Lesson 10: Graph Engineering
 
-**A relationship that helps you find a record is not a rule that lets you act.** Graphs are useful when they make that difference visible. They cause trouble when all the arrows look alike and nobody can say what each arrow means.
+**Principle: a connection helps you find a record. It does not decide what that record proves or what the agent may do.** In an agent that can update business systems, I want those three questions answered in different places.
 
-## Follow the parcel, not just the first label
+<span id="follow-the-parcel-not-just-the-first-label"></span>
 
-Imagine that a customer says part of an order never arrived. The order left in two parcels. The system links it to parcel one and parcel two. The warehouse replaced the second label before dispatch, so the carrier knows that parcel as parcel three. A simple query might find a loading scan for parcel two and stop there. The scan is a real event, but it doesn't show the parcel was handed over under its current label. What we need is a matching carrier confirmation for parcel three.
+## The problem: a parcel has two labels, but one delivery to prove
 
-I'd start by asking which parcels ought to be there in the first place. Use the dispatch list for that, not just the list of parcels the search happened to find. If the dispatch list expects two parcels and the search can only link one to the order, there is still an open question. It would be tempting to say, “Everything I found has a confirmation.” That is not the same as verifying the whole delivery.
+A customer says part of an order never arrived. The dispatch list expects two parcels. One kept its original label, P1. The other started as P2, but the warehouse replaced that label before dispatch. The carrier now knows it as P3.
 
-A graph is one way to describe this. A point represents something, like an order or a parcel label. A connection says how two points are related. The phrase “reissued as” matters because it tells us how to follow the next link. “Loaded onto a truck” is a different relationship. If we treat both as a generic connection, it becomes easy to use the wrong record as proof. I'd keep the source and time of the link as well, so a reviewer can see whether it belongs to this shipment.
+The support assistant checks the order and sees a carrier handover for P3. It wants to close the case as delivered. What did it actually find? That the carrier took the parcel. That is useful evidence, but it doesn't answer the customer's question. For this case, the process requires a receipt for each expected parcel and approval from a case owner before closing. Other delivery policies may use different evidence. The important part is to say what counts before the assistant starts searching.
 
-## Three diagrams that answer different questions
+There's another way to get this wrong. Say the assistant never finds the link from P2 to P3. It sees a receipt for P1 and announces that every parcel it found was delivered. That sentence hides the gap. The assistant compared the evidence against its search results instead of the dispatch list. Start with what you expect, not with what your query happened to return.
 
-The first diagram is the context graph. It says what relates to what, such as which label replaced an earlier label. It helps the assistant find candidate records. It doesn't decide whether a particular record proves delivery. That's a check the team has to define.
+<span id="three-diagrams-that-answer-different-questions"></span>
+<span id="do-not-mix-these-three-graphs"></span>
+<span id="graph-as-code-when-to-compile-a-procedure"></span>
+<span id="a-small-portable-graph-contract"></span>
 
-The second is the procedure. It describes how support should investigate: read the dispatch list, resolve the parcel labels, then check the confirmation for each expected parcel. If the problem comes back next week, the same procedure gives a different person a stable way to work through it. The procedure sets the checks. The application still needs to decide which step it may take in each state.
+## Give each graph one job
 
-That brings us to the execution graph. After reading the dispatch list, the application can look up a parcel. If the confirmation is missing, it may ask a person to review the case. It must not jump straight to closing the case as delivered. I want that restriction in the application, not just in a prompt. A trace is different from all three diagrams. It shows what happened on one run: which parcel the application looked up, what evidence it got, and how it reached its next step. The diagram describes what may happen. The trace lets us check what did.
+A graph is a set of things and relationships. An order and a parcel label can be two things in the graph. An arrow between labels can mean “was replaced by.” If it means “was loaded alongside,” following it for the same purpose would be a mistake. Labels on the arrows are part of the meaning, not decoration.
 
-## Start with the smallest thing you can explain
+The **context graph** gives you the relationships that let you find candidate evidence. In this case it takes you from the order to P2 and then to its replacement, P3. Keep the source and observation time of the link so a reviewer can tell why you followed it. The graph can tell you how you got to P3. It doesn't certify what the carrier event says.
 
-If each order has a fixed path to a current parcel number and its confirmation, I would start with a normal database join. That's a query that puts records together using a common reference. It is enough when the relationships are known and the number of steps doesn't change. If the first replacement label can itself be replaced, the path may be longer. Then I'd try a query that follows the “reissued as” link repeatedly. You can do that in SQLite for this exercise. You don't need a new graph database just because the relationship has a name.
+The **procedure graph** shows what to check, and in which order. Begin with the dispatch list. Resolve both current labels. Check each parcel's receipt. If you find a handover but no receipt, ask for the missing evidence. This is the business procedure, written down so a person or a program can follow it.
 
-Before adding a graph service, compare the two ways of finding the confirmation. Try a delivery where the labels don't change, a delivery with a replacement label, and one where the link to the new label is missing. In the last case the carrier may have a confirmation that the application can't connect to the order. The answer should say “not verified,” not “not delivered.” Then keep the link but change the carrier confirmation to a loading scan. Now the search works but the proof is wrong. I want the test to tell those failures apart.
+The **execution graph** shows the actions the running workflow allows. Reading carrier status is one step. Asking for more evidence is another. Closing a case is a separate action with a gate. A large language model, or LLM, can read the customer's message, propose which records to check and explain why the case is still open. But the workflow enforces the proof and approval requirements. In this example, even a correct explanation does not give the model permission to close anything.
 
-A larger graph may be worth it if the team repeatedly follows changing relationships across several systems and the simpler queries are becoming hard to maintain. Even then, it doesn't own the decision to close a case. My rule in a review is **follow the link to find the record, check what the record proves, and consult the workflow before acting.** If one arrow is supposed to do all three jobs, I'd start by splitting it.
+<figure>
+  <img src="/assets/img/learning/ai-engineering/lesson-10-parcel-graphs.svg" width="480" height="384" loading="lazy" decoding="async" alt="Three views of the same parcel case: context links order to P2 to P3; procedure asks for a receipt for every parcel; execution keeps the case open when only handover is known.">
+  <figcaption>Finding P3, checking its proof and deciding what may happen next belong to different parts of the system.</figcaption>
+</figure>
+
+One more distinction matters to the developer on call. A **trace** is not another plan. It records what the program did this time. If the trace says “P3 found, handover present, receipt missing, case kept open,” you can tell the system followed the right rule. If it says “P3 not found,” that is a different fault to investigate. The design says what may happen. The trace says what did.
+
+<span id="start-with-the-smallest-thing-you-can-explain"></span>
+
+## Start with a join, and add a walk only when you need one
+
+If the order stores the current parcel ID and the carrier event uses the same ID, start with a database join. It puts records together by a shared identifier. If a label can be replaced more than once, the path can have a different length for each parcel. A recursive query follows a link and then uses the next result to look again. The [SQLite documentation](https://www.sqlite.org/lang_with.html#queries_against_a_graph) shows how this works for graph queries without a separate graph database.
+
+The constraint stays the same whichever tool you pick: follow only relationships with the meaning your question needs, and only among records the caller can read. A graph store might help if your team needs many such lookups across systems. First prove that the typed path earns its keep. A graph store won't make loading scans count as receipts, and it won't replace case approval.
+
+**Remember: find the record, name the proof, check the permission.** If one arrow is meant to do all three jobs, split it before you build.
 
 ---
 
@@ -79,137 +97,101 @@ A larger graph may be worth it if the team repeatedly follows changing relations
 
 <h2 id="speak-it-through">Speak it through</h2>
 
-Close the article and take about a minute to answer aloud in English. The warehouse has reprinted a parcel label. Explain which graph helps find the new number, which graph orders the checks, and what you need to show that the agent actually took an allowed step.
+P3 has a carrier handover, and the case owner has already approved closure. Explain in English whether the system can close the case. Then explain what changes if a trusted receipt for P3 arrives.
 
 <details>
 <summary>What to listen for in your answer</summary>
-<p>The context graph connects the old and new records; the procedural graph orders the checks; the execution graph describes allowed transitions. The trace records the actual path. Use a matching confirmation as proof, not the link between labels.</p>
+<p>A handover isn't proof of receipt, so approval alone isn't enough. If a trusted receipt arrives for P3 and the dispatch list has a trusted receipt for every expected parcel, the workflow can consider closure with current approval. The model explains the result; it doesn't bypass the checks or write the case on its own.</p>
 </details>
 
-**Modeling problem.** An edge that locates a source record and an edge that permits a next step answer different questions. Test the missing-evidence case before letting either edge influence execution.
+<span id="try-it-follow-the-parcel-then-check-the-proof"></span>
 
-In [Make Your AI Agents Predictable With Graph Engineering](https://ai.engineer/talks/g_NgCLTibiM-make-your-ai-agents-predictable-graph-engineering), Zachary Blumenfeld of Neo4j separates three jobs: running steps, recording what happened and specifying what is allowed. The distinctions below let us reason about those jobs without choosing a graph database first.
+## Run 1: find the right parcel
 
-## Do not mix these three graphs
+Run the [delivery lineage exercise](/labs/ai-ready/video-lessons/examples/delivery-lineage.py) with Python. If you save the file as `delivery-lineage.py`, run `python3 delivery-lineage.py`. In the reissue case the direct join cannot verify P3, while the typed walk finds it. In the loading-scan case the path is still there, but the handover check fails. The exercise verifies handover, not delivery. Keep that boundary for the next run.
 
-| Graph | What an edge means | Typical owner | Example |
-| --- | --- | --- | --- |
-| **Execution graph** | Which task may run next | Workflow/harness | Read order → check evidence → return diagnosis |
-| **Context graph** | How facts and decisions are related | Evidence/knowledge layer | BP → sales order → delivery → message trace |
-| **Procedural graph** | How a repeatable skill is performed | Process/rules owner | Validate fields → compare snapshots → request review |
+## Run 2: hold the path fixed and change the evidence
 
-A graph node should not be created just because a label sounds technical. A useful model defines **node identity, ownership, edge semantics, observation time, and evidence**.
+Copy this block into `parcel_decision.py` and run `python3 parcel_decision.py`. No network, model or company account is involved. The context is one prepared dispatch snapshot with P1 and P3 expected. Compare the cases with the same current labels and change only the kind and source of the evidence or the approval. A real implementation would also check event freshness, authorization and case status before a write. This local exercise produces recommendations only.
 
-## What the loan demo actually shows
+~~~python
+# The manifest is independent of what the graph happens to find.
+REQUIRED = {"P1", "P3"}
+CURRENT_LABELS = {"P1", "P3"}
+HANDOVER = ("handover", "carrier")
+RECEIPT = ("recipient_receipt", "carrier")
+SCAN = ("loading_scan", "warehouse")
 
-At [11:00](https://www.youtube.com/watch?v=g_NgCLTibiM&t=660s) the demo shows two runs that reach a decision through different paths. One finds a useful precedent. That difference makes sense; I would not try to make every run take the same steps. The question is whether a run can take a shortcut around a rule that must always apply.
+def next_step(expected, visible, records, owner_approved=False):
+    if not expected:
+        return "check manifest"
+    if not expected <= visible:
+        return "check missing links"
 
-At [14:30](https://www.youtube.com/watch?v=g_NgCLTibiM&t=870s), the team turns earlier successful runs into a reusable YAML procedure backed by scripts and policy references. Hard checks run before the model handles cases that are still open. Some outcomes go to a person for review. The important change is who owns the branch: the procedure decides when a check is mandatory, rather than asking the model to remember the instruction in every run.
+    awaiting_receipt = set()
+    for parcel in expected:
+        proofs = records.get(parcel, set())
+        if RECEIPT not in proofs:
+            if HANDOVER not in proofs:
+                return "verify handover"
+            awaiting_receipt.add(parcel)
 
-At [17:42](https://www.youtube.com/watch?v=g_NgCLTibiM&t=1062s), the inspector compares what the procedure allows with what individual runs actually did. That gives me a useful question to ask of any successful demo: **which allowed branch has not been tried yet?** A trace lets me find the gap. It does not prove the policy is right, the cited record is current, or an untested branch is safe.
+    if awaiting_receipt:
+        return "ask for receipt"
+    if not owner_approved:
+        return "request close approval"
+    return "eligible to close"  # Recommendation only; no write is made.
 
-The speaker describes faster earlier runs, but the live run was delayed and the later comparison also changes the model. I would treat the figures as observations about that demonstration, not as a speed or cost estimate for SAP.
+
+def both(second):
+    return {"P1": {RECEIPT}, "P3": second}
 
 
-## One SAP diagnostic seen through three lenses
+cases = [
+    ("manifest missing", set(), CURRENT_LABELS, both({RECEIPT}), False,
+     "check manifest"),
+    ("current label not found", REQUIRED, {"P1", "P2"},
+     {"P1": {RECEIPT}, "P2": {RECEIPT}}, True, "check missing links"),
+    ("loading scan only", REQUIRED, CURRENT_LABELS, both({SCAN}), False,
+     "verify handover"),
+    ("handover only", REQUIRED, CURRENT_LABELS, both({HANDOVER}), True,
+     "ask for receipt"),
+    ("receipt on old label only", REQUIRED, CURRENT_LABELS,
+     {"P1": {RECEIPT}, "P2": {RECEIPT}, "P3": {HANDOVER}},
+     True, "ask for receipt"),
+    ("receipt from wrong source", REQUIRED, CURRENT_LABELS,
+     both({HANDOVER, ("recipient_receipt", "warehouse")}), True,
+     "ask for receipt"),
+    ("receipts complete", REQUIRED, CURRENT_LABELS, both({RECEIPT}), False,
+     "request close approval"),
+    ("receipts and approval", REQUIRED, CURRENT_LABELS, both({RECEIPT}),
+     True, "eligible to close"),
+]
 
-**SAP practice case:** A route is missing from an order. We want to distinguish source data, copied order fields, target master data, and route-determination configuration.
-
-**Execution:** Validate the order ID. Read the actual order values. Choose the next read based on what is missing. Stop if you lack authorization.
-
-**Context:** Sold-To and Ship-To relationships, plant, relevant transportation attributes, replicated BP record, order and source message, plus timestamps. A relationship does **not** itself prove a causal error.
-
-**Procedure:** Compare source/target snapshots, evaluate the required route inputs, apply configuration-specific checks, and produce an evidence-backed owner recommendation.
-
-~~~text
-Observed order
-   | has ship-to
-   v
-Target BP --replicated-from--> Source BP
-   | transport data                 | source version
-   v                                v
-Route-determination inputs ←── Message evidence
-   |
-   v
-Candidate route / no match
+for name, expected_parcels, visible, records, approved, expected_step in cases:
+    actual = next_step(expected_parcels, visible, records, approved)
+    assert actual == expected_step, (name, actual, expected_step)
+    print(f"{name}: {actual}")
+print(f"{len(cases)} decision checks passed")
 ~~~
 
-The diagram is a conceptual map. Actual determination behavior depends on SAP configuration and deployment. Never let graph edges silently replace SAP's system-owned logic.
+Start with “handover only” and “receipts and approval.” Both find the same parcels. Only the latter is eligible for closure. Now put a receipt on P2 while P3 still has only a handover. An accurate event for the previous label is not enough to verify receipt for the one in the manifest.
 
-## A small portable graph contract
+<span id="one-sap-diagnostic-seen-through-three-lenses"></span>
+<span id="try-it-can-the-agent-distinguish-missing-evidence-from-disagreement"></span>
 
-~~~yaml
-nodes:
-  - id: order:synthetic-51
-    kind: sales_order
-    owner: target_system
-  - id: bp:synthetic-77
-    kind: business_partner
-    owner: master_data
-edges:
-  - from: order:synthetic-51
-    to: bp:synthetic-77
-    relation: ship_to
-    source_ref: snapshot-51
-    as_of: "2026-11-11"
-~~~
+## Apply the distinction in an enterprise workflow
 
-This is **not** a Neo4j schema or SAP interface payload. It illustrates the missing contract many quick graph demos ignore: explicit provenance and type. A deterministic validator should reject broken references and duplicate IDs.
+The same reasoning helps when an order has a missing route. You can find a related master-data record and still not know whether you have the same mapped object and comparable snapshots. The existing [routing exercise](/labs/ai-ready/video-lessons/examples/graph-routing-lab.py) checks whether a read-only recommendation follows from the evidence. Start with a decision table in code or a small diagram. Revisit the technology only when the work calls for it. See [Agent Architecture](/labs/ai-ready/agent-architecture/) for how to place that logic around the LLM.
 
-## Graph as code: when to compile a procedure
+<span id="what-the-loan-demo-actually-shows"></span>
 
-The talk describes turning procedural graph logic into execution steps. This is particularly useful when the sequence is stable and compliance-sensitive. If the procedure says **every write needs approval**, the generated workflow should enforce it in code, not only repeat it to the model.
-
-A graph database is one way to store relationships. A small YAML/JSON model and a graph renderer may be simpler for a bounded pilot. Do not adopt a graph database because the diagram has arrows.
-
-## Try it: follow the parcel, then check the proof
-
-**Use a direct join when the path is fixed. Follow typed links when the number of steps can change. In both cases, get the list of required records from an independent source.**
-
-Two parcels leave on the same order. One is reissued under a new label. The dispatch manifest now expects parcels P1 and P3, but the original order still points to P1 and P2. There is a carrier handover for P2 in the records. It cannot stand in for P3.
-
-In the [Python and SQLite exercise](/labs/ai-ready/video-lessons/examples/delivery-lineage.py), the first query joins the original order links to the carrier records. That is enough when neither parcel changes. The second query starts in the same place and keeps following links marked “reissued as.” SQL calls this a [recursive common table expression](https://www.sqlite.org/lang_with.html#recursive_common_table_expressions): each result can lead to the next lookup. You can test that idea in SQLite before choosing a separate graph database.
-
-Now remove the link between P2 and P3. The carrier still has the handover for P3, but this lookup can no longer connect it to the order. If you count only the parcels you found, the result can look complete. Compare it with the dispatch manifest instead. It tells you exactly which parcel is still missing proof in this lookup. The right conclusion is “P3 not verified,” not “P3 was not delivered.”
-
-~~~bash
-python3 labs/ai-ready/video-lessons/examples/delivery-lineage.py
-~~~
-
-The script prints what each query could not verify. Before running it, predict the result for the unchanged split, the reissue and the missing link. Then change the P3 carrier handover to a loading scan. The path is still there, but the proof is no longer there. Seven local cases check this distinction without SAP, an AI model or a separate database server.
-
-The exercise uses one prepared snapshot. In a real integration, keep the source and observation time on each link, scope every lookup to records the caller may read, and flag conflicting evidence rather than picking a convenient match. A graph can find more records. It cannot decide on its own that you have found enough.
-
-## Try it: can the agent distinguish missing evidence from disagreement?
-
-Take the missing-route example above. If the source and target values differ on the **same mapped record** at a comparable point in time, check replication first. If both values agree, move the investigation to the values on the order and the rules that selected the route. Neither result authorizes a write. If access is denied or the snapshots cannot be compared, stop before drawing a conclusion from them.
-
-The [local Python exercise](/labs/ai-ready/video-lessons/examples/graph-routing-lab.py) deliberately uses a small decision table in code. No model, SAP system, graph database or account is required.
-
-~~~bash
-python3 labs/ai-ready/video-lessons/examples/graph-routing-lab.py
-~~~
-
-First look at the two ordinary cases. They both get the expected recommendation, yet they leave two branches untouched: **access denied** and **evidence missing or unfit for comparison**. Add the four exception cases, then compare the observed routes with the written policy. All four tests passed locally on the six practice inputs. This checks the expected recommendations and branch coverage in a toy procedure. It says nothing about model quality, live SAP behavior or production recovery.
-
-For a useful variation, imagine the target value is from yesterday while the source value is current. Should the agent report a replication defect? Change only the snapshot assumption and explain why the answer changes. Then ask what evidence would let it return to the replication branch.
-
-I would keep a small state machine or decision table if it makes the route and the evidence easy to inspect. I would add a graph store only if the team repeatedly needs to follow relationships across systems and time, such as tracing many orders through shared master data and earlier decisions, and can show that the extra store improves the investigation.
-
-
-If using the DK Harlanau ecosystem, compare [Visual Workbench](https://github.com/dkharlanau/visual-workbench) for semantic diagrams, [Data Relationship Map](https://github.com/dkharlanau/data-relationship-map) for lineage, and [Transformation Graph](https://github.com/dkharlanau/transformation-graph) for dependencies before building another renderer.
-
-**Architect challenge:** When should a graph be the source of truth, and when should it remain a projection of SAP and integration evidence?
-
-Related: [Agent Architecture](/labs/ai-ready/agent-architecture/) · [Official talk and transcript](https://ai.engineer/talks/g_NgCLTibiM-make-your-ai-agents-predictable-graph-engineering).
-
-**Remember:** Follow relationships for evidence. Follow the workflow for permission.
-
-**Source boundary:** Graph distinctions and demonstration are drawn from the speaker. The SAP case is a training example, not a report from a live deployment. The speaker’s demo was not independently reproduced.
+The [AI Engineer talk on graph engineering](https://ai.engineer/talks/g_NgCLTibiM-make-your-ai-agents-predictable-graph-engineering) is an optional reference. Its demonstration and reported observations are not independent evidence about this practice case. No carrier, SAP system or model was used for the exercises here.
 
 ## Update log
 
 <ul class="ai-lesson-log" role="list" aria-labelledby="update-log">
+  <li><time datetime="2026-12-19">2026-12-19</time><span>Added a three-part diagram and an eight-case exercise separating carrier handover, receipt evidence and case closure.</span></li>
   <li><time datetime="2026-12-18">2026-12-18</time><span>Expanded the spoken lesson with parcel reissue, an independent dispatch list and a concrete distinction between three graphs and one execution trace.</span></li>
   <li><time datetime="2026-12-18">2026-12-18</time><span>Connected the three graphs to a first implementation with a database and a decision table. Added an English speaking exercise with a new decision to explain and a self-check.</span></li>
   <li><time datetime="2026-12-18">2026-12-18</time><span>Rewrote the opening around a parcel with a replacement label. Use it to tell apart finding a record, checking proof and choosing the next step.</span></li>
