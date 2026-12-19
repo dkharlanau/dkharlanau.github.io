@@ -4,7 +4,7 @@
   "canonical_url": "https://dkharlanau.github.io/ai/expert-promotion-inventory.json",
   "summary": {
     "enabled": 307,
-    "excluded": 217,
+    "excluded": 218,
     "deferred": 573
   },
   "entries": [
@@ -9292,6 +9292,18 @@
       "verified": true,
       "status": "reviewed",
       "title": "A Sensor Is Making a Measurement",
+      "expert_domain": "sap-ams",
+      "decision": "excluded",
+      "reason": "Reviewed and indexable, but treated as navigation, template, thin, or non-article content."
+    },
+    {
+      "source_file": "labs/from-electronics-to-product/compare-the-rule-before-choosing-ai.md",
+      "content_type": "labs",
+      "canonical_url": "https://dkharlanau.github.io/labs/from-electronics-to-product/compare-the-rule-before-choosing-ai/",
+      "indexable": true,
+      "verified": true,
+      "status": "reviewed",
+      "title": "Compare the Rule Before Choosing AI",
       "expert_domain": "sap-ams",
       "decision": "excluded",
       "reason": "Reviewed and indexable, but treated as navigation, template, thin, or non-article content."

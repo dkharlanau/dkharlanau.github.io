@@ -6,11 +6,11 @@
   "source": "scripts/generate_atlas_artifacts.py",
   "description": "Cluster-aware Markdown inventory for AI search routing. Readiness is structural; retrieval eligibility still requires the repository's reviewed, verified, indexable policy.",
   "summary": {
-    "markdown_pages": 1137,
-    "indexable_pages": 738,
-    "reviewed_retrieval_pages": 524,
+    "markdown_pages": 1138,
+    "indexable_pages": 739,
+    "reviewed_retrieval_pages": 525,
     "routing_pages": 7,
-    "ready_pages": 731,
+    "ready_pages": 732,
     "needs_metadata": 1,
     "needs_depth": 6,
     "deferred_pages": 399
@@ -1879,10 +1879,10 @@
     {
       "id": "pages",
       "label": "Public site pages",
-      "page_count": 137,
-      "indexable_count": 76,
-      "retrieval_count": 61,
-      "ready_count": 75,
+      "page_count": 138,
+      "indexable_count": 77,
+      "retrieval_count": 62,
+      "ready_count": 76,
       "urls": [
         "https://dkharlanau.github.io/atlas/glossary/available-to-promise/",
         "https://dkharlanau.github.io/atlas/glossary/clean-core/",
@@ -1966,6 +1966,7 @@
         "https://dkharlanau.github.io/labs/enterprise-context/procurement/suppliers/rejections-recovery/",
         "https://dkharlanau.github.io/labs/from-electronics-to-product/a-cue-someone-can-understand/",
         "https://dkharlanau.github.io/labs/from-electronics-to-product/a-sensor-is-making-a-measurement/",
+        "https://dkharlanau.github.io/labs/from-electronics-to-product/compare-the-rule-before-choosing-ai/",
         "https://dkharlanau.github.io/labs/from-electronics-to-product/from-a-signal-to-a-business-event/",
         "https://dkharlanau.github.io/labs/from-electronics-to-product/from-cardboard-to-cad/",
         "https://dkharlanau.github.io/labs/from-electronics-to-product/from-readings-to-states/",
@@ -40992,6 +40993,55 @@
       }
     },
     {
+      "source_file": "labs/from-electronics-to-product/compare-the-rule-before-choosing-ai.md",
+      "canonical_url": "https://dkharlanau.github.io/labs/from-electronics-to-product/compare-the-rule-before-choosing-ai/",
+      "title": "Compare the Rule Before Choosing AI",
+      "description": "Use a tabletop guide and six paper cases to compare a distance rule with a second signal. Count false cues, missed cues and late cues separately.",
+      "content_type": "labs",
+      "section": "from-electronics-to-product",
+      "clusters": [
+        "pages"
+      ],
+      "primary_cluster": "pages",
+      "tags": [
+        "electronics",
+        "embedded-systems",
+        "industrial-design",
+        "product-engineering"
+      ],
+      "related_urls": [
+        "/labs/from-electronics-to-product/",
+        "/labs/from-electronics-to-product/from-readings-to-states/",
+        "/labs/from-electronics-to-product/from-a-signal-to-a-business-event/"
+      ],
+      "permalink": "/labs/from-electronics-to-product/compare-the-rule-before-choosing-ai/",
+      "status": "reviewed",
+      "verified": true,
+      "sitemap": true,
+      "readiness": {
+        "title_present": true,
+        "description_present": true,
+        "permalink_present": true,
+        "h1_present": true,
+        "substantive": true,
+        "body_characters": 7428,
+        "heading_count": 5,
+        "headings": [
+          "The problem: the guide lights up for the wrong thing",
+          "Compare the same situations, not two demonstrations",
+          "When a model might earn a place",
+          "After listening: run six test cards",
+          "Update log"
+        ],
+        "internal_link_count": 3,
+        "decision": "ready",
+        "reason": "Markdown has the minimum title, description, permalink, heading, and substantive-content signals.",
+        "indexable": true,
+        "reviewed_retrieval_eligible": true,
+        "routing_eligible": false
+      }
+    },
+    {
       "source_file": "labs/from-electronics-to-product/from-a-signal-to-a-business-event.md",
       "canonical_url": "https://dkharlanau.github.io/labs/from-electronics-to-product/from-a-signal-to-a-business-event/",
       "title": "From a Signal to a Business Event",
@@ -41169,7 +41219,7 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 11145,
+        "body_characters": 11235,
         "heading_count": 16,
         "headings": [
           "Course modules",
@@ -41189,7 +41239,7 @@
           "Lesson 10. From a signal to a business event",
           "Lesson 11. Compare the rule before choosing AI"
         ],
-        "internal_link_count": 24,
+        "internal_link_count": 26,
         "decision": "ready",
         "reason": "Markdown has the minimum title, description, permalink, heading, and substantive-content signals.",
         "indexable": true,

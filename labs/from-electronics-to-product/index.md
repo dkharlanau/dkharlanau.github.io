@@ -232,7 +232,7 @@ Follow a device event into a process while keeping the prototype useful, testabl
 
 <ol class="research-route-list research-route-list--directory" role="list">
   <li><a href="/labs/from-electronics-to-product/from-a-signal-to-a-business-event/" data-open-same-tab="true"><strong>Lesson 10. From a signal to a business event</strong><small>What happens when a message is late or repeated?</small></a></li>
-  <li><a href="#lesson-11" data-open-same-tab="true"><strong>Lesson 11. Compare the rule before choosing AI</strong><small>Can a model do better than a simple rule?</small></a></li>
+  <li><a href="/labs/from-electronics-to-product/compare-the-rule-before-choosing-ai/" data-open-same-tab="true"><strong>Lesson 11. Compare the rule before choosing AI</strong><small>Can a model do better than a simple rule?</small></a></li>
   <li><a href="#lesson-12" data-open-same-tab="true"><strong>Lesson 12. Build for the day it fails</strong><small>Can someone recover the device after a failure?</small></a></li>
 </ol>
 
@@ -244,7 +244,7 @@ Give the observation a source, identifier and time. Keep it separate from the pr
 ### Lesson 11. Compare the rule before choosing AI
 {: #lesson-11}
 
-Start with a rule you can explain. Try local vision or a model only if it can improve a defined task. Compare missed detections, false cues and delays on examples you didn't use to tune it.
+Start with a rule you can explain. Try local vision or a model only if it can improve a defined task. Compare missed detections, false cues and delays on examples you didn't use to tune it. [Read Lesson 11](/labs/from-electronics-to-product/compare-the-rule-before-choosing-ai/).
 
 ### Lesson 12. Build for the day it fails
 {: #lesson-12}

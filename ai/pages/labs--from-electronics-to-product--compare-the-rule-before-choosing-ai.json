@@ -1,0 +1,77 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "id": "https://dkharlanau.github.io/labs/from-electronics-to-product/compare-the-rule-before-choosing-ai/#knowledge",
+  "url": "https://dkharlanau.github.io/labs/from-electronics-to-product/compare-the-rule-before-choosing-ai/",
+  "title": "Compare the Rule Before Choosing AI",
+  "description": "Use a tabletop guide and six paper cases to compare a distance rule with a second signal. Count false cues, missed cues and late cues separately.",
+  "language": "en",
+  "author": {
+    "id": "https://dkharlanau.github.io/#dkharlanau",
+    "name": "Dzmitryi Kharlanau",
+    "profile": "https://dkharlanau.github.io/about/"
+  },
+  "publication": {
+    "status": "reviewed",
+    "verified": true,
+    "last_reviewed": "2026-12-19",
+    "last_modified_at": "2026-12-19",
+    "evidence_review_mode": "Editorial and source review, offline comparison and negative control checked in Python, diagram inspected. No sensor, vision model or participant tested.",
+    "publication_wave": null,
+    "date_published": null,
+    "content_updated_at": "2026-12-19",
+    "last_reviewed_at": "2026-12-19",
+    "schema_updated_at": null,
+    "significant_lastmod": "2026-12-19"
+  },
+  "search": {
+    "intent": "how to compare a sensor threshold and a second signal before choosing edge AI",
+    "canonical": "https://dkharlanau.github.io/labs/from-electronics-to-product/compare-the-rule-before-choosing-ai/",
+    "robots": "index,follow"
+  },
+  "primary_entity": {
+    "key": "physical-product-engineering",
+    "id": "https://dkharlanau.github.io/entities/#physical-product-engineering",
+    "name": "Physical Product Engineering",
+    "type": "Thing",
+    "description": "Practical design, embedded electronics, sensing, tangible interfaces, mechanical prototyping and local AI for useful physical devices.",
+    "same_as": []
+  },
+  "mentions": [],
+  "tags": [
+    "electronics",
+    "embedded-systems",
+    "industrial-design",
+    "product-engineering"
+  ],
+  "relationships": [
+    {
+      "type": "related_topic",
+      "title": "From Electronics to Product",
+      "url": "/labs/from-electronics-to-product/"
+    },
+    {
+      "type": "related_topic",
+      "title": "From Readings to States",
+      "url": "/labs/from-electronics-to-product/from-readings-to-states/"
+    },
+    {
+      "type": "related_topic",
+      "title": "From a Signal to a Business Event",
+      "url": "/labs/from-electronics-to-product/from-a-signal-to-a-business-event/"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Edge Impulse: Model testing on held-out test data",
+      "url": "https://docs.edgeimpulse.com/studio/projects/model-testing"
+    }
+  ],
+  "factual_review": {
+    "status": null,
+    "claim_count": null,
+    "source_supported_count": null,
+    "source_conflict_count": null,
+    "evidence_classes": []
+  },
+  "machine_readable": []
+}
