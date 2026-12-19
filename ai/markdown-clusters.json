@@ -6,11 +6,11 @@
   "source": "scripts/generate_atlas_artifacts.py",
   "description": "Cluster-aware Markdown inventory for AI search routing. Readiness is structural; retrieval eligibility still requires the repository's reviewed, verified, indexable policy.",
   "summary": {
-    "markdown_pages": 1130,
-    "indexable_pages": 731,
-    "reviewed_retrieval_pages": 517,
+    "markdown_pages": 1131,
+    "indexable_pages": 732,
+    "reviewed_retrieval_pages": 518,
     "routing_pages": 7,
-    "ready_pages": 724,
+    "ready_pages": 725,
     "needs_metadata": 1,
     "needs_depth": 6,
     "deferred_pages": 399
@@ -1876,10 +1876,10 @@
     {
       "id": "pages",
       "label": "Public site pages",
-      "page_count": 132,
-      "indexable_count": 71,
-      "retrieval_count": 56,
-      "ready_count": 70,
+      "page_count": 133,
+      "indexable_count": 72,
+      "retrieval_count": 57,
+      "ready_count": 71,
       "urls": [
         "https://dkharlanau.github.io/atlas/glossary/available-to-promise/",
         "https://dkharlanau.github.io/atlas/glossary/clean-core/",
@@ -1964,6 +1964,7 @@
         "https://dkharlanau.github.io/labs/from-electronics-to-product/a-sensor-is-making-a-measurement/",
         "https://dkharlanau.github.io/labs/from-electronics-to-product/from-readings-to-states/",
         "https://dkharlanau.github.io/labs/from-electronics-to-product/",
+        "https://dkharlanau.github.io/labs/from-electronics-to-product/timing-without-freezing-the-device/",
         "https://dkharlanau.github.io/labs/from-electronics-to-product/what-the-circuit-is-doing/",
         "https://dkharlanau.github.io/labs/from-electronics-to-product/when-a-reading-can-be-trusted/",
         "https://dkharlanau.github.io/labs/industrial-ai/",
@@ -40958,7 +40959,7 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 10790,
+        "body_characters": 10834,
         "heading_count": 16,
         "headings": [
           "Course modules",
@@ -40978,7 +40979,54 @@
           "Lesson 10. From a signal to a business event",
           "Lesson 11. Compare the rule before choosing AI"
         ],
-        "internal_link_count": 12,
+        "internal_link_count": 14,
+        "decision": "ready",
+        "reason": "Markdown has the minimum title, description, permalink, heading, and substantive-content signals.",
+        "indexable": true,
+        "reviewed_retrieval_eligible": true,
+        "routing_eligible": false
+      }
+    },
+    {
+      "source_file": "labs/from-electronics-to-product/timing-without-freezing-the-device.md",
+      "canonical_url": "https://dkharlanau.github.io/labs/from-electronics-to-product/timing-without-freezing-the-device/",
+      "title": "Timing Without Freezing the Device",
+      "description": "Keep a parking guide responsive while its light pulses. Test elapsed-time checks and distinguish a missed reading from a silent input.",
+      "content_type": "labs",
+      "section": "from-electronics-to-product",
+      "clusters": [
+        "pages"
+      ],
+      "primary_cluster": "pages",
+      "tags": [
+        "electronics",
+        "embedded-systems",
+        "industrial-design",
+        "product-engineering"
+      ],
+      "related_urls": [
+        "/labs/from-electronics-to-product/",
+        "/labs/industrial-ai/",
+        "/labs/from-electronics-to-product/from-readings-to-states/"
+      ],
+      "permalink": "/labs/from-electronics-to-product/timing-without-freezing-the-device/",
+      "status": "reviewed",
+      "verified": true,
+      "sitemap": true,
+      "readiness": {
+        "title_present": true,
+        "description_present": true,
+        "permalink_present": true,
+        "h1_present": true,
+        "substantive": true,
+        "body_characters": 7277,
+        "heading_count": 3,
+        "headings": [
+          "After listening",
+          "Try it on the existing board",
+          "Update log"
+        ],
+        "internal_link_count": 4,
         "decision": "ready",
         "reason": "Markdown has the minimum title, description, permalink, heading, and substantive-content signals.",
         "indexable": true,

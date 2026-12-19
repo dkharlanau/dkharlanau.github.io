@@ -4,7 +4,7 @@
   "canonical_url": "https://dkharlanau.github.io/ai/expert-promotion-inventory.json",
   "summary": {
     "enabled": 307,
-    "excluded": 210,
+    "excluded": 211,
     "deferred": 573
   },
   "entries": [
@@ -9280,6 +9280,18 @@
       "verified": true,
       "status": "reviewed",
       "title": "From Readings to States",
+      "expert_domain": "sap-ams",
+      "decision": "excluded",
+      "reason": "Reviewed and indexable, but treated as navigation, template, thin, or non-article content."
+    },
+    {
+      "source_file": "labs/from-electronics-to-product/timing-without-freezing-the-device.md",
+      "content_type": "labs",
+      "canonical_url": "https://dkharlanau.github.io/labs/from-electronics-to-product/timing-without-freezing-the-device/",
+      "indexable": true,
+      "verified": true,
+      "status": "reviewed",
+      "title": "Timing Without Freezing the Device",
       "expert_domain": "sap-ams",
       "decision": "excluded",
       "reason": "Reviewed and indexable, but treated as navigation, template, thin, or non-article content."
