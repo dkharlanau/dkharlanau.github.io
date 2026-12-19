@@ -34533,8 +34533,8 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 12412,
-        "heading_count": 11,
+        "body_characters": 14505,
+        "heading_count": 12,
         "headings": [
           "The invoice that matched until finance opened it",
           "Decide what should change on purpose",
@@ -34546,6 +34546,7 @@
           "A useful graph contract",
           "60-minute practical exercise",
           "Try it: preserve the reference, fix the duplicate",
+          "Rehearse the missing observation",
           "Update log"
         ],
         "internal_link_count": 4,
@@ -34640,7 +34641,7 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 23705,
+        "body_characters": 23851,
         "heading_count": 16,
         "headings": [
           "Module ·",
@@ -34660,7 +34661,7 @@
           "Test behaviour before you release",
           "More practice"
         ],
-        "internal_link_count": 49,
+        "internal_link_count": 50,
         "decision": "ready",
         "reason": "Markdown has the minimum title, description, permalink, heading, and substantive-content signals.",
         "indexable": true,
