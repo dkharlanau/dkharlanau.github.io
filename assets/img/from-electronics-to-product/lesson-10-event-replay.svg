@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="350" viewBox="0 0 480 350" role="img" aria-labelledby="title description">
+<title id="title">Reading, record, decision</title>
+<desc id="description">The sensor reports distance and the board confirms an arrival. The receiver counts an event for the current round, ignores its repeat and holds a different event from a previous round.</desc>
+<rect width="480" height="350" rx="20" fill="#edf4fd"/>
+<g stroke="#9db6d1" stroke-width="2" fill="#fff"><rect x="16" y="14" width="448" height="70" rx="10"/><rect x="16" y="104" width="448" height="70" rx="10"/><rect x="16" y="194" width="448" height="140" rx="10"/></g>
+<path d="M240 85v14m-6-6 6 6 6-6m-6 82v14m-6-6 6 6 6-6" stroke="#2e668f" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+<g font-family="system-ui,sans-serif" fill="#152f50">
+  <g font-weight="700" font-size="24"><text x="36" y="44">1  Sensor reading</text><text x="36" y="134">2  Board reports an arrival</text><text x="36" y="224">3  Receiver decides</text></g>
+  <g font-size="18"><text x="36" y="69">Distance is steady at the mark.</text><text x="36" y="159">Bench 1 · Event e17 · Round 7</text></g>
+  <g font-size="18">
+    <text x="36" y="254">First e17, current round</text><text x="36" y="282">Another delivery of e17</text><text x="36" y="310">Older round, new event ID</text>
+  </g>
+  <g font-size="18" font-weight="700"><text x="349" y="254" fill="#176351">Count</text><text x="349" y="282">Repeat</text><text x="349" y="310" fill="#91443d">Hold</text></g>
+</g>
+</svg>

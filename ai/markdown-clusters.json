@@ -6,11 +6,11 @@
   "source": "scripts/generate_atlas_artifacts.py",
   "description": "Cluster-aware Markdown inventory for AI search routing. Readiness is structural; retrieval eligibility still requires the repository's reviewed, verified, indexable policy.",
   "summary": {
-    "markdown_pages": 1136,
-    "indexable_pages": 737,
-    "reviewed_retrieval_pages": 523,
+    "markdown_pages": 1137,
+    "indexable_pages": 738,
+    "reviewed_retrieval_pages": 524,
     "routing_pages": 7,
-    "ready_pages": 730,
+    "ready_pages": 731,
     "needs_metadata": 1,
     "needs_depth": 6,
     "deferred_pages": 399
@@ -1879,10 +1879,10 @@
     {
       "id": "pages",
       "label": "Public site pages",
-      "page_count": 136,
-      "indexable_count": 75,
-      "retrieval_count": 60,
-      "ready_count": 74,
+      "page_count": 137,
+      "indexable_count": 76,
+      "retrieval_count": 61,
+      "ready_count": 75,
       "urls": [
         "https://dkharlanau.github.io/atlas/glossary/available-to-promise/",
         "https://dkharlanau.github.io/atlas/glossary/clean-core/",
@@ -1966,6 +1966,7 @@
         "https://dkharlanau.github.io/labs/enterprise-context/procurement/suppliers/rejections-recovery/",
         "https://dkharlanau.github.io/labs/from-electronics-to-product/a-cue-someone-can-understand/",
         "https://dkharlanau.github.io/labs/from-electronics-to-product/a-sensor-is-making-a-measurement/",
+        "https://dkharlanau.github.io/labs/from-electronics-to-product/from-a-signal-to-a-business-event/",
         "https://dkharlanau.github.io/labs/from-electronics-to-product/from-cardboard-to-cad/",
         "https://dkharlanau.github.io/labs/from-electronics-to-product/from-readings-to-states/",
         "https://dkharlanau.github.io/labs/from-electronics-to-product/",
@@ -40990,6 +40991,55 @@
       }
     },
     {
+      "source_file": "labs/from-electronics-to-product/from-a-signal-to-a-business-event.md",
+      "canonical_url": "https://dkharlanau.github.io/labs/from-electronics-to-product/from-a-signal-to-a-business-event/",
+      "title": "From a Signal to a Business Event",
+      "description": "Turn a tabletop parking guide’s confirmed reading into a traceable event. Replay a duplicate and a late arrival without counting the wrong box.",
+      "content_type": "labs",
+      "section": "from-electronics-to-product",
+      "clusters": [
+        "pages"
+      ],
+      "primary_cluster": "pages",
+      "tags": [
+        "electronics",
+        "embedded-systems",
+        "industrial-design",
+        "product-engineering"
+      ],
+      "related_urls": [
+        "/labs/from-electronics-to-product/",
+        "/labs/from-electronics-to-product/from-readings-to-states/",
+        "/labs/from-electronics-to-product/timing-without-freezing-the-device/"
+      ],
+      "permalink": "/labs/from-electronics-to-product/from-a-signal-to-a-business-event/",
+      "status": "reviewed",
+      "verified": true,
+      "sitemap": true,
+      "readiness": {
+        "title_present": true,
+        "description_present": true,
+        "permalink_present": true,
+        "h1_present": true,
+        "substantive": true,
+        "body_characters": 8516,
+        "heading_count": 5,
+        "headings": [
+          "The problem: one box can look like two arrivals",
+          "Give the observation a name that survives a retry",
+          "Start with paper, not a message broker",
+          "After listening: replay one arrival, one retry and one late event",
+          "Update log"
+        ],
+        "internal_link_count": 3,
+        "decision": "ready",
+        "reason": "Markdown has the minimum title, description, permalink, heading, and substantive-content signals.",
+        "indexable": true,
+        "reviewed_retrieval_eligible": true,
+        "routing_eligible": false
+      }
+    },
+    {
       "source_file": "labs/from-electronics-to-product/from-cardboard-to-cad.md",
       "canonical_url": "https://dkharlanau.github.io/labs/from-electronics-to-product/from-cardboard-to-cad/",
       "title": "From Cardboard to CAD",
@@ -41118,7 +41168,7 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 11057,
+        "body_characters": 11145,
         "heading_count": 16,
         "headings": [
           "Course modules",
@@ -41138,7 +41188,7 @@
           "Lesson 10. From a signal to a business event",
           "Lesson 11. Compare the rule before choosing AI"
         ],
-        "internal_link_count": 22,
+        "internal_link_count": 24,
         "decision": "ready",
         "reason": "Markdown has the minimum title, description, permalink, heading, and substantive-content signals.",
         "indexable": true,

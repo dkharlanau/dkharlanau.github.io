@@ -231,7 +231,7 @@ Measure from three references. Build a paper fit coupon to check the connector a
 Follow a device event into a process while keeping the prototype useful, testable and serviceable.
 
 <ol class="research-route-list research-route-list--directory" role="list">
-  <li><a href="#lesson-10" data-open-same-tab="true"><strong>Lesson 10. From a signal to a business event</strong><small>What happens when a message is late or repeated?</small></a></li>
+  <li><a href="/labs/from-electronics-to-product/from-a-signal-to-a-business-event/" data-open-same-tab="true"><strong>Lesson 10. From a signal to a business event</strong><small>What happens when a message is late or repeated?</small></a></li>
   <li><a href="#lesson-11" data-open-same-tab="true"><strong>Lesson 11. Compare the rule before choosing AI</strong><small>Can a model do better than a simple rule?</small></a></li>
   <li><a href="#lesson-12" data-open-same-tab="true"><strong>Lesson 12. Build for the day it fails</strong><small>Can someone recover the device after a failure?</small></a></li>
 </ol>
@@ -239,7 +239,7 @@ Follow a device event into a process while keeping the prototype useful, testabl
 ### Lesson 10. From a signal to a business event
 {: #lesson-10}
 
-Give the observation a source, identifier and time. Keep it separate from the process decision it may support. Replay a duplicate and a late event before connecting to a business system.
+Give the observation a source, identifier and time. Keep it separate from the process decision it may support. Replay a duplicate and a late event before connecting to a business system. [Read Lesson 10](/labs/from-electronics-to-product/from-a-signal-to-a-business-event/).
 
 ### Lesson 11. Compare the rule before choosing AI
 {: #lesson-11}
