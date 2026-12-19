@@ -1,0 +1,91 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "id": "https://dkharlanau.github.io/labs/ai-ready/engineering/ai-elements/#knowledge",
+  "url": "https://dkharlanau.github.io/labs/ai-ready/engineering/ai-elements/",
+  "title": "AI Elements: What Runs Behind One Answer",
+  "description": "Trace one stock question through tokens, inference, context, tool calls, MCP and the harness, then test the result with Python.",
+  "language": "en",
+  "author": {
+    "id": "https://dkharlanau.github.io/#dkharlanau",
+    "name": "Dzmitryi Kharlanau",
+    "profile": "https://dkharlanau.github.io/about/"
+  },
+  "publication": {
+    "status": "reviewed",
+    "verified": true,
+    "last_reviewed": "2026-12-19",
+    "last_modified_at": "2026-12-19",
+    "evidence_review_mode": "Source and editorial review; eight local checks exercise a deterministic tool-call stub. No model, MCP server, warehouse or SAP test was run.",
+    "publication_wave": null,
+    "date_published": null,
+    "content_updated_at": "2026-12-19",
+    "last_reviewed_at": "2026-12-19",
+    "schema_updated_at": null,
+    "significant_lastmod": "2026-12-19"
+  },
+  "search": {
+    "intent": "how AI engineering components work together in one tool calling request",
+    "canonical": "https://dkharlanau.github.io/labs/ai-ready/engineering/ai-elements/",
+    "robots": "index,follow"
+  },
+  "primary_entity": {
+    "key": "ai-architecture",
+    "id": "https://dkharlanau.github.io/entities/#ai-architecture",
+    "name": "Practical AI Architecture",
+    "type": "Thing",
+    "description": "RAG, tools, MCP, agents, evals, security and deployment patterns for practical AI systems.",
+    "same_as": []
+  },
+  "mentions": [],
+  "tags": [
+    "agents",
+    "ai",
+    "architecture",
+    "evaluation",
+    "retrieval"
+  ],
+  "relationships": [
+    {
+      "type": "related_topic",
+      "title": "AI Engineering: Design, Test and Operate AI Agents",
+      "url": "/labs/ai-ready/video-lessons/"
+    },
+    {
+      "type": "related_topic",
+      "title": "AI Engineering Terms: A Field Guide",
+      "url": "/labs/ai-ready/engineering/field-guide/"
+    },
+    {
+      "type": "related_topic",
+      "title": "Prompt and Context | AI Engineering",
+      "url": "/labs/ai-ready/engineering/prompt-context/"
+    },
+    {
+      "type": "related_topic",
+      "title": "Follow One Request Before You Change the Model",
+      "url": "/labs/ai-ready/engineering/observability/"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Hugging Face Transformers: Text Generation",
+      "url": "https://huggingface.co/docs/transformers/llm_tutorial"
+    },
+    {
+      "title": "Hugging Face: The two phases of inference",
+      "url": "https://huggingface.co/docs/course/en/chapter1/8"
+    },
+    {
+      "title": "Model Context Protocol: Architecture",
+      "url": "https://modelcontextprotocol.io/docs/learn/architecture"
+    }
+  ],
+  "factual_review": {
+    "status": null,
+    "claim_count": null,
+    "source_supported_count": null,
+    "source_conflict_count": null,
+    "evidence_classes": []
+  },
+  "machine_readable": []
+}

@@ -6,11 +6,11 @@
   "source": "scripts/generate_atlas_artifacts.py",
   "description": "Cluster-aware Markdown inventory for AI search routing. Readiness is structural; retrieval eligibility still requires the repository's reviewed, verified, indexable policy.",
   "summary": {
-    "markdown_pages": 1135,
-    "indexable_pages": 736,
-    "reviewed_retrieval_pages": 522,
+    "markdown_pages": 1136,
+    "indexable_pages": 737,
+    "reviewed_retrieval_pages": 523,
     "routing_pages": 7,
-    "ready_pages": 729,
+    "ready_pages": 730,
     "needs_metadata": 1,
     "needs_depth": 6,
     "deferred_pages": 399
@@ -830,10 +830,10 @@
     {
       "id": "ai-agents",
       "label": "AI agents, MCP, and agent workflows",
-      "page_count": 156,
-      "indexable_count": 92,
-      "retrieval_count": 57,
-      "ready_count": 92,
+      "page_count": 157,
+      "indexable_count": 93,
+      "retrieval_count": 58,
+      "ready_count": 93,
       "urls": [
         "https://dkharlanau.github.io/blog/enterprise-ai-deployment-decision-map/",
         "https://dkharlanau.github.io/blog/documentation-should-explain-less-prove-more/",
@@ -929,6 +929,7 @@
         "https://dkharlanau.github.io/labs/ai-ready/engineering-course/",
         "https://dkharlanau.github.io/labs/ai-ready/engineering-course/production/",
         "https://dkharlanau.github.io/labs/ai-ready/engineering-course/reliable-systems/",
+        "https://dkharlanau.github.io/labs/ai-ready/engineering/ai-elements/",
         "https://dkharlanau.github.io/labs/ai-ready/engineering/field-guide/",
         "https://dkharlanau.github.io/labs/ai-ready/engineering/",
         "https://dkharlanau.github.io/labs/ai-ready/engineering/observability/",
@@ -1828,10 +1829,10 @@
     {
       "id": "agent-tools",
       "label": "Agent tools and public registries",
-      "page_count": 40,
-      "indexable_count": 13,
-      "retrieval_count": 11,
-      "ready_count": 13,
+      "page_count": 41,
+      "indexable_count": 14,
+      "retrieval_count": 12,
+      "ready_count": 14,
       "urls": [
         "https://dkharlanau.github.io/agent-tools/abap/",
         "https://dkharlanau.github.io/agent-tools/ams-diagnostics/",
@@ -1855,6 +1856,7 @@
         "https://dkharlanau.github.io/atlas/ai-tools/mcp-for-development-workflows/",
         "https://dkharlanau.github.io/datasets/view/ai-business-signals/aibs-014/",
         "https://dkharlanau.github.io/labs/ai-ready/deep-dives/",
+        "https://dkharlanau.github.io/labs/ai-ready/engineering/ai-elements/",
         "https://dkharlanau.github.io/labs/ai-ready/engineering/",
         "https://dkharlanau.github.io/labs/ai-ready/",
         "https://dkharlanau.github.io/labs/ai-ready/labs/mcp-readonly/",
@@ -31926,6 +31928,60 @@
       }
     },
     {
+      "source_file": "labs/ai-ready/engineering/ai-elements.md",
+      "canonical_url": "https://dkharlanau.github.io/labs/ai-ready/engineering/ai-elements/",
+      "title": "AI Elements: What Runs Behind One Answer",
+      "description": "Trace one stock question through tokens, inference, context, tool calls, MCP and the harness, then test the result with Python.",
+      "content_type": "labs",
+      "section": "ai-ready",
+      "clusters": [
+        "agent-tools",
+        "ai-agents"
+      ],
+      "primary_cluster": "agent-tools",
+      "tags": [
+        "ai",
+        "architecture",
+        "agents",
+        "retrieval",
+        "evaluation"
+      ],
+      "related_urls": [
+        "/labs/ai-ready/video-lessons/",
+        "/labs/ai-ready/engineering/field-guide/",
+        "/labs/ai-ready/engineering/prompt-context/",
+        "/labs/ai-ready/engineering/observability/"
+      ],
+      "permalink": "/labs/ai-ready/engineering/ai-elements/",
+      "status": "reviewed",
+      "verified": true,
+      "sitemap": true,
+      "readiness": {
+        "title_present": true,
+        "description_present": true,
+        "permalink_present": true,
+        "h1_present": true,
+        "substantive": true,
+        "body_characters": 10174,
+        "heading_count": 7,
+        "headings": [
+          "The problem: one question, several handoffs",
+          "First: build the input, then run inference",
+          "Next: a tool call is a request, not a result",
+          "Finally: turn the observation into an answer",
+          "After listening: replay the request",
+          "Speak it through",
+          "Update log"
+        ],
+        "internal_link_count": 4,
+        "decision": "ready",
+        "reason": "Markdown has the minimum title, description, permalink, heading, and substantive-content signals.",
+        "indexable": true,
+        "reviewed_retrieval_eligible": true,
+        "routing_eligible": false
+      }
+    },
+    {
       "source_file": "labs/ai-ready/engineering/embeddings-vector-search.md",
       "canonical_url": "https://dkharlanau.github.io/labs/ai-ready/engineering/embeddings-vector-search/",
       "title": "AI Ready — Embeddings and Vector Search",
@@ -32005,7 +32061,7 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 13909,
+        "body_characters": 14180,
         "heading_count": 11,
         "headings": [
           "Start here: follow one request from question to answer {#one-request-three-different-jobs}",
@@ -32020,7 +32076,7 @@
           "Speak it through",
           "Update log"
         ],
-        "internal_link_count": 13,
+        "internal_link_count": 14,
         "decision": "ready",
         "reason": "Markdown has the minimum title, description, permalink, heading, and substantive-content signals.",
         "indexable": true,
@@ -34581,7 +34637,7 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 23166,
+        "body_characters": 23388,
         "heading_count": 16,
         "headings": [
           "Module ·",
@@ -34601,7 +34657,7 @@
           "Test behaviour before you release",
           "More practice"
         ],
-        "internal_link_count": 46,
+        "internal_link_count": 47,
         "decision": "ready",
         "reason": "Markdown has the minimum title, description, permalink, heading, and substantive-content signals.",
         "indexable": true,

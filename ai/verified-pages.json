@@ -5,7 +5,7 @@
   "canonical_url": "https://dkharlanau.github.io/ai/verified-pages.json",
   "description": "Machine-readable inventory of all reviewed and verified indexable pages across the public site. Intended for AI agents and search crawlers that need to know which pages are trustworthy and retrieval-ready.",
   "source": "scripts/generate_atlas_artifacts.py",
-  "count": 522,
+  "count": 523,
   "collections": [
     "_blog",
     "_glossary",
@@ -9535,6 +9535,25 @@
         "engineering",
         "release",
         "queues"
+      ]
+    },
+    {
+      "url": "https://dkharlanau.github.io/labs/ai-ready/engineering/ai-elements/",
+      "title": "AI Elements: What Runs Behind One Answer",
+      "description": "Trace one stock question through tokens, inference, context, tool calls, MCP and the harness, then test the result with Python.",
+      "type": "labs",
+      "section": "ai-ready",
+      "status": "reviewed",
+      "verified": true,
+      "last_reviewed": "2026-12-19",
+      "last_modified_at": "2026-12-19",
+      "author": "Dzmitryi Kharlanau",
+      "tags": [
+        "ai",
+        "architecture",
+        "agents",
+        "retrieval",
+        "evaluation"
       ]
     },
     {

@@ -54,6 +54,8 @@ The course is for architects, consultants, analysts and developers who want to t
 
 **Lesson 0 · Start here:** [AI Engineering Foundations](/labs/ai-ready/engineering/field-guide/). Follow one request from question to answer. See what the model, tools and MCP server do before you build the workflow in Lesson 1.
 
+**Technical walkthrough:** [AI Elements: What Runs Behind One Answer](/labs/ai-ready/engineering/ai-elements/). Trace the same warehouse question through inference, a tool call and the checks that make the answer usable.
+
 [Start Module 1 · Lesson 01](/labs/ai-ready/video-lessons/agent-harness-rebuild/)
 
 The four modules build on each other: design the agent, give it evidence, evaluate its answers, then decide whether it is ready for a limited pilot. At each checkpoint, try the idea on a different case. Can you explain why your design works, what could break it, and how you would find out?
