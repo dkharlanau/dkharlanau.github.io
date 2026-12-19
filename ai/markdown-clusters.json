@@ -32734,10 +32734,13 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 4204,
-        "heading_count": 1,
+        "body_characters": 11348,
+        "heading_count": 4,
         "headings": [
-          "After listening: write the evidence contract"
+          "After listening: write the evidence contract",
+          "From PDF to evidence: keep the line with the number",
+          "After listening: test the proposed reading",
+          "Update log"
         ],
         "internal_link_count": 5,
         "decision": "ready",
@@ -34645,7 +34648,7 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 25226,
+        "body_characters": 25383,
         "heading_count": 16,
         "headings": [
           "Module ·",
@@ -34665,7 +34668,7 @@
           "Test behaviour before you release",
           "More practice"
         ],
-        "internal_link_count": 59,
+        "internal_link_count": 60,
         "decision": "ready",
         "reason": "Markdown has the minimum title, description, permalink, heading, and substantive-content signals.",
         "indexable": true,
