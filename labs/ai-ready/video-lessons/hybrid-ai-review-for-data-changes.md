@@ -12,7 +12,7 @@ last_reviewed: 2026-12-12
 evidence_review_mode: selective_or_heuristic
 review_method: "Agent page-level editorial review: Review deterministic checks, contextual review and protected decisions; avoid copying a company-reported automation rate. Original recordings were not independently rechecked; no live SAP or vendor experiment claimed."
 search_intent: "risk based AI review of master data changes"
-last_modified_at: 2026-12-17
+last_modified_at: 2026-12-19
 hide_global_cta: true
 tags: [ai, video-learning, architecture, sap, evaluation]
 career_impact: mapped
@@ -45,33 +45,35 @@ semantic_links:
 ---
 # Let Rules Prove Facts, AI Review Context, and Humans Own Risk
 
-**Let code check agreed rules, let AI surface uncertainty, and let the process owner make the decisions nobody has agreed yet.** A review can be perfectly automated and still apply the wrong rule to every row.
+**Principle: release only what you can tie to the actual file, the agreed rule, and the checks that ran.** A passing report is useful only if it answers the right question about the thing you are about to release.
 
 ## The blank cell with two meanings
 
-Suppose two teams are preparing a customer update file. The migration team added a column called Action. Their notes say an empty cell means keep the current value. The receiving team reads the same blank as permission to clear the field. Both teams open the sheet. The column is visible. The file validator passes.
+Alex looks after a customer update file. The business has added an Action column so an operator can tell the receiving system what to do with each field. One row already has a delivery rule called “Scheduled.” The new file leaves its Action cell empty. Take a moment and decide what you expect the system to do with that row.
 
-That is a useful test result, but it only tells us that the file fits the shape the program expects. It does not settle the disagreement. If the receiving tool works the way the second team describes, a valid upload could remove delivery rules that the first team intended to leave in place. There isn't much value in approving that file faster.
+The team that prepares the file reads the blank as “leave the delivery rule alone.” The team that built the loader reads it as “clear the field and let the default take over.” The file opens. The columns are in the right order. Even the schema check passes. A schema is the contract for the shape of the data: the columns you expect and the kinds of values they can hold. A passing shape check does not settle what a blank is supposed to *do*.
 
-I'd start by making the disagreement visible. Show a row with an existing rule and an empty Action cell. Ask each team to say what they expect the target to contain after upload. Then give the two answers to whoever owns the process. They need to agree what blank means, or rule that blank is not allowed. No model, and no majority vote in a review system, should substitute for that decision.
+I would put one row in front of the person who owns the process. Do they want the target to keep “Scheduled,” or do they want to remove it? For our case, the owner chooses a rule: blank keeps the current value; removing it requires an explicit “clear” action, and that action is not allowed on a protected record. Another team might decide that an empty action is invalid. Either policy can be reasonable. What matters is that the team can predict the outcome of the same row before opening the release file.
 
 ## Give each reviewer a job they can do well
 
-Once the rule is agreed, put the straightforward checks in code. Verify that the file has the required columns, that protected records aren't included, and that the values match the allowed actions. Test the essential case: a blank never clears the current value if the agreed policy says it means no change. Test an explicit clear separately if clearing is allowed. Otherwise a check that blocks all clears might seem safe and still prevent legitimate work.
+Once the policy is agreed, give the repeatable checks to a program. Check the columns. Run a sample through the actual loader or the code that interprets the file. Confirm that blank keeps “Scheduled,” that an explicit clear works on an eligible row, and that the same clear is rejected on a protected row. These checks answer different questions. A valid header does not prove protected records are safe, and a check that rejects every clear can pass the protected example while breaking ordinary work.
 
-A read-only assistant can contribute before or during review. It can compare the changed template with the approved instructions and point to the two passages that appear to conflict. It can ask which version of the rule is still in force. It cannot decide that one passage wins because it was written more clearly or appeared higher in search. I'd expect it to quote or link to the exact evidence and name what it can't establish.
+Where would I use an LLM, a large language model? A read-only review tool can look at the file changes and the relevant instructions, then point Alex to the exact places that disagree. It might also notice that a ticket mentions a downstream report that was not listed in the change. The model returns a finding and its sources. It does not run the mandatory checks merely by describing them, and it does not decide which definition the business should adopt. If it finds a conflict, show the source text and the question the owner needs to answer. If the written policy is short and clear, start with code and a human review. A second reader only helps if it can find evidence the first one missed.
 
-Then give the release reviewer evidence tied to the file they are about to use. If someone edits the workbook after checks ran, those results still tell us about the earlier file. They don't certify the edited one. For a first version I'd record a file fingerprint, which is a short value computed from its contents, beside the test result and approval. If the file changes, ask for a fresh run on the actual release copy.
+Now picture the release gate. It is a small program between the reviewed work and the step that makes it available. A build or release job calls it with the exact file, the version of the decision rule, the actual check results, and any required approval. It replies “eligible,” “wait for a check,” or “hold for review,” with a reason you can act on. That separates the person or software offering advice from the component responsible for admitting the change.
 
-I would also have the release step check which tests ran. A green schema result doesn't tell me whether the protected-record check ran. If the second job timed out, the release is still waiting on evidence. Keep “passed”, “failed” and “did not run” separate. That lets a reviewer see the difference between a broken check and a check that found a broken file.
+## The two green reports that should stop you
 
-## Test more than the average approval rate
+The first report is for the right file. The schema check passed, but the service that checks protected records timed out. There is no failing assertion, so the dashboard looks calm. Would you let it through? I would not. “Failed” means the check found a problem. “Did not run” means we still do not know. The first needs a fix to the input. The second needs the check to run on that input. If a tool reports incomplete results, the release gate must be able to tell.
 
-Try one unchanged row, one valid update, and one case where the loader would clear a value against the agreed rule. Then add a case where the team has never agreed what a blank means. I want the first two to move through, the third to stop with evidence, and the fourth to reach the process owner. A system that rejects everything may prevent bad edits and still fail the people trying to do their work. A system that approves quickly but treats unresolved policy as a normal case can be worse.
+The second report has all the required successes. After the run, someone exports a new copy under the same name. The new file says “clear” where the earlier file had a blank. The successful report is still good evidence about the earlier file. It says nothing about the later one. I would keep the checked bundle fixed, tie the results to that version and release that same bundle. An approval for different bytes, or for the same bytes interpreted under a changed policy, sends us back for a fresh check.
 
-For a pilot, compare the new review with the work people do today. Count important mistakes that were stopped, valid changes that got stuck, and time until the owner could make a decision. Keep these measures separate. If the new review saves minutes but adds unresolved decisions to the release file, the speed isn't the result I care about.
+Compare this with the previous lesson. There, the target database asked whether one row was still in the state somebody approved. Here, the delivery process asks whether it has the right proof for the file and rule it wants to release. Passing this gate does not make the target current. Both checks can matter on the same day.
 
-On the next review, ask **what can we prove, what should we investigate, and who must decide?** Code is good at the first when the rule is explicit. An assistant can help with the second when it keeps the evidence attached. The last stays with the person responsible for how the process works.
+I would pilot this with a few known cases before introducing an AI reviewer. Count the dangerous changes that got through and the valid changes that were blocked, separately. Then measure how long the team took to reach a sound decision. If an AI comment adds reading time without finding useful gaps, leave it out. If it consistently provides a reference the team missed, keep it in the review step, not in the approval role.
+
+The line I would use in a release review is **same file, same rule, required checks**. If we cannot answer one of those questions, we know what evidence to get before we press the button.
 
 ---
 
@@ -79,11 +81,11 @@ On the next review, ask **what can we prove, what should we investigate, and who
 
 <h2 id="speak-it-through">Speak it through</h2>
 
-Close the article and take about a minute to answer aloud in English. Two teams disagree about what an empty Action cell means. Green checks say the spreadsheet format is valid. Explain what code can decide, what AI can help with, and which decision still needs an owner.
+Close the article and take about a minute to answer aloud in English. Explain the difference between a protected-record check that did not run and a full set of passing checks for an older copy of the file. What would you ask the team to do in each case? Where could a read-only AI review help?
 
 <details>
 <summary>What to listen for in your answer</summary>
-<p>Code checks structure and rules already agreed. The assistant can locate conflicting instructions but can't settle the policy. The process owner decides whether blank means leave alone or clear, then the team tests that behavior at release.</p>
+<p>If a required check did not run, run it on the candidate before deciding. If the checked copy differs, rerun all required checks on the exact release copy and current rule. The LLM can point to conflicting instructions, but the owner decides what blank means and the release gate tests the agreed proof.</p>
 </details>
 
 In [60% of Our Data PRs Now Merge With No Human Review](https://aietalks.com/talks/60-of-our-data-prs-now-merge-with-no-human-review), Chetas Joshi (Robinhood) describes deterministic checks, contextual agent review and protected human decisions. The reported proportion applies to eligible PRs in that account. It is not a threshold to copy.
@@ -149,6 +151,71 @@ Measure **dangerous misses** and **false escalations** separately. Escalating ev
 
 Use severity-weighted miss rate, proportion safely auto-reviewed, average reviewer time, rework and post-merge incidents. Keep the actual baseline and reviewed decision record. The reported share is not a target you should copy.
 
+### Try the release gate in Python
+
+Save this as `review_gate.py` and run `python3 review_gate.py` with Python 3.10 or later. No model or account is required. The first file leaves Action blank. The second file keeps the name but changes that row to clear. The exercise compares exact bytes for a small file. In a real pipeline, release the immutable artifact that the checks used; keep the check reports and approval in trusted records. Do not let the file or the model claim its own approval.
+
+~~~python
+from dataclasses import dataclass, replace
+
+REQUIRED = {"schema", "protected_records", "action_semantics"}
+
+
+@dataclass(frozen=True)
+class Evidence:
+    artifact: bytes
+    policy: str
+    checks: dict[str, str]
+
+
+def decide(artifact, policy, report, *, meaning_changed=False,
+           unresolved_source=False, owner_approval=None):
+    # The caller treats policy, report and approval as trusted records.
+    if not policy:
+        return "ASK_POLICY_OWNER"
+    if (artifact, policy) != (report.artifact, report.policy):
+        return "RERUN_ON_THIS_VERSION"
+    if any(report.checks.get(name) == "fail" for name in REQUIRED):
+        return "BLOCK_FAILED_CHECK"
+    if any(report.checks.get(name) != "pass" for name in REQUIRED):
+        return "WAIT_FOR_REQUIRED_CHECK"
+    if unresolved_source:
+        return "REVIEW_CONFLICT"
+    if meaning_changed and owner_approval != (artifact, policy):
+        return "REVIEW_MEANING_CHANGE"
+    return "ELIGIBLE_FOR_RELEASE"
+
+
+a = b"customer,action\nC-204,\n"
+b = b"customer,action\nC-204,clear\n"
+all_pass = Evidence(a, "blank-means-keep-v2", {name: "pass" for name in REQUIRED})
+p = all_pass.policy
+missing = replace(all_pass, checks={"schema": "pass", "action_semantics": "pass"})
+skipped = replace(all_pass, checks={**all_pass.checks, "protected_records": "not_run"})
+failed = replace(all_pass, checks={**all_pass.checks, "action_semantics": "fail"})
+
+assert decide(a, p, all_pass) == "ELIGIBLE_FOR_RELEASE"
+assert decide(a, "", all_pass) == "ASK_POLICY_OWNER"
+assert decide(b, p, all_pass) == "RERUN_ON_THIS_VERSION"
+assert decide(a, "blank-means-clear-v3", all_pass) == "RERUN_ON_THIS_VERSION"
+assert decide(a, p, missing) == "WAIT_FOR_REQUIRED_CHECK"
+assert decide(a, p, skipped) == "WAIT_FOR_REQUIRED_CHECK"
+assert decide(a, p, failed) == "BLOCK_FAILED_CHECK"
+assert decide(a, p, all_pass, unresolved_source=True,
+              owner_approval=(a, p)) == "REVIEW_CONFLICT"
+assert decide(a, p, all_pass, meaning_changed=True,
+              owner_approval=(b, p)) == "REVIEW_MEANING_CHANGE"
+assert decide(a, p, all_pass, meaning_changed=True,
+              owner_approval=(a, p)) == "ELIGIBLE_FOR_RELEASE"
+print("10 gate cases passed; no release performed.")
+~~~
+
+**Expected result:** the original file with all required passes is eligible. A changed file or changed policy needs fresh checks. Failed, missing and not-run checks are not eligible. A meaning change needs approval for the exact file and policy; an unresolved source conflict still needs review.
+
+For a failure rehearsal, remove only the check that waits for missing results and rerun the script. The assertion for the missing protected-record check must fail. This exercise tests the gate against prepared reports. It does not validate a CSV loader, authenticate an approver or demonstrate that a model found a real dependency.
+
+A tool such as [GitHub branch protection](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-protected-branches/about-protected-branches#require-status-checks-before-merging) can require named checks before a merge. Configure a final check that verifies the presence and outcome of the expected results. The merge checks and the approval to release a particular file are separate controls.
+
 ## A 60-minute lab for data architecture
 
 Create 12 practice PRs that change field mappings, input column order, deletion handling, data-type widths and access tags. Write deterministic checks for at least four. Give the AI reviewer the PR diff plus verified metadata, not imaginary environment access.
@@ -168,6 +235,7 @@ Related: [Data Relationship Map](https://github.com/dkharlanau/data-relationship
 ## Update log
 
 <ul class="ai-lesson-log" role="list" aria-labelledby="update-log">
+  <li><time datetime="2026-12-19">2026-12-19</time><span>Rebuilt the spoken case and added a Python release gate for the exact file, policy, required check results and protected approval.</span></li>
   <li><time datetime="2026-12-18">2026-12-18</time><span>Expanded the spoken lesson to separate a valid file, an agreed business rule, a check that did not run and evidence for the exact release file.</span></li>
   <li><time datetime="2026-12-18">2026-12-18</time><span>Added an English speaking exercise with a new decision to explain and a self-check.</span></li>
   <li><time datetime="2026-12-17">2026-12-17</time> <span>Added a blank-cell example to show what code can check and what the process owner must decide.</span></li>
