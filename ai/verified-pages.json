@@ -5,7 +5,7 @@
   "canonical_url": "https://dkharlanau.github.io/ai/verified-pages.json",
   "description": "Machine-readable inventory of all reviewed and verified indexable pages across the public site. Intended for AI agents and search crawlers that need to know which pages are trustworthy and retrieval-ready.",
   "source": "scripts/generate_atlas_artifacts.py",
-  "count": 520,
+  "count": 521,
   "collections": [
     "_blog",
     "_glossary",
@@ -11213,6 +11213,24 @@
       "url": "https://dkharlanau.github.io/labs/from-electronics-to-product/from-readings-to-states/",
       "title": "From Readings to States",
       "description": "Turn noisy distance readings into clear, present and unknown states. Test the decision before connecting it to a light.",
+      "type": "labs",
+      "section": "from-electronics-to-product",
+      "status": "reviewed",
+      "verified": true,
+      "last_reviewed": "2026-12-19",
+      "last_modified_at": "2026-12-19",
+      "author": "Dzmitryi Kharlanau",
+      "tags": [
+        "electronics",
+        "embedded-systems",
+        "industrial-design",
+        "product-engineering"
+      ]
+    },
+    {
+      "url": "https://dkharlanau.github.io/labs/from-electronics-to-product/make-motion-earn-its-place/",
+      "title": "Make Motion Earn Its Place",
+      "description": "Compare a fixed card with a moving pointer on a tabletop parking guide. Test whether motion adds useful information, and what the user sees if the pointer jams.",
       "type": "labs",
       "section": "from-electronics-to-product",
       "status": "reviewed",
