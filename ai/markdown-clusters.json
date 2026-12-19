@@ -34643,7 +34643,7 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 23988,
+        "body_characters": 24138,
         "heading_count": 16,
         "headings": [
           "Module ·",
@@ -34663,7 +34663,7 @@
           "Test behaviour before you release",
           "More practice"
         ],
-        "internal_link_count": 51,
+        "internal_link_count": 52,
         "decision": "ready",
         "reason": "Markdown has the minimum title, description, permalink, heading, and substantive-content signals.",
         "indexable": true,
@@ -34761,8 +34761,8 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 11150,
-        "heading_count": 9,
+        "body_characters": 15161,
+        "heading_count": 10,
         "headings": [
           "The assistant that always had a reason",
           "Change one behavior, not everything at once",
@@ -34771,6 +34771,7 @@
           "Treat prompts as versioned software",
           "A precise SAP exercise: classify a data issue",
           "Split your evaluation before optimizing",
+          "Replay a prompt change without an AI key",
           "Make cache-aware context observable",
           "Update log"
         ],
