@@ -33910,8 +33910,8 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 10153,
-        "heading_count": 9,
+        "body_characters": 12840,
+        "heading_count": 10,
         "headings": [
           "The comparison that took a detour",
           "Make the first run deliberately small",
@@ -33921,6 +33921,7 @@
           "A practical trust model",
           "SAP case: an innocent “BP extract helper”",
           "35-minute exercise: inspect without executing",
+          "Try the review decision without running a package",
           "Update log"
         ],
         "internal_link_count": 3,
