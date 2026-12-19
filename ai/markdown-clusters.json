@@ -34331,8 +34331,8 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 11638,
-        "heading_count": 10,
+        "body_characters": 15471,
+        "heading_count": 11,
         "headings": [
           "Two reasonable proposals until we know the deadline",
           "Define checks people can disagree about clearly",
@@ -34342,6 +34342,7 @@
           "An LLM judge is a measuring instrument—not truth",
           "A practical SAP evaluation ladder",
           "Try two proposals before scoring at scale",
+          "Replay the decision without a model",
           "A 60-minute exercise",
           "Update log"
         ],
@@ -34643,7 +34644,7 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 24138,
+        "body_characters": 24269,
         "heading_count": 16,
         "headings": [
           "Module ·",
@@ -34663,7 +34664,7 @@
           "Test behaviour before you release",
           "More practice"
         ],
-        "internal_link_count": 52,
+        "internal_link_count": 53,
         "decision": "ready",
         "reason": "Markdown has the minimum title, description, permalink, heading, and substantive-content signals.",
         "indexable": true,

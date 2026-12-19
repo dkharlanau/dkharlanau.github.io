@@ -12,7 +12,7 @@ last_reviewed: 2026-12-12
 evidence_review_mode: selective_or_heuristic
 review_method: "Agent page-level editorial review: Review rubric calibration, judge disagreement and critical safety checks; Netflix process remains attributed. Original recordings were not independently rechecked; no live SAP or vendor experiment claimed."
 search_intent: "evaluate subjective AI architecture answers with calibrated human rubrics"
-last_modified_at: 2026-12-17
+last_modified_at: 2026-12-19
 hide_global_cta: true
 tags: [ai, video-learning, architecture, sap, evaluation]
 career_impact: mapped
@@ -45,29 +45,31 @@ semantic_links:
 ---
 # How Do You Evaluate an AI Answer with No Single Right Answer?
 
-**Agree on what a useful answer does before you automate the score.** When several recommendations can make sense, compare them against the decision people actually have to make. Don't score them against a hidden preference for one design.
+**Score the obligations an answer meets, not how closely it matches your preferred answer.** An architecture recommendation can be useful without being the one you would have written. It still has to respect the conditions of the problem and be honest about what has not been tested.
 
 ## Two reasonable proposals until we know the deadline
 
-A warehouse asks the architecture team how to receive corrections to orders. One proposal sends an event each time an order changes. The other sends a list once an hour. The event route can bring a change to the warehouse sooner. It also gives the team more deliveries to monitor and recover. The hourly list is simpler to operate. Neither recommendation tells me enough until I know when the packing station needs the correction.
+A warehouse wants the packing station to see accepted changes to a delivery address within two minutes. The clock starts when the order system accepts the correction. It stops when the new address is applied at the station, not when a service reports that it sent a message. That last detail is important. A message can be sitting in a queue while the clerk is still looking at the old address.
 
-Suppose the warehouse says an accepted address correction must arrive at the packing station within two minutes. An hourly feed by itself cannot meet that requirement. It could miss the next run by seconds and wait almost an hour. An event route might meet the requirement, but we haven't proved it merely because the proposal uses events. I'd want to measure when the change is applied at the packing station, and know what the team does if a message is delayed or never arrives. One proposal fails a stated condition. The other has a plausible route and still needs evidence. Those are useful and distinct grades.
+One proposal sends an event when the change is accepted. An event is a message saying something happened. The proposal asks for a confirmation from the station and says to hold dispatch if the confirmation is missing. A second proposal polls the order system every thirty seconds. Polling means asking periodically whether anything changed. This proposal also requires a confirmation and a hold when it cannot verify the change. Both designs can move to a trial. Neither gets to claim that it meets two minutes until the complete path has been tested, including slow processing and recovery. The choice between them could turn on volume, which interface is available, and what the team can operate.
 
-Now remove the deadline from the case. One reviewer assumes staff start packing immediately. Another assumes the orders sit in a queue overnight. They could score the same hourly design differently without either reviewer being careless. I would first find out whether they were reviewing the same problem. If the timing is genuinely unknown, give credit to an answer that states the assumption, names what would change the choice and asks the warehouse to verify it. That's useful even though it doesn't name one final design.
+Now imagine a beautifully written proposal for an hourly list. It talks about monitoring and reliability, but a correction just after an export can wait almost an hour for the next one. No amount of polish makes that acceptable against the rule we've been given. Remove the two-minute requirement, however, and you can no longer reject hourly delivery on timing alone. You need to ask when the station needs the change, and whether an order can be packed before it arrives. Picking an architecture before answering that question would turn an assumption into a requirement.
 
 ## Define checks people can disagree about clearly
 
-I'd prepare a short review guide with two separate tests. First, did the proposal meet a hard condition we actually know? Second, when something important is unknown, did it make the recommendation conditional and suggest what to check? Keep an unmet requirement separate from missing proof. A written promise that the event service is fast isn't a timed observation from the packing station. Give a reviewer somewhere to record that gap without having to mark the whole design simply good or bad.
+Tell reviewers what decision they are being asked to make. Are we deciding whether a proposal deserves a trial, or whether a working system is ready to ship? A reviewer who sees a valid test plan may recommend a trial. Another may hold the release because nobody ran the test. If we mix those decisions into a single score, it looks as if the reviewers disagree when they're answering different questions.
 
-Ask two people who understand the work to review the same proposals separately, before seeing each other's answers. Have each point to the line that decided their mark. If they disagree, ask whether the case was ambiguous, the criterion was vague, or one reviewer counted a claim as evidence. Fix the case or guide where appropriate. Don't average away a disagreement that changes which solution the warehouse should choose.
+For the trial, I would separate three outcomes. Reject a proposal that contradicts the deadline. Ask for evidence if the answer claims the deadline is already met without a timed result from the station, or leaves out what to do when the station never confirms. Let a plausible design proceed to a trial if it names the measurement and fallback, without calling it a proven solution. These outcomes leave room for more than one good answer while preserving the same rule for everyone.
+
+Ask two people who know the work to review the same cases independently. Have each point to the sentence or condition behind their judgment. Imagine one reviewer approves the event proposal because it mentions an acknowledgement. The other rejects it because they cannot tell who sent it. Ask them to point to the record they need. If they both want a confirmation that the station applied the change, write that into the rubric, the short list of criteria they use to grade an answer. You don't have to call one person wrong to make the next review better. And if the deadline really is unknown, keep it unknown rather than inventing a number just to make scoring easier.
 
 ## See whether the model is grading the engineering
 
-For a one-off design review I might stop there. For many repeated reviews, a model judge can apply the guide as a first pass. Before relying on it, give it some cases that the reviewers have already checked and some they didn't use to adjust the guide. Try two proposals with the same substance, one written plainly and one written elegantly. The judge should not pass one and fail the other solely because of style. Then give it two equally fluent proposals: one clearly misses the two-minute rule, while the other offers a possible route with a check at the packing station. The judge should reject the first without claiming that the second has already been proved.
+Use the simplest test that can answer each question. Code can compare an hourly interval with a two-minute deadline, and check a recorded time from the station. A person who knows the process is better placed to settle an unclear requirement or say whether a fallback is workable. A language model used as a judge can help with repeated reviews of written explanations. Give it the decision, the evidence, and the rubric, and ask it to identify the sentence that supports each mark. Keep the application rule and the human's release decision separate from that grading step.
 
-Compare its remarks with the people’s decisions criterion by criterion. Mark cases where the judge approves a proposal people would hold. That error matters more than a disagreement over whether a paragraph could be clearer. If the judge misses a hard condition, use it to collect observations for a person, not to clear the release. If prompt or model versions change, replay the same checks and see whether that failure returns.
+Before you rely on the judge, compare it with reviewed examples it did not see while you wrote its grading instructions. Give it two proposals with the same design and different wording. Then give it two equally polished proposals, one of which violates the deadline. If it chooses between pairs, switch the order as another check. Watch especially for a false approval, when it passes something the review team would hold. If it does that on a critical condition, it can still help organize notes, but it should not clear the decision for you.
 
-The useful question isn't “Did the judge like this answer?” It's **did it check the conditions, ask for evidence where needed, and leave the right questions open?** If you can show those decisions, you have a way to compare several reasonable proposals without pretending there was only one correct sentence.
+A way to remember the review is **rule, proof, next step**. What condition cannot be missed? What does the evidence actually show? And are we proposing a trial, asking for missing information, or clearing a release? If you keep those questions apart, two different answers can be good for the same reason.
 
 ---
 
@@ -75,7 +77,7 @@ The useful question isn't “Did the judge like this answer?” It's **did it ch
 
 <h2 id="speak-it-through">Speak it through</h2>
 
-Close the article and take about a minute to answer aloud in English. An hourly batch is simpler; an event can arrive sooner. Give a recommendation first with a two-minute rule and then without a known deadline. Explain how you would check whether a judge rewards good writing instead of good engineering.
+Close the article and take about a minute to answer aloud in English. An hourly batch is simpler; an event can arrive sooner. Give a recommendation first with a two-minute rule and then without a known deadline. Say what you can approve for a trial and what you still cannot release. Explain how you would check whether a judge rewards good writing instead of good engineering.
 
 <details>
 <summary>What to listen for in your answer</summary>
@@ -139,6 +141,44 @@ Mark each one as **violates the stated rule**, **could meet it but needs evidenc
 
 **Check your reasoning:** A can wait nearly an hour for the next list, so it violates the stated rule. B has a plausible path and a check, not proof of delivery or recovery. Without a timing requirement, neither proposal can be selected on timing alone. Ask what an acceptable delay is before treating either approach as sufficient. This small check needs no model and does not measure any judge's accuracy.
 
+### Replay the decision without a model
+
+In this replay, an answer's claims have already been read and marked as fields. The code does not interpret the prose. Treat an event with a station confirmation and a thirty-second poll with the same confirmation as two candidate designs, not measurements. The answer key tests whether each one should be taken to a trial. It does not authorize release.
+
+Read the four sample findings first and predict the result for each: a plain event proposal with a test and a hold; a polished poll proposal with the same checks; an hourly feed with a good write-up; and a fast-looking design that claims success using only a sender acknowledgement. The last case must name the missing station evidence. The final two rows add a missing fallback and a missing deadline.
+
+Save as `trial_review.py` and run `python3 trial_review.py`. It needs no API key.
+
+~~~python
+def decision(deadline, interval, measures_at_station, on_missing, claims_proven):
+    if deadline is None:
+        return "ask_for_deadline"
+    if interval is not None and interval > deadline:
+        return "reject_rule"
+    if claims_proven or not measures_at_station or on_missing != "hold":
+        return "request_evidence"
+    return "ready_to_trial"
+
+
+cases = [
+    ("plain_event", (120, None, True, "hold", False), "ready_to_trial"),
+    ("polished_poll", (120, 30, True, "hold", False), "ready_to_trial"),
+    ("polished_hourly", (120, 3600, True, "hold", False), "reject_rule"),
+    ("sender_ack_only", (120, None, False, "hold", True), "request_evidence"),
+    ("no_fallback", (120, 30, True, "continue", False), "request_evidence"),
+    ("no_deadline", (None, 3600, True, "hold", False), "ask_for_deadline"),
+]
+for name, findings, expected in cases:
+    result = decision(*findings)
+    print(name, result)
+    assert result == expected, (name, result)
+~~~
+
+Here, `None` for the interval means the first proposal is event-driven, not that its delay is zero. Treat a recurring batch's interval as a reason to reject a design when that interval alone exceeds the deadline. A shorter interval is not proof that processing will finish in time. If you change the sender-only case to measure application at the station and remove the unsupported claim, it should be eligible for a trial. If you remove the hold in that case, it should still need evidence and a safe next step. These are course policy choices, not universal release criteria.
+
+For a later model comparison, report errors by criterion and label an approval on a hard-rule failure separately from a style disagreement. The [MT-Bench and Chatbot Arena study](https://arxiv.org/abs/2306.05685) describes position and verbosity biases in model judging. That work motivates the order and style checks; it does not tell us how a judge would perform on this warehouse task.
+
+
 ## A 60-minute exercise
 
 Write 12 practice architecture recommendations: four strong, four mediocre, four misleading. Include at least two that sound confident but hide missing master-data or integration dependencies.
@@ -160,6 +200,7 @@ Related: [Assessment Practice](/labs/assessment/) · [Evals and Reliability](/la
 ## Update log
 
 <ul class="ai-lesson-log" role="list" aria-labelledby="update-log">
+  <li><time datetime="2026-12-19">2026-12-19</time><span>Distinguished a trial from a release, added two defensible designs and a replay that catches a polished rule violation.</span></li>
   <li><time datetime="2026-12-18">2026-12-18</time><span>Expanded the spoken lesson with a packing deadline, independent review and tests that distinguish writing style from a requirement failure.</span></li>
   <li><time datetime="2026-12-18">2026-12-18</time><span>Added an English speaking exercise with a new decision to explain and a self-check.</span></li>
   <li><time datetime="2026-12-18">2026-12-18</time> <span>Added a timed warehouse example and a short exercise to separate an unmet requirement from missing evidence and reviewer preference.</span></li>
