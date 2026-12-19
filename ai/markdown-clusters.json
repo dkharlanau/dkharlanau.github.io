@@ -6,11 +6,11 @@
   "source": "scripts/generate_atlas_artifacts.py",
   "description": "Cluster-aware Markdown inventory for AI search routing. Readiness is structural; retrieval eligibility still requires the repository's reviewed, verified, indexable policy.",
   "summary": {
-    "markdown_pages": 1133,
-    "indexable_pages": 734,
-    "reviewed_retrieval_pages": 520,
+    "markdown_pages": 1134,
+    "indexable_pages": 735,
+    "reviewed_retrieval_pages": 521,
     "routing_pages": 7,
-    "ready_pages": 727,
+    "ready_pages": 728,
     "needs_metadata": 1,
     "needs_depth": 6,
     "deferred_pages": 399
@@ -1877,10 +1877,10 @@
     {
       "id": "pages",
       "label": "Public site pages",
-      "page_count": 134,
-      "indexable_count": 73,
-      "retrieval_count": 58,
-      "ready_count": 72,
+      "page_count": 135,
+      "indexable_count": 74,
+      "retrieval_count": 59,
+      "ready_count": 73,
       "urls": [
         "https://dkharlanau.github.io/atlas/glossary/available-to-promise/",
         "https://dkharlanau.github.io/atlas/glossary/clean-core/",
@@ -1966,6 +1966,7 @@
         "https://dkharlanau.github.io/labs/from-electronics-to-product/a-sensor-is-making-a-measurement/",
         "https://dkharlanau.github.io/labs/from-electronics-to-product/from-readings-to-states/",
         "https://dkharlanau.github.io/labs/from-electronics-to-product/",
+        "https://dkharlanau.github.io/labs/from-electronics-to-product/make-motion-earn-its-place/",
         "https://dkharlanau.github.io/labs/from-electronics-to-product/timing-without-freezing-the-device/",
         "https://dkharlanau.github.io/labs/from-electronics-to-product/what-the-circuit-is-doing/",
         "https://dkharlanau.github.io/labs/from-electronics-to-product/when-a-reading-can-be-trusted/",
@@ -41016,7 +41017,7 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 10951,
+        "body_characters": 11018,
         "heading_count": 16,
         "headings": [
           "Course modules",
@@ -41036,7 +41037,55 @@
           "Lesson 10. From a signal to a business event",
           "Lesson 11. Compare the rule before choosing AI"
         ],
-        "internal_link_count": 18,
+        "internal_link_count": 20,
+        "decision": "ready",
+        "reason": "Markdown has the minimum title, description, permalink, heading, and substantive-content signals.",
+        "indexable": true,
+        "reviewed_retrieval_eligible": true,
+        "routing_eligible": false
+      }
+    },
+    {
+      "source_file": "labs/from-electronics-to-product/make-motion-earn-its-place.md",
+      "canonical_url": "https://dkharlanau.github.io/labs/from-electronics-to-product/make-motion-earn-its-place/",
+      "title": "Make Motion Earn Its Place",
+      "description": "Compare a fixed card with a moving pointer on a tabletop parking guide. Test whether motion adds useful information, and what the user sees if the pointer jams.",
+      "content_type": "labs",
+      "section": "from-electronics-to-product",
+      "clusters": [
+        "pages"
+      ],
+      "primary_cluster": "pages",
+      "tags": [
+        "electronics",
+        "embedded-systems",
+        "industrial-design",
+        "product-engineering"
+      ],
+      "related_urls": [
+        "/labs/from-electronics-to-product/",
+        "/labs/from-electronics-to-product/shape-is-part-of-the-interface/",
+        "/labs/from-electronics-to-product/timing-without-freezing-the-device/"
+      ],
+      "permalink": "/labs/from-electronics-to-product/make-motion-earn-its-place/",
+      "status": "reviewed",
+      "verified": true,
+      "sitemap": true,
+      "readiness": {
+        "title_present": true,
+        "description_present": true,
+        "permalink_present": true,
+        "h1_present": true,
+        "substantive": true,
+        "body_characters": 6330,
+        "heading_count": 4,
+        "headings": [
+          "The problem: the guide says one thing and shows another",
+          "Separate the reading, the command and the result",
+          "After listening: compare a card and a tab",
+          "Update log"
+        ],
+        "internal_link_count": 2,
         "decision": "ready",
         "reason": "Markdown has the minimum title, description, permalink, heading, and substantive-content signals.",
         "indexable": true,

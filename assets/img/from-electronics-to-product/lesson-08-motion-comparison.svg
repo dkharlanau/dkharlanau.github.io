@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 340" width="480" height="340" role="img" aria-labelledby="title desc">
+<title id="title">Fixed card, moving pointer, jammed pointer</title>
+<desc id="desc">Three sketches compare a fixed cue, a pointer that arrived, and a pointer that stayed between its labels. The stop fallback is independent of the pointer.</desc>
+<rect width="480" height="340" rx="22" fill="#edf4fd"/>
+<g fill="white" stroke="#a8bdd5" stroke-width="2">
+<rect x="20" y="16" width="440" height="88" rx="12"/>
+<rect x="20" y="114" width="440" height="88" rx="12"/>
+<rect x="20" y="212" width="440" height="112" rx="12"/>
+</g>
+<g fill="#152f50" font-family="system-ui,sans-serif" font-size="21" font-weight="650">
+<text x="38" y="46">A. Fixed card</text>
+<text x="38" y="143">B. Pointer arrived</text>
+<text x="38" y="241">C. Pointer stuck halfway</text>
+</g>
+<rect x="337" y="35" width="100" height="34" rx="6" fill="#174c83"/>
+<text x="387" y="58" text-anchor="middle" fill="white" font-family="system-ui,sans-serif" font-size="16" font-weight="700">PAUSE</text>
+<g fill="none" stroke="#7c9cbc" stroke-width="3" stroke-linecap="round">
+<path d="M212 173H413M212 166v14M413 166v14"/>
+<path d="M212 266H413M212 259v14M413 259v14"/>
+</g>
+<path d="M404 151h18l-9 14z" fill="#174c83"/>
+<path d="M300 245h18l-9 14z" fill="#174c83"/>
+<g fill="#152f50" text-anchor="middle" font-family="system-ui,sans-serif" font-size="14" font-weight="700">
+<text x="212" y="193">MORE SPACE</text><text x="413" y="193">PAUSE</text>
+<text x="212" y="286">MORE SPACE</text><text x="413" y="286">PAUSE</text>
+</g>
+<rect x="38" y="295" width="398" height="21" rx="5" fill="#dcecff"/>
+<text x="45" y="310" fill="#152f50" font-family="system-ui,sans-serif" font-size="15" font-weight="650">No current cue? Pause and check the bay.</text>
+</svg>

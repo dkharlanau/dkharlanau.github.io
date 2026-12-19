@@ -194,7 +194,7 @@ Make a cheap mock-up, compare one moving option with a static version, and leave
 
 <ol class="research-route-list research-route-list--directory" role="list">
   <li><a href="/labs/from-electronics-to-product/shape-is-part-of-the-interface/" data-open-same-tab="true"><strong>Lesson 07. Shape is part of the interface</strong><small>Can someone reach the controls and see the signal?</small></a></li>
-  <li><a href="#lesson-08" data-open-same-tab="true"><strong>Lesson 08. Make motion earn its place</strong><small>Does motion tell the user anything a light can't?</small></a></li>
+  <li><a href="/labs/from-electronics-to-product/make-motion-earn-its-place/" data-open-same-tab="true"><strong>Lesson 08. Make motion earn its place</strong><small>Does motion tell the user anything a light can't?</small></a></li>
   <li><a href="#lesson-09" data-open-same-tab="true"><strong>Lesson 09. From cardboard to CAD</strong><small>Will the real parts fit and come out again?</small></a></li>
 </ol>
 
@@ -206,7 +206,7 @@ Compare two paper cases from the same viewing positions. Check visibility, reach
 ### Lesson 08. Make motion earn its place
 {: #lesson-08}
 
-Compare a static cue with a guarded, lightweight pivot moved by hand. Check visibility, noise, clearance and what happens if the movement stops halfway.
+Compare a fixed card with a paper pointer moved by hand. Check what it adds and what someone sees if it jams or the active cue disappears. [Read Lesson 08](/labs/from-electronics-to-product/make-motion-earn-its-place/).
 
 ### Lesson 09. From cardboard to CAD
 {: #lesson-09}
