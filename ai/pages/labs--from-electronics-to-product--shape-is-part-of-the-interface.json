@@ -3,7 +3,7 @@
   "id": "https://dkharlanau.github.io/labs/from-electronics-to-product/shape-is-part-of-the-interface/#knowledge",
   "url": "https://dkharlanau.github.io/labs/from-electronics-to-product/shape-is-part-of-the-interface/",
   "title": "Shape Is Part of the Interface",
-  "description": "Compare two paper enclosures for a tabletop parking guide. Check the sight line, control reach, cable clearance and board removal before choosing a shape.",
+  "description": "Compare two paper enclosures for a tabletop parking guide. Check the sight line, reach and service clearance, then test glare and grip before choosing a finish.",
   "language": "en",
   "author": {
     "id": "https://dkharlanau.github.io/#dkharlanau",
@@ -61,6 +61,10 @@
     }
   ],
   "sources": [
+    {
+      "title": "OSHA: Workstation Lighting and Glare",
+      "url": "https://www.osha.gov/etools/computer-workstations/workstation-environment"
+    },
     {
       "title": "FAA: Human Factors Criteria for Displays",
       "url": "https://hf.tc.faa.gov/publications/2007-human-factors-criteria-for-displays/"

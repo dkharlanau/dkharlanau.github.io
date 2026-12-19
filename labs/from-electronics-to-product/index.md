@@ -201,7 +201,7 @@ Make a cheap mock-up, compare one moving option with a static version, and leave
 ### Lesson 07. Shape is part of the interface
 {: #lesson-07}
 
-Compare two paper cases from the same viewing positions. Check visibility, reach, cable clearance and board removal. [Read Lesson 07](/labs/from-electronics-to-product/shape-is-part-of-the-interface/).
+Compare two paper cases from the same viewing positions. Check visibility, reach, cable clearance and board removal. Then [compare two surface finishes without changing the case](/labs/from-electronics-to-product/shape-is-part-of-the-interface/#after-listening-test-the-finish-separately). [Read Lesson 07](/labs/from-electronics-to-product/shape-is-part-of-the-interface/).
 
 ### Lesson 08. Make motion earn its place
 {: #lesson-08}

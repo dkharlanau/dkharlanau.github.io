@@ -1,7 +1,7 @@
 ---
 layout: default
 title: "Shape Is Part of the Interface"
-description: "Compare two paper enclosures for a tabletop parking guide. Check the sight line, control reach, cable clearance and board removal before choosing a shape."
+description: "Compare two paper enclosures for a tabletop parking guide. Check the sight line, reach and service clearance, then test glare and grip before choosing a finish."
 permalink: /labs/from-electronics-to-product/shape-is-part-of-the-interface/
 status: reviewed
 verified: true
@@ -21,6 +21,8 @@ related:
   - /labs/from-electronics-to-product/a-cue-someone-can-understand/
   - /labs/from-electronics-to-product/when-a-reading-can-be-trusted/
 source_links:
+  - title: "OSHA: Workstation Lighting and Glare"
+    url: https://www.osha.gov/etools/computer-workstations/workstation-environment
   - title: "FAA: Human Factors Criteria for Displays"
     url: https://hf.tc.faa.gov/publications/2007-human-factors-criteria-for-displays/
 # ai-discovery-managed:start
@@ -48,7 +50,7 @@ semantic_links:
 
 ## The problem: a good signal behind a bad edge
 
-In Lesson 06, the parking guide used a clear message: pause, move the box or check the bay. This lesson keeps the same cue. We are changing only the shape around it. Put the guide on a low desk and imagine checking it while standing a step away. On a sketch, a small front window looks tidy. With the guide below your eyes, the top edge of that window may hide the lower line of the message. The electronics works. The enclosure hides the answer.
+In Lesson 06, the parking guide used a clear message: pause, move the box or check the bay. The first comparison keeps the same cue and changes only the shape around it. Put the guide on a low desk and imagine checking it while standing a step away. On a sketch, a small front window looks tidy. With the guide below your eyes, the top edge of that window may hide the lower line of the message. The electronics works. The enclosure hides the answer.
 
 That is a different problem from choosing a brighter light. Stand where the person actually looks from. Draw a line from their eye to the part of the message they need. If the edge of the case cuts across that line, more brightness will not move the edge. You can bring the cue closer to the front or tilt it up toward the person. If you move it to the top, check a second position too. The top of a low box can be easy to see while standing and hard to see from a chair across the desk.
 
@@ -66,6 +68,8 @@ The [FAA's human-factors guide to displays](https://hf.tc.faa.gov/publications/2
   <img src="/assets/img/from-electronics-to-product/lesson-07-sight-line.svg" width="480" height="346" loading="lazy" decoding="async" alt="Two side sketches from the same eye position. In A, the top front lip intersects the sight line to the card. In B, the lip is removed from that line and the card is visible.">
   <figcaption>The eye and the card can stay in the same place. In the lower sketch, only the front edge changes. The dashed segment is the part of the view blocked in the first sketch. Not to scale.</figcaption>
 </figure>
+
+Once the box passes those checks, try it under the light you actually use. On the same front panel, a bare label can be readable while a shiny cover over the same words catches a bright reflection. That's a surface question, not another shape question. The same idea applies to what you touch. A small patch on a pull tab may be enough to tell your finger where to go; a rough finish everywhere may add nothing. Test what each patch is meant to help someone do.
 
 ## After listening: compare two paper cases
 
@@ -88,9 +92,25 @@ You need paper or spare cardboard, tape, a pencil and the cue card from Lesson 0
 
 **Remember: eye, hand, cable.** Check what people see, what they touch and what has to come out before you commit to the shape. The next lesson asks whether movement improves any of those interactions.
 
+## After listening: test the finish separately
+
+**Keep the shape fixed and change one surface at a time.** An opening can be wide enough and still be hard to read if it reflects the desk lamp. The tab can be easy to reach and still be awkward to pick up if your finger slides off it. Neither problem tells you to redesign the whole box.
+
+Paper or card is the material in this mock-up. The finish is what the eye sees or the finger touches at a particular spot. Start with two small samples, not two new cases. A scrap of smooth tape can stand in for a glossy surface and a piece of plain paper can stand in for a matte one. For the grip trial, use a flat patch and a folded paper patch with soft ridges. These samples help you choose what to try next. They do not imitate the strength, cleaning properties or feel of a final product.
+
+1. **Compare how the label reads.** Copy the same words in the same size onto two pieces of paper. Put smooth clear tape over one label if you have it; leave the other bare. Put each label in exactly the same place on the case. Keep the light and your position fixed. Read the full action without tilting the box or leaning. Run both samples under ordinary room light. Then repeat from the same spot with your usual desk lamp as a second lighting condition. If the lamp makes one patch harder to read, mark where the bright reflection falls. If you can't make a shiny patch from scraps, use the same label with the lamp in two positions and record that you tested lighting, not finishes.
+2. **Compare how the tab feels.** With the mock-up unpowered and empty, put the flat patch on the paper tab and lift it using the same part of your finger each time. Repeat with the softly ridged patch in the same place. Keep the tab shape and pull direction fixed. Ask whether you could find the patch and start the lift without moving the case or shifting your hand. Swap the sample order and try again. If the whole shape moved or the folded sample got in the way, record it instead of crediting the texture.
+3. **Make one small design choice.** Record the sample, viewing position or hand position, light, intended action and what happened. If your reading improves but your grip does not, you can change just the label area. If both finishes work in both conditions, keep the simpler one. If neither works, change the angle or placement and test again. Do not carry over a pass from one position or task to the other.
+
+**Worked example, not a test result:** suppose both labels are readable in room light, but the taped label hides the action under the lamp. The bare label stays readable. Suppose the softly ridged patch is easier to locate by touch, but makes no difference to opening the flap. A useful next move is a matte label, not a rough finish on the whole enclosure. Rerun the label check at the desk, and keep the simpler tab unless a second grip test gives you a reason to change it.
+
+For the glare principle, see [OSHA's guide to workstation lighting and glare](https://www.osha.gov/etools/computer-workstations/workstation-environment). It discusses displays and lighting, not this prototype. Reading a paper label in two conditions is a useful design check, not a product or accessibility certification.
+
+
 ## Update log
 
 <ul class="ai-lesson-log" role="list" aria-labelledby="update-log">
+  <li><time datetime="2026-12-19">2026-12-19</time><span>Added a surface comparison for reading in two lighting conditions and finding a grip by touch.</span></li>
   <li><time datetime="2026-12-19">2026-12-19</time><span>Added side views and a paper enclosure test for sight lines, reach and cable clearance.</span></li>
 </ul>
 
