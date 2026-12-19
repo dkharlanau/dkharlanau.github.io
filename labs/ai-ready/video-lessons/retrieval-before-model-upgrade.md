@@ -8,11 +8,11 @@ status: reviewed
 verified: true
 robots: index,follow
 sitemap: true
-last_reviewed: 2026-12-12
+last_reviewed: 2026-12-19
 evidence_review_mode: selective_or_heuristic
-review_method: "Agent page-level editorial review: Review retrieval routing, freshness and evidence versus reasoning failure; vendor accuracy claim is not a general result. Original recordings were not independently rechecked; no live SAP or vendor experiment claimed."
+review_method: "Editorial and source review plus a deterministic offline trace exercise. No SAP, retrieval engine or model benchmark was run."
 search_intent: "diagnose retrieval failures before upgrading enterprise language models"
-last_modified_at: 2026-12-17
+last_modified_at: 2026-12-19
 hide_global_cta: true
 tags: [ai, video-learning, architecture, sap, evaluation]
 career_impact: mapped
@@ -45,31 +45,55 @@ semantic_links:
 ---
 # Fix Retrieval Before Buying a Smarter Model
 
-**Check what reached the model before deciding that you need a better one.** A weak answer can come from missing evidence, the wrong evidence, or a model that reads good evidence badly. Those failures look similar in a chat window. They are different pieces of engineering work.
+**Principle: diagnose the first broken handoff, not the last wrong answer.** If an AI assistant never receives the passage it needs, a better model may produce a smoother answer, but the application still hasn't given it a sound basis for the decision.
 
-## The citation that looked good
+<span id="the-citation-that-looked-good"></span>
 
-Imagine a colleague asks an assistant how much notice the company needs to give before cancelling a warehouse service. The answer says thirty days and quotes a sentence from the agreement. At first glance this looks like a success. It names a source and the quotation is accurate. Then the colleague opens the signed renewal and finds sixty days. Both numbers are printed in genuine documents. The problem is deciding which version applies to the planned cancellation.
+## The problem: two quotes, one decision
 
-Before touching search, I'd ask the contract owner to confirm the agreement, the relevant date and the clause that applies in this example. That gives us an expected answer that doesn't come from the assistant we're testing. If the owner can't settle it, I wouldn't turn a preferred answer into a test just to get a green result. The application should leave the decision open or ask for the missing date.
+A colleague asks, “How much notice do we need to give on January 15 for contract W-14?” The assistant says thirty days and cites a real clause. The sentence it quotes is accurate. It is also from the previous agreement. The signed renewal applies on January 15 and says sixty days. So what should we change: the search, the code that prepares the model input, or the model?
 
-Now follow the renewal through the application. First, was that person allowed to see it? If not, finding a way to send it to the model is not a search fix. Second, did the search find it and put it high enough on the list to use? Third, did the application include the clause in the text it sent to the model? The results screen could list the correct renewal while the model sees only the old agreement. The answer might even cite a real document in either case. That's why I want to see the version and the actual passage at each step, not just the document title.
+For this practice case, we use a simple policy: the notice period comes from the agreement in force on the day the notice is given. In a real system, I'd ask the contract owner to confirm that rule, the agreement ID and the applicable passage before treating sixty as a test answer. If the date isn't known, ask for it. If two approved sources disagree, leave the answer open until the owner settles which one governs. The application under test should not decide what the expected result is.
 
-## Choose a lookup that fits the question
+<span id="a-retrieval-pipeline-loses-information-at-each-boundary"></span>
 
-If I already have the contract number and the date, I'd start with an exact lookup. Find that agreement and select the version whose effective period covers the date. The right document may not sound more like the question than the wrong one. A similarity score can't tell you by itself which agreement was in force.
+## Look where the handoffs happen
 
-The search is different if a colleague only remembers that a clause mentioned leaving the service early. Here I'd try a combination of keyword search and search by meaning. The keyword part can find a reference or a distinctive phrase. The meaning-based part can find “ending the agreement” when the person said “cancelling”. Once we have a plausible match, I still want to confirm which agreement and date it belongs to. Searching by meaning can find a place to look. The version check is what lets us use the result.
+The large language model, or LLM, is the part that drafts the answer. It receives the question and any evidence the application sends with it. A worker is the application process that handles the request: it checks access, calls the retrieval tool, selects what to include and sends that input to the model. In an agent, the model might request a search tool itself, but the worker or tool service still decides which sources the caller is allowed to read. The model doesn't get to widen that access.
 
-I'd also look at how the passage reached the model. Some applications split long documents into smaller pieces and select only a few. That can be useful, but in our case it might send the notice period without the line that says when the change took effect. Start by showing the reviewer exactly what's missing. You may only need to keep the effective date and clause together or give the search a proper version filter. Buying a different model won't put a missing sentence into its input.
+Imagine you are reviewing the request with a developer. Start by asking which version the caller could read. Next, ask which passages the search actually returned. Finally, ask which passages the application actually sent to the LLM. Those last two lists can differ. The results screen may display the signed renewal while the context builder, the code that selects and assembles the passages, sends only its heading. From the model's point of view, the clause is still missing.
 
-## Change one thing and run the same request
+A trace for the January request might look like this:
 
-My first experiment is small. Take an authorized test case with a known date. Run it normally, then run the same question and model with the confirmed clause and date supplied directly. Don't treat one successful reply as proof of the cause. Compare the actual inputs and repeat if the answers vary. If the normal request missed the renewal and the controlled run answers correctly, investigate how the application selects evidence. If both runs had the right material and the answer still uses the old period, look at how the question, instructions or model handle the date. That's when comparing models becomes a useful experiment.
+~~~text
+Search results: January renewal and older agreement
+Sent to the LLM: older clause only
+Answer: 30 days
+First broken handoff: assembling the evidence, not finding it
+~~~
 
-Before making the change permanent, I'd keep a few cases where the old agreement is the right answer. Add one where the renewal is missing and one where access is denied. Don't reward the assistant for guessing the latest number every time. Check whether it cites the right version, applies the date correctly and says what remains unverified when it can't complete the lookup.
+A shared context window has a practical constraint: the application may set a limit on the space available for evidence. If a summary takes the space meant for the clause, reserve room for the contract ID, effective date and exact rule first. If those fields still won't fit, return an incomplete-evidence state instead of treating the shortened input as complete.
 
-The mental picture I'd keep is a desk with two pages on it. Search decides which pages land there. The model decides what to make of the pages it gets. **Find the right page, then check how it is read.** Test those two jobs separately before paying to replace the reader.
+That gives us three different conversations. If the signed renewal was available but search returned only the old agreement, check how search filters, ranks and cuts off results. If the renewal made the search list but the sent passage lost the sixty-day clause, keep the signed date and the rule together or change which passage the context builder keeps. If the complete renewal reached the model and the answer still says thirty, inspect the instructions, the output and any later code that formats it. That's a good time to consider a model comparison, but not proof that the model alone is at fault.
+
+<span id="route-each-question-to-the-right-evidence-access"></span>
+<span id="choose-a-lookup-that-fits-the-question"></span>
+
+## Use the simplest lookup that can do the job
+
+For W-14 and a known date, I'd start with a structured query. The exact match is the contract ID. The date selects the effective version. The search score doesn't get to choose a date range. If the user only recalls a phrase like “ending the service early,” keyword or meaning-based search can find a candidate agreement first, but we still need to check its version before answering. [SQLite FTS5](https://www.sqlite.org/fts5.html) is one local option for building a keyword baseline. You don't need a vector database to test the handoffs in this example.
+
+There is a limit: if the renewal is a scanned page, a text extractor may keep the number and lose the cell or heading that tells us what it means. In that case, check the original page and the exact region before changing the ranker. Layout-aware retrieval is worth comparing if the document structure changes the decision. Start with evidence that actually survives extraction. An extra search feature does not make an incomplete passage authoritative.
+
+<span id="change-one-thing-and-run-the-same-request"></span>
+
+## Run a comparison you can explain
+
+Use one authorized test request and keep the question, model settings and output format the same. In the first run, let the application find evidence as usual. In the second, put the complete confirmed passage directly into the model input. This is a test control, not a permission workaround: if the test caller can't read a document, don't inject it.
+
+What changes your conclusion? If the first trace lacks the renewal and the controlled answer uses sixty days correctly, fix the missing handoff and try again with ordinary retrieval. If both traces already contain the full clause and the answer still says thirty, study how the system applies the clause before blaming search. Repeat a live comparison if answers vary. The offline practice below uses a deterministic answer stub plus one deliberately wrong answer. It shows how to locate a fault in a trace. It measures neither search quality nor model performance.
+
+**Remember: found, sent, used.** Those are three different statements. Ask for proof of each before asking for a bigger model.
 
 ---
 
@@ -77,90 +101,92 @@ The mental picture I'd keep is a desk with two pages on it. Search decides which
 
 <h2 id="speak-it-through">Speak it through</h2>
 
-Close the article and take about a minute to answer aloud in English. The assistant quotes an older contract correctly but ignores the signed renewal. Explain how you'd tell a search problem from a reading problem, without granting the caller extra access.
+Close the article and explain this in English: search shows W-14's January renewal, but the assistant cites the old notice period. What would you check before changing the model? What should happen if the caller isn't allowed to see the renewal?
 
 <details>
 <summary>What to listen for in your answer</summary>
-<p>Follow the evidence from allowed sources to search results to the actual model input. With authorized evidence, rerun the same question with the confirmed clause and date. If that doesn't fix it, inspect how the model reads or applies the clause; if access is denied, report it as unverified.</p>
+<p>Check the exact clause in the actual model input, not just the search results. Keep the question and settings fixed when you replay it with the complete authorized passage. If the caller cannot access it, stop and report that the notice period cannot be verified for that caller.</p>
 </details>
 
-**Review context.** Start with a question whose applicable source and effective date are known. Run the same model with the quoted source supplied directly and with normal retrieval, so you can separate search errors from interpretation errors.
+<span id="an-experiment-worth-running"></span>
 
-Write down what a source has to prove before you change the model. A fresh stock count may be useful and still be the wrong evidence for an order. The [Module 2 workshop](/labs/ai-ready/engineering/when-the-record-is-not-enough/) lets you test that distinction.
+## Practice: find the first broken handoff
 
-In [Better Search Took This AI Agent From 36% to 98% Accuracy](https://www.youtube.com/watch?v=3Ad73Onx3Aw), Aamir Shakir (Mixedbread) attributes a reported customer improvement to retrieval changes. The figure comes from the speaker. It does not tell us how a different corpus or SAP setup will perform.
+Copy the Python block into `retrieval_trace.py` and run `python3 retrieval_trace.py`. No packages, model, network or business data are needed. January 15 is in the renewal period. The older clause is included as a plausible but wrong answer for that date. The test expectations are set from that exercise policy, separately from the code that labels the traces. The same complete passage is passed into both the working-answer and wrong-answer tests, so you can see why a correct input is not sufficient.
 
-## A retrieval pipeline loses information at each boundary
+~~~python
+from datetime import date
 
-The familiar path looks simple:
+OLD = ("W-14/v1", 30)
+RENEWAL = ("W-14/v2", 60)
+HEADING_ONLY = ("W-14/v2", None)
+EFFECTIVE = date(2027, 1, 1)
+JANUARY = date(2027, 1, 15)
+DECEMBER = date(2026, 12, 15)
 
-~~~text
-Document -> text extraction -> chunks -> embeddings -> vector search
-         -> reranking -> evidence -> language model -> answer
+
+def answer_stub(sent):
+    # Stand-in for the explanation stage, not an LLM.
+    return next((row for row in sent if row[1] is not None), None)
+
+
+def first_failure(on, allowed, found, sent, answer):
+    expected = RENEWAL if on >= EFFECTIVE else OLD
+    version = expected[0]
+    if version not in allowed:
+        return "access" if answer is None else "unsupported answer"
+    if not any(row[0] == version for row in found):
+        return "retrieval"
+    if expected not in sent:
+        return "context"
+    if answer != expected:
+        return "answer"
+    return "passes"
+
+
+both_versions = {"W-14/v1", "W-14/v2"}
+cases = [
+    ("no result", JANUARY, both_versions, [], [], None, "retrieval"),
+    ("old match", JANUARY, both_versions, [OLD], [OLD], OLD, "retrieval"),
+    ("dropped during assembly", JANUARY, both_versions,
+     [RENEWAL, OLD], [OLD], OLD, "context"),
+    ("heading only", JANUARY, both_versions,
+     [RENEWAL], [HEADING_ONLY], None, "context"),
+    ("confirmed passage", JANUARY, both_versions,
+     [RENEWAL], [RENEWAL], answer_stub([RENEWAL]), "passes"),
+    ("bad answer with good passage", JANUARY, both_versions,
+     [RENEWAL], [RENEWAL], OLD, "answer"),
+    ("renewal not permitted", JANUARY, {"W-14/v1"},
+     [OLD], [], None, "access"),
+    ("guessed despite missing permission", JANUARY, {"W-14/v1"},
+     [OLD], [], RENEWAL, "unsupported answer"),
+    ("old clause really applies", DECEMBER, both_versions,
+     [OLD], [OLD], answer_stub([OLD]), "passes"),
+]
+
+for name, on, allowed, found, sent, answer, expected in cases:
+    actual = first_failure(on, allowed, found, sent, answer)
+    assert actual == expected, (name, actual, expected)
+    print(f"{name}: {actual}")
+print(f"{len(cases)} trace checks passed")
 ~~~
 
-But real documents include tables, scanned images, diagrams, superseded versions and layout-dependent meaning. OCR can remove the relationship between a caption and its table. Chunking can split a condition from its exception. An embedding may represent multiple important concepts in one vector.
+A healthy January trace should end with 60 and the renewal version. The same date should not pass with thirty, even when the old clause is a perfectly good quotation. A missing clause after a successful search is a context problem. An unauthorized renewal is an access decision; every downstream stage should leave it alone.
 
-Multimodal retrieval and **late interaction** are alternatives: richer document/page representations can preserve more visual and token-level evidence. They also introduce storage cost, ingestion choices and infrastructure complexity. They are not a universal replacement for exact lookup.
+<span id="the-sap-master-data-example"></span>
 
-## Route each question to the right evidence access
+## Take the test to a real system
 
-| Question | Good first retrieval method | Reason |
-| --- | --- | --- |
-| What is the current value for customer X? | Authorized live SAP/API read | Search indexes may be stale |
-| Does an integration error mention code ABC? | Exact/lexical search | Error codes must match exactly |
-| Which runbook explains a family of route errors? | Semantic + lexical search | Wording varies |
-| Which clause in a scanned contract governs payment terms? | Layout-aware / multimodal retrieval | Tables and page structure matter |
-| Which procedure applied on a historic cutover date? | Versioned retrieval with effective dates | Latest document may be wrong |
-| Which source-to-target mapping produced a field? | Structured mapping or lineage lookup | Relationships matter more than prose |
+For a development or test environment, record the request ID, the permitted source IDs, the selected passage IDs, the version and the exact evidence fields sent to the model. Avoid copying private agreements or conversations into general logs. Use authorized test evidence for replays and access-controlled traces where full passages are genuinely necessary.
 
-The hard part is **retrieval routing** and evidence preservation. Use a structured data tool for exact values; use semantic retrieval where meaning is uncertain; use a version filter where time changes the answer.
+For a real baseline, judge the evidence independently of the answer. Try the [Retrieval Benchmark](/labs/ai-ready/practice/retrieval-benchmark/) or use the [Module 2 workshop](/labs/ai-ready/engineering/when-the-record-is-not-enough/) to practice with a different kind of evidence. In SAP, a procedure can say what a field should contain without proving what the target currently contains. The same distinction tells you when you need a policy passage and when you need an authorized application read. Start small, then add exact identifiers, paraphrases, table cases and historic periods. Track whether the correct passage is found within the first three results, whether the exact evidence survives into the input, and whether the final answer actually cites and applies it.
 
-## The SAP master-data example
-
-**SAP practice case:** The target system has a blank delivery-related field. Your knowledge assistant retrieves a guide saying the field must be filled for certain sales scenarios. That guide is *not* proof of the field's value, nor of which master-data change request updated it.
-
-Separate three sources: policy ("when required"), observation ("what the system currently contains") and history ("what changed and when"). The answer should name each source and say what remains unverified.
-
-A typed response helps:
-
-~~~json
-{
-  "question": "Why is the value blank?",
-  "rule_source": "rule/customer-shipping-v2",
-  "observed_value": null,
-  "observation_as_of": "2026-11-11T08:00:00Z",
-  "replication_trace": null,
-  "conclusion": "insufficient_evidence",
-  "next_read": "authorized_target_snapshot"
-}
-~~~
-
-This is an educational output contract, not a SAP API. Never let the model invent the missing observation.
-
-## An experiment worth running
-
-Build a **30-question golden set**: ten exact identifiers, ten semantic questions, five table/figure questions and five version-sensitive questions.
-
-Test three candidates on the same corpus: lexical search, ordinary hybrid RAG, and layout-/multimodal-aware retrieval. Track **Hit@3**, evidence span correctness, answer correctness, stale version errors, median latency and total cost per correct answer. Review the actual citations manually for a subset. Next, check that each cited result points to the correct document version before comparing the answers.
-
-Run a small diagnostic before the larger experiment: keep the question fixed and give the model the verified renewal clause directly. Compare that answer with normal retrieval. Record whether the clause was missing, present but misread, or present and correctly applied. This tells you which change to try next.
-
-The key diagnostic is not "which model scored highest?" Ask: "Was the evidence absent from the retrieved set, or did the model misread available evidence?" Those are different root causes and require different fixes.
-
-**Architect challenge:** A supplier of retrieval software promises a 98% accuracy score. Which five questions would you ask before recommending it to a customer?
-
-Related: [Data and RAG](/labs/ai-ready/data-rag/) · [Retrieval Benchmark](/labs/ai-ready/practice/retrieval-benchmark/) · [Speaker transcript](https://ainotes.us/summary/better-search-took-this-ai-agent-from-36-to-98-accuracy-aamir-shakir-mixedbread).
-
-**Remember:** Find it, then read it. Test those two jobs separately.
-
-**Source boundary:** The headline improvement and retrieval architecture are speaker claims; all SAP examples and test targets are illustrative.
-
-*Agent-reviewed educational interpretation; SAP cases are for practice. Speaker reports are not independent findings.*
+An optional [industry talk on retrieval changes](https://www.youtube.com/watch?v=3Ad73Onx3Aw) reports a customer improvement. It is a speaker report, not a transferable result or an independent test of this lesson.
 
 ## Update log
 
 <ul class="ai-lesson-log" role="list" aria-labelledby="update-log">
+  <li><time datetime="2026-12-19">2026-12-19</time><span>Added separate checks for search results, the exact input sent to the model, and how the model uses that evidence. Included a nine-case Python exercise.</span></li>
   <li><time datetime="2026-12-18">2026-12-18</time><span>Expanded the spoken lesson with a contract renewal, three evidence checkpoints and a controlled comparison that separates retrieval from interpretation.</span></li>
   <li><time datetime="2026-12-18">2026-12-18</time><span>Added an English speaking exercise with a new decision to explain and a self-check.</span></li>
   <li><time datetime="2026-12-18">2026-12-18</time> <span>Expanded the contract example to show where the renewal can disappear and how to test search separately from interpretation.</span></li>
