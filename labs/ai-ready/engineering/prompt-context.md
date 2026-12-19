@@ -11,7 +11,7 @@ evidence_review_mode: selective_or_heuristic
 primary_topic: ai-architecture
 robots: index,follow
 sitemap: true
-last_modified_at: 2026-12-18
+last_modified_at: 2026-12-20
 search_intent: "How to design prompts and select context for AI applications"
 career_impact: mapped
 career_skills: [ai-retrieval, ai-evaluation, ai-security]
@@ -156,6 +156,89 @@ The support and one-record cases have no confirmation; neither justifies “deli
 
 **Constraints.** The list is already scoped to one delivery and ordered for the exercise. Real code must enforce resource permissions at the source, check effective times, rank evidence, and track what a token budget excludes. A record being eligible does not prove its claim. Follow with [Graph Engineering in Lesson 10](/labs/ai-ready/video-lessons/graph-engineering-execution-context/) when you first need to establish which records belong to that delivery.
 
+### Same question, different access
+{: #same-question-different-access }
+
+**Principle: a saved answer can be shown only if its evidence is still permitted.**
+
+In the exercise above, a support specialist can see the loading scan, but only dispatch can see the signed confirmation. Now imagine that Maya works in dispatch and asks whether a parcel arrived. The assistant reads the confirmation, and the language model writes a short answer: “Yes, it was signed for at nine.” The app saves that answer for Maya. The following week Maya moves to support and asks the same question. It is the same person, the same parcel and the same words. The permission is different.
+
+The search path checks what Maya can read now. The cache path must respect the same decision. A saved answer does not have to quote a private document to reveal what it says. And asking the model to hide the signature would mean passing it information the user cannot see. Keep that choice in the application.
+
+I would start without a cache for answers based on restricted records. If measurement later shows that repeat requests are a real bottleneck, write down which source records contributed to each saved answer. Before reuse, check all those records against the current user’s permissions and the source revisions. If any record is denied or the permission service cannot give a decision, do not reuse the answer. If a fresh search can return authorized evidence, answer from that. Otherwise say you cannot confirm delivery. A loading scan may still be useful; it just does not prove arrival.
+
+A cache saves work. It does not save permission.
+
+#### After listening: check the same requester before and after a role change
+
+Save the code as `access_check.py` and run `python3 access_check.py`. The dictionary of grants stands in for the trusted authorization service. The result is scoped by verified user and delivery; the app checks current grants and revisions before returning it. No model or remote service is needed.
+
+~~~python
+question = "Did parcel P-17 arrive?"
+documents = {
+    "scan": (1, "Loaded at 08:00"),
+    "signature": (1, "Signed for at 09:00"),
+}
+grants = {"maya": {"scan", "signature"}, "lee": {"scan"}}
+saved = {
+    ("maya", "P-17", question): (
+        "Yes, it was signed for at nine.",
+        {"scan": 1, "signature": 1},
+    ),
+}
+
+
+def current_context(user):
+    allowed = grants.get(user)
+    if allowed is None:
+        return ()
+    return tuple(key for key in documents if key in allowed)
+
+
+def reuse(user, parcel, text):
+    entry = saved.get((user, parcel, text))
+    allowed = grants.get(user)
+    if entry is None or allowed is None:
+        return None
+    answer, evidence = entry
+    if not evidence:
+        return None
+    for key, revision in evidence.items():
+        if key not in allowed or key not in documents:
+            return None
+        if documents[key][0] != revision:
+            return None
+    return answer
+
+
+def ask(user, parcel, text):
+    if parcel != "P-17":
+        return "needs_lookup", None
+    answer = reuse(user, parcel, text)
+    if answer is not None:
+        return "reuse", answer
+    bundle = current_context(user)
+    return ("build_context", bundle) if bundle else ("unavailable", None)
+
+
+assert ask("maya", "P-17", question) == ("reuse", "Yes, it was signed for at nine.")
+assert ask("lee", "P-17", question) == ("build_context", ("scan",))
+assert ask("maya", "P-18", question) == ("needs_lookup", None)
+grants["maya"] = {"scan"}
+assert ask("maya", "P-17", question) == ("build_context", ("scan",))
+grants["maya"] = {"scan", "signature"}
+documents["signature"] = (2, "Signature withdrawn by carrier")
+assert ask("maya", "P-17", question) == ("build_context", ("scan", "signature"))
+grants.pop("maya")
+assert ask("maya", "P-17", question) == ("unavailable", None)
+print("Six access checks passed")
+~~~
+
+Before running it, predict what changes for Maya after the move to support. Then explain why a different document revision calls for a fresh answer even when permission has not changed. The new revision may change what the record proves; seeing it in the input is not the same as deciding what it means.
+
+In an application, get identity from the signed-in session, not from the question, and get permissions from the system that owns them. Enforce access again at the service that reads the documents. For example, [Azure AI Search documents filtering results by a caller’s permissions](https://learn.microsoft.com/en-us/azure/search/search-document-level-access-overview); that protects a configured search path, not a separate answer cache. This one-process exercise models a single parcel. It does not test permission propagation, concurrent revocation or a model’s final answer.
+
+
 ## Reference: design notes and checks
 
 ## Separate the layers
@@ -283,5 +366,9 @@ Useful metadata:
 ## Sources and scope
 
 [OpenAI prompt engineering](https://developers.openai.com/api/docs/guides/prompt-engineering) discusses instruction design and examples. [OWASP’s prompt injection guidance](https://genai.owasp.org/llmrisk/llm01-prompt-injection/) describes direct and indirect attacks and their limits. [Anthropic's context engineering guide](https://www.anthropic.com/research/effective-context-engineering-for-ai-agents) describes selecting and maintaining context across a run. The record-selection exercise tests application behavior, not model quality.
+
+## Update log
+
+- **2026-12-20:** Added a local exercise on rechecking access and source revisions before reusing a saved answer.
 
 Next: [Structured Output](/labs/ai-ready/engineering/structured-output/) · [System Boundaries](/labs/ai-ready/system-boundaries/)
