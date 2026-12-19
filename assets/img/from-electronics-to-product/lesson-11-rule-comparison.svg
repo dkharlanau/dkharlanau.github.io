@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="330" viewBox="0 0 480 330" role="img" aria-labelledby="title description">
+<title id="title">Same distance, different cue</title>
+<desc id="description">The tray and scrap both look near to the distance sensor. A tab can distinguish them. An unknown tab gives no automatic cue.</desc>
+<rect width="480" height="330" rx="20" fill="#edf4fd"/>
+<g stroke="#9db6d1" stroke-width="2" fill="#fff"><rect x="16" y="52" width="448" height="102" rx="12"/><rect x="16" y="165" width="448" height="102" rx="12"/></g>
+<g stroke="#2e668f" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M42 126V94h57v10h16v12H99v10z" fill="#dcecff"/>
+  <path d="M41 238l6-33 53 2 12 10-10 18-40-3z" fill="#dcecff"/>
+  <path d="M130 106h34m-7-7 7 7-7 7m-27 107h34m-7-7 7 7-7 7" fill="none"/>
+</g>
+<g font-family="system-ui,sans-serif" fill="#152f50">
+  <text x="24" y="34" font-size="24" font-weight="700">Same distance, different cue</text>
+  <g font-size="22" font-weight="700"><text x="183" y="80">Right tray</text><text x="183" y="193">Cardboard scrap</text></g>
+  <g font-size="19"><text x="183" y="106">Near · Tab present</text><text x="183" y="220">Near · No tab</text></g>
+  <g font-size="19" font-weight="700"><text x="183" y="132" fill="#176351">Give the cue</text><text x="183" y="246" fill="#91443d">No cue</text></g>
+  <text x="24" y="303" font-size="20" font-weight="650">Tab unknown? Ask for a manual check.</text>
+</g>
+</svg>
