@@ -34385,12 +34385,12 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 10556,
+        "body_characters": 11660,
         "heading_count": 10,
         "headings": [
           "The customer number that looked empty",
-          "Make the claim easy to check",
-          "Decide when old evidence is enough",
+          "Read the diff before reading the summary",
+          "Give the assistant a useful job",
           "Speak it through",
           "The difference between explanation and evidence",
           "A compact evidence ledger",
@@ -34644,7 +34644,7 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 24404,
+        "body_characters": 24571,
         "heading_count": 16,
         "headings": [
           "Module ·",
@@ -34664,7 +34664,7 @@
           "Test behaviour before you release",
           "More practice"
         ],
-        "internal_link_count": 54,
+        "internal_link_count": 55,
         "decision": "ready",
         "reason": "Markdown has the minimum title, description, permalink, heading, and substantive-content signals.",
         "indexable": true,
