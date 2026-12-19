@@ -6,11 +6,11 @@
   "source": "scripts/generate_atlas_artifacts.py",
   "description": "Cluster-aware Markdown inventory for AI search routing. Readiness is structural; retrieval eligibility still requires the repository's reviewed, verified, indexable policy.",
   "summary": {
-    "markdown_pages": 1129,
-    "indexable_pages": 730,
-    "reviewed_retrieval_pages": 516,
+    "markdown_pages": 1130,
+    "indexable_pages": 731,
+    "reviewed_retrieval_pages": 517,
     "routing_pages": 7,
-    "ready_pages": 723,
+    "ready_pages": 724,
     "needs_metadata": 1,
     "needs_depth": 6,
     "deferred_pages": 399
@@ -1876,10 +1876,10 @@
     {
       "id": "pages",
       "label": "Public site pages",
-      "page_count": 131,
-      "indexable_count": 70,
-      "retrieval_count": 55,
-      "ready_count": 69,
+      "page_count": 132,
+      "indexable_count": 71,
+      "retrieval_count": 56,
+      "ready_count": 70,
       "urls": [
         "https://dkharlanau.github.io/atlas/glossary/available-to-promise/",
         "https://dkharlanau.github.io/atlas/glossary/clean-core/",
@@ -1962,6 +1962,7 @@
         "https://dkharlanau.github.io/labs/enterprise-context/procurement/suppliers/bank-clearing/",
         "https://dkharlanau.github.io/labs/enterprise-context/procurement/suppliers/rejections-recovery/",
         "https://dkharlanau.github.io/labs/from-electronics-to-product/a-sensor-is-making-a-measurement/",
+        "https://dkharlanau.github.io/labs/from-electronics-to-product/from-readings-to-states/",
         "https://dkharlanau.github.io/labs/from-electronics-to-product/",
         "https://dkharlanau.github.io/labs/from-electronics-to-product/what-the-circuit-is-doing/",
         "https://dkharlanau.github.io/labs/from-electronics-to-product/when-a-reading-can-be-trusted/",
@@ -40877,6 +40878,53 @@
       }
     },
     {
+      "source_file": "labs/from-electronics-to-product/from-readings-to-states.md",
+      "canonical_url": "https://dkharlanau.github.io/labs/from-electronics-to-product/from-readings-to-states/",
+      "title": "From Readings to States",
+      "description": "Turn noisy distance readings into clear, present and unknown states. Test the decision before connecting it to a light.",
+      "content_type": "labs",
+      "section": "from-electronics-to-product",
+      "clusters": [
+        "pages"
+      ],
+      "primary_cluster": "pages",
+      "tags": [
+        "electronics",
+        "embedded-systems",
+        "industrial-design",
+        "product-engineering"
+      ],
+      "related_urls": [
+        "/labs/from-electronics-to-product/",
+        "/labs/industrial-ai/",
+        "/labs/from-electronics-to-product/when-a-reading-can-be-trusted/"
+      ],
+      "permalink": "/labs/from-electronics-to-product/from-readings-to-states/",
+      "status": "reviewed",
+      "verified": true,
+      "sitemap": true,
+      "readiness": {
+        "title_present": true,
+        "description_present": true,
+        "permalink_present": true,
+        "h1_present": true,
+        "substantive": true,
+        "body_characters": 6312,
+        "heading_count": 3,
+        "headings": [
+          "After listening",
+          "Move the idea to the board",
+          "Update log"
+        ],
+        "internal_link_count": 3,
+        "decision": "ready",
+        "reason": "Markdown has the minimum title, description, permalink, heading, and substantive-content signals.",
+        "indexable": true,
+        "reviewed_retrieval_eligible": true,
+        "routing_eligible": false
+      }
+    },
+    {
       "source_file": "labs/from-electronics-to-product/index.md",
       "canonical_url": "https://dkharlanau.github.io/labs/from-electronics-to-product/",
       "title": "From Electronics to Product",
@@ -40909,7 +40957,7 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 10695,
+        "body_characters": 10790,
         "heading_count": 16,
         "headings": [
           "Course modules",
@@ -40929,7 +40977,7 @@
           "Lesson 10. From a signal to a business event",
           "Lesson 11. Compare the rule before choosing AI"
         ],
-        "internal_link_count": 10,
+        "internal_link_count": 12,
         "decision": "ready",
         "reason": "Markdown has the minimum title, description, permalink, heading, and substantive-content signals.",
         "indexable": true,
