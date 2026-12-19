@@ -5,7 +5,7 @@
   "canonical_url": "https://dkharlanau.github.io/ai/verified-pages.json",
   "description": "Machine-readable inventory of all reviewed and verified indexable pages across the public site. Intended for AI agents and search crawlers that need to know which pages are trustworthy and retrieval-ready.",
   "source": "scripts/generate_atlas_artifacts.py",
-  "count": 521,
+  "count": 522,
   "collections": [
     "_blog",
     "_glossary",
@@ -11201,6 +11201,24 @@
       "verified": true,
       "last_reviewed": "2026-12-18",
       "last_modified_at": "2026-12-18",
+      "author": "Dzmitryi Kharlanau",
+      "tags": [
+        "electronics",
+        "embedded-systems",
+        "industrial-design",
+        "product-engineering"
+      ]
+    },
+    {
+      "url": "https://dkharlanau.github.io/labs/from-electronics-to-product/from-cardboard-to-cad/",
+      "title": "From Cardboard to CAD",
+      "description": "Measure a tabletop enclosure from three references. Test board clearance, the cable plug and the tray path on paper before modelling the case.",
+      "type": "labs",
+      "section": "from-electronics-to-product",
+      "status": "reviewed",
+      "verified": true,
+      "last_reviewed": "2026-12-19",
+      "last_modified_at": "2026-12-19",
       "author": "Dzmitryi Kharlanau",
       "tags": [
         "electronics",

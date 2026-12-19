@@ -6,11 +6,11 @@
   "source": "scripts/generate_atlas_artifacts.py",
   "description": "Cluster-aware Markdown inventory for AI search routing. Readiness is structural; retrieval eligibility still requires the repository's reviewed, verified, indexable policy.",
   "summary": {
-    "markdown_pages": 1134,
-    "indexable_pages": 735,
-    "reviewed_retrieval_pages": 521,
+    "markdown_pages": 1135,
+    "indexable_pages": 736,
+    "reviewed_retrieval_pages": 522,
     "routing_pages": 7,
-    "ready_pages": 728,
+    "ready_pages": 729,
     "needs_metadata": 1,
     "needs_depth": 6,
     "deferred_pages": 399
@@ -1877,10 +1877,10 @@
     {
       "id": "pages",
       "label": "Public site pages",
-      "page_count": 135,
-      "indexable_count": 74,
-      "retrieval_count": 59,
-      "ready_count": 73,
+      "page_count": 136,
+      "indexable_count": 75,
+      "retrieval_count": 60,
+      "ready_count": 74,
       "urls": [
         "https://dkharlanau.github.io/atlas/glossary/available-to-promise/",
         "https://dkharlanau.github.io/atlas/glossary/clean-core/",
@@ -1964,6 +1964,7 @@
         "https://dkharlanau.github.io/labs/enterprise-context/procurement/suppliers/rejections-recovery/",
         "https://dkharlanau.github.io/labs/from-electronics-to-product/a-cue-someone-can-understand/",
         "https://dkharlanau.github.io/labs/from-electronics-to-product/a-sensor-is-making-a-measurement/",
+        "https://dkharlanau.github.io/labs/from-electronics-to-product/from-cardboard-to-cad/",
         "https://dkharlanau.github.io/labs/from-electronics-to-product/from-readings-to-states/",
         "https://dkharlanau.github.io/labs/from-electronics-to-product/",
         "https://dkharlanau.github.io/labs/from-electronics-to-product/make-motion-earn-its-place/",
@@ -40937,6 +40938,55 @@
       }
     },
     {
+      "source_file": "labs/from-electronics-to-product/from-cardboard-to-cad.md",
+      "canonical_url": "https://dkharlanau.github.io/labs/from-electronics-to-product/from-cardboard-to-cad/",
+      "title": "From Cardboard to CAD",
+      "description": "Measure a tabletop enclosure from three references. Test board clearance, the cable plug and the tray path on paper before modelling the case.",
+      "content_type": "labs",
+      "section": "from-electronics-to-product",
+      "clusters": [
+        "pages"
+      ],
+      "primary_cluster": "pages",
+      "tags": [
+        "electronics",
+        "embedded-systems",
+        "industrial-design",
+        "product-engineering"
+      ],
+      "related_urls": [
+        "/labs/from-electronics-to-product/",
+        "/labs/from-electronics-to-product/shape-is-part-of-the-interface/",
+        "/labs/from-electronics-to-product/make-motion-earn-its-place/"
+      ],
+      "permalink": "/labs/from-electronics-to-product/from-cardboard-to-cad/",
+      "status": "reviewed",
+      "verified": true,
+      "sitemap": true,
+      "readiness": {
+        "title_present": true,
+        "description_present": true,
+        "permalink_present": true,
+        "h1_present": true,
+        "substantive": true,
+        "body_characters": 6143,
+        "heading_count": 5,
+        "headings": [
+          "The problem: the board fits, but the plug doesn't",
+          "Pick three references and stick to them",
+          "Make the smallest part that answers the question",
+          "After listening: build one paper fit coupon",
+          "Update log"
+        ],
+        "internal_link_count": 2,
+        "decision": "ready",
+        "reason": "Markdown has the minimum title, description, permalink, heading, and substantive-content signals.",
+        "indexable": true,
+        "reviewed_retrieval_eligible": true,
+        "routing_eligible": false
+      }
+    },
+    {
       "source_file": "labs/from-electronics-to-product/from-readings-to-states.md",
       "canonical_url": "https://dkharlanau.github.io/labs/from-electronics-to-product/from-readings-to-states/",
       "title": "From Readings to States",
@@ -41016,7 +41066,7 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 11018,
+        "body_characters": 11057,
         "heading_count": 16,
         "headings": [
           "Course modules",
@@ -41036,7 +41086,7 @@
           "Lesson 10. From a signal to a business event",
           "Lesson 11. Compare the rule before choosing AI"
         ],
-        "internal_link_count": 20,
+        "internal_link_count": 22,
         "decision": "ready",
         "reason": "Markdown has the minimum title, description, permalink, heading, and substantive-content signals.",
         "indexable": true,
