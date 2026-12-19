@@ -6,11 +6,11 @@
   "source": "scripts/generate_atlas_artifacts.py",
   "description": "Cluster-aware Markdown inventory for AI search routing. Readiness is structural; retrieval eligibility still requires the repository's reviewed, verified, indexable policy.",
   "summary": {
-    "markdown_pages": 1131,
-    "indexable_pages": 732,
-    "reviewed_retrieval_pages": 518,
+    "markdown_pages": 1132,
+    "indexable_pages": 733,
+    "reviewed_retrieval_pages": 519,
     "routing_pages": 7,
-    "ready_pages": 725,
+    "ready_pages": 726,
     "needs_metadata": 1,
     "needs_depth": 6,
     "deferred_pages": 399
@@ -1876,10 +1876,10 @@
     {
       "id": "pages",
       "label": "Public site pages",
-      "page_count": 133,
-      "indexable_count": 72,
-      "retrieval_count": 57,
-      "ready_count": 71,
+      "page_count": 134,
+      "indexable_count": 73,
+      "retrieval_count": 58,
+      "ready_count": 72,
       "urls": [
         "https://dkharlanau.github.io/atlas/glossary/available-to-promise/",
         "https://dkharlanau.github.io/atlas/glossary/clean-core/",
@@ -1961,6 +1961,7 @@
         "https://dkharlanau.github.io/labs/enterprise-context/procurement/suppliers/automatic-payments/",
         "https://dkharlanau.github.io/labs/enterprise-context/procurement/suppliers/bank-clearing/",
         "https://dkharlanau.github.io/labs/enterprise-context/procurement/suppliers/rejections-recovery/",
+        "https://dkharlanau.github.io/labs/from-electronics-to-product/a-cue-someone-can-understand/",
         "https://dkharlanau.github.io/labs/from-electronics-to-product/a-sensor-is-making-a-measurement/",
         "https://dkharlanau.github.io/labs/from-electronics-to-product/from-readings-to-states/",
         "https://dkharlanau.github.io/labs/from-electronics-to-product/",
@@ -40834,6 +40835,56 @@
       }
     },
     {
+      "source_file": "labs/from-electronics-to-product/a-cue-someone-can-understand.md",
+      "canonical_url": "https://dkharlanau.github.io/labs/from-electronics-to-product/a-cue-someone-can-understand/",
+      "title": "A Cue Someone Can Understand",
+      "description": "Design a parking guide cue that distinguishes a clear bay, a nearby box and a missing reading without relying on color.",
+      "content_type": "labs",
+      "section": "from-electronics-to-product",
+      "clusters": [
+        "pages"
+      ],
+      "primary_cluster": "pages",
+      "tags": [
+        "electronics",
+        "embedded-systems",
+        "industrial-design",
+        "product-engineering"
+      ],
+      "related_urls": [
+        "/labs/from-electronics-to-product/",
+        "/labs/from-electronics-to-product/from-readings-to-states/",
+        "/labs/from-electronics-to-product/timing-without-freezing-the-device/"
+      ],
+      "permalink": "/labs/from-electronics-to-product/a-cue-someone-can-understand/",
+      "status": "reviewed",
+      "verified": true,
+      "sitemap": true,
+      "readiness": {
+        "title_present": true,
+        "description_present": true,
+        "permalink_present": true,
+        "h1_present": true,
+        "substantive": true,
+        "body_characters": 7263,
+        "heading_count": 6,
+        "headings": [
+          "The problem: one dark light, three possible meanings",
+          "Start with the action, then choose the cue",
+          "A cue also needs current evidence",
+          "After listening: compare two cues on the same cases",
+          "Prototype the cue without changing the wiring",
+          "Update log"
+        ],
+        "internal_link_count": 1,
+        "decision": "ready",
+        "reason": "Markdown has the minimum title, description, permalink, heading, and substantive-content signals.",
+        "indexable": true,
+        "reviewed_retrieval_eligible": true,
+        "routing_eligible": false
+      }
+    },
+    {
       "source_file": "labs/from-electronics-to-product/a-sensor-is-making-a-measurement.md",
       "canonical_url": "https://dkharlanau.github.io/labs/from-electronics-to-product/a-sensor-is-making-a-measurement/",
       "title": "A Sensor Is Making a Measurement",
@@ -40960,7 +41011,7 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 10834,
+        "body_characters": 10888,
         "heading_count": 16,
         "headings": [
           "Course modules",
@@ -40980,7 +41031,7 @@
           "Lesson 10. From a signal to a business event",
           "Lesson 11. Compare the rule before choosing AI"
         ],
-        "internal_link_count": 14,
+        "internal_link_count": 16,
         "decision": "ready",
         "reason": "Markdown has the minimum title, description, permalink, heading, and substantive-content signals.",
         "indexable": true,

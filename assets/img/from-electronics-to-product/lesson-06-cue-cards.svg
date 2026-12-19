@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 300" width="480" height="300" role="img" aria-labelledby="title desc">
+  <title id="title">Three cues for a tabletop parking guide</title>
+  <desc id="desc">Each card shows a state and a different next action, with no color needed.</desc>
+  <rect width="480" height="300" rx="16" fill="#f2f5f8"/>
+  <g fill="#fff" stroke="#66778a" stroke-width="2">
+    <rect x="16" y="16" width="448" height="78" rx="10"/>
+    <rect x="16" y="111" width="448" height="78" rx="10"/>
+    <rect x="16" y="206" width="448" height="78" rx="10"/>
+  </g>
+  <g font-family="system-ui, sans-serif" fill="#1d2936">
+    <g font-size="19" font-weight="600">
+      <text x="42" y="47">BOX NEAR</text>
+      <text x="42" y="142">BAY CLEAR</text>
+      <text x="42" y="237">NO READING</text>
+    </g>
+    <g font-size="24" font-weight="700">
+      <text x="42" y="77">Pause</text>
+      <text x="42" y="172">Move the box</text>
+      <text x="42" y="267">Check the bay</text>
+    </g>
+  </g>
+</svg>
