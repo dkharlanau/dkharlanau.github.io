@@ -195,7 +195,7 @@ Make a cheap mock-up, compare one moving option with a static version, and leave
 <ol class="research-route-list research-route-list--directory" role="list">
   <li><a href="/labs/from-electronics-to-product/shape-is-part-of-the-interface/" data-open-same-tab="true"><strong>Lesson 07. Shape is part of the interface</strong><small>Can someone reach the controls and see the signal?</small></a></li>
   <li><a href="/labs/from-electronics-to-product/make-motion-earn-its-place/" data-open-same-tab="true"><strong>Lesson 08. Make motion earn its place</strong><small>Does motion tell the user anything a light can't?</small></a></li>
-  <li><a href="#lesson-09" data-open-same-tab="true"><strong>Lesson 09. From cardboard to CAD</strong><small>Will the real parts fit and come out again?</small></a></li>
+  <li><a href="/labs/from-electronics-to-product/from-cardboard-to-cad/" data-open-same-tab="true"><strong>Lesson 09. From cardboard to CAD</strong><small>Will the real parts fit and come out again?</small></a></li>
 </ol>
 
 ### Lesson 07. Shape is part of the interface
@@ -211,7 +211,7 @@ Compare a fixed card with a paper pointer moved by hand. Check what it adds and 
 ### Lesson 09. From cardboard to CAD
 {: #lesson-09}
 
-Measure the real components. Model mounts, connector openings and a removable panel. Print a small fit sample before committing material and time to a full shell.
+Measure from three references. Build a paper fit coupon to check the connector and tray path before modelling the whole case. [Read Lesson 09](/labs/from-electronics-to-product/from-cardboard-to-cad/).
 
 **Try it:** Make two paper or cardboard fronts with the same opening at different heights. From your normal seat, compare what you can see. Then try to remove both panels without moving the device. Record which version you would keep and what measurement would change your choice.
 

@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="390" viewBox="0 0 480 390" role="img" aria-labelledby="title desc">
+<title id="title">Three fit checks from above</title>
+<desc id="desc">A 50 millimetre board fits inside 52 millimetre rails. The plug needs 22 millimetres straight but has 16. The tray needs a separate slide path.</desc>
+<defs>
+  <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0l10 5-10 5z" fill="#275a8d"/></marker>
+</defs>
+<rect width="480" height="390" rx="20" fill="#edf4fd"/>
+<g fill="white" stroke="#a8bdd5" stroke-width="2"><rect x="20" y="14" width="440" height="108" rx="12"/><rect x="20" y="132" width="440" height="130" rx="12"/><rect x="20" y="272" width="440" height="104" rx="12"/></g>
+<g font-family="system-ui,sans-serif" font-size="20" font-weight="700" fill="#152f50">
+  <text x="38" y="43">A. Sits between rails</text><text x="38" y="161">B. Plugs in and comes out</text><text x="38" y="301">C. Slides out on its own path</text>
+</g>
+<g fill="#dcecff" stroke="#275a8d" stroke-width="2">
+  <rect x="70" y="72" width="136" height="35" rx="4"/><rect x="48" y="181" width="151" height="43" rx="5"/><rect x="196" y="191" width="94" height="23" rx="4"/><rect x="48" y="320" width="153" height="34" rx="5"/>
+</g>
+<g fill="none" stroke="#275a8d" stroke-width="2">
+  <path d="M62 69v41m152-41v41"/>
+  <path d="M62 61h152" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
+  <path d="M200 238h112M212 337h191" marker-end="url(#arrow)"/>
+  <path d="M291 238h16" stroke="#9a433b" stroke-width="3"/>
+  <path d="M290 175v70" stroke="#9a433b" stroke-dasharray="4 3"/>
+</g>
+<g font-family="system-ui,sans-serif" font-size="16" font-weight="650" fill="#152f50">
+  <text x="82" y="95">Board: 50 mm</text><text x="234" y="87">Rails: 52 mm</text><text x="234" y="107">1 mm each side</text>
+  <text x="76" y="208">Case</text><text x="212" y="208">Plug</text><text x="320" y="189">Desk wall</text><text x="320" y="211">16 mm available</text><text x="320" y="233">22 mm needed</text>
+  <text x="100" y="343">Tray</text><text x="240" y="360">Keep this path clear</text>
+</g>
+</svg>
