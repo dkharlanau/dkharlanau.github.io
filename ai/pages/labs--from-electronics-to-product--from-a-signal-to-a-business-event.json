@@ -1,0 +1,77 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "id": "https://dkharlanau.github.io/labs/from-electronics-to-product/from-a-signal-to-a-business-event/#knowledge",
+  "url": "https://dkharlanau.github.io/labs/from-electronics-to-product/from-a-signal-to-a-business-event/",
+  "title": "From a Signal to a Business Event",
+  "description": "Turn a tabletop parking guide’s confirmed reading into a traceable event. Replay a duplicate and a late arrival without counting the wrong box.",
+  "language": "en",
+  "author": {
+    "id": "https://dkharlanau.github.io/#dkharlanau",
+    "name": "Dzmitryi Kharlanau",
+    "profile": "https://dkharlanau.github.io/about/"
+  },
+  "publication": {
+    "status": "reviewed",
+    "verified": true,
+    "last_reviewed": "2026-12-19",
+    "last_modified_at": "2026-12-19",
+    "evidence_review_mode": "Editorial and source review, offline event replay checked in Python and diagram inspected. No physical device, network or business system tested.",
+    "publication_wave": null,
+    "date_published": null,
+    "content_updated_at": "2026-12-19",
+    "last_reviewed_at": "2026-12-19",
+    "schema_updated_at": null,
+    "significant_lastmod": "2026-12-19"
+  },
+  "search": {
+    "intent": "how to turn a sensor reading into an event and handle duplicate and late messages",
+    "canonical": "https://dkharlanau.github.io/labs/from-electronics-to-product/from-a-signal-to-a-business-event/",
+    "robots": "index,follow"
+  },
+  "primary_entity": {
+    "key": "physical-product-engineering",
+    "id": "https://dkharlanau.github.io/entities/#physical-product-engineering",
+    "name": "Physical Product Engineering",
+    "type": "Thing",
+    "description": "Practical design, embedded electronics, sensing, tangible interfaces, mechanical prototyping and local AI for useful physical devices.",
+    "same_as": []
+  },
+  "mentions": [],
+  "tags": [
+    "electronics",
+    "embedded-systems",
+    "industrial-design",
+    "product-engineering"
+  ],
+  "relationships": [
+    {
+      "type": "related_topic",
+      "title": "From Electronics to Product",
+      "url": "/labs/from-electronics-to-product/"
+    },
+    {
+      "type": "related_topic",
+      "title": "From Readings to States",
+      "url": "/labs/from-electronics-to-product/from-readings-to-states/"
+    },
+    {
+      "type": "related_topic",
+      "title": "Timing Without Freezing the Device",
+      "url": "/labs/from-electronics-to-product/timing-without-freezing-the-device/"
+    }
+  ],
+  "sources": [
+    {
+      "title": "CloudEvents v1.0.2 specification",
+      "url": "https://github.com/cloudevents/spec/blob/v1.0.2/cloudevents/spec.md"
+    }
+  ],
+  "factual_review": {
+    "status": null,
+    "claim_count": null,
+    "source_supported_count": null,
+    "source_conflict_count": null,
+    "evidence_classes": []
+  },
+  "machine_readable": []
+}

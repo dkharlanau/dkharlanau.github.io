@@ -5,7 +5,7 @@
   "canonical_url": "https://dkharlanau.github.io/ai/verified-pages.json",
   "description": "Machine-readable inventory of all reviewed and verified indexable pages across the public site. Intended for AI agents and search crawlers that need to know which pages are trustworthy and retrieval-ready.",
   "source": "scripts/generate_atlas_artifacts.py",
-  "count": 523,
+  "count": 524,
   "collections": [
     "_blog",
     "_glossary",
@@ -11220,6 +11220,24 @@
       "verified": true,
       "last_reviewed": "2026-12-18",
       "last_modified_at": "2026-12-18",
+      "author": "Dzmitryi Kharlanau",
+      "tags": [
+        "electronics",
+        "embedded-systems",
+        "industrial-design",
+        "product-engineering"
+      ]
+    },
+    {
+      "url": "https://dkharlanau.github.io/labs/from-electronics-to-product/from-a-signal-to-a-business-event/",
+      "title": "From a Signal to a Business Event",
+      "description": "Turn a tabletop parking guide’s confirmed reading into a traceable event. Replay a duplicate and a late arrival without counting the wrong box.",
+      "type": "labs",
+      "section": "from-electronics-to-product",
+      "status": "reviewed",
+      "verified": true,
+      "last_reviewed": "2026-12-19",
+      "last_modified_at": "2026-12-19",
       "author": "Dzmitryi Kharlanau",
       "tags": [
         "electronics",
