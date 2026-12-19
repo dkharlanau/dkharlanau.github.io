@@ -4,7 +4,7 @@
   "canonical_url": "https://dkharlanau.github.io/ai/expert-promotion-inventory.json",
   "summary": {
     "enabled": 307,
-    "excluded": 212,
+    "excluded": 213,
     "deferred": 573
   },
   "entries": [
@@ -9293,6 +9293,18 @@
       "status": "reviewed",
       "title": "From Readings to States",
       "expert_domain": "sap-ams",
+      "decision": "excluded",
+      "reason": "Reviewed and indexable, but treated as navigation, template, thin, or non-article content."
+    },
+    {
+      "source_file": "labs/from-electronics-to-product/shape-is-part-of-the-interface.md",
+      "content_type": "labs",
+      "canonical_url": "https://dkharlanau.github.io/labs/from-electronics-to-product/shape-is-part-of-the-interface/",
+      "indexable": true,
+      "verified": true,
+      "status": "reviewed",
+      "title": "Shape Is Part of the Interface",
+      "expert_domain": "sap-integration",
       "decision": "excluded",
       "reason": "Reviewed and indexable, but treated as navigation, template, thin, or non-article content."
     },

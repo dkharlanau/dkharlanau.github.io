@@ -193,7 +193,7 @@ Make the parking guide's next action clear, even when the light is dark or the r
 Make a cheap mock-up, compare one moving option with a static version, and leave room for assembly and repair.
 
 <ol class="research-route-list research-route-list--directory" role="list">
-  <li><a href="#lesson-07" data-open-same-tab="true"><strong>Lesson 07. Shape is part of the interface</strong><small>Can someone reach the controls and see the signal?</small></a></li>
+  <li><a href="/labs/from-electronics-to-product/shape-is-part-of-the-interface/" data-open-same-tab="true"><strong>Lesson 07. Shape is part of the interface</strong><small>Can someone reach the controls and see the signal?</small></a></li>
   <li><a href="#lesson-08" data-open-same-tab="true"><strong>Lesson 08. Make motion earn its place</strong><small>Does motion tell the user anything a light can't?</small></a></li>
   <li><a href="#lesson-09" data-open-same-tab="true"><strong>Lesson 09. From cardboard to CAD</strong><small>Will the real parts fit and come out again?</small></a></li>
 </ol>
@@ -201,7 +201,7 @@ Make a cheap mock-up, compare one moving option with a static version, and leave
 ### Lesson 07. Shape is part of the interface
 {: #lesson-07}
 
-Sketch where the hand goes, where light is visible, and where a cable bends. Try two cardboard forms at actual size, not just on a screen.
+Compare two paper cases from the same viewing positions. Check visibility, reach, cable clearance and board removal. [Read Lesson 07](/labs/from-electronics-to-product/shape-is-part-of-the-interface/).
 
 ### Lesson 08. Make motion earn its place
 {: #lesson-08}

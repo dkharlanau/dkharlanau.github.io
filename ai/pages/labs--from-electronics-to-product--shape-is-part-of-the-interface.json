@@ -1,0 +1,77 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "id": "https://dkharlanau.github.io/labs/from-electronics-to-product/shape-is-part-of-the-interface/#knowledge",
+  "url": "https://dkharlanau.github.io/labs/from-electronics-to-product/shape-is-part-of-the-interface/",
+  "title": "Shape Is Part of the Interface",
+  "description": "Compare two paper enclosures for a tabletop parking guide. Check the sight line, control reach, cable clearance and board removal before choosing a shape.",
+  "language": "en",
+  "author": {
+    "id": "https://dkharlanau.github.io/#dkharlanau",
+    "name": "Dzmitryi Kharlanau",
+    "profile": "https://dkharlanau.github.io/about/"
+  },
+  "publication": {
+    "status": "reviewed",
+    "verified": true,
+    "last_reviewed": "2026-12-19",
+    "last_modified_at": "2026-12-19",
+    "evidence_review_mode": "Editorial and source review; drawing geometry and image layout checked offline. No physical mock-up or participant result claimed.",
+    "publication_wave": null,
+    "date_published": null,
+    "content_updated_at": "2026-12-19",
+    "last_reviewed_at": "2026-12-19",
+    "schema_updated_at": null,
+    "significant_lastmod": "2026-12-19"
+  },
+  "search": {
+    "intent": "how to test a product enclosure for sight lines and control access with a paper mock-up",
+    "canonical": "https://dkharlanau.github.io/labs/from-electronics-to-product/shape-is-part-of-the-interface/",
+    "robots": "index,follow"
+  },
+  "primary_entity": {
+    "key": "physical-product-engineering",
+    "id": "https://dkharlanau.github.io/entities/#physical-product-engineering",
+    "name": "Physical Product Engineering",
+    "type": "Thing",
+    "description": "Practical design, embedded electronics, sensing, tangible interfaces, mechanical prototyping and local AI for useful physical devices.",
+    "same_as": []
+  },
+  "mentions": [],
+  "tags": [
+    "electronics",
+    "embedded-systems",
+    "industrial-design",
+    "product-engineering"
+  ],
+  "relationships": [
+    {
+      "type": "related_topic",
+      "title": "From Electronics to Product",
+      "url": "/labs/from-electronics-to-product/"
+    },
+    {
+      "type": "related_topic",
+      "title": "A Cue Someone Can Understand",
+      "url": "/labs/from-electronics-to-product/a-cue-someone-can-understand/"
+    },
+    {
+      "type": "related_topic",
+      "title": "When a Reading Can Be Trusted",
+      "url": "/labs/from-electronics-to-product/when-a-reading-can-be-trusted/"
+    }
+  ],
+  "sources": [
+    {
+      "title": "FAA: Human Factors Criteria for Displays",
+      "url": "https://hf.tc.faa.gov/publications/2007-human-factors-criteria-for-displays/"
+    }
+  ],
+  "factual_review": {
+    "status": null,
+    "claim_count": null,
+    "source_supported_count": null,
+    "source_conflict_count": null,
+    "evidence_classes": []
+  },
+  "machine_readable": []
+}
