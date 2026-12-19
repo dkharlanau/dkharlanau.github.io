@@ -6,11 +6,11 @@
   "source": "scripts/generate_atlas_artifacts.py",
   "description": "Cluster-aware Markdown inventory for AI search routing. Readiness is structural; retrieval eligibility still requires the repository's reviewed, verified, indexable policy.",
   "summary": {
-    "markdown_pages": 1138,
-    "indexable_pages": 739,
-    "reviewed_retrieval_pages": 525,
+    "markdown_pages": 1139,
+    "indexable_pages": 740,
+    "reviewed_retrieval_pages": 526,
     "routing_pages": 7,
-    "ready_pages": 732,
+    "ready_pages": 733,
     "needs_metadata": 1,
     "needs_depth": 6,
     "deferred_pages": 399
@@ -1879,10 +1879,10 @@
     {
       "id": "pages",
       "label": "Public site pages",
-      "page_count": 138,
-      "indexable_count": 77,
-      "retrieval_count": 62,
-      "ready_count": 76,
+      "page_count": 139,
+      "indexable_count": 78,
+      "retrieval_count": 63,
+      "ready_count": 77,
       "urls": [
         "https://dkharlanau.github.io/atlas/glossary/available-to-promise/",
         "https://dkharlanau.github.io/atlas/glossary/clean-core/",
@@ -1966,6 +1966,7 @@
         "https://dkharlanau.github.io/labs/enterprise-context/procurement/suppliers/rejections-recovery/",
         "https://dkharlanau.github.io/labs/from-electronics-to-product/a-cue-someone-can-understand/",
         "https://dkharlanau.github.io/labs/from-electronics-to-product/a-sensor-is-making-a-measurement/",
+        "https://dkharlanau.github.io/labs/from-electronics-to-product/build-for-the-day-it-fails/",
         "https://dkharlanau.github.io/labs/from-electronics-to-product/compare-the-rule-before-choosing-ai/",
         "https://dkharlanau.github.io/labs/from-electronics-to-product/from-a-signal-to-a-business-event/",
         "https://dkharlanau.github.io/labs/from-electronics-to-product/from-cardboard-to-cad/",
@@ -40994,6 +40995,54 @@
       }
     },
     {
+      "source_file": "labs/from-electronics-to-product/build-for-the-day-it-fails.md",
+      "canonical_url": "https://dkharlanau.github.io/labs/from-electronics-to-product/build-for-the-day-it-fails/",
+      "title": "Build for the Day It Fails",
+      "description": "Rehearse a power cut, a lost acknowledgement and a changed sensor on a tabletop guide. Learn what to check before cues and counting resume.",
+      "content_type": "labs",
+      "section": "from-electronics-to-product",
+      "clusters": [
+        "pages"
+      ],
+      "primary_cluster": "pages",
+      "tags": [
+        "electronics",
+        "embedded-systems",
+        "industrial-design",
+        "product-engineering"
+      ],
+      "related_urls": [
+        "/labs/from-electronics-to-product/",
+        "/labs/from-electronics-to-product/from-a-signal-to-a-business-event/",
+        "/labs/from-electronics-to-product/compare-the-rule-before-choosing-ai/"
+      ],
+      "permalink": "/labs/from-electronics-to-product/build-for-the-day-it-fails/",
+      "status": "reviewed",
+      "verified": true,
+      "sitemap": true,
+      "readiness": {
+        "title_present": true,
+        "description_present": true,
+        "permalink_present": true,
+        "h1_present": true,
+        "substantive": true,
+        "body_characters": 8219,
+        "heading_count": 4,
+        "headings": [
+          "The problem: a tray is still at the mark when power returns",
+          "Make a part replaceable without hiding what changed",
+          "After listening: rehearse a power cut on paper",
+          "Update log"
+        ],
+        "internal_link_count": 3,
+        "decision": "ready",
+        "reason": "Markdown has the minimum title, description, permalink, heading, and substantive-content signals.",
+        "indexable": true,
+        "reviewed_retrieval_eligible": true,
+        "routing_eligible": false
+      }
+    },
+    {
       "source_file": "labs/from-electronics-to-product/compare-the-rule-before-choosing-ai.md",
       "canonical_url": "https://dkharlanau.github.io/labs/from-electronics-to-product/compare-the-rule-before-choosing-ai/",
       "title": "Compare the Rule Before Choosing AI",
@@ -41220,7 +41269,7 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 11235,
+        "body_characters": 11316,
         "heading_count": 16,
         "headings": [
           "Course modules",
@@ -41240,7 +41289,7 @@
           "Lesson 10. From a signal to a business event",
           "Lesson 11. Compare the rule before choosing AI"
         ],
-        "internal_link_count": 26,
+        "internal_link_count": 28,
         "decision": "ready",
         "reason": "Markdown has the minimum title, description, permalink, heading, and substantive-content signals.",
         "indexable": true,
