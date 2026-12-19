@@ -1,0 +1,77 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "id": "https://dkharlanau.github.io/labs/from-electronics-to-product/when-a-reading-can-be-trusted/#knowledge",
+  "url": "https://dkharlanau.github.io/labs/from-electronics-to-product/when-a-reading-can-be-trusted/",
+  "title": "When a Reading Can Be Trusted",
+  "description": "Learn how to compare sensor readings with a ruler, spot a shifted result, and test a decision band before relying on a threshold.",
+  "language": "en",
+  "author": {
+    "id": "https://dkharlanau.github.io/#dkharlanau",
+    "name": "Dzmitryi Kharlanau",
+    "profile": "https://dkharlanau.github.io/about/"
+  },
+  "publication": {
+    "status": "reviewed",
+    "verified": true,
+    "last_reviewed": "2026-12-19",
+    "last_modified_at": "2026-12-19",
+    "evidence_review_mode": "Editorial and NIST reference review, with host-side checks of the illustrated decision rule. No physical measurements claimed.",
+    "publication_wave": null,
+    "date_published": null,
+    "content_updated_at": "2026-12-19",
+    "last_reviewed_at": "2026-12-19",
+    "schema_updated_at": null,
+    "significant_lastmod": "2026-12-19"
+  },
+  "search": {
+    "intent": "how to check sensor repeatability and set a distance threshold",
+    "canonical": "https://dkharlanau.github.io/labs/from-electronics-to-product/when-a-reading-can-be-trusted/",
+    "robots": "index,follow"
+  },
+  "primary_entity": {
+    "key": "physical-product-engineering",
+    "id": "https://dkharlanau.github.io/entities/#physical-product-engineering",
+    "name": "Physical Product Engineering",
+    "type": "Thing",
+    "description": "Practical design, embedded electronics, sensing, tangible interfaces, mechanical prototyping and local AI for useful physical devices.",
+    "same_as": []
+  },
+  "mentions": [],
+  "tags": [
+    "electronics",
+    "embedded-systems",
+    "industrial-design",
+    "product-engineering"
+  ],
+  "relationships": [
+    {
+      "type": "related_topic",
+      "title": "From Electronics to Product",
+      "url": "/labs/from-electronics-to-product/"
+    },
+    {
+      "type": "related_topic",
+      "title": "From Sensor to Enterprise — SAP, ESP32 and the Shop Floor",
+      "url": "/labs/industrial-ai/"
+    },
+    {
+      "type": "related_topic",
+      "title": "A Sensor Is Making a Measurement",
+      "url": "/labs/from-electronics-to-product/a-sensor-is-making-a-measurement/"
+    }
+  ],
+  "sources": [
+    {
+      "title": "NIST Engineering Statistics Handbook: What is a check standard?",
+      "url": "https://www.itl.nist.gov/div898/handbook/mpc/section1/mpc12.htm"
+    }
+  ],
+  "factual_review": {
+    "status": null,
+    "claim_count": null,
+    "source_supported_count": null,
+    "source_conflict_count": null,
+    "evidence_classes": []
+  },
+  "machine_readable": []
+}

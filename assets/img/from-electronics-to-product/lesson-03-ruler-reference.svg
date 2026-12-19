@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 384 184" role="img" aria-labelledby="title desc">
+  <title id="title">Same ruler mark, different readings</title>
+  <desc id="desc">The cardboard stays at the 10 centimetre mark. Before, readings span 9.8 to 10.2 centimetres and median is 10. Later they span 10.8 to 10.9 and median is 10.8.</desc>
+  <rect x="1" y="1" width="382" height="182" rx="12" fill="#f8fbff" stroke="#c5d6eb"/>
+  <g font-family="system-ui,sans-serif" fill="#173457">
+    <text x="17" y="25" font-size="15" font-weight="700">Same ruler mark, different readings</text>
+    <text x="182" y="51" text-anchor="middle" font-size="12">Ruler: 10 cm</text>
+    <line x1="182" y1="57" x2="182" y2="144" stroke="#173457" stroke-dasharray="4 3"/>
+    <text x="17" y="86" font-size="13">First</text>
+    <text x="17" y="123" font-size="13">Return</text>
+    <text x="143" y="108" text-anchor="end" font-size="12">9.8</text>
+    <text x="218" y="108" font-size="12">10.2</text>
+    <text x="306" y="108" text-anchor="middle" font-size="12">10.8–10.9</text>
+    <text x="17" y="164" font-size="12">Narrower spread, but farther from the ruler mark</text>
+  </g>
+  <g fill="none" stroke="#1859a7" stroke-width="3" stroke-linecap="round">
+    <path d="M150 81H214 M150 76V86 M214 76V86"/>
+    <path d="M310 120H326 M310 115V125 M326 115V125"/>
+  </g>
+  <circle cx="182" cy="81" r="4" fill="#173457"/>
+  <circle cx="310" cy="120" r="4" fill="#173457"/>
+</svg>
