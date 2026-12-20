@@ -11,7 +11,7 @@ sitemap: true
 last_reviewed: 2026-12-12
 review_method: "Agent page-level editorial review and local reproduction of all five inline Python assertions; synthetic exercise only, no hardware or SAP product behavior tested."
 search_intent: "reconcile manufacturing sensor observations execution records and ERP confirmations"
-last_modified_at: 2026-12-05
+last_modified_at: 2026-12-20
 hide_global_cta: true
 tags: [manufacturing, integration, reconciliation]
 career_impact: mapped
@@ -140,6 +140,71 @@ The fixture explicitly gives us a duplicate observation and one unreconciled goo
 
 Write a short design decision. Identify the authoritative record, the key used to correlate records, the competing explanations, the first evidence you would inspect, and what proves recovery. In the toy example each part has an ID. In real systems a sensor often cannot identify each item, and a confirmation may aggregate quantities by order, operation, unit of measure or another business key. Do not assume the toy identity model is available.
 
+## After listening: count the part, not the inspection
+{: #count-the-part-not-the-inspection}
+
+**An inspection result changes what you know about a part. It does not make another part.** Imagine a workshop testing three pumps. The first leaks, so the inspector holds it for repair. A second pump passes straight away. The third leaks and is still on the bench when the shift ends. The first pump comes back after repair and passes its next check.
+
+How many pumps can the team release? Two. How many passed on the first attempt? One. How many inspections took place? Four. None of those numbers is wrong. They answer three different questions: what can go forward, how often the process worked without repair, and how much work the inspection bench did.
+
+The tricky case comes when the first pump's old failed result turns up again after the shift report is prepared. Every message can have a delivery reference, but the workshop should match the result to the **physical unit and inspection attempt**. The old result belongs to attempt one. It must remain in the history without reopening a completed repair. If the two records for the same attempt disagree, hold the report for a decision rather than letting the last message win.
+
+### Replay a repair and a second inspection
+
+Use Python 3 without extra packages. Assume these decisions already came from the authorised inspector in one order and one operation. The list starts in inspection order; the last record is a late repeat of a decision the receiver already knows. A failure means hold for possible repair, not scrap. This example never posts inventory or closes the order.
+
+Before running it, write down the released count, first-pass count, distinct attempts and held units after the final line. Then save it as `rework_check.py`.
+
+~~~python
+def inspect(records):
+    attempts = {}
+    latest = {}
+    for unit, attempt, decision in records:
+        if decision not in {"hold", "release"}:
+            raise ValueError("Unknown decision")
+        key = (unit, attempt)
+        if key in attempts:
+            if attempts[key] != decision:
+                raise ValueError("Conflicting decision for one attempt")
+            continue
+        if attempt != latest.get(unit, 0) + 1:
+            raise ValueError("Resolve inspection history before reporting")
+        if attempt > 1 and attempts[(unit, attempt - 1)] != "hold":
+            raise ValueError("A released unit needs a separate reopen rule")
+        attempts[key] = decision
+        latest[unit] = attempt
+
+    released = {u for u, a in latest.items() if attempts[(u, a)] == "release"}
+    first_pass = {u for u in latest if attempts[(u, 1)] == "release"}
+    return released, first_pass, len(attempts), set(latest) - released
+
+
+before_repair = [("P7", 1, "hold"), ("P8", 1, "release"), ("P9", 1, "hold")]
+with_repair = before_repair + [("P7", 2, "release")]
+assert inspect(before_repair) == ({"P8"}, {"P8"}, 3, {"P7", "P9"})
+assert inspect(with_repair) == ({"P7", "P8"}, {"P8"}, 4, {"P9"})
+assert inspect(with_repair + [("P7", 1, "hold")]) == inspect(with_repair)
+
+for invalid, reason in [
+    (with_repair + [("P7", 1, "release")], "Conflicting decision"),
+    ([("P7", 2, "release")], "Resolve inspection history"),
+    (with_repair + [("P8", 2, "hold")], "separate reopen rule"),
+]:
+    try:
+        inspect(invalid)
+    except ValueError as error:
+        assert reason in str(error), error
+    else:
+        raise AssertionError("Expected the report to be held")
+print("2 released, 1 first-pass, 4 inspections, P9 held")
+~~~
+
+Try removing the guard for a conflicting decision. The original counts can still look reasonable, but the conflicting record is now treated as a harmless repeat. The test is there to make that mistake visible.
+
+For a real design, scope the attempt key to the production operation, keep the source of each decision, and agree how to handle missing attempts, a genuine reversal or a release that arrived after cutoff. This example rejects gaps; it does not reconstruct a queue or resolve a quality dispute. [SAP Digital Manufacturing's rework loop](https://help.sap.com/docs/sap-digital-manufacturing/execution/rework-loop) gives a product example of one shop-floor control record going through test, repair and retest. The local exercise is not SAP configuration or a measurement of production yield.
+
+**Say it out loud:** “One pump needed two inspections. The bench did more work, but the repair did not create another pump.”
+
 ## Hardware extension: the same problem on an ESP32
 
 Start with a USB-powered development board and a button or a simulated digital input. The button represents a station observation, not an actual business transaction. Explore contact bounce: log raw transitions, then count deliberate presses using a debouncing approach. Compare measured counts with manually observed presses.
@@ -163,3 +228,7 @@ Continue with [When a button lies](/labs/industrial-ai/local-lab/) to see how tw
 - [SAP enterprise integration patterns](/labs/enterprise-context/integrations/)
 
 The exercise is original synthetic learning material. SAP product behavior must be checked against the appropriate product documentation and permitted sandbox.
+
+## Update log
+
+- **2026-12-20:** Added a repair and retest replay that separates released units from inspection attempts and first-pass results.

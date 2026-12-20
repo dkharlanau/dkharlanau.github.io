@@ -41729,7 +41729,7 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 11034,
+        "body_characters": 11204,
         "heading_count": 8,
         "headings": [
           "Start here",
@@ -41741,7 +41741,7 @@
           "Capstone: Personal Smart Factory",
           "Sources and next steps"
         ],
-        "internal_link_count": 7,
+        "internal_link_count": 8,
         "decision": "ready",
         "reason": "Markdown has the minimum title, description, permalink, heading, and substantive-content signals.",
         "indexable": true,
@@ -41870,15 +41870,18 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 6702,
-        "heading_count": 6,
+        "body_characters": 6606,
+        "heading_count": 9,
         "headings": [
           "Mental model",
           "Experiment 01 — Duplicate delivery",
           "Challenge — Change one assumption",
+          "After listening: count the part, not the inspection",
+          "Replay a repair and a second inspection",
           "Hardware extension: the same problem on an ESP32",
           "How I will judge the result",
-          "Further study"
+          "Further study",
+          "Update log"
         ],
         "internal_link_count": 4,
         "decision": "ready",
