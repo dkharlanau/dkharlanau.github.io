@@ -14,7 +14,7 @@ primary_topic: ai-architecture
 search_intent: "diagnose an AI workflow timeout or retrieval miss with request tracing"
 career_impact: mapped
 career_skills: [delivery-observability, ai-agents-mcp]
-last_modified_at: 2026-12-17
+last_modified_at: 2026-12-20
 hide_global_cta: true
 tags: [ai, observability, tracing, metrics, logs, cost, latency]
 # ai-discovery-managed:start
@@ -94,5 +94,67 @@ If the policy, model profile or retrieval configuration can change independently
 A tool timeout shows that the caller did not get a timely reply. It does not prove what another system did. A missing span in production can also be a sampling or instrumentation gap. Here you can assert that the tool did not run because the local fixture emits every stage explicitly. On a deployed service, verify instrumentation before drawing that conclusion.
 
 **Practice check: the blind handoff.** Show a colleague only the final reply and ask which team they would call. Now give them the two incomplete traces without naming the cases. For each one, ask them to name the first step that did not complete its job, the owner to contact, and one piece of evidence they still need. If they cannot route it, add one diagnostic field, not the whole payload. If they claim the timeout proves the reservation never existed, the handoff still fails.
+
+## Could you replay the decision, or only read the reply?
+{: #check-the-replay-inputs}
+
+**Before you call a result reproducible, check that you can still open the inputs that produced it.**
+
+At the end of a shift, two packing requests show the same reply: “Not ready.” The trace tells you that the assistant called the reservation tool. It even tells you which prompt was used. But the question from support is more specific: did the business rule reject the reservation, or did the assistant read the wrong field?
+
+The prompt tells the language model how to interpret the request. The tool schema tells the application what a valid tool response looks like. The tool implementation makes the actual lookup, and the saved response tells you what that lookup returned at the time. Finally, the application's rule decides whether the order can be packed. Each part can change without the others changing. If yesterday's tool returned a quantity before holds and today's tool returns a quantity after holds, opening today's tool does not settle yesterday's question.
+
+I would keep a small record with a reference to each version. In production, a trace can point to that record using a run ID. Prompt and rule versions can point to a release, and the tool schema and adapter can point to their own versioned artifacts. A saved tool result needs separate access and retention rules. If you are not allowed to keep it, do not copy it into the logs to make a replay pass. Say which check is no longer possible.
+
+### After listening: check the replay inputs
+
+Use Python 3 to compare the run's references with the artifacts still available to a support engineer. This version checks references only; it never calls the warehouse. Save as `check_replay.py` and run `python3 check_replay.py`.
+
+~~~python
+from copy import deepcopy
+
+PARTS = ("request", "model_config", "prompt", "rule",
+         "tool_schema", "tool_adapter", "evidence")
+
+def gaps(run, available):
+    missing = []
+    for part in PARTS:
+        revision = run.get(part)
+        if not revision:
+            missing.append(f"{part}: not recorded")
+        elif revision not in available.get(part, set()):
+            missing.append(f"{part}: {revision} not available")
+    return missing
+
+run = dict(zip(PARTS, ("request-41", "model-config-2", "prompt-4",
+                       "rule-3", "schema-1", "adapter-8", "result-41")))
+run["reply"] = "Not ready"
+available = {part: {run[part]} for part in PARTS}
+current_only = deepcopy(available)
+current_only["tool_schema"] = {"schema-2"}
+expired = deepcopy(available)
+expired["evidence"] = {"live-result"}
+not_recorded = {k: v for k, v in run.items() if k != "rule"}
+new_adapter = deepcopy(available)
+new_adapter["tool_adapter"] = {"adapter-9"}
+
+assert gaps(run, available) == []
+assert gaps(run, current_only) == ["tool_schema: schema-1 not available"]
+assert gaps(run, expired) == ["evidence: result-41 not available"]
+assert gaps(not_recorded, available) == ["rule: not recorded"]
+assert gaps(run, new_adapter) == ["tool_adapter: adapter-8 not available"]
+assert gaps({**run, "reply": "Ready"}, current_only) == gaps(run, current_only)
+print("6 checks passed")
+~~~
+
+Before you run it, predict whether the new schema makes the old run replayable. The answer is no. Now remove the schema from `PARTS` and rerun. The check for the missing old schema should fail. Restore the list and explain why a matching reply is not evidence that both runs followed the same path.
+
+A real replay also needs to resolve those references, check that the saved artifacts belong to the run, and run the allowed parts in isolation. You can use a recorded model proposal to replay the application's decision without asking a live model to repeat itself. Rerunning model inference is a different experiment: even with the recorded inputs, the wording may differ. Never let a replay perform the original write again.
+
+**Say it out loud:** “The trace shows the path. The versions let me rebuild it. The saved reply proves neither by itself.”
+
+## Update log
+
+- **20 December 2026:** Added a Python exercise on identifying the missing historical inputs before a decision replay.
 
 **Related:** [Module 4: Engineering practice](/labs/ai-ready/video-lessons/#4-engineering-productivity-and-real-adoption) · [What to check after a timeout](/labs/ai-ready/video-lessons/safe-multi-agent-handoffs/) · [Build and Operate](/labs/ai-ready/build-operate/).
