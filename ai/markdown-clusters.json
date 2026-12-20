@@ -44574,14 +44574,17 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 3770,
-        "heading_count": 5,
+        "body_characters": 8058,
+        "heading_count": 8,
         "headings": [
           "What the buyer actually needs",
           "Where the two supplier channels meet",
           "Compare the routes",
           "Design the response loop",
-          "Pilot with two supplier types"
+          "A shipping date is not a delivery date",
+          "After listening: test the planning rule",
+          "Pilot with two supplier types",
+          "Update log"
         ],
         "internal_link_count": 0,
         "decision": "ready",
