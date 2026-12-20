@@ -32511,14 +32511,17 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 4836,
-        "heading_count": 5,
+        "body_characters": 9341,
+        "heading_count": 8,
         "headings": [
           "After listening",
           "Problem",
           "When to use it",
           "Practice",
-          "Constraints"
+          "Constraints",
+          "Replay what was known at the time",
+          "After listening: replay the delayed confirmation",
+          "Update log"
         ],
         "internal_link_count": 1,
         "decision": "ready",
@@ -34654,7 +34657,7 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 25732,
+        "body_characters": 25745,
         "heading_count": 16,
         "headings": [
           "Module ·",
@@ -34674,7 +34677,7 @@
           "Test behaviour before you release",
           "More practice"
         ],
-        "internal_link_count": 63,
+        "internal_link_count": 64,
         "decision": "ready",
         "reason": "Markdown has the minimum title, description, permalink, heading, and substantive-content signals.",
         "indexable": true,
