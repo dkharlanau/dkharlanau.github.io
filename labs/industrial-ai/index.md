@@ -63,7 +63,7 @@ Try this on paper with three lists. The traveler records 1 through 10. The bench
 
 ## Start here
 
-[Lesson 01 — Who owns the production truth?](/labs/industrial-ai/production-truth/) is a first worked case and executable exercise. No hardware or SAP account is required.
+[Lesson 01 — Who owns the production truth?](/labs/industrial-ai/production-truth/) is a first worked case and executable exercise. No hardware or SAP account is required. Try [the repair and retest exercise](/labs/industrial-ai/production-truth/#count-the-part-not-the-inspection) to explain why four inspections can release just two parts.
 
 [Lab 02 — When a button lies](/labs/industrial-ai/local-lab/) prepares a local Python environment and tests a virtual factory station. Compare five raw edges, two accepted observations and a filter that loses both intended events. No equipment is required.
 
