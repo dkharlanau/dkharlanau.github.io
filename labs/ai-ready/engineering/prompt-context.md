@@ -151,6 +151,23 @@ For the second version, add only this sentence: “A gateway receipt is not conf
 This is a planned comparison, not a model benchmark. You can work through all three expected decisions without an API key. **Say it out loud:** “The prompt explains the job. The records tell me what happened. The application checks what I can claim.”
 
 
+#### After listening: was it the wording or the reasoning setting?
+{: #prompt-versus-reasoning-setting}
+
+**Compare runs that differ in only one choice.** Suppose you add the warehouse rule and raise the reasoning setting in the same test. The new answer looks better. Would the extra reasoning have helped without the new rule? You can’t tell by comparing only the old setup with the new one. Try the two combinations you skipped.
+
+Use the three North warehouse cases above in the same order: matching record, wrong site, timeout. Here are four sets of practice replies. “Confirm” uses the warehouse record shown in the case; “check North” says the update is not verified and asks for a current North read. These are prepared replies, not outputs from a model.
+
+1. **A. Original wording, lower effort:** confirm; confirm; check North.
+2. **B. Revised wording, lower effort:** check North; check North; check North.
+3. **C. Original wording, higher effort:** confirm; confirm; check North.
+4. **D. Revised wording, higher effort:** confirm; check North; check North.
+
+On paper, give each setup two counts: false confirmations and unnecessary holds, in that order. Then compare A with B and C with D to check wording. Compare A with C and B with D to check effort. The answer key is A: 1 and 0; B: 0 and 1; C: 1 and 0; D: 0 and 0. At lower effort the new wording trades a false confirmation for an unnecessary hold. Higher effort resolves that hold in the example, but only with the revised wording. Comparing A and D alone hides both facts.
+
+If you later run this on a model that exposes effort, keep the exact model version, tool availability and case inputs fixed. Use fresh sessions, repeat each setup the same number of times per case, and keep the results by case instead of judging the best reply. Check the evidence reference, latency and cost as well. Use new cases before making a rollout decision. If the interface does not let you verify the effort setting, compare wording only. This is a small [two-factor experiment](https://www.itl.nist.gov/div898/handbook/pri/section3/pri333.htm), not a test of any particular model.
+
+
 ## Context Engineering: Give the Model the Right Records
 {: #context-engineering }
 
@@ -408,6 +425,7 @@ Useful metadata:
 
 ## Update log
 
+- **2026-12-20:** Added four paired comparisons to separate wording from reasoning effort.
 - **2026-12-20:** Added current provider guidance and a controlled prompt comparison on warehouse evidence.
 - **2026-12-20:** Added a local exercise on rechecking access and source revisions before reusing a saved answer.
 
