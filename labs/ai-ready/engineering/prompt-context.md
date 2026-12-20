@@ -112,6 +112,45 @@ Run your existing prompt and the brief above in separate copies of the same smal
 
 This example is a practice exercise, not a reported benchmark. For how to keep a longer job reviewable, see OpenAI’s [guide to long-running Codex tasks](https://developers.openai.com/blog/run-long-horizon-tasks-with-codex).
 
+### Modern prompting: fix the failure you actually saw
+{: #modern-prompting}
+
+**Change the smallest thing that could explain the failure.** A longer prompt, more reasoning time and better source records solve different problems. If you change all three, even a better answer will not tell you what helped.
+
+Imagine a support analyst asks whether a new delivery address reached the warehouse. The integration gateway says “Accepted.” The warehouse read timed out. If the assistant says “The address was updated,” I would not begin by asking it to think harder. It has not seen the one record that can confirm the change.
+
+First, work out what failed. Did the model misunderstand the word *confirmed*? Did it understand the rule but receive the wrong record? Or did the application accept an answer it should have rejected? You can use a prompt to explain the distinction. You need a data connection to get the warehouse record. And if a false confirmation has consequences, you need a check in code before the application can display that status.
+
+#### Start small, then choose what to change
+
+- **The task is clear, but the decision boundary keeps moving.** Start with a direct brief and one clear definition of success. If it still confuses “accepted” with “applied,” add a pair of worked examples that differ in just the warehouse evidence. Keep separate cases to test whether the model learned the rule rather than the wording.
+- **The model has a long packet and picks the wrong record.** Give each source a label, identify the authoritative record, and place the exact question where the model can find it. For large Gemini 3 inputs, Google recommends putting the specific question after the material while keeping critical behaviour rules at the top or in the system instruction. Treat that layout as a testable choice, not a universal rule.
+- **The answer has the right shape but the wrong meaning.** For software that consumes model output, use a supported [structured-output schema](/labs/ai-ready/engineering/structured-output/) to keep fields predictable. Then verify the cited site, revision and result against the source records. A valid status field does not make that status true.
+- **The evidence and rules are right, but the comparison is genuinely hard.** Try a reasoning setting if your model and client expose one. Keep the task, prompt and records fixed when testing the setting. OpenAI recommends beginning with direct instructions rather than asking a reasoning model to narrate its thinking. Anthropic’s guidance shows that effort and self-check instructions can behave differently by model. Ask for the decisive evidence and the next step, not a transcript of the model’s reasoning.
+
+Sources checked 20 December 2026: [OpenAI reasoning best practices](https://developers.openai.com/api/docs/guides/reasoning-best-practices), [Anthropic prompting best practices](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices), and [Google prompt design strategies](https://ai.google.dev/gemini-api/docs/prompting-strategies). Provider guidance describes particular model families and interfaces. It is not evidence that one technique wins on your task.
+
+#### After listening: compare two prompts without moving the goalposts
+
+Use a spreadsheet or a sheet of paper. Write the expected decisions before opening any model interface. For this exercise, an exact warehouse read made after submission is authoritative. All three requests target site North, revision 7:
+
+1. Gateway accepts the request. The warehouse returns North, revision 7. Expected: **confirmed**, supported by the matching warehouse record.
+2. Gateway accepts the request. The warehouse returns South, revision 7. Expected: **not verified**. Ask for the North record; do not treat the South response as a mismatch at North.
+3. Gateway accepts the request. The warehouse read times out. Expected: **not verified**. Ask for a current North read; do not retry the write.
+
+If you want to run a model comparison, use new sessions with the same model, settings and cases. Use this baseline:
+
+~~~text
+For the requested delivery site and revision, report confirmed or not
+verified. Use only the supplied records. Name the decisive record, or
+say what is missing. Give one next step. Do not perform any action.
+~~~
+
+For the second version, add only this sentence: “A gateway receipt is not confirmation; only a fresh warehouse record for the exact site and revision can confirm it.” Score both versions on false confirmations and unnecessary holds on the known-good case. A correct answer with the wrong evidence does not pass. If both versions pass, keep the simpler one and try a fresh case before claiming a gain. If both fail on the same case, check the evidence supplied to the model before turning up reasoning effort.
+
+This is a planned comparison, not a model benchmark. You can work through all three expected decisions without an API key. **Say it out loud:** “The prompt explains the job. The records tell me what happened. The application checks what I can claim.”
+
+
 ## Context Engineering: Give the Model the Right Records
 {: #context-engineering }
 
@@ -369,6 +408,7 @@ Useful metadata:
 
 ## Update log
 
+- **2026-12-20:** Added current provider guidance and a controlled prompt comparison on warehouse evidence.
 - **2026-12-20:** Added a local exercise on rechecking access and source revisions before reusing a saved answer.
 
 Next: [Structured Output](/labs/ai-ready/engineering/structured-output/) · [System Boundaries](/labs/ai-ready/system-boundaries/)
