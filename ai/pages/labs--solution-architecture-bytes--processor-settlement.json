@@ -13,15 +13,15 @@
   "publication": {
     "status": "reviewed",
     "verified": true,
-    "last_reviewed": "2026-12-16",
-    "last_modified_at": "2026-12-16",
-    "evidence_review_mode": "Agent review of public sources and the proposed design. The scenario and pilot size are illustrative. The failure examples and acceptance criteria are proposed for a future pilot.",
+    "last_reviewed": "2026-12-21",
+    "last_modified_at": "2026-12-21",
+    "evidence_review_mode": "Agent review of public sources and the proposed design. The scenario and pilot size are illustrative. The payout status exercise was checked locally against prepared records. No live payment, bank, or accounting system was used.",
     "publication_wave": null,
     "date_published": null,
-    "content_updated_at": "2026-12-16",
-    "last_reviewed_at": "2026-12-16",
+    "content_updated_at": "2026-12-21",
+    "last_reviewed_at": "2026-12-21",
     "schema_updated_at": null,
-    "significant_lastmod": "2026-12-16"
+    "significant_lastmod": "2026-12-21"
   },
   "search": {
     "intent": "Reconciling payouts across payment processors and a bank architecture, alternatives, failure tests and pilot size",
