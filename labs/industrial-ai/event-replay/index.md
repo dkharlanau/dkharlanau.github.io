@@ -166,7 +166,60 @@ Change `now - sampled_at` to `now - received_at` and run it again. The delayed r
 
 **Remember:** A new envelope does not make an old reading new.
 
+## An average cannot rule out a peak
+{: #keep-the-peak-and-the-gap}
+
+**Principle: keep the evidence your next decision depends on.** An average is useful for a trend. It cannot tell you that every reading stayed below a limit.
+
+Imagine a tabletop workshop with a temperature sensor logging the air next to a small test enclosure. Every minute the gateway sends a summary. The dashboard shows twenty-four degrees in two consecutive windows. In the first window every recorded reading was twenty-four. In the second, four readings were twenty-two and one was thirty-two. The summaries agree, but only one window contains a reading above the practice threshold of thirty degrees.
+
+What if the reading that could have contained the peak never arrived? The other four readings were twenty-two. Their average is valid for those four readings, but the dashboard cannot say that the whole window was below the threshold. The reverse also matters: if a usable reading already crossed the threshold, a missing reading elsewhere does not erase it.
+
+I would send the maximum observed reading as well as the average, with the expected and usable sample counts. If an operator needs to investigate, keep a bounded way to find the raw record for the peak and its timestamp. Don't count duplicated reports as coverage: count unique expected slots after reconciling the messages. If you collect only change events, use a different coverage contract rather than assuming that every slot must contain a sample. OPC UA's [aggregate definitions](https://reference.opcfoundation.org/specs/OPC-10000-13/5.4) illustrate how average, maximum and the time of an observed maximum answer different questions. The exercise below is a simpler rule, not an implementation of OPC UA aggregates.
+
+### After listening: report what the window proves
+
+Save this as `window_summary.py` and run `python3 window_summary.py`. Each example has five expected slots; the receiver has already assigned one usable reading or a missing marker to each. The threshold applies to observed samples, not to how long the temperature stayed high. Predict which windows need investigation before you run the code.
+
+```python
+from statistics import mean
+
+
+def summarise(slots):
+    # Five expected slots, in order. None means missing or unusable.
+    good = [value for value in slots if value is not None]
+    peak = max(good, default=None)
+    if peak is not None and peak >= 30:
+        result = "threshold observed"
+    elif len(good) < 5:
+        result = "incomplete"
+    else:
+        result = "no crossing in samples"
+    return (len(good), mean(good) if good else None, peak, result)
+
+
+flat = summarise([24, 24, 24, 24, 24])
+peak = summarise([22, 22, 32, 22, 22])
+gap = summarise([22, 22, None, 22, 22])
+partial_peak = summarise([22, None, 30, 22, 22])
+assert flat == (5, 24, 24, "no crossing in samples")
+assert peak == (5, 24, 32, "threshold observed")
+assert gap == (4, 22, 22, "incomplete")
+assert partial_peak == (4, 24, 30, "threshold observed")
+assert summarise([None] * 5) == (0, None, None, "incomplete")
+
+for label, row in zip(("flat", "peak", "gap", "partial peak"),
+                      (flat, peak, gap, partial_peak)):
+    print(label, row)
+```
+
+Read each row as usable count, observed average, observed maximum and decision. Both complete windows average twenty-four. Only one contains a crossing. An incomplete window with a crossing still reports that observation. Without a crossing, the missing slot leaves the result incomplete. Try using the average to check the threshold instead of the maximum. The test for the peak must fail.
+
+**Say it back:** “Below the limit in the samples” is not “below the limit all minute.” Even a complete set of slots cannot see what happened between samples. These are practice readings, not bench measurements or a control or safety rule.
+
 ## Update log
+
+- 21 December 2026: Added a window-summary exercise for observed peaks and missing samples; verified offline only.
 
 - 21 December 2026: Added the delayed-reading exercise and checks for timing and reading quality.
 
