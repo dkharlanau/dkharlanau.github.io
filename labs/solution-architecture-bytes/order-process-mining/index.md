@@ -23,8 +23,8 @@ status: reviewed
 verified: true
 robots: index,follow
 sitemap: true
-last_modified_at: '2026-12-16'
-last_reviewed: '2026-12-16'
+last_modified_at: '2026-12-21'
+last_reviewed: '2026-12-21'
 review_method: Agent review of public sources and the proposed design. The scenario and pilot size are illustrative.
   The failure examples and acceptance criteria are proposed for a future pilot.
 search_intent: Finding stalled orders with process mining and SQL architecture, alternatives, failure tests
@@ -119,3 +119,67 @@ Use two clocks. Operational wait measures time between the actual collection dea
 Select documented cases with a split shipment, consolidated pickup, late scan and reopened support case. Two coordinators reconstruct each manually. Check whether the event model preserves quantities and distinct transitions. Move the warehouse clock across a daylight-saving change and remove a segment of the feed. Test whether the exception rule pauses when the evidence is stale.
 
 Run the notification in observation mode and compare it with the coordinator’s queue. Review duplicate tasks, unnecessary escalations and late handoffs missed. Turn on task creation for one queue only when the owners can agree which timestamp starts the wait. Use rules for this first trigger. The pilot should show whether the intervention reduces repeat touches and waiting without creating another inbox to check.
+
+## Count the shipment, not the join
+{: #count-the-shipment-not-the-join}
+
+**Principle: Count each fact at the level where it belongs, then link it to other records.**
+
+Go back to order O92. Both shipments have now been collected, with six units in each. The customer case has two entries: it was opened and then reopened. If you join the collections to the case history by order number, each collection appears twice. Your report says twenty-four units left the warehouse. Nobody entered a wrong quantity. The query changed what one row meant.
+
+A common patch is to sum distinct quantities. This time the report goes too far in the other direction. Both collections contain six units, so it counts just six. Same quantity, different shipment. The useful question is not “Have I seen this number before?” It is “Which business fact does this row represent?”
+
+I would start with a warehouse measure that the team can check on its own: one row per collected shipment in this example. If the question is “How many units were collected for orders whose cases reopened?”, use the support history to select orders, not to repeat shipment rows. If the question changes to “Which shipment caused the case to reopen?”, the order number alone cannot answer that. We need a link to the shipment or a way for the coordinator to record it. A more capable process-mining tool cannot recover a link no one captured.
+
+### After listening: make the wrong number appear
+
+This practice uses Python 3 and its built-in SQLite module. Save the code as `shipment_totals.py` and run `python3 shipment_totals.py`. Predict all three numbers first. The collection table assumes a single collected total per shipment. If your source stores several legitimate collection lines, define and preserve their line IDs before rolling them up.
+
+```python
+import sqlite3
+
+db = sqlite3.connect(":memory:")
+db.executescript("""
+CREATE TABLE collection (
+    shipment TEXT PRIMARY KEY, order_id TEXT, units INTEGER
+);
+CREATE TABLE case_event (order_id TEXT, activity TEXT);
+INSERT INTO collection VALUES ('A','O92',6), ('B','O92',6), ('C','O93',9);
+INSERT INTO case_event VALUES ('O92','opened'), ('O92','reopened');
+""")
+
+join = """
+FROM collection AS c JOIN case_event AS e ON e.order_id = c.order_id
+"""
+inflated = db.execute("SELECT SUM(c.units) " + join).fetchone()[0]
+collapsed = db.execute("SELECT SUM(DISTINCT c.units) " + join).fetchone()[0]
+reopened_units = """
+SELECT COALESCE(SUM(c.units), 0) FROM collection AS c
+WHERE EXISTS (
+    SELECT 1 FROM case_event AS e
+    WHERE e.order_id = c.order_id AND e.activity = 'reopened'
+)
+"""
+def total():
+    return db.execute(reopened_units).fetchone()[0]
+
+correct = total()
+assert (inflated, collapsed, correct) == (24, 6, 12)
+db.execute("INSERT INTO case_event VALUES ('O92','reopened')")
+assert total() == 12
+db.execute("INSERT INTO case_event VALUES ('O93','opened')")
+assert total() == 12
+db.execute("INSERT INTO case_event VALUES ('O93','reopened')")
+assert total() == 21
+db.execute("DELETE FROM case_event")
+assert total() == 0
+print(inflated, collapsed, correct)
+```
+
+The expected first line is `24 6 12`. A second reopening for O92 must not change the total; a reopening for O93 adds its nine units. [SQLite's aggregate documentation](https://www.sqlite.org/lang_aggfunc.html) explains why `DISTINCT` here filters equal input values rather than matching shipment identities. This checks the query on example records, not on a warehouse feed or process-mining vendor.
+
+**Teach it back:** Which key would you need if a coordinator wants to know which of the two six-unit shipments was discussed?
+
+## Update log
+
+- **21 December 2026:** Added a local SQL comparison that shows how case history inflates shipment totals, and why summing distinct quantities is not a fix.

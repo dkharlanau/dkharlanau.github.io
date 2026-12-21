@@ -43927,13 +43927,16 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 3606,
-        "heading_count": 4,
+        "body_characters": 7394,
+        "heading_count": 7,
         "headings": [
           "Choose the unit before computing a delay",
           "Use source events to test one intervention",
           "Reconstruct O92 before changing the process",
-          "Measure what changes on the floor"
+          "Measure what changes on the floor",
+          "Count the shipment, not the join",
+          "After listening: make the wrong number appear",
+          "Update log"
         ],
         "internal_link_count": 0,
         "decision": "ready",
