@@ -12,7 +12,7 @@ last_reviewed: 2026-12-12
 evidence_review_mode: selective_or_heuristic
 review_method: "Agent page-level editorial review: Review inference workload assumptions, overload and fairness; no hardware performance claim. Original recordings were not independently rechecked; no live SAP or vendor experiment claimed."
 search_intent: "LLM inference admission control goodput and enterprise workload priorities"
-last_modified_at: 2026-12-17
+last_modified_at: 2026-12-21
 hide_global_cta: true
 tags: [ai, inference, admission-control, kv-cache, latency, cost, gpu, sap, video-learning]
 career_impact: mapped
@@ -194,6 +194,50 @@ With first-in, first-out, the training pack finishes on time; the other three mi
 
 Now change the customs form from two to three minutes. The customs form still meets its deadline, but stock can no longer finish by minute four. The script also checks this variation. If capacity estimates are uncertain, leave room for that uncertainty rather than promising every queued result. This is a fixed batch with known durations, not a production model server or a GPU benchmark.
 
+## A priority label cannot free a busy worker
+
+**Principle:** If an urgent task cannot wait for a running job to finish, queue priority is not enough. Check whether you need capacity it can actually use.
+
+The problem is that a shared queue cannot interrupt work that has already started. Suppose an internal support assistant shares two workers with a team classifying product descriptions. At nine o’clock, two long classification jobs take both workers. A minute later, an engineer asks for a summary of a failed interface. The request goes to the front of the queue. It still has to wait: the workers cannot interrupt their current jobs. By the time a worker is free, the engineer’s decision window has passed.
+
+Now keep one worker free for incident work. The summary can start when the engineer asks for it, but one classification job has to wait. On a quiet morning, that trade-off is easy to miss. If there is no incident, the reserved worker remains empty and the batch takes longer for no immediate benefit.
+
+I would start with a shared queue if measured job times are short enough. Consider a reserved slot when a late reply has a clear cost and ordinary jobs can occupy all workers longer than the incident can wait. A third option is to let batches borrow the slot for short work that can finish in time. But once long work starts, calling that capacity “reserved” does not make it available.
+
+The thing to remember is that priority decides who goes next. It cannot decide when next becomes possible.
+
+### After listening: compare two workers with one reserved slot
+
+Save this as `reserved_slot.py` and run `python3 reserved_slot.py`. Both batch jobs arrive at minute zero and each takes eight minutes. The incident arrives at minute one, takes one minute and is due by minute three. Both policies have two workers and jobs cannot be interrupted. At the incident’s arrival, it is the next request to run, even when it has to wait.
+
+~~~python
+def finishes(reserve, include_incident=True):
+    free_at = [0, 0]
+    batch_slots = [0] if reserve else [0, 1]
+
+    def place(arrival, duration, slots):
+        slot = min(slots, key=lambda i: (free_at[i], i))
+        free_at[slot] = max(arrival, free_at[slot]) + duration
+        return free_at[slot]
+
+    first = place(0, 8, batch_slots)
+    second = place(0, 8, batch_slots)
+    incident = place(1, 1, [0, 1]) if include_incident else None
+    return first, second, incident
+
+assert finishes(False) == (8, 8, 9)
+assert finishes(True) == (8, 16, 2)
+assert finishes(False)[2] > 3
+assert finishes(True)[2] <= 3
+assert finishes(False, False) == (8, 8, None)
+assert finishes(True, False) == (8, 16, None)
+print("Six capacity checks passed")
+~~~
+
+Try letting both batch jobs start in both modes. The reserve policy should then fail its deadline check. For a different decision, move the incident deadline to minute nine. Both policies now meet it on this input. Would you still reserve capacity?
+
+For an analogy in a real service, [AWS Lambda reserved concurrency](https://docs.aws.amazon.com/lambda/latest/dg/configuration-concurrency.html) can keep part of an account’s concurrency for one function, even when it is not used. This exercise does not run Lambda or an inference engine. In a real model service a worker slot is only an approximation: check GPU memory, batching, the length of requests and whether your serving stack can actually interrupt work.
+
 ## Take it further: test burst traffic
 
 Start with **synthetic arrivals**, not real customer records. Design three types of requests: urgent incident, ordinary support question, and batch data classification.
@@ -234,6 +278,7 @@ Open risk: Long generation may exceed its estimated memory budget.
 ## Update log
 
 <ul class="ai-lesson-log" role="list" aria-labelledby="update-log">
+  <li><time datetime="2026-12-21">2026-12-21</time><span>Added a two-worker exercise on when queue priority is not enough and what reserved capacity costs.</span></li>
   <li><time datetime="2026-12-19">2026-12-19</time><span>Rebuilt the spoken lesson around the dispatch replay, showing where the model runs, how the gateway makes its decision and what a longer job changes.</span></li>
   <li><time datetime="2026-12-18">2026-12-18</time><span>Expanded the spoken lesson with a dispatch deadline, queue priorities and a comparison that counts late and refused work.</span></li>
   <li><time datetime="2026-12-18">2026-12-18</time><span>Added an English speaking exercise with a new decision to explain and a self-check.</span></li>
