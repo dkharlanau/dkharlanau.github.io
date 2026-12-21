@@ -41685,8 +41685,8 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 8997,
-        "heading_count": 7,
+        "body_characters": 12978,
+        "heading_count": 10,
         "headings": [
           "Five minutes to decide from the shift context",
           "Replay the shift locally",
@@ -41694,7 +41694,10 @@
           "What survives a restart at the transaction boundary?",
           "Try one change before opening SAP",
           "Take the same question into SAP",
-          "Give a 30-second handover"
+          "Give a 30-second handover",
+          "A fresh message is not a fresh measurement",
+          "After listening: replay a delayed reading",
+          "Update log"
         ],
         "internal_link_count": 4,
         "decision": "ready",
@@ -41732,7 +41735,7 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 11204,
+        "body_characters": 11413,
         "heading_count": 8,
         "headings": [
           "Start here",
@@ -41744,7 +41747,7 @@
           "Capstone: Personal Smart Factory",
           "Sources and next steps"
         ],
-        "internal_link_count": 8,
+        "internal_link_count": 9,
         "decision": "ready",
         "reason": "Markdown has the minimum title, description, permalink, heading, and substantive-content signals.",
         "indexable": true,

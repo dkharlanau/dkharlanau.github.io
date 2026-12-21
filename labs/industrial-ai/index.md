@@ -11,7 +11,7 @@ sitemap: true
 last_reviewed: 2026-12-12
 review_method: "Agent editorial review of the curriculum, linked lesson descriptions and explicit planned versus tested boundaries; earlier cited source checks retained, no new hardware or SAP validation."
 search_intent: "industrial IoT SAP manufacturing and ESP32 practical course"
-last_modified_at: 2026-12-12
+last_modified_at: 2026-12-21
 hide_global_cta: true
 career_impact: mapped
 career_skills:
@@ -70,6 +70,8 @@ Try this on paper with three lists. The traveler records 1 through 10. The bench
 [Lab 03 — Which order owns the last part?](/labs/industrial-ai/order-handover/) puts you at the inspection bench during a change of orders. Decide which pieces the shift supervisor can report and what to do with one uncertain piece. Allow 25 minutes and try it on paper.
 
 [Lab 04 — When a machine sends the same event twice](/labs/industrial-ai/event-replay/) gives you a station log, a lost reply and an order change. Use Python and SQLite to recover the count after a restart, then explain which pieces still need evidence.
+
+In Lab 04, [replay a delayed sensor reading](/labs/industrial-ai/event-replay/#a-fresh-message-is-not-a-fresh-measurement). Decide whether a newly received message is evidence of the station’s current state.
 
 The course is designed for an enterprise consultant or developer with little electronics experience. Allow roughly 16–24 weeks of part-time work. Progress depends on the evidence of skills, not the number of pages read.
 
