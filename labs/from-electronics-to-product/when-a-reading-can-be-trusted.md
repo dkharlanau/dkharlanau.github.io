@@ -7,8 +7,8 @@ status: reviewed
 verified: true
 robots: index,follow
 sitemap: true
-last_reviewed: 2026-12-19
-last_modified_at: 2026-12-19
+last_reviewed: 2026-12-21
+last_modified_at: 2026-12-21
 evidence_review_mode: selective_or_heuristic
 review_method: "Editorial and NIST reference review, with host-side checks of the illustrated decision rule. No physical measurements claimed."
 search_intent: "how to check sensor repeatability and set a distance threshold"
@@ -114,8 +114,50 @@ At the first mark, the spread is 0.4 centimetres and the middle reading matches 
 
 **Explain it aloud:** Two sets of readings came from the same ruler mark. One is tightly grouped but always reads high. Which set repeats better, which agrees better with the ruler, and what would you check before trusting the light?
 
+### Test the filter on a mistake and a real move
+{: #test-the-filter-on-a-real-move}
+
+**Principle: test a filter for what it hides, not just for how steady it looks.** A smoother number is useful only if it still changes in time for the device to do its job.
+
+Imagine the cardboard box stays at eighteen centimetres. The sensor reports eighteen twice and then reports four for one sample. On the bench, you know the box did not move. The program only sees three numbers. If you take their average, you get about thirteen centimetres. For a trial warning line at fourteen, you've made a false warning. If you sort the same three numbers and take the middle one, you still get eighteen. The middle value is called the median, and it is useful when one unusual sample can be far off.
+
+Now move the box from eighteen to twelve. After the first new reading, the middle value is still eighteen. It falls to twelve only after a second new reading arrives. At one sample every hundred milliseconds, that's another hundred milliseconds after the first low sample. The time from the actual move can be longer because the move may happen between samples. If the box really crosses the line for just one sample, this filter can hide the entire crossing. It cannot tell a brief real event from a bad reading just by looking at the number.
+
+For this desktop guide I'd try the median if one bad reading dominates and the box stays put long enough. A running average is another option for small jumps; the [Arduino smoothing example](https://docs.arduino.cc/built-in-examples/analog/Smoothing/) shows how to maintain a window of readings. Compare both with the raw values, and make the choice using two tests: can you reject the spike, and how late can you afford to see a real move? Let [Lesson 04](/labs/from-electronics-to-product/from-readings-to-states/) decide how the device responds once you have a usable reading. A filter does not decide what the light should promise.
+
+Save the replay below as `filter_replay.py` and run `python3 filter_replay.py`. Both filters wait for three valid samples. A missing sample clears the window so an old result cannot masquerade as a new one.
+
+```python
+from collections import deque
+from statistics import mean, median
+
+def replay(samples, combine):
+    window, output = deque(maxlen=3), []
+    for cm in samples:
+        if cm is None:
+            window.clear()
+        else:
+            window.append(cm)
+        output.append(combine(window) if len(window) == 3 else None)
+    return output
+
+spike = [18, 18, 4, 18, 18]
+move = [18, 18, 12, 12, 12]
+interrupted = [18, 18, 18, None, 12, 12, 12]
+assert replay(spike, mean)[2] < 14
+assert replay(spike, median)[2:] == [18, 18, 18]
+assert replay(move, median) == [None, None, 18, 12, 12]
+assert replay(move, mean)[2:] == [16, 14, 12]
+assert replay(interrupted, median)[3:] == [None, None, None, 12]
+print("One bad sample: average warns, median does not.")
+print("A lasting move: median reaches 12 on the second low sample.")
+```
+
+**Try the awkward case:** Let the box really be close for just one sample. The sequence now looks exactly like the spike case. If that short crossing matters, don't ship this rule unchanged. Test a sensing method that can resolve the event, or keep a separate path for short crossings. Log the time, raw reading, filtered value and state when you eventually try it on a board. These fixture checks do not measure the delay or reliability of a real sensor.
+
 [Back to Module 01](/labs/from-electronics-to-product/#module-electronics) · [Previous: A Sensor Is Making a Measurement](/labs/from-electronics-to-product/a-sensor-is-making-a-measurement/)
 
 ## Update log
 
+- **2026-12-21:** Added a replay comparing average and median filters on a bad sample, a lasting move and a missing reading. No hardware measurements.
 - **2026-12-19:** Added the fixed-reference exercise, a diagram and a Python test of the decision band. No hardware readings were collected.
