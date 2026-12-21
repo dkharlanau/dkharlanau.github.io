@@ -8,7 +8,7 @@ verified: true
 robots: index,follow
 sitemap: true
 last_reviewed: 2026-12-21
-review_method: "Editorial read-aloud, primary OpenTelemetry and Prometheus documentation review, local trace and sampling fixtures, and a Python SDK propagation exercise with an in-memory exporter. No broker, Collector, model, or live system was used."
+review_method: "Editorial read-aloud, primary OpenTelemetry and Prometheus documentation review, local trace and sampling fixtures, and a Python SDK propagation exercise with an in-memory exporter, plus a local freshness decision exercise. No broker, Collector, model, or live system was used."
 evidence_review_mode: selective_or_heuristic
 primary_topic: ai-architecture
 search_intent: "diagnose an AI workflow timeout or retrieval miss with request tracing"
@@ -306,7 +306,58 @@ Before running it, predict what the exporter will show for valid, missing and ma
 
 When you replace the stand-in with a real broker, perform the same comparison with the actual client libraries and inspect the result in your trace backend. Prefer existing instrumentation where it preserves the context you need. Avoid adding prompts, credentials or order records to message metadata for tracing. See the [OpenTelemetry messaging conventions](https://opentelemetry.io/docs/specs/semconv/messaging/messaging-spans/) for how process spans relate to message creation contexts.
 
+## When a quiet dashboard tells you nothing
+{: #notice-missing-telemetry }
+
+**Check that the signal arrived before you interpret what it says.** A zero on a dashboard can mean there were no failures. An empty space can mean your monitoring system never heard from the service. If the dashboard turns both into zero, you will not know which situation you are in.
+
+Imagine a packing assistant that is quiet overnight. In one case it received no requests. In another, the warehouse was busy but its telemetry stopped reaching the dashboard. A request counter cannot tell these cases apart on its own. A small test message, sent on a schedule even when nobody is packing orders, gives you something you can expect to see.
+
+There are two questions worth keeping separate. Can a user complete a basic operation? And are the measurements reaching the place where you read them? For the first, use a probe: a small check outside the service that calls a read-only endpoint and checks the response. For an AI workflow, that could be a request for a known packing rule in a test workspace. A health endpoint is cheaper, but it cannot tell you whether retrieval is working. Neither check tells you whether the model handles everyone else's questions well.
+
+For the second question, send a heartbeat, a small signal that arrives regularly whether or not the service has traffic. Send it along the same route as the signal you care about. If you're checking live metrics, use the same metric export route, not a separate log that might keep arriving while metrics fail. Stamp the heartbeat when it is created. A retry may deliver an old heartbeat after a delay; a recent delivery does not make the measurement recent.
+
+This changes what you do when a dashboard looks empty. If the probe passes but the heartbeat disappears, investigate the telemetry path before changing your model. If the probe fails but the heartbeat arrives, start with the service path. If both disappear, investigate both and report that visibility is limited. A probe that never ran is not a failed probe, just as a missing heartbeat is not proof that the service went down.
+
+### After listening: check the signal path
+
+Start with two checks that do not depend on the same route. Run a read-only probe from outside the service and record its result separately from the app's telemetry export. Send a heartbeat from the app through its OpenTelemetry metric path. In production, start with a fixed heartbeat interval and set the alert window using the observed export delays. Then watch for stale timestamps as well as absent series. [Prometheus has an absence check](https://prometheus.io/docs/prometheus/latest/querying/functions/#absent_over_time), but absence alone will not catch an old heartbeat whose value is still being returned. [The Collector's internal telemetry](https://opentelemetry.io/docs/collector/internal-telemetry/#use-internal-telemetry-to-monitor-the-collector) can help you check queue buildup, receive failures and data flow once you've noticed the gap.
+
+The example below represents both observations as age in seconds. It uses a 90-second limit for illustration, not as a production default. Run it with Python 3; there's no service or model to start. Notice that a stale probe is unknown, while a recent failed probe is a specific answer.
+
+~~~python
+def assess(probe_ok, probe_age, heartbeat_age, limit=90):
+    def fresh(age):
+        return age is not None and 0 <= age <= limit
+
+    service = "unknown"
+    if fresh(probe_age) and probe_ok is not None:
+        service = "responding" if probe_ok else "failed"
+    visibility = "current" if fresh(heartbeat_age) else "missing or stale"
+    return service, visibility
+
+
+# Quiet night: no user traffic, but both checks are current.
+assert assess(True, 15, 20) == ("responding", "current")
+# The service answers while the telemetry route goes silent.
+assert assess(True, 15, None) == ("responding", "missing or stale")
+# An old heartbeat arrives just now; its creation time is still old.
+assert assess(True, 15, 120) == ("responding", "missing or stale")
+# The probe reports a service failure even though metrics still arrive.
+assert assess(False, 12, 20) == ("failed", "current")
+# Yesterday's success and a missing heartbeat tell us little about now.
+assert assess(True, 900, None) == ("unknown", "missing or stale")
+# A future timestamp is not evidence of freshness.
+assert assess(True, 15, -5) == ("responding", "missing or stale")
+assert assess(None, 15, 90) == ("unknown", "current")
+print("Seven checks passed: service status and visibility stay separate.")
+~~~
+
+Before you look at the assertions, explain what you would investigate when the probe works but the heartbeat is late. Then make the code accept any heartbeat that exists, regardless of age. The third case should fail. In a real pilot, repeat the experiment by interrupting the telemetry path without stopping the service and check that the right alert reaches the person on call. The Python exercise checks the decision rule, not the delivery of that alert.
+
 ## Update log
+
+- **21 December 2026:** Added a practice case on distinguishing service health from missing or stale telemetry.
 
 - **21 December 2026:** Added a local OpenTelemetry exercise that checks whether a queue worker can link its trace to the sending span.
 
