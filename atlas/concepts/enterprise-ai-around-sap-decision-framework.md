@@ -13,7 +13,7 @@ status: reviewed
 verified: true
 level: 2
 last_reviewed: 2026-07-25
-last_modified_at: 2026-12-12
+last_modified_at: 2026-12-21
 author: Dzmitryi Kharlanau
 tags:
   - concepts
@@ -85,6 +85,30 @@ sitemap: true
     </table>
     <p>The detailed comparison is in <a href="/atlas/automation/rule-based-automation-vs-ai/">Rule-Based Automation vs AI</a>.</p>
 
+    <h2>What should a technology leader fund?</h2>
+    <p>Compare the strongest practical alternative with the proposed AI workflow over the same period. Include the investment needed to change the process, the recurring cost to run it and the human work that remains. Agree on an accepted outcome before calculating cost per case. A fast answer that cannot be used without a second investigation has not completed the same work.</p>
+    <p>The <a href="https://data.finops.org/">State of FinOps 2026</a>, a survey of 1,192 FinOps practitioners, identifies AI cost management as a forward-looking priority. The <a href="https://knowledge.wharton.upenn.edu/special-report/wharton-accenture-agentic-cost-framework/">Wharton–Accenture Agentic Cost Framework</a> evaluates agent costs at task level and emphasises that workload, volume and oversight affect the result. Neither source supplies the price or benefit of a particular SAP implementation. Use local assumptions and test them.</p>
+
+    <h3>A three-year comparison using invented numbers</h3>
+    <p>A team expects to complete 12,000 comparable reviews a year. Each option must meet the same quality and access requirements. The numbers below are invented for planning. They are not a client result, a vendor quote or evidence that the options will achieve the same quality.</p>
+    <table>
+      <thead><tr><th scope="col">Option</th><th scope="col">One-time change</th><th scope="col">Annual cost</th><th scope="col">Three-year cost</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Manual review</th><td>€0</td><td>€120,000 for human time</td><td>€360,000</td></tr>
+        <tr><th scope="row">Rules and a worklist</th><td>€24,000</td><td>€60,000 human time + €8,000 platform and support + €4,000 maintenance</td><td>€240,000</td></tr>
+        <tr><th scope="row">AI-assisted review</th><td>€45,000</td><td>€30,000 human time + €12,000 usage + €12,000 platform and support + €6,000 maintenance</td><td>€225,000</td></tr>
+      </tbody>
+    </table>
+    <p>Human time is valued at €60 an hour. The manual option takes ten minutes per review, the rules option five and the assisted option two and a half. The AI usage assumption is €1 per review. Volumes, rates and annual costs stay constant, with no discounting. On these assumptions, AI is €15,000 cheaper than the rules option over three years. At 36,000 accepted reviews, that is about €0.42 per review.</p>
+    <p>That difference is sensitive to review effort. If assisted review takes three minutes and 45 seconds per case instead, its three-year cost rises to €270,000. The rules option then costs €30,000 less. This comparison values hours at a labour rate. It does not establish a cash saving. A budget owner should identify whether capacity can reduce paid overtime or external spend, or whether it will be used for other work. Count each benefit once.</p>
+    <p>Before funding either change, estimate transition effort, test and security costs, recovery, retained licences and exit costs. Add them to the relevant option when they are material. The table assumes equivalent accepted volume and quality. If the AI route misses material exceptions, exclude it until the agreed acceptance threshold is met, even if it is cheaper.</p>
+
+    <h3>Test the review, not only the recommendation</h3>
+    <p>Human approval is meaningful when the reviewer can see the evidence, has authority to challenge the answer and has enough time to do so. Measure decisions made without assistance and decisions made with assistance on comparable cases. Track missed material errors, false escalations, time spent finding evidence, corrections and cases sent to a person because the system could not decide. Keep an independent answer key where possible.</p>
+    <p>A <a href="https://pubmed.ncbi.nlm.nih.gov/39468277/">systematic review of 106 experimental studies</a> found that human–AI combinations did not consistently outperform the better of a person or AI working alone. Its studies cover different tasks and populations, so the finding is a reason to test the intended workflow rather than a forecast for an SAP team. In software development, <a href="https://dora.dev/insights/balancing-ai-tensions/">DORA describes review and verification as work that can offset some drafting gains</a>. Measure that work as part of the end-to-end process.</p>
+    <p>When a team assigns more work to agents, review who can still diagnose an unusual case, maintain the rules and recover the process. A manager can compare an unfamiliar case with and without AI assistance over time. That does not prove a general loss of skill, but it can expose a local dependency before the original knowledge is hard to recover. The <a href="/labs/ai-ready/video-lessons/agent-caching-task-economics/">agent economics lesson</a> develops the distinction between cost per accepted result and an investment decision.</p>
+    <p><small>Additional investment and human–AI sources checked on 21 December 2026. The numerical scenario is illustrative.</small></p>
+
     <h2>3. Test evidence and operating readiness</h2>
     <p>An AI assistant cannot repair missing ownership or turn stale runbooks into reliable operating truth. Before a pilot, sample the knowledge sources that would support the answer. Check scope, owner, review date, system and process context, exception coverage, source authority, and whether draft material is clearly separated from approved instructions. Use the <a href="/atlas/ai-operations/ai-ready-process-documentation/">AI-ready documentation checklist</a> to create the minimum evidence layer.</p>
 
@@ -125,7 +149,7 @@ sitemap: true
       <div><dt>Domain</dt><dd>Business operations</dd></div>
       <div><dt>Type</dt><dd>decision framework</dd></div>
       <div><dt>Reviewed</dt><dd>2026-07-25</dd></div>
-      <div><dt>Updated</dt><dd>2026-11-17</dd></div>
+      <div><dt>Updated</dt><dd>2026-12-21</dd></div>
     </dl>
     </details>
   </aside>
