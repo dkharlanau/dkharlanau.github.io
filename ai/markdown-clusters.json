@@ -34414,9 +34414,10 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 11660,
-        "heading_count": 10,
+        "body_characters": 13461,
+        "heading_count": 11,
         "headings": [
+          "A real example from this site: green CI, stale metadata",
           "The customer number that looked empty",
           "Read the diff before reading the summary",
           "Give the assistant a useful job",
