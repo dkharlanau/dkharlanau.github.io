@@ -3797,6 +3797,7 @@ Check the exact service, adapter, release, network path and entitlement before s
 ## Related guides
 
 - [Integration pattern decision matrix](/atlas/concepts/integration-pattern-decision-matrix/) — compare business needs and recovery evidence.
+- [Integration cutover study](/labs/solution-architecture-bytes/integration-cutover/) — rehearse a transition with one authorised writer and a rollback.
 
 - [Event-driven architecture](/atlas/concepts/event-driven-architecture/) — explore contracts and consistency trade-offs.
 - [Event architecture map](/atlas/maps/event-driven-architecture-map/) — locate publication and consumer boundaries.
