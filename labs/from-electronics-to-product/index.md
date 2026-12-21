@@ -168,7 +168,7 @@ Build a clear, present and unknown decision rule. Use separate entry and exit li
 ### Lesson 05. Timing without freezing the device
 {: #lesson-05}
 
-Use elapsed time to keep the light responsive. Replay a moving box, a missed echo and a sensor that stops reporting. [Read Lesson 05](/labs/from-electronics-to-product/timing-without-freezing-the-device/).
+Use elapsed time to keep the light responsive. Replay a moving box, a missed echo and a sensor that stops reporting. [Read Lesson 05](/labs/from-electronics-to-product/timing-without-freezing-the-device/). Then [predict which short signals a loop misses](/labs/from-electronics-to-product/timing-without-freezing-the-device/#check-the-gap-between-reads).
 
 ### Lesson 06. A cue someone can understand
 {: #lesson-06}
