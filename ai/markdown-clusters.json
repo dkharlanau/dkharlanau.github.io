@@ -251,8 +251,8 @@
     {
       "id": "sap-integration",
       "label": "SAP integration and interoperability",
-      "page_count": 279,
-      "indexable_count": 180,
+      "page_count": 280,
+      "indexable_count": 181,
       "retrieval_count": 163,
       "ready_count": 177,
       "urls": [
@@ -393,6 +393,7 @@
         "https://dkharlanau.github.io/datasets/view/ams/ams-004/",
         "https://dkharlanau.github.io/entities/",
         "https://dkharlanau.github.io/frameworks/meddpicc/",
+        "https://dkharlanau.github.io/",
         "https://dkharlanau.github.io/knowledge/",
         "https://dkharlanau.github.io/labs/ai-ready/engineering/keep-the-tool-contract-stable/",
         "https://dkharlanau.github.io/labs/ai-ready/engineering/one-deadline-for-the-whole-request/",
@@ -672,8 +673,8 @@
     {
       "id": "sap-process-operations",
       "label": "SAP process and logistics operations",
-      "page_count": 146,
-      "indexable_count": 78,
+      "page_count": 147,
+      "indexable_count": 79,
       "retrieval_count": 69,
       "ready_count": 75,
       "urls": [
@@ -767,6 +768,7 @@
         "https://dkharlanau.github.io/blog/",
         "https://dkharlanau.github.io/blog/topics/",
         "https://dkharlanau.github.io/entities/",
+        "https://dkharlanau.github.io/",
         "https://dkharlanau.github.io/knowledge/",
         "https://dkharlanau.github.io/labs/assessment/",
         "https://dkharlanau.github.io/labs/assessment/start-here/",
@@ -1877,8 +1879,8 @@
     {
       "id": "pages",
       "label": "Public site pages",
-      "page_count": 140,
-      "indexable_count": 79,
+      "page_count": 139,
+      "indexable_count": 78,
       "retrieval_count": 63,
       "ready_count": 77,
       "urls": [
@@ -1892,7 +1894,6 @@
         "https://dkharlanau.github.io/ddd/",
         "https://dkharlanau.github.io/education/",
         "https://dkharlanau.github.io/frameworks/",
-        "https://dkharlanau.github.io/",
         "https://dkharlanau.github.io/labs/ai-ready/build-operate/",
         "https://dkharlanau.github.io/labs/ai-ready/data-rag/",
         "https://dkharlanau.github.io/labs/ai-ready/engineering-course/progress/",
@@ -31129,14 +31130,15 @@
     {
       "source_file": "index.md",
       "canonical_url": "https://dkharlanau.github.io/",
-      "title": "Enterprise Architecture & Applied AI | Dzmitryi Kharlanau",
-      "description": "Explore independent studies on enterprise architecture, AI investment and software engineering, grounded in SAP and systems analysis.",
+      "title": "SAP Consultant & Systems Analyst | Applied AI | Dzmitryi Kharlanau",
+      "description": "SAP S/4HANA consulting and systems analysis across logistics, data and integration, with ABAP, Python and applied AI.",
       "content_type": "index.md",
       "section": "",
       "clusters": [
-        "pages"
+        "sap-integration",
+        "sap-process-operations"
       ],
-      "primary_cluster": "pages",
+      "primary_cluster": "sap-integration",
       "tags": [],
       "related_urls": [],
       "permalink": "/",

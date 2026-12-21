@@ -191,6 +191,19 @@ def test_directory_navigation_can_be_expressed_by_a_destination():
     assert has_navigation_warning('<p>SAP research and field notes.</p>')
 
 
+def test_template_landing_navigation_requires_a_rendered_content_destination(tmp_path):
+    item = page(content_model="landing_page", permalink="/", title="SAP library",
+                description="Research on SAP logistics, data and AI.", body="")
+    rendered = tmp_path / "index.html"
+    rendered.write_text('<nav><a href="/menu/">Menu</a></nav><main><a href="/">Home</a></main>')
+    findings, _ = check_source_pages([item], [], load_config(), tmp_path)
+    assert any(finding.rule_id == "CONTENT_NAVIGATION" for finding in findings)
+
+    rendered.write_text('<main><a href="/research/">Research</a></main>')
+    findings, _ = check_source_pages([item], [], load_config(), tmp_path)
+    assert not any(finding.rule_id == "CONTENT_NAVIGATION" for finding in findings)
+
+
 def test_collection_links_use_article_references_and_emitted_directory_content(tmp_path):
     from scripts.content_quality import extract_links
 
