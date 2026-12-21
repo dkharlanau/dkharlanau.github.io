@@ -34361,8 +34361,8 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 15471,
-        "heading_count": 11,
+        "body_characters": 17248,
+        "heading_count": 13,
         "headings": [
           "Two reasonable proposals until we know the deadline",
           "Define checks people can disagree about clearly",
@@ -34373,6 +34373,8 @@
           "A practical SAP evaluation ladder",
           "Try two proposals before scoring at scale",
           "Replay the decision without a model",
+          "Check how often the same case changes its answer",
+          "After listening: compare the same score twice",
           "A 60-minute exercise",
           "Update log"
         ],
@@ -34679,7 +34681,7 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 26288,
+        "body_characters": 26271,
         "heading_count": 16,
         "headings": [
           "Module ·",
@@ -34699,7 +34701,7 @@
           "Follow relationships when a direct lookup falls short",
           "Test behaviour before you release"
         ],
-        "internal_link_count": 71,
+        "internal_link_count": 72,
         "decision": "ready",
         "reason": "Markdown has the minimum title, description, permalink, heading, and substantive-content signals.",
         "indexable": true,
