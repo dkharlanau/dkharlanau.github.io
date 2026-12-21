@@ -10487,12 +10487,13 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 6223,
-        "heading_count": 6,
+        "body_characters": 9540,
+        "heading_count": 7,
         "headings": [
           "Compare the responsibilities",
           "Decide the interaction before the product",
           "A worked choice: order validation and later updates",
+          "Compare the lifecycle cost, not just the connection count",
           "SAP components in context",
           "Related guides",
           "Sources and review limits"
