@@ -7,14 +7,14 @@ status: reviewed
 verified: true
 robots: index,follow
 sitemap: true
-last_reviewed: 2026-12-17
-review_method: "Editorial read-aloud, primary OpenTelemetry documentation review, and local trace tests. No telemetry exporter, model, or live system was used."
+last_reviewed: 2026-12-21
+review_method: "Editorial read-aloud, primary OpenTelemetry and Prometheus documentation review, plus local trace and sampling fixture tests. No telemetry exporter, model, or live system was used."
 evidence_review_mode: selective_or_heuristic
 primary_topic: ai-architecture
 search_intent: "diagnose an AI workflow timeout or retrieval miss with request tracing"
 career_impact: mapped
 career_skills: [delivery-observability, ai-agents-mcp]
-last_modified_at: 2026-12-20
+last_modified_at: 2026-12-21
 hide_global_cta: true
 tags: [ai, observability, tracing, metrics, logs, cost, latency]
 # ai-discovery-managed:start
@@ -60,6 +60,68 @@ In a small prototype, I'd give each request an ID and record a few events in one
 The distinction I keep is **found, called, confirmed**. Did the search find usable evidence? Did the tool actually run? Did it return information that supports the answer? A trace gets you to the right question. You still need the source record to answer it.
 
 ---
+
+## Choose what to track
+{: #choose-what-to-track}
+
+**Principle: choose the signal by the decision it must support.** Think about who will look at the data and what they can do next. A warehouse team needs to know whether it can trust the packing check. An engineer on call needs to know where the check stopped. Those are not the same question.
+
+Suppose five people ask whether an order is ready to pack. Two requests time out at the reservation service. A third gets a quick reply, but the answer is based on a reservation for a different order. All five users see a message. If the dashboard only counts messages sent, everything looks fine.
+
+Start with a **metric** when you need to know how often something happens. Count every finished request in the exercise, then count the ones that timed out. You could use a latency histogram, which groups durations into ranges, to see whether the slowest requests are getting slower. Neither signal tells you what went wrong inside one particular request.
+
+Use a **structured log** to record something that happened. For the packing check, I would start with a request ID, a short stage name, an outcome and a reason code. A small service can write these as JSON lines and group them by the request ID. That is cheaper to build than running a separate tracing platform. Once the request crosses a web service, a queue and a worker, it becomes harder to read the path from separate logs. That is when a **trace** earns its place. The application uses the same trace context across those boundaries. The agent runtime can record the model call and each tool call as separate spans, so you can see whether the wait was inside the model, in the queue or at the reservation service.
+
+Even a complete trace does not prove that the answer was correct. Use an **evaluation** for that: compare the answer with an explicit rule or with a trusted record. In this case, was the reservation for the order that the user asked about? Let the application make that check in code when it has both identifiers. Save the result, not the full order. If the evidence is missing, say the answer was not checked. Don't count it as correct. Keep any legally or operationally required audit record separate: sampled traces are not an audit trail.
+
+I would start a pilot with a request outcome counter, a duration metric and a small set of structured events. Add distributed tracing if incidents cross process boundaries. Don't add another dashboard until you know which person will use it and what they will do when it changes.
+
+**Remember:** a metric tells you how often, a log tells you what happened, a trace shows the path, and an evaluation checks the result.
+
+### After listening: build a small tracking contract
+
+1. **Choose one boundary.** At the application, emit one terminal outcome per finished request. In production, track requests that start but never finish separately; a crashed worker cannot be relied on to write its final event. Start by counting timeouts over finished requests, not over exported traces.
+2. **Assign a tool to each job.** Use Python logging with JSON fields in a single service. For a distributed system, use the [OpenTelemetry SDK and propagation](https://opentelemetry.io/docs/concepts/context-propagation/) in the application and worker. A [Collector](https://opentelemetry.io/docs/collector/) can receive, process and export telemetry; it is not the database or dashboard. Use [Prometheus](https://prometheus.io/docs/practices/naming/) for operational metrics and a trace backend such as [Jaeger](https://www.jaegertracing.io/docs/2.dev/architecture/apis/) or your existing managed backend. Across a queue, carry context in supported message metadata and include the worker's handling span. Test with one known request before relying on the trace.
+3. **Limit what you keep.** Use metrics labels with a small set of possible values, such as the operation and outcome. Never use an order ID or trace ID as a metric label. Use a separate, authorized lookup if support needs to relate a trace to a business record. Start with allowlisted fields and keep prompts, tool payloads, credentials and customer data out of routine telemetry. Set retention, reader access and a cost budget before expanding coverage. Watch for dropped exports: silence can mean telemetry failed.
+4. **Sample traces, not your denominator.** [Head sampling](https://opentelemetry.io/docs/concepts/sampling/) makes an early choice, before the trace outcome is known. Tail sampling can keep slow or failed traces after seeing enough of the request, but it needs buffering and may still miss late or dropped spans. Count all outcomes at the application boundary in this design. A sample that keeps more failures is useful for diagnosis, not for estimating the overall failure rate.
+
+Copy this exercise into `tracking_contract.py` and run `python3 tracking_contract.py`. These are prepared outcomes, not live telemetry or an OpenTelemetry configuration. Before you run it, predict the timeout rate in the full set and the timeout share among the saved traces. Then explain why one fast reply failed the quality check despite a successful transport result.
+
+~~~python
+from collections import Counter
+
+runs = [
+    dict(trace_id="a", outcome="ok", evaluation="pass", prompt="private"),
+    dict(trace_id="b", outcome="timeout", evaluation="unchecked"),
+    dict(trace_id="c", outcome="ok", evaluation="wrong_order"),
+    dict(trace_id="d", outcome="timeout", evaluation="unchecked"),
+    dict(trace_id="e", outcome="ok", evaluation="pass"),
+]
+
+def measure(rows):
+    return len(rows), Counter(row["outcome"] for row in rows)
+
+def keep_trace(row, selected):
+    return row["outcome"] == "timeout" or row["trace_id"] in selected
+
+def safe_event(row):
+    fields = ("trace_id", "outcome", "evaluation")
+    return {key: row[key] for key in fields}
+
+request_count, outcomes = measure(runs)
+traces = [safe_event(row) for row in runs if keep_trace(row, {"a"})]
+assert (request_count, outcomes["timeout"]) == (5, 2)
+assert (len(traces), sum(t["outcome"] == "timeout" for t in traces)) == (3, 2)
+assert len([r for r in runs if r["outcome"] == "ok"
+            and r["evaluation"] == "wrong_order"]) == 1
+assert Counter(r["evaluation"] for r in runs)["unchecked"] == 2
+assert all(set(t) == {"trace_id", "outcome", "evaluation"} for t in traces)
+assert measure(runs) != measure(traces)
+print("Timeout rate: 2/5. Timeout share in traces: 2/3.")
+print("Six checks passed.")
+~~~
+
+For a failure rehearsal, replace the metrics input with the saved traces and rerun the script. The rate rises from two in five to two in three, even though nothing about the application changed. Then change the event projection to keep the whole row. The field check should fail. These tests show what the fixture counts and emits, not whether a production system drops telemetry or protects sensitive data end to end.
 
 ## After listening: diagnose three requests
 
@@ -154,6 +216,8 @@ A real replay also needs to resolve those references, check that the saved artif
 **Say it out loud:** “The trace shows the path. The versions let me rebuild it. The saved reply proves neither by itself.”
 
 ## Update log
+
+- **21 December 2026:** Added a guide to choosing metrics, logs, traces and evaluations, with an exercise on sampling and safe event fields.
 
 - **20 December 2026:** Added a Python exercise on identifying the missing historical inputs before a decision replay.
 
