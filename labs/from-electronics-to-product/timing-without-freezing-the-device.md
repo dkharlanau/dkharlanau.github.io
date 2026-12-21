@@ -7,8 +7,8 @@ status: reviewed
 verified: true
 robots: index,follow
 sitemap: true
-last_reviewed: 2026-12-19
-last_modified_at: 2026-12-19
+last_reviewed: 2026-12-21
+last_modified_at: 2026-12-21
 evidence_review_mode: selective_or_heuristic
 review_method: "Editorial and Arduino reference review, with offline timestamp replay checks. No board run claimed."
 search_intent: "how to use elapsed time to blink an Arduino LED without ignoring sensor input"
@@ -109,6 +109,43 @@ The light goes out at 200 milliseconds when the box moves, and the silent trace 
 
 [Back to Module 02](/labs/from-electronics-to-product/#module-behaviour) · [Previous: From Readings to States](/labs/from-electronics-to-product/from-readings-to-states/)
 
+## A responsive loop can still miss a pulse
+{: #check-the-gap-between-reads}
+
+**Principle: compare the shortest useful signal with the longest gap between reads.** Taking a long delay out of the loop makes the device more responsive. It does not mean the program sees every change at the input.
+
+Imagine a small tab passing through an optical sensor on a tabletop tester. The signal goes high while the tab blocks the beam. The program reads the pin at zero, twenty and forty milliseconds. A tab that blocks the beam from eighteen to twenty-six milliseconds is visible at the twenty-millisecond check. Move the same tab through a little later, from twenty-two to thirty, and the program sees a low signal at both checks. The tab passed in both cases. The only difference was when it arrived.
+
+That gives me two checks to make before choosing a design. First, how briefly can a real tab block the beam? Then, how long can my code go without reading the pin? I would measure the gap while the program is busy, not just while the input loop is running on an empty bench. A read due at sixty milliseconds might happen at sixty-three. An input that was high from forty-one to sixty-two would be gone by then, despite lasting longer than the usual twenty-millisecond gap.
+
+If the signal stays high long enough with some margin, reading the pin in the main loop may be enough. If each brief pulse matters, consider a supported input interrupt, which lets a short handler note the edge without waiting for the next pass through the loop. This moves the work; it does not remove all limits. The pin and board must support it, and a changing signal can still be noise. Let the handler note the edge and leave display updates and printouts to the main loop. See Arduino's [interrupt reference](https://docs.arduino.cc/language-reference/en/functions/external-interrupts/attachInterrupt/) for supported pins and handler limits.
+
+### After listening: put the reads on a timeline
+
+On paper, place a mark at each check and draw the time when the input is high. Predict which marks touch the high interval. Then save this code as `short_pulse.py` and run `python3 short_pulse.py`. The exercise assumes ideal point-in-time reads and a signal that is low again at the end of the interval. The schedules are practice inputs, not board measurements.
+
+```python
+def noticed(checks_ms, start, end):
+    return any(start <= check < end for check in checks_ms)
+
+
+regular = [0, 20, 40, 60, 80, 100]
+one_late_check = [0, 20, 40, 63, 80, 100]
+
+assert noticed(regular, 18, 26)
+assert not noticed(regular, 22, 30)  # same width, later arrival
+assert noticed(regular, 41, 62)
+assert not noticed(one_late_check, 41, 62)
+assert not noticed([0, 20], 12, 20)  # already low at 20
+assert all(noticed(regular, start, start + 21) for start in range(20))
+assert max(b - a for a, b in zip(one_late_check, one_late_check[1:])) == 23
+print("A regular loop can miss the short pulse; a late check can miss both widths.")
+```
+
+Change the late check back to sixty milliseconds. The test that expects a miss should fail. Then explain why a missed beam signal does not prove that no tab passed. On a physical bench you would measure the shortest valid pulse and the read gaps under load, then repeat with different arrival times. This example checks detection of a single clean pulse. It does not check bounce, repeated pulses, or what hardware can capture.
+
 ## Update log
+
+- **2026-12-21:** Added a timing exercise about short signals, arrival time and late input checks. Tested the Python replay only.
 
 - **2026-12-19:** Added a timed replay, separate tests for missed and silent input, and board-check steps. Verified the offline logic; no board run claimed.
