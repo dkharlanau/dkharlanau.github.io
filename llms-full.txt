@@ -3063,6 +3063,30 @@ Home
 
     The detailed comparison is in Rule-Based Automation vs AI.
 
+    What should a technology leader fund?
+    Compare the strongest practical alternative with the proposed AI workflow over the same period. Include the investment needed to change the process, the recurring cost to run it and the human work that remains. Agree on an accepted outcome before calculating cost per case. A fast answer that cannot be used without a second investigation has not completed the same work.
+    The State of FinOps 2026, a survey of 1,192 FinOps practitioners, identifies AI cost management as a forward-looking priority. The Wharton–Accenture Agentic Cost Framework evaluates agent costs at task level and emphasises that workload, volume and oversight affect the result. Neither source supplies the price or benefit of a particular SAP implementation. Use local assumptions and test them.
+
+    A three-year comparison using invented numbers
+    A team expects to complete 12,000 comparable reviews a year. Each option must meet the same quality and access requirements. The numbers below are invented for planning. They are not a client result, a vendor quote or evidence that the options will achieve the same quality.
+
+      OptionOne-time changeAnnual costThree-year cost
+
+        Manual review€0€120,000 for human time€360,000
+        Rules and a worklist€24,000€60,000 human time + €8,000 platform and support + €4,000 maintenance€240,000
+        AI-assisted review€45,000€30,000 human time + €12,000 usage + €12,000 platform and support + €6,000 maintenance€225,000
+
+
+    Human time is valued at €60 an hour. The manual option takes ten minutes per review, the rules option five and the assisted option two and a half. The AI usage assumption is €1 per review. Volumes, rates and annual costs stay constant, with no discounting. On these assumptions, AI is €15,000 cheaper than the rules option over three years. At 36,000 accepted reviews, that is about €0.42 per review.
+    That difference is sensitive to review effort. If assisted review takes three minutes and 45 seconds per case instead, its three-year cost rises to €270,000. The rules option then costs €30,000 less. This comparison values hours at a labour rate. It does not establish a cash saving. A budget owner should identify whether capacity can reduce paid overtime or external spend, or whether it will be used for other work. Count each benefit once.
+    Before funding either change, estimate transition effort, test and security costs, recovery, retained licences and exit costs. Add them to the relevant option when they are material. The table assumes equivalent accepted volume and quality. If the AI route misses material exceptions, exclude it until the agreed acceptance threshold is met, even if it is cheaper.
+
+    Test the review, not only the recommendation
+    Human approval is meaningful when the reviewer can see the evidence, has authority to challenge the answer and has enough time to do so. Measure decisions made without assistance and decisions made with assistance on comparable cases. Track missed material errors, false escalations, time spent finding evidence, corrections and cases sent to a person because the system could not decide. Keep an independent answer key where possible.
+    A systematic review of 106 experimental studies found that human–AI combinations did not consistently outperform the better of a person or AI working alone. Its studies cover different tasks and populations, so the finding is a reason to test the intended workflow rather than a forecast for an SAP team. In software development, DORA describes review and verification as work that can offset some drafting gains. Measure that work as part of the end-to-end process.
+    When a team assigns more work to agents, review who can still diagnose an unusual case, maintain the rules and recover the process. A manager can compare an unfamiliar case with and without AI assistance over time. That does not prove a general loss of skill, but it can expose a local dependency before the original knowledge is hard to recover. The agent economics lesson develops the distinction between cost per accepted result and an investment decision.
+    Additional investment and human–AI sources checked on 21 December 2026. The numerical scenario is illustrative.
+
     3. Test evidence and operating readiness
     An AI assistant cannot repair missing ownership or turn stale runbooks into reliable operating truth. Before a pilot, sample the knowledge sources that would support the answer. Check scope, owner, review date, system and process context, exception coverage, source authority, and whether draft material is clearly separated from approved instructions. Use the AI-ready documentation checklist to create the minimum evidence layer.
 
@@ -3103,7 +3127,7 @@ Home
       DomainBusiness operations
       Typedecision framework
       Reviewed2026-07-25
-      Updated2026-11-17
+      Updated2026-12-21
 
 
 
