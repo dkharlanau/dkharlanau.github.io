@@ -12,7 +12,7 @@ last_reviewed: 2026-12-12
 evidence_review_mode: selective_or_heuristic
 review_method: "Agent page-level editorial review: Review exact-SHA evidence, stale tests and deterministic migration checks; vendor tools not benchmarked. Original recordings were not independently rechecked; no live SAP or vendor experiment claimed."
 search_intent: "verify AI generated pull request claims with exact commit evidence"
-last_modified_at: 2026-12-19
+last_modified_at: 2026-12-21
 hide_global_cta: true
 tags: [ai, pull-requests, github, testing, evidence, provenance, video-learning]
 career_impact: mapped
@@ -46,6 +46,14 @@ semantic_links:
 # Your PR Says Tests Passed. Show the Evidence.
 
 **Make each important claim in a pull request point to a result the reviewer can check.** “Tests passed” is not a claim about what the software does. It is a claim about a run. To connect the two, you need to see which revision ran and what the tests observed.
+
+## A real example from this site: green CI, stale metadata
+
+On 21 December 2026, an AI-assisted [change to this site](https://github.com/dkharlanau/dkharlanau.github.io/pull/708) updated a lesson's modification date but left its committed AI-readable sidecar with the old date. The pull request's [CI run passed](https://github.com/dkharlanau/dkharlanau.github.io/actions/runs/50779806867). That result was real, but it answered a narrower question than a reviewer needed: the job regenerated repository state in its working directory before checking it, so a consistency check could pass after the stale file had been repaired locally.
+
+A separate [AI Search Trust run failed after the merge](https://github.com/dkharlanau/dkharlanau.github.io/actions/runs/50780988587), identifying the stale sidecar. The repository's automated state sync [subsequently corrected the committed file](https://github.com/dkharlanau/dkharlanau.github.io/commit/596727349c0ba0bb3167b8acf3e4d14bec8db33f). A [follow-up change](https://github.com/dkharlanau/dkharlanau.github.io/pull/711) added a check of committed knowledge metadata **before** CI regenerates state; the [dedicated check then passed](https://github.com/dkharlanau/dkharlanau.github.io/actions/runs/50783677797).
+
+The practical distinction is between “the generator can produce consistent output” and “the files submitted for review are already consistent.” Both can be useful checks. They should not be presented as the same evidence. This case concerns this public site's own files. It does not establish that the stale date affected search rankings or that anyone relied on the sidecar. The linked records document the change and its correction. They are not an independent review or proof that every generated file will be correct in future changes.
 
 ## The customer number that looked empty
 
