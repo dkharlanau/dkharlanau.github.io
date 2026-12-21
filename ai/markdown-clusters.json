@@ -44655,15 +44655,17 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 3314,
-        "heading_count": 4,
+        "body_characters": 6846,
+        "heading_count": 6,
         "headings": [
           "Ask what the document actually proves",
           "From uploaded document to signed assessment",
           "The exercise that covered the other region",
-          "Score the misses that matter"
+          "Score the misses that matter",
+          "Four cases to rehearse",
+          "Decide whether to expand the pilot"
         ],
-        "internal_link_count": 0,
+        "internal_link_count": 1,
         "decision": "ready",
         "reason": "Markdown has the minimum title, description, permalink, heading, and substantive-content signals.",
         "indexable": true,
