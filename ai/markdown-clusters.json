@@ -44158,13 +44158,15 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 3442,
-        "heading_count": 4,
+        "body_characters": 6912,
+        "heading_count": 6,
         "headings": [
           "Agree which record answers which question",
           "The bank and providers are independent sources",
           "Replay the refund at the boundary",
-          "Test the difference that disappears in a total"
+          "Test the difference that disappears in a total",
+          "A payout marked paid is not a bank receipt",
+          "Update log"
         ],
         "internal_link_count": 0,
         "decision": "ready",

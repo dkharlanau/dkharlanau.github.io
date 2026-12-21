@@ -23,10 +23,10 @@ status: reviewed
 verified: true
 robots: index,follow
 sitemap: true
-last_modified_at: '2026-12-16'
-last_reviewed: '2026-12-16'
+last_modified_at: '2026-12-21'
+last_reviewed: '2026-12-21'
 review_method: Agent review of public sources and the proposed design. The scenario and pilot size are illustrative.
-  The failure examples and acceptance criteria are proposed for a future pilot.
+  The payout status exercise was checked locally against prepared records. No live payment, bank, or accounting system was used.
 search_intent: Reconciling payouts across payment processors and a bank architecture, alternatives, failure
   tests and pilot size
 career_impact: mapped
@@ -119,3 +119,47 @@ Use a unique constraint on the source and stable row identity where the feed sup
 Remove a £25 fee and one equal offset from a synthetic file. The total still agrees. The review should surface the missing rows through a replay comparison or completeness check. Interrupt a nightly import and load the same file again. Analysts should see a complete, repeatable run or an incomplete status with a recovery owner.
 
 Remove the bank statement for one day. The processor payout remains awaiting bank evidence. Compare a manual reconciliation with the proposed queue using the same set of exceptions. Measure unexplained exposure by currency, close effort and the number of proposed matches that Finance rejects. Keep source and reviewer permissions scoped to the entity.
+
+## A payout marked paid is not a bank receipt
+{: #a-payout-marked-paid-is-not-a-bank-receipt}
+
+**Principle: let each source prove only what it owns.** Suppose the processor reports P18 as paid on Friday. Finance has the processor’s report, but the bank statement has no deposit for P18. I would leave the payout open. The processor’s status is useful for following up; it cannot fill in a bank posting that we have not seen.
+
+The distinction matters because the status can change. In [Stripe’s event definitions](https://docs.stripe.com/api/events/types#event_types-payout.paid), `payout.paid` means the funds are expected to be available. A failure can still be reported later. Another processor may use different names or guarantees. Read its contract before mapping a status into the same workflow.
+
+Now change one detail. On Monday the bank statement has a credit with the agreed reference, amount and currency. That is evidence of a bank posting. If the processor later reports failure for the same payout, the two sources disagree. I would reopen the case for review, keep both observations and ask Finance to verify whether the bank subsequently returned the money. Do not delete a bank row because the processor status changed, and do not treat an unrelated credit for the same amount as proof of receipt.
+
+**After listening: classify the evidence.** This Python exercise uses prepared records. Start with one payout and a complete bank statement for the period under review. The normalized provider status is either paid or failed. The inputs contain active bank credits only; a reversal needs a separate event and reconciliation policy. No accounting entry is generated.
+
+~~~python
+def state(payout, credits):
+    reference, amount, currency, provider = payout
+    same_ref = [c for c in credits if c[0] == reference]
+    if len(same_ref) > 1 or (same_ref and same_ref[0][1:] != (amount, currency)):
+        return "review_bank_match"
+    if provider == "failed":
+        return "review_conflict" if same_ref else "processor_failed"
+    return "bank_confirmed" if same_ref else "await_bank"
+
+paid = ("P18", 124830, "GBP", "paid")
+failed = (*paid[:3], "failed")
+credit = paid[:3]
+
+assert state(paid, []) == "await_bank"
+assert state(paid, [("P99", 124830, "GBP")]) == "await_bank"
+assert state(paid, [credit]) == "bank_confirmed"
+assert state(paid, [("P18", 124830, "EUR")]) == "review_bank_match"
+assert state(paid, [("P18", 124829, "GBP")]) == "review_bank_match"
+assert state(paid, [credit, credit]) == "review_bank_match"
+assert state(failed, []) == "processor_failed"
+assert state(failed, [credit]) == "review_conflict"
+print("Eight evidence checks passed.")
+~~~
+
+The amounts are in minor units: 124,830 pence is £1,248.30. In the fourth case the number and reference match but the currency does not. In the last case the statement row is still present, so neither “nothing arrived” nor “all clear” is supported. For a failure rehearsal, change the last line of `state` to always return `bank_confirmed`. The empty-statement check should fail. In a real integration, keep statement completeness and duplicate-import handling upstream of this decision. An unavailable statement is not an empty one.
+
+**Remember:** the processor reports its payout; the bank reports its posting; Finance resolves the difference.
+
+## Update log
+
+- **21 December 2026:** Added a receipt-versus-status exercise with a later failure, ambiguous matches and conflicting evidence.
