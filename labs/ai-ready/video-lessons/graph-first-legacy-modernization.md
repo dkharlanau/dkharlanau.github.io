@@ -12,7 +12,7 @@ last_reviewed: 2026-12-12
 evidence_review_mode: selective_or_heuristic
 review_method: "Agent page-level editorial review: Review business parity and dependency evidence beyond code symbols; vendor scale and duration remain reported claims. Original recordings were not independently rechecked; no live SAP or vendor experiment claimed."
 search_intent: "legacy modernization business parity testing and dependency graphs"
-last_modified_at: 2026-12-19
+last_modified_at: 2026-12-21
 hide_global_cta: true
 tags: [ai, video-learning, architecture, sap, evaluation]
 career_impact: mapped
@@ -171,6 +171,47 @@ Before running it, decide which mismatch should hold the candidate. The normal c
 
 For a real switch, start with a [small dependency map](https://mermaid.js.org/syntax/flowchart.html) and compare it with an observed [service trace](https://opentelemetry.io/docs/concepts/signals/traces/). Use [consumer contract verification](https://docs.pact.io/implementation_guides/python/docs/provider) if teams deploy the interface separately. Keep the downstream reconciliation check: an interface contract is evidence about specified interactions, not proof that finance can use the posting.
 
+### Keep the rounding rule, not just the formula
+
+**Principle:** In a migration, the point where you round a value is part of the rule. Carry it over explicitly, or agree to change it.
+
+The problem can be as small as one cent. Imagine a billing service that records a handling fee of thirty-three and a half cents for each of three lines. The finance team’s rule for this exercise is to round each line to two decimal places, then add the recorded lines. Each line becomes thirty-four cents, and the total is one euro and two cents.
+
+Now let a coding assistant translate the calculation. The replacement code uses exact decimals, but rounds only after adding the raw fees. The three fees sum to one euro and half a cent before rounding. The new total is one euro and one cent. Both versions use the same formula and neither has a floating-point error. They disagree about when the rounded value becomes the value that the receiving process uses.
+
+Would I make the old code the answer key? No. I would write the expected result from the agreed rule before running either implementation. If the team actually wants document-level rounding, that can be a legitimate rule too. It needs an explicit decision and a check of which totals the downstream process receives. Ask the model to help find the calculation and propose test cases. Let deterministic code check the values against the approved examples.
+
+#### After listening: test the point where you round
+
+Save this as `rounding_parity.py` and run `python3 rounding_parity.py`. For this exercise only, the policy is to round ties away from zero at two decimal places. The checks include an exact-cent control and a credit with the opposite sign. The expected totals are written by hand, not taken from the code under test.
+
+~~~python
+from decimal import Decimal, ROUND_HALF_UP
+
+def cents(value):
+    return value.quantize(Decimal("0.01"), rounding=ROUND_HALF_UP)
+
+def round_each(lines):
+    return sum((cents(Decimal(value)) for value in lines), Decimal("0"))
+
+def round_total(lines):
+    return cents(sum((Decimal(value) for value in lines), Decimal("0")))
+
+fees = ("0.335", "0.335", "0.335")
+credit = ("-0.335", "-0.335", "-0.335")
+control = ("0.33", "0.34", "0.35")
+
+assert round_each(fees) == Decimal("1.02")
+assert round_total(fees) == Decimal("1.01")
+assert round_each(control) == round_total(control) == Decimal("1.02")
+assert round_each(credit) == Decimal("-1.02")
+assert round_total(credit) == Decimal("-1.01")
+assert round_each(("0.325",)) == Decimal("0.33")
+print("Six rounding checks passed")
+~~~
+
+Change `round_each` so that it uses `round_total` instead. The whole-cent control still passes, but the boundary cases expose the change. Restore line rounding and try rounding ties to even: which single-line check now fails? See the [Python decimal reference](https://docs.python.org/3/library/decimal.html#rounding-modes) for the explicit rounding modes. This verifies a stated practice policy, not any company's billing rule or SAP configuration.
+
 ### Rehearse the missing observation
 
 After you repair the candidate reference, make a copy of the exercise JSON. In the third case, remove `posting_count` from the **candidate observation only**. Do not change the expected count, which stays at one. Run `python3 parity_check.py your-copy.json`. The comparator should hold and flag `posting_count`. Now enter two as the observed count and run it again. It should still hold. Inspect the observation to decide why:
@@ -194,6 +235,7 @@ Related: [SAP Enterprise](/labs/enterprise-context/) · [Graph Engineering](/lab
 ## Update log
 
 <ul class="ai-lesson-log" role="list" aria-labelledby="update-log">
+  <li><time datetime="2026-12-21">2026-12-21</time><span>Added a rounding parity exercise with line, document, credit and exact-cent cases.</span></li>
   <li><time datetime="2026-12-19">2026-12-19</time><span>Rebuilt the spoken modernization case and added a rehearsal that separates missing evidence from a confirmed duplicate posting.</span></li>
   <li><time datetime="2026-12-18">2026-12-18</time><span>Expanded the spoken lesson with an invoice that cannot reconcile, an explicitly approved duplicate correction, and a testable switch between billing routes. Added a downloadable practice comparator.</span></li>
   <li><time datetime="2026-12-18">2026-12-18</time><span>Added an English speaking exercise with a new decision to explain and a self-check.</span></li>

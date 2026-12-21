@@ -34567,8 +34567,8 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 14505,
-        "heading_count": 12,
+        "body_characters": 17612,
+        "heading_count": 14,
         "headings": [
           "The invoice that matched until finance opened it",
           "Decide what should change on purpose",
@@ -34580,6 +34580,8 @@
           "A useful graph contract",
           "60-minute practical exercise",
           "Try it: preserve the reference, fix the duplicate",
+          "Keep the rounding rule, not just the formula",
+          "After listening: test the point where you round",
           "Rehearse the missing observation",
           "Update log"
         ],
