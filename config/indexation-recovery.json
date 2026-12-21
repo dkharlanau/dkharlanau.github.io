@@ -70,6 +70,20 @@
     {"path": "/atlas/diagnostics/sap-goods-receipt-diagnostics/", "tier": "P1", "focus": "procurement", "reason": "Goods-receipt troubleshooting intent."},
     {"path": "/notes/ams/", "tier": "P1", "focus": "ams", "reason": "Existing AMS page already crawled by Google."},
     {"path": "/notes/process-audit/", "tier": "P1", "focus": "ams", "reason": "Existing process-audit page already crawled by Google."},
-    {"path": "/notes/composable-erp/", "tier": "P2", "focus": "architecture", "reason": "Existing architecture page already crawled by Google."}
+    {"path": "/notes/composable-erp/", "tier": "P2", "focus": "architecture", "reason": "Existing architecture page already crawled by Google."},
+    {"path": "/atlas/concepts/point-to-point-vs-middleware-vs-event-bus/", "tier": "P0", "focus": "integration", "reason": "Compare integration patterns and lifecycle costs."},
+    {"path": "/labs/ai-ready/video-lessons/agentic-sdlc-governance/", "tier": "P0", "focus": "ai", "reason": "Governance and accountability for agent-assisted delivery."},
+    {"path": "/labs/ai-ready/video-lessons/evidence-backed-ai-prs/", "tier": "P0", "focus": "ai", "reason": "Evidence and review for AI-assisted changes."},
+    {"path": "/labs/ai-ready/video-lessons/agent-caching-task-economics/", "tier": "P0", "focus": "ai", "reason": "Operating cost per accepted agent result."},
+    {"path": "/labs/ai-ready/engineering/give-the-pilot-a-stop-rule/", "tier": "P0", "focus": "ai", "reason": "Define a measurable stop rule for an AI pilot."},
+    {"path": "/labs/business-ai/pilots/", "tier": "P0", "focus": "ai", "reason": "Design and review enterprise AI pilots."},
+    {"path": "/labs/business-ai/document-to-erp-ai/", "tier": "P0", "focus": "ai", "reason": "AI document handling and ERP integration."},
+    {"path": "/labs/business-ai/open-research/", "tier": "P0", "focus": "ai", "reason": "Research and evidence for enterprise AI decisions."},
+    {"path": "/labs/solution-architecture-bytes/", "tier": "P0", "focus": "architecture", "reason": "Entry point for solution architecture studies."},
+    {"path": "/labs/solution-architecture-bytes/integration-cutover/", "tier": "P0", "focus": "integration", "reason": "Cutover and recovery for integration changes."},
+    {"path": "/labs/solution-architecture-bytes/supplier-risk-evidence/", "tier": "P0", "focus": "ai", "reason": "Human review of AI-assisted supplier evidence."},
+    {"path": "/labs/solution-architecture-bytes/it-change-review/", "tier": "P0", "focus": "architecture", "reason": "Evidence and ownership for IT change review."},
+    {"path": "/labs/solution-architecture-bytes/joule-retail-launch/", "tier": "P0", "focus": "architecture", "reason": "Architecture choices for a retail AI rollout."},
+    {"path": "/labs/enterprise-context/decisions/clean-core-extension-placement/", "tier": "P0", "focus": "architecture", "reason": "Placement decisions for clean-core extensions."}
   ]
 }
