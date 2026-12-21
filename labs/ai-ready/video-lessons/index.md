@@ -11,7 +11,7 @@ sitemap: true
 last_reviewed: 2026-12-12
 review_method: "Agent editorial review of the course directory, exercises and evidence distinctions; individual speaker claims and linked lesson reviews remain separate."
 search_intent: "written AI engineering course with sequential lessons on agents, retrieval, evaluation and production"
-last_modified_at: 2026-12-21
+last_modified_at: 2026-12-22
 hide_global_cta: true
 tags: [ai, video-learning, agents, sap, architecture, security, evaluation, tools]
 career_impact: mapped
@@ -100,7 +100,7 @@ I update the course as the field changes. I select recent engineering talks, doc
   <p id="{{ module.anchor }}-checkpoint"><strong>Checkpoint:</strong> {{ module.checkpoint | escape }}</p>
   {% if module.id == 1 %}
   <p><strong>Build lesson:</strong> <a href="/labs/ai-ready/engineering/prompt-context/#prompt-engineering">Prompt Engineering</a>. Write a brief that tells an agent what to do, when to stop, and how to check its work.</p>
-  <p><strong>Build lesson:</strong> <a href="/labs/ai-ready/engineering/structured-output/">A Valid AI Response Can Still Be Wrong</a>. Validate the format, then check that the response belongs to the confirmed request.</p>
+  <p><strong>Build lesson:</strong> <a href="/labs/ai-ready/engineering/structured-output/">A Valid AI Response Can Still Be Wrong</a>. Validate the format and request, then <a href="/labs/ai-ready/engineering/structured-output/#a-date-can-look-right-and-still-be-a-guess">test whether a delivery date is a guess</a>.</p>
   <p><strong>Build lesson:</strong> <a href="/labs/ai-ready/engineering/keep-the-tool-contract-stable/">Keep the Meaning When a Tool Changes</a>. Test a change from minutes to seconds with old and new callers before switching the provider.</p>
   {% elsif module.id == 2 %}
   <p><strong>Start with the source:</strong> In <a href="/labs/ai-ready/video-lessons/agent-first-documentation/">Lesson 08</a>, check that a returns note still contains the applicable rule and its exceptions before it reaches an assistant.</p>

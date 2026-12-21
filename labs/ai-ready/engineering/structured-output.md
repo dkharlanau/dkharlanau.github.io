@@ -14,7 +14,7 @@ primary_topic: ai-architecture
 search_intent: "validate structured AI output against JSON Schema and trusted application context"
 career_impact: mapped
 career_skills: [ai-agents-mcp, delivery-testing]
-last_modified_at: 2026-12-17
+last_modified_at: 2026-12-22
 hide_global_cta: true
 tags: [ai, structured-output, json, schema, validation, contracts]
 # ai-discovery-managed:start
@@ -118,8 +118,69 @@ python3 structured_output_validation.py --project alpha --proposal '{"category":
 
 The tests distinguish a valid preview, an invented project, a different known project, missing context and malformed input. The wrong-project case should fail even if every field passes its shape check. The extra action field should fail before any business check. Try adding one positive case using a confirmed Project Beta; a validator that rejects everything is not useful either.
 
+## A date can look right and still be a guess
+
+**Principle:** Check how the source date was written before you trust a model's normalized date.
+
+A supplier sends a message with a delivery date written as “zero four, slash, zero five, slash, twenty twenty-seven.” An assistant returns May fourth in the required year-month-day format. That is a real date, and the response has the right shape. The problem is that the supplier may have meant April fifth. If the receiving team books a dock on the wrong day, a valid JSON object doesn't help.
+
+Keep the exact date text next to the proposal. If the date came from an agreed partner file, take the format from that file's configured contract. If it came from a free-text message and the convention is unknown, ask for the date in words or year-month-day order. The application, not the model, supplies the convention. When that convention is known, a deterministic parser can normalize the value and compare it with the proposal. In a new service that already receives typed dates, skip model normalization altogether. Use the LLM where reading mixed text helps, for example to point to the claimed date in the message. A person or another source check still has to verify that the selected text is the delivery date rather than, say, a quote expiry.
+
+Keep the kind of value explicit as well. A delivery day is a calendar date, not a time of day. The [RFC 3339 grammar](https://www.rfc-editor.org/rfc/rfc3339.html#section-5.6) describes a full date separately from a date and time. In this exercise we keep the date only. If the booking later needs a 10 a.m. slot in a specific dock's time zone, that is a separate requirement. Don't invent midnight in UTC just to fit a timestamp column.
+
+### After listening: validate a delivery date
+
+Save this Python example as `delivery_date.py` and run `python3 delivery_date.py`. It takes the literal date as given and receives a declared format from a trusted intake route, or no format at all. The date it checks is a preview, not a dock booking. No model, service or account is involved.
+
+~~~python
+import re
+from datetime import date
+
+ISO = r"[0-9]{4}-[0-9]{2}-[0-9]{2}"
+SLASH = r"[0-9]{2}/[0-9]{2}/[0-9]{4}"
+
+
+def check_date(raw, convention, proposal):
+    try:
+        if re.fullmatch(ISO, raw):
+            observed = date.fromisoformat(raw)
+        elif re.fullmatch(SLASH, raw):
+            if convention not in {"DMY", "MDY"}:
+                return "ask_for_date"
+            first, second, year = map(int, raw.split("/"))
+            month, day = (second, first) if convention == "DMY" else (first, second)
+            observed = date(year, month, day)
+        else:
+            return "source_format_not_supported"
+        if not re.fullmatch(ISO, proposal):
+            return "invalid_calendar_date"
+        proposed = date.fromisoformat(proposal)
+    except ValueError:
+        return "invalid_calendar_date"
+    return "preview" if proposed == observed else "different_date"
+
+
+assert check_date("04/05/2027", "DMY", "2027-05-04") == "preview"
+assert check_date("04/05/2027", "MDY", "2027-04-05") == "preview"
+assert check_date("2028-02-29", None, "2028-02-29") == "preview"
+assert check_date("04/05/2027", None, "2027-05-04") == "ask_for_date"
+assert check_date("04/05/2027", "MDY", "2027-05-04") == "different_date"
+assert check_date("2027-02-29", None, "2027-02-28") == "invalid_calendar_date"
+assert check_date("2027-05-04T00:00:00Z", None, "2027-05-04") == "source_format_not_supported"
+print("Seven delivery-date checks passed")
+~~~
+
+As a negative control, default an unknown slash-format date to day-first. The exercise then accepts the fourth case, which must ask for clarification. Next, accept any proposal that is a valid calendar date without comparing it with the source. The fifth case now passes even though it points to the wrong day. Decide what to ask next instead of retrying the model.
+
+**Say it back:** What does the parser know, what does the source contract establish, and what can neither of them tell you if the message contains two dates?
+
+
 ## Decision card
 
 Use structured output when another component needs a contract. Keep plain text for an explanation that is only read by people. Use code for identity, scope, permissions and business checks. Keep a separate evaluation for claims a schema cannot verify, such as whether a summary is faithful to the source.
 
 **Further reading:** [Python unittest](https://docs.python.org/3/library/unittest.html) · [Module 1: Agent architecture](/labs/ai-ready/video-lessons/#1-agent-architecture-and-safe-execution) · [Tool Selection Playbook](/labs/ai-ready/video-lessons/tool-selection-playbook/) · [Tools and MCP](/labs/ai-ready/tools-mcp/).
+
+## Update log
+
+- 2026-12-22: Added a delivery-date exercise that checks source format, the proposed date and ambiguity.
