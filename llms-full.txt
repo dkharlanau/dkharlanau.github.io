@@ -3732,7 +3732,8 @@ BUSINESS PROCESS:
 TAGS: concept, sap-integration, architecture, reliability, event-driven
 REVIEWED: 2026-12-13
 ----------------------------------------
-# Point-to-point, middleware and event bus: SAP integration choices
+Point-to-point, middleware and event bus: SAP integration choices
+
 
 A direct connection, an integration flow and an event broker solve different parts of an integration problem. They are not mutually exclusive: a consumer can receive an event from a broker, pass it through middleware for mapping, and call a target API. Decide first what the business process needs, then choose which components have a useful job.
 

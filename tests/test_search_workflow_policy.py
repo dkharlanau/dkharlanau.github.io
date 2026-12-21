@@ -74,8 +74,9 @@ def test_google_search_workflow_monitors_fixed_article_set():
     root = Path(__file__).resolve().parents[1]
     config = json.loads((root / "config/google-search-monitor-urls.json").read_text(encoding="utf-8"))
     urls = config["urls"]
-    assert len(urls) == len(set(urls)) == 28
+    assert len(urls) == len(set(urls)) == 29
     assert all(url.startswith("https://dkharlanau.github.io/") for url in urls)
+    assert any("/atlas/concepts/point-to-point-vs-middleware-vs-event-bus/" in url for url in urls)
     assert any("/labs/ai-ready/video-lessons/agentic-sdlc-governance/" in url for url in urls)
     assert any("/labs/business-ai/" in url for url in urls)
     assert any("/labs/solution-architecture-bytes/" in url for url in urls)
