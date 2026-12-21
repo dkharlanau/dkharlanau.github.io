@@ -41700,8 +41700,8 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 12978,
-        "heading_count": 10,
+        "body_characters": 16938,
+        "heading_count": 12,
         "headings": [
           "Five minutes to decide from the shift context",
           "Replay the shift locally",
@@ -41712,6 +41712,8 @@
           "Give a 30-second handover",
           "A fresh message is not a fresh measurement",
           "After listening: replay a delayed reading",
+          "An average cannot rule out a peak",
+          "After listening: report what the window proves",
           "Update log"
         ],
         "internal_link_count": 4,
@@ -41750,7 +41752,7 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 11413,
+        "body_characters": 11521,
         "heading_count": 8,
         "headings": [
           "Start here",
@@ -41762,7 +41764,7 @@
           "Capstone: Personal Smart Factory",
           "Sources and next steps"
         ],
-        "internal_link_count": 9,
+        "internal_link_count": 10,
         "decision": "ready",
         "reason": "Markdown has the minimum title, description, permalink, heading, and substantive-content signals.",
         "indexable": true,
