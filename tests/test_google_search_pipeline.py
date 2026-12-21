@@ -322,7 +322,8 @@ def test_rolling_inventory_preserves_url_inspection_times_without_guessing():
     }
 
 
-def test_run_reports_fresh_carried_forward_and_unavailable_monitor_results(monkeypatch, tmp_path):
+@pytest.mark.parametrize("submit_requested", [False, True])
+def test_run_reports_fresh_carried_forward_and_unavailable_monitor_results(monkeypatch, tmp_path, submit_requested):
     entries = [{"url": f"https://example.com/{name}/", "lastmod": ""}
                for name in ("error", "ok", "old", "new")]
     monitor_urls = [entry["url"] for entry in entries]
@@ -333,7 +334,11 @@ def test_run_reports_fresh_carried_forward_and_unavailable_monitor_results(monke
         "url": monitor_urls[2], "kind": "page", "status": "unknown", "inspected_at": "2026-11-15T12:30:00Z",
     }]})
     monkeypatch.setattr(pipeline, "create_authorized_session", lambda credentials: object())
-    monkeypatch.setattr(pipeline, "submit_sitemap", lambda *a: {"status": "submitted"})
+    submissions = []
+    def submit(*args):
+        submissions.append(args)
+        return {"status": "submitted"}
+    monkeypatch.setattr(pipeline, "submit_sitemap", submit)
     monkeypatch.setattr(pipeline, "collect_search_analytics", lambda *a: {"status": "available"})
     timestamps = iter(["2026-11-17T12:00:00Z", "2026-11-17T12:00:01Z",
                        "2026-11-17T12:00:02Z", "2026-11-17T12:00:03Z"])
@@ -349,10 +354,13 @@ def test_run_reports_fresh_carried_forward_and_unavailable_monitor_results(monke
                            previous_report=None, site_url="https://example.com/", credentials="set",
                            monitor_urls_file=str(monitor_file),
                            require_credentials=True, include_data=False, min_inspection_interval_hours=0,
-                           max_inspections=2, inspection_mode="all", selection_seed="", request_delay=0)
+                           max_inspections=2, inspection_mode="all", selection_seed="", request_delay=0,
+                           submit_sitemap=submit_requested)
     report, exit_code = pipeline.run(args)
     rows = {item["url"]: item for item in report["urls"]}
     assert exit_code == 0
+    assert len(submissions) == int(submit_requested)
+    assert report["sitemap_submission"]["status"] == ("submitted" if submit_requested else "not_requested")
     assert rows["https://example.com/error/"]["inspection_attempted_at"] == "2026-11-17T12:00:01Z"
     assert rows["https://example.com/error/"]["inspected_at"] is None
     assert rows["https://example.com/ok/"]["inspection_attempted_at"] == "2026-11-17T12:00:02Z"
