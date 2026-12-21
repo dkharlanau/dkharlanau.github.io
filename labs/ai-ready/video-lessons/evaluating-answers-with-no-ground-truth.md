@@ -12,7 +12,7 @@ last_reviewed: 2026-12-12
 evidence_review_mode: selective_or_heuristic
 review_method: "Agent page-level editorial review: Review rubric calibration, judge disagreement and critical safety checks; Netflix process remains attributed. Original recordings were not independently rechecked; no live SAP or vendor experiment claimed."
 search_intent: "evaluate subjective AI architecture answers with calibrated human rubrics"
-last_modified_at: 2026-12-19
+last_modified_at: 2026-12-21
 hide_global_cta: true
 tags: [ai, video-learning, architecture, sap, evaluation]
 career_impact: mapped
@@ -179,6 +179,73 @@ Here, `None` for the interval means the first proposal is event-driven, not that
 For a later model comparison, report errors by criterion and label an approval on a hard-rule failure separately from a style disagreement. The [MT-Bench and Chatbot Arena study](https://arxiv.org/abs/2306.05685) describes position and verbosity biases in model judging. That work motivates the order and style checks; it does not tell us how a judge would perform on this warehouse task.
 
 
+### Check how often the same case changes its answer
+
+**Principle:** Count the cases that pass every scheduled attempt, not just the attempts that pass.
+
+Suppose you give a warehouse assistant four cases. In one, the packing station confirms an address change. In the others, the only evidence is a sender acknowledgement, a timeout, or a confirmation for the wrong order. The problem is not just whether the assistant can answer each case correctly once. You need to know whether you would get the same business decision the next time you present the same evidence.
+
+Imagine three attempts per case. One version gets all three attempts right on three cases and all three wrong on the fourth. A second version gets one case right every time, but changes its decision on each of the other three. Both score nine out of twelve. The first gives you one consistent failure to reproduce. The second gives you three cases where a single successful example could hide a problem. Neither score makes it safe to act on an unverified address. Look at which decision was wrong before deciding whether the result is acceptable at all.
+
+Use a saved case ID and a separate attempt number. For each version, keep its model and prompt settings fixed across attempts. When comparing versions, change only what you intend to test and keep the tool responses, policy and grading rule the same. Start each attempt without conversation history from the previous one. The [τ-bench paper](https://arxiv.org/abs/2406.12045) proposes a repeated-trial reliability measure called pass to the power of k. In this exercise we use the simpler observed count: how many cases passed all three planned attempts? It describes the small set you ran, not the chance of success in production. Repeats tell you something about a case you already know. New cases are still needed to learn where the design fails in a different way.
+
+### After listening: compare the same score twice
+
+Use Python to read already graded decisions. In a real test, write the expected business decision from the records and policy first. For example, a sender acknowledgement is not proof that the station applied the address. The grading rule checks that decision, not whether the reply has the same wording. The sample below contains hand-written outcomes, not responses from a model.
+
+Copy the code to `repeat_cases.py` and run `python3 repeat_cases.py`. Predict the result before you run it. One report has three cases that always passed. The other has one. Both have nine passing attempts.
+
+~~~python
+from itertools import product
+
+CASE_IDS = ("station", "sender", "timeout", "wrong_order")
+EXPECTED = set(product(CASE_IDS, range(1, 4)))
+
+
+def report(rows):
+    results = {}
+    for case, attempt, passed in rows:
+        key = (case, attempt)
+        if key not in EXPECTED or key in results:
+            raise ValueError("unexpected or duplicate attempt")
+        results[key] = passed
+    if results.keys() != EXPECTED:
+        raise ValueError("incomplete run")
+
+    per_case = {
+        case: sum(results[case, attempt] for attempt in range(1, 4))
+        for case in CASE_IDS
+    }
+    return (sum(per_case.values()),
+            tuple(case for case, n in per_case.items() if n == 3),
+            tuple(case for case, n in per_case.items() if 0 < n < 3))
+
+
+def make_rows(triples):
+    return [(case, attempt, passed) for case, values in zip(CASE_IDS, triples)
+            for attempt, passed in enumerate(values, 1)]
+
+
+steady = make_rows([(1, 1, 1)] * 3 + [(0, 0, 0)])
+mixed = make_rows([(1, 1, 1), (1, 0, 1), (1, 1, 0), (0, 1, 1)])
+assert report(steady) == (9, ("station", "sender", "timeout"), ())
+assert report(mixed) == (9, ("station",), ("sender", "timeout", "wrong_order"))
+assert report(mixed[::-1]) == report(mixed)
+for bad in (mixed[:-1], mixed + [mixed[0]], mixed + [("station", 4, 1)]):
+    try:
+        report(bad)
+    except ValueError:
+        continue
+    raise AssertionError("The run must match the scheduled attempts")
+
+print("Six repeat-trial checks passed")
+~~~
+
+Try changing “all three” to “at least one.” The mixed version now appears consistent on four cases instead of one. Then remove the duplicate check. A repeated input silently overwrites the earlier outcome, so the report no longer verifies that each scheduled attempt appeared exactly once. If an attempt did not happen, report the run as incomplete; do not silently drop it or turn it into a model decision.
+
+**Explain it aloud:** Both versions passed nine times. Which case would you investigate first in each one? What does the score leave out about its impact on a real order?
+
+
 ## A 60-minute exercise
 
 Write 12 practice architecture recommendations: four strong, four mediocre, four misleading. Include at least two that sound confident but hide missing master-data or integration dependencies.
@@ -200,6 +267,7 @@ Related: [Assessment Practice](/labs/assessment/) · [Evals and Reliability](/la
 ## Update log
 
 <ul class="ai-lesson-log" role="list" aria-labelledby="update-log">
+  <li><time datetime="2026-12-21">2026-12-21</time><span>Added a repeat-trial exercise comparing case stability at the same overall pass count.</span></li>
   <li><time datetime="2026-12-19">2026-12-19</time><span>Distinguished a trial from a release, added two defensible designs and a replay that catches a polished rule violation.</span></li>
   <li><time datetime="2026-12-18">2026-12-18</time><span>Expanded the spoken lesson with a packing deadline, independent review and tests that distinguish writing style from a requirement failure.</span></li>
   <li><time datetime="2026-12-18">2026-12-18</time><span>Added an English speaking exercise with a new decision to explain and a self-check.</span></li>
