@@ -12,7 +12,7 @@ last_reviewed: 2026-12-12
 evidence_review_mode: selective_or_heuristic
 review_method: "Agent page-level editorial review: Review decision provenance, rejected alternatives and ownership; product workflow remains speaker-attributed. Original recordings were not independently rechecked; no live SAP or vendor experiment claimed."
 search_intent: "preserve product intent and architecture decision history in AI coding"
-last_modified_at: 2026-12-19
+last_modified_at: 2026-12-21
 hide_global_cta: true
 tags: [ai, video-learning, architecture, sap, evaluation]
 career_impact: mapped
@@ -222,6 +222,63 @@ If you later compare agent runs with and without the decision record, keep the s
 
 **Takeaway:** Before asking for a patch, give the agent the decision it must preserve and a case that would expose a violation.
 
+### Leave it alone is not the same as clear it
+
+**Principle:** Make the intended change explicit before you ask an agent to write the update.
+
+A planner sends two requests on the same day. In the first, she asks to change a delivery date and says nothing about the delivery note. In the second, she explicitly asks to remove the note. An assistant could turn both requests into the same blank field. The problem is that the first request must preserve the note, while the second must remove it. A test that checks only the new date will not catch the difference.
+
+Give the LLM three choices when it drafts an update: keep the field, set it, or clear it. Keep means the current value stays as it is. Set requires a new value. Clear means removal was explicitly requested. If someone says “the note is no longer useful,” the assistant can ask whether they want it removed. It should not make that choice by sending an empty string. Think of a note on a whiteboard: walking past it and rubbing it out are different actions.
+
+This matters at the API boundary. With an object update using [JSON Merge Patch](https://www.rfc-editor.org/rfc/rfc7396.html#section-2), leaving a member out leaves it alone; setting it to JSON null removes it. That is a property of that patch format, not of every update API. If all callers already speak Merge Patch and there is no meaningful stored null, use that contract directly. If your interface needs to distinguish a stored null from removal, or the assistant must expose what it intends to do, use explicit operations and translate them in your application. Validate the draft there and require the normal authorization before sending a real update. The LLM drafts the change; it does not decide what it is allowed to remove.
+
+For this practice, use Python as the application boundary and a local dictionary as the record. Run the examples with the same starting note each time. In a real integration, confirm the target API's semantics with a contract test against a test environment. Show reviewers both the requested action and the resulting field before they approve a destructive change.
+
+Save the example as `update_note.py` and run `python3 update_note.py`. It prints `Five intent checks passed`. There is no network call or model.
+
+~~~python
+def draft_patch(operation, *values):
+    if operation == "keep" and not values:
+        return {}
+    if operation == "clear" and not values:
+        return {"delivery_note": None}
+    if (operation == "set" and len(values) == 1
+            and isinstance(values[0], str) and values[0].strip()):
+        return {"delivery_note": values[0]}
+    raise ValueError("Ask for an explicit, valid update")
+
+
+def apply_note_patch(record, patch):
+    # Only the note field, not a general JSON Merge Patch implementation.
+    result = record.copy()
+    if "delivery_note" in patch:
+        if patch["delivery_note"] is None:
+            result.pop("delivery_note", None)
+        else:
+            result["delivery_note"] = patch["delivery_note"]
+    return result
+
+
+original = {"delivery_note": "Ring the loading-bay bell", "order_id": "A14"}
+assert apply_note_patch(original, draft_patch("keep")) == original
+assert apply_note_patch(original, draft_patch("set", "Use gate 2")) == {
+    "delivery_note": "Use gate 2", "order_id": "A14"
+}
+assert apply_note_patch(original, draft_patch("clear")) == {"order_id": "A14"}
+for args in [("set", ""), ("unknown",)]:
+    try:
+        draft_patch(*args)
+    except ValueError:
+        continue
+    raise AssertionError(f"Invalid intent accepted: {args}")
+print("Five intent checks passed")
+~~~
+
+For a contrasting failure, change the keep branch to return a patch that sets the note to null. The first assertion fails even though the order ID still survives. Next, let the set branch accept an empty string. The invalid-intent check will fail. Neither variant implements a safe interpretation of what the planner asked for. This exercise checks the local mapping, not the ability of a model to identify intent correctly.
+
+**Explain it aloud:** A planner asks to fix the delivery date, and a colleague asks to delete the note. Which one should include a removal operation? What do you do if the wording does not tell you which operation was meant?
+
+
 Related: [Evidence-backed PRs](/labs/ai-ready/video-lessons/evidence-backed-ai-prs/) · [Decision Design](/ddd/) · [Source talk](https://aietalks.com/talks/what-your-coding-agent-cant-see-in-the-code).
 
 **Source boundary:** Linear workflow details are drawn from the speaker's account. The SAP scenario and decision record are synthetic.
@@ -231,6 +288,7 @@ Related: [Evidence-backed PRs](/labs/ai-ready/video-lessons/evidence-backed-ai-p
 ## Update log
 
 <ul class="ai-lesson-log" role="list" aria-labelledby="update-log">
+  <li><time datetime="2026-12-21">2026-12-21</time><span>Added a local exercise that separates keeping, setting and clearing a field.</span></li>
   <li><time datetime="2026-12-19">2026-12-19</time><span>Compared two green but incorrect batch designs with the approved rule. Added a runnable mixed-order exercise and explained how the service checks order versions.</span></li>
   <li><time datetime="2026-12-18">2026-12-18</time><span>Expanded the spoken lesson with a bulk-confirmation decision and tests for unchecked or subsequently edited orders.</span></li>
   <li><time datetime="2026-12-18">2026-12-18</time><span>Connected the previous product decision to a regression test for the new change. Added an English speaking exercise with a new decision to explain and a self-check.</span></li>
