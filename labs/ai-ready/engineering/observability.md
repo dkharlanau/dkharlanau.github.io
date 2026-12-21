@@ -8,7 +8,7 @@ verified: true
 robots: index,follow
 sitemap: true
 last_reviewed: 2026-12-21
-review_method: "Editorial read-aloud, primary OpenTelemetry and Prometheus documentation review, plus local trace and sampling fixture tests. No telemetry exporter, model, or live system was used."
+review_method: "Editorial read-aloud, primary OpenTelemetry and Prometheus documentation review, local trace and sampling fixtures, and a Python SDK propagation exercise with an in-memory exporter. No broker, Collector, model, or live system was used."
 evidence_review_mode: selective_or_heuristic
 primary_topic: ai-architecture
 search_intent: "diagnose an AI workflow timeout or retrieval miss with request tracing"
@@ -215,7 +215,100 @@ A real replay also needs to resolve those references, check that the saved artif
 
 **Say it out loud:** “The trace shows the path. The versions let me rebuild it. The saved reply proves neither by itself.”
 
+## Follow a task after it leaves the request
+{: #trace-across-the-queue}
+
+**Principle: verify that the trace survives the handoff, not just that both services emit spans.**
+
+The warehouse assistant can check a reservation before it replies, or it can put the check on a queue for later. In the second design, the reply only tells the clerk the check was accepted. A worker, a program that picks up jobs from the queue, runs the check after that reply. It may run on a different machine. A language model could help write the message to the clerk, but it does not carry the trace or decide whether the reservation covers the order.
+
+Suppose a worker records a reservation check, but you can't find it from the request that scheduled it. One possibility is that the sender never attached the trace context. Another is that the queue or a message adapter dropped it. Adding more span names won't settle either question. First follow one known message and check whether the worker can point to the exact sending span.
+
+A short request that waits for another service will often use a parent and child span in the same trace. For this queued check, the worker starts its own trace and adds a **span link**, a reference to the sending span. It can start later and take a different amount of time without extending the duration of the clerk's web request. A link records a relationship; it does not combine the traces. This is especially useful when one worker handles a batch with several origins. Check whether your trace viewer can follow links before relying on them during an incident.
+
+I would keep the job's business identifier separate from this telemetry. A trace link helps you find the work; it does not stop duplicates, confirm a reservation or authorize an action. If the link is missing, investigate the instrumentation and look up the job in the application. Don't conclude from the missing link that the worker never ran.
+
+**Remember:** send the context with the job; check the link where the job runs.
+
+### After listening: check the handoff with OpenTelemetry
+
+Use Python 3 and the [OpenTelemetry Python SDK](https://opentelemetry.io/docs/languages/python/propagation/). The sender writes W3C trace context into message metadata. The example serializes that metadata to stand in for a queue. The worker reads it into an empty context so it cannot accidentally inherit the sender's active span in this single-process exercise. The SDK writes to a local in-memory exporter, not a Collector or a network service. The sample has no model, broker or business-system connection.
+
+Save the code as `queue_trace.py`. In a fresh Python virtual environment, run `python -m pip install opentelemetry-sdk==1.39.0`, then `python queue_trace.py`. The version is pinned to reproduce this exercise, not a production version recommendation. The demo records every span so you can inspect the result.
+
+~~~python
+import json
+
+from opentelemetry.context import Context
+from opentelemetry.sdk.trace import TracerProvider
+from opentelemetry.sdk.trace.export import SimpleSpanProcessor
+from opentelemetry.sdk.trace.export.in_memory_span_exporter import (
+    InMemorySpanExporter,
+)
+from opentelemetry.sdk.trace.sampling import ALWAYS_ON
+from opentelemetry.trace import Link, SpanKind, get_current_span
+from opentelemetry.trace.propagation.tracecontext import (
+    TraceContextTextMapPropagator,
+)
+
+provider = TracerProvider(sampler=ALWAYS_ON)
+export = InMemorySpanExporter()
+provider.add_span_processor(SimpleSpanProcessor(export))
+sender = provider.get_tracer("packing.sender")
+worker = provider.get_tracer("packing.worker")
+propagator = TraceContextTextMapPropagator()
+
+
+def send():
+    metadata = {}
+    with sender.start_as_current_span(
+        "enqueue packing check", kind=SpanKind.PRODUCER
+    ):
+        propagator.inject(metadata)
+    return json.dumps(metadata)
+
+
+def process(envelope):
+    incoming = propagator.extract(json.loads(envelope), context=Context())
+    origin = get_current_span(incoming).get_span_context()
+    links = [Link(origin)] if origin.is_valid else []
+    with worker.start_as_current_span(
+        "check packing reservation",
+        context=Context(),
+        kind=SpanKind.CONSUMER,
+        links=links,
+    ) as span:
+        span.set_attribute("packing.outcome", "needs_review")
+
+
+envelope = send()
+process(envelope)
+process("{}")
+process(json.dumps({"traceparent": "not-a-trace-context"}))
+
+sent, joined, missing, invalid = export.get_finished_spans()
+assert set(json.loads(envelope)) == {"traceparent"}
+assert joined.parent is None
+assert joined.context.trace_id != sent.context.trace_id
+assert len(joined.links) == 1
+assert joined.links[0].context.trace_id == sent.context.trace_id
+assert joined.links[0].context.span_id == sent.context.span_id
+assert not missing.links and not invalid.links
+assert all(
+    dict(span.attributes) == {"packing.outcome": "needs_review"}
+    for span in (joined, missing, invalid)
+)
+print("One linked worker span; two unlinked worker spans.")
+print("The packing outcome did not change.")
+~~~
+
+Before running it, predict what the exporter will show for valid, missing and malformed metadata. Only the valid case links to the exact sending span; all three worker attempts still record the same outcome. Remove the sender's injection and run it again. The metadata check should fail. Restore injection, then remove the link from the worker span. Now the metadata passes, but the test for the downstream link fails.
+
+When you replace the stand-in with a real broker, perform the same comparison with the actual client libraries and inspect the result in your trace backend. Prefer existing instrumentation where it preserves the context you need. Avoid adding prompts, credentials or order records to message metadata for tracing. See the [OpenTelemetry messaging conventions](https://opentelemetry.io/docs/specs/semconv/messaging/messaging-spans/) for how process spans relate to message creation contexts.
+
 ## Update log
+
+- **21 December 2026:** Added a local OpenTelemetry exercise that checks whether a queue worker can link its trace to the sending span.
 
 - **21 December 2026:** Added a guide to choosing metrics, logs, traces and evaluations, with an exercise on sampling and safe event fields.
 
