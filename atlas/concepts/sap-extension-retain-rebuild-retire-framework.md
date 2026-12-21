@@ -13,7 +13,7 @@ status: reviewed
 verified: true
 level: 2
 last_reviewed: 2026-07-25
-last_modified_at: 2026-12-12
+last_modified_at: 2026-12-21
 author: Dzmitryi Kharlanau
 source_links:
   - title: "SAP: Custom Code Migration Guide for SAP S/4HANA 2025"
@@ -21,6 +21,8 @@ source_links:
     schema_type: DigitalDocument
   - title: "SAP: Usage Data Collection"
     url: https://help.sap.com/docs/sap_netweaver_as_abap_for_soh_740/ba879a6e2ea04d9bb94c7ccd7cdac446/ca200f7002394c809d90873e19e5ac84.html
+  - title: "SAP BTP Developer Guide: Develop"
+    url: https://help.sap.com/docs/btp/btp-developers-guide/develop-abap
 tags:
   - concepts
   - architecture
@@ -94,6 +96,34 @@ sitemap: true
     <p>Suppose a sales portal calculates available credit and also keeps the reference used to find an order after a timeout. The project demonstrates that the configured SAP check can replace the calculation. Which part can we switch off?</p>
     <p>I would retire the calculation once both sales channels pass the same control tests. I would keep the lookup until support can find every order in the agreed recovery window, including those placed before cutover. Removing the table on Friday can make Monday’s retry the most expensive order of the week.</p>
     <p>Test that decision with the <a href="/labs/solution-architecture-bytes/credit-capacity/">shared credit limit experiment</a>. Then decide where the remaining lookup belongs. Give the lookup a retirement condition of its own.</p>
+
+    <h2>Compare lifecycle cost before choosing a target</h2>
+    <p>Estimate the cost of maintaining the current capability and the cost of moving to each feasible alternative. Use a common scope, start date and planning horizon. Include the business work required to adopt a standard process, integration and testing changes, support, licences or consumption, upgrade work and a practical exit. Count a shared platform charge only to the extent that the decision changes it. Existing spend that cannot be recovered is useful history, but it is not a future cost of either option.</p>
+    <p>First exclude options that cannot satisfy a material requirement. Then compare the remaining costs and record what the estimate omits. For SAP S/4HANA Cloud, <a href="https://help.sap.com/docs/btp/btp-developers-guide/develop-abap">SAP describes on-stack and side-by-side extensions</a> with different runtime and lifecycle boundaries. Whether either option fits a specific release, transaction and business requirement needs verification in that landscape. A separate runtime can add a useful ownership boundary and also requires support, connectivity and change coordination.</p>
+
+    <h3>A fictional extension portfolio decision</h3>
+    <p>A company uses custom logic to apply a customer-specific order check. The business owner confirms that the check is required. The team has yet to establish whether standard configuration meets all conditions. The figures below are invented to illustrate a decision. They do not describe a customer or estimate SAP prices.</p>
+    <table>
+      <thead><tr><th scope="col">Option</th><th scope="col">Change cost</th><th scope="col">Annual run and change cost</th><th scope="col">Three-year total</th><th scope="col">Five-year total</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Retain current logic</th><td>€20,000</td><td>€55,000</td><td>€185,000</td><td>€295,000</td></tr>
+        <tr><th scope="row">Replace with standard</th><td>€120,000</td><td>€25,000</td><td>€195,000</td><td>€245,000</td></tr>
+        <tr><th scope="row">Rebuild separately</th><td>€150,000</td><td>€35,000</td><td>€255,000</td><td>€325,000</td></tr>
+      </tbody>
+    </table>
+    <p>Each total is the one-time change cost plus the annual cost for the stated number of years. Values are constant, with no discounting. On these assumptions, retaining costs €10,000 less over three years. Standard costs €50,000 less over five years and recovers its additional €100,000 change cost after roughly three years and four months, assuming an immediate €30,000 annual saving. Rebuilding separately has no cost advantage in either period under these assumptions.</p>
+    <p>The result changes if the standard option needs extra process work or cannot meet the requirement. For example, €15,000 more in annual exception handling increases its five-year total to €320,000. The current logic would then be cheaper over that period. Retiring the check is an option only if the business owner establishes that the requirement itself can be removed or met elsewhere. It has been excluded from this fictional comparison because the requirement is still needed.</p>
+    <p>These totals do not price business disruption or the impact of a failed control. A team can add a separately supported estimate, or record those risks beside the totals when reliable figures are unavailable. If a rebuild offers a material capability the other options cannot provide, compare that value explicitly instead of treating all three options as equivalent.</p>
+
+    <h3>What evidence would change the decision?</h3>
+    <ul>
+      <li><strong>Process fit.</strong> Run the same accepted and rejected orders through standard behaviour and the existing logic. Obtain the process owner's decision on any difference.</li>
+      <li><strong>Real operating cost.</strong> Measure support, regression testing and releases over a representative period. Identify which licence and infrastructure costs actually change.</li>
+      <li><strong>Integration and recovery.</strong> Trace ownership, data freshness, failure handling and the effect of a lost response. Account for a separate runtime and its support.</li>
+      <li><strong>Adoption and transition.</strong> Include training, parallel running, data correction, cutover and the retirement of old interfaces. Identify who pays for each.</li>
+      <li><strong>Exit.</strong> Identify data exports, reusable tests, contract terms and the effort to replace the chosen option at the end of the horizon.</li>
+    </ul>
+    <p>For an actual decision, record the evidence, owner, recommended option and the condition that would cause another review. The <a href="/labs/enterprise-context/decisions/clean-core-extension-placement/">extension placement decision card</a> examines the transaction and lifecycle boundary in more detail. The linked SAP development guidance was checked on 21 December 2026.</p>
 
     <h2>Architecture and organisational implications</h2>
     <p>An extension decision is not complete until someone owns the capability, the data consequences, the integration consequences, and the run-state support model. A technically clean rebuild on BTP can still make the operating landscape worse if it adds another runtime with no owner, weak monitoring, and unclear retirement rules.</p>
