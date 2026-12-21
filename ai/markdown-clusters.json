@@ -33946,8 +33946,8 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 14364,
-        "heading_count": 12,
+        "body_characters": 18510,
+        "heading_count": 14,
         "headings": [
           "The problem: a good answer can disappear",
           "Where the LLM, agent and worker fit",
@@ -33959,6 +33959,8 @@
           "A safe enterprise architecture",
           "Four checks for an agent platform",
           "Stop the worker one line earlier",
+          "Resume the job under the rules it started with",
+          "After listening: test the upgrade and the rollback",
           "45-minute tabletop test",
           "Update log"
         ],

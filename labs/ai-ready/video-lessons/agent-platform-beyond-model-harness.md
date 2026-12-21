@@ -12,7 +12,7 @@ last_reviewed: 2026-12-12
 evidence_review_mode: selective_or_heuristic
 review_method: "Agent page-level editorial review: Review harness versus runtime/control-plane responsibilities and four recovery cases; vendor experience remains attributed. Original talk and transcript were not independently rechecked in this pass; no live SAP or vendor experiment claimed."
 search_intent: "reliable enterprise agent platform sandbox state and recovery"
-last_modified_at: 2026-12-19
+last_modified_at: 2026-12-21
 hide_global_cta: true
 tags: [ai, video-learning, architecture, sap, evaluation]
 career_impact: mapped
@@ -190,6 +190,54 @@ Suppose a worker sends an order, saves the returned order number and then record
 
 Move the interruption back one line. The receiving system accepts the order and the worker loses the reply before it can save the order number. Assign a stable reference before sending and check whether the receiving system can look it up. If it cannot, recovery is unresolved: preserve the record and hand it to the owner rather than sending the order again. In a test, interrupt the worker at both points. The check passes only if the next worker can recover the existing result or stop with a clear reason without creating a duplicate.
 
+### Resume the job under the rules it started with
+
+**Principle:** A saved job must say which workflow can continue it. The latest worker is not always the right worker.
+
+Imagine that the April and May reports are already loaded when the worker stops. The job record says the next step is “compare”. While the job is waiting, the team releases a new workflow. It adds a check that both reports use the same currency before comparing their totals.
+
+Here is the trap. The new worker knows what “compare” means, so it can pick up the job and produce an answer. But a new job only reaches that step after the currency check. The old job reached it without that check. The same step name now carries a different promise. The worker may finish successfully while the result is wrong.
+
+A checkpoint is a saved place in the workflow. When the application saves it, keep the workflow version next to the step and the report references. When a worker opens the job, it should check that version before choosing an action. Neither the language model nor a guess based on the latest deployment should decide what the checkpoint means.
+
+Would you let the old job finish? If the currency check is a new assurance for future reports, you might let a compatible worker finish the old job as agreed. If the check fixes an error that makes old results unsafe to share, keep the job on hold. A version tag tells you which rules the job started under; it does not make those rules good enough. Someone still owns the decision to finish, restart, or explicitly move the job to a safe checkpoint.
+
+Think of a checkpoint as a bookmark. It only points to the right place if you know which edition it belongs to.
+
+#### After listening: test the upgrade and the rollback
+
+Save this example as `resume_version.py` and run `python3 resume_version.py`. It uses only Python. The dispatcher does not run any report tools. It returns a route for a compatible worker or an explicit hold reason. The `allowed_versions` set is separate because a compatible worker can still be forbidden to finish an old job.
+
+~~~python
+def route(job, workers, allowed_versions):
+    version, step = job.get("workflow"), job.get("next_step")
+    if version not in workers:
+        return "hold: no compatible worker"
+    if version not in allowed_versions:
+        return "hold: policy requires review"
+    if step not in workers[version]:
+        return "hold: unknown checkpoint"
+    return f"{version}:{step}"
+
+both = {
+    "v1": {"compare"},
+    "v2": {"check_currency", "compare"},
+}
+april_may = {"workflow": "v1", "next_step": "compare"}
+new_job = {"workflow": "v2", "next_step": "check_currency"}
+assert route(april_may, both, both) == "v1:compare"
+assert route(new_job, both, both) == "v2:check_currency"
+assert route(april_may, both, {"v2"}) == "hold: policy requires review"
+assert route(new_job, {"v1": both["v1"]}, both) == "hold: no compatible worker"
+assert route({"next_step": "compare"}, both, both) == "hold: no compatible worker"
+assert route({"workflow": "v1", "next_step": "check_currency"}, both, both) == "hold: unknown checkpoint"
+print("Six route checks passed")
+~~~
+
+First predict what happens to the new job if a rollback leaves only the old worker. Then replace the saved version in the first line inside `route` with the string `"v2"`. The first assertion should fail: matching the name of a step is not enough. As a second contrast, remove the policy check. The third assertion should fail.
+
+This exercise assumes the checkpoint came from the workflow and checks routing only. It does not prove that a currency check ran, execute an upgrade, or call a model. In a real deployment, keep saved checkpoints from both versions in the release test and prove that the expected actions still happen on resume. If you use a durable workflow engine such as Temporal, use its [workflow versioning guidance](https://docs.temporal.io/develop/python/workflows/versioning) and test against saved execution histories; the dictionary here is not a substitute for that replay.
+
 ## 45-minute tabletop test
 
 Simulate four incidents in a practice agent platform: a sandbox crash after an output file is written, a lost result after a downstream tool call, two agents editing one file, and an overloaded queue.
@@ -209,6 +257,7 @@ Related: [Build and Operate](/labs/ai-ready/build-operate/) · [Safe Handoffs](/
 ## Update log
 
 <ul class="ai-lesson-log" role="list" aria-labelledby="update-log">
+  <li><time datetime="2026-12-21">2026-12-21</time><span>Added a workflow-version exercise for resuming a saved report job after an upgrade or rollback.</span></li>
   <li><time datetime="2026-12-19">2026-12-19</time><span>Rewrote the report walkthrough to show who accepts, runs, saves and reports the job. Added a separate database inspection at both stop points.</span></li>
   <li><time datetime="2026-12-18">2026-12-18</time><span>Explained the LLM, agent, worker and hook through one report job; added a runnable SQLite exercise that stops before and after the save.</span></li>
   <li><time datetime="2026-12-18">2026-12-18</time><span>Expanded the spoken lesson with durable job records, input versions and a recovery rehearsal.</span></li>
