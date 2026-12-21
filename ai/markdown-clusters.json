@@ -41561,14 +41561,15 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 7126,
-        "heading_count": 3,
+        "body_characters": 10742,
+        "heading_count": 4,
         "headings": [
           "After listening",
           "Try the decision rule in Python",
+          "Test the filter on a mistake and a real move",
           "Update log"
         ],
-        "internal_link_count": 3,
+        "internal_link_count": 4,
         "decision": "ready",
         "reason": "Markdown has the minimum title, description, permalink, heading, and substantive-content signals.",
         "indexable": true,
