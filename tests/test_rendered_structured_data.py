@@ -370,7 +370,13 @@ def test_priority_article_update_dates_are_visible_and_match_jsonld():
         assert provenance, route
         review_time = re.search(r'<time datetime="([^"]+)">Reviewed ', provenance.group(0))
         assert review_time and review_time.group(1) == str(reviewed)[:10], route
-        assert "A recorded human review does not automatically cover later updates." in provenance.group(0)
+        review_method = frontmatter.get("review_method")
+        if review_method == "agent_source_review":
+            assert "An AI agent checked this page against the linked sources." in provenance.group(0), route
+        elif review_method == "agent_editorial_review":
+            assert "An AI agent checked the diagnostic steps" in provenance.group(0), route
+        else:
+            assert "A recorded human review does not automatically cover later updates." in provenance.group(0), route
         assert "Public vendor sources are used to verify facts" not in content
 
 
