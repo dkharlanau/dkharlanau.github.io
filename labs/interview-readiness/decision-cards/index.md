@@ -7,7 +7,7 @@ status: draft
 verified: false
 robots: noindex,follow
 sitemap: false
-last_modified_at: 2026-08-19
+last_modified_at: 2026-12-21
 hide_global_cta: true
 career_impact: mapped
 career_skills:
@@ -52,7 +52,7 @@ tags:
   </section>
 
   <section class="research-canvas__inventory" id="cards" data-reveal>
-    <header><p class="research-canvas__eyebrow">Decision set</p><h2>Eight recurring Lead-level choices.</h2><p>Open a card only after giving a short recommendation aloud.</p></header>
+    <header><p class="research-canvas__eyebrow">Decision set</p><h2>Nine recurring Lead-level choices.</h2><p>Open a card only after giving a short recommendation aloud.</p></header>
     <div class="ir-question-list">
       <details class="ir-question"><summary><strong>IDoc vs API vs Event</strong> — Which integration pattern fits the business interaction?</summary><p><strong>Use when:</strong> IDoc for durable business documents and established SAP processing; API for request/response or explicit service contracts; event for decoupled notification and downstream reaction.</p><p><strong>Decision drivers:</strong> business timing, coupling, acknowledgement need, replay, ordering, payload ownership, monitoring, volume, and consumer count.</p><p><strong>Trade-off:</strong> synchronous clarity can increase runtime coupling. Asynchronous durability can increase recovery and reconciliation work.</p><p><strong>Failure mode:</strong> every technical component is green while the business document is missing, duplicated, or processed in the wrong order.</p><p><strong>Lead recommendation:</strong> choose from the business interaction and recovery model first, then select the technology.</p><p><strong>Pressure:</strong> “The project already has an API platform. Why not use APIs for everything?”</p></details>
 
@@ -69,6 +69,23 @@ tags:
       <details class="ir-question"><summary><strong>RAG vs Fine-tuning</strong> — What should change: knowledge access or model behaviour?</summary><p><strong>Use retrieval:</strong> when answers depend on changing enterprise knowledge, permissions, freshness, citations, or traceable source context.</p><p><strong>Consider fine-tuning:</strong> when the target is stable behaviour, format, style, classification, or task pattern and there is enough governed training and evaluation data.</p><p><strong>Decision drivers:</strong> freshness, provenance, task stability, data quality, evaluation, privacy, cost, and operating ownership.</p><p><strong>Failure mode:</strong> the team fine-tunes a model to remember content that changes every week, then discovers version control the expensive way.</p><p><strong>Pressure:</strong> “The RAG prototype still gives wrong answers. Why not fine-tune?”</p></details>
 
       <details class="ir-question"><summary><strong>Agent Autonomy vs Human Approval</strong> — Which actions can an AI system execute?</summary><p><strong>Allow autonomy when:</strong> the action is bounded, reversible, observable, permissioned, and the cost of a wrong action is acceptable.</p><p><strong>Require approval when:</strong> the action changes money, access, master data, customer commitments, production state, or another high-impact business outcome without a reliable automatic safeguard.</p><p><strong>Decision drivers:</strong> impact, reversibility, confidence, identity, permissions, audit, fallback, and escalation.</p><p><strong>Failure mode:</strong> the model is evaluated for answer quality while the production risk is actually tool permission and uncontrolled execution.</p><p><strong>Pressure:</strong> “Human approval removes the productivity benefit. Why use an agent at all?”</p></details>
+
+      <details class="ir-question" id="rollback-after-first-business-write">
+        <summary><strong>Switching traffic back can leave orders behind</strong></summary>
+        <p><strong>Principle:</strong> A rollback plan has to account for business work that happened after the switch.</p>
+        <p>A distributor moves order entry from its old system to SAP S/4HANA. At eight in the morning, the team enables order entry in SAP and keeps the old system read-only. Twelve minutes later, the warehouse stops receiving release messages. The old system still works, and someone suggests pointing order entry back to it.</p>
+        <p><strong>Say your decision aloud before opening the answer.</strong> SAP accepted three orders after the switch. The old system has none of them. One customer already received a confirmation. Would you direct traffic back now? What changes if the order history shows zero but the warehouse message queue cannot be checked?</p>
+        <details>
+          <summary>Reveal the decision and follow-up</summary>
+          <p>I would hold new orders using the agreed intake procedure and keep the old system read-only. Pointing traffic back would not move the three orders or undo the confirmation. I would ask the order team to list the three business references and the integration team to check which releases or confirmations actually left SAP or reached a receiver. A missing acknowledgement is not proof that the receiver did nothing.</p>
+          <p>If the fault is limited to warehouse delivery and the team can recover within the agreed window, I would favour repairing the connection while keeping SAP as the record of those orders. Returning to the old system is an option only if the cutover team can preserve and reconcile the three orders and handle messages or promises already made without sending them twice. The named cutover lead makes that decision with the business owner; neither a green server nor an impatient clock makes it for them.</p>
+          <p><strong>Change one fact:</strong> If checks confirm no orders and no downstream effects after the switch, use the rehearsed return plan if the old system is current and ready. If order history shows zero but the queue is unverified, the evidence is incomplete. Keep intake controlled, find the queue owner and set the next decision time rather than treating “unknown” as “none”.</p>
+          <p><strong>After listening:</strong> Draw two columns, “SAP accepted” and “other people or systems already acted”. Mark each one confirmed, absent or unknown. Try three rounds: three accepted plus one confirmation; neither found with both checks complete; zero orders with the queue unchecked. A straight switch back is eligible for consideration only in the second round, and only under the rehearsed plan.</p>
+          <p><strong>Remember:</strong> A switch moves traffic. A recovery plan preserves work.</p>
+          <p><a href="https://docs.aws.amazon.com/prescriptive-guidance/latest/best-practices-migration-cutover/cutover-stage.html">AWS cutover guidance: rollback with and without changed data</a>. The order numbers are practice inputs. This is a discussion exercise, not a tested SAP rollback procedure.</p>
+          <p><small>Updated 21 December 2026: Added the rollback decision and three rehearsal cases.</small></p>
+        </details>
+      </details>
     </div>
   </section>
 
