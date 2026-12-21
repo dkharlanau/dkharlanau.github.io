@@ -1,7 +1,7 @@
 {
   "schema": "dkharlanau.markdown_clusters",
   "schema_version": "1.0",
-  "generated_at": "2026-12-21T00:00:00Z",
+  "generated_at": "2026-12-22T00:00:00Z",
   "canonical_url": "https://dkharlanau.github.io/ai/markdown-clusters.json",
   "source": "scripts/generate_atlas_artifacts.py",
   "description": "Cluster-aware Markdown inventory for AI search routing. Readiness is structural; retrieval eligibility still requires the repository's reviewed, verified, indexable policy.",
@@ -32575,8 +32575,8 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 7174,
-        "heading_count": 10,
+        "body_characters": 11361,
+        "heading_count": 13,
         "headings": [
           "After listening: build the contract",
           "Start from the consumer",
@@ -32587,7 +32587,10 @@
           "Structured output vs tool call",
           "Runnable example",
           "Test cases",
-          "Decision card"
+          "A date can look right and still be a guess",
+          "After listening: validate a delivery date",
+          "Decision card",
+          "Update log"
         ],
         "internal_link_count": 8,
         "decision": "ready",
@@ -34681,7 +34684,7 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 26271,
+        "body_characters": 26266,
         "heading_count": 16,
         "headings": [
           "Module ·",
@@ -34701,7 +34704,7 @@
           "Follow relationships when a direct lookup falls short",
           "Test behaviour before you release"
         ],
-        "internal_link_count": 72,
+        "internal_link_count": 73,
         "decision": "ready",
         "reason": "Markdown has the minimum title, description, permalink, heading, and substantive-content signals.",
         "indexable": true,
