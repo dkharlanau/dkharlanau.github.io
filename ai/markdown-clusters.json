@@ -43795,8 +43795,8 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 23945,
-        "heading_count": 14,
+        "body_characters": 27780,
+        "heading_count": 16,
         "headings": [
           "1. The business requirement",
           "2. Five ways to solve it",
@@ -43808,8 +43808,10 @@
           "7. Pilot size",
           "8. Risk register and testing",
           "9. Hands-on work: simulate the hard part before provisioning BTP",
+          "Do not change what the operator counted",
           "10. The AI question",
           "What should be in the design pack?",
+          "Update log",
           "Sources",
           "Continue learning"
         ],

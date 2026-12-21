@@ -9,7 +9,7 @@ status: reviewed
 verified: true
 robots: index,follow
 sitemap: true
-last_modified_at: 2026-12-12
+last_modified_at: 2026-12-21
 last_reviewed: 2026-12-11
 review_method: "Agent source and editorial review of SAP Mobile Services, MDK, CAP, RAP, Material Document API and EWM documentation. Architecture and pilot sizes are illustrative; no SAP or physical-device test claimed."
 search_intent: "SAP S/4HANA offline warehouse barcode scanning goods receipt app architecture and implementation"
@@ -254,6 +254,41 @@ Observed local result on 11 December 2026: all eight unittest cases passed in Py
 
 For the next practical stage, use a permitted SAP test system to inspect the Material Document service metadata, perform a read-only request, verify authorization and test a single approved synthetic receipt with a reversal plan. Only then create the CAP service, add the MDK client, configure Mobile Services, and test on a device in airplane mode. Access to BTP, Mobile Services, a supported client and the relevant SAP environment is a prerequisite, not assumed.
 
+### Do not change what the operator counted
+
+**Principle: keep the physical count separate from the rule that converts it.** If a queued receipt says “two cartons,” the system needs to know what those cartons contained when they were scanned. A successful sync cannot answer that question.
+
+Imagine a delivery of replacement filters. The scanner is offline, and its last download says one carton contains twelve filters. The operator records two sealed cartons. By the time the device reconnects, the current product record says one carton contains ten. If the service converts the count using the new rule, it proposes twenty filters. If it simply trusts the old rule, it proposes twenty-four. Neither number has been confirmed by the operator.
+
+The tempting fix is to always use the latest master data. That makes sense for the next scan, but not for a claim about what was already received. The opposite fix, always using the offline snapshot, will be wrong if the scanner was already out of date. I would preserve the original count, unit and conversion used, then ask receiving to check a reliable package label or count the pieces when the two rules disagree. If old and new pack sizes have distinct, reliable package identifiers, that evidence may resolve the mismatch without a manual count. Changing an unrelated product description should not put the receipt on hold.
+
+[SAP documents the distinction between entry and stockkeeping units in Inventory Management](https://help.sap.com/docs/SAP_S4HANA_ON-PREMISE/91b21005dded4984bcccf4a69ae1300c/f962bd534f22b44ce10000000a174cb4.html). The hold in this exercise is a proposed application rule, not a claim about what a particular SAP posting interface does. If receiving confirms twenty-four pieces, the corrected proposal still has to pass the target system's purchase order, unit and authorization checks. Verify what was actually posted against the material document; do not assume that the proposed quantity is the posted quantity.
+
+**After listening: run the pre-posting check.** Save the Python below as `receipt_units.py` and run `python3 receipt_units.py`. In this exercise the item, packaging identity and base unit have already been matched. The receiving service supplies the conversion for that exact package from the current approved reference. The code returns an expected piece count for the next check, or no count if the evidence is insufficient. It makes no posting.
+
+```python
+def expected_pieces(cartons, captured_factor, current_factor):
+    values = (cartons, captured_factor, current_factor)
+    if any(type(value) is not int or value <= 0 for value in values):
+        return "review", None
+    if captured_factor != current_factor:
+        return "review", None
+    return "check_po_and_permissions", cartons * captured_factor
+
+
+assert expected_pieces(2, 12, 12) == ("check_po_and_permissions", 24)
+assert expected_pieces(2, 10, 10) == ("check_po_and_permissions", 20)
+assert expected_pieces(2, 12, 10) == ("review", None)
+assert expected_pieces(2, 10, 12) == ("review", None)
+assert expected_pieces(2, 12, None) == ("review", None)
+assert expected_pieces(2, None, 12) == ("review", None)
+assert expected_pieces(0, 12, 12) == ("review", None)
+assert expected_pieces(True, 12, 12) == ("review", None)
+print("Eight receipt checks passed.")
+```
+
+Now try the interview follow-up: “Both counts fit on the purchase order. Why not post twenty and ask later?” A remaining quantity only tells you what the order can accept. It cannot tell you what came off the truck. Point to the piece of evidence that would settle the count, then say who can release the hold.
+
 ## 10. The AI question
 
 AI is optional. A deterministic barcode decoder, quantity validation and an explicit state machine solve the critical workflow. An AI assistant may explain an error in plain language or group repeated exceptions, using sanitized logs, read-only access and reviewed documentation. Evaluate whether it reduces investigation time without inventing fixes. It must not resolve uncertain posting outcomes, override business rules or perform a stock movement by itself.
@@ -263,6 +298,10 @@ AI is optional. A deterministic barcode decoder, quantity validation and an expl
 A context diagram, sequence diagrams for success and failure, ADR, interface contract and field mapping, authorization matrix, data retention rules, error/retry catalogue, deployment and rollback plan, test evidence, effort assumptions, operating model and reconciliation runbook. Keep architecture ownership visible: the functional lead validates process semantics, integration and mobile engineers validate the contracts, security owns identity approval, and operations owns recovery after go-live.
 
 A useful architecture review question: if the business accepts a 15-minute delay but cannot accept duplicate stock, how does that change the design? If the answer is still simply “use CAP and BTP,” the decision is not ready.
+
+## Update log
+
+- **21 December 2026:** Added an offline carton conversion exercise with a changed pack size and missing reference cases. The Python checks use local fixtures; no SAP system was run.
 
 ## Sources
 
