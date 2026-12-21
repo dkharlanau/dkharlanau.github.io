@@ -12,7 +12,7 @@ last_reviewed: 2026-12-19
 evidence_review_mode: selective_or_heuristic
 review_method: "Editorial and source review, eight offline proof/approval checks and rerun of both existing labs. No live SAP, carrier or model test."
 search_intent: "execution context and procedural graphs for SAP diagnostic agents"
-last_modified_at: 2026-12-19
+last_modified_at: 2026-12-21
 hide_global_cta: true
 tags: [ai, video-learning, architecture, sap, evaluation]
 career_impact: mapped
@@ -177,6 +177,56 @@ print(f"{len(cases)} decision checks passed")
 
 Start with “handover only” and “receipts and approval.” Both find the same parcels. Only the latter is eligible for closure. Now put a receipt on P2 while P3 still has only a handover. An accurate event for the previous label is not enough to verify receipt for the one in the manifest.
 
+## Stop when a replacement path cannot name one label
+
+**Principle:** If a graph cannot give you one current label, return the reason instead of choosing the last label you saw.
+
+Imagine a support analyst following parcel labels after a reprint. The dispatch record shows P2. One replacement record says P2 became P3. Another says P3 became P2. The analyst can read both records, but going back to P2 does not find a new answer. It brings the search back to its starting point. The problem is not a missing receipt. The replacement history itself needs checking.
+
+In this example, a replacement points from an old label to its successor. The business rule allows one current label per parcel. That leaves three outcomes worth separating. A chain can reach a label with no successor in the available snapshot. A chain can come back to a label already followed, which is a cycle. Or one label can point to two different successors, which is an unresolved fork. The first outcome gives you a candidate to check for proof. The other two call for someone to reconcile the label history. If a shipment really can split, model that as a different relationship. It would be wrong to “repair” a valid split by keeping just one branch.
+
+Put this rule in the lookup that runs around the LLM, not in a prompt asking the model to pick the most likely label. The lookup returns a candidate or a reason it could not resolve one, along with the path. The LLM can explain that result in plain English. The workflow uses the reason to keep the case open. It still checks source coverage and receipt evidence separately, because the absence of another link in a snapshot does not prove no replacement happened.
+
+If a maintained table already gives you the active label, query it directly. A walk is useful when valid replacement chains can have different lengths. The [SQLite graph-query examples](https://www.sqlite.org/lang_with.html#queries_against_a_graph) show how a recursive query can avoid revisiting the same node with `UNION` rather than `UNION ALL`. That works when the recursive rows identify the node alone. If each row also carries a changing hop count or path, those rows are no longer duplicates. Decide how to track visited labels and set a separate limit for the work before you expose the lookup as a tool.
+
+### After listening: test the loop and the fork
+
+The Python example below checks one set of replacement links already selected for the same parcel. The list attached to a label can contain the same next label twice because an imported event was repeated. That is not a fork. Two *different* next labels are. Save the code as `label_lineage.py` and run `python3 label_lineage.py`. It prints `Six label lineage checks passed` without calling a model or a carrier service.
+
+~~~python
+def resolve(start, replacements, max_hops=3):
+    path = [start]
+    seen = {start}
+    while True:
+        options = set(replacements.get(path[-1], ()))
+        if not options:
+            return "candidate", tuple(path)
+        if len(options) > 1:
+            return "fork", tuple(path)
+        next_label = options.pop()
+        if next_label in seen:
+            return "cycle", tuple(path + [next_label])
+        if len(path) - 1 >= max_hops:
+            return "limit", tuple(path)
+        path.append(next_label)
+        seen.add(next_label)
+
+
+assert resolve("P2", {}) == ("candidate", ("P2",))
+assert resolve("P2", {"P2": ["P3", "P3"]}) == ("candidate", ("P2", "P3"))
+assert resolve("P2", {"P2": ["P3"], "P3": ["P2"]}) == ("cycle", ("P2", "P3", "P2"))
+assert resolve("P2", {"P2": ["P3", "P4"]}) == ("fork", ("P2",))
+chain = {"P2": ["P3"], "P3": ["P4"]}
+assert resolve("P2", chain, max_hops=1) == ("limit", ("P2", "P3"))
+assert resolve("P2", chain, max_hops=2) == ("candidate", ("P2", "P3", "P4"))
+print("Six label lineage checks passed")
+~~~
+
+Change the cycle result to `candidate` and rerun the exercise. It fails even though the lookup stops. Then replace the set of next labels with a list and remove the first item using `pop(0)`. The repeated P3 is now mistaken for a fork. For a real tool, check source coverage before treating a terminal label as current, and choose a hop limit appropriate to the data. Reaching the limit means the search is incomplete, not that the parcel has arrived.
+
+**Say it back:** If P2 points to P3 twice, which label do you check next? If P2 points to both P3 and P4, what will you tell the analyst, and what will you refuse to conclude?
+
+
 <span id="one-sap-diagnostic-seen-through-three-lenses"></span>
 <span id="try-it-can-the-agent-distinguish-missing-evidence-from-disagreement"></span>
 
@@ -191,6 +241,7 @@ The [AI Engineer talk on graph engineering](https://ai.engineer/talks/g_NgCLTibi
 ## Update log
 
 <ul class="ai-lesson-log" role="list" aria-labelledby="update-log">
+  <li><time datetime="2026-12-21">2026-12-21</time><span>Added a replacement-label exercise for repeated records, cycles, forks and a search limit.</span></li>
   <li><time datetime="2026-12-19">2026-12-19</time><span>Added a three-part diagram and an eight-case exercise separating carrier handover, receipt evidence and case closure.</span></li>
   <li><time datetime="2026-12-18">2026-12-18</time><span>Expanded the spoken lesson with parcel reissue, an independent dispatch list and a concrete distinction between three graphs and one execution trace.</span></li>
   <li><time datetime="2026-12-18">2026-12-18</time><span>Connected the three graphs to a first implementation with a database and a decision table. Added an English speaking exercise with a new decision to explain and a self-check.</span></li>
