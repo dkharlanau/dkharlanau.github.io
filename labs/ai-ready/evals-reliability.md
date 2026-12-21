@@ -11,7 +11,7 @@ evidence_review_mode: selective_or_heuristic
 primary_topic: ai-architecture
 robots: index,follow
 sitemap: true
-last_modified_at: 2026-12-12
+last_modified_at: 2026-12-21
 search_intent: "How to evaluate AI systems with regression tests and reliable metrics"
 career_impact: mapped
 career_skills: [ai-evaluation, ai-readiness]
@@ -122,6 +122,43 @@ In this synthetic example, suppose 100 tasks are offered, 60 are completed, 35 a
 
 The same principle applies when comparing two runs. Keep the evaluation population, success criteria, observation window, and review effort comparable. If the same number of outputs becomes usable but human correction time doubles, the operating result changed even if a headline pass rate did not.
 
+### An unreviewed answer is not a pass
+
+**Principle: keep review coverage separate from answer quality.** If a team only checks the answers its AI flags as doubtful, the review results tell us about those answers. They do not tell us how well the answers that went straight through performed.
+
+Imagine a parts desk that uses an assistant to draft pickup instructions. It sends twenty drafts to a reviewer and lets eighty bypass that check. The reviewer finds two material errors. In one of them, the customer is told to bring a reference from the wrong order. That's two errors in the twenty checked drafts. It is also at least two errors among the hundred drafts, but we do not know how many of the eighty unchecked drafts contain an error.
+
+This matters when someone proposes making the review rule less strict. Tomorrow's dashboard might show fewer errors simply because fewer drafts reached a reviewer. That does not mean the answers improved. Even the percentage wrong among reviewed drafts can change when the kinds of drafts sent to review change.
+
+I would keep the normal checks for risky cases and use a separate review sample to learn about the bypassed group. Before opening any of the drafts, draw from the full list of bypassed cases for the period. Ask a reviewer to apply the same error rule and use only evidence available when the draft was produced. Record which cases could not be judged instead of replacing them with easier ones. If the team lacks review capacity, report that limit rather than assuming there were no errors. [NIST's statistical sampling primer](https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.1500-28pt2C.pdf) explains why the way cases are selected matters for conclusions about the wider group.
+
+**After listening: put bounds on what you know.** This exercise assumes a fixed batch and settled labels for the cases counted as correct or wrong. Save the code as `review_coverage.py` and run `python3 review_coverage.py`. The lowest possible error count treats all unknown answers as correct; the highest treats them all as wrong. These are logical bounds on this batch, not a confidence interval or an estimate for tomorrow's traffic.
+
+~~~python
+def error_count_bounds(total, correct, wrong):
+    if any(type(n) is not int or n < 0 for n in (total, correct, wrong)):
+        raise ValueError("Counts must be nonnegative integers")
+    if correct + wrong > total:
+        raise ValueError("More outcomes than cases")
+    unknown = total - correct - wrong
+    return wrong, wrong + unknown
+
+
+assert error_count_bounds(100, 18, 2) == (2, 82)
+assert error_count_bounds(100, 27, 3) == (3, 73)
+assert error_count_bounds(100, 96, 4) == (4, 4)
+assert error_count_bounds(100, 0, 0) == (0, 100)
+try:
+    error_count_bounds(100, 99, 2)
+except ValueError:
+    pass
+else:
+    raise AssertionError("Invalid totals were accepted")
+print("Five review coverage checks passed.")
+~~~
+
+Suppose you review ten more drafts from the bypassed group and find one error. Both reviewed sets show one in ten wrong, yet your new bounds are three to seventy-three errors in the original hundred. You know more, but you still cannot claim ten percent for the whole batch from these counts alone. Next time someone reports a better score, ask: **Did the answers change, or did the review queue change?**
+
 ## Keep a separate evaluation set
 
 Repeatedly tuning against the same examples can improve the score without improving performance on new work. Keep development cases for iteration and a separate, appropriately sampled holdout for release decisions; protect both from unnecessary exposure. Document how cases were selected and whether reviewers saw the system being tested.
@@ -173,6 +210,10 @@ define expected behavior
 ```
 
 That loop keeps improvement tied to evidence. It also makes architecture discussions more concrete: instead of arguing that one prompt, model, or agent pattern “feels better”, we can point to the behaviors that changed and the cases that still fail.
+
+## Update log
+
+- **21 December 2026:** Added a review-coverage exercise that keeps unchecked answers out of both the pass and fail counts. Checked against local Python fixtures; no model or traffic data used.
 
 ## Further reading
 
