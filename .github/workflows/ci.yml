@@ -59,6 +59,9 @@ jobs:
           python3 scripts/generate_enterprise_context_visuals.py --check
           python3 scripts/generate_enterprise_context_process_contracts.py --check
 
+      - name: Check committed knowledge metadata
+        run: python3 scripts/knowledge_publication_loop.py --check
+
       - name: Materialize deterministic repository state for validation
         run: python3 scripts/sync_repository_state.py
 

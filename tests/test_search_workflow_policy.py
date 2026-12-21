@@ -82,3 +82,16 @@ def test_google_search_workflow_monitors_fixed_article_set():
     workflow = (root / ".github/workflows/google-search.yml").read_text(encoding="utf-8")
     assert "--monitor-urls-file config/google-search-monitor-urls.json" in workflow
     assert 'echo "max=120"' in workflow
+
+
+def test_ci_checks_committed_knowledge_metadata_before_materializing():
+    text = (ROOT / ".github/workflows/ci.yml").read_text(encoding="utf-8")
+    check = text.index("- name: Check committed knowledge metadata")
+    materialize = text.index("- name: Materialize deterministic repository state for validation")
+    assert check < materialize
+    assert "python3 scripts/knowledge_publication_loop.py --check" in text[check:materialize]
+
+
+def test_ai_search_trust_runs_when_ci_metadata_gate_changes():
+    text = (ROOT / ".github/workflows/ai-search-trust.yml").read_text(encoding="utf-8")
+    assert "- '.github/workflows/ci.yml'" in text
