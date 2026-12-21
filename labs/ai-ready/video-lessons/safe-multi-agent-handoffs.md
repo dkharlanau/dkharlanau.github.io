@@ -12,7 +12,7 @@ last_reviewed: 2026-12-12
 evidence_review_mode: selective_or_heuristic
 review_method: "Agent page-level editorial review: Review unknown write outcomes, reconciliation, typed handoff and shared fanout budget; not a consistency guarantee. Original recordings were not independently rechecked; no live SAP or vendor experiment claimed."
 search_intent: "safe multi agent handoffs idempotency and SAP replication recovery"
-last_modified_at: 2026-12-17
+last_modified_at: 2026-12-21
 hide_global_cta: true
 tags: [ai, agents, distributed-systems, consistency, idempotency, sap, video-learning]
 career_impact: mapped
@@ -123,6 +123,55 @@ Suppose Sam changes the address on booking 42 while the first send is still unco
 
 Not as a retry. The key identifies one action with one set of inputs. If you change the address, you cannot rely on a guarantee for repeating the same action. The app should keep the first outcome open and have the authorized owner decide whether to start a new send with a new reference. In a real implementation, save the message version and an internal recipient reference with the request so the worker can detect that the inputs have changed. Avoid putting raw addresses or message text in a general-purpose application log. That comparison is a release check for the production design, not behavior implemented by this mock.
 
+### Run the changed-address check
+{: #retry-the-same-action }
+
+**A retry repeats the same action. It does not edit it.** If the worker reads the latest booking before every attempt, changing Sam's address halfway through can change where the confirmation goes. The identifier has not changed, but the action has. Keep the agreed recipient and message version with the original request. Let the service that records the action compare those values, rather than asking the language model whether the two requests sound similar.
+
+Run the example with Python 3. A string such as `recipient-v1` represents an internal reference to an immutable recipient version; it is not an email address. The first action records one simulated send. A matching retry returns the original receipt. A changed recipient or message version is rejected under that same reference without replacing the original record.
+
+~~~python
+records = {}
+sends = []
+
+
+def submit(key, recipient_version, message_version):
+    action = (recipient_version, message_version)
+    if key in records:
+        original, receipt = records[key]
+        if action != original:
+            return "conflict", None
+        return "replayed", receipt
+
+    receipt = f"receipt-{len(sends) + 1}"
+    sends.append(action)
+    records[key] = (action, receipt)
+    return "sent", receipt
+
+
+assert submit("booking-42-send", "recipient-v1", "confirmation-v1") == (
+    "sent", "receipt-1"
+)
+assert submit("booking-42-send", "recipient-v1", "confirmation-v1") == (
+    "replayed", "receipt-1"
+)
+assert submit("booking-42-send", "recipient-v2", "confirmation-v1") == (
+    "conflict", None
+)
+assert submit("booking-42-send", "recipient-v1", "confirmation-v2") == (
+    "conflict", None
+)
+assert submit("booking-42-send", "recipient-v1", "confirmation-v1") == (
+    "replayed", "receipt-1"
+)
+assert sends == [("recipient-v1", "confirmation-v1")]
+print("One simulated send, one receipt, two rejected changes.")
+~~~
+
+Try removing the comparison of the message version. The changed-message test should fail. Then return the old receipt for every repeat, regardless of its inputs. The changed-recipient test should fail: even if no second email goes out, a receipt for the wrong action is misleading.
+
+This is an in-memory service model, not proof of safe delivery. In a real service, scope the key to the caller and operation and keep the record through restarts. Check the provider's deduplication and lookup contract, including how long it remembers a key. If the provider might have acted but you cannot check, keep the outcome unknown; a different key does not make a new send safe. See the [Amazon Builders' Library on request identity and retries](https://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/).
+
 **Further reading.** The four handover habits adapt Girish Konda’s SAFE proposal from his AI Engineer talk, [Your Sub-Agents Are a Distributed System. Treat Them Like One](https://ainotes.us/summary/your-sub-agents-are-a-distributed-system-treat-them-like-one-girish-konda). It is a design heuristic, not a delivery guarantee. These examples are for practice. The original recording was not independently rechecked.
 
 **Related:** [Agent Architecture](/labs/ai-ready/agent-architecture/) · [Standard Agents](/labs/ai-ready/standard-agents/) · [ERP Agent Gateway](/labs/business-ai/erp-agent-gateway/).
@@ -130,6 +179,7 @@ Not as a retry. The key identifies one action with one set of inputs. If you cha
 ## Update log
 
 <ul class="ai-lesson-log" role="list" aria-labelledby="update-log">
+  <li><time datetime="2026-12-21">2026-12-21</time><span>Added a local Python exercise that rejects changed recipients and message versions under an old request key.</span></li>
   <li><time datetime="2026-12-18">2026-12-18</time><span>Started with what the learner will build, followed one confirmation through the app and worker, and showed the exact replay results.</span></li>
   <li><time datetime="2026-12-18">2026-12-18</time><span>Expanded the read-aloud lesson to follow a timed-out action through service status, safe retry, ownership, handoff and verification.</span></li>
   <li><time datetime="2026-12-18">2026-12-18</time><span>Added an English speaking exercise with a new decision to explain and a self-check.</span></li>
