@@ -198,7 +198,7 @@ Now change the customs form from two to three minutes. The customs form still me
 
 **Principle:** If an urgent task cannot wait for a running job to finish, queue priority is not enough. Check whether you need capacity it can actually use.
 
-Suppose an internal support assistant shares two workers with a team classifying product descriptions. At nine o’clock, two long classification jobs take both workers. A minute later, an engineer asks for a summary of a failed interface. The request goes to the front of the queue. It still has to wait: the workers cannot interrupt their current jobs. By the time a worker is free, the engineer’s decision window has passed.
+The problem is that a shared queue cannot interrupt work that has already started. Suppose an internal support assistant shares two workers with a team classifying product descriptions. At nine o’clock, two long classification jobs take both workers. A minute later, an engineer asks for a summary of a failed interface. The request goes to the front of the queue. It still has to wait: the workers cannot interrupt their current jobs. By the time a worker is free, the engineer’s decision window has passed.
 
 Now keep one worker free for incident work. The summary can start when the engineer asks for it, but one classification job has to wait. On a quiet morning, that trade-off is easy to miss. If there is no incident, the reserved worker remains empty and the batch takes longer for no immediate benefit.
 
