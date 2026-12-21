@@ -7,10 +7,10 @@ status: reviewed
 verified: true
 robots: index,follow
 sitemap: true
-last_reviewed: 2026-12-18
-last_modified_at: 2026-12-18
+last_reviewed: 2026-12-21
+last_modified_at: 2026-12-21
 evidence_review_mode: selective_or_heuristic
-review_method: "Editorial and source review of UNO R3 pins, the breadboard connections and the 5 V LED path. No physical board validation or measured current claimed."
+review_method: "Editorial and source review of UNO R3 pins, the breadboard connections the 5 V LED path, and paper checks on voltage drop under load. No physical board validation or measured current claimed."
 search_intent: "how to build and understand a current-limited external Arduino LED circuit"
 hide_global_cta: true
 tags: [electronics, embedded-systems, industrial-design, product-engineering]
@@ -107,6 +107,31 @@ Expect half a second on and half a second off: one full blink cycle per second. 
 
 If the LED stays dark, check the board and upload first. Then unplug USB before changing any wires. Trace D8 to the resistor, the resistor to the anode, and the cathode to ground. A lead one row off can break the loop even if the sketch uploaded correctly. If you have a multimeter, you can measure the voltage **across the resistor** in DC voltage mode with the output steadily on, then estimate current from voltage divided by resistance. Don't put the meter across the pin and ground in current mode.
 
+## Find where the voltage goes
+
+**Principle: check the voltage at the part while it is doing the job.** A reading at the source tells you what is available there. It does not tell you what reaches the part at the other end of a wire.
+
+Imagine the indicator at your inspection station works on the short bench leads, then becomes dim after you move it to the front of the box. The program still asks for the same light. What changed? The longer path includes another connector. A poor connection can act like an extra resistor. As current flows, some of the available voltage is lost across it. When very little current flows, even a poor connection can look fine on a voltage check.
+
+I would separate two questions. Does the source voltage fall when the indicator turns on? Or does the source stay steady while the voltage at the indicator falls? To answer the second question, compare the voltage across the supply terminals with the voltage across the complete indicator circuit, including its resistor. If there is a difference, check each path separately. The positive lead takes current to the indicator. The return lead brings it back. Both can lose voltage. Ground on a drawing is a reference point, not a promise that every connection to it is perfect.
+
+This test gives you somewhere to look, not a verdict about one connector. If most of the drop is along the positive path, work along that path before changing the code. If the voltage is low at the source as well, check the source and its load rather than blaming the cable alone. And if the indicator sees the right voltage but is still dark, return to the LED's direction and the complete current path.
+
+**Remember: source, load, then the path between them.**
+
+### After listening: read four voltages on paper
+
+No powered circuit or meter is required. The numbers below are prepared examples for a separate low-voltage indicator, not measured Arduino pin voltages. Imagine a multimeter in DC voltage mode, with the circuit in a steady on state. [Fluke's voltage-drop guide](https://media.fluke.com/d2ea9167-56d8-4bc4-b4cb-b1060066c4e0_original%20file.pdf#page=4) shows the same method of measuring across each path. Its automotive limits do not apply to this exercise.
+
+1. At the source, red probe on source positive and black on source negative: **5.02 V**. At the indicator, red on its input and black on its return: **4.58 V**. How much is lost between them?
+2. On the positive path, red on source positive and black on indicator input: **0.41 V**. On the return path, red on indicator return and black on source negative: **0.03 V**. Which path would you inspect first? Do the two readings explain the difference?
+3. Now change the readings: source **4.60 V**, indicator **4.58 V**, and **0.01 V** on each lead. The source was **5.02 V** with the indicator off. Would you still start with the positive lead?
+
+<details>
+<summary>Check your reasoning</summary>
+<p>The first set shows a loss of 0.44 V between source and indicator. The two path readings add up to that difference. The positive path accounts for most of it, so start there, but don't name a specific failed part without checking it. In the second set, the two leads account for just 0.02 V and the source itself falls by 0.42 V when the indicator turns on. Investigate the supply and load first. The figures alone don't tell you whether the source is faulty or the load is drawing more than expected.</p>
+</details>
+
 ## What this proves
 
 A blinking LED shows that the sketch, the pin and the light can work together. It tells you nothing yet about whether there is a part at the inspection station. Next time an indicator goes dark, ask which link you've actually checked. That question is just as useful when a green status in an integration monitor hasn't reached the business process.
@@ -118,5 +143,7 @@ A blinking LED shows that the sketch, the pin and the light can work together. I
 This is a bench exercise for a low-voltage USB-powered board. The figures above are expected values, not reported hardware measurements. For the next topic, return to [what a sensor can measure](/labs/from-electronics-to-product/#lesson-02).
 
 ## Update log
+
+- **2026-12-21:** Added a voltage-drop diagnosis with a paper exercise comparing a cable loss with a source that drops under load.
 
 - **2026-12-18:** Added a pin tour, a breadboard diagram and a power-off connection check before the first build.

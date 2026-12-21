@@ -13,15 +13,15 @@
   "publication": {
     "status": "reviewed",
     "verified": true,
-    "last_reviewed": "2026-12-18",
-    "last_modified_at": "2026-12-18",
-    "evidence_review_mode": "Editorial and source review of UNO R3 pins, the breadboard connections and the 5 V LED path. No physical board validation or measured current claimed.",
+    "last_reviewed": "2026-12-21",
+    "last_modified_at": "2026-12-21",
+    "evidence_review_mode": "Editorial and source review of UNO R3 pins, the breadboard connections the 5 V LED path, and paper checks on voltage drop under load. No physical board validation or measured current claimed.",
     "publication_wave": null,
     "date_published": null,
-    "content_updated_at": "2026-12-18",
-    "last_reviewed_at": "2026-12-18",
+    "content_updated_at": "2026-12-21",
+    "last_reviewed_at": "2026-12-21",
     "schema_updated_at": null,
-    "significant_lastmod": "2026-12-18"
+    "significant_lastmod": "2026-12-21"
   },
   "search": {
     "intent": "how to build and understand a current-limited external Arduino LED circuit",
