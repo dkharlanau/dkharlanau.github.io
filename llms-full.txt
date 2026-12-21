@@ -3063,6 +3063,30 @@ Home
 
     The detailed comparison is in Rule-Based Automation vs AI.
 
+    What should a technology leader fund?
+    Compare the strongest practical alternative with the proposed AI workflow over the same period. Include the investment needed to change the process, the recurring cost to run it and the human work that remains. Agree on an accepted outcome before calculating cost per case. A fast answer that cannot be used without a second investigation has not completed the same work.
+    The State of FinOps 2026, a survey of 1,192 FinOps practitioners, identifies AI cost management as a forward-looking priority. The Wharton–Accenture Agentic Cost Framework evaluates agent costs at task level and emphasises that workload, volume and oversight affect the result. Neither source supplies the price or benefit of a particular SAP implementation. Use local assumptions and test them.
+
+    A three-year comparison using invented numbers
+    A team expects to complete 12,000 comparable reviews a year. Each option must meet the same quality and access requirements. The numbers below are invented for planning. They are not a client result, a vendor quote or evidence that the options will achieve the same quality.
+
+      OptionOne-time changeAnnual costThree-year cost
+
+        Manual review€0€120,000 for human time€360,000
+        Rules and a worklist€24,000€60,000 human time + €8,000 platform and support + €4,000 maintenance€240,000
+        AI-assisted review€45,000€30,000 human time + €12,000 usage + €12,000 platform and support + €6,000 maintenance€225,000
+
+
+    Human time is valued at €60 an hour. The manual option takes ten minutes per review, the rules option five and the assisted option two and a half. The AI usage assumption is €1 per review. Volumes, rates and annual costs stay constant, with no discounting. On these assumptions, AI is €15,000 cheaper than the rules option over three years. At 36,000 accepted reviews, that is about €0.42 per review.
+    That difference is sensitive to review effort. If assisted review takes three minutes and 45 seconds per case instead, its three-year cost rises to €270,000. The rules option then costs €30,000 less. This comparison values hours at a labour rate. It does not establish a cash saving. A budget owner should identify whether capacity can reduce paid overtime or external spend, or whether it will be used for other work. Count each benefit once.
+    Before funding either change, estimate transition effort, test and security costs, recovery, retained licences and exit costs. Add them to the relevant option when they are material. The table assumes equivalent accepted volume and quality. If the AI route misses material exceptions, exclude it until the agreed acceptance threshold is met, even if it is cheaper.
+
+    Test the review, not only the recommendation
+    Human approval is meaningful when the reviewer can see the evidence, has authority to challenge the answer and has enough time to do so. Measure decisions made without assistance and decisions made with assistance on comparable cases. Track missed material errors, false escalations, time spent finding evidence, corrections and cases sent to a person because the system could not decide. Keep an independent answer key where possible.
+    A systematic review of 106 experimental studies found that human–AI combinations did not consistently outperform the better of a person or AI working alone. Its studies cover different tasks and populations, so the finding is a reason to test the intended workflow rather than a forecast for an SAP team. In software development, DORA describes review and verification as work that can offset some drafting gains. Measure that work as part of the end-to-end process.
+    When a team assigns more work to agents, review who can still diagnose an unusual case, maintain the rules and recover the process. A manager can compare an unfamiliar case with and without AI assistance over time. That does not prove a general loss of skill, but it can expose a local dependency before the original knowledge is hard to recover. The agent economics lesson develops the distinction between cost per accepted result and an investment decision.
+    Additional investment and human–AI sources checked on 21 December 2026. The numerical scenario is illustrative.
+
     3. Test evidence and operating readiness
     An AI assistant cannot repair missing ownership or turn stale runbooks into reliable operating truth. Before a pilot, sample the knowledge sources that would support the answer. Check scope, owner, review date, system and process context, exception coverage, source authority, and whether draft material is clearly separated from approved instructions. Use the AI-ready documentation checklist to create the minimum evidence layer.
 
@@ -3103,7 +3127,7 @@ Home
       DomainBusiness operations
       Typedecision framework
       Reviewed2026-07-25
-      Updated2026-11-17
+      Updated2026-12-21
 
 
 
@@ -4429,6 +4453,34 @@ Home
     Suppose a sales portal calculates available credit and also keeps the reference used to find an order after a timeout. The project demonstrates that the configured SAP check can replace the calculation. Which part can we switch off?
     I would retire the calculation once both sales channels pass the same control tests. I would keep the lookup until support can find every order in the agreed recovery window, including those placed before cutover. Removing the table on Friday can make Monday’s retry the most expensive order of the week.
     Test that decision with the shared credit limit experiment. Then decide where the remaining lookup belongs. Give the lookup a retirement condition of its own.
+
+    Compare lifecycle cost before choosing a target
+    Estimate the cost of maintaining the current capability and the cost of moving to each feasible alternative. Use a common scope, start date and planning horizon. Include the business work required to adopt a standard process, integration and testing changes, support, licences or consumption, upgrade work and a practical exit. Count a shared platform charge only to the extent that the decision changes it. Existing spend that cannot be recovered is useful history, but it is not a future cost of either option.
+    First exclude options that cannot satisfy a material requirement. Then compare the remaining costs and record what the estimate omits. For SAP S/4HANA Cloud, SAP describes on-stack and side-by-side extensions with different runtime and lifecycle boundaries. Whether either option fits a specific release, transaction and business requirement needs verification in that landscape. A separate runtime can add a useful ownership boundary and also requires support, connectivity and change coordination.
+
+    A fictional extension portfolio decision
+    A company uses custom logic to apply a customer-specific order check. The business owner confirms that the check is required. The team has yet to establish whether standard configuration meets all conditions. The figures below are invented to illustrate a decision. They do not describe a customer or estimate SAP prices.
+
+      OptionChange costAnnual run and change costThree-year totalFive-year total
+
+        Retain current logic€20,000€55,000€185,000€295,000
+        Replace with standard€120,000€25,000€195,000€245,000
+        Rebuild separately€150,000€35,000€255,000€325,000
+
+
+    Each total is the one-time change cost plus the annual cost for the stated number of years. Values are constant, with no discounting. On these assumptions, retaining costs €10,000 less over three years. Standard costs €50,000 less over five years and recovers its additional €100,000 change cost after roughly three years and four months, assuming an immediate €30,000 annual saving. Rebuilding separately has no cost advantage in either period under these assumptions.
+    The result changes if the standard option needs extra process work or cannot meet the requirement. For example, €15,000 more in annual exception handling increases its five-year total to €320,000. The current logic would then be cheaper over that period. Retiring the check is an option only if the business owner establishes that the requirement itself can be removed or met elsewhere. It has been excluded from this fictional comparison because the requirement is still needed.
+    These totals do not price business disruption or the impact of a failed control. A team can add a separately supported estimate, or record those risks beside the totals when reliable figures are unavailable. If a rebuild offers a material capability the other options cannot provide, compare that value explicitly instead of treating all three options as equivalent.
+
+    What evidence would change the decision?
+
+      Process fit. Run the same accepted and rejected orders through standard behaviour and the existing logic. Obtain the process owner's decision on any difference.
+      Real operating cost. Measure support, regression testing and releases over a representative period. Identify which licence and infrastructure costs actually change.
+      Integration and recovery. Trace ownership, data freshness, failure handling and the effect of a lost response. Account for a separate runtime and its support.
+      Adoption and transition. Include training, parallel running, data correction, cutover and the retirement of old interfaces. Identify who pays for each.
+      Exit. Identify data exports, reusable tests, contract terms and the effort to replace the chosen option at the end of the horizon.
+
+    For an actual decision, record the evidence, owner, recommended option and the condition that would cause another review. The extension placement decision card examines the transaction and lifecycle boundary in more detail. The linked SAP development guidance was checked on 21 December 2026.
 
     Architecture and organisational implications
     An extension decision is not complete until someone owns the capability, the data consequences, the integration consequences, and the run-state support model. A technically clean rebuild on BTP can still make the operating landscape worse if it adds another runtime with no owner, weak monitoring, and unclear retirement rules.
