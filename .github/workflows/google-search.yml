@@ -122,7 +122,7 @@ jobs:
               echo "policy=search infrastructure change validation" >> "$GITHUB_OUTPUT"
               ;;
             deployment_status)
-              echo "max=20" >> "$GITHUB_OUTPUT"
+              echo "max=30" >> "$GITHUB_OUTPUT"
               echo "mode=priority" >> "$GITHUB_OUTPUT"
               echo "cooldown=24" >> "$GITHUB_OUTPUT"
               echo "policy=post-deploy priority refresh" >> "$GITHUB_OUTPUT"

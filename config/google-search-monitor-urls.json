@@ -1,5 +1,5 @@
 {
-  "description": "Priority pages for recurring Search Console inspections, focusing on architecture decisions, AI economics and business value.",
+  "description": "Priority pages for recurring Search Console inspections, followed by the existing monitoring routes.",
   "urls": [
     "https://dkharlanau.github.io/",
     "https://dkharlanau.github.io/about/",
@@ -20,6 +20,13 @@
     "https://dkharlanau.github.io/labs/solution-architecture-bytes/joule-retail-launch/",
     "https://dkharlanau.github.io/labs/enterprise-context/decisions/clean-core-extension-placement/",
     "https://dkharlanau.github.io/atlas/diagnostics/sap-idoc-status-diagnostics/",
-    "https://dkharlanau.github.io/atlas/diagnostics/sap-qrfc-trfc-diagnostics/"
+    "https://dkharlanau.github.io/atlas/diagnostics/sap-qrfc-trfc-diagnostics/",
+    "https://dkharlanau.github.io/atlas/diagnostics/sap-idoc-diagnostics/",
+    "https://dkharlanau.github.io/atlas/diagnostics/sap-business-partner-replication-diagnostics/",
+    "https://dkharlanau.github.io/atlas/diagnostics/sap-cvi-synchronization-diagnostics/",
+    "https://dkharlanau.github.io/atlas/data-quality/sap-master-data-quality/",
+    "https://dkharlanau.github.io/atlas/automation/operational-memory-for-sap-ams/",
+    "https://dkharlanau.github.io/atlas/ai-operations/ai-ready-process-documentation/",
+    "https://dkharlanau.github.io/atlas/ai-operations/authorization-aware-ai-for-sap/"
   ]
 }
