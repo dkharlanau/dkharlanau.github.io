@@ -34943,8 +34943,8 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 11036,
-        "heading_count": 8,
+        "body_characters": 13930,
+        "heading_count": 9,
         "headings": [
           "The email that might already be on its way",
           "Decide who gets to act",
@@ -34953,6 +34953,7 @@
           "After listening: try it with two mock services",
           "Speak it through",
           "Check the assumption before releasing a retry",
+          "Run the changed-address check",
           "Update log"
         ],
         "internal_link_count": 4,
