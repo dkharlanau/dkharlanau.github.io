@@ -3762,6 +3762,31 @@ After the order is accepted, fulfillment and analytics may need to react on diff
 
 More consumers increase the coordination problem, but the number of logical contracts, physical connections and failure points depends on the actual design. A simple connection-count formula does not establish total cost or reliability.
 
+## Compare the lifecycle cost, not just the connection count
+
+Start by checking that each candidate can meet the same business deadline, access rules and recovery requirements. A synchronous query, a mediated flow and an event are different interactions: price alone cannot make them interchangeable. For a suitable non-blocking update, compare the cost of delivering the business outcome across the whole path, including consumers and support.
+
+Suppose a fictional organisation needs three consuming applications to receive updates within an agreed window. For this illustration only, assume that a direct-interface design, a mediated design and a broker-based design can each meet the requirement. The figures are invented; they are not prices, benchmarks or client measurements. All amounts are in thousands of euros.
+
+| Cost assumption | Direct interfaces | Mediation | Broker-based |
+|---|---:|---:|---:|
+| Initial design, implementation and onboarding | 45 | 70 | 95 |
+| Annual platform and connectivity allocation | 3 | 15 | 23 |
+| Annual monitoring, support and recovery | 20 | 13 | 10 |
+| Annual contract changes and consumer coordination | 12 | 8 | 5 |
+| **Three-year total** | **150** | **178** | **209** |
+
+The calculation is initial cost plus three years of the annual rows. Under these assumptions, the direct approach is cheapest, even though its annual support and coordination work is higher. If direct-interface coordination costs rise by an additional €20,000 each year, its three-year total becomes €210,000; the broker illustration remains €209,000 only if its costs and the requirement remain unchanged. A new consumer may change both designs, so this sensitivity is a question to test, not a forecast.
+
+Before funding a choice:
+
+- **Check the shared costs.** Distinguish incremental platform charges from allocated costs that the organisation will pay anyway. Include integration development, consumer changes, observability, support and recovery on comparable terms.
+- **Price the scenario.** Estimate volumes, peak demand, retention, data transfer and the number and timing of consumer changes. Use actual contracts and service limits; the figures above are not vendor quotes.
+- **Test the constraints.** Validate delivery timing, availability, security, data handling, duplicate effects and recovery ownership before comparing eligible options. The table excludes outage consequences and does not prove equivalent reliability.
+- **Revisit the choice.** Record assumptions, uncertainty and the date for review. The three-year illustration excludes financing, tax and price changes; include them if they matter to the decision.
+
+[AWS guidance on component cost](https://docs.aws.amazon.com/wellarchitected/latest/framework/cost05.html) includes licensing, operational effort and data transfer in total cost of ownership. [Microsoft's discussion of interservice communication](https://learn.microsoft.com/azure/architecture/microservices/design/interservice-communication) notes that asynchronous messaging has benefits and also infrastructure costs. These vendor sources support the questions, not the illustrative amounts or a product recommendation.
+
 ## SAP components in context
 
 [SAP Event Mesh](https://help.sap.com/docs/SAP_EM/bf82e6b26456494cbdd197057c09979f/df532e8735eb4322b00bfc7e42f84e8d.html) supports asynchronous event communication. [SAP Cloud Integration](https://help.sap.com/docs/integration-suite/sap-integration-suite/ci) supports message-based integration flows across cloud and on-premise landscapes. For supported SAP BTP-to-on-premise scenarios, [Cloud Connector](https://help.sap.com/docs/connectivity/sap-btp-connectivity-cf/cloud-connector-faq) provides a controlled connectivity path; it is not itself an event broker or a substitute for the application contract.
@@ -3779,7 +3804,7 @@ Check the exact service, adapter, release, network path and entitlement before s
 
 ## Sources and review limits
 
-An AI agent reviewed this comparison against the linked SAP documentation on 12 December 2026. The order example is hypothetical; no interface, broker, latency or production topology was tested. Batch triage did not include search-query data. Product capabilities and delivery guarantees depend on the selected release, service and configuration.
+An AI agent reviewed the original architecture comparison against the linked SAP documentation on 12 December 2026. The cost illustration and linked AWS and Microsoft guidance were added and checked by an AI agent on 21 December 2026. The order example is hypothetical; no interface, broker, latency or production topology was tested. Batch triage did not include search-query data. Product capabilities and delivery guarantees depend on the selected release, service and configuration.
 
 EXPERT CONTEXT:
 This guide was prepared by Dzmitryi Kharlanau, a Lead SAP Consultant working with interface monitoring, IDoc and API diagnostics, integration ownership, and incident resolution. This guide uses a practitioner-oriented approach to isolating failures before escalation or reprocessing.
