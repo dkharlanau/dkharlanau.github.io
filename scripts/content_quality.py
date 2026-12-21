@@ -170,7 +170,7 @@ def _freshness_limit(config: dict[str, Any], page: ContentPage) -> int | None:
     return int(config.get("freshness", {}).get(key)) if key and config.get("freshness", {}).get(key) else None
 
 
-def check_source_pages(pages: list[ContentPage], parse_errors: list[dict[str, Any]], config: dict[str, Any]) -> tuple[list[Finding], dict[str, Any]]:
+def check_source_pages(pages: list[ContentPage], parse_errors: list[dict[str, Any]], config: dict[str, Any], site_dir: Path | None = None) -> tuple[list[Finding], dict[str, Any]]:
     findings: list[Finding] = []
     for error in parse_errors:
         add_finding(findings, None, "FM001_INVALID_YAML", "error", "Invalid YAML front matter.", path=error["path"], remediation="Fix the front matter before publication.")
@@ -263,6 +263,20 @@ def check_source_pages(pages: list[ContentPage], parse_errors: list[dict[str, An
             # A directory can provide real destinations without a “Browse” label.
             present["navigation"] |= any(target.startswith("/") and target not in {"/", page.permalink}
                                          for target, _ in extract_links(page))
+            # Template-driven landing pages can provide their destinations only
+            # after Jekyll renders them. Ignore menus, footers and self-links.
+            if site_dir and page.permalink and not present["navigation"]:
+                rendered_path = site_dir / page.permalink.strip("/")
+                if not rendered_path.suffix:
+                    rendered_path /= "index.html"
+                if rendered_path.is_file():
+                    current = local_path(page.permalink, BASE_URL)
+                    rendered = RenderedPage(rendered_path.read_text(encoding="utf-8"))
+                    present["navigation"] = any(
+                        in_main and (target := local_path(href, BASE_URL + page.permalink))
+                        and target != current
+                        for href, in_main in rendered.links
+                    )
         missing = [name for name in config["content_models"].get(page.content_model, {}).get("required_signals", []) if not present[name]]
         for signal in missing:
             add_finding(findings, page, f"CONTENT_{signal.upper()}", "warning", f"Missing semantic content signal: {signal}.", remediation=f"Add a useful section or paragraph covering {signal}; do not copy a template mechanically.")
@@ -513,7 +527,7 @@ def git_changed_paths(ref: str | None) -> set[str]:
 def run_audit(site_dir: Path | None = None, changed_from: str | None = None) -> dict[str, Any]:
     config = load_config()
     pages, parse_errors = discover_pages(REPO_ROOT, config.get("excluded_paths", []))
-    findings, context = check_source_pages(pages, parse_errors, config)
+    findings, context = check_source_pages(pages, parse_errors, config, site_dir)
     semantic_review = source_review_signals(pages)
     page_lookup = {page.relative_path: page for page in pages}
     for signal in semantic_review["findings"]:

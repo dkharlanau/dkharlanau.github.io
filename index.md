@@ -1,7 +1,7 @@
 ---
 layout: default
-title: "Enterprise Architecture & Applied AI | Dzmitryi Kharlanau"
-description: "Explore independent studies on enterprise architecture, AI investment and software engineering, grounded in SAP and systems analysis."
+title: "SAP Consultant & Systems Analyst | Applied AI | Dzmitryi Kharlanau"
+description: "SAP S/4HANA consulting and systems analysis across logistics, data and integration, with ABAP, Python and applied AI."
 permalink: /
 locale: en
 home_locale: true
