@@ -11,7 +11,7 @@ sitemap: true
 last_reviewed: 2026-12-12
 review_method: "Agent editorial review of the local receiver and test source; reconstructed SQLite replay fixture passed eight assertions. Full repository tests and SAP posting were not run."
 search_intent: "idempotent factory event replay with SQLite and SAP confirmation recovery"
-last_modified_at: 2026-12-06
+last_modified_at: 2026-12-21
 hide_global_cta: true
 tags: [manufacturing, idempotency, integration, sqlite]
 career_impact: mapped
@@ -115,5 +115,59 @@ Record a short answer before reading mine. Explain what the team can count now, 
 > I can assign one observation to each order. One reading crosses the handover, so I need the shift lead to check which order was running. I kept both versions of the changed record for the station owner. One expected event is still missing. I would ask for that original event again under the same key and leave the production totals open until we reconcile the evidence.
 
 For a second round, suppose the station restarts, resets its sequence and produces a new E1 for a different part. The next shift also receives a delayed copy of yesterday's E1. Design a key that accepts the new observation and still recognises the retry. Then remove the station's list of expected events. Which line in your handover would you have to change?
+
+## A fresh message is not a fresh measurement
+
+**Principle:** Judge a reading by when it was taken, not just when it arrived.
+
+At the start of a shift, a dashboard says the inspection station is clear. It said the same thing ten seconds ago. Is the station still clear? That depends on whether the sensor looked again. A new observation can show the same value. An old observation can arrive in a new message when a gateway reconnects. The two look identical on a dashboard that shows only the word “clear”.
+
+In this exercise, the station is expected to take a fresh sample every two seconds, even if the value stays the same. The station records the sample time. The receiver records when each message arrived. At second twenty, it gets two reports marked clear. One was sampled at second nineteen. The other was sampled at second ten and waited in a buffer. Both arrivals tell us something about the message path. Only the first tells us what the station saw recently.
+
+I would show the last known reading and its age rather than turning a stale display into a false alarm. Stale does not mean occupied, and it does not mean the sensor is broken. The sensor, gateway and receiver are different places to investigate. If a recent read comes through but the device reports that its value is unreliable, that is also not a clear station. Ask the operator to verify the state when it matters, rather than letting the dashboard make a decision on their behalf.
+
+If the device sends updates only when the value changes, the two-second rule does not apply. Agree on a periodic read or an explicit signal that confirms the source has checked the value, not just that a network connection is open. For a read-only dashboard, a simple timing and quality rule is a better start than asking a model why the station has gone quiet. A model can help summarise the evidence later; it cannot establish a reading the source never supplied.
+
+### After listening: replay a delayed reading
+
+Use Python 3 and save the block as `reading_age.py`. Run `python3 reading_age.py`. The times are seconds on the same clock. The five-second limit is a classroom rule. In a real integration, agree on the expected sampling interval, delivery delay and clock tolerance. In OPC UA, read both the [source timestamp definition](https://reference.opcfoundation.org/specs/OPC-10000-4/7.11.3) and the [server timestamp definition](https://reference.opcfoundation.org/specs/OPC-10000-4/7.11.4). Do not assume an unchanged value receives a new source timestamp on every read; verify the device and adapter contract.
+
+Before running, predict which of two clear readings received at second twenty will still show as current. Then predict what happens at exactly five seconds of age, with a future timestamp and with a missing sample time.
+
+```python
+def reading_state(sampled_at, received_at, now, usable):
+    if sampled_at is None:
+        return "unknown sample time"
+    if not sampled_at <= received_at <= now:
+        return "check timestamps"
+    if not usable:
+        return "unusable"
+    if now - sampled_at > 5:
+        return "stale"
+    return "current"
+
+
+cases = [
+    (19, 20, 20, True, "current"),
+    (10, 20, 20, True, "stale"),
+    (15, 20, 20, True, "current"),
+    (19, 20, 25, True, "stale"),
+    (21, 20, 20, True, "check timestamps"),
+    (None, 20, 20, True, "unknown sample time"),
+    (19, 20, 20, False, "unusable"),
+]
+for sample, arrival, now, usable, expected in cases:
+    actual = reading_state(sample, arrival, now, usable)
+    assert actual == expected, (sample, arrival, now, actual, expected)
+    print(actual)
+```
+
+Change `now - sampled_at` to `now - received_at` and run it again. The delayed report will look current and the test should fail. Restore the original line. In this exercise, “current” means fresh under the stated rule, not safe, correct or independently calibrated. No hardware, broker, SAP system or model is used.
+
+**Remember:** A new envelope does not make an old reading new.
+
+## Update log
+
+- 21 December 2026: Added the delayed-reading exercise and checks for timing and reading quality.
 
 [Previous lab — Which order owns the last part?](/labs/industrial-ai/order-handover/) · [Course overview](/labs/industrial-ai/)
