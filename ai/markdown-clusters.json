@@ -32829,8 +32829,8 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 8610,
-        "heading_count": 12,
+        "body_characters": 12019,
+        "heading_count": 14,
         "headings": [
           "Start with cases, not with a score",
           "Measure the layer that can fail",
@@ -32838,11 +32838,13 @@
           "Retrieval should be evaluated before generation",
           "Agent evaluation includes the path",
           "Read the denominator before the percentage",
+          "An unreviewed answer is not a pass",
           "Keep a separate evaluation set",
           "Release gates should reflect risk",
           "Revalidate the original evidence after a fix",
           "Keep enough version context to explain change",
           "The practical loop",
+          "Update log",
           "Further reading"
         ],
         "internal_link_count": 6,
@@ -34660,7 +34662,7 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 25793,
+        "body_characters": 25923,
         "heading_count": 16,
         "headings": [
           "Module ·",
@@ -34680,7 +34682,7 @@
           "Test behaviour before you release",
           "More practice"
         ],
-        "internal_link_count": 65,
+        "internal_link_count": 66,
         "decision": "ready",
         "reason": "Markdown has the minimum title, description, permalink, heading, and substantive-content signals.",
         "indexable": true,
