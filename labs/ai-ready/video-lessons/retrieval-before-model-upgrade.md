@@ -12,7 +12,7 @@ last_reviewed: 2026-12-19
 evidence_review_mode: selective_or_heuristic
 review_method: "Editorial and source review plus a deterministic offline trace exercise. No SAP, retrieval engine or model benchmark was run."
 search_intent: "diagnose retrieval failures before upgrading enterprise language models"
-last_modified_at: 2026-12-19
+last_modified_at: 2026-12-21
 hide_global_cta: true
 tags: [ai, video-learning, architecture, sap, evaluation]
 career_impact: mapped
@@ -175,6 +175,40 @@ A healthy January trace should end with 60 and the renewal version. The same dat
 
 <span id="the-sap-master-data-example"></span>
 
+### Give each piece of evidence one seat
+
+**Principle:** Remove duplicate evidence before you fill the model’s input, not after.
+
+Suppose a buyer wants to know when a supplier can deliver. The quote has a dispatch date in one paragraph and a three-day transit time in another. The buyer needs both. The search service returns the dispatch paragraph twice: once from its keyword search and once from a search based on meaning. Both references lead to the same passage in the same version of the quote.
+
+Now give the application room for just two passages. If it takes the first two results, the model sees the dispatch date twice and never sees the transit time. Raising the limit might hide the problem for this quote. It costs more space and does not tell you where the missing evidence went. Removing the copy after taking the first two results is not enough either. You would still have only one useful passage.
+
+I would give each passage a stable identity: document, version and passage. After access and applicability checks, the code that prepares the model’s input keeps the highest-ranked copy of each identity. Then it fills the available places. Don’t group by document alone. The two paragraphs we need happen to come from the same quote. And if the search never found the transit paragraph at all, this change cannot recover it. That is a reason to inspect the search results, not a reason to guess a delivery date.
+
+#### After listening: compare the same results with two seats
+
+Save this as `evidence_seats.py` and run `python3 evidence_seats.py`. The list stands in for already permitted, applicable search results in rank order; it does not run search or make the business decision. Predict which evidence reaches the model input in each case.
+
+~~~python
+dispatch = ("quote-Q7", "v2", "dispatch")
+transit = ("quote-Q7", "v2", "transit")
+ranked = [dispatch, dispatch, transit]
+
+def select(candidates, limit):
+    unique = list(dict.fromkeys(candidates))
+    return unique[:limit]
+
+assert ranked[:2] == [dispatch, dispatch]
+assert select(ranked, 2) == [dispatch, transit]
+assert list(dict.fromkeys(ranked[:2])) == [dispatch]
+assert select(ranked[:2], 2) == [dispatch]
+assert select([transit, dispatch, transit], 2) == [transit, dispatch]
+assert select(ranked, 0) == []
+print("Six evidence-selection checks passed")
+~~~
+
+Try slicing the list inside `select` before removing duplicates. Then try keeping only one passage per document. Both changes lose the transit paragraph and fail the second check. In a live system, use a bounded candidate pool and count how often required passages survive into model input. If you already use Elasticsearch, [field collapsing](https://www.elastic.co/docs/reference/elasticsearch/rest-apis/collapse-search-results) is one way to return one ranked hit per indexed key. Check where it fits if you combine results from more than one search. This local test does not measure search quality, permissions or model performance.
+
 ## Take the test to a real system
 
 For a development or test environment, record the request ID, the permitted source IDs, the selected passage IDs, the version and the exact evidence fields sent to the model. Avoid copying private agreements or conversations into general logs. Use authorized test evidence for replays and access-controlled traces where full passages are genuinely necessary.
@@ -186,6 +220,7 @@ An optional [industry talk on retrieval changes](https://www.youtube.com/watch?v
 ## Update log
 
 <ul class="ai-lesson-log" role="list" aria-labelledby="update-log">
+  <li><time datetime="2026-12-21">2026-12-21</time><span>Added a retrieval exercise on removing duplicate evidence before filling the model input.</span></li>
   <li><time datetime="2026-12-19">2026-12-19</time><span>Added separate checks for search results, the exact input sent to the model, and how the model uses that evidence. Included a nine-case Python exercise.</span></li>
   <li><time datetime="2026-12-18">2026-12-18</time><span>Expanded the spoken lesson with a contract renewal, three evidence checkpoints and a controlled comparison that separates retrieval from interpretation.</span></li>
   <li><time datetime="2026-12-18">2026-12-18</time><span>Added an English speaking exercise with a new decision to explain and a self-check.</span></li>
