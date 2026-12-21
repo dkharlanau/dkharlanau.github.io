@@ -347,7 +347,9 @@ def test_priority_article_citations_match_visible_sources(source_path):
 def test_priority_article_update_dates_are_visible_and_match_jsonld():
     site = _require_site()
     urls = json.loads((REPO_ROOT / "config/google-search-monitor-urls.json").read_text())["urls"]
-    for url in urls:
+    atlas_urls = [url for url in urls if "/atlas/" in url]
+    assert atlas_urls
+    for url in atlas_urls:
         route = Path(urlparse(url).path.strip("/")) / "index.html"
         content = (site / route).read_text(encoding="utf-8")
         article = next(block for block in _jsonld_blocks(content, route) if "TechArticle" in _node_types(block))

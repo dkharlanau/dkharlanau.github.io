@@ -74,8 +74,10 @@ def test_google_search_workflow_monitors_fixed_article_set():
     root = Path(__file__).resolve().parents[1]
     config = json.loads((root / "config/google-search-monitor-urls.json").read_text(encoding="utf-8"))
     urls = config["urls"]
-    assert len(urls) == len(set(urls)) == 12
-    assert all(url.startswith("https://dkharlanau.github.io/atlas/") for url in urls)
+    assert len(urls) == len(set(urls)) == 27
+    assert all(url.startswith("https://dkharlanau.github.io/") for url in urls)
+    assert any("/labs/business-ai/" in url for url in urls)
+    assert any("/labs/solution-architecture-bytes/" in url for url in urls)
     workflow = (root / ".github/workflows/google-search.yml").read_text(encoding="utf-8")
     assert "--monitor-urls-file config/google-search-monitor-urls.json" in workflow
     assert 'echo "max=120"' in workflow

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Submit the site sitemap to Google Search Console and audit search visibility.
+"""Audit search visibility and optionally submit the sitemap to Google Search Console.
 
 This tool uses Search Console APIs, not the Google Indexing API. It can:
 - discover URLs from a sitemap index,
@@ -847,7 +847,10 @@ def run(args: argparse.Namespace) -> tuple[dict[str, Any], int]:
         return report, 3 if args.require_credentials else 0
 
     session = create_authorized_session(args.credentials)
-    report["sitemap_submission"] = submit_sitemap(session, args.site_url, args.sitemap_url)
+    if getattr(args, "submit_sitemap", False):
+        report["sitemap_submission"] = submit_sitemap(session, args.site_url, args.sitemap_url)
+    else:
+        report["sitemap_submission"] = {"status": "not_requested"}
 
     try:
         report["search_analytics"] = collect_search_analytics(session, args.site_url)
@@ -1024,6 +1027,11 @@ def parse_args() -> argparse.Namespace:
         "--sitemap-url",
         required=True,
         help="Public sitemap or sitemap index URL.",
+    )
+    parser.add_argument(
+        "--submit-sitemap",
+        action="store_true",
+        help="Explicitly submit the sitemap to Search Console before the audit.",
     )
     parser.add_argument(
         "--credentials",

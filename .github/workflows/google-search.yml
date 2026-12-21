@@ -3,6 +3,11 @@ name: Google Search Pipeline
 on:
   workflow_dispatch:
     inputs:
+      submit_sitemap:
+        description: "Submit the sitemap to Search Console"
+        type: boolean
+        required: false
+        default: false
       max_inspections:
         description: "Maximum page URLs to inspect"
         required: false
@@ -117,7 +122,7 @@ jobs:
               echo "policy=search infrastructure change validation" >> "$GITHUB_OUTPUT"
               ;;
             deployment_status)
-              echo "max=20" >> "$GITHUB_OUTPUT"
+              echo "max=30" >> "$GITHUB_OUTPUT"
               echo "mode=priority" >> "$GITHUB_OUTPUT"
               echo "cooldown=24" >> "$GITHUB_OUTPUT"
               echo "policy=post-deploy priority refresh" >> "$GITHUB_OUTPUT"
@@ -167,6 +172,7 @@ jobs:
           POLICY_MAX: ${{ steps.policy.outputs.max }}
           POLICY_MODE: ${{ steps.policy.outputs.mode }}
           POLICY_COOLDOWN: ${{ steps.policy.outputs.cooldown }}
+          SUBMIT_SITEMAP: ${{ inputs.submit_sitemap }}
         run: |
           set -euo pipefail
 
@@ -181,6 +187,10 @@ jobs:
             --require-credentials
             --output-dir reports/seo/google-search
           )
+
+          if [[ "$SUBMIT_SITEMAP" == "true" ]]; then
+            args+=(--submit-sitemap)
+          fi
 
           if [[ -f previous/google-indexing.json ]]; then
             args+=(--previous-report previous/google-indexing.json)
