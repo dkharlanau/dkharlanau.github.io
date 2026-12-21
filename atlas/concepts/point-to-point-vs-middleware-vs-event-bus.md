@@ -25,7 +25,10 @@ related:
   - /atlas/maps/event-driven-architecture-map/
 ---
 
-# Point-to-point, middleware and event bus: SAP integration choices
+<header class="note-header">
+  <h1>Point-to-point, middleware and event bus: SAP integration choices</h1>
+  <div class="atlas-pill-row">{% include atlas/status-badge.html %}</div>
+</header>
 
 A direct connection, an integration flow and an event broker solve different parts of an integration problem. They are not mutually exclusive: a consumer can receive an event from a broker, pass it through middleware for mapping, and call a target API. Decide first what the business process needs, then choose which components have a useful job.
 
@@ -98,3 +101,5 @@ Check the exact service, adapter, release, network path and entitlement before s
 ## Sources and review limits
 
 An AI agent reviewed the original architecture comparison against the linked SAP documentation on 12 December 2026. The cost illustration and linked AWS and Microsoft guidance were added and checked by an AI agent on 21 December 2026. The order example is hypothetical; no interface, broker, latency or production topology was tested. Batch triage did not include search-query data. Product capabilities and delivery guarantees depend on the selected release, service and configuration.
+
+{% include atlas/author-block.html %}
