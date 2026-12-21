@@ -41496,12 +41496,14 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 7948,
-        "heading_count": 5,
+        "body_characters": 11481,
+        "heading_count": 7,
         "headings": [
           "Read the breadboard before you wire it",
           "Why the resistor is there",
           "Build and test one output",
+          "Find where the voltage goes",
+          "After listening: read four voltages on paper",
           "What this proves",
           "Update log"
         ],
