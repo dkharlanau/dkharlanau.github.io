@@ -23,6 +23,7 @@ on:
       - 'scripts/check_lab_publication_gate.py'
       - 'scripts/audit_lab_search_intents.py'
       - '.github/workflows/ai-search-trust.yml'
+      - '.github/workflows/ci.yml'
 
 permissions:
   contents: read

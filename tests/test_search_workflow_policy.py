@@ -89,3 +89,8 @@ def test_ci_checks_committed_knowledge_metadata_before_materializing():
     materialize = text.index("- name: Materialize deterministic repository state for validation")
     assert check < materialize
     assert "python3 scripts/knowledge_publication_loop.py --check" in text[check:materialize]
+
+
+def test_ai_search_trust_runs_when_ci_metadata_gate_changes():
+    text = (ROOT / ".github/workflows/ai-search-trust.yml").read_text(encoding="utf-8")
+    assert "- '.github/workflows/ci.yml'" in text
