@@ -16,13 +16,21 @@ def page_metadata(url: str) -> dict:
     candidates = (
         [ROOT / "index.md", ROOT / "index.html"]
         if not relative
-        else [ROOT / relative / "index.md", ROOT / relative / "index.html"]
+        else [
+            ROOT / relative / "index.md",
+            ROOT / relative / "index.html",
+            ROOT / f"{relative}.md",
+            ROOT / f"{relative}.html",
+        ]
     )
     source = next((path for path in candidates if path.is_file()), None)
     assert source is not None, f"No concrete page source found for {url}"
     content = source.read_text(encoding="utf-8")
     assert content.startswith("---\n"), source
-    return yaml.safe_load(content.split("---", 2)[1])
+    metadata = yaml.safe_load(content.split("---", 2)[1])
+    if source.name not in {"index.md", "index.html"}:
+        assert metadata.get("permalink") == f"/{relative}/", source
+    return metadata
 
 
 def test_personal_lab_search_entries_are_reviewed_and_indexable():

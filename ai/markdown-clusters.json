@@ -9906,7 +9906,7 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 9541,
+        "body_characters": 9620,
         "heading_count": 11,
         "headings": [
           "Core idea",
@@ -9921,7 +9921,7 @@
           "Boundaries",
           "Related pages"
         ],
-        "internal_link_count": 14,
+        "internal_link_count": 15,
         "decision": "ready",
         "reason": "Markdown has the minimum title, description, permalink, heading, and substantive-content signals.",
         "indexable": true,
@@ -10992,7 +10992,7 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 10390,
+        "body_characters": 10568,
         "heading_count": 14,
         "headings": [
           "Core idea",
@@ -11010,7 +11010,7 @@
           "Expected decision outputs",
           "Related pages"
         ],
-        "internal_link_count": 8,
+        "internal_link_count": 9,
         "decision": "ready",
         "reason": "Markdown has the minimum title, description, permalink, heading, and substantive-content signals.",
         "indexable": true,
