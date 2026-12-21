@@ -34518,8 +34518,8 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 8186,
-        "heading_count": 8,
+        "body_characters": 9721,
+        "heading_count": 10,
         "headings": [
           "The problem: a parcel has two labels, but one delivery to prove",
           "Give each graph one job",
@@ -34527,6 +34527,8 @@
           "Speak it through",
           "Run 1: find the right parcel",
           "Run 2: hold the path fixed and change the evidence",
+          "Stop when a replacement path cannot name one label",
+          "After listening: test the loop and the fork",
           "Apply the distinction in an enterprise workflow",
           "Update log"
         ],
@@ -34677,7 +34679,7 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 26260,
+        "body_characters": 26288,
         "heading_count": 16,
         "headings": [
           "Module ·",
@@ -34697,7 +34699,7 @@
           "Follow relationships when a direct lookup falls short",
           "Test behaviour before you release"
         ],
-        "internal_link_count": 70,
+        "internal_link_count": 71,
         "decision": "ready",
         "reason": "Markdown has the minimum title, description, permalink, heading, and substantive-content signals.",
         "indexable": true,
