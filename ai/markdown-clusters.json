@@ -32372,8 +32372,8 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 28304,
-        "heading_count": 12,
+        "body_characters": 33132,
+        "heading_count": 14,
         "headings": [
           "Choose what to track",
           "After listening: build a small tracking contract",
@@ -32386,6 +32386,8 @@
           "After listening: check the handoff with OpenTelemetry",
           "When a quiet dashboard tells you nothing",
           "After listening: check the signal path",
+          "Find what the reply is waiting for",
+          "After listening: compare two timelines",
           "Update log"
         ],
         "internal_link_count": 7,
@@ -34684,7 +34686,7 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 26266,
+        "body_characters": 26401,
         "heading_count": 16,
         "headings": [
           "Module ·",
@@ -34704,7 +34706,7 @@
           "Follow relationships when a direct lookup falls short",
           "Test behaviour before you release"
         ],
-        "internal_link_count": 73,
+        "internal_link_count": 74,
         "decision": "ready",
         "reason": "Markdown has the minimum title, description, permalink, heading, and substantive-content signals.",
         "indexable": true,
