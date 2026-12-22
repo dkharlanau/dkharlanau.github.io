@@ -32759,14 +32759,16 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 14193,
-        "heading_count": 6,
+        "body_characters": 14296,
+        "heading_count": 8,
         "headings": [
           "After listening: write the evidence contract",
           "From PDF to evidence: keep the line with the number",
           "After listening: test the proposed reading",
           "Two screens can show the same observation",
           "After listening: follow the number back to its origin",
+          "Look up what can change the decision",
+          "After listening: decide whether to call the capacity service",
           "Update log"
         ],
         "internal_link_count": 5,
@@ -34692,7 +34694,7 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 26709,
+        "body_characters": 26765,
         "heading_count": 16,
         "headings": [
           "Module ·",
@@ -34712,7 +34714,7 @@
           "Follow relationships when a direct lookup falls short",
           "Test behaviour before you release"
         ],
-        "internal_link_count": 78,
+        "internal_link_count": 79,
         "decision": "ready",
         "reason": "Markdown has the minimum title, description, permalink, heading, and substantive-content signals.",
         "indexable": true,
