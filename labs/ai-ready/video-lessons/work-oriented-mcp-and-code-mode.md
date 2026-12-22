@@ -8,11 +8,11 @@ status: reviewed
 verified: true
 robots: index,follow
 sitemap: true
-last_reviewed: 2026-12-12
+last_reviewed: 2026-12-22
 evidence_review_mode: selective_or_heuristic
-review_method: "Agent page-level editorial review: Review task-oriented interfaces, sandbox isolation and deterministic composition; SAP interfaces are hypothetical. Original recordings and external product references were not independently rechecked; no live SAP or vendor experiment claimed."
+review_method: "Agent page-level editorial review: Review task-oriented interfaces, sandbox isolation and deterministic composition; SAP interfaces are hypothetical. Original recordings and external product references were not independently rechecked; no live SAP or vendor experiment claimed. The added preview section received a spoken-flow editorial review, was checked against Kubernetes documentation, and tested locally with in-memory writer and sender stand-ins."
 search_intent: "design task oriented MCP tools and code mode for enterprise agents"
-last_modified_at: 2026-12-19
+last_modified_at: 2026-12-22
 hide_global_cta: true
 tags: [ai, video-learning, architecture, sap, evaluation]
 career_impact: mapped
@@ -228,9 +228,70 @@ Related: [Tools and MCP](/labs/ai-ready/tools-mcp/) · [Agent with Approval](/la
 
 *Agent-reviewed educational interpretation; all SAP scenarios are synthetic. Speaker reports are not independent findings.*
 
+## A preview must not send anything
+
+**A preview should calculate what would happen without making it happen.** That sounds obvious until a tool calls several systems and only one of them can undo its work.
+
+A warehouse planner asks an assistant, “What would happen if we moved this pickup from Tuesday to Thursday?” The transport service can check the route and prepare a revised pickup. The warehouse system would save the new date and a carrier would receive a notification. It is tempting to run the whole operation inside a database transaction and then undo it. That can put Tuesday back in the database. It cannot take a message back from the carrier. The database and the carrier are two different places where the change can escape.
+
+The language model can turn the planner's sentence into a proposal: this pickup, this requested date. The application then reads the pickup and calculates a plan using the same rules the real operation would use. The preview returns the old date, the new date and the intended notification, but it never calls either the writer or the sender. If the actual feasibility check needs a system that has no documented read-only or dry-run operation, say what remains unverified. It is better to show a partial plan than to run a real change to make the preview look complete.
+
+A preview is also a statement about the data you read, not a reservation of that state. A dispatcher might change the pickup while the planner is reading the preview. The separate apply operation must still check permissions and the current record before it commits. For the first version of an agent, I would expose only the preview. If another workflow needs to apply changes, give it a separate operation outside this tool and test that boundary directly.
+
+### After listening: test both places a change can escape
+
+In this practice case, two Python lists represent a warehouse writer and a carrier sender. Call the preview directly with Python 3, without an LLM or an MCP server. Both lists must stay empty, even when the preview says a notification is planned. The apply stand-in then writes to both lists so you know that the test would notice either effect. It has no real credentials, network, or permission checks and is not an implementation of production apply.
+
+~~~python
+from dataclasses import dataclass
+
+
+@dataclass(frozen=True)
+class Plan:
+    pickup: str
+    before: str
+    after: str
+    carrier_notice: bool
+
+
+def preview(pickup, requested, read):
+    before = read(pickup)
+    if before is None or requested not in {"Tuesday", "Thursday"}:
+        return None
+    return Plan(pickup, before, requested, before != requested)
+
+
+def apply_locally(plan, save, send):
+    if plan is not None and plan.before != plan.after:
+        save((plan.pickup, plan.after))
+        if plan.carrier_notice:
+            send((plan.pickup, plan.after))
+
+
+read_pickup = {"P20": "Tuesday"}.get
+saved, sent = [], []
+plan = preview("P20", "Thursday", read_pickup)
+assert plan == Plan("P20", "Tuesday", "Thursday", True)
+assert preview("P20", "Tuesday", read_pickup).carrier_notice is False
+assert preview("P99", "Thursday", read_pickup) is None
+assert preview("P20", "Friday", read_pickup) is None
+assert saved == []
+assert sent == []
+
+apply_locally(plan, saved.append, sent.append)
+assert saved == [("P20", "Thursday")]
+assert sent == [("P20", "Thursday")]
+print("Eight checks passed: the plan is visible before either effect.")
+~~~
+
+Try adding `sent.append(("P20", "Thursday"))` just after the first preview. The proposed plan is still correct, but the empty-sender check fails. Replace it with `saved.append(("P20", "Thursday"))` and check that the writer test fails instead. If you later wrap the preview in MCP, use MCP Inspector to check the returned plan, but keep the writer and sender checks in automated tests. The tool's response alone cannot prove it did not send anything.
+
+[Kubernetes dry-run](https://kubernetes.io/docs/reference/using-api/api-concepts/#dry-run) is a useful API design example: it validates a request without persisting the change and refuses a dry-run request if an admission controller would cause side effects. Its exact permissions and guarantees belong to Kubernetes, not to a warehouse API. For your own tool, ask: *What can this preview calculate, and what can it touch?* The first list should be useful. The second should not include the writer or the sender.
+
 ## Update log
 
 <ul class="ai-lesson-log" role="list" aria-labelledby="update-log">
+  <li><time datetime="2026-12-22">2026-12-22</time><span>Added a Python preview exercise that catches an unintended write or notification.</span></li>
   <li><time datetime="2026-12-19">2026-12-19</time><span>Followed one address check from the language model through MCP to the business service. Added an offline Python exercise on change references, unavailable evidence and access checks.</span></li>
   <li><time datetime="2026-12-18">2026-12-18</time><span>Expanded the spoken lesson with an address verification tool, four test cases and a comparison with isolated code.</span></li>
   <li><time datetime="2026-12-18">2026-12-18</time><span>Explained when a normal tool interface is enough and when MCP can help. Added an English speaking exercise with a new decision to explain and a self-check.</span></li>

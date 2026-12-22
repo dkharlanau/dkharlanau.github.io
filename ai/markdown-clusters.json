@@ -34686,7 +34686,7 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 26401,
+        "body_characters": 26451,
         "heading_count": 16,
         "headings": [
           "Module ·",
@@ -34706,7 +34706,7 @@
           "Follow relationships when a direct lookup falls short",
           "Test behaviour before you release"
         ],
-        "internal_link_count": 74,
+        "internal_link_count": 75,
         "decision": "ready",
         "reason": "Markdown has the minimum title, description, permalink, heading, and substantive-content signals.",
         "indexable": true,
@@ -35167,8 +35167,8 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 15671,
-        "heading_count": 9,
+        "body_characters": 20175,
+        "heading_count": 11,
         "headings": [
           "The address that reached the monitor, not the warehouse",
           "Follow one request through the system",
@@ -35178,6 +35178,8 @@
           "SAP tool design: expose the job, not the transaction dump",
           "When code mode is appropriate",
           "50-minute exercise: redesign a tool catalog",
+          "A preview must not send anything",
+          "After listening: test both places a change can escape",
           "Update log"
         ],
         "internal_link_count": 2,
