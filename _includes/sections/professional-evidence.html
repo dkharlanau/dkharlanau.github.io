@@ -14,6 +14,18 @@
         <a href="{{ site.data.identity.expertise_topics[key] | relative_url }}">{{ entry[1] | escape }}</a>
         {% endfor %}
       </div>
+      {% assign related_works = site.data.publications.courses | concat: site.data.publications.programs | concat: site.data.publications.items | where: 'cv_area', area.id %}
+      {% if related_works.size > 0 %}
+      <div id="{{ area.id }}-reading">
+        <p>More of my work in this area</p>
+        <div class="pro-actions">
+          {% for work in related_works %}
+          {% assign route = work.url | default: work.path | default: site.data.study_courses[work.syllabus].path %}
+          <a href="{{ route | escape }}">{{ work.name | escape }}{% if work.publisher %} ({{ work.publisher | escape }}){% endif %}</a>
+          {% endfor %}
+        </div>
+      </div>
+      {% endif %}
       {% if area.tool %}
       {% assign project = site.data.enterprise_engineering_toolkit.tools | where: 'id', area.tool | first %}
       <p>Code in <a href="{{ project.source_url | escape }}">{{ project.name | escape }}</a> · <a href="{{ project.source_url | append: area.example | escape }}">{{ area.example_label | escape }}</a></p>

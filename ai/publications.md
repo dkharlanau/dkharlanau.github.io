@@ -4,17 +4,38 @@ title: Publications Dataset
 description: "Markdown dataset of public publications, technical notes, and knowledge surfaces by Dzmitryi Kharlanau."
 permalink: /ai/publications/
 sitemap: true
-last_modified_at: 2026-04-24
+last_modified_at: 2026-12-17
 hide_global_cta: true
 ---
 
 # Publications Dataset
 
-Source: LinkedIn profile export (Publications.csv)
+By [{{ site.data.identity.name }}](/about/) · Updated {{ site.data.publications.updated }}
 
-Updated: 2026-04-24
+[View the publication register](/publications/) · [Read the JSON-LD graph](/ai/entity-graph.jsonld)
 
-Privacy note: {{ site.data.publications.privacy_note }}
+## Courses
+
+{% for work in site.data.publications.courses -%}
+{% assign route = work.path | default: site.data.study_courses[work.syllabus].path -%}
+- [{{ work.name }}]({{ route }}) — {{ work.description }}
+{% endfor %}
+
+## Practice programs and guides
+
+{% for work in site.data.publications.programs -%}
+- [{{ work.name }}]({{ work.path }}) — {{ work.description }}
+{% endfor %}
+
+## Tools
+
+{% for tool in site.data.enterprise_engineering_toolkit.tools -%}
+- [{{ tool.name }}](/lab/#{{ tool.id }}) · [Source code]({{ tool.source_url }})
+{% endfor %}
+
+## Articles and datasets
+
+{{ site.data.publications.privacy_note }}
 
 | Name | Publisher | Published | Category | Description | URL |
 | --- | --- | --- | --- | --- | --- |
