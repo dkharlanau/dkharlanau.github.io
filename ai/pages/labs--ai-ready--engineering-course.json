@@ -14,14 +14,14 @@
     "status": "reviewed",
     "verified": true,
     "last_reviewed": "2026-12-16",
-    "last_modified_at": "2026-12-16",
+    "last_modified_at": "2026-12-22",
     "evidence_review_mode": "agent_review_and_synthetic_tests",
     "publication_wave": null,
     "date_published": null,
-    "content_updated_at": "2026-12-16",
+    "content_updated_at": "2026-12-22",
     "last_reviewed_at": "2026-12-16",
     "schema_updated_at": null,
-    "significant_lastmod": "2026-12-16"
+    "significant_lastmod": "2026-12-22"
   },
   "search": {
     "intent": "practical AI engineering for consultants and systems analysts using a manufacturing case",

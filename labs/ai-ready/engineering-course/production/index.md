@@ -9,7 +9,7 @@ robots: index,follow
 sitemap: true
 last_reviewed: 2026-12-16
 evidence_review_mode: agent_review_and_synthetic_tests
-last_modified_at: 2026-12-16
+last_modified_at: 2026-12-22
 study_course: engineering
 hide_global_cta: true
 tags: [ai, engineering, learning, agents, evals]
@@ -248,6 +248,26 @@ Reconnect   →     ?
 </details>
 
 My acceptance test has two parts. Dropping the connection alone must never start another job. Asking for a current decision must check the current evidence. If I only measured fewer calls, I could reward the version that quietly reused an expired release.
+
+### Did the webhook reach the receiving system?
+{: #webhook-test}
+
+A **webhook** is a message one system sends to another when an event happens. Imagine our assistant notifies the planner’s dashboard when a handover is ready. A test says it succeeded. Can I tell the planner the dashboard received it?
+
+The [15 December OpenAI API change log](https://developers.openai.com/api/docs/changelog/) describes a webhook test that returns a status code from your server. The test can report success even when the server returned HTTP 500. I’d read both fields.
+
+Try these fictional test receipts. A status code of 500 means the receiving server reported an internal error.
+
+| Test | Test request success | Server status_code | What I can conclude |
+| --- | --- | --- | --- |
+| A | true | 500 | The test ran. The server reported an error. |
+| B | true | 200 | The server accepted the request. Processing still needs checking. |
+
+<details class="study-review">
+  <summary>Check the next step, then change B</summary>
+  <p>For A, ask the dashboard owner to inspect the server error. For B, find the event ID in the dashboard’s processing log before claiming the handover appeared. A successful HTTP response alone does not prove the business update completed.</p>
+  <p>Now change B to 500. Both tests need investigation. If a delivery is retried, check the event ID and the dashboard’s duplicate handling before sending another handover. This notification cannot release or allocate stock.</p>
+</details>
 
 ### From a production signal to an insight
 {: #insights}

@@ -9,7 +9,7 @@ robots: index,follow
 sitemap: true
 last_reviewed: 2026-12-16
 evidence_review_mode: agent_review_and_synthetic_tests
-last_modified_at: 2026-12-16
+last_modified_at: 2026-12-22
 study_course: engineering
 hide_global_cta: true
 tags: [ai, engineering, learning, agents, evals]
@@ -178,6 +178,15 @@ Expect ten decisions, no failed routes and eleven simulated reads in the first r
 {: #updates}
 
 Coming back to the course? Pick a question you haven’t tried yet. The dates below show when I changed the course. Each entry links to the evidence and the exercise.
+
+### Did the webhook reach the dashboard?
+{: #update-2026-12-22-webhook-test .ae-update}
+
+**22 December 2026** · The [15 December OpenAI API change log](https://developers.openai.com/api/docs/changelog/) points out that a webhook test can succeed while the receiving server returns an error. I wanted to make that distinction visible in our handover.
+
+**Why it matters.** A green test result can hide a failed dashboard update. I added two sample receipts and a check for the downstream event, so an analyst can explain what the test actually proves.
+
+**Try it.** [Read the webhook receipts in lesson 11](./production/#webhook-test). Change the server status from 200 to 500 and decide what to investigate.
 
 ### Which tools survive a session update?
 {: #update-2026-12-16-tool-replacement .ae-update}
