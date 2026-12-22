@@ -33953,8 +33953,8 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 18510,
-        "heading_count": 14,
+        "body_characters": 23272,
+        "heading_count": 16,
         "headings": [
           "The problem: a good answer can disappear",
           "Where the LLM, agent and worker fit",
@@ -33968,6 +33968,8 @@
           "Stop the worker one line earlier",
           "Resume the job under the rules it started with",
           "After listening: test the upgrade and the rollback",
+          "A late update is not the latest state",
+          "After listening: replay the status messages",
           "45-minute tabletop test",
           "Update log"
         ],
@@ -34690,7 +34692,7 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 26651,
+        "body_characters": 26709,
         "heading_count": 16,
         "headings": [
           "Module ·",
@@ -34710,7 +34712,7 @@
           "Follow relationships when a direct lookup falls short",
           "Test behaviour before you release"
         ],
-        "internal_link_count": 77,
+        "internal_link_count": 78,
         "decision": "ready",
         "reason": "Markdown has the minimum title, description, permalink, heading, and substantive-content signals.",
         "indexable": true,

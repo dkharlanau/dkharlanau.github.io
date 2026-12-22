@@ -12,7 +12,7 @@ last_reviewed: 2026-12-12
 evidence_review_mode: selective_or_heuristic
 review_method: "Agent page-level editorial review: Review harness versus runtime/control-plane responsibilities and four recovery cases; vendor experience remains attributed. Original talk and transcript were not independently rechecked in this pass; no live SAP or vendor experiment claimed."
 search_intent: "reliable enterprise agent platform sandbox state and recovery"
-last_modified_at: 2026-12-21
+last_modified_at: 2026-12-22
 hide_global_cta: true
 tags: [ai, video-learning, architecture, sap, evaluation]
 career_impact: mapped
@@ -238,6 +238,63 @@ First predict what happens to the new job if a rollback leaves only the old work
 
 This exercise assumes the checkpoint came from the workflow and checks routing only. It does not prove that a currency check ran, execute an upgrade, or call a model. In a real deployment, keep saved checkpoints from both versions in the release test and prove that the expected actions still happen on resume. If you use a durable workflow engine such as Temporal, use its [workflow versioning guidance](https://docs.temporal.io/develop/python/workflows/versioning) and test against saved execution histories; the dictionary here is not a substitute for that replay.
 
+### A late update is not the latest state
+
+**Principle:** Order status updates by the revision assigned by the system that owns the job, not by when the updates reach the screen.
+
+Think of the report from this lesson. The language model drafts it, a worker saves it, and the job service records the result. The screen gets the saved status first and shows the link to the report. A moment later, an older “running” message arrives. If the screen simply displays the last message it received, the link disappears and the report looks unfinished. The worker did not lose the report. The screen went backwards.
+
+The job service can prevent that mistake by assigning a revision when it records a change. For job 17, revision one says “running” and revision two says “saved” with the report reference. The queue carries both snapshots, but it does not decide which reflects the later state. When the screen already has revision two, it leaves the report link alone. A different job has its own revisions, so revision three for job 18 tells us nothing about job 17. This is a rule for application code. Asking the LLM to settle the order only adds another place for the mistake to happen.
+
+An older update and a contradiction are not the same problem. If two messages for the same job and revision disagree, we cannot use the revision to choose between them. Mark the display as needing a refresh from the job service rather than letting either message win. A newly started job gets a new ID in this design. If your platform reuses a job ID for retries and restarts revision numbering, include the attempt ID before you compare numbers.
+
+The simplest design for a small tool may be to read the job service directly. Add a local copy for the screen when many clients need updates or when pushing changes makes the interface clearer. In that design, each message here carries the full status and report reference. If you send only changes, jumping over a missing message can lose a field. In that case you need a recovery rule, such as reading a fresh snapshot when a revision is missing. [Azure Event Grid delivery documentation](https://learn.microsoft.com/en-us/azure/event-grid/delivery-and-retry) is one concrete example of why arrival order cannot be assumed.
+
+#### After listening: replay the status messages
+
+Predict whether the report link survives when “saved” arrives before “running.” Then predict what the reader should see if that same revision arrives with a different report reference. Save the example as `job_status.py` and run `python3 job_status.py`. The input is a set of already accepted status snapshots from one job service. In a deployed system, store the screen's last applied revision per job and perform the comparison and update in one database transaction or conditional write, so two readers cannot race to replace it. Keep a conflict signal and refresh from the owner; do not ask the model to invent a status or use this display copy to authorize a write.
+
+```python
+from itertools import permutations
+
+running = ("job-17", 1, "running", None)
+saved = ("job-17", 2, "saved", "report-17")
+other_job = ("job-18", 3, "running", None)
+conflict = ("job-17", 2, "saved", "wrong-report")
+refreshed = ("job-17", 3, "saved", "report-17-corrected")
+
+
+def display(events, job_id="job-17"):
+    current = None
+    disputed = False
+    for event in events:
+        if event[0] != job_id:
+            continue
+        if current is None or event[1] > current[1]:
+            current, disputed = event, False
+        elif event[1] == current[1] and event[2:] != current[2:]:
+            disputed = True
+    if current is None:
+        return "unknown", None
+    if disputed:
+        return "refresh required", None
+    return current[2:]
+
+
+assert display([running]) == ("running", None)
+assert all(display(order) == ("saved", "report-17")
+           for order in permutations([running, saved, other_job]))
+assert display([saved, saved]) == ("saved", "report-17")
+assert display([saved, conflict, saved]) == ("refresh required", None)
+assert display([conflict, saved]) == ("refresh required", None)
+assert display([saved, conflict, refreshed]) == ("saved", "report-17-corrected")
+assert display([other_job]) == ("unknown", None)
+print("Seven checks passed, including all six delivery orders.")
+```
+
+To test the tests, first let every message for the job replace the current one. The reversed delivery order should expose that mistake. Then ignore disagreements at the same revision; the tests should catch the report link staying visible when it needs review. This exercise checks display state only. It does not run a real queue, database, model or concurrent reader.
+
+
 ## 45-minute tabletop test
 
 Simulate four incidents in a practice agent platform: a sandbox crash after an output file is written, a lost result after a downstream tool call, two agents editing one file, and an overloaded queue.
@@ -257,6 +314,7 @@ Related: [Build and Operate](/labs/ai-ready/build-operate/) · [Safe Handoffs](/
 ## Update log
 
 <ul class="ai-lesson-log" role="list" aria-labelledby="update-log">
+  <li><time datetime="2026-12-22">2026-12-22</time><span>Added a status replay for late, duplicate and conflicting report updates.</span></li>
   <li><time datetime="2026-12-21">2026-12-21</time><span>Added a workflow-version exercise for resuming a saved report job after an upgrade or rollback.</span></li>
   <li><time datetime="2026-12-19">2026-12-19</time><span>Rewrote the report walkthrough to show who accepts, runs, saves and reports the job. Added a separate database inspection at both stop points.</span></li>
   <li><time datetime="2026-12-18">2026-12-18</time><span>Explained the LLM, agent, worker and hook through one report job; added a runnable SQLite exercise that stops before and after the save.</span></li>
