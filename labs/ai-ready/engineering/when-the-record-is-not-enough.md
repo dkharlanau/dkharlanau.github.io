@@ -8,7 +8,7 @@ verified: true
 robots: index,follow
 sitemap: true
 last_reviewed: 2026-12-22
-review_method: "Editorial review and local replay of published practice fixtures; Added spoken-flow review, a primary W3C PROV-O source check, and a local Python exercise on observation origins. No production results or external validation."
+review_method: "Editorial review and local replay of published practice fixtures; Checked W3C PROV-O and USGS decision analysis; locally replayed observation origins and optional capacity lookups. No production results or external validation."
 evidence_review_mode: selective_or_heuristic
 primary_topic: ai-architecture
 search_intent: "AI engineering evidence contract data freshness and business decisions"
@@ -220,9 +220,68 @@ print("Seven checks passed: copies do not become independent counts.")
 
 Before running it, work out why the pair with eleven is a conflict and the pair with a missing origin only needs more evidence. Then try counting display names instead of observation origins. The first case should fail. In a real intake pipeline, follow one value through the receiving system, the reporting copy and the assistant. Check which reference survives each transfer. The code tests how verified origins are used. It does not discover hidden dependencies, check counting accuracy, or prove that a specific warehouse workflow is reliable.
 
+## Look up what can change the decision
+
+**Principle:** Before asking for more data, name the decision that the new evidence could change.
+
+Imagine a dispatcher choosing between two trucks. Every parcel in this example can travel on the standard route. For an urgent order, the dispatcher may recommend the express truck, but only while its loading window is open and there is space on board. If the window has already closed, asking how much space is left will not change the route. The answer may be interesting, but it cannot help with this decision.
+
+Now change the case. The window is open and no one knows whether the truck has space. That is a useful question. If there is room, the express route qualifies. If the truck is full, the standard route is the answer. If the capacity service times out, the assistant still has the standard route to offer. What it cannot say is that the express truck is full. We have a route we can recommend and a faster option we could not verify. Those are different facts.
+
+I would give the assistant a narrow job here. The language model can turn a dispatcher's question into a request for a route recommendation, or explain the result in plain English. Application code checks whether the loading window is still open and whether capacity is worth reading. The transport service provides the current capacity; the model does not infer it from an old message. And an offer of space is not a reservation. If we add booking later, that is a separate step with its own confirmation and current capacity check.
+
+This is a small version of [value of information in decision-making](https://www.usgs.gov/publications/introduction-prediction-and-value-information): better information helps a decision only if it can improve the choice. Start with checks already in hand. If both reads require a call and either result could change the choice, choose the order using the cost of the calls, how often each one rules out the option, and what it would cost to wait. Do not apply this shortcut to mandatory checks or collect less evidence than the policy requires. The question is not “Can we skip validation?” It is “Which question is still open?”
+
+### After listening: decide whether to call the capacity service
+
+Save the code as `choose_next_lookup.py` and run `python3 choose_next_lookup.py`. Before running it, explain why the closed-window case and the timeout both lead to standard delivery but should leave different notes. The call list is part of the test: a correct route is not enough if the application still makes a pointless request.
+
+~~~python
+def recommend(urgent, window_open, read_space):
+    if not urgent:
+        return "standard", "not urgent"
+    if not window_open:
+        return "standard", "express window closed"
+    try:
+        has_space = read_space()
+    except TimeoutError:
+        return "standard", "express capacity unverified"
+    if has_space:
+        return "express", "space reported, not booked"
+    return "standard", "express full"
+
+
+def replay(urgent, window_open, response):
+    calls = []
+
+    def capacity_lookup():
+        calls.append("express capacity")
+        if response is None:
+            raise TimeoutError
+        return response
+
+    result = recommend(urgent, window_open, capacity_lookup)
+    return result, calls
+
+
+assert replay(False, True, True) == (("standard", "not urgent"), [])
+assert replay(True, False, True) == (("standard", "express window closed"), [])
+assert replay(True, True, True) == (
+    ("express", "space reported, not booked"), ["express capacity"])
+assert replay(True, True, False) == (
+    ("standard", "express full"), ["express capacity"])
+assert replay(True, True, None) == (
+    ("standard", "express capacity unverified"), ["express capacity"])
+print("Five checks passed: routes, reasons and call counts match.")
+~~~
+
+Try moving the lookup before the two early returns. The route may still look right, but the closed-window case should fail the call-count check. Then treat a timeout as “express full” and check the explanation. In the exercise, urgency and the window are already verified and the standard route is available. If neither route is verified, the fallback must be to check the standard route or ask for review, not to silently promise it. No model, booking or transport service is used.
+
+
 ## Update log
 
 <ul class="ai-lesson-log" role="list" aria-labelledby="update-log">
+  <li><time datetime="2026-12-22">2026-12-22</time><span>Added a dispatch exercise on choosing when another lookup could change the recommendation.</span></li>
   <li><time datetime="2026-12-22">2026-12-22</time><span>Added a receipt exercise on telling a copied count from an independent observation.</span></li>
   <li><time datetime="2026-12-19">2026-12-19</time><span>Added a packing-slip walkthrough and a local exercise that checks the exact line, unit, document revision and claim.</span></li>
 </ul>
