@@ -7,12 +7,12 @@ status: reviewed
 verified: true
 robots: index,follow
 sitemap: true
-last_reviewed: 2026-12-17
-review_method: "Editorial review and local replay of published practice fixtures; no production results or external validation."
+last_reviewed: 2026-12-22
+review_method: "Editorial review and local replay of published practice fixtures; Added spoken-flow review, a primary W3C PROV-O source check, and a local Python exercise on observation origins. No production results or external validation."
 evidence_review_mode: selective_or_heuristic
 primary_topic: ai-architecture
 search_intent: "AI engineering evidence contract data freshness and business decisions"
-last_modified_at: 2026-12-19
+last_modified_at: 2026-12-22
 hide_global_cta: true
 career_impact: mapped
 career_skills: [ai-data-governance, ai-retrieval, ai-evaluation]
@@ -166,9 +166,64 @@ The main contrast is between a bad proposal and a missing fact. The shipment tot
 
 In a real pilot, label a small set of pages by hand before trying an extractor. Include the same layout with a blurred unit, a repeated row, and a clear row that should pass. Review both types of error: numbers accepted for the wrong field and clear evidence sent for unnecessary review. Keep the document revision and the source region in the result. Avoid copying full documents into general application logs.
 
+## Two screens can show the same observation
+
+**Count where the evidence came from, not how many places display it.** A report, an email and a dashboard can repeat one count. They can help you find it, but they do not make it three observations.
+
+Imagine a warehouse team reconciling a receipt of twelve cartons. The receiving system shows twelve, and a dashboard shows twelve. That looks like agreement until someone checks how the dashboard is built. It imports the receiving system's count. Now suppose a second person counts the same cartons at the same checkpoint without seeing the first count. That observation can tell us something the dashboard cannot. If it says eleven, adding a third copy of the first count won't resolve the difference.
+
+Our practice rule calls for two separately collected counts before closing this disputed receipt. It is not a rule for every receipt. If the process already has one trusted, authoritative scan and there is no dispute, a second count may only add work. For the disputed case, ask which receipt and checkpoint each observation covers, where the count was first captured, and whether the second count was actually made separately. A dashboard name is not an answer to any of those questions.
+
+An LLM can extract the reported quantity from a note or explain why the evidence is incomplete. It should not decide that two counts are independent because they appear in different documents. Keep the observation origin in the ingestion record, where you can verify it against the source or the process that produced it. If that origin is missing, show the record to the reviewer but do not count it as independent confirmation. The [W3C PROV Ontology](https://www.w3.org/TR/prov-o/#description-starting-point-terms) describes how to record that one entity was derived from another. That relationship can reveal copies; it cannot prove that two people counted separately.
+
+### After listening: follow the number back to its origin
+
+Read each row as: display location, receipt, checkpoint, verified observation origin, and carton count. Both counts use the same unit and count the same physical cartons. Treat the observation origins as facts supplied by the exercise, not names assigned by the model. Copy the example into `receipt_evidence.py` and run `python3 receipt_evidence.py`. No AI account, database or warehouse feed is needed.
+
+~~~python
+def assess(rows, receipt, checkpoint):
+    by_origin = {}
+    for _, record, stage, origin, count in rows:
+        if (record, stage) != (receipt, checkpoint) or origin is None:
+            continue
+        by_origin.setdefault(origin, set()).add(count)
+
+    counts = set().union(*by_origin.values())
+    if len(counts) > 1:
+        return "conflict"
+    if len(by_origin) < 2:
+        return "needs independent count"
+    return "confirmed"
+
+
+def check(*rows):
+    return assess(rows, "R42", "dock-close")
+
+
+original = ("receive screen", "R42", "dock-close", "count-A", 12)
+copy = ("dashboard", "R42", "dock-close", "count-A", 12)
+separate = ("manual check", "R42", "dock-close", "count-B", 12)
+different = ("manual check", "R42", "dock-close", "count-B", 11)
+untraced = ("email", "R42", "dock-close", None, 12)
+other_stage = ("recount", "R42", "after-putaway", "count-C", 12)
+mismatch = ("dashboard", "R42", "dock-close", "count-A", 11)
+
+assert check(original, copy) == "needs independent count"
+assert check(original, separate) == "confirmed"
+assert check(original, copy, different) == "conflict"
+assert check(original, untraced) == "needs independent count"
+assert check(original, other_stage) == "needs independent count"
+assert check(original, mismatch) == "conflict"
+assert check() == "needs independent count"
+print("Seven checks passed: copies do not become independent counts.")
+~~~
+
+Before running it, work out why the pair with eleven is a conflict and the pair with a missing origin only needs more evidence. Then try counting display names instead of observation origins. The first case should fail. In a real intake pipeline, follow one value through the receiving system, the reporting copy and the assistant. Check which reference survives each transfer. The code tests how verified origins are used. It does not discover hidden dependencies, check counting accuracy, or prove that a specific warehouse workflow is reliable.
+
 ## Update log
 
 <ul class="ai-lesson-log" role="list" aria-labelledby="update-log">
+  <li><time datetime="2026-12-22">2026-12-22</time><span>Added a receipt exercise on telling a copied count from an independent observation.</span></li>
   <li><time datetime="2026-12-19">2026-12-19</time><span>Added a packing-slip walkthrough and a local exercise that checks the exact line, unit, document revision and claim.</span></li>
 </ul>
 
