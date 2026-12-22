@@ -34314,8 +34314,8 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 17370,
-        "heading_count": 13,
+        "body_characters": 21915,
+        "heading_count": 15,
         "headings": [
           "What is missing from this shipment?",
           "When a model starts to earn its place",
@@ -34329,6 +34329,8 @@
           "Replay the decision in Python",
           "Take it further: compare three routing designs",
           "What this changes in a real architecture",
+          "When the image reader is down, answer a smaller question",
+          "After listening: choose a route without inventing a result",
           "Update log"
         ],
         "internal_link_count": 3,
@@ -34688,7 +34690,7 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 26523,
+        "body_characters": 26651,
         "heading_count": 16,
         "headings": [
           "Module ·",
@@ -34708,7 +34710,7 @@
           "Follow relationships when a direct lookup falls short",
           "Test behaviour before you release"
         ],
-        "internal_link_count": 76,
+        "internal_link_count": 77,
         "decision": "ready",
         "reason": "Markdown has the minimum title, description, permalink, heading, and substantive-content signals.",
         "indexable": true,

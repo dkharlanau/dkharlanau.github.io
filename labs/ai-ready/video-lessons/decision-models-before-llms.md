@@ -8,11 +8,11 @@ status: reviewed
 verified: true
 robots: index,follow
 sitemap: true
-last_reviewed: 2026-12-12
+last_reviewed: 2026-12-22
 evidence_review_mode: selective_or_heuristic
-review_method: "Agent page-level editorial review: Review deterministic routing, calibrated classifiers, abstention and authorization separation; RDM remains speaker research. Original recordings were not independently rechecked; no live SAP or vendor experiment claimed."
+review_method: "Agent page-level editorial review: Review deterministic routing, calibrated classifiers, abstention and authorization separation; RDM remains speaker research. Original recordings were not independently rechecked; no live SAP or vendor experiment claimed. Added spoken-flow review, a primary Azure Architecture Center source check, and offline fallback route assertions."
 search_intent: "when to use rules classifiers or LLMs in enterprise agents"
-last_modified_at: 2026-12-17
+last_modified_at: 2026-12-22
 hide_global_cta: true
 tags: [ai, decision-models, classifiers, routing, cost, latency, sap, video-learning]
 career_impact: mapped
@@ -232,9 +232,71 @@ A language model can help summarize permitted evidence and draft an explanation.
 
 *Evidence boundary: RDM is the speaker's research and architectural proposal. The SAP routing design is illustrative, not a reported production result. The offline Python exercise verifies routing rules on eight written cases; it does not evaluate a model. The educational design was agent-reviewed; the recording was not independently rechecked.*
 
+## When the image reader is down, answer a smaller question
+
+**A fallback can do less work, but it cannot quietly lower the standard for the answer.** If it cannot see the evidence a decision needs, keep the part it can verify and leave the decision open.
+
+A dispatch coordinator uploads a photo of a damaged carton and asks whether a carrier claim can be closed. The system already knows the shipment reference and carrier. The closure check also needs a reading of the damage code visible in the photo. The usual image reader is unavailable. A text-only model can summarize the shipment record, but that record doesn't contain the damage code. Giving the model more text won't let it see the photo.
+
+The application has three useful routes. It can use another image reader if that reader is approved for this data and tested for this task. It can show the shipment facts and ask someone to check the photo. Or, if the shipment itself cannot be confirmed, it can hold the whole result. Those are different outcomes. A partial reply should say exactly what was checked and what remains open. It should not look like a successful claim closure to the next system.
+
+The key is to separate the choice of reader from the business decision. The agent can request a photo check. The application chooses among eligible readers and checks the evidence returned. If all eligible readers are down, the photo doesn't get sent to a different endpoint just because it answers quickly. If a reader is available, that only tells you where to try the check. It does not tell you that the code was read correctly.
+
+### After listening: choose a route without inventing a result
+
+Run the exercise with Python 3. The flags say whether the shipment facts are already verified and whether the coordinator's task needs the photo. The reader list represents the configured routes for that task. Approval refers to permission to send this class of data, and validation refers to prior testing of the reader on this particular task. Neither is a per-request verification of its output.
+
+~~~python
+from dataclasses import dataclass
+
+
+@dataclass(frozen=True)
+class Reader:
+    name: str
+    can_read_images: bool
+    approved: bool
+    tested_for_task: bool
+    available: bool
+
+
+def choose(verified_shipment, needs_photo, readers):
+    if not verified_shipment:
+        return "hold", None
+    if not needs_photo:
+        return "shipment facts", None
+    for reader in readers:
+        if (reader.can_read_images and reader.approved
+                and reader.tested_for_task and reader.available):
+            return "check photo", reader.name
+    return "shipment facts; photo review needed", None
+
+
+primary = Reader("primary", True, True, True, True)
+down = Reader("primary", True, True, True, False)
+backup = Reader("backup", True, True, True, True)
+text_only = Reader("text", False, True, True, True)
+unapproved = Reader("external", True, False, True, True)
+untested = Reader("new", True, True, False, True)
+partial = ("shipment facts; photo review needed", None)
+
+assert choose(True, True, [primary, backup]) == ("check photo", "primary")
+assert choose(True, True, [down, backup]) == ("check photo", "backup")
+assert choose(True, True, [down, text_only]) == partial
+assert choose(True, True, [down, unapproved]) == partial
+assert choose(True, True, [down, untested]) == partial
+assert choose(True, False, [primary]) == ("shipment facts", None)
+assert choose(False, True, [primary]) == ("hold", None)
+print("Seven checks passed: the fallback preserves the evidence requirement.")
+~~~
+
+Try making the loop choose the first available reader. The text-only case should fail. Then keep the image check but remove approval: the external reader case should fail. In a real service, put this decision in the application router, not in the fallback prompt. A circuit breaker can tell the router to stop calling an unhealthy dependency; [Microsoft's circuit breaker guide](https://learn.microsoft.com/en-us/azure/architecture/patterns/circuit-breaker) explains when an alternative response can help during recovery. It cannot decide whether the remaining route meets your evidence requirement.
+
+The exercise checks a routing policy with fixed flags. It doesn't process a photo, score a model, test access control, or close a claim. When you explain the design aloud, name the one sentence the fallback can still say and the one decision that has to wait.
+
 ## Update log
 
 <ul class="ai-lesson-log" role="list" aria-labelledby="update-log">
+  <li><time datetime="2026-12-22">2026-12-22</time><span>Added a photo-reader fallback exercise that keeps verified facts separate from decisions that need an image.</span></li>
   <li><time datetime="2026-12-19">2026-12-19</time><span>Rebuilt the spoken lesson around one dispatch ticket, with an offline routing replay and separate checks for routing and investigation.</span></li>
   <li><time datetime="2026-12-18">2026-12-18</time><span>Expanded the spoken lesson with three support messages and a comparison that looks at accepted routes, handoffs and rare urgent cases.</span></li>
   <li><time datetime="2026-12-18">2026-12-18</time><span>Added an English speaking exercise with a new decision to explain and a self-check.</span></li>
