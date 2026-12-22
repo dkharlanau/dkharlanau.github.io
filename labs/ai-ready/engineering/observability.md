@@ -7,14 +7,14 @@ status: reviewed
 verified: true
 robots: index,follow
 sitemap: true
-last_reviewed: 2026-12-21
-review_method: "Editorial read-aloud, primary OpenTelemetry and Prometheus documentation review, local trace and sampling fixtures, and a Python SDK propagation exercise with an in-memory exporter, plus a local freshness decision exercise. No broker, Collector, model, or live system was used."
+last_reviewed: 2026-12-22
+review_method: "Editorial read-aloud, primary OpenTelemetry and Prometheus documentation review, local trace and sampling fixtures, and a Python SDK propagation exercise with an in-memory exporter, plus local freshness and overlapping lookup timing exercises. No broker, Collector, model, or live system was used."
 evidence_review_mode: selective_or_heuristic
 primary_topic: ai-architecture
 search_intent: "diagnose an AI workflow timeout or retrieval miss with request tracing"
 career_impact: mapped
 career_skills: [delivery-observability, ai-agents-mcp]
-last_modified_at: 2026-12-21
+last_modified_at: 2026-12-22
 hide_global_cta: true
 tags: [ai, observability, tracing, metrics, logs, cost, latency]
 # ai-discovery-managed:start
@@ -355,7 +355,57 @@ print("Seven checks passed: service status and visibility stay separate.")
 
 Before you look at the assertions, explain what you would investigate when the probe works but the heartbeat is late. Then make the code accept any heartbeat that exists, regardless of age. The third case should fail. In a real pilot, repeat the experiment by interrupting the telemetry path without stopping the service and check that the right alert reaches the person on call. The Python exercise checks the decision rule, not the delivery of that alert.
 
+## Find what the reply is waiting for
+
+**Start with what holds up the reply, not with the sum of the calls.** Two lookups can run during the same second. The user waits through that second once, even if both tools are busy the whole time.
+
+A warehouse clerk asks whether an order is ready to pack. The application starts two checks at the same time: a stock lookup and a reservation lookup. Stock comes back after 70 milliseconds. The reservation takes 110. Both are needed, so the application waits for the reservation before it can make the decision. It then checks the business rule and asks a language model to explain the result. An audit task also starts in the background, but in this design the reply does not wait for it. If your rules require the audit to finish first, it is no longer background work for this request.
+
+Suppose the whole request takes 160 milliseconds. Adding the two lookup durations gives you 180, before you even count the model. Nothing is wrong with the clock. The two tools were working at the same time. Now ask a more useful question: if stock finishes 40 milliseconds sooner, when can the application start the next step? In this case, no sooner. Make the reservation 50 milliseconds faster and the next step moves by 40, not 50. Stock is now the last result to arrive. That is why the place to look can change after the first fix.
+
+The application code tells you which results it actually waits for. The trace tells you when they arrive. You need both. A long background span is still useful when you investigate tool load, but its duration alone doesn't explain this reply. Likewise, the 50 milliseconds between the lookup join and the end of the request are not automatically model time. Instrument the rule check and the model call before making that claim. Remember it this way: the slowest required result holds this gate, not necessarily the whole system.
+
+### After listening: compare two timelines
+
+Start with the caller's timestamps on a single clock: record request start and end, each tool call, the point where both results are available, and the model call. Structured events are enough for a single process. If those operations cross services, use [OpenTelemetry spans](https://opentelemetry.io/docs/specs/otel/trace/api/#span) and a trace viewer such as Jaeger. Look at the caller's wait spans first rather than subtracting timestamps from different machine clocks. A parent-child relationship describes how operations are related; it does not, by itself, prove the reply waits for a child. OpenTelemetry allows a child span to outlive its parent.
+
+Copy the example into `lookup_gate.py` and run `python3 lookup_gate.py`. It uses fixed timestamps, in milliseconds, from one caller's clock. Only the two required lookups are checked against the reply window; the audit can finish later. The exercise compares changes at one explicit wait point with two independent reads. In a longer workflow, follow each dependency and measure the reply again rather than applying this shortcut to every span.
+
+~~~python
+def measure(reply, spans, required):
+    start, end = reply
+    if not required or end <= start:
+        raise ValueError("Invalid reply window or empty gate")
+    if any(name not in spans for name in required):
+        raise ValueError("Missing required timing")
+    waits = [spans[name] for name in required]
+    if any(not start <= first <= last <= end for first, last in waits):
+        raise ValueError("Required timing is outside the reply window")
+    return end - start, max(last for _, last in waits) - start
+
+
+required = ("stock", "reservation")
+base = {"stock": (0, 70), "reservation": (0, 110), "audit": (0, 220)}
+assert measure((0, 160), base, required) == (160, 110)
+assert measure((0, 160), dict(base, stock=(0, 30)), required) == (160, 110)
+assert measure((0, 120), dict(base, reservation=(0, 60)), required) == (120, 70)
+assert measure((0, 160), dict(base, reservation=(40, 110)), required) == (160, 110)
+
+for bad in ({"stock": (0, 70)}, dict(base, reservation=(0, 170))):
+    try:
+        measure((0, 160), bad, required)
+    except ValueError:
+        pass
+    else:
+        raise AssertionError("Invalid gate timing was accepted")
+print("Six checks passed: overlap, gating and incomplete timing.")
+~~~
+
+Before running it, say which lookup you would speed up and why. Then replace the latest required finish with the sum of required durations. The first case should fail. The last valid case is another trap: when the reservation starts late, the duration of the longest call no longer tells you when the gate opens. These checks verify how the timeline is interpreted. They do not benchmark a model, warehouse service or trace exporter.
+
 ## Update log
+
+- **22 December 2026:** Added a timeline exercise on overlapping tool calls and the work that delays the reply.
 
 - **21 December 2026:** Added a practice case on distinguishing service health from missing or stale telemetry.
 
