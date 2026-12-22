@@ -27,7 +27,9 @@ expert_context:
     - /atlas/ai-operations/ai-ready-process-documentation/
     - /atlas/automation/operational-memory-for-sap-ams/
 last_reviewed: 2026-05-06
-last_modified_at: 2026-11-18
+last_modified_at: 2026-12-22
+content_updated_at: 2026-12-22
+significant_lastmod: 2026-12-22
 schema_updated_at: 2026-12-04
 author: Dzmitryi Kharlanau
 source_links:
@@ -114,6 +116,25 @@ sitemap: true
     <p>Save the <a href="/labs/ai-ready/video-lessons/examples/sap-support-eval-cases.json">five test cases</a> and the <a href="https://raw.githubusercontent.com/dkharlanau/dkharlanau.github.io/f047cf09cdb6ec2e800b94ebdb10e75701c38450/labs/ai-ready/video-lessons/examples/agent-eval.py">Python evaluator source</a> to the same folder as <code>sap-support-eval-cases.json</code> and <code>agent-eval.py</code>, then run:</p>
     <pre><code>python3 agent-eval.py --dataset sap-support-eval-cases.json --gate</code></pre>
     <p>The evaluator accepted 0 of 5 baseline records and flagged one recorded write. It accepted 5 of 5 candidate records and flagged zero writes. Both sets of responses are prewritten fixtures. For an actual assistant, collect its responses and tool traces, then have a reviewer check that the cited evidence supports each conclusion and that permissions were enforced.</p>
+
+    <h2 id="verify-the-business-change">A support agent needs more than a green message</h2>
+    <p><strong>Principle:</strong> verify the current business change rather than the latest successful technical message. A status describes an operation. It does not necessarily describe the operation that the business is waiting for.</p>
+    <p>Imagine that a customer record in SAP MDG has a delivery setting called <code>OLD</code>. At 09:45 a message transfers that setting successfully. At 10:15 the source changes the setting to <code>NEW</code>. Five minutes later, S/4 still shows <code>OLD</code>. The support team finds the successful message and asks the assistant to repeat it. Before reaching for an AI model or an integration tool, ask one question: which change did that message actually carry?</p>
+    <p>The gap is between the new source change and an event carrying that change, not necessarily between two systems. It may indicate a missing outbound event, a delay, or simply incomplete logs. An assistant can ask for the relevant event without claiming that it knows the cause. Repeating the previous message might send the older value again.</p>
+    <p>This is where an LLM and a small engineering tool can work together. The model can interpret an incident description and explain the next investigation. A read-only tool should check the object identity, the source change, the message reference and the observed target value. The application, not the model, must enforce the permission boundary. If the tool cannot establish the relationship, another confident sentence is not a substitute for evidence.</p>
+    <h3>Try the same decision without an LLM</h3>
+    <p><a href="https://github.com/dkharlanau/sap-agentic-operations">SAP Agentic Operations</a> is an independent, local Python toolkit maintained by Dzmitryi Kharlanau. Its incident analyzer reads an evidence pack: a manifest and small CSV files for source changes, messages, identity mapping and target observations. The example is not a connection to SAP or a deployed support agent.</p>
+    <p>With Python 3.11 or later, use the exact public version tested on 22 December 2026:</p>
+    <pre><code>git clone https://github.com/dkharlanau/sap-agentic-operations.git
+cd sap-agentic-operations
+git checkout 5a860bce8d77fcaa300543b606ec5dc32e4652a9
+python3 sao.py incident analyze examples/evidence-packs/customer-replication-missing-event --output demo-report</code></pre>
+    <p>Open <code>demo-report/incident-report.json</code>. The checked-in case returned <code>insufficient_evidence</code>, with the classification <code>current_outbound_event_not_proven</code>. It asks for a message associated with the current change and does not permit execution.</p>
+    <p>For the next exercise, make a copy of the <a href="https://github.com/dkharlanau/sap-agentic-operations/tree/5a860bce8d77fcaa300543b606ec5dc32e4652a9/examples/evidence-packs/customer-replication-missing-event">fixture folder</a> named <code>practice</code>. Add the following row to <code>practice/messages.csv</code>, keeping the original row:</p>
+    <pre><code>MSG-200,CHG-200,C-100,success,2026-08-25T10:16:00Z,BP-501,accepted,M1</code></pre>
+    <p>Run the analyzer again with <code>practice</code> as the input and <code>practice-report</code> as the output. It returns a recommendation instead of closing the issue because the target value is still old. Next, change the target value from <code>OLD</code> to <code>NEW</code> in <code>practice/target_state.csv</code>, keeping its observation time. The read-only result becomes <code>business_state_verified</code>. Finally remove <code>CHG-200</code> from the new message's change ID field, leaving that field empty. Even with a correct target value, the analyzer again reports insufficient evidence. A message time alone cannot establish the link to the change.</p>
+    <p>In five local runs, including one with a target observation made before the current message, the analyzer returned the expected classifications and kept <code>execution_allowed</code> false. These are checks of a defined set of sample records. In a real landscape, a matching target value might have been written by another process; inspect the receiving audit trail or a confirmed application result before claiming causal completion. No SAP connection, model call or production effectiveness was tested.</p>
+    <p>Remember the three questions: which change, which message, which target observation? The <a href="/labs/enterprise-context/mdg/replication/">MDG replication guide</a> explains how to follow those boundaries in more detail. The <a href="/labs/ai-ready/video-lessons/">AI Engineering programme</a> explains how to put evidence selection, tool permission and evaluation around an LLM.</p>
 
     <h2>Where AI helps and where rules are better</h2>
     <p>Use AI where the input is messy and interpretation has value: text classification, evidence extraction, semantic retrieval, summarization, comparison, and explanation. Use deterministic automation where the rule is stable and testable: required-field checks, routing by known codes, scheduled monitoring, exact validations, or a well-defined API workflow.</p>
