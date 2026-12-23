@@ -132,6 +132,7 @@ jobs:
             reports/content-review-queue.md
             reports/content-quality-initial-rollout.md
           if-no-files-found: ignore
+          retention-days: 7
 
       - name: Check local links
         run: python3 scripts/check_links.py _site
@@ -178,6 +179,7 @@ jobs:
             reports/seo/lab-link-gaps.csv
             reports/seo/lab-link-gaps.md
           if-no-files-found: ignore
+          retention-days: 7
 
       - name: Check sitemap policy
         run: python3 scripts/check_sitemap_policy.py --site-dir _site --repo-dir . --fail-on-critical
