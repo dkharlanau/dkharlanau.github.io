@@ -32635,10 +32635,16 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 5923,
-        "heading_count": 1,
+        "body_characters": 18566,
+        "heading_count": 7,
         "headings": [
-          "After listening: build the smallest useful semantic layer"
+          "Start with a business glossary that can change a design",
+          "What an ontology actually adds",
+          "From an agreed meaning to a decision",
+          "The result belongs to a person, a record and a time",
+          "After listening: build the smallest useful semantic layer",
+          "After listening: identify a fact you can actually use",
+          "Update log"
         ],
         "internal_link_count": 6,
         "decision": "ready",
