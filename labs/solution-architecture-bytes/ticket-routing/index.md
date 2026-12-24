@@ -23,7 +23,7 @@ status: reviewed
 verified: true
 robots: index,follow
 sitemap: true
-last_modified_at: '2026-12-16'
+last_modified_at: '2026-12-24'
 last_reviewed: '2026-12-16'
 review_method: Agent review of public sources and the proposed design. The scenario and pilot size are illustrative.
   No implementation or measured result is claimed.
@@ -80,33 +80,47 @@ semantic_links:
 
 {% include labs/solution-byline.html %}
 
-“The replacement arrived broken and the original invoice is still wrong.” I can label that message correctly twice and still send the customer to the wrong desk.
+A ticket classifier should help the customer reach the first team that can take a useful action. Correctly identifying the subject of a message is not the same thing as choosing the right owner. Unless we separate those questions, a very accurate classifier can make a service desk less effective.
 {: .journal-lead}
 
-The [AWS support demonstration]({{ page.source_links[0].url }}) connects email, Jira Service Management and generative models. I would start a smaller experiment with a service team. Can we remove one avoidable transfer before we invest in drafting a reply?
+Imagine a customer writes that the replacement part arrived damaged and the original invoice is still wrong. The message contains two recognisable problems: Logistics needs to investigate the replacement, and Billing needs to check the invoice. A topic classifier might correctly identify both. That still does not tell us who should own the conversation or how the two teams should work together. If we send the ticket to Billing, they may correct the invoice and then transfer the customer to Logistics. If we send it to Logistics, they may replace the goods but never tell Billing that another action is pending.
+
+The [AWS demonstration of customer support automation]({{ page.source_links[0].url }}) connects email, Jira Service Management and generative models. I would begin with a smaller question in our example: can we remove one avoidable transfer before anyone tries to generate a customer reply? That is easier to measure and lets us learn whether the classification really helps the service team.
 
 ## The last queue is an unreliable training label
 {: #problem}
 
-A billing specialist may close a ticket after Logistics has already organised a replacement. Training on the closing team teaches a model where the last line was entered. I want the first team that could take a useful action.
+Suppose we have several thousand historical tickets with an assigned queue. It looks like a ready-made training dataset. The danger is that the final queue may tell us where somebody closed the ticket, not where the customer should have been sent initially.
 
-Ask two dispatchers to label the first message with that rule. Keep a separate mixed category when the desks disagree. Split the sample by conversation and time before training. Remove quoted replies and old queue signatures so the classifier cannot read yesterday’s answer.
+Think of the replacement and invoice example. Logistics might first arrange a proper replacement, then ask Billing to correct the amount due. The eventual closing record belongs to Billing. A model trained to predict the team that closed the case can learn the wrong lesson about the original message. It may reproduce historical handoffs rather than help prevent them.
+
+Before choosing a training framework, I would sit with two dispatchers and define the actual target: which team can take the first useful action on the information available at intake? Agree a local precedence rule for cases requiring multiple teams. In our example the service owner has decided that replacement handling leads the case, while Billing receives a linked internal task. That is a design assumption, not a general rule for every service desk.
+
+Keep both the business topics and the proposed first owner in the annotation where possible. A message with two topics is not automatically a single-label routing case. If the dispatchers disagree about the primary responsibility, record that disagreement. A mixed or unclear category is a valid result; do not force a model to decide a policy issue the organisation has not resolved. Record the operational requirements before training: supported languages, permissible queues, the maximum wait for a dispatcher and the priority rule for mixed cases. Those are service decisions; training accuracy cannot supply them.
+
+The dataset should reflect the input that the classifier will actually receive. A new ticket does not yet contain the later answer from an employee or the final queue name. Remove quoted resolution messages, queue signatures, and labels that are available only after routing. Split by whole conversation so similar replies to the same ticket cannot appear in both training and testing. Keep a later time period for evaluation, particularly when the product catalogue or support rules have changed. An excellent test score is not useful if the model already knew yesterday's answer from the same conversation.
 
 ## Where a classifier fits in the service desk
 {: #architecture}
 
-I would test keyword rules and a [sparse text classifier]({{ page.source_links[2].url }}) first. Then try [SetFit]({{ page.source_links[1].url }}) with a multilingual sentence model. Compare the same queues on the same held-out conversations by language.
+The intake component receives the first customer message and creates a case in the support workbench. It preserves the original language and body under the appropriate access controls. A preprocessing component prepares the part of the text the classifier is allowed to use. It may strip boilerplate and quoted history that would not be available on a real first message, while retaining the customer's problem. Do not remove useful negative words or identifiers just because they make the text less tidy.
+
+I would start with two baselines. The first is the dispatch policy the desk already uses, perhaps a small rule set for recognised product categories or service request types. The second is a [sparse text classifier]({{ page.source_links[2].url }}) built with a library such as scikit-learn. Sparse text features represent patterns of words or character sequences numerically without needing a large language model to generate an explanation. The classifier can learn associations between those patterns and the agreed first-owner labels. It is a relatively small, inspectable option that is useful when the labels are stable and recurring message patterns are informative.
+
+Next I would compare it with [SetFit]({{ page.source_links[1].url }}), which supports few-shot fine-tuning of sentence-transformer models. A sentence transformer produces an embedding, a numerical representation of the text. With a multilingual checkpoint that covers the supported languages, we can test whether similar problems written differently or in different languages are represented usefully for classification. That is not a promise of equal performance across languages. A model that works well on English invoices may still fail on technical complaints written in another language, and a small training sample cannot justify a broad performance claim.
 
 {% include labs/solution-architecture.html %}
 
-A model score of 0.91 is useful for ranking candidates. I would want to see the mistakes in that score band before allowing an automatic move. A single overall threshold can give a smaller language group a much worse service.
+The collector of those predictions should not be the authority for all routing. The application takes the predicted labels or rankings, checks the current dispatch policy and decides whether the case is eligible for an automatic recommendation. For unclear or mixed messages, it requests human review. A large number such as a score of zero point nine one is not automatically a ninety-one percent chance of being correct. The score may be poorly calibrated, especially after a vocabulary change. Measure the error rate among the cases actually accepted within that score range on independent data.
 
-The integration gets permission to read the initial message and suggest a queue. I would keep internal notes and attachments outside the classifier. A request that only makes sense with its attachment goes to a dispatcher.
+The integration that writes to Jira should have permission only for the supported assignment operation and permitted fields. The classifier receives the initial message it is authorised to process, not unrestricted internal notes, invoice attachments or other customer records. If the message cannot be understood without an attachment, a dispatcher with appropriate permission should open it. If the queue permissions differ, ensure that assigning a ticket or creating a linked task does not expose protected billing information to a team that has no need to see it. Classification output cannot change those access rules. A classifier timeout, stale queue policy or unavailable model should send the intact message to a named dispatcher as the fallback. The intake and service deadline must remain visible even when auto-routing fails.
 
-My acceptance test starts with a bilingual complaint and an invoice attachment. I would accept an extra manual review here. The other option carries a larger risk if Logistics sees billing details it has no reason to read.
+The architectural choice is between routing more tickets automatically and controlling the cost of a wrong transfer. A slightly more selective model might route fewer messages but cause fewer customers to repeat their story. An extremely selective one may look accurate because nearly everything goes to the manual queue. We need to account for the work we avoid and the work we move to somebody else.
 
 ## Follow the customer through both desks
 {: #walkthrough}
+
+Let us return to ticket T91. The message contains both the damaged replacement and the disputed invoice. A sparse classifier ranks Billing highest because the invoice terms are familiar. A semantic classifier also assigns a strong score to Logistics. The first-owner policy says that such a mixed request needs a dispatcher, rather than whichever score is largest.
 
 <figure class="atlas-process-map" aria-labelledby="case-flow">
   <figcaption id="case-flow">One customer, one accountable owner</figcaption>
@@ -120,9 +134,25 @@ My acceptance test starts with a bilingual complaint and an invoice attachment. 
 
 {% include labs/solution-choice.html %}
 
+The dispatcher examines the original message, chooses Logistics as the accountable owner for the customer conversation, and ensures the billing question is recorded for a linked internal action. The two problems remain visible without opening two independent customer conversations. The assistant's ranking helped the dispatcher find the alternatives, but the policy determined how to coordinate them.
+
+Now suppose the same customer sends the message in Polish with an English product name and a local invoice term. A language-detection step might infer Polish, but that does not tell us whether the model has seen similar bilingual cases. Use representative mixtures in the evaluation. If a prediction relies on a language that we have insufficient evidence to support, keep the message intact and send it for an authorised manual decision. Do not silently accept lower confidence or lose information by inventing a translation.
+
+The recorded evaluation needs to include the queue recommendation, the version of the model and policy, the dispatcher outcome, and whether the customer had to explain the problem again. If the dispatcher overrules the suggested owner, the reason can help identify a policy gap or a mistaken prediction. Do not blindly feed every override into the next training set. Some overrides may be made because a queue was temporarily unavailable, not because the model misread the message.
+
 ## The chart I would show the service owner
 {: #pilot-test}
 
-For each language, plot the share of messages the classifier would route against the fraction sent to the wrong first owner. Show the manual queue size next to it. A model can improve accuracy by refusing almost every difficult case.
+For each supported language, measure the fraction of tickets that the proposed policy would automatically route. Among those routed, count the share whose first owner is wrong. Alongside those measurements, show the number of manually reviewed cases and the time required to resolve the actual handoff. An overall average can hide poor service for a smaller language group, while a high automatic accuracy number can hide a growing manual queue.
 
-I would keep the rules if the model only improves easy password enquiries. Replay the next product launch with an unseen defect code. The useful failure is a visible request for review, with the message intact.
+Start in observation mode with the same held-out cases for the rules, sparse classifier and SetFit model. Keep the language groups and mixed requests visible. Choose thresholds on a separate validation set, not by adjusting them until the held-out test looks good. Evaluate again after a vocabulary or queue-policy change. A new product defect code or a bilingual complaint should lead to a visible review request if the evidence is insufficient, not an arbitrary confident transfer.
+
+If a simple rule recognises the predictable enquiries and a dispatcher handles the rest with acceptable effort, keep that solution. Extend the model only when it demonstrably reduces avoidable transfers without worsening access, language coverage or the manual workload. I would pay particular attention to cases where a wrong first assignment exposes sensitive information or leaves a time-sensitive customer request waiting.
+
+The three words I keep in mind are topic, owner and action. What is the customer asking about? Who is responsible for moving the case forward? What should that person be able to do? A model is useful when it helps the desk answer those questions, not when it merely assigns a label that looks convincing.
+
+**After listening: Read the coverage next to error.** Take a prepared comparison with nineteen correct and one incorrect English auto-routes, and two incorrect Polish auto-routes plus two Polish cases held for review. Calculate the accepted-error rate separately for each language and the manual coverage. A combined accuracy score hides the smaller group. Ten prepared policy and metric assertions passed; these inputs are not calibrated predictions, actual classifier performance or production thresholds.
+
+## Update log
+
+- **24 December 2026:** Expanded narrated multilingual routing, label quality, baseline comparison, selective coverage, and accountable ownership.

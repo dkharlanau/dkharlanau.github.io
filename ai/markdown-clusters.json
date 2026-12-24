@@ -42780,13 +42780,14 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 3096,
-        "heading_count": 4,
+        "body_characters": 11766,
+        "heading_count": 5,
         "headings": [
           "Two writes that belong together",
           "What happens between a seller edit and a search hit?",
           "Rebuild the index while a withdrawal is in flight",
-          "The number I would put beside search latency"
+          "The number I would put beside search latency",
+          "Update log"
         ],
         "internal_link_count": 0,
         "decision": "ready",
@@ -43170,13 +43171,14 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 3499,
-        "heading_count": 4,
+        "body_characters": 12141,
+        "heading_count": 5,
         "headings": [
           "A booking is a promise with conditions",
           "Where Salesforce ends and the workflow begins",
           "A crew is due at eight",
-          "Change the process with jobs already waiting"
+          "Change the process with jobs already waiting",
+          "Update log"
         ],
         "internal_link_count": 0,
         "decision": "ready",
@@ -43501,13 +43503,14 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 3476,
-        "heading_count": 4,
+        "body_characters": 11862,
+        "heading_count": 5,
         "headings": [
           "Read the environment from the asset record",
           "An agent returns a review comment",
           "Change the draft during the check",
-          "Give the reviewer the hard examples"
+          "Give the reviewer the hard examples",
+          "Update log"
         ],
         "internal_link_count": 0,
         "decision": "ready",
@@ -43747,13 +43750,14 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 3162,
-        "heading_count": 4,
+        "body_characters": 11472,
+        "heading_count": 5,
         "headings": [
           "Start with the minutes people would dispute",
           "A recording, two models and one local file",
           "What happens to Maya’s task?",
-          "When I would remove the second model"
+          "When I would remove the second model",
+          "Update log"
         ],
         "internal_link_count": 0,
         "decision": "ready",
@@ -43957,7 +43961,7 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 7394,
+        "body_characters": 15105,
         "heading_count": 7,
         "headings": [
           "Choose the unit before computing a delay",
@@ -44589,13 +44593,14 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 2953,
-        "heading_count": 4,
+        "body_characters": 12136,
+        "heading_count": 5,
         "headings": [
           "Give the billing event a smaller job",
           "Where would I store the answer?",
           "Replay a renewal after the feature ends",
-          "When “empty” is a dangerous answer"
+          "When “empty” is a dangerous answer",
+          "Update log"
         ],
         "internal_link_count": 0,
         "decision": "ready",
@@ -44837,13 +44842,14 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 3093,
-        "heading_count": 4,
+        "body_characters": 12224,
+        "heading_count": 5,
         "headings": [
           "The last queue is an unreliable training label",
           "Where a classifier fits in the service desk",
           "Follow the customer through both desks",
-          "The chart I would show the service owner"
+          "The chart I would show the service owner",
+          "Update log"
         ],
         "internal_link_count": 0,
         "decision": "ready",
