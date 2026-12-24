@@ -22,7 +22,7 @@ status: reviewed
 verified: true
 robots: index,follow
 sitemap: true
-last_modified_at: '2026-12-16'
+last_modified_at: '2026-12-24'
 last_reviewed: '2026-12-16'
 review_method: Agent review of the public evidence and product scope. The scenario and size are illustrative. No client delivery or tenant test is claimed.
 search_intent: "Check a sales price file on a PC before it reaches SAP architecture, alternatives, risks and pilot size"
@@ -72,29 +72,47 @@ semantic_links:
 
 {% include labs/solution-byline.html %}
 
-One price ends on 30 June. The next starts on 30 June. I would put those two lines in front of Sales before asking anyone to build a new pricing interface.
+The cheapest reliable validation is often the one that happens before a change reaches the business system. But local validation and final business acceptance are different responsibilities. A tool that checks a price file should explain which rules it has verified and which questions only SAP and the pricing owner can answer.
 {: .journal-lead}
 
-The [UK Department for Education’s FIS]({{ page.source_links[0].url }}) is a useful design reference from outside SAP. Providers can check a file locally before submission. I borrowed that separation for a distributor whose pricing analysts work with spreadsheets on managed PCs.
+Imagine a pricing analyst prepares a file to change the price of a product from July. The old price ends on the thirtieth of June, and the new price also starts on the thirtieth of June. Both dates are inclusive according to this company's proposed rule. For one day, two records claim to represent the applicable price.
 
-## Find the one day both prices claim
+The mistake is easy to see when there are two lines on a page. It becomes harder in a spreadsheet with thousands of products, customers and date ranges. Sending the entire file to SAP and waiting for an error is one way to discover the problem. I would prefer to catch simple, well-defined mistakes on the analyst's own computer.
+
+The [UK Department for Education's offline checking tool]({{ page.source_links[0].url }}) provides a useful analogy. Validate a file using a known version of the rules before it is submitted to its destination. The industry is different, but the architecture question is the same: what can the receiving system verify, and what can we help the person verify earlier?
+
+## Understand the business key before validating the dates
 {: #try-it}
 
-[Open the offline checker](/assets/downloads/price-file-check.html) or <a href="/assets/downloads/price-file-check.html" download="price-file-check.html">save the single HTML file</a> and open it in a desktop browser. No installation or SAP account is required. Try the example, change the second start date to 1 July and check it again.
+[Open the offline checker](/assets/downloads/price-file-check.html), or <a href="/assets/downloads/price-file-check.html" download="price-file-check.html">save the single HTML file</a> and open it in a desktop browser. No installation or SAP account is required. We will use a simplified teaching format with customer, product, currency, starting date, ending date and price.
 
-The exercise uses a simplified UTF-8 CSV for one sales organisation, condition type and unit. Dates include both endpoints. The key is customer, product and currency. Two active rows for that key violate this distributor’s requirement, even if their prices agree. The sample has a second customer with the same product so you can see where the comparison must stop.
+For this exercise, we assume one sales organisation, one condition type and one unit of measure. The combination of customer, product and currency identifies a group of records. In an actual SAP pricing solution the relevant condition type, condition table and access determine which business attributes make up the condition key. Other commercial dimensions may be needed. The key in our demonstration is deliberately smaller than the key in a real pricing interface.
 
-## How much can a browser prove?
+Consider customer C01 and product P17. The current price in euros covers the first to the thirtieth of June. A second euro price for the same customer and product begins on the thirtieth of June and extends into July. Those two intervals share one date. If the next row belongs to customer C02, the same product and date range do not necessarily conflict. We are comparing two independent customer agreements. This is why grouping by the correct business key comes before validating any dates.
+
+Dates bring their own engineering decisions. Can a record start and end on the same day? Does the end date count as part of the active period? What is the representation of an open-ended agreement? For the example, we use valid calendar dates in year-month-day format and include both start and end. Two intervals overlap whenever the start of one is not later than the end of the other, and its end is not earlier than the other start. If one ends on the thirtieth and the other starts on the first of July, they do not overlap.
+
+In the checker, identifiers and dates are validated, and positive prices with up to two decimal places are accepted. These rules define a teaching CSV, not a full currency implementation or a general SAP pricing template. The tool does not tell the employee which price should win. Even a duplicated record with the same amount violates the proposed requirement for one active price per key. A pricing owner must decide what the two lines are supposed to mean.
+
+## Give the desktop tool a bounded responsibility
 {: #architecture}
 
-Try the checker with the network disconnected. The useful boundary is easy to demonstrate. An analyst can catch a conflict inside a file while having no idea what price is already active in SAP.
+The offline solution is a single HTML document with JavaScript that runs within the browser. The [browser File API]({{ page.source_links[2].url }}) lets a user select a local file for processing by the page. The checker reads the selected text, checks its format, groups records and looks for conflicts. The current tool has no network requests or browser storage and does not modify the input file or SAP.
 
 {% include labs/solution-architecture.html %}
 
-Give C01 a second row starting on 1 July and the local overlap disappears. Now imagine a third record in SAP valid through 15 July. I would show both outcomes in the demo before anyone uses a green result as permission to import.
+The overlap algorithm is worth understanding. First check the file shape, keys, dates and price format, reporting errors against the source lines. Rows without a valid key or calendar interval cannot take part in the comparison. A price-format error is also reported, even if its dates can still be compared. For each usable key, sort its periods by starting date. Walk through the sorted list and retain the earlier record with the furthest ending date so far. If the next record begins on or before that ending date, the two records overlap. Keep the furthest ending date for the next comparison. Checking only the immediately preceding row can miss a long interval that contains several shorter ones.
 
-## Where the desktop check ends
+The checker accepts up to five thousand data rows or one MiB of input and flags a conflicting earlier period for each later row where it detects an overlap. It is not a complete list of every possible conflicting pair. For a person correcting a file, an identified pair of source lines is useful; for a downstream remediation report, all affected records or all pairs might be required. That would be a separate output contract and should be designed explicitly.
+
+The operational advantages are clear. There is no need to upload customer-specific spreadsheets to a new web service. An analyst can repeat the same checks with a downloaded copy even when SAP is not available. A straightforward rule also does not require an LLM. An AI assistant could help explain an exception or navigate approved documentation, but it should not calculate the definitive validity intervals or rewrite the agreed price based on a guess.
+
+Local processing does not eliminate every data risk. A browser may be on a managed or unmanaged laptop; files and exported reports can remain on disk or appear in backups. The company needs to approve distribution, access and retention. I would demonstrate the checker with sample records and distribute only a reviewed version, rather than telling employees to open an arbitrary HTML file they receive from somewhere.
+
+## Now hand the corrected file to the SAP specialist
 {: #handoff}
+
+Return to the original June example. After we identify the shared date, the pricing analyst checks the approved commercial agreement. The intended new price is valid from the first of July. The analyst corrects the source row and reruns the local checker. In the provided sample, change the second start date to 2027-07-01 and run it again. The file now contains no overlapping dates under our narrow rule.
 
 <figure class="atlas-process-map" aria-labelledby="case-flow">
   <figcaption id="case-flow">Two rows for one customer can cover the same day</figcaption>
@@ -108,13 +126,27 @@ Give C01 a second row starting on 1 July and the local overlap disappears. Now i
 
 {% include labs/solution-choice.html %}
 
-The browser [File API]({{ page.source_links[2].url }}) lets the user choose the input. The example checks only the selected rows. It has no visibility of existing SAP conditions, scales or approval history. A green result can coexist with a conflicting live record.
+We are not ready to import just because that result is green. Suppose SAP already holds another valid record for the same pricing condition, ending on the fifteenth of July. The local checker sees only the selected file, not that existing record. The import may create or modify condition records and their validity periods according to the receiving functionality and system configuration.
 
-[SAP documents spreadsheet work in Manage Prices – Sales]({{ page.source_links[1].url }}). The CSV here is a teaching format. Use the supported template for the target release and normal SAP permissions. I would require the pricing specialist to compare a test order on each side of the boundary before releasing a price change.
+[SAP's Manage Prices – Sales documentation]({{ page.source_links[1].url }}) describes the maintenance of sales pricing condition records and spreadsheet import. SAP documentation also explains how [the condition table holds validity and key information](https://help.sap.com/docs/SAP_S4HANA_ON-PREMISE/7b24a64d9d0941bda1afa753263d9e39/b48dc95360267214e10000000a174cb4.html?locale=en-US). The actual overlap behaviour can depend on the released application, condition key and operation. Some supported workflows can adapt existing validity periods when a new condition is created. Therefore the local rule rejecting overlaps represents our chosen pre-submission policy, not proof that all overlaps in SAP are invalid or will be rejected by SAP.
 
-## What I would put on every PC
+I would verify the supported target template, actual condition type and table, intended create or change operation, existing records and required approvals in the target landscape. Test order pricing on the day before the boundary, the boundary day and the day after. Include a quantity break if the condition has scales, and another customer if the change must remain isolated. What we want to demonstrate is the resulting business price in a representative sales document, not just a successful upload.
+
+If the upload response is lost, the specialist should check the supported import result and existing target records before retrying. A local check cannot decide whether a previous submission succeeded. In a more automated solution, the import process needs a traceable file version, record identity and an authorised recovery procedure.
+
+## Make each release of the checker identifiable
 {: #version}
 
-Distribute the same reviewed tool version and keep the rule ID on each exception report. Use synthetic data for the demonstration. In a company rollout the owner should approve the file location, retention and disposal of any exported reports. A browser tab cannot govern the laptop’s backups.
+I would keep the checker and its small regression cases together in source control, with a visible rule-set version in each exported report. One change might introduce a new validation rule, such as restricting the accepted date range. Another may fix a bug in grouping or handling malformed input. The person reviewing a report should be able to see which tool version produced it, and the team should be able to reproduce the same result from controlled test data.
 
-The biggest risk is an old rule producing a plausible result. Rehearse recovery with a previous version and an input that passes only the old rule. If the business needs a guarantee that every user checks today’s live prices, my choice would change to a managed service with a current SAP read.
+For a pilot, prepare a clean file, a one-day overlap, a nested interval, a reversed date, a duplicate and an independent customer. Verify that a corrected file passes and the invalid examples are reported. Then deliberately use a scenario that passes the local rules while conflicting with an existing target record in a test environment. The boundary between the two checks should be obvious to the pricing analyst.
+
+If the business requires a guaranteed current view of SAP pricing conditions before submission, a managed service with a supported SAP read may be a better option. Such a service adds authentication, connectivity, data protection and an operational owner. A local checker is a better first choice when file-internal errors are common, confidentiality matters and the checks can be described precisely without live data.
+
+My mental model is check the file, check the system, check the business result. The file proves that a proposed change satisfies a limited set of local rules. SAP confirms the actual condition records and permitted operations. The pricing test confirms the expected outcome for a customer. Keeping those three responsibilities distinct gives an architect a much more useful definition of a successful pricing change.
+
+**After listening: Run the actual local checker.** [Open the offline checker](/assets/downloads/price-file-check.html). Change the second start date to 2027-07-01 and rerun. Try a nested interval and a separate customer. Twelve assertions passed against the existing JavaScript validator function, without exercising the browser UI or SAP. A local pass is not permission to import.
+
+## Update log
+
+- **24 December 2026:** Expanded the narrated price-file validation design around the complete business key, inclusive dates, local versus SAP acceptance, and versioned checks.

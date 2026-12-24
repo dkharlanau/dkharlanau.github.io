@@ -14,14 +14,14 @@
     "status": "reviewed",
     "verified": true,
     "last_reviewed": "2026-12-16",
-    "last_modified_at": "2026-12-16",
+    "last_modified_at": "2026-12-24",
     "evidence_review_mode": "Agent review of the public evidence and product scope. The scenario and size are illustrative. No client delivery or tenant test is claimed.",
     "publication_wave": null,
     "date_published": null,
-    "content_updated_at": "2026-12-16",
+    "content_updated_at": "2026-12-24",
     "last_reviewed_at": "2026-12-16",
     "schema_updated_at": null,
-    "significant_lastmod": "2026-12-16"
+    "significant_lastmod": "2026-12-24"
   },
   "search": {
     "intent": "A Joule skill for a retail launch across SAP and a store portal architecture, alternatives, risks and pilot size",
