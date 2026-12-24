@@ -7340,8 +7340,8 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 8545,
-        "heading_count": 12,
+        "body_characters": 12588,
+        "heading_count": 14,
         "headings": [
           "The problem this architecture solves",
           "Start with the support decision, not with the agent",
@@ -7349,6 +7349,8 @@
           "Read wide, act narrow",
           "Example: a blocked sales order",
           "Test a read-only SAP support assistant",
+          "A support agent needs more than a green message",
+          "Try the same decision without an LLM",
           "Where AI helps and where rules are better",
           "What the agent should say when evidence is weak",
           "Check the retrieval boundary",
@@ -7356,7 +7358,7 @@
           "The boundary that matters",
           "Related Pages"
         ],
-        "internal_link_count": 10,
+        "internal_link_count": 12,
         "decision": "ready",
         "reason": "Markdown has the minimum title, description, permalink, heading, and substantive-content signals.",
         "indexable": true,
