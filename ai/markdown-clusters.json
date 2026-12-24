@@ -42639,13 +42639,15 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 3522,
-        "heading_count": 4,
+        "body_characters": 13031,
+        "heading_count": 6,
         "headings": [
           "Give the reviewer the original pixels",
           "How do we connect a scan to equipment?",
           "Both readings pass the lookup",
-          "What would make me stop the batch?"
+          "What would make me stop the batch?",
+          "After listening: separate the reading from the equipment link",
+          "Update log"
         ],
         "internal_link_count": 0,
         "decision": "ready",
@@ -42986,13 +42988,15 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 3504,
-        "heading_count": 4,
+        "body_characters": 11883,
+        "heading_count": 6,
         "headings": [
           "What actually runs on the PC?",
-          "Who has the right to book the truck?",
-          "The label is missing. Is the booking missing too?",
-          "A successful click can be an expensive failure"
+          "Treat preparation, submission and confirmation as separate states",
+          "Follow delivery D81 through the desk",
+          "A successful click can be an expensive failure",
+          "After listening: recover the dispatch booking",
+          "Update log"
         ],
         "internal_link_count": 0,
         "decision": "ready",
@@ -43657,13 +43661,15 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 3545,
-        "heading_count": 4,
+        "body_characters": 13125,
+        "heading_count": 6,
         "headings": [
           "Start with a list of places searched",
           "How do we preserve the origin of a copy?",
           "The copy and the original answer different questions",
-          "Give the reviewer a deliberately unreadable file"
+          "Give the reviewer a deliberately unreadable file",
+          "After listening: reconcile the source manifest",
+          "Update log"
         ],
         "internal_link_count": 0,
         "decision": "ready",
@@ -43921,8 +43927,8 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 11205,
-        "heading_count": 8,
+        "body_characters": 18417,
+        "heading_count": 10,
         "headings": [
           "How the app connects to S/4HANA",
           "What we add to the SAP mobile stack",
@@ -43931,7 +43937,9 @@
           "Follow the 36 cartons",
           "What if the reply never arrives?",
           "The pilot I would run",
-          "What would change my decision?"
+          "What would change my decision?",
+          "After listening: trace an uncertain receipt",
+          "Update log"
         ],
         "internal_link_count": 3,
         "decision": "ready",
@@ -44269,13 +44277,15 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 3321,
-        "heading_count": 4,
+        "body_characters": 13990,
+        "heading_count": 6,
         "headings": [
           "Who can release the next operation?",
           "Which record lets a supervisor close the shift?",
           "Follow a shift of 100 pieces",
-          "The last confirmation is missing"
+          "The last confirmation is missing",
+          "After listening: reconstruct the shift",
+          "Update log"
         ],
         "internal_link_count": 0,
         "decision": "ready",
