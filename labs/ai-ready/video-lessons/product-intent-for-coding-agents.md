@@ -45,35 +45,73 @@ semantic_links:
 ---
 # The Code Is Correct. Is It the Right Change?
 
-**Before you ask an agent to change a rule, tell it what the rule protects.** An agent can implement the request exactly as you wrote it and still undo a decision the business needs. A test proves the behaviour you specified. It cannot tell you whether you specified the right thing.
-
 ## Forty orders and one tempting button
 
-Imagine a team with forty orders waiting for confirmation. Opening each row and pressing the same button is slow. The team asks for “Confirm all.” A coding agent adds it and writes a test that checks all forty orders change status. The test passes. During review, someone finds the issue that removed the old button. Reviewers had used it to confirm orders they had not checked, including orders with a delivery exception. The agent solved the request as stated. It had no reason to know the original decision.
+A team of order reviewers has a problem. They need to open forty orders one by one and press the same confirmation button. Somebody proposes a new feature: Confirm all.
 
-The important question is whether we are removing forty clicks or removing forty checks. Those are not the same change. I would take the request and the old decision to whoever owns the order process. If the goal is to save clicks, allow batch confirmation for orders already reviewed. If the business wants certain orders to skip review, that is a policy change. Someone needs to name the eligible orders and decide what happens when an exception appears.
+A coding assistant implements the operation. It adds a button, connects it to the service, and provides a test which shows that all forty orders change status.
 
-I would also ask what “reviewed” means. Opening a row is not necessarily a review. Use the approved record of a completed check, and attach it to the version of the order that was checked if later edits can change the result. Otherwise an order can be marked ready using a review of an address that no longer exists. That is easy to miss in a demo because the test orders never change between review and confirmation.
+Then a reviewer finds an old issue in the project. A similar batch operation was removed because orders with delivery exceptions were being confirmed without a necessary review.
 
-There is a second side to this. Suppose the agent takes the safest route it can think of and disables the button whenever a selection includes an unchecked order. Nobody gets confirmed by mistake. But a reviewer now has to find the unchecked row and build the selection again. That is not the workflow we meant to improve. A good example must show what the system allows as well as what it blocks. Here, the checked order moves forward and the unchecked one stays put. Neither “confirm everything” nor “confirm nothing” meets that promise.
+The new implementation did precisely what the feature title asked for. But did we want to remove forty clicks or forty reviews? Those two things are very different from a business point of view.
+
+This is what I mean by product intent. It's the purpose of the requested change, together with the protections and limitations that remain important. When a coding agent is given a task, it needs that context as much as it needs to find the right source file.
+
+Let's investigate what the reviewers actually need. They may have already completed their reviews and want to avoid repetitive confirmation actions. For that case, we could introduce a batch operation which applies confirmation to eligible orders. We wouldn't have to remove the requirement for a review of each order.
+
+Now imagine the selection contains ten reviewed orders and one order with a delivery exception that nobody has reviewed yet. What would the users expect?
+
+Some might prefer to confirm the ten and leave the eleventh open. Others might expect the entire batch to be held until all selected orders are eligible.
+
+This is a genuine product decision. For the example, the owner chooses per-order eligibility, with a clear result for every selected row. The reviewed orders can advance, and the unreviewed one remains open. We save unnecessary actions without weakening the business rule.
+
+If the owner later wishes to exempt certain kinds of order from the review process, that is a separate policy. We need a clear definition of the exempt cases and the authority to decide it. A convenience improvement shouldn't quietly introduce that exemption.
 
 ## Give the agent the decision and its limits
 
-I would put four things in the work item: the user need, the existing rule, the approved scope of the change, and a case that must not pass. A short decision record with its owner and a link to the older issue is enough. Do not hand over a folder of old conversations and ask the agent to decide which decision still applies. If two records conflict, resolve the conflict with the current owner or keep it out of the change.
+There is a useful distinction between looking at what the software does and understanding why it does it.
 
-For the first version, I'd use a mixed selection: one checked order, one unchecked order, and one that changed after it was checked. Under a policy that ties the check to an order version, only the first should be eligible. Tell the operator what was skipped and why. Put that eligibility check in the service that changes the status, not only in the screen that shows the selection. Two reviewers can change the same order between the moment the screen loads and the moment somebody presses the button.
+In the old issue, somebody recorded that the batch operation was removed because of unreviewed exceptions. A coding assistant might discover this note while reading the project history. If we only search for functions related to order confirmation, we may never see the reason behind the old decision.
 
-Before the first edit, I'd ask the coding agent to repeat the change back in its own words. “I'll add one batch action. The service will still check every selected order. I won't change who can approve an order or what counts as a review.” That is a useful reply because a reviewer can correct it in thirty seconds. A promise to “respect existing behaviour” is harder to check. The model helps read the issue, find the relevant code and propose a patch. It is the process owner who settles the rule and the service code that enforces it.
+That does not mean every historical issue describes current policy. The project may have changed since it was closed, and the existing process documentation may say something else. If there is a conflict, I would bring the two sources to the process owner and resolve the relevant question before implementation.
 
-Start with the work tracker, a decision note in the repo, and ordinary tests. Check the rule close to the status change with a service test. Use a screen test to check whether the operator can see what happened to each row. Nothing in this requires a particular agent or a large context store. What matters is that the team can find the same decision next time and that a failing test points to a rule someone understands.
+Then write down a short intent statement for the new work. In our case, it could explain that reviewers need to confirm a selection of already reviewed orders without opening each one again. The existing requirement for valid review of each order remains unchanged. For a mixed selection, confirm eligible rows and report why any other rows were held.
+
+This gives the developer and the agent more than a title. It describes the goal, the constraints and a decision about an important edge case. Include a reference to the earlier rule and who owns it, so that someone returning to the project can understand the reasoning. A giant transcript of every discussion isn't a substitute for a short, current decision that the team can verify.
+
+Consider how this helps six months later, when a different team replaces the screen with a mobile interface. They no longer need to know exactly how the original button was drawn, but they still need to know why confirmation requires a version-bound review. We can attach the decision record to the service contract and its acceptance tests. That gives a future coding agent a route to the relevant context without depending on the memory of the person who attended the original meeting.
+
+Before asking a coding agent to edit the application, I would ask it to describe the intended behavior in plain language. If the plan says allow the user to confirm every selected order regardless of review status, we can correct the interpretation before the code is written.
+
+Next, let's consider the service that actually changes order status. It could receive a list of selected order references. For each order it checks the current eligibility, including whether its review is valid for that order's version. It either confirms the order or reports why this particular order did not advance.
+
+Why the version? Suppose a reviewer checks the delivery address and accepts the order. A colleague changes the address afterwards. The previous review was based on the earlier version, so it doesn't necessarily establish that the new details were reviewed. We need to know what state the decision referred to.
+
+The response should describe the mixed outcome. If the system returns a single success message for an entire selection, the user may assume that every selected order was confirmed. Instead, the response can distinguish items confirmed, already processed, missing a valid review, or changed since review. The exact states belong to the agreed service contract.
+
+I would put the actual eligibility check in the service that changes the order status. The screen can present the rule through disabled controls or helpful explanations, but a caller through another interface must not be able to bypass it.
+
+The coding agent can help build the button, backend operation and tests. The important part is the relationship between what was requested, what was decided and what the service enforces. A model is not the owner of those business rules.
 
 ## Check the decision as well as the diff
 
-I would review the change against two questions. Did it save repetitive work for the reviewer? Did it preserve the review the business still requires? The test that changes forty statuses cannot answer the second question. The mixed selection can. If the team later decides to exempt some orders, keep the old record as history and link the new decision to it. Update the tests so a later reviewer can see exactly what was relaxed and what remains protected.
+Let's design a small test case. Select three orders: one with a current valid review, one with no review, and one which was reviewed but changed afterwards.
 
-One last detail: if you check the order and write the new status in separate steps, the order can change in between. In the real service, make the update conditional on the version you checked, or do the read and write within a transaction that prevents a conflicting edit. Treat a failed conditional update as a reason to check the order again, not a reason to confirm it anyway. The practice below models the business rule at a single point in time. It does not prove that a database handles concurrent updates correctly.
+Under the policy we agreed, only the first is eligible. The other two must remain open, and the user needs to be able to understand the different reasons.
 
-The short version is **read the rule, find its reason, test the boundary**. It is worth giving that to the agent before the first patch. It is even more useful when someone asks you to approve the last one.
+The successful example is important. An implementation that refuses the entire selection would not confirm an unreviewed order, but it would also make the reviewer carry on with the repetitive work that the feature was meant to remove. Testing only the forbidden behavior might allow such an implementation to appear successful.
+
+For the order that changed after review, simply reading the current version before attempting the status update is not necessarily enough. Another user could modify it in between. A real service should enforce the required version condition during the update itself, or use a transaction or other guarantee which prevents a conflicting change. If the condition fails, the order needs another review.
+
+Also test the response to the user. A correctly refused operation with a confusing message could cause the reviewer to retry the whole group or try to find another route around the rule. The application should make it clear which work is still outstanding. The local practice accompanying this episode models the eligibility decision. It doesn't prove a production database's concurrency behavior or fully validate recovery from interrupted batch execution.
+
+When reviewing the resulting pull request, I would want to see evidence for both the new convenience and the unchanged protection. Confirming one eligible row in the mixed case is evidence that useful work can proceed. Holding the two ineligible ones is evidence of the safety condition. A green result showing that forty statuses have changed doesn't tell us whether any of those changes was justified.
+
+Later, when the business deliberately changes the review requirement, preserve the reason for the original decision and record the new one with its owner. That is valuable history for the next person or agent that works on the application.
+
+Bring this example back to your own repository. Look for a feature request that sounds like a simple interface change. Ask which business rule is being protected by the existing behavior and whether the requested improvement is intended to change that rule. If it isn't, make the invariant and its evidence part of the task.
+
+Writing a clearer request is not bureaucracy. It helps the people and models doing the work understand what success means beyond a changed screen or a passing code test.
 
 ---
 

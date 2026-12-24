@@ -47,17 +47,27 @@ semantic_links:
 
 [AI Engineering course](/labs/ai-ready/video-lessons/) · Module 2, Lesson 10: Graph Engineering
 
-**Principle: a connection helps you find a record. It does not decide what that record proves or what the agent may do.** In an agent that can update business systems, I want those three questions answered in different places.
+A graph can help an AI agent find the right information. It can also describe a business procedure or control which operations an application is allowed to perform. These three uses look deceptively similar when we draw them as boxes and arrows.
+
+I'd like to separate them using one delivery problem. Once you've understood the difference, you'll have a better idea of where a graph is useful in agent engineering and where an ordinary database query is enough.
 
 <span id="follow-the-parcel-not-just-the-first-label"></span>
 
 ## The problem: a parcel has two labels, but one delivery to prove
 
-A customer says part of an order never arrived. The dispatch list expects two parcels. One kept its original label, P1. The other started as P2, but the warehouse replaced that label before dispatch. The carrier now knows it as P3.
+A customer contacts support. Her order contained two parcels, but she says only one arrived. The support engineer opens the dispatch list and confirms that the warehouse expected to send two parcels.
 
-The support assistant checks the order and sees a carrier handover for P3. It wants to close the case as delivered. What did it actually find? That the carrier took the parcel. That is useful evidence, but it doesn't answer the customer's question. For this case, the process requires a receipt for each expected parcel and approval from a case owner before closing. Other delivery policies may use different evidence. The important part is to say what counts before the assistant starts searching.
+The first parcel has a label called P one. The second started with label P two. Somewhere in the warehouse, that second label was replaced. The carrier now knows the same physical parcel as P three.
 
-There's another way to get this wrong. Say the assistant never finds the link from P2 to P3. It sees a receipt for P1 and announces that every parcel it found was delivered. That sentence hides the gap. The assistant compared the evidence against its search results instead of the dispatch list. Start with what you expect, not with what your query happened to return.
+Let's say our support assistant searches for information about the original labels. It finds a delivery receipt for P one, but nothing under P two. A search which doesn't follow the replacement link may never find P three. If the assistant reports that every parcel it found was delivered, it is answering the wrong question. The expected count comes from the dispatch list, not from the number of results our search happens to produce.
+
+Now suppose we've found P three. Its latest carrier event says that the carrier took possession of the parcel. Does that prove the customer received it?
+
+No, not under the rule we're using in this example. To close the case, we need a receipt for each expected parcel, and the person responsible for the case must authorize the closure. Other businesses may require different evidence. We would clarify the actual policy before turning it into an executable procedure.
+
+So we have three things to do. Find the right parcel across systems. Check whether its evidence satisfies the delivery rule. And decide whether the application may close the case.
+
+These are different tasks, even though they all involve the same parcel.
 
 <span id="three-diagrams-that-answer-different-questions"></span>
 <span id="do-not-mix-these-three-graphs"></span>
@@ -66,30 +76,56 @@ There's another way to get this wrong. Say the assistant never finds the link fr
 
 ## Give each graph one job
 
-A graph is a set of things and relationships. An order and a parcel label can be two things in the graph. An arrow between labels can mean “was replaced by.” If it means “was loaded alongside,” following it for the same purpose would be a mistake. Labels on the arrows are part of the meaning, not decoration.
+A graph is a way to represent objects and their relationships. An object is often called a node. A relationship connecting two nodes is often called an edge.
 
-The **context graph** gives you the relationships that let you find candidate evidence. In this case it takes you from the order to P2 and then to its replacement, P3. Keep the source and observation time of the link so a reviewer can tell why you followed it. The graph can tell you how you got to P3. It doesn't certify what the carrier event says.
+For our first graph, put the order on the left, and its two expected parcels next to it. The second parcel was identified by P two, and there is a relationship connecting that label to P three. That relationship means the old label was replaced by the new one.
 
-The **procedure graph** shows what to check, and in which order. Begin with the dispatch list. Resolve both current labels. Check each parcel's receipt. If you find a handover but no receipt, ask for the missing evidence. This is the business procedure, written down so a person or a program can follow it.
+The type of the relationship matters. If P two was loaded next to P three, that would be evidence about two different parcels. We couldn't assume they were the same thing. In graph engineering, the meaning of the connection is every bit as important as knowing which objects it connects.
 
-The **execution graph** shows the actions the running workflow allows. Reading carrier status is one step. Asking for more evidence is another. Closing a case is a separate action with a gate. A large language model, or LLM, can read the customer's message, propose which records to check and explain why the case is still open. But the workflow enforces the proof and approval requirements. In this example, even a correct explanation does not give the model permission to close anything.
+I'd call this the context graph. It helps the application find records that belong to the current question. It might connect an order to its expected parcels, a label to its replacement and that label to the observed carrier events. Each important connection should have a source and, where necessary, a date or other information about its applicability.
+
+Notice that the discovery of a carrier event doesn't tell us whether we can close the case. Context is information about the world; we still need a business procedure which explains how to interpret it.
+
+Let's describe that second graph. Start with the order and its complete list of expected parcels. Resolve the labels for each parcel. Check the required proof for every one of them. If a label is ambiguous, don't silently choose one of the possible replacements. If we have a handover but no receipt, keep that parcel's proof open. If all the required evidence is present, the case can proceed to the approval decision.
+
+This is a procedure graph. It describes the process: the checks we perform, the order of those checks when it matters and the possible next steps. It can be useful for a person reading a process description or for a program evaluating it.
+
+Our third graph is a little different. In a real application, closing the case is an operation that changes a business record. We need to know which part of the application is allowed to trigger it, under which conditions, and what state the case goes into if something fails.
+
+An execution graph represents the states and transitions the runtime can actually carry out. In the first version of our assistant, for example, we might allow carrier-status lookups and requests for missing evidence. The transition that closes a case has a separate gate, which checks the required proof and approval.
+
+Where would the language model fit? It can interpret the customer's message, propose which evidence to investigate and explain the observations. The application controls the actual tool calls and checks whether a transition is allowed. The language model's conclusion that a case looks complete must not replace that gate.
 
 <figure>
   <img src="/assets/img/learning/ai-engineering/lesson-10-parcel-graphs.svg" width="480" height="384" loading="lazy" decoding="async" alt="Three views of the same parcel case: context links order to P2 to P3; procedure asks for a receipt for every parcel; execution keeps the case open when only handover is known.">
   <figcaption>Finding P3, checking its proof and deciding what may happen next belong to different parts of the system.</figcaption>
 </figure>
 
-One more distinction matters to the developer on call. A **trace** is not another plan. It records what the program did this time. If the trace says “P3 found, handover present, receipt missing, case kept open,” you can tell the system followed the right rule. If it says “P3 not found,” that is a different fault to investigate. The design says what may happen. The trace says what did.
+Here's a design mistake I would look for in a review. A developer creates an arrow between an order and a parcel, labelled delivered. Then the application uses the existence of that arrow as permission to close the case.
+
+What is the arrow really describing? It might be a carrier's reported status, the result of a business proof check, or a state reached after the procedure executed. If nobody can explain which one it means, changes to the data-loading process could unintentionally change when the application is allowed to close cases.
+
+I would also keep a trace of the actual execution. The trace might show that the app found the replacement label, opened the carrier record, found no receipt and left the case open. That is evidence of what happened on this particular run. A diagram showing that an action is possible is not proof that it happened.
+
+The three graph views don't necessarily need three different databases. They can even be represented in code. Context can be stored as typed relationships, the procedure as a set of named checks and branches, and the execution as a workflow that evaluates those branches. If a procedure becomes complex, a team might generate a runnable workflow from its definition, but we still need to verify that the generated workflow follows the agreed procedure.
 
 <span id="start-with-the-smallest-thing-you-can-explain"></span>
 
 ## Start with a join, and add a walk only when you need one
 
-If the order stores the current parcel ID and the carrier event uses the same ID, start with a database join. It puts records together by a shared identifier. If a label can be replaced more than once, the path can have a different length for each parcel. A recursive query follows a link and then uses the next result to look again. The [SQLite documentation](https://www.sqlite.org/lang_with.html#queries_against_a_graph) shows how this works for graph queries without a separate graph database.
+Now we can ask a more familiar architecture question. Do we need a graph database to build all of this?
 
-The constraint stays the same whichever tool you pick: follow only relationships with the meaning your question needs, and only among records the caller can read. A graph store might help if your team needs many such lookups across systems. First prove that the typed path earns its keep. A graph store won't make loading scans count as receipts, and it won't replace case approval.
+Suppose the warehouse always stores the current label directly against each parcel. A relational query can join the order's expected parcels with the current labels and observed carrier events. If it answers the required questions reliably, I would not replace it merely because the agent uses relationships.
 
-**Remember: find the record, name the proof, check the permission.** If one arrow is meant to do all three jobs, split it before you build.
+Things change if a label may be replaced several times, or if the relevant relationship crosses several systems. We may need to follow a path of variable length. A recursive query, for instance, repeatedly follows the next relevant relationship. The [SQLite documentation](https://www.sqlite.org/lang_with.html#queries_against_a_graph) describes ways to query graphs using recursive SQL.
+
+Here I would pay special attention to the stop condition. A mistaken replacement record could point back to an older label, creating a cycle. Another error could create two possible current labels for the same original parcel. A search needs to detect those situations instead of treating the first endpoint it finds as correct.
+
+A graph store may be useful when varied relationship queries become an important part of the application. But the technology doesn't determine which types of relationship are valid or what qualifies as evidence. Those details belong to the business model, whichever storage engine we use.
+
+The practical exercise for this lesson helps us test the differences. Remove the replacement link and make sure the missing second parcel remains visible. Restore it but provide only carrier handover evidence; the case should still be open. Then provide both receipts while leaving approval absent. The evidence is complete, but the closing transition still must be blocked.
+
+When you think about graphs in an AI application, try asking three questions without using any technical vocabulary: which records belong to this issue, what do those records tell us to do, and what action may the application actually carry out? Those three answers give you a much better starting point for your architecture than a decision to put everything into a graph database.
 
 ---
 

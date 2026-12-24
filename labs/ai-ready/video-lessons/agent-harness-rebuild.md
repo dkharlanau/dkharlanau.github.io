@@ -45,39 +45,79 @@ semantic_links:
 ---
 # Before You Add Another AI Agent
 
-**Principle: let the language model understand the request, and let ordinary code apply the business rule.** If the user already supplied everything the rule needs, start without a model.
+You're asked to build an AI assistant for a warehouse. The team has access to a language model, and someone suggests putting several agents together. One could look at orders, one could check inventory, and a third could put everything into a nice response.
 
-**What you will build:** a Python program that answers one question: “Can we pack order A101?” You will run it first as a simple workflow, then as a tool an agent could call. You will also see exactly where an LLM would go if you later add a chat interface. You need Python 3, a terminal and one file from this lesson. You do not need a model account or a warehouse system.
+Before I draw that architecture, I'd like to know one thing. What does the person in the warehouse actually need to decide?
+
+Let's follow one small request through two different designs. I want to show where a language model can help, what an agent application actually does, and why some of the most important decisions belong in ordinary software.
 
 ## Ten filters on the shelf
 
-Maya is at a packing station. Order A101 needs ten filters, and the storage screen shows ten on the shelf. Can Maya pack the order? Not yet. The shelf count says what is physically present. A **reservation** says what has been set aside for a particular order. Those ten filters could all be promised to another customer.
+Picture a packing station. Maya works there, and she has an order for ten filters. She can see ten filters on the shelf. She could take a box and start packing.
 
-For this lesson the rule is simple. Read the order to find out how many filters it needs. Read the reservation for that same order. If the reservation covers the order, say “ready to pack.” If the reservation is smaller, say “hold.” If you cannot read the reservation, say “check unavailable.” That last result is not another way to say “zero.” One result means you found a shortage; the other means you could not check.
+But the colleague next to her is preparing another order. Those same filters might already be reserved for that customer. In a business system, the physical quantity and the quantity assigned to a particular order are separate pieces of information. A reservation is a record of the second quantity.
+
+So what Maya really needs is a check for her own order. We'll call it A one oh one.
+
+For this example, let's agree on a simple packing rule. The system checks how many filters the order needs and how many are reserved for that order. If the reservation covers the required quantity, the check passes. If it doesn't, Maya has to hold the order for now.
+
+There is a third situation. The reservation service might be down. We can't establish the quantity at all. It would be quite misleading to display zero. Zero would tell Maya that the system checked and found nothing reserved. An unavailable check tells her that the system didn't find out.
+
+Imagine the next conversation on the warehouse floor. In the first case, Maya can speak to the person who allocates stock. In the second, the technical team needs to investigate the service. If our assistant gives her the same response in both cases, it sends her to the wrong colleague.
+
+That's already a useful design decision. We have three outcomes: ready to pack, hold, and check unavailable. And we know what each one means before we choose any AI technology.
 
 ## Start with the order form
 
-Imagine Maya opens order A101 and presses **Check packing**. The application already knows which order she means, so it can call the Python function directly. The function reads the two records, applies the rule and returns a status to the screen. No model touches that decision. That is a **workflow**: the application knows which steps to take and in what order.
+How would you implement this if you didn't have a language model?
 
-In the practice file, the order and reservation are short lists of values stored in Python. For A101, the program finds ten needed and ten reserved. It returns “ready to pack” with references to both records. If you replace those lists with real read-only services later, the sequence stays the same. The key difference is that a service can fail or return stale information, so the application must check the records before it presents a result.
+I would begin with the existing order screen. Maya opens order A one oh one. We add a Check Packing button, so the application already knows which order to check.
+
+Behind the button is a small service. The service reads the order and its reservation, verifies that the information belongs to the same order, and compares the quantities. With a real warehouse, it would also have to check the warehouse, the unit of measure and the freshness of the records. It sends back a status together with the data it used.
+
+That is a workflow. The steps are known before the request arrives, and we can express the packing rule in a function. There are plenty of ways to implement such a workflow; for the practice exercise that accompanies this episode, I chose plain Python. There is no need for a model account. The local records stand in for the information a production service would need.
+
+One benefit of this approach becomes clear when a second application wants the same answer. Perhaps another employee scans a label instead of using the order screen. I wouldn't copy the calculation into the scanner application. I would let it use the same service, once the order has been identified and access has been checked.
+
+The business rule has a home. When it changes, we know which function to update and which tests to run.
 
 ## What would the agent do here?
 
-Now take away the order form. Maya types, “Can I pack the filters from yesterday?” The warehouse has several orders that fit. The application needs an order number, but there is no safe way to infer it from that sentence alone. This is a useful place for an **LLM**, a large language model: it can understand the wording and ask a useful question, such as “Which order number should I check?” It should not pick an order and hope it is right. If a search box and a short list solve this problem for your users, that is still the simpler choice.
+Now let's make the request a little less predictable.
 
-The **agent application** is the program that manages this conversation. It passes Maya’s message and the list of allowed tools to the LLM. When Maya confirms A101, the application keeps that confirmed number. The LLM can then propose one tool call: “run the packing check for A101.” A tool call is a request to run a named function. It is not the result of running it.
+Instead of opening an order, Maya starts a chat. She writes, "Can I pack the filters from yesterday?"
 
-The **tool** is the same Python packing check we used from the form. Before calling it, the application uses a small **dispatcher**, which checks whether the tool name is allowed and whether the requested order matches the confirmed order. That dispatcher is one part of the **harness**, the code around the model that controls what it can do. If the model asks for A102 after Maya confirms A101, the dispatcher refuses the request without checking A102. This check protects the task from using the wrong record; a real service also needs its own access checks.
+The program still has a good packing check, but this time we have a problem getting the order number. There might be several orders that match that description. A search form could help Maya choose one from a list. Or, if people often express their requests in different ways, we could use a language model to help with the conversation.
 
-When the tool returns, the screen can show the actual status. The LLM may explain it in plain language, but the official status still comes from Python. Neither path can move stock or release an order.
+A large language model, usually called an LLM, receives a message and produces a response based on its training and the context we give it. If Maya hasn't identified an order, a useful response could be a follow-up question. The model should never treat its best guess as confirmation.
+
+Suppose Maya replies with A one oh one. I would have the application keep that confirmed reference as part of the task. Then the application can send the model a description of the operation it is allowed to request. It says, in effect, "Here is a packing check. It needs an order number."
+
+This is called tool calling. It helps to think of a model's tool request as a submitted form. The model fills out the name of the operation and its input. The application reads those fields. Before it does anything else, it checks that the operation is permitted, that the input is valid, and that the requested order is the one Maya confirmed.
+
+The piece of software making these checks is often called a dispatcher. In this design it belongs to the harness, which is the code that connects the model to the rest of the application and controls how requests, actions and results are handled.
+
+Here's a small experiment worth thinking through. What if the model asks for another order, A one oh two, even though Maya confirmed A one oh one? The dispatcher should stop that request. And confirming an order number isn't the same as receiving permission to access it. The service needs a separate access check based on Maya's actual identity.
+
+Only after those checks pass does the ordinary packing function run. It retrieves the records and sends the official result back to the application. We can give the result to the language model if we want it to explain the outcome. The application still owns the official status.
+
+At this point we have an agent application with a very limited job. It can help Maya identify the order, call the approved function and explain the response. It can't release the order or move stock.
 
 ## What I'd check before calling it useful
 
-I would compare the two paths with the same confirmed order. Both should give the same status and evidence. Then I would try a confirmed zero reservation, an unavailable reservation and a request for the wrong order. These are different failures, and the reader should be able to tell them apart without reading the implementation.
+I'd test the function before I connect a model. First, give it the order with ten reserved filters. Then give it one with a confirmed reservation of zero, and one whose reservation information is unavailable. The three results should be distinct. Next, simulate the model submitting the wrong order number or requesting an operation that isn't allowed. The dispatcher should refuse both requests. The practice file on my site lets you try these cases without a real warehouse or an LLM.
 
-When is the agent worth keeping? When users regularly need help clarifying messy requests, and it does that without making the checks less reliable. When input is already clear, keep the workflow. Reading another known record is usually another workflow step, not a reason to add a second agent.
+After that, we have a separate question to investigate with real users and a model: does the conversation actually help? If people normally scan an order label, an assistant may be slower than the screen they have now. But if they spend a lot of time working out which case or record somebody meant, language understanding could make a real difference. I'd compare both paths on the same set of requests, including unclear ones, and look at how often the person reaches the correct confirmed order without extra work.
 
-**Remember the path: confirm the order, then check the rule.** The model can help with the first part. The second belongs to code.
+Only then would I consider another agent. Imagine the assistant finds that the reservation is unavailable. A separate specialist might make sense if diagnosing the failed service is a task with different data, permissions and investigative steps. That would be a new responsibility, not a second opinion on the number ten.
+
+Let me take you back to the packing station. Maya didn't ask us to demonstrate an agent framework. She needed to know whether she could start packing. With the correct order and reliable records, ordinary software can answer her. If it isn't clear which order she means, we can add a model to help the application understand her request. We keep the rule and the evidence in the service, where we can inspect them and test them independently.
+
+So here's the principle I'd take into an architecture meeting: use a model where the request requires interpretation, and keep an established business rule in code. Start with the decision the person needs, then design the smallest system that can support it reliably.
+
+If you want to put that idea into practice, the lesson on my website has a short Python exercise with both interfaces. Try it, and see if you can explain the difference between the workflow and the agent without referring to the diagram.
+
+In the next episode, we'll look at a harder problem: a tool call appears to fail, but its action may already have happened. How do we hand over that work without doing it twice?
 
 ---
 

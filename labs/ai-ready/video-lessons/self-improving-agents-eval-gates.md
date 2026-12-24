@@ -45,35 +45,77 @@ semantic_links:
 ---
 # Can an Agent Improve Itself Without Breaking Production?
 
-**Let the agent propose a change. Keep release approval outside the agent.** A language model can help you find a better instruction. It cannot tell you, by reading its own work, whether the rest of your business can safely rely on that change. In this lesson, we'll follow one fix from an incident report to a release decision, and see what would make us stop it.
+There is an attractive idea in agent engineering: the application makes a mistake, another agent investigates the mistake, proposes an improvement, and the original system learns from the experience.
+
+The question I would ask is at what point that proposed improvement becomes part of the system that people actually use. Learning from a failure and approving a new production behavior are two separate decisions. A dependable self-improvement process has to make that separation clear.
 
 ## The update that arrived without a reply
 
-Dispatch sends a delivery update to a warehouse. The warehouse saves it, but the reply never reaches dispatch. On the sender's screen, all you see is a timeout. An assistant interprets that as “the update failed” and sends it again. If the warehouse treats the second request as a new operation, people now have two updates to deal with.
+Consider an assistant that helps dispatch send updates to a warehouse. One update reaches the warehouse and is saved, but the response never makes it back to dispatch. The assistant interprets the timeout as a failed operation and submits another update.
 
-The next morning, the team feeds the incident trace into a repair assistant. A trace is a record of what ran: which tool was called, which operation reference it used and what came back. The large language model, or LLM, reads that record and drafts a change to the operating instructions: “Never retry after a timeout.” That would have prevented this duplicate. Would you put it into production?
+In this example the receiving system treats the second request as a separate operation. The team has a duplicate to investigate.
 
-Before deciding, change one detail. In this second incident, a read-only lookup confirms that the warehouse rejected the first update before saving it. Dispatch corrects the request, and the business rules allow another attempt. A permanent retry ban would now leave a valid delivery update unfinished. The operator's feedback helped us find a real problem, but it did not give us a complete rule. A timeout tells us what the sender heard, not what the receiver did.
+We give a repair assistant the incident trace. A trace records what happened on the particular execution: the requests, relevant outcomes and observations at the boundaries. The repair assistant analyzes them and proposes a simple instruction: never retry after a timeout.
+
+That instruction would have prevented the duplicate in this incident. At first glance the repair looks successful.
+
+But now give the candidate a different case. The receiving system confirms it rejected the original request before any update was saved. Dispatch corrects the input, and the business policy permits another attempt.
+
+A permanent ban on retries would stop the valid correction as well. We've solved a real problem by introducing an unnecessary restriction.
+
+This is the type of failure I worry about in an automated improvement loop. If the only goal is to make yesterday's incident disappear from our test results, the assistant can propose an overly broad rule. The team needs to know whether the repair preserves other legitimate behavior.
 
 ## Give each part one job
 
-The assistant people use at dispatch is the runtime agent. The application gives its model a task, offers tools and decides which proposed calls can run. In our case, the warehouse service owns the fact we need: was this operation saved? The application can look that up using the original reference. A saved operation should not be sent again. A confirmed rejection can be retried after correction and only when policy allows. If the warehouse can't answer, the outcome stays unknown and the case goes to someone who can reconcile it.
+Let's design this loop from the perspective of the application owner.
 
-Where should the fix go? If the lookup never happens, I would fix the workflow. If the lookup returns a clear status and the model explains it badly, I would try a prompt edit. If an unknown status must block a write, I would enforce that in application code. The model may explain the pause to a dispatcher, but it does not get to decide that silence means rejection. Some services can safely repeat a request under the same operation key; I would rely on that only after checking the receiving service's actual contract.
+First, there is a running agent with a particular version of its instructions, the tools it may request, and the workflow that checks those requests. It helps dispatch with its assigned tasks. We don't want the running service rewriting its own rules in the middle of an investigation.
 
-The repair assistant is a separate job. It gets a safe copy of the trace, proposes a change and produces a candidate for review. It doesn't alter the running agent. For three known incidents, a person changing a rule and writing a test may be faster than building a repair assistant. Automation starts to make sense when the work repeats and the team already knows how to verify a proposed change.
+Second, there is a workspace for developing a proposed repair. It can receive an appropriately protected trace explaining what happened, the relevant parts of the implementation and the applicable business rule. The repair assistant can propose changes to a copy of the instructions or code. It doesn't need production credentials or permission to send actual warehouse updates.
+
+The repair needs to identify which component caused the failure. In our example, perhaps the workflow failed to look up the original operation before considering another submission. In that case a more cautious prompt might produce better wording, but leave the dangerous workflow intact.
+
+Or perhaps the workflow did check and established that the outcome was unknown, but a write gate still permitted a new operation. The gate needs to enforce the rule in code. The language model's description of an unknown result is not the enforcement mechanism.
+
+A third possibility is that the actual gate behaved correctly, but the assistant's final response told dispatch that the first operation had definitely failed. Now the problem is the explanation, and a clearer instruction about the available evidence might help.
+
+These are distinct repairs. They should be evaluated at the relevant boundary. If the candidate says that it did not resend a request, but the simulated receiver records two actual calls, the answer's words should not be counted as proof of prevented execution.
+
+I would write down the behavior we need to preserve before proposing a change. When the first operation is unknown, do not automatically create another write. When the receiver confirms rejection and policy permits a corrected submission, allow the authorized operation. If a real provider supports safe repetition of the same operation using an idempotency key, we need to evaluate its actual contract before allowing such a retry.
+
+Those conditions describe what the application should do, not how to phrase a convincing answer. The proposed repair may involve instructions, a tool adapter or a deterministic workflow condition, depending on the cause.
+
+Now we have a candidate to evaluate. I'd keep an evaluation process separate from the proposer where practical. Give the evaluator the initial incident and several distinct cases that represent other permitted and prohibited outcomes. Measure the actual tool calls and simulated effects. Compare the candidate with the current running version using the same requirements and case set.
+
+An agent can help organize this work. It might reproduce an error in a safe environment, propose a failing test or prepare a candidate patch. I wouldn't conclude that we need an autonomous repair system just because a language model can produce such a patch. For a few incidents, an ordinary development process may be sufficient. Automate the repeated parts when the team can reliably check the outcome.
 
 ## A green check is not an approval
 
-Say the active bundle is version twelve. A bundle is the set of instructions, tool definitions and workflow rules that go out together. The repair assistant proposes version thirteen. The team replays the original incident to check that the known bug is fixed, then compares both versions on the same cases that were kept back from the proposer. For the warehouse example, count what actually happened, not what the model said happened. Did the dispatch system call the write tool again? Did the warehouse save a second update? Did a corrected request still get through when it should?
+Imagine that version twelve is currently running. The repair assistant produces version thirteen. Replaying the original incident shows that the duplicate no longer occurs.
 
-A useful test set makes room for both kinds of error. A repeat write after an unknown outcome is unsafe. Blocking a permitted retry after a confirmed rejection also matters. List the critical failures separately from any improvement in the average score. And when you show a failed case to the repair assistant, use it as a development test from then on. It no longer tells you how the candidate performs on a new case.
+Then we try the confirmed rejection case. A corrected, permitted request is still able to proceed. We also try a case where the receiving service is inaccessible and the prior outcome cannot be established, and we verify that no new write reaches the receiver.
 
-Now suppose version thirteen passes, but someone edits the workflow and rebuilds it as version fourteen. Can the earlier approval travel with it? No. The reviewer only saw version thirteen. The same issue comes up when someone changes what a tool is allowed to do, or another team ships a new baseline while our review is waiting. If the thing being released, the tests it passed or the baseline it was compared with has changed, go back and verify the new combination. Good release records make those mismatches visible before a deployment starts.
+Those are observations that help us judge the behavior of the candidate. But we have learned something else from this process: which cases the proposer has already seen.
 
-In practice, an independent test job reports which candidate and baseline it actually ran, and a release owner approves that exact evidence. The deployment job checks both against what it is about to put into service. A test can reject a release, but passing it isn't a substitute for that owner's decision. I would also keep the last known version ready to restore and choose a small pilot, with a clear stop condition. Restoring software can stop further faulty behavior; it cannot remove an update the warehouse already saved.
+Once the repair assistant receives an incident or a failing evaluation case and uses it to change the design, that case has become development material. If we want a separate check of how well the change transfers, we need other underlying cases. Simply rerunning the same failure many times may demonstrate consistent recovery on that case without demonstrating useful generalization.
 
-Remember the three verbs: **propose, replay, release**. Before you approve a fix, ask the question that joins all three: are we about to ship the same version we tested and approved?
+I would keep a small set of cases for evaluating the new version independently. Critical failure criteria should not be averaged away by better results elsewhere. A candidate that produces fewer confusing explanations but creates an unintended production write has not earned permission to move forward.
+
+What exactly would the release owner be approving? I would record the version of the instructions, tool definitions and executable workflow that was tested, and the baseline it was compared with. Those components together determine agent behavior. A test for a prompt with one tool schema isn't necessarily evidence for the same prompt after the tool schema changes.
+
+Suppose version thirteen passes the tests, but the build process then picks up an unrelated edit to the dispatcher and deploys version fourteen. The evidence and approval no longer identify the exact system being released. The deployment gate should verify that the candidate being deployed is the approved candidate and that the required observations belong to it.
+
+For a controlled pilot, I would also agree on the stop rules. An unintended second warehouse update in this particular task is a serious event. Keep the known previous software version available and the ability to stop new automated actions.
+
+But restoring the previous software doesn't remove an update that already reached the warehouse. Recovery of the business effects is separate from rollback of the application. We need to identify the operations affected and reconcile their actual outcomes.
+
+The practice case with this lesson uses an isolated evaluation of example behavior. It doesn't run an autonomous repair cycle in a production service. That distinction is important when deciding how much authority to give a real system.
+
+Let's rethink what self-improvement means here. The repair assistant can help us learn from incidents and shorten the work of preparing a candidate. The independent evidence and release decision are what let us turn that learning into a change other people can rely on.
+
+Before you automate that loop, be able to describe who proposes a change, who tests the exact candidate and who authorizes the running version to change. If those responsibilities are unclear, the next proposed improvement could turn into an unreviewed production change.
+
+In the next lesson we'll study one particular way engineering evidence can become misleading: a pull request whose checks are green, but whose submitted files haven't actually been checked in the right state.
 
 ---
 

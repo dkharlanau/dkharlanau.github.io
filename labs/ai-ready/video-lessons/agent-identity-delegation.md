@@ -47,35 +47,75 @@ semantic_links:
 ---
 # Your AI Agent Used a Token. Who Actually Did the Work?
 
-**Principle: authorize the exact action, not just the software that can perform it.** A service credential tells the receiving system who is calling. It does not tell you whether the person who started the task asked for that action, or whether the action still matches what was approved. By the end of this lesson, you should be able to draw that distinction on an architecture diagram and turn it into a check that runs before a write.
+A delivery shows the customer's old address. The current customer master record has a new one. The employee looking at that delivery asks an AI assistant to explain why the two addresses are different.
+
+The assistant can read both records. It also has a tool for updating deliveries. Should it go ahead and correct the address?
+
+This little decision is where I'd like to begin today's episode. It brings together three things that look almost identical on an architecture diagram: the person who needs help, the application processing their request, and the service that can actually make a change. Give them all the same identity and you make it very difficult to explain what your agent did.
+
+This is where identity, delegation and approval matter, even when the language model gives excellent answers.
 
 ## A useful suggestion can still be the wrong action
 
-Maya sees an old address on tomorrow's delivery. The customer record already shows a new street, so she asks the support assistant to explain the difference. Here's the first design question: what should the assistant be allowed to do on that request? It should read enough to investigate. It should not send an address update just because a write tool is available.
+Let's give our employee a name. Maya is looking at a delivery due to leave tomorrow. She notices that the street in the delivery doesn't match the one in the customer record.
 
-There may not even be a missing update. An open delivery might keep its own copy of an address while the customer record changes. Sending the new value could fix the delivery, change a record that was deliberately left alone, or do nothing at all. You can give Maya a useful answer without settling that question on her behalf. Show her what each record says, explain why the two can differ, and say what would support a correction.
+There may be a perfectly reasonable explanation. Depending on the business process, a delivery may retain a shipping address that was valid when somebody created it. Perhaps the customer intentionally gave a different address for that particular shipment.
 
-Now imagine the integration service uses the same credential for both lookups and writes. Its logs can show that the credential was valid, but they cannot explain why Maya's question became a write. The problem started earlier, when we made it possible for the assistant to turn a suggestion into an instruction for the integration. To fix that, we need to separate who asks, who calls, and who allows the action.
+Maya's first question is why the records differ. She has not asked to change them.
+
+Suppose our assistant sees the most recent customer record and updates the delivery anyway. The request reaches the integration service successfully. The service accepts it because the application presented a valid access token.
+
+An access token is a credential the receiving service can validate to establish a caller's authority as represented by that credential. Depending on the system, it may represent a particular user, a service, or a delegated set of permissions. A token does not automatically tell us that Maya wanted to change this delivery.
+
+Think about what happens the next morning. A colleague asks who changed the destination of the shipment. The technical log says that the integration account sent the update. That's true, but it doesn't answer the colleague's question.
+
+Who requested the change? What exactly did they ask for? And who was permitted to approve it? Those questions matter for every system which can affect business records.
 
 ## Read, propose, then authorize
 
-Start with the route a request takes. Maya signs in to the support application. The application takes her identity from the authenticated session rather than from a name typed into the chat. The agent is the software that manages the conversation and calls available tools. Its large language model, or LLM, reads Maya's question and helps identify what she wants to know. The model can ask for a delivery number or propose a lookup; it cannot decide that Maya has access to that delivery.
+Let's design the same assistant again, beginning with the first screen.
 
-The delivery tool receives a record number from the agent and the requester identity from the application. It checks that Maya can read that record, then calls the source with a separate service credential limited to the read operation. The same tool must refuse a record outside Maya's scope even if the service account itself could see it. A shorter credential lifetime helps limit exposure if the credential leaks, but a short lifetime does not turn a broad permission into a narrow one. We have to make the two checks separately.
+Maya signs in. The application knows her identity through the authenticated session, not because she typed her name into the chat. She asks for an explanation of the address discrepancy. The language model interprets the question and can propose a read operation.
 
-Next, give the agent a place to put a proposal. Say the records point to an update that is worth reviewing. The model can explain the discrepancy and draft a change request. The application stores the target delivery, the exact version of the address, the destination system, and the operation to perform. A supervisor sees those details before approving. If a team only needs advice, stop here. An existing operations screen can handle the change, and there's no reason to give an AI tool permission to write.
+The application now has two pieces of information: the identity of the requester and the proposed operation. Before the operation runs, it needs to check whether that requester can see this particular delivery.
 
-Suppose volume later justifies a dispatch step. The dispatcher is a background service that takes approved requests and carries them out. It loads the proposed update and the approval from the application, checks that the approver still has authority under the applicable policy, and compares the intended operation, version and destination with what will be sent. It only calls the integration if those details match. If the destination supports version checks, pass the expected version with the write so the receiver can reject a record that changed after the dispatcher's last check.
+Suppose an employee from another region can use the same application but is not allowed to view Maya's warehouse records. We may have a shared integration service whose own technical account can access several warehouses. In that case the technical account's broad access tells us very little about what this individual employee can see.
+
+This is where delegation becomes useful. One service acts on behalf of another party, under a restricted grant of authority. In a system that supports delegated credentials, the identity and relevant scope can travel in a form the receiving service can verify. In another design, a trusted gateway checks the requester and the target, then uses a narrowly scoped service credential to reach the destination.
+
+I'd choose between those designs based on what the systems actually support. In both cases we have to enforce the record-level access rule somewhere trustworthy. The model cannot create somebody's identity by writing a name into a tool request. It must get that context from the application.
+
+There is a temptation here to provide the model with a long list of instructions about what it may and may not do. Those instructions are useful. They guide its proposals. But if the application accepts an unauthorized tool request anyway, the real boundary is missing. A prompt can ask for good behavior; the service must enforce permissions.
+
+For this first release, I might give the assistant only a read capability. It can inspect the two address records and explain the possible reasons for their difference. If we establish that a change is really needed, the assistant can prepare a proposal for the person responsible for the delivery. We may already have an operations screen for corrections and approvals, in which case we can use that screen instead of developing another write interface.
+
+Suppose the business later decides to automate approved corrections. Before requesting approval, the application saves the proposed operation, the delivery it would affect, the intended destination, and the actual address version to be applied. The supervisor reviews that proposal. Notice that we are now reviewing something far more precise than a sentence saying, "Please authorize the address update."
 
 ## What the record should let you explain
 
-Put yourself in the dispatcher's place. A supervisor approved address version two. Just before dispatch, another colleague corrected the postcode and created version three. A request to send the latest address sounds helpful, but it isn't what the supervisor reviewed. I would refuse the changed request and show the owner the difference. A valid token and a helpful suggestion don't change the decision. If the intended version can no longer be sent safely, it needs a new decision.
+Here's a case for you to think about. The supervisor approves version two of the address. While the proposal is waiting, another employee fixes the postcode in the customer record. We now have version three.
 
-The resulting record needs to say who requested the work, which software acted, the scope that was checked, why the rule allowed or refused the call, and what the destination actually recorded if it was called. A refusal before dispatch is not a failed delivery. It means the external action never started. Keep that distinction clear and save identifiers or references where possible, rather than putting a full address or credential in a general log.
+It would be easy to fetch the latest customer data just before dispatch and submit it. Normally, fetching fresh information is a good thing. But the detail that matters here is that the approved proposal referred to version two. Nobody reviewed version three yet.
 
-Here's how I'd test the design before adding a model. Run the same request with an allowed reader, then a reader from another warehouse, without changing the service credential. Only the first should see the record. Next, give the dispatcher a real matching approval in the test stand, and then change only the version. Count how often the test adapter receives a call. That last number tells you more than an assistant saying, “I did not update it.”
+If the operation changes, I would hold it and explain the difference to the owner. Where the receiving API supports an expected target version, I would use that as well. The destination can then reject a write if someone has already modified the record.
 
-**Remember: name the caller, bind the approval, check the result.** If you can only name the first, you know who was able to make the call. You still don't know who authorized what happened.
+Another point is that an approval may expire or the approver's role may change while the job is waiting. Whether we need to recheck the approver at dispatch depends on the policy, but we must make that decision deliberately. The existence of an approval record does not tell us that it remains valid forever.
+
+Let's imagine that the job finally reaches the approved state. A worker can take the proposal, compare it with the action it is about to submit, and call the integration service with an appropriate credential. The worker really executes the request. The approver permits the specific action. Maya originally requested the investigation. They have separate responsibilities, even if one person performs more than one of them in a particular process.
+
+What should we record so that a colleague can understand the history? I'd want to know the original requester, the service that acted, the target, the operation, the approval it depended on and the result observed at the boundary. If the gate stops the request, the record should show that we refused it before dispatch. That's different from making the call and receiving an error.
+
+We don't need to copy confidential street addresses or access tokens into a general log. Use protected references and keep access to detailed evidence appropriate for the investigation.
+
+In the practice that accompanies this episode, try looking at the system from the point of view of the receiving adapter. We can send it a proposal with the right delivery and approval. Then we can change one detail. Use a caller who shouldn't see the delivery, remove the approval, or change the address version after approval. In the refused cases, the write adapter should not be invoked.
+
+That last check is more useful than looking at the assistant's words. An assistant might say it blocked an action after the application already sent the update. We want the policy to prevent the actual call, not merely make the response sound correct. And we should also check the allowed case, so we know we didn't simply build a system that refuses everything.
+
+The first thing I would take to a design review after this lesson is a very small drawing. Put the requester on the left, the executing service on the right and the approval between them. Show which component knows and verifies each of those details. If the only label on the diagram is a service account, we still have some design work to do.
+
+Think back to Maya and the old shipping address. Her assistant can be extremely helpful without updating a single address. Once we add the power to make a change, we owe her a clear explanation of whose decision the change represents.
+
+Before the application ever makes a change, its design should already let us answer the question Maya's colleague will ask tomorrow: whose decision was this?
 
 ---
 

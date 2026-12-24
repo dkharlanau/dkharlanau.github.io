@@ -45,41 +45,79 @@ semantic_links:
 ---
 # Your PR Says Tests Passed. Show the Evidence.
 
-**Make each important claim in a pull request point to a result the reviewer can check.** “Tests passed” is not a claim about what the software does. It is a claim about a run. To connect the two, you need to see which revision ran and what the tests observed.
-
 ## A real example from this site: green CI, stale metadata
 
-On 21 December 2026, an AI-assisted [change to this site](https://github.com/dkharlanau/dkharlanau.github.io/pull/708) updated a lesson's modification date but left its committed AI-readable sidecar with the old date. The pull request's [CI run passed](https://github.com/dkharlanau/dkharlanau.github.io/actions/runs/50779806867). That result was real, but it answered a narrower question than a reviewer needed: the job regenerated repository state in its working directory before checking it, so a consistency check could pass after the stale file had been repaired locally.
+How can a test produce a green result for a change that contains a mistake? I'd like to begin with an example from the public history of this website itself, because the issue is relevant to any team using coding agents.
 
-A separate [AI Search Trust run failed after the merge](https://github.com/dkharlanau/dkharlanau.github.io/actions/runs/50780988587), identifying the stale sidecar. The repository's automated state sync [subsequently corrected the committed file](https://github.com/dkharlanau/dkharlanau.github.io/commit/596727349c0ba0bb3167b8acf3e4d14bec8db33f). A [follow-up change](https://github.com/dkharlanau/dkharlanau.github.io/pull/711) added a check of committed knowledge metadata **before** CI regenerates state; the [dedicated check then passed](https://github.com/dkharlanau/dkharlanau.github.io/actions/runs/50783677797).
+On December twenty-first, twenty twenty-six, an AI-assisted [change to this site](https://github.com/dkharlanau/dkharlanau.github.io/pull/708) updated the modification date of a lesson. The repository also has companion files which describe pages in a format that software can read. The date in one of those files should have changed as well, but the submitted copy still contained the old date.
 
-The practical distinction is between “the generator can produce consistent output” and “the files submitted for review are already consistent.” Both can be useful checks. They should not be presented as the same evidence. This case concerns this public site's own files. It does not establish that the stale date affected search rankings or that anyone relied on the sidecar. The linked records document the change and its correction. They are not an independent review or proof that every generated file will be correct in future changes.
+The pull request's [CI run passed](https://github.com/dkharlanau/dkharlanau.github.io/actions/runs/50779806867). CI means continuous integration, an automated process which checks the proposed changes and may build or test the project.
+
+If we only look at the green result, it seems strange that the metadata disagreement could survive. But there is a reason.
+
+The workflow regenerated some of the repository state before examining it. By the time the job checked the local companion file, it could already have been repaired by the generator. The job was able to validate the regenerated state. It did not establish that the files originally submitted for review were consistent.
+
+After the merge, a separate [AI Search Trust run failed and identified the stale file](https://github.com/dkharlanau/dkharlanau.github.io/actions/runs/50780988587). An automated state sync [corrected the committed file](https://github.com/dkharlanau/dkharlanau.github.io/commit/596727349c0ba0bb3167b8acf3e4d14bec8db33f). A [follow-up change](https://github.com/dkharlanau/dkharlanau.github.io/pull/711) added a check of the committed metadata before regeneration, and the [dedicated check then passed](https://github.com/dkharlanau/dkharlanau.github.io/actions/runs/50783677797).
+
+Think of the two different states of the files as two folders on your desk. The first contains the files someone submitted. The second contains what we get after executing a generator against those files. There are two valid questions here. Can the generator produce consistent metadata? And are the submitted files already consistent?
+
+Inspecting the second folder helps with the first question. It cannot answer the second question if the generator repaired the disagreement. The right materials need to be examined at the right point in the process.
+
+That is the interesting engineering lesson. It doesn't establish that the incident affected search rankings or caused a problem for a particular reader. It shows how a genuine passing check can support a narrower statement than the one we thought it supported.
 
 ## The customer number that looked empty
 
-Picture a spreadsheet that a support team uses to import customer records. The first row has a blank customer number, the second contains three spaces, and the third has a valid identifier: zero, zero, four, two. In the spreadsheet, the first two cells look empty. The import program sees two different things: a missing value and a string of spaces. The third case matters too. Those leading zeros are part of the identifier. If a new cleaning step turns the number into forty-two, the import may accept the row and still get the wrong result.
+To make this easier to picture, let's leave the website and work through a small data import. A support team needs to load a list of customer numbers. One spreadsheet cell is empty, another contains only three spaces, and another contains the valid identifier zero, zero, four, two.
 
-A coding assistant proposes a fix. It changes the validator, runs a small test, and drafts a pull request that says, “Missing customer numbers are rejected.” Later, it spots what looks like a tidy-up and moves the cleaning step below the check that rejects an empty value. It pushes that revision. The green result from the first run still exists, and the sentence in the description has not changed. If you are reviewing this pull request, what can you honestly say?
+The first two should be rejected. The third should be accepted with all four of its characters intact.
 
-You can say a check passed on the first revision. You can also read the new diff and see why that result may no longer apply. When the blank check moves before the cleaning step, a blank field may still be rejected. The field with three spaces may pass the check because it is not empty yet. The test that matters is not another run with a blank cell. It is a run on the current revision that includes the case the change could break.
+A coding assistant creates a validator that removes surrounding whitespace, then checks whether the result is empty. The tests pass. Later, the logic changes. The new function checks whether the input is empty before trimming the spaces.
+
+Somebody updates the pull request and leaves the earlier passing result in the description.
+
+If we try the whitespace-only cell against the changed code, the validation checks a string that contains three spaces. It isn't technically empty at that moment. After trimming, it could return an empty accepted value. The result is wrong even though the code change looks almost trivial.
+
+A reviewer might run a test using an actually empty cell. That test still rejects the invalid input. The green result tells us the basic example works, but it doesn't establish that the change preserves the behavior for whitespace-only values.
+
+There are two separate problems here. We may have a test from a previous revision, and we may have a test set that doesn't expose the failure. Rerunning exactly the same insufficient test addresses only the first problem.
 
 ## Read the diff before reading the summary
 
-A pull request is a place to discuss a proposed code change. Its **head** is the newest commit on that proposal. A test runner might check that commit directly. It might instead test a temporary commit that combines the proposal with the destination branch. Both results can help. They answer different questions: does this proposal work by itself, and does it work with the version we're about to merge into? Write down what ran. If it was a combined version, record the source and target commits it combined. A green check on last week's combination need not answer today's integration question.
+Imagine that the pull request is in front of you. The description says all invalid customer numbers are rejected.
 
-I would ask for three observations from the import test. Did the program reject the missing value? Did it reject the value made only of spaces? Did it preserve the valid number with its two leading zeros? The first two checks show that the bad rows stop. The third makes it harder to hide damage behind a stricter validator. If a report says only “three tests passed,” open the tests. A check with a good name can still make a weak assertion. For this example, “the row was accepted” is weaker than “the exact customer number was preserved.”
+I would locate the relevant code change and the assertion in the test. A test name like Reject invalid customer numbers is helpful for navigating the file, but it doesn't tell us what the test actually checks. We need the input, the expected output and the observed result.
 
-Then look at what happens before and after the fix. If the spaces-only row was already rejected before the change, this example does not reproduce the defect. If the final revision accepts the row, the evidence contradicts the description. If the case was never run, leave it as untested. These are different findings, and the next step depends on which one you have.
+For our case, the validator should distinguish rejection from an accepted empty string. The downstream importer needs to know that an invalid row was refused, not merely that the returned value happens to be empty text.
+
+We should also test a valid identifier. If the new function always rejects everything, it will pass the negative cases but become useless to the people preparing the import. If it converts the string to a number, it may remove the leading zeros even though it accepts the valid row. A good positive example protects the legitimate behavior we intend to keep.
+
+One technique I find helpful is deliberately introducing an incorrect change in an isolated test copy. Reverse the order of the trim and check, run the relevant test and see whether that test detects the failure. Then restore the correct implementation and check that it passes again. This is a simple way to examine the strength of the actual assertion. We're not inventing a failing production run; we're testing whether the test can recognize a known regression.
+
+Which version did we examine? A pull request is a proposal to change the repository. Its head is the latest commit on that proposal. Some CI jobs run directly on that commit. Others create a temporary version combining the changes with a particular revision of the destination branch.
+
+Those are both legitimate test targets, but their identity matters. If the pull request changes again, or the branch it combines with changes, an earlier result may no longer establish the behavior of the latest candidate.
+
+There is a practical constraint on reusing an old test result. Suppose the latest commit only corrects a spelling mistake in the help text. The earlier validator test might still be relevant, if we can establish that the validator, its dependencies and test inputs have not changed. But if a later commit changes even one of those inputs, we need to examine its effect or run the test again. I would not use the original green badge as a blanket statement about all subsequent changes.
+
+I would distinguish different cases in the review. A missing run means we have no corresponding test result. A run from an old revision may be genuine but stale. A result that contradicts our expected behavior is negative evidence. A passing run that covers only a limited case is evidence of that case, not of the broader claim. The status report shouldn't present all four in the same reassuring way.
 
 ## Give the assistant a useful job
 
-The continuous integration job, or CI job, is the program that runs tests when code changes. Let it produce the run reference, the tested revision and the results. For work tested on a laptop, record the revision, command, inputs and result there; say plainly that it was a local run. The language model can read that record, explain why a test is relevant and draft a shorter description. It should not fill in a missing result. If there is no record for the spaces-only case, the helpful sentence is “not tested on this revision.”
+A useful approach is to connect engineering claims with the evidence required to support them.
 
-I would not build an evidence graph for one import and one reviewer. Start with a short claim and a link to the run next to it. Reuse the team's test runner. An index becomes useful when people need to follow the same requirement across several services and cannot do it from the pull request alone. Even then, a graph can connect records; it cannot make a weak test stronger.
+In our example, the claim is that invalid empty or whitespace-only customer identifiers do not enter the accepted result, and that valid identifiers retain their original representation. For the review, I would attach the exact changed revision, the test command, the relevant inputs and observed outcomes, and the link or reference to the result.
 
-One last distinction: passing this test does not prove that a downstream application accepted the uploaded file or assigned it to the right customer. It proves only what the validator observed. If the review is about the validator, that may be enough. If the proposal changes a shared parser or an upload format, test the affected callers and the file boundary as well. A spelling correction in a comment may not justify rerunning a long suite, but say why an older result is still relevant instead of claiming a new run happened.
+That doesn't need to be a large platform. A small review record alongside the pull request can make it much easier for someone to investigate a claim.
 
-My review cue is **claim, case, commit**. What do we say works? Which example would expose a mistake? And did that example run on the code we are reviewing?
+Where could a coding assistant help? It can compare the description with the changed code, identify a claim that has no corresponding evidence, suggest a missing test or explain what an existing assertion covers. It is particularly useful when several changes and their verification results are spread across a project.
+
+But let the test runner or other trusted observation produce the result. If the assistant describes a test that it never ran, that is a test proposal, not a passed check. If somebody executed it on a development machine, record that result and its environment rather than describing it as a production verification.
+
+The small validator exercise on the site lets you practice inspecting these cases. The scope is deliberately narrow. Three correct outcomes don't prove that a downstream customer system accepts an entire file; a change to that interface would need separate evidence.
+
+Return for a moment to the two website folders. We needed to inspect the original change and the generated result separately. In the validator case, we need to inspect the current candidate and a test that actually reveals the difference. These are variations of the same review principle.
+
+Before approving a generated change, I would ask what precise behavior it promises, which case could show that the promise is false, and whether that case actually ran against the material we are approving.
 
 ---
 

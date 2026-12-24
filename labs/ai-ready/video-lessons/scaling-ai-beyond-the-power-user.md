@@ -45,37 +45,75 @@ semantic_links:
 ---
 # One Consultant Gets Faster. Why Does the Team Still Work the Same?
 
-**Measure when the next person can accept the result, not when the first person finishes a draft.** A faster draft matters. But it is only one step in the work, and it can make the next step harder if reviewers have to recreate the evidence.
-
 ## The diagnosis that saved thirty minutes and waited overnight
 
-Imagine a consultant investigating why a customer's details did not reach another system. It used to take forty minutes to prepare a diagnosis. With an assistant, a draft is ready in ten. It says the update probably failed during replication, but it doesn't identify the message or the destination record. The reviewer asks for both. The ticket comes back at the end of the day and goes into tomorrow's queue. The drafting gain is real. So is the delay.
+A consultant used to spend forty minutes preparing the first diagnosis of an integration incident. With an AI assistant, the draft is ready after ten minutes. At last, we have a measurable improvement.
 
-The handoff is where I would draw the system boundary. An LLM can read the permitted notes and draft an explanation. It can even suggest where to look next. A service or a simple script can check that the message and destination record refer to the same customer and the same change. The reviewer decides whether those observations support the diagnosis. The person who owns the process still decides what to do about it. None of these steps requires the model to close a ticket or send a failed message again.
+But the reviewer looks at the diagnosis at the end of the day and sends it back. It says the customer update probably failed during replication, without identifying the relevant integration message or confirming the receiving-system record.
 
-There is also a difference between a good diagnosis and a successful update. The reviewer may accept “we couldn't read the destination; this team now needs to check it.” That is a sound diagnosis with a next action. It is not permission to tell the business that the update arrived. I would make that distinction explicit in the ticket, so the assistant cannot save time by sounding more certain than the evidence allows.
+The consultant will investigate the case tomorrow. The first draft was genuinely faster. The team still doesn't have a diagnosis it can use.
 
-I would follow a few tickets from arrival to acceptance. Write down when the ticket arrived, when it first reached a reviewer and when the evidence was accepted. Keep a separate record of the minutes people actively spent preparing and reviewing it. Those numbers tell different stories. A ticket can wait six hours for somebody who needs only five minutes to review it. Making that person two minutes faster will not remove the six-hour queue.
+I want to end this course by looking at the whole flow of work. If we understand where the time goes and what people need from the work, we can make a better decision about where artificial intelligence belongs.
 
-Also write down why tickets come back. For missing references, start with a shared checklist. For a message reference that points to the wrong customer, use a fixed validation that compares the records. If the consultant still spends most of the time reading unfamiliar records and forming a plausible explanation, then try an assistant there. Ask it to separate observations from hypotheses and to name what it couldn't confirm. You can run that experiment without letting it change data or close tickets.
+Think about two clocks in that support process. The first starts when the consultant begins preparing a diagnosis and stops when a draft is available. The second starts when the incident arrives and stops when the next person accepts the evidence and can act on it.
+
+Both clocks can tell us something useful. The first is a measure of part of the consultant's effort. The second tells us how long it took to reach a usable handoff. Improving the first doesn't guarantee a similar improvement in the second.
+
+We also need to define a usable handoff. For our integration incident, the support team might need the customer record, reference to the relevant change or message, the observed destination state, and an appropriate next step.
+
+If the receiving system is unavailable, a good diagnosis might say exactly which evidence is missing and which owner can investigate it. That is a useful handoff, even though the underlying business issue remains unresolved. We should distinguish the accepted investigation result from an update that has actually reached its destination.
+
+Where could a model help? It might organize the permitted incident notes, interpret an unfamiliar error or make the evidence easier for the next person to understand. Ordinary code can verify known record identifiers and retrieve agreed observations. The support reviewer decides whether the findings meet the accepted standard. The process owner determines what should happen to the affected business records.
+
+When we follow a ticket through those activities, we can see where it spends time. It may wait for an unavailable service. It may wait in a reviewer’s queue. Or it may come back because the relevant message reference is missing.
+
+An AI productivity statistic that combines all those delays into one number won't tell us which part of the process to improve.
 
 ## Compare work under the same review standard
 
-I'd start with one repeated task and two people. Agree that an accepted diagnosis must identify the business record and the relevant message, state what the destination confirmed, and show the next action if evidence is missing. Use comparable cases for the baseline and pilot. Keep normal updates separate from difficult exceptions so a week of easy cases doesn't turn into a claim that the assistant was faster. If possible, let the same people try both approaches and vary which they use first.
+Let's plan a small trial. Choose one recurring incident type and agree on the minimum evidence required for the next support team to accept the diagnosis.
 
-A spreadsheet is enough for the first round. Give each ticket a row with its case type, the three timestamps, preparation and review minutes, and a reason if it came back. Keep open tickets visible, with their age at the end of the pilot. If you compare only tickets that closed, the tickets that waited longest can drop out of the result. Report the number still waiting alongside the typical time for those accepted. A small pilot can tell you where to look next, not promise the same gain to every team.
+Then compare the ordinary process with the assistant-supported process on comparable cases. I'd include straightforward ones as well as cases with missing or conflicting observations.
 
-Here is a trap you can see with only three tickets. At noon, the old process has three accepted diagnoses. With the new process, one easy ticket is accepted sooner, a second contains a reference to the wrong customer, and the third is still waiting. If you look only at the time for accepted tickets, the new process wins. If you ask how many reliable diagnoses the team could use by noon, it loses. Both numbers can be true. It's the difference between timing the one car that got through and counting the cars still in the queue.
+If possible, have a few people try both approaches in different orders. A person who already knows the incident very well may use a shortcut that someone new to the team wouldn't know about. Comparing similar work under the same standard helps us understand what the new design contributes.
 
-Consider two ways the pilot might turn out. In one, drafting falls by thirty minutes but review takes an extra twenty because the evidence jumps between sources. Keeping the tool and improving the handoff may make sense. In the other, review effort doesn't change and every ticket waits until a single weekly review. That is mainly a scheduling problem. Buying another model is unlikely to help either case until we know which delay we are trying to remove.
+What should we record? When did the case arrive? When was the first draft prepared? When did review start, and when was the evidence accepted? How much active effort did the preparation and review require? Why did a ticket return for additional work?
+
+A small spreadsheet can be enough for this first experiment. We don't need to record every keystroke or collect all the personal information that happens to appear in an incident. Relevant timestamps and a few clearly defined outcomes can help us locate the main source of delay.
+
+It is important to keep unfinished cases in the picture. Suppose three incidents arrive in time for a noon review. With the original process, all three investigations are accepted by noon. With the AI-supported process, an easy one is accepted earlier, another contains the wrong customer reference, and a third is still waiting for missing evidence.
+
+If we measure only the time taken for the one accepted AI-supported case, the new process could look very impressive. But at noon the team has one usable diagnosis compared with three in the original process.
+
+This is a reason to measure both elapsed time and the number of accepted results, including the cases still open at a defined observation point. Important errors, such as using the wrong customer record, should also be visible independently of the averages.
+
+Now consider two other situations. In the first, an assistant reduces drafting time by thirty minutes, but the reviewer spends twenty additional minutes looking for evidence. The active work has moved around the team. We need to improve the handoff. In the second, preparation and review both take only a few minutes, yet tickets wait until a weekly scheduled meeting. A better model would not solve that waiting time. We should discuss when review is available and whether the work can arrive in smaller batches.
+
+Notice how the same observation, faster AI-assisted drafting, can lead to completely different next decisions.
 
 ## Make the next experiment smaller than the next purchase
 
-If review is the constraint, try handing over one evidence packet with stable references and a plain statement of what remains unknown. If the team starts to accept sound diagnoses sooner, check whether that improvement holds on exception cases and with more than one consultant. If the acceptance rate falls or critical evidence goes missing, don't widen the pilot just because drafting is easier.
+I would choose the next improvement based on the constraint we actually observed.
 
-If the team spends more time repeating the same checks, make that the next experiment. Keep the reviewer and the acceptance rule. Change only the handoff: include the exact record, the relevant message, the status at the destination and any missing evidence. For a repeated check on known fields, try ordinary code before giving the model a longer prompt. If the delay comes from waiting for an available reviewer, a scheduled review slot or a smaller batch may do more than either tool. Use the cause of the delay to choose what to change.
+If the reviewer is repeatedly missing the message reference, we can improve the checklist or write a small matching function. If the main difficulty is understanding an unfamiliar error message, a language model may be a useful interpreter. If the evidence already exists but is scattered across systems, design a task-oriented read operation that returns the relevant observations together.
 
-My test is **faster for whom, up to which point, and with what evidence?** Use it in the next project meeting. It brings the conversation back from how quickly someone can fill a screen to how quickly the team can make a decision it can stand behind.
+Suppose we test a template and a deterministic check of the customer and change identifiers. We find that fewer tickets are returned for missing or incorrect references. Now the reviewers can work with the evidence more directly.
+
+The next observation might show that the biggest delay is no longer preparation at all. It is the time the cases spend waiting for a reviewer. Continuing to optimize the preparation step may be less valuable than addressing the review schedule.
+
+This is a useful idea from systems thinking: the performance of one component matters in relation to the flow of work it contributes to. The fastest component may not be the one that determines how quickly a useful outcome arrives.
+
+I would be careful about generalizing the findings of a small trial. Different teams have different incident types, access restrictions, experience and review processes. A result on a few familiar cases can justify another bounded experiment. It does not establish savings across the company. Keep the assumptions visible, and don't expand a capability if critical errors or missing evidence are increasing.
+
+The practice material for this final lesson explores how a measurement can hide incomplete work and how to choose a smaller intervention. It doesn't establish the improvement of any real team.
+
+Now let's take a step back. At the beginning of the course, we looked at a warehouse decision that might not need an AI model at all. We followed tool calls and their uncertain outcomes, examined authorization, documentation and retrieval, explored graphs, tested AI behavior and considered the platform that makes those operations reliable.
+
+There is one idea connecting those subjects which I would take into an architecture discussion. Start with what another person or system actually needs to happen, then work backwards to the evidence, the decisions and the components that can support that outcome. A language model is one of those components, not a substitute for understanding the process.
+
+You can apply this even without building a new agent. Take a piece of work your team performs regularly. Follow it until somebody else can use its result. Ask which decision requires judgment, which fact can be verified directly, where the work waits and which failure would really matter. Choose a modest improvement that you can test on those conditions.
+
+That's a good way to develop engineering judgment as artificial intelligence changes how we build software. The ability to produce an artifact more quickly is valuable. The ability to recognize whether it solves the right problem, with evidence you can defend, is what makes that speed useful.
 
 ---
 
