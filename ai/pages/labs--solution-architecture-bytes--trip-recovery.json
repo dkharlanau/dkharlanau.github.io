@@ -14,14 +14,14 @@
     "status": "reviewed",
     "verified": true,
     "last_reviewed": "2026-12-16",
-    "last_modified_at": "2026-12-16",
+    "last_modified_at": "2026-12-24",
     "evidence_review_mode": "Agent review of public sources and the proposed design. The scenario and pilot size are illustrative. No implementation or measured result is claimed.",
     "publication_wave": null,
     "date_published": null,
-    "content_updated_at": "2026-12-16",
+    "content_updated_at": "2026-12-24",
     "last_reviewed_at": "2026-12-16",
     "schema_updated_at": null,
-    "significant_lastmod": "2026-12-16"
+    "significant_lastmod": "2026-12-24"
   },
   "search": {
     "intent": "Rebooking a disrupted trip with Temporal and Python architecture, alternatives, failure tests and pilot size",

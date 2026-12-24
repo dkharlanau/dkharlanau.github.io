@@ -20,7 +20,7 @@ status: reviewed
 verified: true
 robots: index,follow
 sitemap: true
-last_modified_at: '2026-12-16'
+last_modified_at: '2026-12-24'
 last_reviewed: '2026-12-16'
 review_method: Agent review of the public evidence and product scope. The scenario and size are illustrative. No client delivery or tenant test is claimed.
 search_intent: "A Joule skill for a retail launch across SAP and a store portal architecture, alternatives, risks and pilot size"
@@ -73,36 +73,48 @@ semantic_links:
 
 {% include labs/solution-byline.html %}
 
-“Which stores can put the jacket on the shelf on Friday?” I would try to answer that question without Joule first. If two planners disagree with the same three reports open, a polished answer will only make the disagreement harder to see.
+When a business question depends on several systems, define the decision before you connect a language model to the data. The model should explain a result that the organisation can reproduce, rather than invent a sensible-looking answer from fragments that have different meanings.
 {: .journal-lead}
 
-[SAP’s account of LC Waikiki]({{ page.source_links[0].url }}) describes bringing sales and purchasing information together in Joule. I borrowed the cross-system question. The jacket, the stores and the rule for a launch are my own example.
+Imagine a retail company plans to launch a new jacket in twelve stores on Friday. The regional buyer asks which stores are ready. The product has been listed in SAP, the distribution centre has jackets in stock and a store portal contains display checks. Each of these facts is useful, but none on its own proves that a particular store can launch on Friday.
 
-## Twelve stores, ten ready and two quite different problems
+[SAP's account of LC Waikiki]({{ page.source_links[0].url }}) describes a custom Joule experience bringing sales and purchasing information together. I would use that type of cross-system question to explore how an enterprise copilot can be useful. Our example is a proposed design for launch readiness, not a description of that company's implementation.
+
+## Define readiness where the business owners can see it
 {: #contract}
 
-For this pilot, a store needs a released product listing, a confirmed allocation of at least six jackets and a current display sign-off. Store 04 has four jackets. Store 09 has eight, but its sign-off feed missed the cutoff. Buying can act on the first issue. The second belongs to store operations.
+First I would gather three people: a buyer responsible for the product, the team managing allocation, and a representative of store operations. Ask them to define what they mean by a ready store. Our working rule is that the product must be listed for the store, at least six jackets must be allocated to that store under the agreed launch plan, and there must be a current display sign-off in the store portal.
 
-My requirement for the interface is a row per permitted store, with a decision, reason, evidence time and link to the source. I would let a CAP service on SAP BTP evaluate the rule against approved S/4HANA reads and the store portal. It should return **ten ready, one short and one unknown**. An inbound purchase order is interesting context, but the jacket may still be at the distribution centre.
+This is a deliberately limited requirement. In another company, allocation alone might not be enough, because the products must physically arrive before launch. That could require a confirmed receipt or another warehouse event. The rule has to express the actual operating requirement, and its name should not promise more than its evidence can prove. For our pilot, allocation is the agreed logistics criterion, not proof that every jacket is already on a shelf.
 
-## What I would connect to Joule
+The rule has three possible answers. Ready means we have all the required evidence and it satisfies the rule. Not ready means an authoritative current source shows a condition that fails. Unknown means we cannot establish the decision with the evidence we have. When a trusted record shows a shortage, that is a known problem; when the portal does not return a sign-off, we may have a communication problem, a late update or a missing business action. Treating both as zero is an easy way to send a task to the wrong team.
+
+Suppose store 04 has four jackets allocated and a current sign-off. The buyer needs two more allocated. Store 09 has eight jackets allocated, but the display confirmation has not arrived by the agreed cutoff. Operations needs to find out what happened. The other ten meet the defined criteria. Our result is ten ready, one short and one unknown. That distinction is the main deliverable. A conversational interface is only one way of presenting it.
+
+## Build the rule once and make it available through a bounded service
 {: #skill}
 
-Joule handles the conversation. Our skill passes the question to a service we build on BTP. That service applies the launch rule and reads two systems. S/4HANA owns the listing and allocation in this example. The store portal owns the display check.
+I would use SAP Business Technology Platform, or BTP, to host a small service built with the SAP Cloud Application Programming Model, known as CAP. CAP is a framework for defining business services, models and application logic. In this case it owns the implementation of our readiness rule, but it does not take over the data ownership belonging to the operational systems.
 
 {% include labs/solution-architecture.html %}
 
-I would ask the SAP team to show a released read for the actual allocation at store level. If it can only show stock at the distribution centre, I would leave readiness unresolved. A purchase order for six jackets tells me very little about Friday’s shelf.
+The application reads from approved SAP interfaces and from the store portal. In our example, SAP S/4HANA owns the listing and allocation evidence, while the portal owns the display confirmation. The launch service needs a reliable way to relate these records. That may require mapping SAP site identifiers to the portal's store identifiers, and including the product and launch identity so that a confirmation for a previous launch cannot satisfy the new one.
 
-### Follow a single request
+The [CAP service integration guide]({{ page.source_links[3].url }}) explains the framework's support for consuming remote services. I would first investigate the released APIs and authorised read patterns available in the SAP system and agree the portal's API contract. A source might return stock in a distribution centre but not a confirmed allocation to a particular store. In that case I would record the missing evidence and discuss a suitable interface with the allocation owner. I would not substitute a different quantity merely because it was easier to retrieve.
 
-The buyer asks Joule, “Which stores in the North can launch J7 on Friday?” The skill resolves the date and calls one read operation. This is the interface I would design for our service.
+The service's job is to accept a specific launch identity and a permitted area, establish the complete list of stores within that scope, retrieve the necessary facts, evaluate the rule and return the result with its evidence. It also needs a version of the rule and a time for the decision. If the buyer reviews the launch the next day, we should be able to tell the difference between an updated evidence record and a change in the definition of readiness.
+
+Access control belongs in this service and the connected applications. A buyer who can see the North region must not be able to obtain a list of stores in the South simply by asking the model. The caller's authenticated identity and approved scope determine the eligible stores. The region mentioned in a prompt is only a selection within that authorised scope. CAP provides declarative service and instance restrictions; its [authorization guide](https://cap.cloud.sap/docs/guides/security/authorization) describes the role- and attribute-based mechanisms. I would design and test the right scope for the chosen identity and integration configuration before exposing the service to Joule.
+
+### Follow the buyer's question through the layers
+
+The regional buyer asks which stores in the North can launch the jacket on Friday. Joule resolves the intended launch, including its date, and invokes a bounded read operation on our service. Here is a possible interface, which I would define for the custom application rather than present as a standard SAP endpoint.
 
 <pre class="study-request"><code>GET /launches/J7/readiness?region=North</code></pre>
 
-That path belongs to our application. The region narrows the search. The caller’s verified identity limits which stores the service can return. The launch record supplies the date. An unclear date or region sends a question back to the buyer.
+The service takes launch J7 and the requested North region. It independently verifies the caller's scope, then reads the appropriate records. The business application should return one result for each authorised store expected in the selected launch. For each result, include the status, reason, source reference and evidence time. The response may also contain aggregate counts calculated from the same rows, so nobody needs to reconstruct those totals from a language model's interpretation.
 
-I would implement the rule in the SAP Cloud Application Programming Model (CAP) and run the service on SAP Business Technology Platform (BTP). The [CAP integration guide]({{ page.source_links[3].url }}) is the starting point for the remote reads. I would check the released SAP interfaces and the portal’s sign-off timestamps with the two system owners.
+Let's look at three stores. The first has twelve jackets and a current display confirmation. Store 04 has four jackets and a current display confirmation. Store 09 has eight jackets, but confirmation is missing. All three have a released listing. These facts give us three different decisions, which we can examine in the table after listening.
 
 <div class="table-scroll study-table study-table--compact" tabindex="0" role="region" aria-label="Three of twelve stores with a released listing for J7">
   <table class="study-table__table">
@@ -116,11 +128,7 @@ I would implement the rule in the SAP Cloud Application Programming Model (CAP) 
   </table>
 </div>
 
-CAP returns the counts and store-level reasons to the skill. This is the answer I would want Joule to give.
-
-> Ten of twelve stores are ready. Buying needs two more jackets for store 04. Store 09 has enough stock allocated, but Store Operations still needs to confirm the display.
-
-The buyer can open the evidence behind each exception. The skill cannot change an allocation, sign off a display or release the launch.
+I would want Joule to give this answer: “Ten of twelve stores are ready under the current definition. Store 04 is short by two jackets, so Buying should investigate the allocation. Store 09 has enough stock allocated, but Store Operations still needs to confirm the display.” The buyer can then open an authorised link to the source record for each exception. It should not release the launch, change an allocation or sign off a display. Those are separate business operations, and this particular skill has no reason to perform them.
 
 <figure class="atlas-process-map" aria-labelledby="case-flow">
   <figcaption id="case-flow">Launch J7 · trace a read-only question to its two owners</figcaption>
@@ -134,13 +142,25 @@ The buyer can open the evidence behind each exception. The skill cannot change a
 
 {% include labs/solution-choice.html %}
 
-I would configure one [Joule skill]({{ page.source_links[1].url }}) and expose the read through an [API action]({{ page.source_links[2].url }}). Those instructions cover Joule Studio, classic edition. Verify the available edition, destination, identity propagation and subscription in the customer tenant.
+[Joule Studio's classic edition project documentation]({{ page.source_links[1].url }}) and its [API action documentation]({{ page.source_links[2].url }}) describe ways to create a skill and encapsulate a service operation. The exact tooling can vary by edition, availability and tenant configuration. I would first prove the CAP service contract with an approved test caller, then register one read-only action, verify its authentication and destination setup, and test the same cases through the conversational interface. The standard report is another consumer of the same service.
 
-If I can only connect with a technical account, I need a proven mapping to the caller’s permitted region before a pilot.
+There is a particular risk with technical accounts. If a destination authenticates as an integration identity rather than the individual buyer, that identity's permitted access may be broader. The service then needs a trusted, independently verified mapping to the user's store permissions, not a user name supplied by the prompt. If the required identity and scope cannot be established, defer the integration. Security is not something a polite instruction to an LLM can provide.
 
-## Would I trust a shorter list?
+## A short answer can hide missing data
 {: #evidence}
 
-I would interrupt the portal after store ten. A partial answer that quietly drops two rows looks exactly like a smaller region. Compare returned rows with the authorised store list before producing the summary. On a partial integration failure, show which evidence is missing and its owner.
+Now imagine a failure in the connection to the portal halfway through the retrieval. The service reads ten store confirmations and never receives the last two. A dangerous response would be a neat list of ten stores saying that every one is ready. The buyer cannot tell whether the region has ten stores or whether the service lost evidence for two.
 
-The simpler option is a saved Fiori report using the same read service. Give buyers both versions and a list of late stores. Count correct escalations and missed exceptions. If the report wins, keep it. The biggest risk is spending the project budget on conversation while nobody owns the definition of ready.
+I would compare the evidence against the expected authorised store list, which is established independently of the portal responses. Missing rows become explicit unknown results unless another authoritative rule condition establishes that the store is not ready. Include the source failure and the team responsible for investigation. Likewise, if the feed returns an old sign-off for this store and a different launch, it does not satisfy our rule. Freshness is a business contract defined with the store portal owner; it is not simply the timestamp of the most recent API request.
+
+The read service can retry transient failures within a bounded time limit, but after that it should return an incomplete evidence status. It should not make the buyer wait indefinitely or silently use an expired result. I would record a request correlation identifier and operation timings, so we can distinguish a slow portal from slow language model processing. For the pilot, use approved test data; avoid recording commercially sensitive store-level details in unrestricted logs.
+
+For evaluation, test the same twelve-store scope through a Fiori report and Joule. Change store 04's allocation from four to six, withdraw a store's listing, delay a portal confirmation and request an unauthorised region. Ask participants to identify the correct owner and next action. Measure missed exceptions, scope violations, incorrect totals, evidence freshness and the time required to investigate. If the saved report produces better decisions with less complexity, keep the report. The CAP service remains useful in either case. The downside of the conversational option is an additional identity boundary, more response tests and the possibility of an incomplete explanation. A report is usually easier to inspect when buyers need to compare every store simultaneously; Joule is attractive when an employee needs a specific exception and a direct path to its evidence.
+
+My mental model is scope, evidence, decision, explanation. Scope establishes which objects belong in the answer. Evidence shows what their owners know. A deterministic rule establishes the decision. The conversational layer explains it. By organising the architecture in that order, we limit what the model can get wrong and make the same business judgment available to more than one interface.
+
+**After listening: Reconcile the expected store list.** Use the twelve-store example and remove two portal responses or request an unauthorised region. Compare the number of expected stores, known shortages and unknown outcomes. Twelve local rule assertions passed; no SAP, CAP or Joule service was deployed or queried.
+
+## Update log
+
+- **24 December 2026:** Expanded the narrated read-only architecture for launch evidence, CAP rule ownership, access scope, incomplete data and a comparison with a saved report.
