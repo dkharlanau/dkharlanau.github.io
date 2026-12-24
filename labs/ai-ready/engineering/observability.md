@@ -14,7 +14,7 @@ primary_topic: ai-architecture
 search_intent: "diagnose an AI workflow timeout or retrieval miss with request tracing"
 career_impact: mapped
 career_skills: [delivery-observability, ai-agents-mcp]
-last_modified_at: 2026-12-22
+last_modified_at: 2026-12-25
 hide_global_cta: true
 tags: [ai, observability, tracing, metrics, logs, cost, latency]
 # ai-discovery-managed:start
@@ -49,15 +49,67 @@ semantic_links:
 
 # Follow One Request Before You Change the Model
 
-**When an AI workflow gets something wrong, find the first step that couldn't do its job.** A final answer can tell you that the assistant stopped. It rarely tells you where to look.
+**When an AI workflow gets something wrong, find the first step that could not do its job.** If we cannot follow the request from the user's question to the result, changing the language model is little more than a guess.
 
-A warehouse clerk asks if an order is ready to pack. The assistant says it couldn't confirm the reservation. A few minutes later it says the same thing about another order. The two replies sound identical, but they may call for different fixes. On the first request, the assistant found the right instruction and the reservation service didn't answer. On the second request, the search returned no usable instruction, so the application never tried the service.
+Imagine that a warehouse clerk asks an assistant whether an order is ready to pack. The answer appears to be simple: the assistant could not confirm the reservation. A few minutes later it gives the same answer about a different order. We might assume the model is having a bad day. But on the first request the assistant found the right instruction, selected the right tool, and the reservation service failed to respond. On the second request the search returned no usable instruction. The application stopped before it even called the reservation service.
 
-If I only read the two replies, I'd be tempted to change the prompt. If I follow the two requests, I have better options. For the first, I'd check the reservation service and its timeout. For the second, I'd check what the search was allowed to see and whether the relevant instruction was indexed. Neither case, on its own, shows that the model needs to be replaced.
+Those two replies sound the same to a user. For an architect they are two completely different incidents. In one case we need to investigate a service call and its time limit. In the other we need to examine the documents, indexing and access rules. Neither incident gives us a reason to choose a different language model.
 
-In a small prototype, I'd give each request an ID and record a few events in one place. In a system where the search, the model and the tool run in separate services, I'd want them to carry the same trace context. A trace groups the steps that belong to one request. Each step is a span, and its parent tells you which part of the operation started it.
+This is where observability becomes part of the application design. By observability I mean the ability to ask useful questions about the internal behaviour of a system using the information we can collect from it. It requires more than installing a monitoring tool. We have to decide what a successful request means, which components participate in it, and how we recognise an incomplete or incorrect result.
 
-The distinction I keep is **found, called, confirmed**. Did the search find usable evidence? Did the tool actually run? Did it return information that supports the answer? A trace gets you to the right question. You still need the source record to answer it.
+## Four kinds of information, four different questions
+
+I would start by separating metrics, logs, traces and evaluations. They serve related purposes, but I would not expect one to replace all the others.
+
+A metric is a numeric measurement that we can collect and aggregate. If two hundred out of a thousand packing checks timed out, we can measure that proportion. We can also track how long requests take, how many wait in a queue, and how many end with a reason such as missing evidence. The measurement helps us see that there is a problem or a change in behaviour. It rarely explains one particular incident.
+
+A log is a record of an event. For example, the reservation adapter wrote that it started a lookup, then wrote that the lookup reached its time limit. I would give these records consistent names and fields so an engineer can search them. A thousand long sentences are much harder to compare than a thousand records with a stage, an outcome and a reason code. But writing records in separate services does not automatically show us how they belong together.
+
+A trace describes one operation across its steps. Each timed operation in a trace is called a span. A request may start one span for retrieval, another for an LLM call, and a third for a tool call. If a tool itself calls another service, the relevant span can be a child of the tool's span. That relationship helps us understand what started the work and, together with timing information, what the request was waiting for. It does not mean that every span happened strictly after the previous one.
+
+An evaluation checks whether the result satisfies an expectation. Suppose the reservation service replies successfully in twenty milliseconds. It tells us that ten filters have been reserved, but they belong to another order. Our infrastructure metrics look good, and the service trace contains no timeout. We still have a wrong answer. An application that knows the expected order identifier can check that evidence directly. Some quality questions need a prepared reference answer or a domain expert. We should not mark a reply as correct simply because a model or a web service returned something.
+
+I like to think of these four signals as different ways of looking at the same incident. The metric tells me how often to worry. The log helps me read what happened. The trace helps me find where to investigate. The evaluation tells me whether the result could actually be used.
+
+## Follow the request through the architecture
+
+Now suppose we are building a small assistant ourselves. The application receives a question and establishes the caller's identity and the allowed data scope. A retrieval component looks up relevant work instructions. An agent runtime may call a language model to decide which supported tool it needs. The runtime checks the proposed tool call, executes it if allowed, and obtains the response. Finally, the application checks the evidence before returning an explanation.
+
+I would instrument those boundaries rather than record every line of code. At the application entry point, give the operation a stable request or trace identity. For the retrieval span, record its outcome, the index or approved version used, the duration and the number of usable results. For the model call, record the model identifier, prompt configuration version, reported token usage, timing and completion state where available. For a tool call, record the operation name, the attempt number, the duration and the result classification. At the output boundary, keep an application outcome and the evaluation state.
+
+The records should distinguish a proposed tool call from an executed one. The LLM might generate arguments for a reservation lookup, but the runtime rejects them because the user has no access to that order. Our trace should say that the proposed call was denied, not that the reservation service failed. A tool may return a reference to a business operation that must be checked later. Do not log a completed business effect just because we sent a request.
+
+If everything runs inside a small Python application, the first version does not need a complex platform. I would use structured JSON logs with a single request ID and a few clear stages. The point is to make the flow understandable and checkable. When the application starts calling several separate services, or sends a task to a queue, I would use OpenTelemetry to propagate trace context rather than asking each team to invent its own correlation convention. The worker receives the context through supported message metadata and records its part of the operation. A worker that retries a request should create a distinct attempt while preserving the business identity of the operation.
+
+OpenTelemetry provides common instrumentation and transport conventions. Its SDK is the part that an application uses to produce telemetry. A Collector is a different component: it receives, processes and forwards those measurements. The place where we query the traces, metrics or logs is another part of the architecture. We can use a trace backend such as Jaeger, a metrics system such as Prometheus, and a dashboard that reads them. If we need detailed LLM observability, Langfuse is one example of a platform that understands model generations, nested observations, token usage and evaluation scores. These tools can complement each other; installing two of them does not mean we should export the same trace twice to the same destination.
+
+I would start with the integrations the team already operates. For a developer assistant, a hook around a model or tool call can record which operation started and finished, and an OpenTelemetry-aware application can preserve the context inside the operation. But a hook that only sees process start and exit cannot establish that every internal model call or tool result was captured. Test one known request through the actual instrumentation path. Look for each expected span, its parent, the outcome and what is absent. That is much more useful than a screenshot of a dashboard with a few green charts.
+
+## Track a useful number without collecting every possible detail
+
+One common mistake is to put every helpful identifier into a metric. Think of a metric named packing requests. We want to compare it by operation and outcome. At first that sounds innocent: three operations and four outcomes create at most twelve combinations. Add three controlled deployment profiles and the application can emit at most thirty-six combinations of those three labels.
+
+Now suppose someone adds the request ID because they want to open a particular request from the dashboard. There are six hundred requests, each with a different ID. Even if every request had the same outcome, the metrics system would see six hundred different label combinations. As requests continue to arrive, that number keeps growing. We have changed an aggregate measurement into a poorly designed request database.
+
+Prometheus stores a separate time series for each distinct label combination. Other metric systems also need aggregation state for attributes. This is why the number of distinct combinations, called cardinality, affects memory, storage, cost and query performance. Histograms, service instances and other attached dimensions can multiply the actual backend series count beyond our application-level estimate.
+
+Instead of storing the request ID in a metric label, keep it in the permitted trace or structured event. A dashboard can show that a particular operation is failing more often. An engineer can use the appropriate trace query, or a supported exemplar reference, to investigate a particular request. Not every identifier we can observe has to become a dimension for aggregation.
+
+I would define allowed values for the operation, the outcome and the profile. Values that do not match the contract are grouped into a clearly named other or review category, depending on their meaning. If the application receives an unexpected outcome, it must not quietly classify that outcome as successful. A new deployment profile should become a deliberate addition to the measurement contract rather than a new series caused by a spelling mistake or a unique build hash on every request.
+
+An SDK limit can help protect the application when too many combinations reach its metric stream. OpenTelemetry describes an overflow aggregation for this situation. The total across the stream can still be meaningful, while individual attribute filters may undercount because some measurements no longer retain the original attribute combination. I would monitor overflow and test what a grouped query means under the team's actual configuration. I would not treat a cardinality limit as a replacement for sensible labels.
+
+## Know what your dashboard cannot prove
+
+For any AI service, there are three practical questions I would want to answer: is it available, is its result usable, and are we spending time and resources where they make a difference?
+
+A healthy service can produce poor answers. A report of five successful responses will not tell us that one was based on the wrong order. A model that uses fewer tokens might make more tool calls or need more retries. For cost and speed comparisons, measure the full operation, and include the relevant workload mix. Report model usage separately from the cost of the entire workflow; an estimate using token counts and a versioned price table is not the same as an actual provider invoice. At the application boundary count the requests that end with each defined outcome. Keep the evaluation states separate, including requests that were not assessed.
+
+Traces can be expensive to store, particularly if we record large inputs and outputs. Sampling can help us keep useful examples without retaining every trace. But if our policy deliberately retains more failed requests than successful ones, the failure proportion in the saved traces is not the failure rate of all the requests. Use the boundary measurements for that calculation. Test the telemetry pipeline as well: an empty error chart is not reassurance when the exporter has stopped sending data.
+
+I would also decide what should never enter ordinary telemetry. A complete prompt may contain customer information or commercial records. A tool result may include sensitive data. Even an identifier that looks harmless might expose something when combined with another record. Begin with allowed fields, control who can view the records, and review retention and the destination before enabling richer capture. If a regulated process needs a separate audit trail, sampled diagnostic traces cannot replace it.
+
+The memory cue I use is **found, called, confirmed**. Did retrieval find usable evidence? Did the application actually execute the intended operation? Did the evidence support the result? Add four signals around those questions and a small set of stable measurements, and even a modest AI service becomes much easier to understand. When the next incident arrives, we can choose a specific investigation rather than immediately blame the LLM.
 
 ---
 
@@ -122,6 +174,72 @@ print("Six checks passed.")
 ~~~
 
 For a failure rehearsal, replace the metrics input with the saved traces and rerun the script. The rate rises from two in five to two in three, even though nothing about the application changed. Then change the event projection to keep the whole row. The field check should fail. These tests show what the fixture counts and emits, not whether a production system drops telemetry or protects sensitive data end to end.
+
+### Give metrics a label budget
+{: #give-metrics-a-label-budget}
+
+Use this exercise after the tracking contract above. It illustrates a metrics design that retains all recorded outcomes while limiting the application-supplied label combinations. The three dimensions are operation, outcome and deployment profile. Their allowed categories bound the count to 36 distinct combinations. Actual backend series may be multiplied by resource labels, service instances, histogram buckets or exporter behaviour. No real metric SDK or backend is involved here.
+
+Read [Prometheus metric and label naming](https://prometheus.io/docs/practices/naming/), the [OpenTelemetry metrics SDK specification](https://opentelemetry.io/docs/specs/otel/metrics/sdk/) and the [metric cardinality guide](https://opentelemetry.io/blog/2026/cardinality-limits-in-opentelemetry/) before choosing actual instrument and stream settings. For model observations, see [Langfuse's tracing data model](https://langfuse.com/docs/observability/data-model) and [OpenTelemetry integration](https://langfuse.com/integrations/native/opentelemetry). Verify supported fields, destination, sampling, privacy and SDK version in your own environment; no Langfuse deployment is required for this exercise.
+
+Save the following as `metric_label_budget.py`. Before running `python3 metric_label_budget.py`, predict the number of unique combinations when a request identifier is a label, and the maximum when we use the three controlled dimensions.
+
+~~~python
+"""Local label counting exercise; not an SDK implementation or benchmark."""
+from collections import Counter
+from itertools import product
+
+OPERATIONS = {"packing", "reservation"}
+OUTCOMES = {"ok", "timeout", "missing_evidence"}
+PROFILES = {"stable", "pilot"}
+
+def labels(row):
+    _, operation, outcome, profile = row
+    return (
+        operation if operation in OPERATIONS else "other",
+        outcome if outcome in OUTCOMES else "review",
+        profile if profile in PROFILES else "other",
+    )
+
+def fixture():
+    combinations = list(product(sorted(OPERATIONS), sorted(OUTCOMES), sorted(PROFILES)))
+    rows = [(f"r{i}", *combinations[i % len(combinations)]) for i in range(600)]
+    rows.extend([
+        ("r600", "unexpected-operation", "timeout", "stable"),
+        ("r601", "packing", "future-outcome", "pilot"),
+        ("r602", "reservation", "missing_evidence", "unique-build-hash"),
+    ])
+    return rows
+
+def count(rows):
+    return Counter(labels(row) for row in rows)
+
+if __name__ == "__main__":
+    rows = fixture()
+    safe = count(rows)
+    per_request = Counter((row[0], *labels(row)) for row in rows)
+    status = Counter()
+    for (_, outcome, _), n in safe.items():
+        status[outcome] += n
+    assert len(rows) == 603
+    assert len(per_request) == 603
+    assert len(safe) == 15
+    assert len(safe) <= 3 * 4 * 3
+    assert sum(safe.values()) == len(rows)
+    assert all(op in OPERATIONS | {"other"} for op, _, _ in safe)
+    assert all(outcome in OUTCOMES | {"review"} for _, outcome, _ in safe)
+    assert all(profile in PROFILES | {"other"} for _, _, profile in safe)
+    assert status["ok"] == 200
+    assert status["timeout"] == 201
+    assert status["missing_evidence"] + status["review"] == 202
+    assert labels(rows[601]) == ("packing", "review", "pilot")
+    print(f"{len(rows)} requests, {len(safe)} bounded combinations, {len(per_request)} request-ID combinations")
+    print("12 checks passed")
+~~~
+
+The result is 603 requests, 15 observed bounded label combinations and 603 combinations when request ID is included. All outcomes are counted. The 201 missing-evidence outcomes and one unexpected outcome remain visible as separate categories; none contributes to the 200 successful outcomes. This checks the arithmetic and application-side label projection, not real memory consumption, exporter behavior, a model or provider costs.
+
+Try four deliberate mistakes: pass raw operation names, pass raw outcome values, pass raw profile names, and classify an unknown outcome as successful. Each fails at least one assertion. In production I would also monitor SDK overflow and dropped exports, test the exact aggregation/query path, and ensure the permission and retention policy for trace lookup is implemented. A trace identifier is useful for correlation but must not be an unbounded metric label.
 
 ## After listening: diagnose three requests
 
@@ -404,6 +522,8 @@ print("Six checks passed: overlap, gating and incomplete timing.")
 Before running it, say which lookup you would speed up and why. Then replace the latest required finish with the sum of required durations. The first case should fail. The last valid case is another trap: when the reservation starts late, the duration of the longest call no longer tells you when the gate opens. These checks verify how the timeline is interpreted. They do not benchmark a model, warehouse service or trace exporter.
 
 ## Update log
+
+- **25 December 2026:** Expanded the spoken observability foundations, architecture and tool choices; added a local metric label-budget exercise. Preserved earlier practice and review history.
 
 - **22 December 2026:** Added a timeline exercise on overlapping tool calls and the work that delays the reply.
 
