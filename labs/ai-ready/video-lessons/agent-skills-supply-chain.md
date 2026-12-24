@@ -45,31 +45,71 @@ semantic_links:
 ---
 # A Skill File Is Not a Security Review
 
-**Principle: approve what will run, not just what the instructions say.** If an AI skill relies on a helper script, a package or a service, deciding whether to run it means looking at that complete setup. By the end of this lesson, you should be able to turn a useful-looking skill into a short review record and decide which parts, if any, deserve a first run.
+You download an AI skill that promises to compare two spreadsheets. It contains a nicely written instruction file, a few examples, and a small script. You give it two exports from your company and run it.
+
+Here's my question. Do you know which files that script can open?
+
+The instructions may say that it only needs the two exports. But the program that runs the script might have permission to read much more than that. Today I'd like to talk about agent skills as executable software. We'll follow a simple example and work out what needs to be reviewed before we install or run one.
 
 ## The comparison that took a detour
 
-Say your team has two exports from an inventory system. One lists quantities before a stock count and one lists the quantities after. The team wants a third file showing what changed. A colleague shares an AI skill that promises to compare the two files and explain the differences. Its instructions read well. They describe the input columns, how to match part numbers, and how to present the results. Is that enough to give it your real exports?
+Let's say an inventory analyst needs to compare two reports: one taken before a stock count, and one after it. Every row has a part number and a quantity. The analyst wants to see what changed.
 
-Start by asking how you would do the comparison without a skill. Given two well-formed files and a stable part number, a small program can match rows, report missing keys and show quantities that changed. It can also flag a duplicate key instead of quietly choosing one of two records. Those rules are open to inspection and easy to test with a few rows. The large language model, or LLM, might help make the report readable or suggest questions for the next count. It doesn't need authority to install software, and it shouldn't decide which duplicate row is right.
+It's a straightforward task. We match the rows by part number, compare the quantities and note the parts which only appear in one report. If we see the same part number twice, we need to understand why before using it.
 
-The skill is a set of instructions and resources. The agent is the application that reads it and decides which available tool to call. If the agent asks a runner to start a helper, the runner is the process that actually opens files and executes code. That distinction matters: the permission to read an export belongs to the running environment, not to the wording in the instructions. An instruction saying “only compare two files” won't prevent a helper from opening another file if the runner can access it.
+I might write a small Python script to do the comparison. A language model could then turn the results into a clear explanation, especially if the analyst wants help understanding several types of differences.
+
+But suppose a colleague has already prepared a skill which does this. In an agent application, a skill is a way to package instructions and supporting resources for a repeated task. It may contain only text. It may tell the agent to use tools already available in the application. Or it may include a helper program that the application can run.
+
+Those are important differences. For instance, imagine that the instructions say to load the first report, run the comparison helper and write a summary. The agent reads those instructions. Its model proposes running the helper. The application passes the request to a process that can execute a program, often called a runner.
+
+The runner is the part that actually opens files and writes the report. So the question I'd ask is not only what the model was told to do. I'd ask what the runner is allowed to do.
+
+If it can read your entire documents folder, that access exists whether the skill needs it or not. If it has permission to contact external services, an instruction saying to compare local files does not enforce a network restriction. This can be a problem even with a well-intentioned piece of code. We may simply have given it more access than the author expected it to have.
 
 ## Make the first run deliberately small
 
-Before running anything, trace the path from the instructions to the work. Find the entry point, the files it calls and the dependencies those files need. Write down the exact versions or approved package artifacts. If the first run would install an unspecified version or fetch a helper whose contents you have not reviewed, stop there. An unknown part belongs in the review record, not in the running environment. That applies even when someone you trust recommended the package: their review may cover a different release.
+Take a look at two versions of our inventory skill. The first has a Markdown file with instructions and uses a Python function we already maintain. The second contains almost the same Markdown, but starts by downloading a package and installing a few dependencies.
 
-For this example, I'd choose one reviewed script and two tiny input files containing made-up part numbers. I'd leave networking and real credentials out of the test, give the runner read access to those inputs, and allow output only to a new results folder. Those limits belong in the execution environment. Asking the model not to use the network is not the same as taking the network away. If the available runner cannot enforce a narrow boundary, use a simpler local program that you control or stop before executing the skill.
+I wouldn't review those two packages in the same way.
 
-Now decide what you expect before pressing run. If part A12 goes from ten to eight units, the report should show minus two. If part B07 appears twice in the second file, it should be flagged for review instead of being counted twice. Compare that report with what the runner actually did: which process ran, what input it accessed and what output it wrote. A correct number with an unexpected network request is not an acceptable result. An unexpected request isn't automatic proof of wrongdoing either. It means the test did not match the behavior you agreed to allow.
+The second version introduces an installation step. Even before the comparison runs, something can change the environment. So I would follow the path from that line in the instructions to the actual code being executed. Which script runs? Does it install an external library? Does our review identify the exact version and the files that will be used?
+
+A lock file, for example, can record dependency versions selected for an installation. That helps keep later installations consistent. It doesn't mean those dependencies are safe. Similarly, a cryptographic hash can help establish whether a reviewed file matches the file we're about to run; it cannot tell us if the original file was written responsibly.
+
+The useful distinction is between identifying the material and evaluating its behavior. We need both. If the package downloads code each time it runs, I would want to know what specific material is fetched and executed before allowing access to company data. A colleague's successful run last Tuesday might not be evidence about today's version.
+
+Now imagine that we have reviewed the helper. How could we try it with a meaningful limit on what it can affect?
+
+I would prepare a new folder with two small made-up inventory exports and another empty folder for the result. One sample part, A twelve, has ten units in the first file and eight in the second. Another part appears twice in the same file. We know what the program should report before we run it.
+
+The execution environment should restrict the helper to the approved inputs and output location. The test doesn't need real credentials or network access, so don't give it those capabilities. An isolated process or sandbox is useful when it actually enforces these restrictions. A directory name ending in test does not itself create isolation.
+
+This matters in practical agent work. You may have a tool that can execute a shell command, read a repository, or interact with a shared drive. Every one of those capabilities has an access boundary. If the agent can choose another unrestricted tool to reach the same data, we haven't enforced the restriction consistently.
+
+What happens after the test runs? I expect the report to show a reduction of two units for A twelve. I also expect a duplicate warning for the other part. If we get the right numerical answer, that proves only one part of the test.
+
+I also want to inspect what the helper executed, what files it opened and where it produced the result. If the environment records attempted access outside the allowed area, those events are worth looking at too. An unexpected network request, for example, is a reason to investigate. It isn't enough evidence to accuse the author of a malicious intention.
+
+There is also a less obvious information boundary. A malformed line in one of our business exports may contain details the analyst doesn't need in the report. If the helper simply copies the entire line into a general error log, we may expose more information than necessary. I'd rather keep a safe record reference and describe the reason that the line needs review. This is something we can plan before using real business data.
 
 ## Decide what the test actually bought you
 
-A small successful test buys you evidence for that script with those inputs and those limits. It does not give the next version permission, and it does not tell you that the software handles every export. Keep the review record beside the exact version you tested. If a dependency changes, compare what changed and repeat the relevant checks before expanding access. If the tool stays useful only when it can see an entire shared drive, ask whether its convenience is worth that design choice. For a weekly count, the answer can be no.
+I'd keep a small review record alongside the skill. It should say what exact version was reviewed, which helper and dependencies execute, which inputs are allowed, which output is expected, and how the execution environment enforces its restrictions.
 
-My first production choice would often be the boring one: a maintained comparator, an agreed file format, and a report that says what it could not resolve. Add the LLM after that if it helps the reader understand the result. The architecture is easier to defend because you can name what each part contributes. Code performs the match. A policy fixes what the process may read and write. A person decides what to do with ambiguous rows. The model explains the report rather than widening the job.
+Think about why that record is useful when the skill changes. Someone improves the comparison algorithm and replaces the helper, but the Markdown instructions stay the same. Or somebody decides to run it from a different environment with a much wider set of file permissions.
 
-**Remember: list it, limit it, then observe it.** List what will run. Limit what it can reach. Observe what happens on harmless inputs. If an important part is still unknown, you have a reason to wait, not a reason to give the skill more access.
+The previous test may still be perfectly valid for the old combination of code and runner. We need fresh evidence for the changed combination. This is why I would treat the skill, the helper, the dependencies and the execution boundary as one thing to review.
+
+The small exercise on my website lets you check whether a recorded setup contains the required evidence for a constrained trial. It's a useful way to reason about the decision, but it doesn't execute the helper or establish that an operating system is enforcing the stated permissions. For a production solution, you still need to validate the actual runner.
+
+Let's finish by going back to the inventory analyst. Her task was just to understand which parts changed after a stock count. Maybe the little local Python comparison already does everything she needs, and the agent adds a convenient explanation. If another package offers genuine additional value, we can evaluate that package with a precise boundary. We don't have to make a choice between trusting all skills and rejecting all skills.
+
+Before I would approve one for a business workflow, I'd like to be able to describe the entire route in plain words: what the agent reads, what program actually runs, what that program can reach and what evidence we're going to collect.
+
+Try this on the next skill you consider installing. Find the first executable action behind the instruction file, then check which component controls its access. If you cannot answer either question yet, you have located the next part of your review.
+
+In the next episode, we'll move from an isolated comparison task to an enterprise support incident. We'll see what a useful AI teammate might do without needing the power to change production.
 
 ---
 

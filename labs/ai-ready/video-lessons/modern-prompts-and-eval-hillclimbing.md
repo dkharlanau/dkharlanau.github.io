@@ -45,33 +45,77 @@ semantic_links:
 ---
 # Your Old Prompts May Be Slowing Down New Models
 
-**Remove a prompt instruction only after you know which behavior it was protecting.** A shorter prompt is easier to read, but the reason to ship it is that the assistant still does the work people need. To find that out, change one thing and compare both versions on the same cases.
+One of the problems with maintaining a prompt is knowing which instructions still matter. Every time an AI assistant produces a disappointing answer, we can add another sentence telling it what it should do next time.
+
+After a few months, the instructions may be long and difficult to understand. They may even ask the model to do two things that conflict with each other. I would approach that situation as an engineering experiment, rather than trying to rewrite the entire prompt with better-sounding language.
 
 ## The assistant that always had a reason
 
-A customer writes to ask why a refund hasn't arrived. The support screen confirms that the warehouse received the parcel. The refund service, which is a separate source, has not replied. The assistant drafts a familiar answer: the bank is checking the payment. Support has no record of a bank check. The draft sounds helpful, but someone reading it now has a reason to wait that the company cannot verify.
+A customer asks why a refund hasn't arrived. The warehouse has confirmed that it received the returned parcel. The refund service didn't respond to our request for information.
 
-The language model did not read the payment system on its own. The application looked up the return, called the payment service, and assembled the results for the model. The model's job was to write a reply using those facts. It had an old instruction: “Always explain the reason for a delay.” That might have encouraged more helpful replies when a reason was usually available. Here it also asks for an explanation when the facts cannot support one.
+The assistant says that the bank is checking the payment. It writes such a reassuring message that a support employee might send it to the customer.
 
-Before editing the text, I'd check what the application sent. Suppose it passes the same blank payment field when a lookup times out and when the payment service responds with no matching record. Those outcomes are different. In one case we could not check. In the other we checked the available payment records and found no match. No instruction can reliably recover a distinction the application has thrown away. Give the model an explicit result from the lookup and an evidence reference where one exists.
+But there is no observation from the payment service or bank to support that explanation. We don't know the reason for the delay.
 
-Then decide what belongs where. The service provides the facts. The application keeps the lookup outcomes distinct and controls what the assistant is allowed to do. The prompt tells the model how to put the evidence into a useful reply. If the assistant is only meant to draft a reply, do not even give it a refund tool. If a later design needs that tool, authorization and approval belong with the application that can enforce them. You don't want the ability to move money to depend on which draft reads better.
+If I were investigating this problem, I'd look at the prompt, but I'd also look closely at the data given to the model.
+
+Suppose an application has a payment-status field that is empty both when the service responds with no matching payment and when the service times out. Those situations have different meanings. In the first, the application received a response to a search. In the second, the application couldn't complete the search.
+
+We gave the model a representation which hides that distinction. It cannot recover the missing information reliably by reasoning about an empty field.
+
+Now open the instructions. There is a sentence saying, "Always explain the reason for a delay." Perhaps the team added it because customers used to receive unhelpful responses that only repeated the status. That was a legitimate concern. But if the cause is unknown, the instruction creates a problem.
+
+So I'd give the application explicit states for the payment lookup: an observed status, a completed no-match result, or an unavailable check. The actual outcome belongs in the model's context. I would then investigate whether the prompt correctly guides the model's explanation of those states.
+
+If the assistant's task is drafting support messages, it doesn't need permission to move money. This separation is important. We aren't trying to make a refund operation safe by asking the model to be careful with it. Access and authorization belong in controls around the tools.
 
 ## Change one behavior, not everything at once
 
-On the corrected input, try replacing the old instruction with a narrower one: explain a delay when the payment record gives a reason. If you couldn't check, say so. If the search returned no match, explain what the search did and did not establish. This gives the support agent something to use while keeping the difference between absent evidence and a failed check.
+Let's imagine the prompt has grown over time. The first instruction was to provide a reason. After some unsupported explanations, a second instruction appeared: never speculate. Later somebody added a long example about a refund held by the bank.
 
-Keep both prompts in version control. Run them with the same model version, tools, inputs and settings. I'd replay an ordinary bank hold, a timeout, and a successful search with no payment reference. If the baseline still invents a cause on the timeout and the revision doesn't, we have a specific result we can discuss. If both do well on that case, the old wording might not be causing the problem after all. Check several representative cases and repeat runs where responses vary. If you also change the model, that is a second experiment. Do not give the prompt all the credit for a change you made in two places.
+A different model may interpret that combination differently. When we upgrade it, we shouldn't assume that all the extra hints and examples are still useful.
 
-A subtle trap is to keep editing against the same five tickets until they all pass. You can end up teaching the prompt the phrasing of those tickets instead of the general rule. Set aside cases before you edit, by underlying case rather than by sentence. A second wording of the same refund is not independent evidence. A new order with two payment installments poses a better question: can the answer use the record for the correct installment rather than borrowing a reason from the other one?
+I'd start by examining the requirements behind the instructions. Which part describes the task? Which part tells the model how to use the evidence? Which part establishes the structure of the answer?
+
+In our refund example, the task is to draft a reply about the requested payment. The evidence rule is that the model may explain a reason when a reliable record supports it. The output should distinguish the confirmed observation from what remains unknown. We can write those requirements in relatively plain language.
+
+What would I change first? If the application already has the information about a timeout but loses it before sending the input, correct that first. Then try the existing prompt with that improved input. Perhaps the assistant stops inventing reasons when the situation is explicitly marked unknown.
+
+If it still makes up a cause, replace the instruction that demands a reason for every delay. Say that it should explain a confirmed reason for the particular payment when one is available, and state what could not be determined otherwise.
+
+Keep both versions. Use the same model, settings, tools and input examples. Observe the difference. When answers vary between runs, repeat the comparison.
+
+This is the basic idea of evaluation-driven development for AI. We describe the behavior we want to see, make a controlled change, and compare the observed results against that requirement. Instead of adopting a prompt technique because it sounds clever, we have evidence of what it actually improved.
+
+Another useful technique is giving the model a small set of representative input and output examples. But the choice of examples matters. If all the examples give a supported bank-hold explanation, the model may learn that every delay is supposed to have that kind of explanation. Include an unavailable lookup and a case where the system found no matching payment. Make the distinction between those outcomes visible in the expected responses.
+
+How do we decide when to stop improving the prompt? Imagine a developer adjusts the instruction after seeing each of five examples, until all five are answered correctly. That's useful progress during development. But the same examples cannot tell us much about behavior on genuinely unfamiliar requests, because they've influenced the design.
+
+Keep a separate set of cases that you don't use while editing the instructions. The cases should contain different underlying situations, not simply the same refund request with a few words changed. For instance, another order might have two payment installments. The reason recorded for the first payment might not apply to the second. It would be useful to see whether the model recognizes that difference without being shown that exact example during development.
+
+The idea is sometimes described as avoiding overfitting. An instruction can become very good at dealing with the cases we looked at while developing it, without solving the general problem.
+
+I would also inspect results separately for different kinds of case. Suppose most support requests include a clearly recorded reason. A prompt can achieve a high overall score while making up a cause every time the status is unknown. Looking at that group separately shows the failure we were trying to correct.
 
 ## Keep the answer people still need
 
-Imagine the shorter prompt passes every missing-evidence example. On the new order, though, the payment service has confirmed a bank hold for the requested installment, and the draft only says, “I can't confirm why.” That answer avoids a guess, but it also hides a supported fact. It deprives support of the result this assistant was built to provide. Mark that as a regression. Separate two checks: do not invent a reason, and do give a supported reason for the right payment when it exists.
+There is another outcome I want to guard against. We make the prompt so cautious that it stops inventing reasons, but now it tells every customer that the reason cannot be established.
 
-Some of those checks are cheap to run without a model. Code can compare the reference in a saved reply with the payment we asked about and reject an unexpected write request. A human can then judge whether the wording is clear and useful. Whether a particular model writes better replies, uses fewer tokens, or responds faster is a separate question for real model runs. The exercise after the article uses saved replies so you can see the release logic before spending money on that comparison.
+Suppose the payment service actually confirms a bank hold on the correct payment installment. The assistant should be able to explain that observation. If it refuses to use the confirmed information, the cautious wording has created a different problem.
 
-Three questions make the decision easier to remember: **What should change? What must stay? What case could prove us wrong?** Start there when a prompt gets too long. Some instructions can go. Others are a clue that the model is missing a fact, or that the application never enforced a rule it should own.
+So I would keep at least two criteria in the review: don't invent a reason when evidence is missing, and give a supported reason when one is present for the requested payment.
+
+Some properties of the response can be checked in code if the application has a structured output, such as whether it references the intended payment and whether a proposed operation is prohibited. Checking whether an explanation is genuinely supported and helpful may require a reviewer looking at the evidence.
+
+We could use a language model as a judge to help organize many review cases. But we need to calibrate that judge against human-reviewed examples. If the judge prefers a fluent unsupported bank explanation to a less elegant statement of uncertainty, its scores are not suitable evidence of the improvement we wanted.
+
+In the practice material for this episode, the comparison uses saved replies and evaluates the release decision. No actual model comparison takes place. If you try a live version, keep the model version, prompt version, inputs, relevant evidence and output for each run. Then you can inspect a regression rather than trying to remember what the model did yesterday.
+
+For a real prompt review, I'd begin with a short list of distinct behavior problems rather than rewriting hundreds of instructions at once. Choose the one that has the clearest business consequences. Identify whether the root problem is missing context, conflicting instructions, a model limitation or a missing application control. Test a targeted correction.
+
+If the next model can handle the intended behavior without some of the old instructions, we may be able to simplify them. If removing an instruction reintroduces a significant failure, we should preserve the necessary behavior, perhaps in a clearer form or in the service that actually owns the rule.
+
+Next time you open a long agent prompt, ask what each major instruction is trying to protect and how you would notice if removing it made things worse. That's a useful way to make your prompt smaller without making your system less reliable.
 
 ---
 

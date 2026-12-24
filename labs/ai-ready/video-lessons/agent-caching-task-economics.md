@@ -45,27 +45,71 @@ semantic_links:
 ---
 # A Cheap Model Can Still Run an Expensive Agent
 
-**Compare the full cost of an accepted result.** A model can get cheaper while the work gets more expensive. To see why, follow a delivery ticket past the point where the AI says it is done.
+Let's say you're comparing two models for a new support assistant. One generates answers for half the price of the other. The comparison looks straightforward until you ask what happens in the team's workflow after each answer is generated.
+
+I would want to measure the cost of getting a usable result, not only the cost of calling the model. There is a difference between paying for a response and paying to get a piece of work finished.
 
 ## Follow the ticket all the way to the warehouse
 
-A customer writes, “The filters for order 482 haven't arrived.” The order has two deliveries. One carries the filters, and the other carries the brackets. The warehouse needs the delivery reference and the latest recorded status before it can investigate. A ticket routed to the right queue without the right reference looks complete on an AI dashboard. For the clerk, it is still an open question.
+A customer writes that the filters for order four eighty-two haven't arrived. The assistant understands the message, routes it to the warehouse and produces a short summary. The dashboard counts a successful response.
 
-Start with the order service, an API that returns the deliveries linked to an order. If the ticket already has a structured order and item number, code can look up the delivery. If that lookup is the only missing step, build it first. It is easier to test than asking a language model to work out which record to use. Now take a note that says “the filters,” where the item is described in plain language. A large language model, or LLM, can help interpret the note and propose the matching item. It cannot know whether the delivery arrived just by reading what the customer wrote.
+A clerk opens the ticket. He sees the order number but not the delivery reference. There are two deliveries for this order, one with filters and one with brackets. He has to open the order system and find the delivery before he can investigate it.
 
-The workflow around the model calls the order service. It checks that the proposed reference belongs to this order and that the caller may see it. A clerk can then accept the routed ticket. If both deliveries contain filters and no other detail distinguishes them, the workflow should ask for clarification. Keep that case in the measurement. A careful handoff made because the evidence was missing is different from a wrong route, but it still takes work to finish.
+Has the assistant finished its assigned work?
 
-That is where I'd draw the line for the comparison. Count a delivery ticket as accepted when the warehouse can act on it without searching again, using the reference, status and evidence attached by the workflow. Track clarifications and misroutes separately. Use the same rule for the manual process, the lookup-only option and the AI-assisted version. Give each route comparable work, including the awkward cases. Measure review, retries and corrections as well as calls to the model. If a case goes to manual fallback, count the work there too. It should not disappear because it left the AI queue.
+That depends on what we originally wanted it to do. If we simply wanted a short summary, the response may have met that requirement. But if we wanted the warehouse to receive a ready-to-investigate ticket, the result is missing an important piece of evidence.
 
-Imagine two systems that have already run on the same set of cases. One has the lower model bill, but the reviewers spend longer checking which delivery the model chose. The other spends more on the model and shows the clerk the exact record that supports the route, so review takes less time. Which one is cheaper? Put the human work and the running costs in the same calculation, then divide by the number of results that passed the acceptance rule. If the review screen explains the difference, try improving the screen before buying a larger model.
+I would ask the business team to define what they accept as a usable ticket. For this example, the warehouse needs the relevant delivery reference, its latest recorded status and evidence that the delivery belongs to the expected order and item. The clerk should be able to see where those observations came from.
+
+Now let's consider the different kinds of request our application may receive.
+
+The first customer provides an exact order and item number. An authorized lookup can find the delivery and verify the relationship. An ordinary service call and some comparison code might be all we need.
+
+A second customer writes that the filters are missing, without providing an item number. A language model could help the application understand which kind of item is being described. We can propose a match, then verify the actual delivery records. If two deliveries contain filters and the note doesn't distinguish them, we should ask a follow-up question.
+
+In the third case the delivery service is down. No improvement in the wording of our answer will reveal its current status. The application needs an appropriate fallback and must report what it cannot establish.
+
+When we compare alternative implementations, I'd want those different kinds of cases included in the trial. If we choose only requests with exact identifiers, we may miss the benefit of a model on more ambiguous questions. If we choose only difficult messages, we might underestimate the value of a simple lookup on ordinary day-to-day work.
+
+There is another useful distinction. A ticket may require an initial model call, a retrieval call, a clarification and a second model call. Those are operations within one case. We should not count each of them as a separate completed result.
+
+Agree when a case is accepted, which evidence must be present, and how to account for unfinished or returned work. A clarification can be exactly the right response at that point, but taking the case further still requires work. Keep a clarification separate from an incorrect guess and from an accepted handoff.
+
+Let's imagine a cheaper model produces short summaries, but the warehouse clerk often repeats the original lookup. A more expensive model might produce better suggestions, or perhaps the application built around it makes the verified delivery record easier to inspect. If that second route needs significantly less review, comparing only the model bills hides the difference we actually care about.
+
+And the improvement might have nothing to do with the model. If the tool already returns the correct evidence but the screen doesn't show it, we could improve the handoff without changing the model at all. I'd identify where the repeated work occurs before spending more on inference.
+
+To compare the routes, record the relevant costs of the services and the work people perform: review, corrections, retries and manual fallback. Use the same assumptions and units for each route. Then divide the total running cost for the cases by the number of results which met the agreed acceptance rule. That gives a cost per accepted result, provided there are accepted results to count. Still show cases left unresolved, so a low cost doesn't hide unfinished work.
+
+You may prefer a delay measure or a count of repeated investigations rather than converting every minute into money. That can also be a useful comparison, particularly in an early pilot where we don't yet have reliable cost information.
+
+There is a reason to keep the case-level observations instead of just collecting a total. Suppose the model helps most on the messages that describe an item in ordinary language, and the lookup-only path works well on the messages with exact identifiers. That suggests a third design: route the unambiguous inputs directly to the existing integration and use the model only when we need language understanding. We can test that routing choice on the same mix of cases, including ones where the distinction isn't obvious.
 
 ## Know when the average doesn't matter
 
-Now suppose the cheaper route sends a time-sensitive ticket to the wrong warehouse. That misroute can stop the pilot even when the average cost falls. Agree on critical failures and who can stop the rollout before seeing the numbers. Compare acceptance counts, but look at the cases behind them too. Two routes can both accept a hundred and eighty tickets while failing on very different orders.
+Suppose two routes each produce the same number of accepted tickets. One has difficulties primarily on ordinary cases where the team can easily clarify a missing identifier. The other misroutes a critical time-sensitive case.
 
-Only then would I tune the model. If the bill comes from processing the same long instructions each time, check whether your provider can reuse work on the stable opening of the request. This is prompt caching. When a request matches an eligible opening, the service can reuse earlier computation for that part. It still generates a new answer. The current delivery status must still come from an allowed source. If an application instead serves yesterday's whole answer, it may tell the clerk that a delivery is in transit even though it was received this morning. That is a different design choice with different checks.
+The averages might not reveal that difference. That is why I would agree in advance which failures should stop a trial, regardless of the average cost. A critical error is not simply an expensive model call that we can offset with cheaper calls elsewhere.
 
-If most of the time is spent looking up references or reviewing uncertain matches, a better cache may barely move the result. Improve the slow part, run the same cases again, and check that you have not lost the difficult tickets along the way. A useful way to remember the decision is: **count what finished, find where the time went, and keep a separate reason to stop.**
+I'd also agree on how the review is performed. If the warehouse carefully checks every manual ticket, but accepts the AI tickets after a quick glance, we no longer have a fair comparison. We might be measuring the decision to reduce review rather than an improvement in the assistant. Keep the same evidence and acceptance standard for both routes, then measure their differences.
+
+Once we have that baseline, we can look for ways to remove unnecessary computation. A common one is caching.
+
+Some model-serving systems can reuse computation for an eligible unchanged prefix of a prompt. Imagine an agent using the same tool descriptions and general instructions every time. The service may be able to reuse part of the processing for that common opening, while still producing a new response for the current ticket. The details depend on the serving implementation, model and exact request.
+
+This is usually called prompt caching. It isn't the same as storing the final answer and returning it again tomorrow.
+
+Suppose yesterday the shipment was still waiting at the carrier. If we reuse yesterday's complete answer today, we may tell the customer the parcel is still waiting even if it has already arrived. And if a different requester lacks access to that shipment, reusing an answer from somebody else's context may disclose information they shouldn't see.
+
+A cache for previously computed answers or data needs its own rules about identity, evidence freshness, scope and invalidation. Before reusing a result, the application needs to establish that it is still applicable to the current request. Prompt-prefix reuse can avoid repeated processing, but it doesn't remove the need to retrieve current, authorized evidence for a new decision.
+
+How would I find out whether caching is worthwhile? Compare runs with the same types of input and the same acceptance rule. Observe where the service or application actually avoided repeated work. Also try a changed shipment status and a requester with different permissions. A high cache-hit statistic is not a business acceptance measure.
+
+The exercise in this lesson shows how to keep the running-cost calculation and critical failure checks separate. It uses practice figures rather than measuring any real provider's bill. With your own system, I would begin with a small representative trial and use actual service observations and reviewer effort.
+
+Think about the warehouse clerk again. The most useful outcome is a ticket that sends him to exactly the right delivery, with the evidence he needs. If a less expensive call leaves him doing the original investigation again, we haven't established an improvement.
+
+When somebody shows you a cheaper model, ask which part of the work will become cheaper and whether the result still meets the same acceptance conditions. That is a question an architect and a business owner can answer together.
 
 ---
 

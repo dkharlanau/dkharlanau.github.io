@@ -45,35 +45,73 @@ semantic_links:
 ---
 # Let Rules Prove Facts, AI Review Context, and Humans Own Risk
 
-**Principle: release only what you can tie to the actual file, the agreed rule, and the checks that ran.** A passing report is useful only if it answers the right question about the thing you are about to release.
+A team has a pull request containing a file of customer-data updates. The automated checks are green. An AI reviewer has looked at the changes and says everything appears consistent.
+
+What would I need to see before allowing that file to be released? I'd like to separate three jobs: checking facts about the actual change, finding questions which need investigation, and deciding whether a business risk is acceptable. Giving those jobs to the right components is the idea behind this episode.
 
 ## The blank cell with two meanings
 
-Alex looks after a customer update file. The business has added an Action column so an operator can tell the receiving system what to do with each field. One row already has a delivery rule called “Scheduled.” The new file leaves its Action cell empty. Take a moment and decide what you expect the system to do with that row.
+Take a customer record with a delivery setting called Scheduled. We have a simple file format that contains an Action column. In the row for this customer, the action is empty.
 
-The team that prepares the file reads the blank as “leave the delivery rule alone.” The team that built the loader reads it as “clear the field and let the default take over.” The file opens. The columns are in the right order. Even the schema check passes. A schema is the contract for the shape of the data: the columns you expect and the kinds of values they can hold. A passing shape check does not settle what a blank is supposed to *do*.
+There is a misunderstanding between two teams. The business team thinks that an empty action means leave the value as it is. The people developing the loader think it means clear the field so the system uses its default.
 
-I would put one row in front of the person who owns the process. Do they want the target to keep “Scheduled,” or do they want to remove it? For our case, the owner chooses a rule: blank keeps the current value; removing it requires an explicit “clear” action, and that action is not allowed on a protected record. Another team might decide that an empty action is invalid. Either policy can be reasonable. What matters is that the team can predict the outcome of the same row before opening the release file.
+The file has the right columns, it uses the expected formats and there are no invalid characters. A schema check passes. That check tells us that the data has the expected shape. It doesn't tell us what the receiving application will do with the empty action.
+
+Before we even talk about AI, I would ask the process owner to clarify the rule. Let's agree for this example that a blank action means keep the existing value. An explicit Clear action removes the value, except on protected records. An explicit Set action can apply an allowed new value. Anything the agreed format doesn't support should be refused.
+
+Now suppose we write a test for the empty action, but use a customer whose existing value is already blank. Both interpretations will produce exactly the same empty field. The test could be green even if the loader does the wrong thing.
+
+We need to choose a starting state where the difference is visible. Set the initial value to Scheduled and apply the blank action. It must remain Scheduled. Apply Clear to an eligible record and it must become empty. On a protected record, Clear must be rejected, and no change should be made.
+
+It's worth testing a successful legitimate action as well as refusals. A program that refuses every request may look very safe in a collection of negative tests and still fail to do its job.
 
 ## Give each reviewer a job they can do well
 
-Once the policy is agreed, give the repeatable checks to a program. Check the columns. Run a sample through the actual loader or the code that interprets the file. Confirm that blank keeps “Scheduled,” that an explicit clear works on an eligible row, and that the same clear is rejected on a protected row. These checks answer different questions. A valid header does not prove protected records are safe, and a check that rejects every clear can pass the protected example while breaking ordinary work.
+Think about the evidence that becomes available once we run those tests. We can establish that a particular version of the interpreter preserves an existing setting when the action is empty, clears the value in an allowed case and refuses a prohibited clear.
 
-Where would I use an LLM, a large language model? A read-only review tool can look at the file changes and the relevant instructions, then point Alex to the exact places that disagree. It might also notice that a ticket mentions a downstream report that was not listed in the change. The model returns a finding and its sources. It does not run the mandatory checks merely by describing them, and it does not decide which definition the business should adopt. If it finds a conflict, show the source text and the question the owner needs to answer. If the written policy is short and clear, start with code and a human review. A second reader only helps if it can find evidence the first one missed.
+Where does an AI reviewer offer something different? A language model may be able to inspect the change, the procedure documentation and a set of related project files. It might discover that the old documentation gives another meaning to an empty field, or that a downstream report expects a particular action value. That could be a useful finding. I'd want the model to identify the relevant passage or code instead of just saying that it sees a potential risk.
 
-Now picture the release gate. It is a small program between the reviewed work and the step that makes it available. A build or release job calls it with the exact file, the version of the decision rule, the actual check results, and any required approval. It replies “eligible,” “wait for a check,” or “hold for review,” with a reason you can act on. That separates the person or software offering advice from the component responsible for admitting the change.
+Such a finding is not the same thing as a failing executable test. Sometimes documentation is outdated and the software is correct. Sometimes the documentation is right and the implementation is wrong. The person responsible for the process needs to settle the inconsistency. Then we can represent the agreed behavior in tests.
+
+I would never treat a model's sentence saying all checks passed as a substitute for the recorded output of those checks. Get the actual result from the test runner. Keep the reviewer's suggestions and the evidence from the check program separate.
+
+Now let's place those pieces into the release process. Before the file is released, an application can run a gate. That is a program that checks the required conditions. It determines whether we have the right artifact, the agreed rule version, the required passing results and approval wherever the policy requires it.
+
+The gate isn't there to make the business decision itself. It enforces the decisions the team has already specified, or holds the release when it still needs somebody to act.
+
+Suppose our reviewer identifies a new special case. Certain customers have a delivery condition that should be maintained differently. Even if that is a convincing concern, I wouldn't let the model quietly add an exception to the policy and approve its own change. The owner needs to confirm how the case should work, and the developers need to add a representative test. This is one of the ways a language model can help improve the verification process without becoming the person who authorizes the change.
 
 ## The two green reports that should stop you
 
-The first report is for the right file. The schema check passed, but the service that checks protected records timed out. There is no failing assertion, so the dashboard looks calm. Would you let it through? I would not. “Failed” means the check found a problem. “Did not run” means we still do not know. The first needs a fix to the input. The second needs the check to run on that input. If a tool reports incomplete results, the release gate must be able to tell.
+Let's follow two releases through that gate.
 
-The second report has all the required successes. After the run, someone exports a new copy under the same name. The new file says “clear” where the earlier file had a blank. The successful report is still good evidence about the earlier file. It says nothing about the later one. I would keep the checked bundle fixed, tie the results to that version and release that same bundle. An approval for different bytes, or for the same bytes interpreted under a changed policy, sends us back for a fresh check.
+In the first, the team ran the schema check and it passed. Another check, responsible for the protected records, failed to produce a result because the verification service timed out. The status page shows a green schema check, and there is no reported failure from the second one.
 
-Compare this with the previous lesson. There, the target database asked whether one row was still in the state somebody approved. Here, the delivery process asks whether it has the right proof for the file and rule it wants to release. Passing this gate does not make the target current. Both checks can matter on the same day.
+Would you allow the release?
 
-I would pilot this with a few known cases before introducing an AI reviewer. Count the dangerous changes that got through and the valid changes that were blocked, separately. Then measure how long the team took to reach a sound decision. If an AI comment adds reading time without finding useful gaps, leave it out. If it consistently provides a reference the team missed, keep it in the review step, not in the approval role.
+I can't establish that the protected-record rule was respected. A check which was never completed is different from a check that ran and found no failures. There should be an explicit unknown or missing-result state, and the gate should hold until it obtains the required evidence.
 
-The line I would use in a release review is **same file, same rule, required checks**. If we cannot answer one of those questions, we know what evidence to get before we press the button.
+Now consider the second release. This time the team really ran all the checks, and they passed. Afterwards, a colleague exports a new copy of the update file using the same filename. In this copy the empty action has become an explicit Clear.
+
+The test report is still genuine. It describes the previous file, not the file we are about to release.
+
+A filename is not a stable identity for a set of bytes. One useful way to identify an artifact is a cryptographic hash, a value calculated from its contents. A change in those contents can be detected when we compare a suitable hash. The release gate can check that the bundle about to be sent is the one whose checks actually ran.
+
+The agreed rule also needs a version. Imagine that the action semantics changed after we tested the file. The identical bytes could now have a different effect. A matching artifact hash alone is not enough if the test was based on a different policy.
+
+One practical implementation would keep the tested release bundle with its manifest, containing the identity of the files, version of the agreed behavior, required check observations and the appropriate approval. The release step can compare what it's going to send with that manifest. If the evidence doesn't match, don't treat the old green result as a pass for the new release.
+
+There's still a gap between a legitimate release and the later action against production data. The target record may change while the batch is waiting. The checks on an artifact do not automatically provide the conditional-write protection we discussed in the previous episode. The exact target update must enforce the relevant conditions when it acts.
+
+For an initial trial, I would test the gate itself on four straightforward examples. A valid file with matching results and policy can become eligible when the required approval is present. A required result that is missing must block it. A different file with old passing results must block it. And a changed policy needs new evidence, even if the file hasn't changed.
+
+The exercise in the lesson helps you explore this kind of behavior without a real customer-data deployment. In a production process, the checks need to be connected to the real interpreter, exact release artifact, current policy and actual authorization.
+
+Now consider the cost of adding another AI reviewer. If it makes long lists of suggestions but nobody can use them to find a real issue, we might create more work for human reviewers. If it consistently finds important inconsistencies that would otherwise be missed, it can be a valuable addition. I'd compare those findings on reviewed cases instead of assuming that more review comments mean a better release.
+
+Keep the central distinction in mind when somebody asks you to approve a change. Which facts do our checks establish? Which questions need interpretation or further evidence? And who owns the decision about the remaining risk?
+
+Once those questions can be answered for the exact release bundle, the green report finally has a clear meaning.
 
 ---
 

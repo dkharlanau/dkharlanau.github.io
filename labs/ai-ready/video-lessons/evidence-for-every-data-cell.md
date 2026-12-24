@@ -45,35 +45,77 @@ semantic_links:
 ---
 # One Changed Cell, One Defensible Decision
 
-**Principle: Approve a specific change, then let the system check that the approval still applies.** A comparison can show you a difference. It cannot tell you, on its own, what the value should be or whether it is still safe to write it.
+A spreadsheet contains ten thousand proposed corrections to business data. Before approving the file, I'd like to take one of those cells and ask the person who prepared it to explain why it should change.
+
+If the only explanation is that the old system contains a value and the new one is blank, we probably have more work to do.
+
+A difference is a fact we can observe. A correction is a decision with a reason. That distinction is especially important when we use AI to help reconcile and prepare mass updates.
 
 ## One customer, two different places to sell
 
-Picture a wholesaler moving customer data into a new order system. Alex, the data steward, opens a review sheet. One cell is blank. The old export shows “Scheduled” for the same customer. A note suggests filling the blank. It is an easy change to agree with until you look at one more column.
+Let's say Alex is working on a customer data migration. He compares the delivery settings in an old system with the ones in a new system. The old export says Scheduled in one row. The new export contains an empty value for the same customer.
 
-The old row is for North. The new row is for South. In this example, North and South are sales areas: parts of the business that can serve the same customer under different rules. North books delivery slots ahead of time; South can use its local default. If Alex copies the North value to South, the new system may start asking for a delivery slot where none was needed. Both rows have the right customer number. The proposed change still targets the wrong business record.
+He could simply fill the blank cell. But I would ask him to look at the complete key of the record.
 
-That is the first question I would ask: what makes these two rows the same record? Here, the answer is the customer together with the sales area. If either identifier was renamed during migration, use the approved mapping between the old and new identifiers. If two source rows fit, record the ambiguity instead of picking the first. And even if the row matches, ask a different question: does the rule apply? A blank can mean “use the default.” It is not automatically an error.
+The old row comes from a sales area we'll call North. The new row belongs to South. The same customer may buy from both parts of the business, but each sales area can have different business rules. Let's say that North requires scheduled delivery slots and South uses a default delivery method.
+
+If Alex copies North's value into South, he may introduce a new requirement instead of restoring the old behavior. Although the customer number matches, we are comparing different records.
+
+This is what we mean when we talk about the grain of a dataset: what exactly does one row represent? In this case, a row represents a customer in a particular sales area. Depending on the real system, that sales area may itself include several organizational identifiers.
+
+That is a question to answer before comparing any values. A simple join on customer number may return a result for every row and still be incorrect.
+
+Suppose the migration also changed the organization codes. The old system uses N01 for North and the new one uses a different code. A mapping tells us which target identifier represents the same business area. But if the available mapping connects N01 to two possible targets, we don't have enough evidence to choose one of them. The program should flag that ambiguity instead of selecting the first result.
+
+And after we've matched the right row, we still need to establish the meaning of the field. An empty value might be an error or might deliberately indicate that the system should use a default. We need the applicable rule, not just the difference.
 
 ## Build a review sheet someone can disagree with
 
-Now follow one change that does belong in the review. The new North row is blank. The old North row says “Scheduled,” and the active rule says this setting must be explicit for North. The comparison program can check the two record keys, flag the difference and attach references to both extracts. The proposed change can then say: “For customer C-204 in North, set the delivery rule from blank to Scheduled. Here is the two-row match, and here is the rule that applies.” The South item stays in the ledger as “leave unchanged.” If its rule cannot be verified, it stays open with a question instead. Neither item disappears just because it does not belong in an upload.
+Let's work on a useful way to represent the proposed correction.
 
-Where does the AI fit? A large language model, or LLM, can turn those references into a readable explanation or point Alex to a passage in a long policy. I would start without one if the rules are already in a small table. A database join does not need help deciding whether North equals South. If a workflow does call a model, the application gives it only the permitted material it needs to explain the proposal. The model returns text and source references, not permission to edit the master record. The reviewer can open those references without asking the model to explain itself again.
+First, Alex has the new North record, which contains a blank field. He also has the matching old North record with the value Scheduled. We have a rule confirmed by the business owner that North requires an explicit delivery setting.
 
-The review step records exactly what Alex approves: the customer and area, the field, the proposed value and the version the target had when Alex looked at it. A version is a marker for a particular state of the record. In the practice exercise, it is a number that increases with each edit. I would also keep the rule version and evidence references with the proposal. Otherwise, someone opening the ledger next month might find a revised rule and assume it was the one used for this decision.
+Now we have the foundation for a proposal. We can say: for customer C two oh four in North, change this particular delivery field from blank to Scheduled, because the matching source record and the applicable rule support that value.
+
+I would give Alex a review sheet that shows the source observation, the target observation, the full matched identifiers and the relevant rule. Include a reference to the old and new extracts, plus the version of the mapping that connects them.
+
+The purpose is to help the next reviewer disagree if necessary. Maybe the person responsible for North tells him that this customer has a special exception. Or somebody notices the wrong mapping version. They should be able to identify exactly which assumption they disagree with instead of reviewing a thousand cells that have been colored green.
+
+For South, the result should remain unchanged if we know the blank means use the approved default. If we don't know the rule, the result should ask for clarification rather than make a proposal. A good mass comparison preserves the rows which are not changed as well as the ones we intend to correct.
+
+There is a place for artificial intelligence here, particularly when the rules are written in large procedure documents and somebody needs help finding or explaining the relevant passage. A language model can assist with that part. But I wouldn't use a language model to decide whether two exact customer and sales-area keys are equal. An ordinary query and deterministic comparison code are simpler and easier to test.
+
+Once the review is ready, there should be a clear separation between what a person sees and what a loader receives. The spreadsheet is a useful review interface. The loader needs explicit structured fields: the record key, field, proposed value, expected target version and the approval reference. Don't rely on color or free-form notes to determine what to write.
+
+I would also keep the exact approved proposal. If Alex changes Scheduled to some other value after review, that is no longer the same proposal. The fact that an approval exists for this row doesn't prove that the new value was approved.
 
 ## The blank you approved is no longer blank
 
-Take a moment to predict what the loader should do next. Alex approves the North change at noon, when the row is at version four. At three past noon, another steward enters “Pickup.” At five past noon, the loader runs. The approval is real. Is the write still appropriate?
+Here's the situation I worry about when we start loading the file.
 
-No. Writing “Scheduled” now would erase someone else's later decision. But there is a more revealing case. Suppose the steward enters “Pickup,” then clears it again while checking an exception. The field looks blank again, but the row is now at version six. A check that compares only the old value would let the write through. A version check tells us that the record Alex reviewed is no longer the one we have. It does not tell us which value is correct. It tells us to stop and ask.
+Alex approves the North correction at noon. The record is at version four. A few minutes later another data steward enters Pickup in the same field. The loader starts after that.
 
-The key detail is where that check runs. The loader is the service that receives approved proposals and asks the target to apply them. It cannot protect the target by reading a version, checking it locally, and then issuing an unconditional write. A second edit could arrive after its read. The target needs to check the expected version as part of the write itself. If the condition does not match, nothing changes and the loader records a conflict. If the interface offers no reliable way to make that check, I would keep the item in review or agree on a change window that actually prevents conflicting writes.
+Should the new program overwrite Pickup because the review file says to write Scheduled?
 
-There is a trade-off here. With a version for the entire row, even an unrelated edit can send the proposal back for review. That is reasonable for an important field if you cannot tell which changes matter. It can be too expensive for trivial cleanups. Start with strict checks for changes with real business consequences. Measure how often they lead to unnecessary review before trying a narrower check.
+If it does, it erases a later change that the reviewer never considered. We need a way to connect the approved change to the state of the record at the moment of approval.
 
-The question I would keep next to the upload button is: **Right row? Right rule? Still the same state?** A difference starts the review. Evidence and approval explain the decision. The target makes sure the record is still in the state we reviewed.
+Checking only the old value may not be sufficient. Suppose the data steward enters Pickup and then clears it again while looking into an exception. When the loader runs, the field looks exactly as it did at noon, but the record is now at version six. The intervening edits are real even though the visible value has returned to blank.
+
+The version mismatch doesn't tell us which value the field ought to contain. It tells us that the conditions under which we made our previous decision have changed.
+
+One possible implementation is a conditional update. If the target interface supports an expected version, the loader submits the requested field change together with version four. The receiving system compares the expected version with the actual version as part of applying the update. If they don't match, it refuses the request and we can keep the item for review.
+
+A preflight check is useful, but it is not the same guarantee. Imagine that the loader reads the record, confirms that it is still at version four, and prepares its request. A second application changes the record one second later. Without an enforced condition at the point of the write, our loader can still overwrite that update.
+
+Some systems don't offer the required kind of conditional operation. In that situation I'd discuss with the system owner what mechanism can actually prevent conflicts. A controlled change window might be appropriate if it can be enforced. An email asking everybody not to edit the data doesn't provide the same protection.
+
+There is also a trade-off when checking versions. An edit to an unrelated field might change the version of the whole record, resulting in a conflict even though the delivery field itself is unchanged. I'd start with the safer rule for data that has significant business consequences and measure how many conflicts require unnecessary review. If the system can reliably protect a smaller business scope, that may be worth considering.
+
+In the practice accompanying this lesson, we can make a small set of cases before we use a large file. North has a supported missing value. South uses a default and doesn't need a change. An ambiguous mapping shouldn't produce an automatic proposal. And a reviewed North record that changed while waiting should be held instead of overwritten.
+
+After the loader finishes, compare accepted changes and conflicts with what we can observe in the target system. If the target contains Scheduled, that tells us the observed value. It doesn't prove that this particular loader wrote it unless the execution evidence also supports that conclusion.
+
+So when you look at the next large reconciliation spreadsheet, choose one change and follow its complete story. Which business record does it belong to? Why is the proposed value right? Which version did a reviewer approve, and can the receiving system enforce that condition? If you can explain those questions for one cell, you have a much better basis for designing a safe correction of ten thousand.
 
 ---
 

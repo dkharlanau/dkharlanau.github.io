@@ -45,25 +45,39 @@ semantic_links:
 ---
 # Fix Retrieval Before Buying a Smarter Model
 
-**Principle: diagnose the first broken handoff, not the last wrong answer.** If an AI assistant never receives the passage it needs, a better model may produce a smoother answer, but the application still hasn't given it a sound basis for the decision.
+When an AI assistant gives us the wrong answer, one of the easier things we can do is try a more powerful language model. We send the same question to the new model, see a nicer response, and conclude that we need to upgrade.
+
+But I would want to know where the information needed for the answer was lost. If the model never received the right document, a change of model is an expensive way to avoid looking at the actual problem.
 
 <span id="the-citation-that-looked-good"></span>
 
 ## The problem: two quotes, one decision
 
-A colleague asks, “How much notice do we need to give on January 15 for contract W-14?” The assistant says thirty days and cites a real clause. The sentence it quotes is accurate. It is also from the previous agreement. The signed renewal applies on January 15 and says sixty days. So what should we change: the search, the code that prepares the model input, or the model?
+Consider a contract specialist preparing a notice for January fifteenth. She asks the company assistant how much notice is required under her contract. We'll call it W fourteen.
 
-For this practice case, we use a simple policy: the notice period comes from the agreement in force on the day the notice is given. In a real system, I'd ask the contract owner to confirm that rule, the agreement ID and the applicable passage before treating sixty as a test answer. If the date isn't known, ask for it. If two approved sources disagree, leave the answer open until the owner settles which one governs. The application under test should not decide what the expected result is.
+The response says thirty days, and underneath it there's a reference to the agreement. The specialist opens the document and finds the quoted sentence. It really does say thirty days.
+
+Then a colleague points out that both of them are looking at the previous agreement. The signed renewal, effective January first, says sixty days.
+
+This is a particularly interesting failure because the citation itself is real. Imagine the team responsible for the application sitting down to review it. Somebody says the search must have returned the wrong document. Somebody else argues that the model should have understood the dates. Both are possible, but at the moment we don't know which happened.
+
+For this example, we have one rule agreed in advance: the notice period is given by the agreement in force when the notice is issued. In a real system the contract owner would have to confirm that convention and the governing document. If we don't know the notice date or the approved sources disagree, we can't establish the answer merely by asking an LLM which number seems more reasonable.
 
 <span id="a-retrieval-pipeline-loses-information-at-each-boundary"></span>
 
 ## Look where the handoffs happen
 
-The large language model, or LLM, is the part that drafts the answer. It receives the question and any evidence the application sends with it. A worker is the application process that handles the request: it checks access, calls the retrieval tool, selects what to include and sends that input to the model. In an agent, the model might request a search tool itself, but the worker or tool service still decides which sources the caller is allowed to read. The model doesn't get to widen that access.
+Let's work backwards from that thirty-day answer, examining the different parts of the system.
 
-Imagine you are reviewing the request with a developer. Start by asking which version the caller could read. Next, ask which passages the search actually returned. Finally, ask which passages the application actually sent to the LLM. Those last two lists can differ. The results screen may display the signed renewal while the context builder, the code that selects and assembles the passages, sends only its heading. From the model's point of view, the clause is still missing.
+A typical application receives a question, determines the caller's access and calls a search service. The search returns candidate passages from documents. Another part of the application decides which evidence to include in the model input, and the language model generates an answer using the material the application provides.
 
-A trace for the January request might look like this:
+That is one common pattern for retrieval-augmented generation, often called RAG. Instead of relying only on information represented in the model's training, we give it relevant external evidence when we ask a question.
+
+In an agent application, the language model may be able to propose searches of its own. The tool service and the application still enforce access. The model cannot decide to read a contract simply because the clause would help it answer the question.
+
+Now imagine a developer opens the recorded search results for our January question. She sees both versions of the agreement, including the signed renewal. At first glance, that seems to rule out a retrieval problem.
+
+But we haven't yet looked at the actual text passed to the model. The code assembling the context could have included the renewal's heading and the complete old clause, without including the new clause itself. Perhaps there was a limit on how much text could be sent. The older passage survived; the newer one did not.
 
 ~~~text
 Search results: January renewal and older agreement
@@ -72,28 +86,52 @@ Answer: 30 days
 First broken handoff: assembling the evidence, not finding it
 ~~~
 
-A shared context window has a practical constraint: the application may set a limit on the space available for evidence. If a summary takes the space meant for the clause, reserve room for the contract ID, effective date and exact rule first. If those fields still won't fit, return an incomplete-evidence state instead of treating the shortened input as complete.
+That's why I like to distinguish between three questions: what did the application find, what did it send, and what did the model use?
 
-That gives us three different conversations. If the signed renewal was available but search returned only the old agreement, check how search filters, ranks and cuts off results. If the renewal made the search list but the sent passage lost the sixty-day clause, keep the signed date and the rule together or change which passage the context builder keeps. If the complete renewal reached the model and the answer still says thirty, inspect the instructions, the output and any later code that formats it. That's a good time to consider a model comparison, but not proof that the model alone is at fault.
+The part of the application that selects and assembles model input is often called the context builder. A developer can check passage identifiers in the search result and compare them with the evidence actually present in the assembled request. I would protect space for the contract identity, effective date and relevant clause before including supporting explanations. If we cannot include the evidence needed for a decision, report that it is incomplete.
+
+Let's make this example slightly more difficult. Suppose the search returns the new agreement and the old agreement with almost the same title. Both clauses look relevant to the wording of the question. If the context builder selects the longest passage or the highest-ranked passage without checking its effective period, a real citation can still be wrong.
+
+A similarity score tells us why a piece of text looks relevant. It doesn't make that text applicable to the decision.
+
+We need to be able to inspect each boundary. Record the request reference, permitted source identities, found passages, selected versions and the exact evidence fields in the model input. For confidential documents, keep the detailed traces appropriately protected, rather than copying private agreements into ordinary logs.
 
 <span id="route-each-question-to-the-right-evidence-access"></span>
 <span id="choose-a-lookup-that-fits-the-question"></span>
 
 ## Use the simplest lookup that can do the job
 
-For W-14 and a known date, I'd start with a structured query. The exact match is the contract ID. The date selects the effective version. The search score doesn't get to choose a date range. If the user only recalls a phrase like “ending the service early,” keyword or meaning-based search can find a candidate agreement first, but we still need to check its version before answering. [SQLite FTS5](https://www.sqlite.org/fts5.html) is one local option for building a keyword baseline. You don't need a vector database to test the handoffs in this example.
+There are different ways to retrieve evidence, and they are useful for different kinds of questions.
 
-There is a limit: if the renewal is a scanned page, a text extractor may keep the number and lose the cell or heading that tells us what it means. In that case, check the original page and the exact region before changing the ranker. Layout-aware retrieval is worth comparing if the document structure changes the decision. Start with evidence that actually survives extraction. An extra search feature does not make an incomplete passage authoritative.
+Our contract specialist has provided the contract ID and the date. I would start with a structured lookup: find the contract record for W fourteen and select the applicable version by date. A relational database or an authorized contract service can be a very useful source for this information.
+
+Now suppose someone says, "I'm looking for that clause about ending the service early, but I don't remember the contract number." We have a different task. Keyword search can find documents with related words, and semantic search can find candidates that use different wording for a similar concept. For a simple local keyword baseline, you could use [SQLite FTS5](https://www.sqlite.org/fts5.html).
+
+Once the candidate agreement has been identified, however, we must still confirm the agreement and the applicable version. Semantic similarity doesn't replace that step. In a system with a clear business identifier, I would frequently use structured lookup and search together, rather than trying to make a single vector search solve the entire problem.
+
+There is another place where information can be lost before either of those techniques has a chance to work. Suppose the signed renewal is scanned as a document, with a table showing a notice period of sixty days in the column for one type of termination and a different period for another.
+
+The text extraction process may keep the numbers but lose their column headings. The search could retrieve all the extracted words and still not have enough information to determine which number applies. In that situation I'd check the original page and the region around the relevant table cell. Layout-aware document processing may be worth considering when the position of a word or number is part of its meaning.
+
+The same reasoning applies to an enterprise lookup. A written procedure may tell us which value a customer master record should contain. A current authorized read tells us what the record actually contains. Those are different kinds of evidence. If the question depends on the actual system state, a beautiful passage from a manual isn't enough.
 
 <span id="change-one-thing-and-run-the-same-request"></span>
 
 ## Run a comparison you can explain
 
-Use one authorized test request and keep the question, model settings and output format the same. In the first run, let the application find evidence as usual. In the second, put the complete confirmed passage directly into the model input. This is a test control, not a permission workaround: if the test caller can't read a document, don't inject it.
+Let's go back to the question about the January notice period. We need a small experiment which can distinguish between missing evidence and incorrect interpretation.
 
-What changes your conclusion? If the first trace lacks the renewal and the controlled answer uses sixty days correctly, fix the missing handoff and try again with ordinary retrieval. If both traces already contain the full clause and the answer still says thirty, study how the system applies the clause before blaming search. Repeat a live comparison if answers vary. The offline practice below uses a deterministic answer stub plus one deliberately wrong answer. It shows how to locate a fault in a trace. It measures neither search quality nor model performance.
+I would take one authorized test request, use the same model and settings, and run it with the ordinary retrieval path. Then repeat the request, but deliberately include the complete confirmed renewal passage in the model input. We have checked that the test caller is allowed to read it. This control is not a way of getting around an access restriction.
 
-**Remember: found, sent, used.** Those are three different statements. Ask for proof of each before asking for a bigger model.
+If the normal input lacks the relevant clause and the controlled one produces sixty days with the correct version, we have a good reason to investigate the handoff that lost the passage. Fix that handoff and then repeat the ordinary request. What we want is a system that finds and delivers the right evidence on its own.
+
+If the complete clause is already present in both cases and the answer is still thirty, I would inspect the model instructions, raw response and any later code that turns the response into the final answer. Perhaps the instructions prioritize the wrong version. Comparing different models might make sense here, but we don't yet know that the model is the only problem.
+
+A useful experiment changes one thing at a time. In the local exercise accompanying this episode, we examine traces in which the current agreement is missing from search, lost during context assembly, or present alongside an intentionally wrong answer. There is no actual model or retrieval engine involved; the simple answer stub helps us observe the boundary where each failure occurs.
+
+For a real comparison, I would add several questions that use known identifiers, paraphrases, older effective dates and document structures such as tables. We need expected evidence from the responsible owner, independently of what the application happens to generate. If model responses vary, repeat the runs rather than judging the system on one convenient result.
+
+The next time somebody shows you a wrong answer with a convincing citation, ask for evidence of what was found, what was sent and what was used. That gives each team a specific part of the problem to investigate. And it makes the decision to upgrade a model one you can support with evidence.
 
 ---
 

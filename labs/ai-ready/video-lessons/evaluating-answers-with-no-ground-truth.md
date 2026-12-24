@@ -45,31 +45,83 @@ semantic_links:
 ---
 # How Do You Evaluate an AI Answer with No Single Right Answer?
 
-**Score the obligations an answer meets, not how closely it matches your preferred answer.** An architecture recommendation can be useful without being the one you would have written. It still has to respect the conditions of the problem and be honest about what has not been tested.
+Suppose I give two solution architects the same business problem. One proposes an event-driven architecture. The other proposes polling a service regularly. Both write a convincing explanation.
+
+Could an AI model grade their answers?
+
+It might help, but before asking it to choose a winner, I would need to decide what makes a proposal acceptable. In architecture, the quality of a solution often depends on the requirements and the evidence behind the design. There may not be one correct technology to put in an answer key.
 
 ## Two reasonable proposals until we know the deadline
 
-A warehouse wants the packing station to see accepted changes to a delivery address within two minutes. The clock starts when the order system accepts the correction. It stops when the new address is applied at the station, not when a service reports that it sent a message. That last detail is important. A message can be sitting in a queue while the clerk is still looking at the old address.
+Let's look at a small example. A customer corrects the shipping address for an order. Somebody at the warehouse is about to print the delivery label, but their workstation still shows the old address.
 
-One proposal sends an event when the change is accepted. An event is a message saying something happened. The proposal asks for a confirmation from the station and says to hold dispatch if the confirmation is missing. A second proposal polls the order system every thirty seconds. Polling means asking periodically whether anything changed. This proposal also requires a confirmation and a hold when it cannot verify the change. Both designs can move to a trial. Neither gets to claim that it meets two minutes until the complete path has been tested, including slow processing and recovery. The choice between them could turn on volume, which interface is available, and what the team can operate.
+The business has agreed that the address correction should reach the packing station within two minutes.
 
-Now imagine a beautifully written proposal for an hourly list. It talks about monitoring and reliability, but a correction just after an export can wait almost an hour for the next one. No amount of polish makes that acceptable against the rule we've been given. Remove the two-minute requirement, however, and you can no longer reject hourly delivery on timing alone. You need to ask when the station needs the change, and whether an order can be packed before it arrives. Picking an architecture before answering that question would turn an assumption into a requirement.
+One architect says we should publish an event whenever the order system accepts a correction. An event is a record that something happened, which a receiving service can process.
+
+Another architect says the packing station could look for changes every thirty seconds. That's polling: the receiving application periodically asks a source whether new information is available.
+
+Which proposal satisfies the requirement?
+
+Before we can answer, we need to decide what those two minutes actually measure. For this example, the clock starts when the correction is accepted by the order system. It stops when the relevant address version is applied at the packing station, where the employee prints the label.
+
+The first architecture might publish the event immediately. But the receiving application could be unavailable or have a backlog. Publishing an event does not establish when it has been applied.
+
+The second architecture asks for changes every thirty seconds. But one of its requests might time out, or the station might return the data to a queue and apply it later. A polling interval is not an end-to-end delivery guarantee.
+
+Both proposals could be reasonable candidates for a controlled trial if they describe how to verify that the change has actually reached the station and what to do when the confirmation is missing. Neither has established that a deployed solution meets the deadline until it has been tested.
+
+Now let's add a third proposal. The architect wants to export all changes once every hour. A correction that arrives just after an export may wait almost an hour before it is included. Under the fixed two-minute requirement, this schedule cannot work, even if the design is supported by good monitoring and reliable interfaces.
+
+If the business didn't need the correction until the next morning, a batch solution might be worth considering. The problem isn't that batches are always bad. It's that this batch schedule conflicts with this particular requirement.
 
 ## Define checks people can disagree about clearly
 
-Tell reviewers what decision they are being asked to make. Are we deciding whether a proposal deserves a trial, or whether a working system is ready to ship? A reviewer who sees a valid test plan may recommend a trial. Another may hold the release because nobody ran the test. If we mix those decisions into a single score, it looks as if the reviewers disagree when they're answering different questions.
+Let's imagine we have several architecture proposals to assess and we want to develop a consistent way to review them.
 
-For the trial, I would separate three outcomes. Reject a proposal that contradicts the deadline. Ask for evidence if the answer claims the deadline is already met without a timed result from the station, or leaves out what to do when the station never confirms. Let a plausible design proceed to a trial if it names the measurement and fallback, without calling it a proven solution. These outcomes leave room for more than one good answer while preserving the same rule for everyone.
+I would first define the decision we are making. Are we choosing a candidate to test, or deciding that the implemented design is ready to put into production?
 
-Ask two people who know the work to review the same cases independently. Have each point to the sentence or condition behind their judgment. Imagine one reviewer approves the event proposal because it mentions an acknowledgement. The other rejects it because they cannot tell who sent it. Ask them to point to the record they need. If they both want a confirmation that the station applied the change, write that into the rubric, the short list of criteria they use to grade an answer. You don't have to call one person wrong to make the next review better. And if the deadline really is unknown, keep it unknown rather than inventing a number just to make scoring easier.
+To select a trial, I might want the proposal to explain how it intends to meet the two-minute requirement, how it will measure the complete route, and how the station protects the business process when the latest address is not confirmed. If the design already contradicts the deadline, it should not be selected.
+
+For a production release, we need evidence from actual execution. We would want records showing the time the source accepted a correction, the time the station applied that particular version, and the behavior under the failure conditions agreed for the trial. A sensible plan to measure those things does not establish that the result has been achieved.
+
+Now we can build a rubric, which is a set of criteria that reviewers use to assess an answer.
+
+Instead of writing "architecture is excellent," I would define questions that can be answered with evidence. Does the proposal measure from source acceptance to application at the station? Does it describe how to distinguish receipt of a technical message from application of the address? Does it explain what happens when the relevant version cannot be confirmed?
+
+If we required a specific tool, we might accidentally reject a perfectly suitable architecture. The event design could use an application-level receipt. The polling design could read the version that is currently applied at the station. Both may provide evidence of the same business outcome, although their technical implementations look different.
+
+Try giving these cases to two people who understand the process. Ask them to review independently before comparing the results.
+
+One reviewer might accept a proposal because it includes an acknowledgement. The other might reject it because the acknowledgement only proves that an HTTP request was received. I wouldn't resolve that disagreement by averaging the two ratings. It tells us something is missing from the criterion. We both need the relevant version to be applied at the station, so let's state that explicitly.
+
+Sometimes the business itself has not decided how to handle a late correction. Does the station block label printing, warn the clerk, or allow a particular exception? That is not something a grader should quietly decide. The rubric can identify an unanswered requirement and direct it to the appropriate owner.
+
+Once the expected evidence is clear, the reviewer can accept multiple convincing ways of meeting the requirement.
 
 ## See whether the model is grading the engineering
 
-Use the simplest test that can answer each question. Code can compare an hourly interval with a two-minute deadline, and check a recorded time from the station. A person who knows the process is better placed to settle an unclear requirement or say whether a fallback is workable. A language model used as a judge can help with repeated reviews of written explanations. Give it the decision, the evidence, and the rubric, and ask it to identify the sentence that supports each mark. Keep the application rule and the human's release decision separate from that grading step.
+Now suppose the team has a considerable number of written designs and wants help reviewing them.
 
-Before you rely on the judge, compare it with reviewed examples it did not see while you wrote its grading instructions. Give it two proposals with the same design and different wording. Then give it two equally polished proposals, one of which violates the deadline. If it chooses between pairs, switch the order as another check. Watch especially for a false approval, when it passes something the review team would hold. If it does that on a critical condition, it can still help organize notes, but it should not clear the decision for you.
+A language model used as a judge can read a proposal, compare it with the rubric, and suggest which criteria the proposal satisfies. It can also identify the passage in the document that supports each assessment. I would try that as a way to help organize the review, not as a way to measure a system that hasn't been built.
 
-A way to remember the review is **rule, proof, next step**. What condition cannot be missed? What does the evidence actually show? And are we proposing a trial, asking for missing information, or clearing a release? If you keep those questions apart, two different answers can be good for the same reason.
+Let's give the judge a clear example. One proposal is written in polished, persuasive English. It promises that an event is instant and that the architecture is reliable by design. A shorter proposal is less elegant but defines the exact start and finish of the two-minute measurement, includes an application-level confirmation and handles missing proof.
+
+If the judge prefers the first response because it sounds more sophisticated, it is not applying our engineering criteria well enough.
+
+I would test the judge using examples that people have already reviewed. Include two descriptions of an equivalent design, written in different styles. Include two similarly polished descriptions where one violates the deadline. If the judge is comparing two candidates, reverse their order and see whether the decision changes for no technical reason.
+
+This is a kind of calibration: comparing a measuring instrument with a reference we trust for the intended job. Here the reference comes from independently reviewed responses under an agreed rubric. It's not a claim that human reviewers always agree or that an AI judge is always wrong. It's a way to discover whether the instrument preserves the distinctions that actually matter.
+
+Ordinary code can perform some of those checks very directly. It can compare a proposed export interval against a fixed deadline, or calculate the time between two recorded timestamps. A process owner can settle the requirements. A model may help reviewers find and explain differences in written proposals.
+
+I'd investigate the judge's false approvals on hard constraints before allowing it to help with important decisions. If we adjust its instructions based on the failures we found, those examples become development material. We need separate examples to evaluate the revised judge. And we should also check false refusals, because we don't want it to reject valid polling architectures just because our first successful example used events.
+
+The local exercise with this lesson illustrates grading and eligibility using practice proposals. It does not measure delivery latency or the accuracy of a live judge. If you build an evaluation service, preserve the rubric version, judge configuration and reviewed evidence so you can investigate disagreements later.
+
+Let's finish with the two architects from the beginning. The event and polling designs may both be legitimate, provided they meet the same agreed criteria. The hourly export does not meet the fixed timing requirement, however nicely it is described.
+
+That's the kind of judgment we want the evaluation to support: identify the requirement, distinguish a plan from measured evidence, and make a defensible decision about the next step. The grade itself is less interesting than being able to explain why the proposal earned it.
 
 ---
 

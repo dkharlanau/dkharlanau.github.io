@@ -45,37 +45,79 @@ semantic_links:
 ---
 # Documentation for Humans and Agents: Small, Clear, Verifiable
 
-**Principle: publish the rule, its exceptions and the conditions for using it as one unit.** A person should not have to read the whole manual to find the exception that changes today's decision. An AI assistant should not be asked to fill that gap either. By the end of this lesson, you'll know what to put in a short decision note and how to test the exact excerpt that reaches a reader.
+A person and an AI assistant can read the same sentence and arrive at the same wrong decision. Both may have found a perfectly accurate sentence in a technical document. The difficulty is that the sentence doesn't contain everything they need to know.
+
+Today I want to talk about documentation as part of an AI system's architecture. In particular, how can we write and organize a business rule so that a human can use it, a retrieval system can find it, and an agent can explain it without losing the conditions that make it true?
 
 ## A parcel with a torn seal
 
-At the returns desk, a clerk picks up a parcel and notices a torn seal. The guide says a parcel can go back on the shelf after the usual checks. The clerk finds that paragraph through search; the assistant finds it too. Both miss the torn-seal instruction because it sits under another heading. The paragraph they found is not necessarily false. It is incomplete for the question they need to answer.
+Let's visit a returns desk. A clerk has received a small parcel. The seal is torn, and she needs to know whether she can put the goods back into stock.
 
-Start with the words you'd use at the desk: “Where does this parcel go?” An intact seal and completed intake checks let the parcel go back on the shelf. A torn seal sends it to inspection. If the seal has not been checked, check it before deciding. And a parcel with an intact seal but unfinished intake is not ready either. This last distinction matters: a perfectly clear sentence about one condition can still be a bad instruction if it leaves out a second condition.
+She searches the company procedure guide. The search returns a paragraph saying that returned goods may go back to stock after the normal intake checks. She asks the company assistant, which retrieves the same paragraph and explains it very nicely.
 
-Notice what we did not do. We did not write a general chapter on returns. We wrote enough to decide this one parcel's next step. The rule is short because the decision is narrow, not because we took the awkward cases out.
+But a few pages later, the document describes the procedure for parcels with a damaged seal. They need inspection before they can go back into stock. Neither the clerk nor the assistant found that part.
+
+If we look at the assistant's answer alone, perhaps it even includes a valid reference to the first paragraph. The AI hasn't necessarily invented a rule. It has explained a rule without its controlling condition.
+
+I'd like to take this as a documentation problem before making it a model problem. What does the clerk actually need at the moment of decision? She needs to understand the relationship between the condition of the seal, the intake checks and the place where the parcel should go next.
+
+For our example, let's express this as one small unit of information. A parcel that has passed the required intake checks and has a confirmed intact seal can return to stock. If the seal is torn, send it to inspection. If the seal hasn't been checked, inspect it before making that decision. An intact seal doesn't replace any other required intake check.
+
+Notice what we have achieved. The answer and the conditions that control it are in one place. The clerk could read that note and understand exactly which details to verify.
 
 ## Keep the date with the decision
 
-Suppose the returns desk changes its torn-seal process on the first of December. Before then, those parcels went to a supervisor. After that date, they go straight to inspection. We have to decide which date matters. For this example, the rule follows the date the return was received, according to the intake record. It does not follow the date someone searches the guide or the date the page was edited. If you look up a parcel received in November, the November rule may still explain what should have happened.
+Suppose the guide is organized by department and has twenty pages. Your retrieval system divides it into pieces of approximately equal size. When somebody asks a question, the search finds pieces that seem relevant and sends them to an application or language model.
 
-I would give the note a stable address and name the person or team responsible for the decision. I'd put the desk it applies to, its version, its start date and its source next to the rule. Keep the earlier version when people need to explain past decisions. A simple date list is enough to start. If the case does not say when the parcel was received, look that up. Do not silently reach for the latest page and call it the right one.
+This is often called chunking. The problem with fixed-size chunks is that the split might come between an instruction and its exception. Both chunks may contain useful words, and the first might even rank higher for the phrase return to stock.
 
-This also makes the change review easier. Moving a sentence next to the rule is an editorial change, so the same cases should still have the same outcomes. Moving torn parcels from a supervisor to inspection is a business change. The process owner must agree to it and say when it starts. In the documentation, make those two changes visible instead of hiding the second inside better wording.
+Instead of trying to get the perfect chunk size, I would ask how the information will be used. In our returns case, there is a decision about the next location of the parcel. I want the rule for that decision to be retrievable together with its controlling conditions. That unit can be relatively small, and we can link to the longer procedure when more detail is necessary.
+
+The next complication comes when the procedure changes. In our example, a parcel with a torn seal used to go to a supervisor. From December first, the company introduces a separate inspection team, and these parcels go there directly.
+
+Somebody investigating an old return needs to know why a parcel was sent to a supervisor on November thirtieth. The latest document might tell them to send it for inspection. Both rules are valid, but not at the same time for the same kind of record.
+
+We need to decide what makes a rule applicable. For this example, the business follows the receipt date recorded at intake. That is an important convention to confirm with the process owner. In another process, the applicable date may be the order date, the delivery date or the date on which a contract was signed. The technology can't determine that convention on its own.
+
+I would document which desk the rule applies to, which date is used, the effective date and the version. I'd add a stable reference to the original authoritative procedure and identify who maintains the rule. Retain the prior version for historical investigations. This is a little more work when we write the note, but think about the value when somebody needs to explain a decision months later.
+
+We are not just writing documentation to help the agent find an answer today. We are preserving the connection between an answer and the circumstances in which it applies.
 
 ## Follow the excerpt to the reader
 
-Think of the path as three parts. An owner maintains the decision note. A publishing step makes a page for people and an excerpt for search from that same source. A support application gets the parcel's desk and date from the intake record and asks search for the matching note. The controlling details are part of what comes back. If the result has the wrong desk or version, the application asks for the right note or hands the case to the owner.
+Let's see how this could work technically.
 
-An AI agent, if you add one, is the application component that uses a model and approved tools to help with the task. The large language model can turn a note into a plain-language explanation and point to the sentence it used. It is not the place to decide whether the note is current, whether the parcel was examined or whether someone may update stock. The application checks the note's identity and scope first. The stock process still owns any write.
+The owner maintains a source document. A publishing step produces a page for people to read and a form of the content for search. A retrieval application receives the question and, where available, the context of the case. That context might include the intake desk and the receipt date.
 
-A good split makes each excerpt small enough to scan and complete enough to use. Keep the decision and its exceptions in one block; link to the longer notes for context. If the search tool cuts the block in half, inspect what it actually sent. Showing the page title and a link can be better than showing an answer that no longer includes the condition that would change it.
+With those details, the application can request the correct note and the available version. A language model may then receive the selected passage and explain it in terms of the question.
+
+There might be two different desks with different rules. If we cannot establish which desk received the parcel, and the policies differ, the application needs to clarify that information. It should not pick the first result from search simply because that result uses similar wording.
+
+I would also look at the publishing step. Perhaps the website has a beautiful page that displays all the conditions, but the search excerpt only retains the first part. The model then receives something different from what a person would read on the page. There are two outputs to validate, not two independent policies that the team should maintain.
+
+We can use a common structured source for them. An ordinary document or Markdown page can have a section which contains the full decision and its controlling conditions, plus metadata about its scope and version. We then produce the page and retrieval representation from the same source. The important point is to verify that the information available through search still carries the necessary conditions.
+
+What if the clerk hasn't checked the seal yet? The assistant could ask the clerk to check it and explain why that matters. It should not decide that an unchecked seal is intact. If the complete, applicable rule isn't available, the application should hold the decision or direct the person to the process owner rather than accept whatever answer the model produces.
+
+And keep the references visible. If the assistant says the parcel needs inspection, link to the correct version of the note and the instruction it relied on. The model is there to help the clerk understand the policy in the context of her question. The business owner decides what the policy means, and the application supplies the trustworthy facts about the return.
 
 ## Test the answer people can actually see
 
-Before rolling this out, replay the same parcels against the whole note and against the search result. Read the exact returned text, not the section you expected the system to select. Try the torn seal the day before and the day the change starts. Try a current parcel with the old note, and try a short excerpt that lost the inspection instruction. In those last two cases I want the system to ask for the complete, applicable note rather than return an answer that sounds finished.
+Here's a simple way to investigate the quality of documentation before investing in improvements to a language model.
 
-You can do this with one existing guide, a few sample records and a text editor. Add more tooling only once you can name what the simple check misses. The cue I'd use in a review is **same task, right version, whole decision.** If any of those is missing from the answer path, fix that before asking the model to explain the result.
+Give one person the whole procedure. Give another person only the exact text retrieved by the application for the same question. Ask both where they would send a parcel with a torn seal. If they make different decisions, look for a condition or exception that one of them was not given. Neither person needs to use an AI model for this initial test.
+
+Then try a few cases that change the context. A November parcel and a December parcel need the appropriate version. A parcel whose seal hasn't been checked should not automatically return to stock. And when the excerpt is missing the relevant inspection instruction, the system should ask for the complete rule.
+
+This helps us separate two kinds of problems. The source document may itself be unclear. Or the document may be correct and our retrieval process is losing the part that matters. We would fix those problems in different places.
+
+The practice material accompanying this episode lets you examine a few such decisions with example records. For a real knowledge base, you could repeat this experiment on the exact excerpts your search actually returns. Don't just measure how often the search finds something related to the question. Check whether it gives the reader enough information to reach the supported answer.
+
+Think back to the clerk with the torn parcel. She didn't need a longer manual or a more confident assistant. She needed the right small part of the manual, including the conditions and the version that applied to her case.
+
+When you open a procedure your own team uses, find one normal instruction and the exception that changes what people should do. Ask whether those details would arrive together when an agent searches for that instruction. If not, you have a practical engineering improvement to make.
+
+In the next episode, we'll stay with retrieval but get closer to the runtime. When an answer uses the wrong source, we'll trace what the search found, what actually reached the model, and what the model did with it.
 
 ---
 

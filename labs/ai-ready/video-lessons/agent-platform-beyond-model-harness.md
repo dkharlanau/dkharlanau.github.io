@@ -45,39 +45,77 @@ semantic_links:
 ---
 # The Agent Was Fine. The Platform Failed.
 
-**Save the result before you tell the user the job is done.** If the program stops halfway through, the next copy needs a reliable answer to a simple question: should I do the work, or is the result already there? A language model cannot answer that from a conversation. It needs a record that survives the process.
-
 ## The problem: a good answer can disappear
 
-Say a sales analyst asks, “How did May compare with April for this product?” April shows 128 units and May shows 117. May is down by 11 units. It takes longer to open both reports than to do the subtraction.
+A sales analyst asks an assistant to compare two monthly reports. The calculation is simple. April shows a hundred and twenty-eight units, May shows a hundred and seventeen. May is down by eleven.
 
-Now put that comparison behind an assistant. The comparison finishes, but the program restarts just before it sends the answer to the browser. The analyst refreshes the page and still sees “Running.” Should we improve the prompt? Think about what went wrong. The system already had the correct number. What it lacked was a way to tell a new process that the number had been calculated.
+The worker finishes the calculation, but its process stops before the answer reaches the browser. The analyst refreshes the page. The screen still says Running.
 
-There are two different promises here. First, the app can say, “I have accepted your request.” That should mean it saved a job record and can give you its reference. Later, it can say, “Here is your result.” That should mean the result is available to read again. Returning a message is not what makes either promise true.
+Where would you start investigating? We could examine the prompt and the language model, but neither explains why a result that we already calculated has disappeared.
+
+To build an agent that people can depend on, we have to think about the software that receives the request, runs the work, saves the result and lets the user recover it after something goes wrong. Those responsibilities belong to the platform around the agent.
 
 ## Where the LLM, agent and worker fit
 
-Start at the web app. It receives the question and creates a job: a record with an ID, a product and the two report versions. Think of a version as the exact edition of the report. If someone replaces the May file while our job is waiting, using the latest file would quietly change the question. In this design the job refers to the original versions, so a later attempt compares the same inputs.
+Let's follow the analyst's request from the beginning. She chooses a product and two versions of its monthly report. She presses a button to start the comparison.
 
-A **worker** is a running program that picks up a saved job and does work for it. It can be a Python process on your laptop. In a service it could run in a container, but the container is just a place to run it. The worker opens the job record first. If there is a completed result, it can return that result without calling the comparison again. Otherwise it runs the workflow.
+The browser can immediately acknowledge the click. But that only tells the user that the browser responded. It doesn't establish that the server has recorded the job.
 
-If users can ask different questions in plain English, this is where the **agent** can help. The agent is the part of the application that gives a **large language model**, or LLM, the request and the available tools. The model can propose a tool call, such as “compare April and May.” The agent checks the proposed tool and arguments against what this job allows, then invokes ordinary code to perform the comparison. Python reads the given numbers and subtracts them. If every request already comes from a form with two report versions selected, I would skip the model and call Python directly. Adding a worker does not require adding an agent.
+I would have the application store a small job record with a job identifier, the chosen report references and its current status. After it has done that, the application can return a meaningful acceptance reference. If the user refreshes the page, the application can use that identifier to find the existing job rather than create another one.
 
-So where is the **platform**? In this example it is the part around the calculation: accept the job, store it, run it in a worker, and show the saved result on the next visit. A SQLite database file is enough to demonstrate that boundary. It does not replace all the scheduling or isolation a shared platform may need.
+The report references matter because they define the question. If the May report is updated after the job was accepted, we don't silently switch to the latest numbers. That would be a different comparison. Pin the job to the actual source versions it was meant to use.
+
+A worker is a program assigned to perform the job. It can be an ordinary Python process, or a service operating in a container. It reads the saved job, obtains the relevant reports and computes the difference. If the job is already completed and its result is stored, the worker can retrieve that result instead of repeating the calculation.
+
+Now, where does the agent appear in this architecture? If the analyst uses a chat interface and asks an open-ended question, the language model can help identify the requested month, product and intended comparison. The agent application manages the conversation, confirms the relevant references and controls the proposed tool calls.
+
+The function that compares the agreed reports can still be ordinary code. If the user selected them on a form, there might be no need to use a language model at all. But we still need a reliable way of handling the job if the operation runs in the background.
+
+This is one reason I wouldn't begin a platform design by picking an agent framework. I'd first decide what the application must be able to promise to the user. We can do a surprisingly useful local experiment with a Python function and a SQLite database, which is a database that can store the job records in a file.
+
+For a larger shared platform, we would need to think about additional responsibilities. A scheduler decides which waiting jobs can start. The system must allocate work to workers, avoid uncontrolled simultaneous attempts, and define what happens when a worker becomes unavailable. Quotas limit the resources one caller can consume. Isolation controls the data and tools a particular job can access. Observability helps the team see whether a request failed during calculation, while saving or during delivery of the result.
+
+None of those responsibilities needs to be delegated to the language model simply because the application uses one. We can implement the controls in the platform.
 
 ## What the hook saves
 
-A **hook** is a function that the application calls at a named point. Here the worker calls a hook named “after compare” when the comparison returns a number, before the worker reports success. It passes the job ID and the result. The hook writes minus eleven to that row and marks it complete in the same database transaction. In this case a transaction means the reader never has to accept a “complete” job with half its record missing. The worker reports success only after the save returns. The model neither calls the hook nor writes the status.
+Now let's return to our little comparison. The worker has just calculated minus eleven. Before it announces that the job is complete, it calls a function named after compare.
 
-Predict what happens if we stop the program just before the hook. The database still says “waiting” and has no result. A new worker can repeat the read-only calculation on the same reports. Now move the stop just after the hook, before the answer reaches the analyst. The database says “complete” and holds minus eleven. This time a new worker should return the saved number without running the comparison. The hook does not run after a crash. Another process opens the record and makes the recovery decision.
+This is an example of a hook. A hook is code which an application invokes at a defined point in its execution. It can be a way to extend or organize the behavior of a program without mixing every responsibility into the main calculation.
 
-In practice, I would inspect the record at both stops, not rely only on a printed message. A useful extra test is to reject the database update and check that the worker does not announce success. If the platform cannot save an answer, saying “complete” would hide the actual failure from both the analyst and the next worker.
+For this worker, the after-compare hook receives the job identifier and the result. It opens the database and saves the value, then changes the job's state to completed as part of the same transaction.
+
+Why do these two writes need to be related? Suppose the worker first marks the job completed and then saves the value. If it stops between those steps, the person opening the job sees a completed result that doesn't exist.
+
+If we reverse the writes, we could have a saved value but the job still looks pending. Another process might then repeat the work unnecessarily.
+
+A database transaction is a way to make related changes take effect as a unit. Here it should ensure that another process reads either the previous waiting state or the completed state with its result. The event that tells the browser about completion can be sent after this durable write, but that notification is a separate operation.
+
+Think about the difference between a hook and a recovery guarantee. A hook doesn't automatically run after a process has been killed. If the program stops just before invoking it, the hook hasn't saved anything. Recovery depends on the durable state which the next process can actually read.
+
+Let's try that in the local exercise. Stop the worker immediately before the hook. The saved job remains waiting, with no stored result. A new worker can read the original job references and repeat the calculation.
+
+Move the stop to just after the transaction. The browser might not have received the response, but another worker can inspect the database and see that the result is already saved. It can return minus eleven without computing again.
+
+This is a useful way to design a hook in real code. Define what event triggers it, which arguments it receives, what it needs to save, and what the application does if it fails. We can then test the component separately. A prompt that asks an agent to remember its answer would not provide the same guarantee when the process restarts.
+
+In our read-only local practice, there is a single simple job path. A shared platform with several concurrent workers needs an enforced ownership and version policy so a late attempt cannot replace a newer result. The small database exercise isn't designed to prove that larger policy.
 
 ## When the same rule is not enough
 
-Comparing two reports is read-only. Doing it twice costs time, but it does not change the reports. Submitting a purchase order is different: the receiving system might accept the order before our worker saves anything locally. A local “waiting” state does not mean the order was never placed. Save a stable business reference before sending, then check that reference with the system that owns the order. If the outcome remains unclear, hold the job for review rather than guessing or sending again.
+There is a reason I chose a read-only comparison for this first experiment. Repeating it is relatively simple because the source reports do not change as a result of the computation.
 
-A good way to remember the design is **accept, save, tell**. The app records what it accepted. The worker saves the outcome. Only then does it tell the user the work is finished.
+Now imagine the job is creating a purchase order in another system. The receiving system might accept the order and then lose its response before our worker marks the local job complete. The local database might still show a waiting state even though a genuine business action has already happened.
+
+In that case we need to check the original external operation before deciding whether another attempt is allowed. Saving local state is very important, but a database transaction inside our own application does not automatically cover a separate purchasing system.
+
+Another issue can appear on the user interface. Suppose an earlier notification saying Running is delayed on the network. The newer Completed message arrives first. Then the older Running message arrives and replaces the status on the page.
+
+The actual stored result hasn't changed. Our screen is using network arrival order rather than the version of the job state. We can solve this by using a version or sequence in the status messages, or by reloading current durable state when necessary. The client needs a clear rule for rejecting an older update. The practice includes full status snapshots with version ordering to demonstrate that distinction.
+
+In a production platform, these decisions about recovery, concurrency and communication should be part of the architecture. We can test them independently of how well the language model interprets queries.
+
+Take another look at the analyst who refreshed the browser. The correct answer was already known. What she needed was a trustworthy record of the job that the next process could retrieve. That's the difference between an assistant which can perform a task and a platform which can deliver its outcome reliably.
 
 ---
 

@@ -45,35 +45,79 @@ semantic_links:
 ---
 # Before You Ask an AI Agent to Try Again
 
-**Principle: check the first attempt before you repeat an action that can change something.** A timeout tells you that the reply did not arrive in time. It does not tell you that the action failed.
+An application sends an email. The connection breaks before it gets a response. Now the application tells you that the request has timed out. Would you send the email again?
 
-**What you will build:** a small Python replay of a lost reply, with two ways to recover. One checks the original request. The other sends again. You will count the sends and see what the application can honestly report in each case. You need no mail account or AI key.
+I want to spend this episode on that question, because the answer affects much more than email. The same problem appears when we create an order through a web service, reserve a product, or ask another agent to make a change in a business system. We need to understand what we know about an operation before we decide to repeat it.
+
+The boundary is between two pieces of software. One can finish its work and the other may never find out.
 
 ## The email that might already be on its way
 
-Sam is running a workshop tomorrow. A participant asks, “Did you send my confirmation? I can't find it.” Notice what they did not ask: “Please send another one.” A language model can help Sam tell those requests apart and draft a clear reply. But it has no way to know whether a message left the system unless the application gives it evidence. This is an important difference from Lesson 1. A packing check reads a record. A confirmation send changes something outside the conversation.
+Let's follow the organizer of a workshop. His name is Sam. The workshop starts tomorrow, and one participant contacts him because she can't find her confirmation email.
 
-Suppose the booking app has already tried to send the message. It waited for the mail service and then timed out. Put yourself in Sam's place for a moment. Would you rather send again or wait? Now imagine the mail service accepted the message just before the connection dropped. Would you make the same choice? The point is that the app sees the same timeout in both situations. Better wording in the prompt won't give it facts the mail service never returned.
+Sam opens her booking. Next to the confirmation he sees a timeout. It's tempting to ask the assistant to resend the email, especially if Sam has another fifty participants to help.
 
-Before the first attempt, I would have the booking app save a reference for this particular confirmation. The booking number tells you who and what the message belongs to. The request reference tells you which action you're checking. If the participant later changes sessions and needs an updated confirmation, that's a new action for the same booking. If the first reply was simply lost, keep the original reference. Giving a repeat a new reference makes it much harder to tell whether you've sent the same message twice.
+But look at that word from the point of view of the mail service. Imagine it received the request, stored the message, and submitted it for sending. Then, just as the service was returning its response, the network connection broke.
+
+The booking application has been waiting for an answer. At some point, it stops waiting. From its side, all it can establish is that an answer did not arrive in time.
+
+Now imagine a second possibility. The connection broke before the request reached the service. The booking application has exactly the same timeout, even though this time no message was sent.
+
+That's the tricky part. We have two different events in the outside world, but one observation inside the application. The software that received the timeout cannot distinguish them from that observation alone. Giving the message to a more capable language model won't reveal which event occurred.
+
+There is a useful term for the approach we need here: reconciliation. We bring together what our application recorded and what the receiving service knows about the operation. Only then can we choose the next step.
 
 ## Decide who gets to act
 
-Here's how I'd split the work. The booking app owns the send decision. It gives one worker, a program that handles the send outside the conversation, the booking and the original request reference. The worker calls the mail service. If the reply is lost, it uses the same reference to check the service's status. The status comes back to the app as data. A language model can turn it into a helpful sentence, but it cannot turn “I don't know” into permission to send.
+To do that, we have to prepare before the first send.
 
-What should the worker do with the status? If the mail service confirms the send, stop. That does not mean the participant opened or even received the email. It means repeating the same send isn't the right first move. If the service says the send is queued, wait and check again within a limit. If the service confirms it rejected the request before sending, fix the reason first. Sending the same request to an invalid address is not recovery.
+The booking application should create an identifier for the particular operation, store it and use it when submitting the request. Let's say we have booking forty-two, and we need to send a confirmation. Later, we might send the same person a separate message with joining instructions. Both belong to booking forty-two, but they are two distinct operations. They need different references.
 
-The hard case is when there is no matching record, or the worker isn't allowed to see it. Don't turn either result into “nothing happened.” It may take time for a record to show up, or you may be checking from the wrong account. A repeat can be safe if the provider explicitly promises to treat the same request key as the same operation within a known window. That's called idempotency. Think of showing the same claim ticket twice: there is still only one parcel to collect. Writing a reference into our own log doesn't make the provider honor it. If we cannot verify the outcome and we have no such guarantee, leave it unknown and hand it over.
+On the other hand, if we submit another attempt at the original confirmation, that attempt belongs to the original operation. We keep the same reference and the same intended recipient and message. We can store references to the approved inputs securely rather than copying private email addresses into a general log.
+
+The job of contacting the mail service can be assigned to a worker. A worker is simply a program that takes a recorded job and performs its work, possibly in the background while Sam is looking at another screen.
+
+If the call times out, I would have the worker look up the original operation, provided that the mail service offers a suitable lookup and the worker has access to it.
+
+We might discover that the mail service recorded the send. In that case, we don't need an extra submission just to recover the missing reply. We still can't promise Sam that the participant received or opened her email.
+
+We might discover that the message is still waiting in the provider's queue. Then we can check again later, within a reasonable limit. Or the provider could confirm that the message was rejected before sending. Now we have a different situation: somebody can correct the problem and decide whether another attempt is justified.
+
+And what if we cannot find the operation? A record might not be visible yet, or our lookup might be using the wrong account. Unless the provider's contract gives us a reliable guarantee about that situation, we have to treat it as unknown.
+
+There's another tool engineers often use for this type of problem. It's called an idempotency key. I find it helpful to compare it to a receipt at a collection desk. If you show the same receipt twice, the desk should recognize that you came back for the same thing, instead of giving you a second parcel.
+
+In software, the receiving service needs to recognize that key and handle repeated submissions according to its own contract. Some APIs support this, with rules about the allowed time window and how the inputs must match. Others don't. A key we write in our own database does not magically make a different service safe to call again.
+
+That distinction is important when we integrate an agent with business software. The integration developer needs to find out what the target API actually guarantees. The model cannot invent that guarantee.
 
 ## What the next person needs to hear
 
-Compare two messages Sam could get. “I think the confirmation went out” sounds reassuring, but there is nothing to act on. “The send for booking 42 timed out. I checked for the original request, but this app can't read the provider's log. There has been no retry here. Please check with the mail service before resending.” Now Sam knows which action to look for, why the answer is uncertain, and who should decide next. That is a handoff: the next person gets the state of the work, not just the previous person's guess.
+Let's return to Sam. There's another participant waiting for an answer, and our worker has finished its investigation. It could return a simple yes or no, but that would hide an important possibility: it might have been unable to establish what happened.
 
-You don't need another agent to make this reliable. One worker can submit, check and hand back an outcome. If you later add a helper that reads booking records or explains the delay, it should use that outcome. It shouldn't gain its own send button. Adding a second opinion is useful when the language is unclear. Adding a second writer doesn't resolve what happened to the first write.
+I would make the handoff preserve the operation reference and the outcome. For this case, there are four useful states. The send was recorded, it is pending, it was rejected, or the outcome is unknown. In a production service, I would also distinguish accepted for processing from an actual send, and use the more precise states provided by the mail service.
+
+Suppose another worker picks up the same case before the first worker has finished. You could ask both language models to coordinate, but I would solve ownership in the application. A local job lock can prevent two local workers from submitting at the same time. It tells us nothing about whether a call that already left our application had an effect. The provider's evidence and its rules for repeated operations remain important.
+
+Now, where does our language model fit? It can read the participant's message and understand that she is asking where her confirmation is. It can turn the investigation result into a friendly explanation for Sam. If nobody managed to verify the original send, the assistant can say that the confirmation request timed out, and that there hasn't been a second submission. Sam then knows that he has a decision to make.
+
+One subtle point: if the participant has changed her email address, we cannot quietly send a different message under the original key. We would have to make a new decision about a new intended operation. Otherwise, even a receipt from the first send could be misunderstood as proof that the new address received it.
+
+The model can help explain that situation. The application owns the operation reference, validates the intended action and enforces the rules for when another submission is allowed.
 
 ## One thing to try
 
-Before running the exercise, predict the result when the service records a send but the reply never comes back. Checking the original request finds one send. Repeating blindly creates a second one. Now keep the same timeout and take away access to the sending log. The test can still see that one send happened, because it owns the mock records. Sam's app cannot see it and must report “unknown.” The takeaway is simple: **same action, same reference, check before repeating.**
+We can reproduce the interesting part of the problem in a small Python exercise. We create a pretend mail service that records a send but does not return the expected reply. The local worker receives a timeout. We can inspect both sides separately, which is exactly what makes this a useful experiment.
+
+Run the worker once with the original lookup and check how many sends the service recorded. Then let it submit again without checking. The difference is visible in the count.
+
+There's one more test that I wouldn't leave out. Deny the worker access to the status lookup. Our test can still inspect the pretend service to confirm what really happened; the worker cannot. We should not allow the worker to use that privileged information. It should report that the outcome is unknown.
+
+Now imagine that this was a sales order created through a business API rather than an email. An accidental second message may annoy a customer. An accidental second order could have financial consequences. You'd want to think about the external system's exact rules for recognizing operations and about who is authorized to resolve an uncertain outcome.
+
+So next time you design a retry, start with this question: did the action fail, or did we fail to receive the answer? Those are not the same thing.
+
+The practice exercise for this episode lets you see the difference directly, without sending anyone an email. Try explaining the two possible histories of the request to a colleague. If the same timeout appears in both, ask them what additional evidence would justify another submission.
 
 ---
 

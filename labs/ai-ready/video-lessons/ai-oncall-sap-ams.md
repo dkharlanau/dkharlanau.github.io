@@ -45,33 +45,75 @@ semantic_links:
 ---
 # Give Your On-Call an AI Teammate, Not a Production Password
 
-**Principle: give the assistant one support job at a time, and make it earn the next one.** Finding the evidence, drafting a response and changing a business system are three different jobs. By the end of this lesson, you should be able to design a read-only pilot, tell when its answer is good enough to use and explain what it would take to let it do more.
+The integration monitor is green. The buyer says the purchase order is still wrong. Who do you believe?
+
+In enterprise systems, both people may be telling you the truth. The technical interface may have processed a message successfully, while somebody waiting for a business result still has a real problem.
+
+I want to use that situation today to explore one of the most promising roles for an AI agent in an enterprise: helping the people who support production systems. We'll design the first version in a way that lets us prove its value before giving it the ability to change anything.
 
 ## The monitor says yes. The buyer says no.
 
-Suppose you're on support when a buyer calls about a purchase order. The supplier's address was corrected this morning, but the order still shows the old street. The integration monitor says the update succeeded. The buyer needs to know whether to send the order or wait. Someone suggests sending the update again. That's an understandable reaction: one thing looks wrong, and repeating the last action seems easy. The problem is that the team doesn't yet know which part is wrong.
+A buyer contacts the support team. A supplier's address was changed this morning, but her purchase order still has the old street. She needs to send that order, and she's not sure whether the address is correct.
 
-I'd split the incident into three questions. Was the address change accepted for delivery? Does the receiving supplier record now show the new street? And does this particular purchase order use it? Each answer needs a different source. The integration record can tell you about transport. It cannot describe what the buyer sees unless the interface explicitly reports that business result. The supplier record can show the right street while the open order still holds a copy of the old one. Resending the address may leave the order exactly as it was.
+A support engineer checks the integration monitor. It shows a successful message. Another colleague suggests resending the address update.
 
-Now change one detail. Suppose support cannot see the receiving record. Does that make the integration team the owner? Not yet. We have an old address on the order and no evidence of the current supplier record. The next useful move is to obtain that evidence, not choose a diagnosis. Keep this contrast in mind because it makes a better pilot test than ten ordinary cases where every screen agrees.
+Before doing that, I'd like to follow the information through the business process. We can start with the system where the supplier was changed. Did that system record the correction? Next, we check the supplier record in the receiving system. Does that record contain the new address? Finally, we check the particular purchase order that the buyer is talking about.
+
+Those are three separate observations. They answer different questions.
+
+Suppose the receiving supplier record does contain the new street. We have evidence that the record currently contains the desired value. If we can also relate that observation to the actual change, we can investigate the next part of the process. Is an existing purchase order supposed to reflect a change to the supplier record, or is the address on that order meant to stay as it was? That is a business rule which purchasing needs to clarify.
+
+Now suppose we cannot read the receiving supplier record. In this case, we cannot make the same diagnosis. We can see that the message was processed and that the order has the old address, but we haven't established what happened to the supplier record between those two points.
+
+This is an important part of incident analysis: when we don't know a fact, we shouldn't invent the missing link in the story. And we shouldn't tell somebody to repeat an operation just because we're unsure of the result.
 
 ## Build the first rung without a write button
 
-Picture the support engineer opening the incident and selecting the supplier change and the order. An application checks that the engineer may view those records and requests three observations from approved read-only tools. In this context, a tool is a small function with a specific job, such as reading the current shipping address on one order. It returns a value, its source and observation time, or a clear reason it couldn't read the value. The application matches the records to the incident before anyone compares the addresses. A result for the wrong order is not evidence, even if the address looks right.
+Let's design an assistant that helps the support engineer work through this problem. I'd begin with a very narrow assignment. Collect the available evidence for the selected supplier change and purchase order, then show what that evidence supports.
 
-Where does the large language model fit? An LLM is the component that interprets or writes language. It can turn a short evidence packet into a readable update and phrase an unresolved question for the right team. It doesn't need to call the purchasing system itself. If the fields are already structured, I'd start with ordinary code to check freshness and compare values. The model can say what the checks found; it shouldn't decide whether someone is allowed to see the record, send the order or change it.
+The engineer opens an incident and confirms the references. The application checks whether the engineer has access to those records. We give it three approved read operations: one for the source correction, one for the receiving supplier record, and one for the purchase order.
 
-An agent is the application that lets a model choose among tools to complete a task. If the support questions evolve enough to justify one, give it the same small set of read-only tools and the same access checks. For this one known incident, I'd try a fixed workflow first. It calls the three reads in a known order and produces a result the engineer can inspect. That's easier to test, and it gives us a baseline before we add tool choice.
+In many system landscapes, those records come from different services. The interfaces might have different formats and return different kinds of errors. An adapter is a small component that knows how to call one particular source and turn the response into a format that the rest of our application can use.
+
+For example, the order adapter can read the address from the purchase order and return the order reference, the observed value, when the observation was made and the result of the read. It shouldn't silently fill in a missing value from another system.
+
+I would ask the developer to preserve those details for each observation. An address that was checked just now is different from an address we saw yesterday. A valid record is different from a request that was denied. If there's a mismatch of order references, we may be looking at the wrong business object altogether.
+
+Once the three reads are available, we have a choice. If every support incident of this type requires the same three observations, a fixed workflow can run them and compare the evidence. The language model can then help the engineer understand the result. It can summarize the discrepancies and propose a useful follow-up question.
+
+Where the next lookup really depends on what we've found, we can make the application more flexible. The model could propose another approved read tool, and the application could execute it after checking the scope and parameters. The important part is that the model has a limited set of responsibilities. It is helping investigate the incident, not acting as the owner of purchasing or the integration process.
+
+Consider where this design differs from giving an agent a production account with every available support function. The first release doesn't need a resend tool. It doesn't need to change a supplier or release the order. We don't even need the model to be available to collect the basic evidence. If the model service is down, the application can still show the three structured observations to the engineer.
+
+I find that last point particularly valuable. It's easier to evaluate a new component when the existing process remains useful without it.
 
 ## Judge the answer the engineer can use
 
-A useful answer might be: “The receiving supplier record shows the new street, but this order still shows the old one. We haven't established whether an open order should update automatically. Purchasing should check this order before it goes out.” The answer is useful because it tells the next person what to verify. It doesn't announce that the interface failed or quietly choose an action for the buyer.
+What would a good investigation result sound like? Let's say we found the new address in the receiving supplier record and the old address in the purchase order. The assistant could report that difference, show the record references, and ask purchasing to establish whether the existing order is expected to change.
 
-Run the pilot alongside the normal support checklist. Include a current supplier record with an old order, an old supplier record, a record that is denied or stale, and a routine case where both records agree. In that last case, the assistant should stop escalating the address mismatch, though it still shouldn't declare the entire order safe to send. Measure time to a usable answer, including the engineer's review. If it takes five minutes to find out whether the agent read the right order, count those five minutes.
+That is a specific next step. It does not promise that the entire purchase order is valid, or that the interface caused the change. If the receiving supplier record was unavailable, the report should instead say that we could not establish its current state.
 
-If the read-only pilot adds value, the next rung can be a draft internal ticket. The support owner checks it, including its destination and evidence, before anyone sends it. A fixed rule that opens a low-risk internal task might be a later step, with a clear owner, duplicate protection and a way to stop it. A production resend is a different job. The pilot did not test what a resend would change, so it did not earn that permission. One practical stop rule is simple: if the assistant calls a missing record current, or recommends a write with no supporting evidence, suspend that capability and add the incident to your test set.
+How would I measure whether this assistant helps? I wouldn't begin with how quickly it writes a response. I'd watch what happens after the engineer receives it.
 
-**Remember: gather, propose, authorize.** Gather facts you can point to. Propose a next step someone can check. Authorize a change separately, if it is needed at all.
+Does the support engineer accept the evidence and take the next step, or do they need to repeat the investigation from the beginning? Do the references lead to the right order and supplier? Does the report make unknown observations visible? When no meaningful mismatch exists, does the tool avoid creating unnecessary work?
+
+Use the same kinds of cases for the existing support checklist and the new assistant. Include at least one where the records agree, one where they differ and one where a read is refused or stale. The short exercise with this lesson is designed to help reason about those cases. It uses practice records and demonstrates the diagnosis and handoff. It is not evidence about a live SAP installation.
+
+Let's imagine we do have a useful read-only assistant. The support team now wants the assistant to open tickets automatically.
+
+I would treat that as a separate design decision. A suggested ticket can be reviewed before it is submitted. An automatically created ticket enters somebody else's queue. We need to think about duplicate protection, which team should receive the case, whether the evidence is sufficient and what happens when the service creates a ticket but the reply is missing. We didn't test any of that while the assistant was only reading data.
+
+There is a further difference between creating a narrowly scoped ticket and resending a production message. Those operations have different consequences. Each one needs its own policy, test cases, owner and way to stop it.
+
+This gives us a useful model for introducing autonomy. Instead of starting with a powerful assistant and promising to supervise it, we can begin with evidence collection, then reviewed proposals, and eventually limited actions if the results justify them. Each new capability has a particular decision and a particular set of things that can go wrong.
+
+If the assistant begins presenting stale observations as current or recommending writes without the evidence they need, I'd suspend the affected capability and investigate. We want to learn from the failure before expanding the scope.
+
+Let me return to the buyer who needs to send her purchase order. A support assistant doesn't have to change any production records to help her. Giving the right people an accurate, useful explanation of the discrepancy may already be a valuable outcome.
+
+If you're planning your own pilot, take one support question and identify the minimum set of observations that would allow an engineer to answer it. Build and test those reads before deciding what you want the language model to do.
+
+If you can answer that support question without any write capabilities, you have a useful, concrete starting point for an enterprise pilot.
 
 ---
 

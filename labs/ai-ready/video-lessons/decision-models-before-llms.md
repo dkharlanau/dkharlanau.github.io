@@ -45,31 +45,75 @@ semantic_links:
 ---
 # Not Every Agent Decision Needs a Language Model
 
-**Principle: use a model only for the part of a decision you cannot reliably specify in code.** When a trusted system already gives you the answer, look it up. When the wording is unclear but the next step is to pick a team, suggest a category. Save a large language model, or LLM, for the part that needs to compare evidence or explain what to check next. These are three different jobs, even if they all happen on the same support ticket.
+If you ask me to design an AI assistant for a support team, I don't usually want to begin with the choice of model. I'd rather look at a few examples of the work. Some decisions will need interpretation. Others are straightforward enough that a small program can make them reliably.
+
+Today I'd like to discuss three choices: a deterministic rule, a classifier and a language model. They can all be useful in the same system, but they solve different kinds of problems. By the end of the episode, you should be able to recognize when one of those choices is enough, and when we should move to a different one.
 
 ## What is missing from this shipment?
 
-A warehouse operator opens a support ticket: “Order 418 is at the packing desk, but the dispatch screen will not let me complete it.” Start by asking what you want the system to do in the next minute. Is it choosing who should look at the ticket? Is it finding the cause? Or is it changing the order? If you do not separate those questions, a suggestion about the right team can end up looking like a decision to change stock.
+Let's take one request from a warehouse. An operator writes that order four eighteen is at the packing desk, but the dispatch screen won't let him complete the operation.
 
-Let's read the order's current record. The integration service says the dispatch update was rejected because the shipment reference is missing. The application confirms that the record belongs to order 418, that it is current, and that the reference field is empty. The support team already has a checklist for this case. A rule in the support service can send the ticket straight to that checklist. No model needs to translate “empty” into a second opinion. A model could make the wording friendlier later, but it adds nothing to the route.
+The support application receives that message and obtains the current data for the confirmed order. It finds that an integration service rejected a dispatch update because the shipment reference was missing. The rejection is current, it refers to the right order, and the reference field really is empty.
 
-Now rewind the same ticket. Suppose the authoritative record isn't available yet, and all we have is the operator's note and a confirmed order number. We still have a useful decision to make: which team should take a first look? A classifier reads text and suggests a label from a short list, such as shipping support, integration support or order entry. It cannot look up stock unless the application explicitly gives it that job, and it cannot infer a confirmed cause from a label. “Shipping support” means “start here,” not “shipping is at fault.”
+The team already has a checklist for handling that situation. What we need is a reliable way to present the checklist to the person who needs it.
 
-I would make it easy for the support specialist to return the ticket or pick another queue. If the note just says “it's broken again” and has no identifiable order, ask for the order number before routing it. That choice has a name: abstention. The system says it does not have enough to suggest a route. A one-question handoff is usually more useful than a confident guess.
+I would implement this as a small decision function. Give the function the confirmed order, the observed rejection and the field value. If the required conditions are met, the result points to the relevant instructions. If the current record can't be read, return an unknown state. A failed lookup is not evidence of an empty field. If the rejection refers to another order, refuse to use it.
+
+This choice is deterministic: given the same relevant inputs and rule, the function makes the same decision. We don't ask a language model to interpret the result every time somebody needs the checklist.
+
+One reason I like this approach is that it makes changes to the business process easier to inspect. Suppose the warehouse no longer needs that reference under certain conditions. The process owner can explain the new rule, and the developer can change the function and its tests. We can compare the old and new results on a set of example orders. There is a clear place in the application to make this change.
+
+Now let's start again with the same operator's note but remove the rejection record. We know which order he means, but we don't know why he cannot complete the dispatch. In that situation there is a different task we could help with. Which support team should look at the incident first?
+
+This is where a classifier can be useful. A classifier is a model that predicts a category from a defined set. In our support system, the categories might correspond to teams: shipping, order entry and integration. It can learn, or be configured, to recognize wording associated with each of those categories.
+
+The output is a proposed destination for the ticket. It isn't a diagnosis of which component caused the incident. Remember that distinction, because a classifier can produce a very confident label based on text even when that label tells us nothing about what actually happened in the system.
+
+A useful design can provide a person with a suggestion rather than immediately routing the ticket. Or, if there is sufficient evidence from reviewed cases, it may route the clearer examples automatically and leave the difficult ones for human triage.
+
+How would I choose when to trust its suggestion? Some classifiers provide a score. We can evaluate the score against a collection of notes that have been reviewed by people who understand the support process. A score of ninety percent does not automatically mean that nine out of ten such suggestions are correct. We need to check how well the scores match observed outcomes if we intend to interpret them as probabilities.
+
+If we set a high threshold, we might leave too many tickets for the human team. Set it too low and we risk sending more tickets to the wrong owners. The acceptable balance depends on the cost of a wrong route and the work the reviewers can manage.
+
+And sometimes the note itself is so vague that it doesn't support routing at all. If it simply says, "It's broken again," the first useful action might be to ask which order or screen the operator means. A classifier can abstain, which means declining to choose a label when there isn't enough evidence. The rest of the application must know how to handle that outcome.
 
 ## When a model starts to earn its place
 
-Advance the clock. The operator refreshes the same ticket. The integration service now says it delivered the update, but the warehouse still shows the old state. A rule can spot that the records disagree. It cannot always tell you why. “Delivered” might mean the next service accepted the message, rather than that the warehouse applied it. Before saying either system failed, I'd check which service owns the warehouse state and whether the two records describe the same update.
+Let's change the original support case a third time. This time, the operator has found an integration monitor that says the dispatch update was delivered, while the current warehouse screen shows an older state.
 
-Here's where I would consider an LLM. An agent is the application component that uses the model to propose the next step and invokes approved tools to carry it out. The support service sends it the confirmed order number, the two permitted records, and the question it needs to answer. The model can propose checking the receiving service's processing result and explain why that would help. The application checks that the proposed lookup is allowed, and an approved read-only tool asks the receiving service for the result. That tool returns a record, an empty result or a failure. If it times out, the agent should hand back what it knows so far. A timeout is not an empty record, and neither is permission to edit the order.
+A rule can detect the disagreement. What should we check next?
 
-Now try a slightly awkward question. Suppose the classifier gives a very high score to “integration,” but a fresh record shows that the source never created the dispatch update. What should take priority? The record can support a specific check, while the score tells us only how strongly the text resembled one of the labels. I would keep the record and its reason in the result, not let the text label quietly overwrite it. When two records that should agree do not agree, however, choosing the one with the nicer explanation does not resolve the conflict.
+One possibility is that the receiving service accepted the message but hasn't applied the update. Another is that the warehouse screen hasn't refreshed since the change was applied. There could be other explanations, depending on how the system is built.
+
+At this point, the investigation may need to interpret a question and decide which additional evidence would make a difference. A large language model can help with that kind of work.
+
+The agent application provides the confirmed order, the available observations and a description of the approved read tools. The model might propose looking up the receiving service's processing result for this specific update. The application checks whether that operation is allowed and invokes the tool.
+
+If the service returns a result, the agent can use it to explain what that evidence supports. If the lookup times out, we tell the engineer which observation is missing. If the service finds no matching record, we report that finding, taking the lookup's scope and meaning into account. Neither outcome authorizes the model to make a repair.
+
+Consider a different result. The classifier suggested integration support with high confidence, but a fresh source record shows that the dispatch update was never created in the first place. Which information should guide our investigation?
+
+I'd give priority to the relevant, verified observation. The score describes the classifier's interpretation of a note. The source record describes what the application actually observed. We should be investigating the creation of the event at the source instead of asking the receiver to look for a message that didn't exist. If there is conflicting evidence, we need to understand the disagreement rather than choose the most convincing explanation.
+
+There is a useful development pattern here. During the early versions of an agent, we may give the model room to explore a few appropriate ways of investigating a problem. Later, once we understand the recurring cases, we may find that the same next lookup is needed every time. At that point I would turn it into a workflow. We can learn from agent-assisted investigation and reduce unnecessary model decisions over time.
 
 ## Build a baseline, not a showcase
 
-I'd start with rules and a clear handoff, then replay the same tickets with one more option. If I add the classifier, I would check whether the right team starts sooner and how often the first team sends a ticket back. I'd keep the difficult and urgent cases in the comparison, including a case the system should leave with a person. If I add model-assisted investigation, the question is different: did it propose a permitted, useful next check and point to the evidence for it? Getting the team right does not prove it got the cause right.
+How would you compare the three approaches fairly? I would collect a small set of support cases that includes clear, ambiguous and genuinely incomplete requests. Use the same cases whenever possible, but measure each system against the task it is actually meant to perform.
 
-The design is good enough when it moves a ticket one reliable step forward. Sometimes that is a checklist. Sometimes it is a likely owner or a useful question instead of a guess. The memory cue I'd use is **check the fact, sort the request, investigate the gap.** In all three cases, approval for a change belongs to the business workflow.
+For the decision function, check whether it provides the correct checklist when the authoritative facts support it and whether it stops when those facts are missing.
+
+For the classifier, look at whether the right team receives the ticket and how often it must be moved again. Check that uncertain cases have an appropriate route.
+
+For the agent investigation, ask whether the proposed lookup was relevant to the question and whether the result helped the engineer make the next decision. Inspect the actual tool calls and evidence, rather than trusting the explanation alone.
+
+We have to keep those measures separate. A well-routed incident is not a completed investigation. A well-supported diagnosis is not a completed repair. If the business wants to add an automated repair later, that is another capability to evaluate and authorize.
+
+The exercise on my website lets you examine these design choices with small support cases. It doesn't establish the quality of a real classifier or model for your own tickets. That's something you would test using representative evidence from the intended environment, with appropriate privacy and access controls.
+
+Here's a short way to remember the choices when you are designing your next assistant. If you have the fact and know the rule, calculate the answer. If you need a likely category, classify. If you need to understand the question and investigate what matters next, consider a language model with bounded tools. In every case, distinguish the model's suggestion from the evidence.
+
+Next time we'll look at a related source of evidence that receives less attention than models themselves: the documentation we give the people and agents doing this work.
 
 ---
 

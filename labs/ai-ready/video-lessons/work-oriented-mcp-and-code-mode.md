@@ -45,33 +45,79 @@ semantic_links:
 ---
 # Stop Exposing Every API Method as an Agent Tool
 
-**Give the agent a tool that answers a business question, not a tour of your APIs.** When the same checks are needed every time, put those checks in one tool. Save flexible investigation for the cases where the next step genuinely depends on what you find.
+Imagine an agent that has access to forty different customer, order and delivery service methods. It can search records, look at integration messages and read the result from another system.
+
+When somebody asks a common support question, the model has to decide which methods to use, in what order, and how to interpret their responses.
+
+Would it make the agent more capable if we added twenty more methods? Before extending the tool catalog, I would look at the actual tasks people want to perform. Some are well understood and deserve a reusable business tool. Others are more exploratory and need a different kind of flexibility.
 
 ## The address that reached the monitor, not the warehouse
 
-A customer corrects their delivery address from number forty-two to number twenty-four. Their online account shows the new number. The integration monitor shows that it accepted the update. But the warehouse record still shows forty-two. Support asks a reasonable question: did the change reach the warehouse?
+A customer changes the number in their shipping address from forty-two to twenty-four. Their online account shows the new value. The integration monitor says the correction was accepted. But the warehouse still uses forty-two.
 
-If I give the model a list of raw customer and delivery endpoints, it may find the accepted message and finish there. That is an understandable move if the tools don't explain what acceptance means. What we actually need is evidence about three things: what the source currently says, what the message monitor knows and what the warehouse can confirm. A message can be accepted without its contents being applied to the record someone will use.
+The support analyst asks whether this particular correction reached the warehouse.
 
-I'd build a read-only address check. It takes a customer or delivery reference and looks up those three observations. The service verifies that all three refer to the same delivery, not just to someone with the same name. It returns what each source says and when it was read. If the message was accepted and the warehouse still shows forty-two, the answer should say so plainly. If the warehouse lookup timed out, the result is different: we couldn't verify the destination. An empty field is not a sensible way to represent both cases.
+Let's give the model our collection of raw endpoints. It finds an accepted message in the integration monitor and explains that the address update succeeded.
+
+We know that the monitor accepted a message. We don't yet have evidence that the warehouse applied the address, or that the message we found refers to the particular correction. The person preparing a parcel still sees the old number.
+
+A useful operation for this question would read the original correction, the corresponding message observation and the receiving delivery record. It would establish whether those observations relate to the same business object and relevant change. It would show the disagreement or explain which observation couldn't be obtained.
+
+If another support analyst asks the same question tomorrow, I don't want them to depend on the model discovering the same sequence of three reads again. We can design an operation that directly supports the investigation.
 
 ## Follow one request through the system
 
-Picture a support analyst typing, “Did the address correction for delivery D204 reach the warehouse?” The language model understands the question and proposes a call to the address check with that delivery reference. It doesn't contact the warehouse itself. A regular support screen could call the same check from a button, with no model at all.
+Let's sketch the contract for that operation before we discuss any protocol.
 
-The application knows who is signed in. If it uses the Model Context Protocol, or MCP, it is the host. Its MCP client carries the tool call to the MCP server, where a small adapter invokes the address-check service. The service checks whether the caller can see this delivery before reading any records. It then reads the order, the message monitor and the warehouse, in that order. None of those three reads is a decision for the language model. The warehouse owns the record that staff will use to print the label.
+We need an identified delivery and correction. We need to check whether the caller can see the relevant data. The service should read the source, integration and destination records and return the observations that matter to the question, with references and times.
 
-There is a detail worth slowing down for. A match on the street number alone tells us that the warehouse currently shows the same number. It doesn't tell us that this particular correction got there. The customer might have made another change since then. When both systems keep a change reference, check it alongside the delivery reference and the address. If the warehouse cannot tell you which change it applied, say what you know without claiming more. “The number matches; I can't confirm which update applied it” is a useful answer.
+Those observations might reveal three different situations. We could find an original change and the receiving record showing the new value. Or the receiving record might still contain the old value. Or the destination lookup might fail, leaving the result unknown. A meaningful result should preserve that difference instead of returning a generic status saying success whenever the service responds.
 
-The result goes back through the server and client to the application. The application displays the status the check returned. The model can help explain it, but it should not turn “we couldn't verify it” into “it probably worked.” I would keep the result and the evidence visible even if the explanation fails. The same rule applies to permissions: finding a tool in the catalog isn't permission to read a delivery. The signed-in user's access is enforced by the service, not by a name the model puts in the request.
+There is also a detail worth discussing with a developer. If the receiving record currently has address twenty-four, does that establish which change put it there?
 
-So build the check as a normal function first. If one application owns the whole workflow, a direct call may be all you need. Add MCP when you want different compatible clients to discover and reuse the same check without each team inventing its own tool interface. The protocol carries the request and the result; it doesn't decide what counts as delivery evidence.
+Maybe another authorized update set the same number. Matching values are evidence about the observed state, but not necessarily about the origin of that state. If the warehouse provides an applied change reference, check it against the requested correction. If it doesn't, we can report a current matching address and explain that the origin of that match has not been confirmed.
+
+Now put the operation inside an agent application. The support analyst confirms the delivery and asks for an investigation. The large language model can help interpret that question and propose the appropriate tool. The application validates the request. The service performs the reads and the comparison. The actual observed result comes back to the application, where it can be shown to the analyst and provided to the model for an explanation.
+
+The same function could also be called by a button on a support dashboard, without any language model at all.
+
+Suppose several compatible applications need the same operation. This is one place where the Model Context Protocol, or MCP, can be useful. It gives applications a way to connect to servers and discover and invoke tools through a defined protocol.
+
+In this design, the support application is the host. Its MCP client communicates with a server that exposes the address-check tool. The server has an adapter that calls the service which performs the actual investigation. The service is where we implement the business comparison and enforce the relevant record access.
+
+A tool description helps a caller understand what the tool does, what information to provide and what kind of result to expect. It is not an access credential. Two employees might discover the same address-check tool, but one could be authorized to inspect a warehouse record while the other isn't.
+
+The software establishing the user's identity and the service handling the request must make that difference meaningful. Don't accept an identity or an unrestricted scope simply because a language model includes it in the tool request.
+
+Also, our address-check tool doesn't need to expose an update operation. If the destination differs, the result can explain the disagreement and direct the case to its appropriate owner. Changing the warehouse record is a separate decision.
+
+Where should I begin implementation? I would write the business function first, with small read adapters that have the same expected output shape. Test a matching delivery and change reference, a mismatched reference, a successful integration event with an old destination value, and a failed destination lookup. Inspect the evidence and resulting status for each case.
+
+If we later add the MCP adapter, the same tests should still apply. The protocol provides a way to call the function, but it doesn't change the meaning of the result or the responsibility of the service.
 
 ## Know when a fixed tool is too narrow
 
-Now suppose support has two approved exports and no single delivery to look up. One file uses a delivery reference, and the other stores a shipment reference that several deliveries can share. Which rows belong together isn't clear yet. A fixed “check this delivery” tool won't answer that question. I would first inspect a few rows and agree on the match rule. If the rule settles down, use a saved query or script. If it keeps changing as you inspect the files, code mode is an option: the agent proposes small programs to run in an isolated environment with only the approved files. The resulting comparison still needs examples someone can check.
+There is another class of work where an operation as specific as this one won't solve everything.
 
-The choice isn't between a clever agent and an old-fashioned API. Ask what you already know about the next step. If you can name the same reads and checks every time, put them in code and expose the result. If you can't, give the investigation room to change without giving it more access than the job needs. For the address case, the phrase I'd take away is **find the change, then check the place where it matters.**
+Suppose the analyst receives two approved exports. One uses delivery numbers. The other uses carrier shipment numbers. We know that one shipment can contain several deliveries, but we haven't yet established exactly how to relate the records.
+
+We need to explore the structure before we can design a reliable comparison. The analyst could start with a small query joining the records, inspect how many matches each delivery gets and check ambiguous cases.
+
+A model might help propose those calculations. For example, if the first query returns two matches for a single delivery, the next useful step could be to examine which keys are identical and where the two rows differ. There is a possibility that the join is wrong rather than the source data being duplicated.
+
+This is where an agent with bounded access to code execution can help. In a code-mode design, the model proposes a small statement or program, and a runner executes it in an appropriately restricted environment. The analyst can inspect the intermediate evidence before choosing the next step.
+
+We can give the runner read access to isolated copies of the two approved files and a dedicated output folder. It doesn't need access to unrelated documents, production credentials or unrestricted network operations just because it can execute code.
+
+Keep the useful queries and tests produced during that investigation. Once the matching rule is understood and the steps become repetitive, consider saving the validated query as a reusable tool. The exploratory capability has helped us discover a predictable operation, which we can now implement with a narrower interface.
+
+I would make the choice between these two approaches based on the job, not the number of API methods that happen to exist. Our address investigation has known required reads. A task-oriented service can give callers the evidence in a consistent form. The export comparison has an unresolved relationship that affects the next query, so a bounded exploratory process may be appropriate until the rule is understood.
+
+The practice exercise for this episode focuses on the distinction. It doesn't establish that a real MCP deployment or execution environment enforces its permissions; those controls need to be verified in the actual implementation.
+
+Before expanding an agent's tool catalog, select one question that regularly comes from the business. Can you express the operation it needs with a precise, reusable contract? What information should the caller receive so that a person can inspect the result? You may find that a single well-designed tool makes the application easier to use and easier to test than a large catalog of raw methods.
+
+Next we'll look at how to preserve the purpose of a product when an agent helps us change its implementation.
 
 ---
 

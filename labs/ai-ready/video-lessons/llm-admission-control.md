@@ -45,33 +45,73 @@ semantic_links:
 ---
 # Your Self-Hosted LLM Must Learn to Say No
 
-**Principle: only start work if the answer can still arrive in time to use it.** By the end of this lesson, you should be able to put a small decision in front of a language model: start now, keep the job in a queue, or tell the caller early enough to try another way. The model does not make that decision. The application does.
+A language model gives you a good answer, but it arrives two minutes after you needed it. Is that a successful request?
+
+If you are operating a model service for other applications, the answer changes how you should design that service. We might be tempted to accept every request and put the extra work in a queue. But when people depend on a result before a particular deadline, there are times when refusing work early is more useful than accepting it.
+
+The mechanism that makes this choice is called admission control. We can understand it using a small scheduling problem without running a language model.
 
 ## Four requests at the loading dock
 
-A truck leaves in three minutes. A dispatcher has already opened the shipment record and needs a short explanation of what is missing from the customs form. A language model, or LLM, can turn the available evidence into a checklist someone can read quickly. It cannot clear the truck for departure. That decision still belongs to the dispatch workflow and the people who run it.
+Imagine a warehouse with a truck due to leave in three minutes. The dispatcher has a checklist of customs information, and she wants an AI assistant to turn the missing fields into a short, understandable explanation.
 
-Now add three more requests. The next shift needs a training pack by minute nine. The stock team needs a short report by minute four. Another export needs a four-minute comparison, but the answer is due at minute three. All four arrive together, and for this exercise the model service can handle one request at a time. The training pack happens to arrive first in the list. It would take five minutes.
+The explanation will not authorize the truck to leave. It can help the dispatcher understand which evidence still needs checking. But it only helps if she gets it while she can do something about the problem.
 
-Before we pick a policy, ask what happens if we run the list in that order. The training pack is fine. The dispatcher is already two minutes past the departure window when the customs check even starts. No component needs to crash for this to happen. Every job can return an answer and only one answer can arrive in time to matter. The model's speed on its own cannot tell us whether the dispatcher was served.
+For simplicity, our model service can handle one request at a time. Let's pretend that we know how long each request takes. The explanation for the dispatcher needs two minutes.
+
+Now picture three other requests on the same service. One is a training pack for the next shift. It needs five minutes, but it isn't due for another nine. The second is a stock report that takes two minutes and must be ready in four. The third is a comparison of exports. It needs four minutes and is due in three.
+
+The training request happened to arrive first. If we simply process the queue in arrival order, the training pack finishes in five minutes. By then, the customs deadline and the stock report deadline have already passed. Even a perfect response from the model cannot give those people their time back. In this example, only one of the four requests finishes before its deadline.
+
+Imagine we put these four requests on a desk, on four little cards. If you were the person allocating the service, where would you put the training pack? We don't have to change the model at all to make a different choice.
 
 ## Put the decision before the model
 
-Follow the customs request through the system. The dispatcher opens the shipment and clicks a button. The dispatch application reads the departure deadline and checks the user's access to the shipment. An agent, if the workflow needs one, is application code that can ask the model for a checklist and call approved tools for missing facts. For this first version, use a fixed workflow: fetch the permitted record, run known checks in code, then ask the model to explain any gaps that need interpretation. If code can already list the missing fields, skip the model.
+Before we rearrange the cards, let's look at what such a decision means inside an application.
 
-Before the workflow sends the prompt, it asks the serving gateway for a slot. The gateway is the part of the application that can see how much work is running and waiting. It gets the task type, the time left, a service-time estimate, and the caller's capacity allowance. Those values come from the application and measured operating data, not from a sentence in the prompt. The gateway makes an admission decision: whether the request should enter this shared service at all. The identity check from Lesson 3 answers a different question. You can be allowed to read a shipment and still be told there is no time to run your model request.
+A large language model runs on a server that processes the inputs and generates output. That process is called inference. A self-hosted model server has a finite amount of computing capacity, so it cannot always run every job at once. The time required varies with the workload, model configuration, input, output and available resources.
 
-If the gate says yes, the worker takes the job and calls the model server. A worker is simply a process that runs one assigned job in this exercise. The server performs inference, meaning it runs the model to produce an output from the request. The worker returns the result to the dispatch application, which shows the checklist alongside the record. For monitoring, the gateway records the request identifier, the reason for the decision and the timestamps; it doesn't need to store the prompt.
+We can put a gateway in front of the serving system. The gateway is able to see which jobs are running, how many are waiting, and what the limits of the service are. A worker takes an admitted job and calls the model server.
+
+The question of whether to put a new job into the system belongs at this gateway. The decision is called admission control. It asks whether we can start the request, allow it to wait, or refuse it because we cannot reasonably serve it under the agreed conditions.
+
+This is different from [access control](/labs/ai-ready/video-lessons/agent-identity-delegation/), which we discussed earlier in the series. The dispatcher may be entirely authorized to see the shipment. The fact that the service is too busy to explain it by the deadline does not change her identity or her permission.
+
+We need two important pieces of information before making a useful admission decision. One is the time the task is expected to require. The other is the time by which it needs to be completed.
+
+In a real system, I would estimate the first from measurements of similar jobs. We might group requests by the model, task type and size of the expected response, then choose a conservative estimate when the request is unusual. It is an estimate, not a guaranteed prediction.
+
+The second comes from the business process. Read the departure time for the selected shipment, for example, and work out how much time remains for the response and subsequent human action. If a request doesn't have a usable deadline, choose an agreed policy for that class of work. Don't infer an exact deadline from the word urgent in a user's prompt.
+
+The gateway also has to account for the jobs it has already accepted. Think about the desk with the four cards. It's possible that each job could finish on time by itself, while several of them could never all finish on time together. A capacity check that only looks at the new request misses those previous commitments.
+
+I'd start with two limits: how many jobs can run concurrently, and how many we are willing to keep waiting. Then I would observe the service and adjust them carefully. An enormous queue can make the application look welcoming at the entrance while creating an enormous wait inside.
 
 ## Decide what can wait
 
-The customs request takes two minutes in the replay and is due at minute three. Give it the first slot. The stock report also takes two minutes, so it can wait and finish at minute four. The training pack can follow and finish at minute nine. Remember the other export? At four minutes of work for a three-minute window, it cannot make its deadline even on an idle worker. Decline it now and point its owner to the approved manual route. A backlog is not a solution to that request.
+Let's move those four cards around.
 
-This plan gets three useful results out of four, compared with one out of four in arrival order. But look at how close the stock report comes. If the customs request takes one minute longer, it still makes its deadline, while the stock report no longer fits. Make that prediction before you run the exercise. In practice, reserve time for responses to travel back and for a person to review them. If the estimates are unreliable, don't promise a time to a queued caller that the service has no way to defend.
+Start with the dispatcher's explanation. Assuming our two-minute estimate is correct, it finishes in time. Next, start the stock report. Two more minutes pass, and it finishes at minute four.
 
-There's a second catch. What if a fresh customs request arrives every time a slot opens? Moving rush work to the front may be exactly right for this truck and still wrong for the next shift. Try keeping a share of capacity for routine work or explicitly setting hours for the batch. Look at the share of tasks that finish in time for each group. Otherwise you can improve the average and leave one team waiting all day.
+We can now start the training pack. It takes five minutes, so it finishes at minute nine, just in time.
 
-The decision I'd carry into a design review is simple: **Can it fit now? Can it fit later? If neither, what can the caller do instead?** Start with a fixed concurrency limit and a small queue. Make it more elaborate only when real measurements show which requests the simple version is failing, and why.
+What about the export comparison? It takes four minutes and its deadline is three minutes away. There isn't a place we can put it in that plan where it meets the deadline. I would tell its owner immediately that the service cannot deliver it in time and offer the agreed manual alternative.
+
+So we have three timely results instead of one, without adding a server or changing the language model.
+
+Of course, real requests rarely behave like the cards on our desk. Suppose the customs explanation unexpectedly takes three minutes instead of two. The stock report would now finish in minute five, and it would be late. In production, deadlines should allow time for uncertain processing, delivering the result and somebody actually using it. Depending on those margins, it might be more honest to refuse one of the requests earlier. We cannot claim that this schedule will always produce three useful answers.
+
+There is a second trap. Suppose our service always gives the highest priority to a new urgent request. The training pack might never start if urgent requests keep arriving. For some types of routine work, we could arrange a scheduled batch window or reserve a share of capacity. I'd look at how each class of work gets served, not just the overall average.
+
+When a request doesn't produce a useful result, I'd like to understand which part of the design was responsible. Was the job refused at the entrance? Did it wait too long? Did it run but take longer than its estimate? The answers lead to different engineering improvements. A faster model may reduce running time, but it won't necessarily correct a poor admission policy.
+
+That's why I'd keep a small operational record: the request reference, admission decision, wait, running time and whether it finished before the required deadline. We don't need to record the entire private prompt to understand those timings.
+
+You can compare arrival order and a deadline-based policy in the exercise on the site. It runs with the known times from our example, so we can understand what the policy does separately from the inference service. In your own system, collect real timings and replay realistic arrivals and deadlines. Check the estimates and fallback choices against what users can actually use. The exercise cannot tell you how fast your chosen model is.
+
+Let me end with the truck. Think about the value of telling the dispatcher, before the three minutes are gone, that the AI service cannot give her an explanation in time and that she should use the approved manual checklist. That is a useful response from the application, even though no inference takes place.
+
+A refusal with a timely alternative can be more valuable than a perfect explanation delivered after the truck leaves.
 
 ---
 
