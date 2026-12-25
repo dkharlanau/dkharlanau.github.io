@@ -328,6 +328,15 @@
           "words": 2292,
           "minutes_low": 15,
           "minutes_high": 20
+        },
+        {
+          "title": "Split by Case, Not by Row",
+          "url": "/labs/ai-ready/engineering/split-by-case-not-by-row/",
+          "source": "labs/ai-ready/engineering/split-by-case-not-by-row.md",
+          "stop_before": "After listening",
+          "words": 2138,
+          "minutes_low": 14,
+          "minutes_high": 18
         }
       ]
     },
