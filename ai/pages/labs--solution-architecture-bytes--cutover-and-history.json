@@ -14,14 +14,14 @@
     "status": "reviewed",
     "verified": true,
     "last_reviewed": "2026-12-16",
-    "last_modified_at": "2026-12-16",
+    "last_modified_at": "2026-12-25",
     "evidence_review_mode": "Agent editorial review of linked product scope and illustrative decisions. No customer deployment, delivery metrics or tenant tests are claimed.",
     "publication_wave": null,
     "date_published": null,
-    "content_updated_at": "2026-12-16",
+    "content_updated_at": "2026-12-25",
     "last_reviewed_at": "2026-12-16",
     "schema_updated_at": null,
-    "significant_lastmod": "2026-12-16"
+    "significant_lastmod": "2026-12-25"
   },
   "search": {
     "intent": "SAP S/4HANA cutover and access to legacy orders architecture, pilot size and delivery risks",
@@ -77,6 +77,18 @@
     {
       "title": "UK procurement notice, migration and data cleansing",
       "url": "https://www.find-tender.service.gov.uk/Notice/005545-2022/PDF#page=5"
+    },
+    {
+      "title": "SD - Sales order (only open SO) — S/4HANA direct transfer",
+      "url": "https://help.sap.com/docs/SAP_S4HANA_ON-PREMISE/29193bf0ebdd4583930b2176cb993268/c421b056ee0640018db02f75741c4da5.html"
+    },
+    {
+      "title": "Using ILM Retention Warehouse for System Decommissioning",
+      "url": "https://help.sap.com/docs/SAP_S4HANA_ON-PREMISE/8dc87761757b490eb33ef3f608c2f4de/295cb0bdba784096bef0f3fe53924f9f.html"
+    },
+    {
+      "title": "Enabling and Executing Access to Legacy Data in the RW System",
+      "url": "https://help.sap.com/docs/SAP_S4HANA_ON-PREMISE/8dc87761757b490eb33ef3f608c2f4de/7db7cb266b20403c9c798737ab3e3b22.html"
     }
   ],
   "factual_review": {

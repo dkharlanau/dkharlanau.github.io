@@ -14,14 +14,14 @@
     "status": "reviewed",
     "verified": true,
     "last_reviewed": "2026-12-16",
-    "last_modified_at": "2026-12-16",
+    "last_modified_at": "2026-12-25",
     "evidence_review_mode": "Agent editorial review of linked product scope and illustrative decisions. No customer deployment, delivery metrics or tenant tests are claimed.",
     "publication_wave": null,
     "date_published": null,
-    "content_updated_at": "2026-12-16",
+    "content_updated_at": "2026-12-25",
     "last_reviewed_at": "2026-12-16",
     "schema_updated_at": null,
-    "significant_lastmod": "2026-12-16"
+    "significant_lastmod": "2026-12-25"
   },
   "search": {
     "intent": "Business partner onboarding with SAP MDG and S/4HANA architecture, pilot size and delivery risks",
@@ -77,6 +77,22 @@
     {
       "title": "National Wealth Fund, due diligence RFI",
       "url": "https://www.find-tender.service.gov.uk/Notice/021149-2026/PDF#page=2"
+    },
+    {
+      "title": "Duplicate Check — SAP S/4HANA",
+      "url": "https://help.sap.com/docs/SAP_S4HANA_ON-PREMISE/6d52de87aa0d4fb6a90924720a5b0549/4d523f354bf74b049cfd5f59aa56aac4.html"
+    },
+    {
+      "title": "Creating Supplier Master Data — Company Code Data",
+      "url": "https://help.sap.com/docs/s4hana-best-practices/create-supplier-master-bne-63f3073d55790e5a9d678e741df6bcda/creating-supplier-master-data-company-code-data"
+    },
+    {
+      "title": "Creating Supplier Master Data — Purchasing Organization Data",
+      "url": "https://help.sap.com/docs/s4hana-best-practices/create-supplier-master-bne-63f3073d55790e5a9d678e741df6bcda/creating-supplier-master-data-purchasing-organization-data"
+    },
+    {
+      "title": "Key Mapping SOAP Services",
+      "url": "https://help.sap.com/docs/PRODUCT_ID/d761beaeedd949c18213f449f4617250/3e3474defe12486a990eeeec8e2dab3f.html"
     }
   ],
   "factual_review": {
