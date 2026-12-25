@@ -32641,9 +32641,14 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 11361,
-        "heading_count": 13,
+        "body_characters": 31481,
+        "heading_count": 16,
         "headings": [
+          "What a schema can actually do",
+          "Design a response for the case where the model cannot decide",
+          "Know whether the response has arrived",
+          "Parse once, and be deliberate about what follows",
+          "What would I test?",
           "After listening: build the contract",
           "Start from the consumer",
           "Schema-valid is not business-valid",
@@ -32654,9 +32659,7 @@
           "Runnable example",
           "Test cases",
           "A date can look right and still be a guess",
-          "After listening: validate a delivery date",
-          "Decision card",
-          "Update log"
+          "After listening: validate a delivery date"
         ],
         "internal_link_count": 8,
         "decision": "ready",
