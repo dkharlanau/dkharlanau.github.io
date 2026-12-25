@@ -12,7 +12,7 @@ review_method: "Editorial review and local replay of published practice fixtures
 evidence_review_mode: selective_or_heuristic
 primary_topic: ai-architecture
 search_intent: "AI engineering evidence contract data freshness and business decisions"
-last_modified_at: 2026-12-22
+last_modified_at: 2026-12-25
 hide_global_cta: true
 career_impact: mapped
 career_skills: [ai-data-governance, ai-retrieval, ai-evaluation]
@@ -47,15 +47,79 @@ semantic_links:
 
 # When the Record Is Not Enough
 
-**Before an assistant uses a record to make a recommendation, decide what that record is allowed to prove.** Finding the right number is not enough. You need to know what it counts, which order it belongs to, and whether it is still current.
+**Before an assistant uses a record to make a recommendation, decide what that record is allowed to prove.** This is the starting point for an evidence contract. It connects a business question to the data needed to answer it, and it gives the application a clear rule for moments when the right information is unavailable.
 
-Picture two boxes on a table at a parcel shop. One has your name on it. The other is going across town. If you ask whether your parcel is ready, “there are two boxes on the table” is a true answer to a different question. The same mistake is easy to make in a warehouse system. Ten filters on the shelf are not ten filters reserved for your order.
+Imagine a warehouse that prepares replacement filters for service engineers. A customer is waiting for a repair, and an engineer asks an assistant whether order P42 is ready for packing. The order needs ten filters. The assistant looks at a stock report and sees that twelve filters are in the warehouse. It answers yes. At first sight, there seems to be no problem. Twelve is greater than ten. But there is another order for those same filters, and the warehouse has already assigned most of them to that order.
 
-Now suppose the assistant finds a reservation for your order. It says ten, and you need ten. The last check was sixteen minutes ago. In this exercise the workshop team has agreed to use a reservation no more than fifteen minutes old. The assistant can tell you what it found, but it cannot say the order is ready under that rule. That limit is a choice for the exercise. In a real workflow I'd ask how quickly stock can be reassigned, who owns the reservation data, and whether a printed label might lead someone to act on an old result.
+What went wrong? The model may have read the report accurately. The search function may have found the right product. The arithmetic may have been correct. But the data described a different fact from the fact necessary to make the decision. A stock count gives us information about the quantity of a product in a location. It does not necessarily tell us which customer order can use that quantity.
 
-There's another difference worth making. If a fresh reservation shows zero, we know why the order has to wait. If the lookup times out, we do not know how many filters are reserved. Both cases stop a ready answer, but one calls for more stock and the other calls for a reliable read.
+This is a problem I would try to solve before experimenting with a new model. We need to define the business meaning of each piece of evidence and decide which combination of evidence can establish the result.
 
-The three words I'd keep are **source, scope, time**. Who owns the record? What exact order and quantity does it cover? When was it current? A model can help turn a messy request into a clear question. This check should still run in ordinary code. To see why, try giving the code the right quantity from the wrong order.
+## Start with what we are allowed to conclude
+
+The phrase “ready for packing” sounds simple, but it can hide several different decisions. Do we mean that enough material is available? Do we mean a warehouse employee has been given permission to start work? Or has the parcel already been physically prepared and labelled?
+
+For our exercise, let's make the meaning deliberately narrow. We want a recommendation that the material allocation for one order line is sufficient for the requested quantity. We are not checking all possible warehouse blocks, authorizing a movement or promising a collection time. A real packing process can involve additional requirements, including quality checks, picking tasks and physical confirmation. We should not suggest that a single inventory check covers all of them.
+
+Imagine we look at the order service. It tells us that order P42, line seven, requires ten pieces of filter F14 at plant A. The allocation service tells us how many pieces are assigned to the same order line at the same plant. These services have different business responsibilities. One establishes the requirement and the other reports the relevant allocation. In this particular design, the recommendation needs both.
+
+In SAP, these distinctions matter as well. A material reservation is not automatically proof that the physical quantity needed for packing is available. SAP describes availability checks for reservations, and the configuration can affect the result and the response when there is insufficient material. I would find out what the actual system provides, rather than assume that a field called reserved quantity means our requirement has been satisfied. The allocation service in our example is assumed to return a verified, effective allocation for the specific requirement. That assumption must be checked before connecting the exercise to a real ERP system.
+
+Now suppose someone sends us a document from the supplier. It says twelve filters were shipped. That is useful information, but it establishes what the supplier reports shipping. It does not establish what the warehouse received, and even proof of receipt would not establish that all twelve filters have been allocated to P42. A single number can describe several stages of a business process. We cannot move it from one stage to another just because the value seems plausible.
+
+## What belongs in the evidence contract?
+
+A normal interface contract defines what a service expects and returns. It can say that a quantity must be a number and that an order reference must be present. An evidence contract asks a more specific question: what does this information allow us to conclude, under what conditions?
+
+I would specify the authority, the business scope, the meaning of the quantity and the time at which it was valid. For our example, that means an approved allocation record for one order, line, product and plant, referring to the relevant revision of the requirement. It must describe an effective allocation, in a known unit of measure, rather than expected stock or a request to reserve material. The application also needs to know when the allocation was observed.
+
+Why include the line number? Perhaps the order contains two lines for the same filter. The first line has ten pieces and the second line has two. If we find an allocation for the second line and combine it with information about the first one, our conclusion could be wrong even though the order number and product are correct. The same problem occurs when one record describes plant A and another describes plant B. Data can pass every format check and still refer to a different business object.
+
+Units of measure deserve similar attention. Ten boxes and ten pieces are not equal quantities. If the material master provides an approved conversion for this product and packaging arrangement, we can normalize the number before comparing it. If we don't have a conversion that we trust, we should not let a model assume that one box means ten pieces because it remembers that relationship from a different product. In the simple practice case, we require both values to be in pieces. The more general implementation could add controlled conversions.
+
+Another useful field is the version of the requirement. Suppose the order initially needed ten filters and was later changed to fourteen. A current-looking screen showing ten allocated units may relate to the old version. The recommendation cannot silently carry over. We need evidence that the current allocation is relevant to the current requirement. In a real system, that relationship might be established by a consistent read, a matching business version or another supported mechanism. It is not necessary to invent a version field in every system, but it is necessary to prove that the records fit together.
+
+## A current date does not always mean current evidence
+
+Consider two times. At ten in the morning, the allocation service confirms that ten filters are assigned to P42. At ten past ten, the assistant reads a reporting cache that contains that observation. If the reply is generated at ten fifteen, how old is the evidence? It is fifteen minutes old, not zero minutes old. The time the assistant received the result and the time the underlying data was observed are different.
+
+For this workshop we agree on a maximum age of fifteen minutes. The choice is illustrative; it is not an industry standard. In a real warehouse I would ask how frequently allocations can change, what the consequence of acting on stale information is, and whether the authoritative service can provide an up-to-date result at a reasonable cost. Some observations may remain useful for a day. Others may lose their value in seconds. The limit should reflect the specific decision, not the desire to make a dashboard look green.
+
+A dashboard may update every minute without receiving a new business observation. If the allocation service stopped responding an hour ago, the dashboard could still show the old quantity with a new display time. We want to preserve the original observation time through the data pipeline. If the time cannot be established, the application cannot check freshness. It should request a new read or say that it cannot establish the current allocation.
+
+There is a second problem. Even if an allocation was valid when read, it may change before a warehouse employee acts. A recommendation establishes what we know at a particular time. It does not create a lock on the inventory. If the application later sends a command to start work, it needs the appropriate authorization and the current checks required by that action. If the underlying system supports reservation or transactional enforcement, use the relevant mechanism rather than relying on a previous chat response.
+
+## A shortage is not the same as an unanswered question
+
+Now compare two outcomes. The allocation service gives us an authoritative, current value of zero pieces for line seven. The order requires ten. We can explain that the line has an allocation shortfall. Perhaps the planner must allocate material or arrange a different supply source.
+
+In another case, the service does not return a record because the current user is not allowed to read it. Or the request times out. We cannot conclude that no filters have been allocated. We cannot conclude that the quantity is sufficient either. One case describes a known shortage; the other describes an unanswered question. The warehouse action is different, so the distinction belongs in the actual application response, not only in a developer's log.
+
+The empty result needs a precise interpretation. If the service contract says an empty result is a complete, authorized observation that no allocation exists, we can use that meaning. If it might also mean the source was unavailable or the page of results was incomplete, an empty list is not enough. In this example we use an explicitly reported zero as proof of a shortfall, and treat other missing information as unresolved.
+
+What if two current records claim different quantities for the same line? The application should follow the agreed authority and reconciliation rules. It should not take whichever record arrived most recently or whichever has the larger number without establishing what those records mean. Perhaps one record replaces the other, or perhaps the two values are truly inconsistent. In our simplified contract, where the service is supposed to provide a single effective observation, two different current values are a conflict requiring review. We don't add them together.
+
+## Build the smallest useful system
+
+Let's look at how this might be implemented. A dispatcher asks a question in natural language. A large language model, or LLM, can identify that they want to know whether an order line has sufficient allocation. It can help the dispatcher clarify the order reference. The application uses controlled read tools to retrieve the relevant order and allocation records. The tool connector identifies the real source and whether the read succeeded. The application then validates business scope, units, time, revision and authority through ordinary code.
+
+This is a useful separation of responsibilities. The model deals with language and helps navigate a workflow. The tool retrieves information through the user's permitted access. The validator applies the business contract. The result includes not only the recommendation but also the reason, the source reference and the time of the observation. The model can use the validated result to explain the situation. It should not be able to turn a missing allocation into a positive recommendation by choosing more persuasive wording.
+
+If all the interactions are already structured and the business question is fixed, a conventional application may be enough. An agent is more useful when a person's question can refer to several possible records or when the application has to clarify what the person means. Adding an LLM to compare two known quantities is not where I would expect the biggest benefit. The engineering challenge is to supply the right observations and preserve their meaning.
+
+We can also make a conscious choice about extra information. Suppose the order has an explicit stop condition that already prevents work. Reading another nonmandatory report about the number of filters may not change the recommendation. But if the only unresolved part is the allocation, a targeted read can answer that question. The idea is to understand which additional fact could change the decision. Do not use this as a reason to skip mandatory checks. A cheaper answer that omits an essential control is simply a weaker answer.
+
+For more complicated evidence flows, we can use a database to retain specific record identities and their relationships. Provenance means information about where a record came from and how it was produced or derived. W3C PROV gives us a common way to describe such relationships. A copied record can be linked to its original observation. We should not treat two copies as independent confirmation. A straightforward collection of identifiers may be sufficient for this use case; a graph becomes useful when we regularly need to trace more complicated chains of derivation.
+
+## What would convince me that it works?
+
+I would start without a real model. Prepare a current allocation that is sufficient, a current shortfall, an old observation, an allocation for another line, an unknown unit, a changed requirement and a denied read. Ask a colleague to predict the result of each case before running the program. Then change the system so it ignores one of the required fields. The corresponding case should fail.
+
+The next step is to connect to a permitted test system and verify the actual source semantics, including what an empty response means and which timestamp represents the business observation. Check whether the read can be tied to the correct requirement revision, and test both permitted and denied access. For the user interface, test what happens when an answer sits on the screen for longer than its freshness limit. We should be able to tell that a previous observation has expired, rather than continue showing it as a current recommendation.
+
+If we later introduce a model, evaluate separately whether it understands the dispatcher's question and accurately explains the result without expanding the scope of the decision. The code checks do not tell us how well a model understands language, just as a language evaluation does not prove that an allocation was current.
+
+The memory cue I would keep is source, scope and time. Who established the observation? What business object and fact does it describe? When was it valid? Then ask the final question: does that evidence allow this particular decision? If it doesn't, we should leave the conclusion open and explain what would resolve it.
 
 ---
 
@@ -278,9 +342,151 @@ print("Five checks passed: routes, reasons and call counts match.")
 Try moving the lookup before the two early returns. The route may still look right, but the closed-window case should fail the call-count check. Then treat a timeout as “express full” and check the explanation. In the exercise, urgency and the window are already verified and the standard route is available. If neither route is verified, the fallback must be to check the standard route or ask for review, not to silently promise it. No model, booking or transport service is used.
 
 
+## Practice: test the scope and lifetime of a recommendation
+
+Use Python 3.10 or newer. Save the code as `allocation_contract.py` and run `python3 allocation_contract.py`. The example receives a trusted, current requirement and a response from a read adapter. The adapter is responsible for identifying the source, validating access, response completeness and the observation time. A success response is not grounds to relax the remaining business checks. The values below are prepared records, not results read from a live warehouse.
+
+```text
+Order service: requirement  -->  Read adapter
+Allocation service: effective observation -->  Read adapter
+                                                |
+                     Match scope, type, unit, revision and time
+                                                |
+                        Sufficient / Shortfall / Unknown / Conflict
+                                                |
+                     Display with reason, observation time and expiry
+```
+
+~~~python
+from dataclasses import dataclass, replace
+
+@dataclass(frozen=True)
+class Scope:
+    order: str
+    line: int
+    material: str
+    plant: str
+    revision: int
+
+@dataclass(frozen=True)
+class Requirement:
+    scope: Scope
+    quantity: int
+    unit: str
+
+@dataclass(frozen=True)
+class Observation:
+    scope: Scope
+    kind: str
+    origin: str
+    observed_at: int | None
+    quantity: int
+    unit: str
+    complete: bool = True
+
+@dataclass(frozen=True)
+class Result:
+    status: str
+    reason: str
+    requirement: Requirement
+    observed_at: int | None = None
+    expires_at: int | None = None
+
+# Prepared input: requirement and allocation response come from trusted adapters.
+# "allocation" means an effective assignment, not merely a reservation request.
+def assess(req, read_state, rows, now, max_age=15):
+    def result(status, reason, observed=None):
+        return Result(status, reason, req, observed,
+                      None if observed is None else observed + max_age)
+    if type(req.quantity) is not int or req.quantity <= 0 or req.unit != "pieces":
+        return result("unknown", "requirement unresolved")
+    if read_state != "ok":
+        return result("unknown", "read " + read_state)
+    # This contract expects one authoritative scoped allocation observation.
+    matches = [x for x in rows if x.scope == req.scope and
+               x.kind == "effective allocation" and x.origin == "allocation-service"]
+    if not matches:
+        return result("unknown", "matching allocation missing")
+    if any(not x.complete or type(x.quantity) is not int or x.quantity < 0 or x.unit != req.unit
+           for x in matches):
+        return result("unknown", "allocation incomplete or invalid")
+    if any(x.observed_at is None or not 0 <= now-x.observed_at <= max_age for x in matches):
+        return result("unknown", "observation age unverified")
+    if len({x.quantity for x in matches}) != 1:
+        return result("conflict", "inconsistent current quantities")
+    age_basis = min(x.observed_at for x in matches)
+    q = matches[0].quantity
+    return result("sufficient" if q >= req.quantity else "shortfall",
+                  "allocation compared at observation time", age_basis)
+
+def show(result, current_requirement, now):
+    # No attempt to renew the evidence by rendering it again.
+    if current_requirement != result.requirement:
+        return "unknown", "requirement changed"
+    if result.expires_at is not None and not result.observed_at <= now <= result.expires_at:
+        return "unknown", "observation expired or clock invalid"
+    return result.status, result.reason
+
+scope=Scope("P42",7,"F14","A",2)
+req=Requirement(scope,10,"pieces")
+row=Observation(scope,"effective allocation","allocation-service",10,10,"pieces")
+cases=[]
+def case(expected, r=req, state="ok", rows=(row,), now=25):
+    cases.append(((r,state,rows,now),expected))
+
+case("sufficient")
+case("sufficient",rows=(replace(row,quantity=12),))
+case("shortfall",rows=(replace(row,quantity=0),))
+case("shortfall",rows=(replace(row,quantity=9),))
+case("unknown",rows=())
+case("unknown",state="denied")
+case("unknown",state="timeout")
+case("unknown",state="partial")
+case("unknown",rows=(replace(row,kind="shelf count",quantity=120),))
+case("unknown",rows=(replace(row,kind="supplier reported shipment"),))
+case("unknown",rows=(replace(row,kind="reservation request"),))
+case("unknown",rows=(replace(row,origin="dashboard"),))
+for k,v in (("order","P43"),("line",8),("material","F15"),("plant","B"),("revision",1)):
+    case("unknown", rows=(replace(row,scope=replace(scope,**{k:v})),))
+case("unknown",rows=(replace(row,unit="boxes"),))
+case("unknown",rows=(replace(row,complete=False),))
+case("unknown",rows=(replace(row,quantity=-1),))
+case("unknown",rows=(replace(row,quantity=True),))
+case("unknown",rows=(replace(row,observed_at=None),))
+case("unknown",rows=(replace(row,observed_at=9),))
+case("unknown",rows=(replace(row,observed_at=26),))
+case("unknown",r=replace(req,quantity=0))
+case("unknown",r=replace(req,unit="boxes"))
+case("conflict",rows=(row,replace(row,quantity=9)))
+case("sufficient",rows=(row,row))
+case("unknown",rows=(row,replace(row,observed_at=9)))
+case("sufficient",rows=(row,replace(row,scope=replace(scope,line=8),quantity=0)))
+for args,expected in cases:
+    assert assess(*args).status == expected, (args,expected,assess(*args))
+
+out=assess(req,"ok",(row,),25)
+views=[
+    (req,25,"sufficient"),
+    (req,26,"unknown"),
+    (req,9,"unknown"),
+    (replace(req,quantity=14),25,"unknown"),
+    (replace(req,scope=replace(scope,revision=3)),25,"unknown"),
+    (replace(req,scope=replace(scope,plant="B")),25,"unknown"),
+]
+for current,now,expected in views:
+    assert show(out,current,now)[0] == expected
+assert assess(req,"ok",(replace(row,quantity=0),),25).reason != assess(req,"timeout",(),25).reason
+print(f"{len(cases)+len(views)+1} checks passed")
+~~~
+
+**Expected:** 37 checks pass, including a current quantity of zero, a timeout, wrong order-line or plant, wrong source, unknown or future observation time, conflict, and expiry after display. Two identical observations do not become two allocations. Eleven deliberately incorrect shortcuts are rejected by the offline checks, including omission of a scope field, assuming zero, resetting the observation time, and keeping a result unchanged after the order changes. The local function treats the entire set of matching authoritative records conservatively; a real interface with explicit version replacement needs its own supported supersession rule.
+
+The result `sufficient` is evidence of the narrow allocation comparison only. The function cannot acquire a material reservation, validate an actual SAP configuration, check a physical quantity, authorize work, or ensure inventory has not changed. A subsequent action needs an authoritative current check, authorization and the business system's relevant control mechanism. For actual SAP semantics consult [availability checks for reservations](https://help.sap.com/docs/SAP_S4HANA_ON-PREMISE/91b21005dded4984bcccf4a69ae1300c/199d86d0f85e4ea982a529c6e0409660.html) and [product availability check](https://help.sap.com/docs/SAP_S4HANA_ON-PREMISE/8308e6d301d54584a33cd04a9861bc52/86990a56d448792de10000000a44538d.html); confirm edition and configuration before relying on those features. The [W3C PROV model primer](https://www.w3.org/TR/prov-primer/) explains provenance relationships. The exercise does not authenticate evidence or measure model performance.
+
 ## Update log
 
 <ul class="ai-lesson-log" role="list" aria-labelledby="update-log">
+  <li><time datetime="2026-12-25">2026-12-25</time><span>Expanded the spoken explanation of evidence scope, effective allocation, freshness and display expiry; added 37 offline checks with 11 rejected faulty shortcuts. Replayed the original packing and document exercises; no live model, ERP or warehouse access.</span></li>
   <li><time datetime="2026-12-22">2026-12-22</time><span>Added a dispatch exercise on choosing when another lookup could change the recommendation.</span></li>
   <li><time datetime="2026-12-22">2026-12-22</time><span>Added a receipt exercise on telling a copied count from an independent observation.</span></li>
   <li><time datetime="2026-12-19">2026-12-19</time><span>Added a packing-slip walkthrough and a local exercise that checks the exact line, unit, document revision and claim.</span></li>
