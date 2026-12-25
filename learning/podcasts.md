@@ -19,17 +19,17 @@ hide_global_cta: true
   <nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/learn/">Learn</a></li><li aria-current="page">Podcast Reading List</li></ol></nav>
   <header class="learn-intro">
     <h1>Podcast Reading List</h1>
-    <p>Choose an article, read the spoken narrative aloud, and practise explaining the engineering decision in your own words. The list contains articles prepared for recording; it does not claim that an audio episode already exists.</p>
+    <p>Choose a script, read it aloud, and mark it recorded when you finish.</p>
   </header>
   {% assign total = 0 %}
   {% for group in site.data.podcast_reading_list.groups %}
     {% assign total = total | plus: group.items.size %}
   {% endfor %}
-  <p><strong>{{ total }} recording-ready texts.</strong> Estimated reading times use approximately 120–150 words per minute. Read the narrative, then stop before <em>After listening</em> or the named reference section; diagrams, code, exercises and source lists are optional study material.</p>
+  <p><strong>{{ total }} recording-ready texts.</strong> Time estimates use 120–150 words per minute. Stop before the practice section; audio recordings are not included.</p>
   <div id="podcast-queue-controls" hidden>
     <p id="podcast-queue-summary" aria-live="polite"></p>
     <label><input type="checkbox" id="podcast-queue-filter"> Show only texts not marked recorded</label>
-    <p class="learn-note">Your progress stays in this browser on this device. It is not published or synced. A recording is only marked complete when you select Recorded.</p>
+    <p class="learn-note">Progress is saved only in this browser, not published or synced.</p>
   </div>
   <nav class="course-topics" aria-label="Recording categories">
     {% for group in site.data.podcast_reading_list.groups %}

@@ -274,6 +274,15 @@
           "words": 1969,
           "minutes_low": 13,
           "minutes_high": 17
+        },
+        {
+          "title": "One Deadline for the Whole Request",
+          "url": "/labs/ai-ready/engineering/one-deadline-for-the-whole-request/",
+          "source": "labs/ai-ready/engineering/one-deadline-for-the-whole-request.md",
+          "stop_before": "After listening",
+          "words": 2051,
+          "minutes_low": 14,
+          "minutes_high": 18
         }
       ]
     },
