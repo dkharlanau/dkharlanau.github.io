@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="520" viewBox="0 0 640 520" role="img" aria-labelledby="title desc">
+<title id="title">Trace one LED circuit across three breadboard nodes</title>
+<desc id="desc">Simplified cutaway of the A to E half of a breadboard. D8 jumper enters A5, resistor bridges B5 and B8, LED anode is at C8 and cathode at C9, and E9 connects to Arduino ground. The shaded metal strips connect holes within one row only. Rows 6 and 7 are omitted for clarity, and components are not to scale.</desc>
+<defs>
+  <linearGradient id="body" x2="0" y2="1"><stop stop-color="#fff8e5"/><stop offset="1" stop-color="#d8bf8c"/></linearGradient>
+  <linearGradient id="led" x2="0" y2="1"><stop stop-color="#ffabab"/><stop offset="1" stop-color="#c62135"/></linearGradient>
+  <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10Z" fill="#245eb4"/></marker>
+</defs>
+<rect x="2" y="2" width="636" height="516" rx="17" fill="#f6f9fe" stroke="#c7dbef" stroke-width="2"/>
+<g font-family="system-ui, sans-serif" fill="#142b46">
+  <text x="22" y="34" font-size="23" font-weight="700">Follow the current, not the holes</text>
+  <text x="22" y="57" font-size="15">Cutaway schematic · one A–E half · rows 6–7 omitted</text>
+  <path d="M190 95 486 95 520 113 520 414 486 432 190 432 172 414 172 113Z" fill="#adc1d6"/>
+  <rect x="172" y="95" width="314" height="319" rx="12" fill="#fafcff" stroke="#a7bfd8" stroke-width="2"/>
+  <rect x="180" y="130" width="298" height="42" rx="10" fill="#dceafe"/>
+  <rect x="180" y="244" width="298" height="42" rx="10" fill="#ffedc1"/>
+  <rect x="180" y="324" width="298" height="42" rx="10" fill="#dce9ea"/>
+  <g font-size="15" font-weight="700" text-anchor="middle">
+    <text x="222" y="120">A</text><text x="275" y="120">B</text><text x="328" y="120">C</text><text x="381" y="120">D</text><text x="434" y="120">E</text>
+    <text x="193" y="140">5</text><text x="191" y="270">8</text><text x="191" y="350">9</text>
+  </g>
+  <!-- Visible buried strips, not separate jumpers. -->
+  <g stroke-linecap="round" stroke-width="13">
+    <path d="M222 151H434" stroke="#7ca5d8"/><path d="M222 265H434" stroke="#d7a94b"/><path d="M222 345H434" stroke="#7b9fa5"/>
+  </g>
+  <g fill="#f7f9fc" stroke="#526b87" stroke-width="2">
+    <circle cx="222" cy="151" r="7"/><circle cx="275" cy="151" r="7"/><circle cx="328" cy="151" r="7"/><circle cx="381" cy="151" r="7"/><circle cx="434" cy="151" r="7"/>
+    <circle cx="222" cy="265" r="7"/><circle cx="275" cy="265" r="7"/><circle cx="328" cy="265" r="7"/><circle cx="381" cy="265" r="7"/><circle cx="434" cy="265" r="7"/>
+    <circle cx="222" cy="345" r="7"/><circle cx="275" cy="345" r="7"/><circle cx="328" cy="345" r="7"/><circle cx="381" cy="345" r="7"/><circle cx="434" cy="345" r="7"/>
+  </g>
+  <rect x="24" y="105" width="108" height="278" rx="11" fill="#e0edf5" stroke="#5c8bb1" stroke-width="2"/>
+  <text x="78" y="130" text-anchor="middle" font-size="15" font-weight="700">UNO R3</text>
+  <rect x="42" y="185" width="70" height="72" rx="6" fill="#4c657e"/>
+  <text x="77" y="225" text-anchor="middle" font-size="13" fill="#fff">MCU</text>
+  <rect x="42" y="139" width="73" height="25" rx="5" fill="#fff" stroke="#79a3d4"/>
+  <text x="61" y="157" font-size="15" font-weight="700">D8</text>
+  <rect x="42" y="331" width="73" height="25" rx="5" fill="#fff" stroke="#79a3d4"/>
+  <text x="51" y="349" font-size="15" font-weight="700">GND</text>
+  <path d="M115 151H222" fill="none" stroke="#245eb4" stroke-width="5" stroke-linecap="round"/>
+  <path d="M434 345V392H149V345H115" fill="none" stroke="#344457" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Resistor legs connect B5 and B8; body above the gap. -->
+  <path d="M275 151V265" fill="none" stroke="#617384" stroke-width="5" stroke-linecap="round"/>
+  <rect x="260" y="177" width="30" height="62" rx="9" fill="url(#body)" stroke="#8c7040" stroke-width="1.5"/>
+  <path d="M261 188H289 M261 198H289" stroke="#b53b32" stroke-width="6"/>
+  <path d="M261 210H289" stroke="#78512a" stroke-width="6"/>
+  <path d="M261 228H289" stroke="#bc9d4b" stroke-width="5"/>
+  <path d="M294 208H395" stroke="#687e96" stroke-width="1.5"/>
+  <text x="398" y="203" font-size="15" font-weight="700">220 Ω</text>
+  <text x="398" y="220" font-size="12">B5 → B8</text>
+  <!-- LED legs connect C8 and C9; the dome is a schematic side view. -->
+  <path d="M328 265V283H351V290" fill="none" stroke="#607489" stroke-width="5" stroke-linecap="round"/>
+  <path d="M328 345V326H351V317" fill="none" stroke="#607489" stroke-width="5" stroke-linecap="round"/>
+  <path d="M343 283H358C371 283 377 291 377 303C377 315 371 323 358 323H343Z" fill="url(#led)" stroke="#9b2632" stroke-width="2"/>
+  <path d="M345 283V323" stroke="#a62939" stroke-width="4"/><path d="M359 289Q371 296 368 304" stroke="#ffd0d0" stroke-width="3" fill="none"/>
+  <text x="389" y="300" font-size="13" font-weight="700">LED</text>
+  <text x="389" y="316" font-size="12">C8 (+) to C9 (−)</text>
+  <g fill="#245eb4"><circle cx="222" cy="151" r="5"/><circle cx="275" cy="151" r="5"/><circle cx="275" cy="265" r="5"/><circle cx="328" cy="265" r="5"/><circle cx="328" cy="345" r="5"/><circle cx="434" cy="345" r="5"/></g>
+  <g fill="none" stroke="#245eb4" stroke-width="2" marker-end="url(#arrow)">
+    <path d="M135 140H187"/><path d="M245 141H264"/><path d="M249 180V231"/><path d="M289 254H315"/><path d="M313 284V325"/><path d="M346 335H409"/><path d="M394 381H339"/>
+  </g>
+  <g font-size="14">
+    <text x="492" y="144" font-weight="700" fill="#245eb4">Node 1</text><text x="492" y="161">≈ 5 V</text>
+    <text x="492" y="258" font-weight="700" fill="#98701f">Node 2</text><text x="492" y="275">≈ 2 V</text>
+    <text x="492" y="338" font-weight="700" fill="#4f737a">Node 3</text><text x="492" y="355">≈ 0 V</text>
+  </g>
+  <rect x="24" y="445" width="592" height="51" rx="8" fill="#e5eef9"/>
+  <text x="40" y="465" font-size="15" font-weight="700">D8 → resistor → anode → cathode → GND</text>
+  <text x="40" y="485" font-size="13">Ideal ON-state estimate relative to GND; no measured hardware values.</text>
+</g>
+</svg>

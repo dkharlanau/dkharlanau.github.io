@@ -961,6 +961,22 @@
           "minutes_high": 18
         }
       ]
+    },
+    {
+      "id": "electronics-to-product",
+      "title": "From Electronics to Product",
+      "items": [
+        {
+          "number": 1,
+          "title": "What the Circuit Is Doing",
+          "url": "/labs/from-electronics-to-product/what-the-circuit-is-doing/",
+          "source": "labs/from-electronics-to-product/what-the-circuit-is-doing.md",
+          "stop_before": "After listening",
+          "words": 2168,
+          "minutes_low": 14,
+          "minutes_high": 19
+        }
+      ]
     }
   ]
 }
