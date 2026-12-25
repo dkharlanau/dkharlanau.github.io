@@ -1,0 +1,805 @@
+{
+  "groups": [
+    {
+      "id": "ai-engineering",
+      "title": "AI Engineering — core lessons",
+      "items": [
+        {
+          "title": "Before You Add Another AI Agent",
+          "url": "/labs/ai-ready/video-lessons/agent-harness-rebuild/",
+          "source": "labs/ai-ready/video-lessons/agent-harness-rebuild.md",
+          "stop_before": "After listening",
+          "words": 1479,
+          "minutes_low": 10,
+          "minutes_high": 13,
+          "number": 1
+        },
+        {
+          "title": "Before You Ask an AI Agent to Try Again",
+          "url": "/labs/ai-ready/video-lessons/safe-multi-agent-handoffs/",
+          "source": "labs/ai-ready/video-lessons/safe-multi-agent-handoffs.md",
+          "stop_before": "After listening",
+          "words": 1415,
+          "minutes_low": 9,
+          "minutes_high": 12,
+          "number": 2
+        },
+        {
+          "title": "Your AI Agent Used a Token. Who Actually Did the Work?",
+          "url": "/labs/ai-ready/video-lessons/agent-identity-delegation/",
+          "source": "labs/ai-ready/video-lessons/agent-identity-delegation.md",
+          "stop_before": "After listening",
+          "words": 1414,
+          "minutes_low": 9,
+          "minutes_high": 12,
+          "number": 3
+        },
+        {
+          "title": "A Skill File Is Not a Security Review",
+          "url": "/labs/ai-ready/video-lessons/agent-skills-supply-chain/",
+          "source": "labs/ai-ready/video-lessons/agent-skills-supply-chain.md",
+          "stop_before": "After listening",
+          "words": 1389,
+          "minutes_low": 9,
+          "minutes_high": 12,
+          "number": 4
+        },
+        {
+          "title": "Give Your On-Call an AI Teammate, Not a Production Password",
+          "url": "/labs/ai-ready/video-lessons/ai-oncall-sap-ams/",
+          "source": "labs/ai-ready/video-lessons/ai-oncall-sap-ams.md",
+          "stop_before": "After listening",
+          "words": 1400,
+          "minutes_low": 9,
+          "minutes_high": 12,
+          "number": 5
+        },
+        {
+          "title": "Your Self-Hosted LLM Must Learn to Say No",
+          "url": "/labs/ai-ready/video-lessons/llm-admission-control/",
+          "source": "labs/ai-ready/video-lessons/llm-admission-control.md",
+          "stop_before": "After listening",
+          "words": 1345,
+          "minutes_low": 9,
+          "minutes_high": 12,
+          "number": 6
+        },
+        {
+          "title": "Not Every Agent Decision Needs a Language Model",
+          "url": "/labs/ai-ready/video-lessons/decision-models-before-llms/",
+          "source": "labs/ai-ready/video-lessons/decision-models-before-llms.md",
+          "stop_before": "After listening",
+          "words": 1475,
+          "minutes_low": 10,
+          "minutes_high": 13,
+          "number": 7
+        },
+        {
+          "title": "Documentation for Humans and Agents: Small, Clear, Verifiable",
+          "url": "/labs/ai-ready/video-lessons/agent-first-documentation/",
+          "source": "labs/ai-ready/video-lessons/agent-first-documentation.md",
+          "stop_before": "After listening",
+          "words": 1509,
+          "minutes_low": 10,
+          "minutes_high": 13,
+          "number": 8
+        },
+        {
+          "title": "Fix Retrieval Before Buying a Smarter Model",
+          "url": "/labs/ai-ready/video-lessons/retrieval-before-model-upgrade/",
+          "source": "labs/ai-ready/video-lessons/retrieval-before-model-upgrade.md",
+          "stop_before": "After listening",
+          "words": 1497,
+          "minutes_low": 10,
+          "minutes_high": 13,
+          "number": 9
+        },
+        {
+          "title": "Three Graphs Behind a Dependable Agent",
+          "url": "/labs/ai-ready/video-lessons/graph-engineering-execution-context/",
+          "source": "labs/ai-ready/video-lessons/graph-engineering-execution-context.md",
+          "stop_before": "After listening",
+          "words": 1393,
+          "minutes_low": 9,
+          "minutes_high": 12,
+          "number": 10
+        },
+        {
+          "title": "One Changed Cell, One Defensible Decision",
+          "url": "/labs/ai-ready/video-lessons/evidence-for-every-data-cell/",
+          "source": "labs/ai-ready/video-lessons/evidence-for-every-data-cell.md",
+          "stop_before": "After listening",
+          "words": 1423,
+          "minutes_low": 9,
+          "minutes_high": 12,
+          "number": 11
+        },
+        {
+          "title": "Let Rules Prove Facts, AI Review Context, and Humans Own Risk",
+          "url": "/labs/ai-ready/video-lessons/hybrid-ai-review-for-data-changes/",
+          "source": "labs/ai-ready/video-lessons/hybrid-ai-review-for-data-changes.md",
+          "stop_before": "After listening",
+          "words": 1384,
+          "minutes_low": 9,
+          "minutes_high": 12,
+          "number": 12
+        },
+        {
+          "title": "AI Can Translate Code. Can It Preserve the Whole Business Process?",
+          "url": "/labs/ai-ready/video-lessons/graph-first-legacy-modernization/",
+          "source": "labs/ai-ready/video-lessons/graph-first-legacy-modernization.md",
+          "stop_before": "After listening",
+          "words": 1415,
+          "minutes_low": 9,
+          "minutes_high": 12,
+          "number": 13
+        },
+        {
+          "title": "A Cheap Model Can Still Run an Expensive Agent",
+          "url": "/labs/ai-ready/video-lessons/agent-caching-task-economics/",
+          "source": "labs/ai-ready/video-lessons/agent-caching-task-economics.md",
+          "stop_before": "After listening",
+          "words": 1397,
+          "minutes_low": 9,
+          "minutes_high": 12,
+          "number": 14
+        },
+        {
+          "title": "Your Old Prompts May Be Slowing Down New Models",
+          "url": "/labs/ai-ready/video-lessons/modern-prompts-and-eval-hillclimbing/",
+          "source": "labs/ai-ready/video-lessons/modern-prompts-and-eval-hillclimbing.md",
+          "stop_before": "After listening",
+          "words": 1394,
+          "minutes_low": 9,
+          "minutes_high": 12,
+          "number": 15
+        },
+        {
+          "title": "How Do You Evaluate an AI Answer with No Single Right Answer?",
+          "url": "/labs/ai-ready/video-lessons/evaluating-answers-with-no-ground-truth/",
+          "source": "labs/ai-ready/video-lessons/evaluating-answers-with-no-ground-truth.md",
+          "stop_before": "After listening",
+          "words": 1402,
+          "minutes_low": 9,
+          "minutes_high": 12,
+          "number": 16
+        },
+        {
+          "title": "Can an Agent Improve Itself Without Breaking Production?",
+          "url": "/labs/ai-ready/video-lessons/self-improving-agents-eval-gates/",
+          "source": "labs/ai-ready/video-lessons/self-improving-agents-eval-gates.md",
+          "stop_before": "After listening",
+          "words": 1364,
+          "minutes_low": 9,
+          "minutes_high": 12,
+          "number": 17
+        },
+        {
+          "title": "Your PR Says Tests Passed. Show the Evidence.",
+          "url": "/labs/ai-ready/video-lessons/evidence-backed-ai-prs/",
+          "source": "labs/ai-ready/video-lessons/evidence-backed-ai-prs.md",
+          "stop_before": "After listening",
+          "words": 1413,
+          "minutes_low": 9,
+          "minutes_high": 12,
+          "number": 18
+        },
+        {
+          "title": "The Agent Was Fine. The Platform Failed.",
+          "url": "/labs/ai-ready/video-lessons/agent-platform-beyond-model-harness/",
+          "source": "labs/ai-ready/video-lessons/agent-platform-beyond-model-harness.md",
+          "stop_before": "After listening",
+          "words": 1377,
+          "minutes_low": 9,
+          "minutes_high": 12,
+          "number": 19
+        },
+        {
+          "title": "Stop Exposing Every API Method as an Agent Tool",
+          "url": "/labs/ai-ready/video-lessons/work-oriented-mcp-and-code-mode/",
+          "source": "labs/ai-ready/video-lessons/work-oriented-mcp-and-code-mode.md",
+          "stop_before": "After listening",
+          "words": 1362,
+          "minutes_low": 9,
+          "minutes_high": 12,
+          "number": 20
+        },
+        {
+          "title": "The Code Is Correct. Is It the Right Change?",
+          "url": "/labs/ai-ready/video-lessons/product-intent-for-coding-agents/",
+          "source": "labs/ai-ready/video-lessons/product-intent-for-coding-agents.md",
+          "stop_before": "After listening",
+          "words": 1386,
+          "minutes_low": 9,
+          "minutes_high": 12,
+          "number": 21
+        },
+        {
+          "title": "One Consultant Gets Faster. Why Does the Team Still Work the Same?",
+          "url": "/labs/ai-ready/video-lessons/scaling-ai-beyond-the-power-user/",
+          "source": "labs/ai-ready/video-lessons/scaling-ai-beyond-the-power-user.md",
+          "stop_before": "After listening",
+          "words": 1356,
+          "minutes_low": 9,
+          "minutes_high": 12,
+          "number": 22
+        }
+      ]
+    },
+    {
+      "id": "ai-deep-dives",
+      "title": "AI Engineering and Business AI — deep dives",
+      "items": [
+        {
+          "title": "AI Elements: What Runs Behind One Answer",
+          "url": "/labs/ai-ready/engineering/ai-elements/",
+          "source": "labs/ai-ready/engineering/ai-elements.md",
+          "stop_before": "After listening",
+          "words": 2088,
+          "minutes_low": 14,
+          "minutes_high": 18
+        },
+        {
+          "title": "What Should Drive the Next Change?",
+          "url": "/labs/ai-ready/engineering/what-should-drive-the-next-change/",
+          "source": "labs/ai-ready/engineering/what-should-drive-the-next-change.md",
+          "stop_before": "After listening",
+          "words": 1817,
+          "minutes_low": 12,
+          "minutes_high": 16
+        },
+        {
+          "title": "What Does the System Mean by Ready?",
+          "url": "/labs/ai-ready/engineering/what-does-the-system-mean-by-ready/",
+          "source": "labs/ai-ready/engineering/what-does-the-system-mean-by-ready.md",
+          "stop_before": "After listening",
+          "words": 1832,
+          "minutes_low": 12,
+          "minutes_high": 16
+        },
+        {
+          "title": "Follow One Request Before You Change the Model",
+          "url": "/labs/ai-ready/engineering/observability/",
+          "source": "labs/ai-ready/engineering/observability.md",
+          "stop_before": "After listening",
+          "words": 2484,
+          "minutes_low": 17,
+          "minutes_high": 21
+        },
+        {
+          "title": "Choosing an AI model for a business workflow",
+          "url": "/labs/business-ai/model-selection/#listen-workload-mix",
+          "source": "labs/business-ai/model-selection.md",
+          "stop_before": "After listening",
+          "words": 1969,
+          "minutes_low": 13,
+          "minutes_high": 17
+        }
+      ]
+    },
+    {
+      "id": "architecture-bytes",
+      "title": "Solution Architecture Bytes",
+      "items": [
+        {
+          "title": "Migrating an order integration with one live writer",
+          "url": "/labs/solution-architecture-bytes/integration-cutover/",
+          "source": "labs/solution-architecture-bytes/integration-cutover/index.md",
+          "stop_before": "After listening",
+          "words": 1848,
+          "minutes_low": 12,
+          "minutes_high": 16,
+          "number": 1
+        },
+        {
+          "title": "Reconciling payouts across payment processors and a bank",
+          "url": "/labs/solution-architecture-bytes/processor-settlement/",
+          "source": "labs/solution-architecture-bytes/processor-settlement/index.md",
+          "stop_before": "After listening",
+          "words": 1870,
+          "minutes_low": 12,
+          "minutes_high": 16,
+          "number": 2
+        },
+        {
+          "title": "Reviewing supplier risk evidence with an AI agent",
+          "url": "/labs/solution-architecture-bytes/supplier-risk-evidence/",
+          "source": "labs/solution-architecture-bytes/supplier-risk-evidence/index.md",
+          "stop_before": "Four cases to rehearse",
+          "words": 1985,
+          "minutes_low": 13,
+          "minutes_high": 17,
+          "number": 3
+        },
+        {
+          "title": "Reviewing IT change drafts with ServiceNow and LangGraph",
+          "url": "/labs/solution-architecture-bytes/it-change-review/",
+          "source": "labs/solution-architecture-bytes/it-change-review/index.md",
+          "stop_before": "After listening",
+          "words": 1636,
+          "minutes_low": 11,
+          "minutes_high": 14,
+          "number": 4
+        },
+        {
+          "title": "Orchestrating field installations with Salesforce and Camunda",
+          "url": "/labs/solution-architecture-bytes/field-installation-orchestration/",
+          "source": "labs/solution-architecture-bytes/field-installation-orchestration/index.md",
+          "stop_before": "After listening",
+          "words": 1628,
+          "minutes_low": 11,
+          "minutes_high": 14,
+          "number": 5
+        },
+        {
+          "title": "Finding stalled orders with process mining and SQL",
+          "url": "/labs/solution-architecture-bytes/order-process-mining/",
+          "source": "labs/solution-architecture-bytes/order-process-mining/index.md",
+          "stop_before": "After listening",
+          "words": 1780,
+          "minutes_low": 12,
+          "minutes_high": 15,
+          "number": 6
+        },
+        {
+          "title": "Keeping marketplace search current with Kafka and OpenSearch",
+          "url": "/labs/solution-architecture-bytes/catalogue-stream/",
+          "source": "labs/solution-architecture-bytes/catalogue-stream/index.md",
+          "stop_before": "After listening",
+          "words": 1577,
+          "minutes_low": 11,
+          "minutes_high": 14,
+          "number": 7
+        },
+        {
+          "title": "Subscription access with Stripe Entitlements and AWS Lambda",
+          "url": "/labs/solution-architecture-bytes/subscription-access/",
+          "source": "labs/solution-architecture-bytes/subscription-access/index.md",
+          "stop_before": "After listening",
+          "words": 1636,
+          "minutes_low": 11,
+          "minutes_high": 14,
+          "number": 8
+        },
+        {
+          "title": "Local meeting notes with whisper.cpp and Ollama",
+          "url": "/labs/solution-architecture-bytes/meeting-actions/",
+          "source": "labs/solution-architecture-bytes/meeting-actions/index.md",
+          "stop_before": "After listening",
+          "words": 1564,
+          "minutes_low": 10,
+          "minutes_high": 14,
+          "number": 9
+        },
+        {
+          "title": "Routing multilingual support tickets with SetFit and Jira",
+          "url": "/labs/solution-architecture-bytes/ticket-routing/",
+          "source": "labs/solution-architecture-bytes/ticket-routing/index.md",
+          "stop_before": "After listening",
+          "words": 1669,
+          "minutes_low": 11,
+          "minutes_high": 14,
+          "number": 10
+        },
+        {
+          "title": "Rebooking a disrupted trip with Temporal and Python",
+          "url": "/labs/solution-architecture-bytes/trip-recovery/",
+          "source": "labs/solution-architecture-bytes/trip-recovery/index.md",
+          "stop_before": "After listening",
+          "words": 1584,
+          "minutes_low": 11,
+          "minutes_high": 14,
+          "number": 11
+        },
+        {
+          "title": "Visual inspection on an industrial PC with Anomalib and OpenVINO",
+          "url": "/labs/solution-architecture-bytes/visual-inspection/",
+          "source": "labs/solution-architecture-bytes/visual-inspection/index.md",
+          "stop_before": "After listening",
+          "words": 1757,
+          "minutes_low": 12,
+          "minutes_high": 15,
+          "number": 12
+        },
+        {
+          "title": "Using Joule for leave requests in SAP SuccessFactors",
+          "url": "/labs/solution-architecture-bytes/joule-time-off/",
+          "source": "labs/solution-architecture-bytes/joule-time-off/index.md",
+          "stop_before": "After listening",
+          "words": 1646,
+          "minutes_low": 11,
+          "minutes_high": 14,
+          "number": 13
+        },
+        {
+          "title": "A Joule skill for a retail launch across SAP and a store portal",
+          "url": "/labs/solution-architecture-bytes/joule-retail-launch/",
+          "source": "labs/solution-architecture-bytes/joule-retail-launch/index.md",
+          "stop_before": "After listening",
+          "words": 1758,
+          "minutes_low": 12,
+          "minutes_high": 15,
+          "number": 14
+        },
+        {
+          "title": "Check a sales price file on a PC before it reaches SAP",
+          "url": "/labs/solution-architecture-bytes/price-file-check/",
+          "source": "labs/solution-architecture-bytes/price-file-check/index.md",
+          "stop_before": "After listening",
+          "words": 1662,
+          "minutes_low": 11,
+          "minutes_high": 14,
+          "number": 15
+        },
+        {
+          "title": "An attended Windows robot for a carrier portal without an API",
+          "url": "/labs/solution-architecture-bytes/desktop-dispatch/",
+          "source": "labs/solution-architecture-bytes/desktop-dispatch/index.md",
+          "stop_before": "After listening",
+          "words": 1662,
+          "minutes_low": 11,
+          "minutes_high": 14,
+          "number": 16
+        },
+        {
+          "title": "From scanned inspection cards to an SAP equipment history",
+          "url": "/labs/solution-architecture-bytes/archive-digitisation/",
+          "source": "labs/solution-architecture-bytes/archive-digitisation/index.md",
+          "stop_before": "After listening",
+          "words": 1768,
+          "minutes_low": 12,
+          "minutes_high": 15,
+          "number": 17
+        },
+        {
+          "title": "A desktop review queue for files outside Microsoft 365",
+          "url": "/labs/solution-architecture-bytes/local-document-review/",
+          "source": "labs/solution-architecture-bytes/local-document-review/index.md",
+          "stop_before": "After listening",
+          "words": 1845,
+          "minutes_low": 12,
+          "minutes_high": 16,
+          "number": 18
+        },
+        {
+          "title": "Offline mobile operations around SAP S/4HANA",
+          "url": "/labs/solution-architecture-bytes/offline-mobile-operations/",
+          "source": "labs/solution-architecture-bytes/offline-mobile-operations/index.md",
+          "stop_before": "After listening",
+          "words": 2271,
+          "minutes_low": 15,
+          "minutes_high": 19,
+          "number": 19
+        },
+        {
+          "title": "Shop floor execution with SAP Digital Manufacturing",
+          "url": "/labs/solution-architecture-bytes/production-execution/",
+          "source": "labs/solution-architecture-bytes/production-execution/index.md",
+          "stop_before": "After listening",
+          "words": 1776,
+          "minutes_low": 12,
+          "minutes_high": 15,
+          "number": 20
+        },
+        {
+          "title": "B2B order portal connected to SAP S/4HANA",
+          "url": "/labs/solution-architecture-bytes/b2b-order-portal/",
+          "source": "labs/solution-architecture-bytes/b2b-order-portal/index.md",
+          "stop_before": "After listening",
+          "words": 1865,
+          "minutes_low": 12,
+          "minutes_high": 16,
+          "number": 21
+        },
+        {
+          "title": "Supplier collaboration across a procurement network",
+          "url": "/labs/solution-architecture-bytes/supplier-collaboration/",
+          "source": "labs/solution-architecture-bytes/supplier-collaboration/index.md",
+          "stop_before": "After listening",
+          "words": 2285,
+          "minutes_low": 15,
+          "minutes_high": 20,
+          "number": 22
+        },
+        {
+          "title": "Electronic invoicing from SAP S/4HANA through Peppol",
+          "url": "/labs/solution-architecture-bytes/electronic-invoicing/",
+          "source": "labs/solution-architecture-bytes/electronic-invoicing/index.md",
+          "stop_before": "After listening",
+          "words": 2035,
+          "minutes_low": 14,
+          "minutes_high": 17,
+          "number": 23
+        },
+        {
+          "title": "Supplier invoice intake and matching in SAP S/4HANA",
+          "url": "/labs/solution-architecture-bytes/invoice-intake/",
+          "source": "labs/solution-architecture-bytes/invoice-intake/index.md",
+          "stop_before": "After listening",
+          "words": 2137,
+          "minutes_low": 14,
+          "minutes_high": 18,
+          "number": 24
+        },
+        {
+          "title": "From field service dispatch to billing in SAP S/4HANA",
+          "url": "/labs/solution-architecture-bytes/field-service-billing/",
+          "source": "labs/solution-architecture-bytes/field-service-billing/index.md",
+          "stop_before": "After listening",
+          "words": 2371,
+          "minutes_low": 16,
+          "minutes_high": 20,
+          "number": 25
+        },
+        {
+          "title": "Customer returns and in-house repair in SAP S/4HANA",
+          "url": "/labs/solution-architecture-bytes/returns-and-repair/",
+          "source": "labs/solution-architecture-bytes/returns-and-repair/index.md",
+          "stop_before": "After listening",
+          "words": 2225,
+          "minutes_low": 15,
+          "minutes_high": 19,
+          "number": 26
+        },
+        {
+          "title": "Business partner onboarding with SAP MDG and S/4HANA",
+          "url": "/labs/solution-architecture-bytes/partner-onboarding/",
+          "source": "labs/solution-architecture-bytes/partner-onboarding/index.md",
+          "stop_before": "After listening",
+          "words": 2196,
+          "minutes_low": 15,
+          "minutes_high": 19,
+          "number": 27
+        },
+        {
+          "title": "SAP S/4HANA cutover and access to legacy orders",
+          "url": "/labs/solution-architecture-bytes/cutover-and-history/",
+          "source": "labs/solution-architecture-bytes/cutover-and-history/index.md",
+          "stop_before": "After listening",
+          "words": 2168,
+          "minutes_low": 14,
+          "minutes_high": 19,
+          "number": 28
+        },
+        {
+          "title": "Transport network integration with SAP S/4HANA",
+          "url": "/labs/solution-architecture-bytes/transport-network/",
+          "source": "labs/solution-architecture-bytes/transport-network/index.md",
+          "stop_before": "After listening",
+          "words": 2358,
+          "minutes_low": 16,
+          "minutes_high": 20,
+          "number": 29
+        },
+        {
+          "title": "SAP integration support with a read-only AI assistant",
+          "url": "/labs/solution-architecture-bytes/integration-support/",
+          "source": "labs/solution-architecture-bytes/integration-support/index.md",
+          "stop_before": "After listening",
+          "words": 2185,
+          "minutes_low": 15,
+          "minutes_high": 19,
+          "number": 30
+        },
+        {
+          "title": "From a promotion forecast in SAP IBP to a plant plan",
+          "url": "/labs/solution-architecture-bytes/supply-planning/",
+          "source": "labs/solution-architecture-bytes/supply-planning/index.md",
+          "stop_before": "After listening",
+          "words": 2305,
+          "minutes_low": 15,
+          "minutes_high": 20,
+          "number": 31
+        },
+        {
+          "title": "Can a Power BI stock report keep up with SAP transfers?",
+          "url": "/labs/solution-architecture-bytes/stock-analytics/",
+          "source": "labs/solution-architecture-bytes/stock-analytics/index.md",
+          "stop_before": "After listening",
+          "words": 2179,
+          "minutes_low": 15,
+          "minutes_high": 19,
+          "number": 32
+        },
+        {
+          "title": "Keeping a customer case intact across chat, email and SAP",
+          "url": "/labs/solution-architecture-bytes/service-handover/",
+          "source": "labs/solution-architecture-bytes/service-handover/index.md",
+          "stop_before": "After listening",
+          "words": 2452,
+          "minutes_low": 16,
+          "minutes_high": 21,
+          "number": 33
+        },
+        {
+          "title": "An AI assistant for dealer questions about SAP orders",
+          "url": "/labs/solution-architecture-bytes/service-assistant/",
+          "source": "labs/solution-architecture-bytes/service-assistant/index.md",
+          "stop_before": "After listening",
+          "words": 2316,
+          "minutes_low": 15,
+          "minutes_high": 20,
+          "number": 34
+        },
+        {
+          "title": "When a job changes, who removes the old SAP access?",
+          "url": "/labs/solution-architecture-bytes/workforce-access/",
+          "source": "labs/solution-architecture-bytes/workforce-access/index.md",
+          "stop_before": "After listening",
+          "words": 2347,
+          "minutes_low": 16,
+          "minutes_high": 20,
+          "number": 35
+        },
+        {
+          "title": "Connecting SAP payroll to Finance through a late transfer",
+          "url": "/labs/solution-architecture-bytes/payroll-to-finance/",
+          "source": "labs/solution-architecture-bytes/payroll-to-finance/index.md",
+          "stop_before": "After listening",
+          "words": 2217,
+          "minutes_low": 15,
+          "minutes_high": 19,
+          "number": 36
+        },
+        {
+          "title": "From a sensor alert to an SAP maintenance decision",
+          "url": "/labs/solution-architecture-bytes/condition-monitoring/",
+          "source": "labs/solution-architecture-bytes/condition-monitoring/index.md",
+          "stop_before": "After listening",
+          "words": 2412,
+          "minutes_low": 16,
+          "minutes_high": 21,
+          "number": 37
+        },
+        {
+          "title": "Which drawing belongs on an SAP maintenance order?",
+          "url": "/labs/solution-architecture-bytes/engineering-drawings/",
+          "source": "labs/solution-architecture-bytes/engineering-drawings/index.md",
+          "stop_before": "After listening",
+          "words": 2210,
+          "minutes_low": 15,
+          "minutes_high": 19,
+          "number": 38
+        }
+      ]
+    },
+    {
+      "id": "sap",
+      "title": "SAP and integration",
+      "items": [
+        {
+          "title": "SAP Business Partner Replication Diagnostics",
+          "url": "/atlas/diagnostics/sap-business-partner-replication-diagnostics/#listen-first-unproven-boundary",
+          "source": "atlas/diagnostics/sap-business-partner-replication-diagnostics.md",
+          "stop_before": "After listening",
+          "words": 2099,
+          "minutes_low": 14,
+          "minutes_high": 18
+        },
+        {
+          "title": "Change requests and approval workflows in SAP MDG",
+          "url": "/labs/enterprise-context/mdg/governance-engine/#listen-change-request-contract",
+          "source": "labs/enterprise-context/mdg/governance-engine/index.md",
+          "stop_before": "After listening",
+          "words": 2158,
+          "minutes_low": 14,
+          "minutes_high": 18
+        },
+        {
+          "title": "Delta-Aware Merge / Patch Semantics | SAP Development Patterns",
+          "url": "/atlas/sap/development-patterns/delta-aware-merge/#listen-preserve-update-intent",
+          "source": "atlas/sap/development-patterns/delta-aware-merge.md",
+          "stop_before": "The situation",
+          "words": 2139,
+          "minutes_low": 14,
+          "minutes_high": 18
+        },
+        {
+          "title": "SAP Integration Suite: Cloud Integration, APIs and Events",
+          "url": "/atlas/sap/sap-integration-suite/#listen-contract-mediation-distribution-runtime",
+          "source": "atlas/sap/sap-integration-suite.md",
+          "stop_before": "After listening",
+          "words": 2098,
+          "minutes_low": 14,
+          "minutes_high": 18
+        },
+        {
+          "title": "SAP Partner Determination in Sales",
+          "url": "/atlas/sap/sap-partner-determination-failures/#listen-role-context-source-record",
+          "source": "atlas/sap/sap-partner-determination-failures.md",
+          "stop_before": "After listening",
+          "words": 2184,
+          "minutes_low": 15,
+          "minutes_high": 19
+        },
+        {
+          "title": "Event Contracts for SAP Integrations: Payloads, Versions and Consumers",
+          "url": "/atlas/concepts/event-contracts/#listen-event-meaning-version-consumer",
+          "source": "atlas/concepts/event-contracts.md",
+          "stop_before": "After listening",
+          "words": 2452,
+          "minutes_low": 16,
+          "minutes_high": 21
+        },
+        {
+          "title": "SAP ATP Is Not Inventory",
+          "url": "/atlas/concepts/sap-atp-is-not-inventory/#listen-scope-sequence-commitment",
+          "source": "atlas/concepts/sap-atp-is-not-inventory.md",
+          "stop_before": "After listening",
+          "words": 2027,
+          "minutes_low": 14,
+          "minutes_high": 17
+        }
+      ]
+    },
+    {
+      "id": "architecture-skills",
+      "title": "Architecture and delivery skills",
+      "items": [
+        {
+          "title": "Non-Functional Requirements",
+          "url": "/skill-hub/architecture/non-functional-requirements-working-skill/#listen-outcome-conditions-target-proof",
+          "source": "skill-hub/architecture/non-functional-requirements-working-skill.md",
+          "stop_before": "What this skill is for",
+          "words": 2051,
+          "minutes_low": 14,
+          "minutes_high": 18
+        },
+        {
+          "title": "Architecture Decision Record",
+          "url": "/skill-hub/architecture/architecture-decision-record-working-skill/#listen-context-choice-consequence-review",
+          "source": "skill-hub/architecture/architecture-decision-record-working-skill.md",
+          "stop_before": "After listening",
+          "words": 1984,
+          "minutes_low": 13,
+          "minutes_high": 17
+        },
+        {
+          "title": "Test Evidence Review Working Skill",
+          "url": "/skill-hub/testing-quality-delivery/test-evidence-review-working-skill/#listen-claim-execution-observation-decision",
+          "source": "skill-hub/testing-quality-delivery/test-evidence-review-working-skill.md",
+          "stop_before": "After listening",
+          "words": 1959,
+          "minutes_low": 13,
+          "minutes_high": 17
+        },
+        {
+          "title": "Interface Ownership Working Skill",
+          "url": "/skill-hub/integration-architecture/interface-ownership-working-skill/#listen-meaning-implementation-operation-consumption",
+          "source": "skill-hub/integration-architecture/interface-ownership-working-skill.md",
+          "stop_before": "After listening",
+          "words": 2039,
+          "minutes_low": 14,
+          "minutes_high": 17
+        },
+        {
+          "title": "Trade-Off Analysis Working Skill",
+          "url": "/skill-hub/decision-validation/trade-off-analysis-working-skill/#listen-gates-weights-switch-point",
+          "source": "skill-hub/decision-validation/trade-off-analysis-working-skill.md",
+          "stop_before": "After listening",
+          "words": 2112,
+          "minutes_low": 14,
+          "minutes_high": 18
+        },
+        {
+          "title": "Test Scenario Derivation Working Skill",
+          "url": "/skill-hub/decision-validation/test-scenario-derivation-working-skill/#listen-partition-boundary-combination-sequence",
+          "source": "skill-hub/decision-validation/test-scenario-derivation-working-skill.md",
+          "stop_before": "After listening",
+          "words": 2178,
+          "minutes_low": 15,
+          "minutes_high": 19
+        },
+        {
+          "title": "Traceability Matrix Drafting Working Skill",
+          "url": "/skill-hub/decision-validation/traceability-matrix-working-skill/#listen-scope-links-evidence-candidate",
+          "source": "skill-hub/decision-validation/traceability-matrix-working-skill.md",
+          "stop_before": "After listening",
+          "words": 2072,
+          "minutes_low": 14,
+          "minutes_high": 18
+        }
+      ]
+    }
+  ]
+}

@@ -9,7 +9,7 @@ status: reviewed
 verified: true
 robots: index,follow
 sitemap: true
-last_modified_at: '2026-12-16'
+last_modified_at: '2026-12-25'
 last_reviewed: '2026-12-16'
 review_method: Agent editorial review of the collection structure and linked illustrative solution studies. No customer
   delivery is claimed.
@@ -66,7 +66,7 @@ semantic_links:
 Who can confirm an order after a cutover? Can an agent tell what a supplier actually tested? I trace one decision through the systems involved and design a test that could change my mind.
 {: .journal-lead}
 
-<nav class="solution-jumps" aria-label="Architecture resources"><a href="/labs/solution-architecture-bytes/solution-navigator/">Workshop guide</a><a href="#research">Next questions</a><a href="#technical-studies">Deep dives</a></nav>
+<nav class="solution-jumps" aria-label="Architecture resources"><a href="/labs/solution-architecture-bytes/solution-navigator/">Workshop guide</a><a href="#research">Next questions</a><a href="#technical-studies">Deep dives</a><a href="/learn/podcasts/#architecture-bytes">Podcast Reading List</a></nav>
 
 </div>
 <aside class="library-intro__start" aria-label="Recommended first study">

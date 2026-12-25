@@ -9,7 +9,7 @@ status: needs_verification
 verified: false
 robots: noindex,follow
 sitemap: false
-last_modified_at: 2026-12-03
+last_modified_at: 2026-12-25
 hide_global_cta: true
 ---
 
@@ -25,6 +25,7 @@ hide_global_cta: true
     <ul class="learn-routes">
       <li><a href="/labs/solution-architecture-bytes/"><strong>Solve one case in Solution Architecture Bytes</strong><span>A warehouse scanner lost its reply. Decide what you would check before retrying the goods receipt.</span></a></li>
       <li><a href="/labs/ai-ready/practice/"><strong>Run an AI Engineering experiment</strong><span>Run a small Python project, change one constraint, and compare the results before you add complexity.</span></a></li>
+      <li><a href="/learn/podcasts/"><strong>Podcast Reading List</strong><span>Choose a prepared article, read it aloud and track your recording progress.</span></a></li>
     </ul>
   </section>
 

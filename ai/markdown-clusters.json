@@ -6,11 +6,11 @@
   "source": "scripts/generate_atlas_artifacts.py",
   "description": "Cluster-aware Markdown inventory for AI search routing. Readiness is structural; retrieval eligibility still requires the repository's reviewed, verified, indexable policy.",
   "summary": {
-    "markdown_pages": 1139,
-    "indexable_pages": 740,
-    "reviewed_retrieval_pages": 526,
+    "markdown_pages": 1140,
+    "indexable_pages": 741,
+    "reviewed_retrieval_pages": 527,
     "routing_pages": 7,
-    "ready_pages": 733,
+    "ready_pages": 734,
     "needs_metadata": 1,
     "needs_depth": 6,
     "deferred_pages": 399
@@ -1879,10 +1879,10 @@
     {
       "id": "pages",
       "label": "Public site pages",
-      "page_count": 139,
-      "indexable_count": 78,
-      "retrieval_count": 63,
-      "ready_count": 77,
+      "page_count": 140,
+      "indexable_count": 79,
+      "retrieval_count": 64,
+      "ready_count": 78,
       "urls": [
         "https://dkharlanau.github.io/atlas/glossary/available-to-promise/",
         "https://dkharlanau.github.io/atlas/glossary/clean-core/",
@@ -2005,6 +2005,7 @@
         "https://dkharlanau.github.io/labs/solution-architecture-bytes/ticket-routing/",
         "https://dkharlanau.github.io/labs/solution-architecture-bytes/visual-inspection/",
         "https://dkharlanau.github.io/labs/templates/sap-lead-assessment-prep/",
+        "https://dkharlanau.github.io/learn/podcasts/",
         "https://dkharlanau.github.io/legal/accessibility/",
         "https://dkharlanau.github.io/legal/ai-crawler-policy/",
         "https://dkharlanau.github.io/legal/code-of-conduct/",
@@ -34750,7 +34751,7 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 26765,
+        "body_characters": 26808,
         "heading_count": 16,
         "headings": [
           "Module ·",
@@ -34770,7 +34771,7 @@
           "Follow relationships when a direct lookup falls short",
           "Test behaviour before you release"
         ],
-        "internal_link_count": 79,
+        "internal_link_count": 80,
         "decision": "ready",
         "reason": "Markdown has the minimum title, description, permalink, heading, and substantive-content signals.",
         "indexable": true,
@@ -42898,13 +42899,15 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 3918,
-        "heading_count": 4,
+        "body_characters": 24866,
+        "heading_count": 6,
         "headings": [
           "The sensor stays. The motor moves.",
           "Which motor generated the readings?",
           "Eight readings can describe one event",
-          "What did the inspection find?"
+          "What did the inspection find?",
+          "After listening: replay a batch across an equipment swap",
+          "Update log"
         ],
         "internal_link_count": 0,
         "decision": "ready",
@@ -43146,13 +43149,15 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 3781,
-        "heading_count": 4,
+        "body_characters": 23200,
+        "heading_count": 6,
         "headings": [
           "What does “latest” mean on a work order?",
           "Which revision left the document system?",
           "What changed between 08:00 and noon?",
-          "A perfect tagging score can hide the wrong drawing"
+          "A perfect tagging score can hide the wrong drawing",
+          "After listening: reconstruct the issued drawing and review a change",
+          "Update log"
         ],
         "internal_link_count": 0,
         "decision": "ready",
@@ -43395,14 +43400,14 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 4014,
+        "body_characters": 4034,
         "heading_count": 3,
         "headings": [
           "What I’m researching next",
           "Technical studies behind the decisions",
           "Take a design into a workshop"
         ],
-        "internal_link_count": 25,
+        "internal_link_count": 26,
         "decision": "ready",
         "reason": "Markdown has the minimum title, description, permalink, heading, and substantive-content signals.",
         "indexable": true,
@@ -44204,13 +44209,15 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 3774,
-        "heading_count": 4,
+        "body_characters": 22722,
+        "heading_count": 6,
         "headings": [
           "Ask for a second reconciliation",
           "Where can a zero balance hide an error?",
           "Follow the correction into the ledger",
-          "Close the period before the rehearsal"
+          "Close the period before the rehearsal",
+          "After listening: reconcile the movement, membership and payment evidence",
+          "Update log"
         ],
         "internal_link_count": 0,
         "decision": "ready",
@@ -45382,7 +45389,7 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 1495,
+        "body_characters": 1597,
         "heading_count": 4,
         "headings": [
           "What do you want to practise?",
@@ -45390,7 +45397,7 @@
           "SAP practice",
           "Practice packs"
         ],
-        "internal_link_count": 7,
+        "internal_link_count": 8,
         "decision": "deferred",
         "reason": "Noindex or sitemap-disabled content is not exposed as a retrieval candidate.",
         "indexable": false,
@@ -45452,6 +45459,40 @@
         "reason": "Noindex or sitemap-disabled content is not exposed as a retrieval candidate.",
         "indexable": false,
         "reviewed_retrieval_eligible": false,
+        "routing_eligible": false
+      }
+    },
+    {
+      "source_file": "learning/podcasts.md",
+      "canonical_url": "https://dkharlanau.github.io/learn/podcasts/",
+      "title": "Podcast Reading List | Engineering and Architecture",
+      "description": "Published engineering and architecture scripts ready to read aloud, with estimated duration and a private browser-based recording checklist.",
+      "content_type": "learning",
+      "section": "podcasts.md",
+      "clusters": [
+        "pages"
+      ],
+      "primary_cluster": "pages",
+      "tags": [],
+      "related_urls": [],
+      "permalink": "/learn/podcasts/",
+      "status": "reviewed",
+      "verified": true,
+      "sitemap": true,
+      "readiness": {
+        "title_present": true,
+        "description_present": true,
+        "permalink_present": true,
+        "h1_present": true,
+        "substantive": true,
+        "body_characters": 1390,
+        "heading_count": 0,
+        "headings": [],
+        "internal_link_count": 4,
+        "decision": "ready",
+        "reason": "Markdown has the minimum title, description, permalink, heading, and substantive-content signals.",
+        "indexable": true,
+        "reviewed_retrieval_eligible": true,
         "routing_eligible": false
       }
     },

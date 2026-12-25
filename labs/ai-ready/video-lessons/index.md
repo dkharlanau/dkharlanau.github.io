@@ -11,7 +11,7 @@ sitemap: true
 last_reviewed: 2026-12-12
 review_method: "Agent editorial review of the course directory, exercises and evidence distinctions; individual speaker claims and linked lesson reviews remain separate."
 search_intent: "written AI engineering course with sequential lessons on agents, retrieval, evaluation and production"
-last_modified_at: 2026-12-22
+last_modified_at: 2026-12-25
 hide_global_cta: true
 tags: [ai, video-learning, agents, sap, architecture, security, evaluation, tools]
 career_impact: mapped
@@ -56,7 +56,7 @@ The course is for architects, consultants, analysts and developers who want to t
 
 **Technical walkthrough:** [AI Elements: What Runs Behind One Answer](/labs/ai-ready/engineering/ai-elements/). Trace the same warehouse question through inference, a tool call and the checks that make the answer usable.
 
-[Start Module 1 · Lesson 01](/labs/ai-ready/video-lessons/agent-harness-rebuild/)
+[Start Module 1 · Lesson 01](/labs/ai-ready/video-lessons/agent-harness-rebuild/) · [Podcast Reading List](/learn/podcasts/)
 
 The four modules build on each other: design the agent, give it evidence, evaluate its answers, then decide whether it is ready for a limited pilot. At each checkpoint, try the idea on a different case. Can you explain why your design works, what could break it, and how you would find out?
 
