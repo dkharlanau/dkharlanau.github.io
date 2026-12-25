@@ -301,6 +301,15 @@
           "words": 2062,
           "minutes_low": 14,
           "minutes_high": 18
+        },
+        {
+          "title": "A Valid AI Response Can Still Be Wrong",
+          "url": "/labs/ai-ready/engineering/structured-output/",
+          "source": "labs/ai-ready/engineering/structured-output.md",
+          "stop_before": "After listening",
+          "words": 2109,
+          "minutes_low": 14,
+          "minutes_high": 18
         }
       ]
     },

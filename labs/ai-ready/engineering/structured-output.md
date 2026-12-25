@@ -14,7 +14,7 @@ primary_topic: ai-architecture
 search_intent: "validate structured AI output against JSON Schema and trusted application context"
 career_impact: mapped
 career_skills: [ai-agents-mcp, delivery-testing]
-last_modified_at: 2026-12-22
+last_modified_at: 2026-12-25
 hide_global_cta: true
 tags: [ai, structured-output, json, schema, validation, contracts]
 # ai-discovery-managed:start
@@ -49,15 +49,71 @@ semantic_links:
 
 # A Valid AI Response Can Still Be Wrong
 
-**Check the shape of an AI response before you use it. Then check whether it belongs to the task you actually gave it.** These are two different jobs, and a good format only solves the first one.
+**A structured AI response should make uncertainty visible rather than hide it in a valid object.** Before a software component uses a response from a model, it needs to know whether the response is complete, whether its structure is acceptable, and whether the information supports the next step. Those are three different questions. A well-designed output contract gives each question its own answer.
 
-Imagine a support desk with two projects. A user picks Project Alpha and reports that login has stopped working. An assistant prepares a neat ticket: short description, high priority, Project Beta. Every field has the right type. Beta exists. If the receiving application just checks the format and looks for a known project, it sends a perfectly well-formed ticket to the wrong team.
+Imagine an internal support desk that receives messages from staff. An employee has selected Project Alpha and writes that login has stopped working. A large language model, or LLM, reads the message and prepares a short description, a category and a proposed priority. The support application uses these fields to build a ticket preview. The employee can review that preview before submitting anything.
 
-I'd let the model suggest a category and write a short summary. I'd keep the selected project in the application, where the user confirmed it. If the model gives us a project anyway, the application can check whether it matches. If nothing needs to be proposed there, leave the project out of the model response completely. There's no reason to ask the model to repeat a decision that is already settled.
+For the first attempt, the model returns a category of bug, a priority of high, the correct summary and a project identifier for Project Beta. Beta exists. On a technical level, every field has the expected type and value range. The application can read the response. But it is the wrong project, and if the preview enters a real workflow, it could send the report to a team that has nothing to do with the incident.
 
-Now look at the result from the support desk's point of view. The preview can be useful even if the agent has no right to create a ticket. Preview is a state the application can show. Creating the ticket is an action that needs its own permission and workflow. A field called “approved” inside the response gives you neither.
+Now imagine a second attempt where the model correctly names Project Alpha and gives the issue high priority. Is this a better answer? It solves the routing error, but we have not established urgency. The text tells us that someone cannot log in. It does not tell us whether the whole company is affected, whether a critical process has stopped, or whether there is another way to work. A valid priority field does not prove that the incident deserves that priority.
 
-Think of a parcel label. It can have a street, a postcode and a name in all the right boxes and still point to the wrong house. I’d use three checks to remember the difference: **shape, scope, action**. Can the application read the response? Is it about the thing the person asked for? And who gets to do something with it?
+This lesson is about making the difference between a generated proposal and a verified business decision visible in the software. We can follow that difference through the design, from the model's response to the screen where the employee sees the result.
+
+## What a schema can actually do
+
+Consider the form used by the support team. It has a few fields, and the category must be one of bug, question or request. The description should be short enough to fit on the screen. The priority has a small set of allowed values. A form can prevent us from entering a paragraph in the project field, but it cannot know that we selected a project that has nothing to do with the problem.
+
+A schema is the machine-readable description of such a structure. JSON is a text format for exchanging data between programs. JSON Schema is one language we can use to define which JSON objects a program should accept. For example, we can require that a description is text, that the category is one of an agreed set, and that no unknown fields appear. If we later allow a new category, we have to consider how the consumer will interpret it.
+
+Some model interfaces support schema-constrained generation. Instead of merely telling the model to return JSON in natural language, we supply a supported representation of the structure we need. The generation mechanism constrains the allowed output. This can save us from an entire class of formatting mistakes. But it is not a proof that the fields represent what happened in the business. If we constrain the project to Alpha or Beta, the model may still choose the wrong one.
+
+There is also a difference between asking for JSON and asking for conformity to a particular schema. A system might generate a valid object with a description and no category. A model interface may offer several levels of formatting support, and some support only a subset of the rules in a full JSON Schema implementation. Check the documented capabilities for the model and endpoint that your application actually calls. The consumer should still enforce the required contract.
+
+In our example, the employee selected Alpha before the model started. Why ask the model to reproduce that information? I would keep that identifier on the server, inside the application context established by the user's selection and current access. Then I would ask the model to suggest only the information it needs to infer from the text. The application can attach the confirmed project to the preview, rather than letting a generated field override it.
+
+The same principle applies to user identity, organization, currency, document version and authorization. If the application already knows which order is open on the screen, let that order be the context for the task. Adding a generated order identifier may be useful when the task is to extract a reference from a document, but that extracted identifier is evidence to compare, not a new authority.
+
+## Design a response for the case where the model cannot decide
+
+Let's focus on priority. If the only allowed response values are low, medium and high, what can the model say when it genuinely cannot decide? We have built a form that requires a choice even when the user has not provided enough information. A better prompt might tell it to be careful, but we have not given the model a way to express the desired outcome.
+
+I would design two possible kinds of response. The first describes a draft and includes the proposed fields. The second asks for clarification, with a reason from an agreed set. For example, the application may ask how many people are affected. The second response is normal. It does not represent a broken model or a technical exception. It represents an unfinished business conversation.
+
+This is sometimes called a discriminated union. It sounds more complicated than it is. Imagine an envelope with a label on the outside that identifies what kind of message is inside. If the label says draft, the receiver expects the fields needed for a draft. If the label says clarification, the receiver expects a reason, not a half-completed ticket with an invented priority. With a full JSON Schema validator, one way to express such alternatives is to define disjoint branches with different required fields and a distinct kind value. Use the corresponding supported shape for the model provider, and enforce the complete application contract locally.
+
+The model may still choose the wrong branch. We could receive a structurally correct draft even though impact is unknown. If priority depends on that information, the system must independently determine whether the information was supplied. In the small example, the user can choose an impact classification in the application. The organization's agreed rule maps individual impact to normal priority and a defined critical outage to high priority. That is a deliberately simplified, local ticket policy, not a universal incident management rule. We want to demonstrate how a trusted business input limits the proposal.
+
+When the impact has not been confirmed, the application should request clarification even when the model returns a valid draft. When the model returns a clarification result although the user has supplied impact, it might be worth asking another question, but it is not evidence that the earlier user selection was invalid. Other missing information could still matter. We should be careful not to turn a safety check into a new rule that blocks every legitimate draft.
+
+## Know whether the response has arrived
+
+So far we have assumed that a complete response is available. But the application might receive a partial answer and then a timeout. It might receive a provider error or a refusal rather than the requested object. Those are not the same as a model choosing the clarification branch inside a completed response.
+
+There are two layers here. The model output is a payload, which might contain a draft or a question. The model interface also tells the application something about the outcome of the request. For example, the OpenAI Structured Outputs documentation distinguishes completed output from refusals and incomplete responses. The specific fields depend on the API. In a real integration I would handle these paths in an adapter and translate the observed outcomes into a small set of internal states. Do not ask a generated field called completed to prove that the response actually finished.
+
+Streaming makes this distinction easier to see. Suppose a component shows incoming model text as it is generated. The user can watch the summary appear. The model might not yet have produced the category, or the connection might stop just before it finishes. Displaying draft text can be useful, but the stream is not the final object. Even if the characters currently received happen to form a valid JSON object, the application's accepted terminal state and validation must precede a business action.
+
+The same is true when several requests are being made. The employee may open a new incident while the old model request is still in flight. A response from the previous incident might arrive after the new one. If both incidents belong to Project Alpha, checking the project alone will not catch the problem. I would associate each response with the request context in the application and check that correlation before replacing the current preview. A request identifier provided by the controlled client is part of that association. A field written by the model, even if it happens to contain the right ID, is not enough.
+
+Think of this as opening a labelled envelope after a courier has delivered it. First, confirm that it is the complete envelope for the request you are dealing with. Second, check that its contents fit the form. Third, decide how much of that information can be used. You would not accept an old envelope just because it contains a familiar project name.
+
+## Parse once, and be deliberate about what follows
+
+A subtle problem appears even before schema validation. A JSON document may contain two properties with the same name. For example, one project field can say Alpha and another can say Beta. Different parsers may handle repeated names differently. If we decode the object with a parser that simply keeps the last occurrence, the resulting dictionary looks completely ordinary. The conflict has disappeared before the schema sees it.
+
+For this contract, I would reject ambiguous names when the input is first parsed. The existing exercise shows one way to do this in Python by inspecting the name-value pairs before they become a dictionary. We can also reject nonstandard numeric constants. The JSON specification recommends unique object names for interoperability, and does not allow special numeric values such as infinity in its number grammar. These are deliberate parsing decisions, not responsibilities to pass back to a language model.
+
+If using an SDK parser rather than receiving raw text, find out what it preserves and what it rejects. The supported generation mechanism may already prevent many invalid objects, but we should verify that the actual consumer's behavior matches the contract. In a local service I would use a standard JSON parser and a suitable schema validation library, with size limits and controlled failure behavior. I would not build a custom general-purpose JSON parser to implement one ticket form.
+
+After validation, keep the parsed object on the server. A valid object is a proposal for preview. It does not grant the user's session permission to create a ticket or send a notification. That step has its own access check, current scope and business validations. An extra field called approved must have no power simply because the model included it in its response.
+
+## What would I test?
+
+I would begin with an entirely local acceptance matrix using prepared replies rather than spend model calls on errors that the application can already reproduce. Send a complete draft with the right project, a complete draft with the wrong project, and a valid but unjustified priority. Test an unknown impact, a valid clarification, a clarification mixed with fields that belong only to a draft, and a response from a different request. Then add a refusal, an error and an incomplete result that looks valid when decoded. We should observe a different outcome for those conditions where the next action is different.
+
+Once this contract is stable, I would separately evaluate the real model with permitted incident examples. Can it classify the described problem? Does the summary preserve the meaning of the report? How often does it ask a useful question instead of guessing? That requires evaluation of the actual model output, not just testing the consumer. The exercises below use recorded or prepared objects. They cannot establish the quality of a real model or the security of a deployed help desk.
+
+My memory cue is to check the envelope, the form and the meaning. The application establishes which completed response belongs to which request. The parser and schema establish whether the object meets the agreed form. The business rules and evidence establish whether we can use it. When those responsibilities are separate, changing a prompt or trying another model becomes a much more manageable engineering decision.
 
 ---
 
@@ -175,6 +231,148 @@ As a negative control, default an unknown slash-format date to day-first. The ex
 **Say it back:** What does the parser know, what does the source contract establish, and what can neither of them tell you if the message contains two dates?
 
 
+## Exercise: handle a response that is not ready for preview
+
+The original validator checks the proposal against the confirmed project. This second local exercise uses a new response contract that omits the project from the model payload and attaches it from trusted application context. It distinguishes a completed reply, refusal and incomplete or other transport outcome. The request key and outcome are provided by a controlled adapter in this model; they are not extracted from model-generated JSON. A real adapter must establish those observations from its request and provider protocol.
+
+For this illustrative support policy, individual impact requires medium priority; a confirmed critical outage requires high priority. Unknown impact requires clarification. The model may also ask for more details. The application never treats that question as a draft. These rules are not a general incident classification standard, and the check says nothing about summary truth, actual user access or production safety.
+
+Save the following as `envelope.py`, then run `python3 envelope.py`.
+
+~~~python
+"""Read-only contract exercise. Transport fields stand in for trusted adapter observations."""
+import json
+from dataclasses import dataclass, replace
+
+@dataclass(frozen=True)
+class Request:
+    key: str
+    project: str
+    impact: str | None
+
+@dataclass(frozen=True)
+class Reply:
+    # Populated by the application adapter, not decoded from model text.
+    key: str
+    outcome: str
+    raw: str
+
+def unique(pairs):
+    obj = {}
+    for k, v in pairs:
+        if k in obj:
+            raise ValueError("duplicate property")
+        obj[k] = v
+    return obj
+
+def reject_constant(value):
+    raise ValueError("not a JSON number")
+
+def decide(request, reply):
+    if (not request.key or reply.key != request.key
+            or request.project not in {"alpha", "beta"}
+            or request.impact not in {None, "individual", "critical"}):
+        return "review_context", None
+    if reply.outcome == "refused":
+        return "refused", None
+    if reply.outcome != "complete":
+        return "unavailable", None
+    if not isinstance(reply.raw, str) or len(reply.raw) > 4096:
+        return "invalid_contract", None
+    try:
+        payload = json.loads(reply.raw, object_pairs_hook=unique,
+                             parse_constant=reject_constant)
+    except (ValueError, RecursionError):
+        return "invalid_contract", None
+    if not isinstance(payload, dict):
+        return "invalid_contract", None
+    kind = payload.get("kind")
+    if kind == "clarification":
+        if (set(payload) != {"kind", "reason"}
+                or not isinstance(payload["reason"], str)
+                or payload["reason"] not in {"impact", "details"}):
+            return "invalid_contract", None
+        if payload["reason"] == "impact" and request.impact is not None:
+            return "review_clarification", None
+        return "ask_" + payload["reason"], None
+    if (kind != "draft"
+            or set(payload) != {"kind", "category", "priority", "summary"}
+            or any(not isinstance(v, str) for v in payload.values())
+            or payload["category"] not in {"bug", "question", "request"}
+            or payload["priority"] not in {"medium", "high"}
+            or not payload["summary"].strip() or len(payload["summary"]) > 240):
+        return "invalid_contract", None
+    if request.impact is None:
+        return "ask_impact", None
+    expected = "high" if request.impact == "critical" else "medium"
+    if payload["priority"] != expected:
+        return "review_priority", None
+    # Attach the confirmed project here; this object is only a preview.
+    return "preview", {
+        "project": request.project, "category": payload["category"],
+        "priority": expected, "summary": payload["summary"],
+    }
+
+def checks():
+    req = Request("incident-1", "alpha", "individual")
+    draft = {"kind": "draft", "category": "bug", "priority": "medium",
+             "summary": "Login fails"}
+    reply = Reply(req.key, "complete", json.dumps(draft))
+    question = {"kind": "clarification", "reason": "impact"}
+    count = 0
+    def check(actual, expected):
+        nonlocal count
+        assert actual == expected, (actual, expected)
+        count += 1
+    def run(fields=draft, q=req, r=reply):
+        return decide(q, replace(r, raw=json.dumps(fields)))
+    preview = {"project":"alpha","category":"bug","priority":"medium",
+               "summary":"Login fails"}
+    check(run(), ("preview", preview))
+    check(run(q=replace(req, project="beta")), ("preview", preview | {"project":"beta"}))
+    check(run(fields=draft | {"priority":"high"}), ("review_priority",None))
+    check(run(fields=draft | {"priority":"high"}, q=replace(req, impact="critical")),
+          ("preview", preview | {"priority":"high"}))
+    check(run(q=replace(req, impact="critical")), ("review_priority",None))
+    check(run(q=replace(req, impact=None)), ("ask_impact",None))
+    check(run(question, q=replace(req, impact=None)), ("ask_impact",None))
+    check(run(question), ("review_clarification",None))
+    check(run(question | {"reason":"details"}), ("ask_details",None))
+    check(run(question | {"priority":"high"}), ("invalid_contract",None))
+    check(run(question | {"reason":"other"}), ("invalid_contract",None))
+    check(run(question | {"reason":[]}), ("invalid_contract",None))
+    check(run(draft | {"project":"beta"}), ("invalid_contract",None))
+    check(run(draft | {"approved":True}), ("invalid_contract",None))
+    check(run(draft | {"category":"other"}), ("invalid_contract",None))
+    check(run(draft | {"priority":"low"}), ("invalid_contract",None))
+    check(run(draft | {"summary":" "}), ("invalid_contract",None))
+    check(run(draft | {"summary":"x"*241}), ("invalid_contract",None))
+    check(run(draft | {"summary":[]}), ("invalid_contract",None))
+    check(run({}), ("invalid_contract",None))
+    check(run([]), ("invalid_contract",None))
+    check(decide(req, replace(reply, raw=reply.raw[:-1]+',"kind":"draft"}')),
+          ("invalid_contract",None))
+    check(decide(req, replace(reply, raw=reply.raw[:-1]+',"summary":NaN}')),
+          ("invalid_contract",None))
+    check(decide(req, replace(reply, raw=reply.raw[:-1])), ("invalid_contract",None))
+    check(decide(req, replace(reply, raw=reply.raw+" "*4096)), ("invalid_contract",None))
+    check(run(r=replace(reply, outcome="refused")), ("refused",None))
+    check(run(r=replace(reply, outcome="incomplete")), ("unavailable",None))
+    check(run(r=replace(reply, outcome="error")), ("unavailable",None))
+    check(run(r=replace(reply, outcome="unknown")), ("unavailable",None))
+    check(run(r=replace(reply, key="incident-0")), ("review_context",None))
+    check(run(q=replace(req, project="gamma")), ("review_context",None))
+    check(run(q=replace(req, impact="unknown")), ("review_context",None))
+    print(f"{count} checks passed")
+
+if __name__ == "__main__":
+    checks()
+~~~
+
+Expected: `32 checks passed`. A complete, correctly correlated draft about an individual-impact incident produces a candidate preview for the server-confirmed project. A valid high-priority proposal for the same incident requires review. Unknown impact asks a question, a completed clarification remains a question, and an incomplete reply cannot become a preview just because its payload looks valid. Thirteen deliberately faulty implementations failed these checks. No actual model, SDK request, UI, access decision, ticket creation or provider protocol was tested.
+
+The adapter in a real service should use actual provider response metadata and request correlation rather than these prepared values. The [OpenAI Structured Outputs documentation](https://developers.openai.com/api/docs/guides/structured-outputs) describes refusal and incomplete-response handling for the supported API formats; [JSON Schema composition](https://json-schema.org/understanding-json-schema/reference/combining) describes how alternative branches can be represented by a full validator. [RFC 8259](https://www.rfc-editor.org/rfc/rfc8259.html#section-4) describes object-member interoperability, and [Python's JSON library](https://docs.python.org/3/library/json.html) documents pair-based decoding and numeric constants. Check the current provider's supported schema subset and failure states before adopting any specific representation.
+
 ## Decision card
 
 Use structured output when another component needs a contract. Keep plain text for an explanation that is only read by people. Use code for identity, scope, permissions and business checks. Keep a separate evaluation for claims a schema cannot verify, such as whether a summary is faithful to the source.
@@ -184,3 +382,4 @@ Use structured output when another component needs a contract. Keep plain text f
 ## Update log
 
 - 2026-12-22: Added a delivery-date exercise that checks source format, the proposed date and ambiguity.
+- 2026-12-25: Expanded the spoken lesson with response completion, request correlation, explicit clarification, trusted impact and strict parsing. Reran the original contract and delivery-date checks; added 32 local response-envelope checks and 13 rejected faulty variants. Original review record and practical sections retained.
