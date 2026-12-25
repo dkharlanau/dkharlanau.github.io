@@ -283,6 +283,15 @@
           "words": 2051,
           "minutes_low": 14,
           "minutes_high": 18
+        },
+        {
+          "title": "A Citation Is Not the Whole Answer",
+          "url": "/labs/ai-ready/engineering/a-citation-is-not-the-whole-answer/",
+          "source": "labs/ai-ready/engineering/a-citation-is-not-the-whole-answer.md",
+          "stop_before": "After listening",
+          "words": 2081,
+          "minutes_low": 14,
+          "minutes_high": 18
         }
       ]
     },

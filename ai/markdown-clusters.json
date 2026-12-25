@@ -31880,10 +31880,17 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 3722,
-        "heading_count": 1,
+        "body_characters": 20550,
+        "heading_count": 8,
         "headings": [
-          "After listening: change one fact, not the citation"
+          "The difference between finding a document and proving a claim",
+          "Learn to review the answer in small decisions",
+          "Design a check that can change the system's behaviour",
+          "Test a pair, not just a collection of good answers",
+          "Let the user notice the difference",
+          "After listening: change one fact, not the citation",
+          "After listening: check coverage across approved passages",
+          "Update log"
         ],
         "internal_link_count": 3,
         "decision": "ready",
