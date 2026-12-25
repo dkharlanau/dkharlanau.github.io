@@ -32276,10 +32276,17 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 5871,
-        "heading_count": 1,
+        "body_characters": 22695,
+        "heading_count": 8,
         "headings": [
-          "After listening: test both sides of a tool upgrade"
+          "Where the compatibility problem lives",
+          "Build one decision on a common internal representation",
+          "When the measurement has already lost precision",
+          "Make a release plan the two teams can follow",
+          "Know when to retire the adapter",
+          "After listening: test both sides of a tool upgrade",
+          "After listening: preserve uncertainty in a less precise field",
+          "Update log"
         ],
         "internal_link_count": 6,
         "decision": "ready",
