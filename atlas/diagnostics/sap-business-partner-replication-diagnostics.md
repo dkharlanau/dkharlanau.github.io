@@ -1,6 +1,6 @@
 ---
 layout: default
-content_updated_at: 2026-12-10
+content_updated_at: 2026-12-25
 title: "SAP Business Partner Replication Diagnostics"
 breadcrumb_label: SAP Business Partner Replication Diagnostics
 article_visual: bp-replication-evidence
@@ -10,7 +10,7 @@ og_image_height: 630
 og_image_alt: "Trace source and selection, outbound message, transport, and target processing. A message handoff does not establish the target business result."
 description: "A source-backed SAP Business Partner replication guide for DRF selection, SOAP or ALE delivery, confirmations, key mapping, and duplicates."
 permalink: /atlas/diagnostics/sap-business-partner-replication-diagnostics/
-last_modified_at: 2026-09-24
+last_modified_at: 2026-12-25
 atlas_section: diagnostics
 domain: SAP AMS
 subdomain: Master data and MDG
@@ -69,6 +69,95 @@ sitemap: true
 
   <div class="note-body">
     {% include article-visual.html %}
+    <h2 id="listen-first-unproven-boundary">Listen: the first missing piece of evidence</h2>
+    <p>The principle is to diagnose a distributed process at its first unproven boundary. When an SAP Business Partner is replicated, a green message is a statement about one step, not a certificate for the entire business process. Before we send the data again, we should know what was selected, what was sent, what the receiver did with it, and which business object was affected. This principle helps us solve the incident without accidentally creating a second one.</p>
+    <p>Imagine that a company has a central master data system and two operational SAP systems. The central system is responsible for approving supplier data. The operational teams use their local supplier records when they create purchase orders. A supplier has changed its address. The change is approved in the central system, and the purchasing team in one country can see the new address. In the second country, the old address is still displayed. Both systems appear to have received messages today. Where would you begin?</p>
+    <p>I would start by writing down what the purchasing team actually needs. It is not a green interface monitor. It is the correct address on the correct supplier record in the second country. We also need to understand which address they are looking at. A document created before the change may still contain the previous information, while a new document may behave differently. If the local supplier master already contains the new address, we may be looking at document behaviour rather than a master data replication incident. The first question is about the object the user sees.</p>
+    <h3>Give the business object an identity</h3>
+    <p>A Business Partner, or BP, represents a person or an organisation. In SAP, roles and additional data allow that partner to participate in different business processes. A supplier used for purchasing needs purchasing-related data. If invoices are to be paid, the relevant accounting data must also be maintained. When we say that a BP exists in the receiver, we have not yet established that it contains everything that the business process requires.</p>
+    <p>Suppose the central record is partner one hundred and the local record is partner nine hundred. These numbers do not have to be equal. Different systems may assign identifiers independently. Key mapping is the link between identifiers that represent the same business object. An external number is only meaningful together with the system or identification scheme to which it belongs. Searching for partner one hundred in the receiver may therefore find nothing, or worse, a different person or company.</p>
+    <p>When I prepare a diagnostic case, I identify the source system, the partner identifier, the active change, the intended receiver and the required outcome. If a stable technical identifier such as a UUID is available for this interface, I include it too. This gives the investigation a common reference. We do not need to inspect every supplier, or expose their bank details or tax numbers, to determine whether a particular approved address change reached the right place.</p>
+    <h3>Separate the decision to send from the act of sending</h3>
+    <p>Now let us look at the Data Replication Framework, commonly called DRF. Imagine it as a dispatcher. The replication model describes the configured replication scope: what kind of data should be distributed and which business systems should receive it. Filters can narrow that scope. The outbound implementation is the part that prepares the data and invokes the relevant interface. The dispatcher does not itself guarantee that the receiver has accepted the result.</p>
+    <p>On the source side, a partner can be active but outside the replication selection for a particular receiver. This is why the successful update in the first country is helpful but not conclusive. It tells us that at least one path worked; it does not prove that the other path had the same filters, schedules or communication settings. One receiver may have been selected while the second was not.</p>
+    <p>In a classic ABAP system, the replication log can be examined with the transaction DRFLOG, where available. I would select the relevant period, replication model and object, then compare the evidence for the two receivers. If the second receiver was excluded, I would investigate why. Maybe the filter is correct and the business expectation is wrong. Maybe the approved change did not enter the scheduled replication run. Those are different decisions. A filter should not be removed just to make one record appear in a target system.</p>
+    <p>There is a useful distinction between no evidence and evidence of absence. If I have a complete selection log for the relevant run showing that the object was deliberately excluded, I can explain why it was not sent in that run. If the log has expired or I cannot access it, I cannot make the same statement. I need another reliable source, such as a retained message reference or an authorised check by the replication owner. The difference is important when someone asks us to run the interface again.</p>
+    <h3>Follow one message, not a colour</h3>
+    <p>Let us assume that DRF did select the partner for the second receiver. The next question is whether it produced the outbound message for this particular change. For a landscape using SOAP web services, the sender may create a Business Partner replication request. An integration platform such as SAP Cloud Integration may then carry or transform the request before it reaches the receiving SAP system. Not every landscape uses middleware, and not every DRF implementation uses SOAP. We must follow the path that is configured, rather than the path we remember from a previous project.</p>
+    <p>A message identifier or correlation reference allows us to follow one request across those components. On a suitable ABAP stack, SRT_MONI is the web service message monitor. If an integration platform is in the middle, its monitoring information may contain the relationship between the incoming and outgoing references. These references need not be identical. What matters is that we can connect the records with evidence, rather than assuming that two messages created at similar times are the same request.</p>
+    <p>Here is a small detail that can save hours. Suppose the interface monitor contains a successful message at eight in the morning, but the address was approved at ten. The message at eight may have carried an earlier version of the partner. The monitor is not lying. We are asking its status to prove a change that happened later. I would use the reference for the specific replication run and compare the content, or an authorised record of its content, with the expected change.</p>
+    <p>A response from an intermediate service may mean that it has accepted a request for further processing. It may not mean the receiving business application has changed a record. In an asynchronous integration, those steps can happen at different times. For a support team, this means that technical delivery and business processing deserve separate observations. A network success, a middleware success and an application success are useful signals, but their meanings are not interchangeable.</p>
+    <h3>Look inside the business result</h3>
+    <p>We have now found the message. It reached the second system. Imagine we read its approved payload and discover that the address segment does not contain the new address. The next useful investigation is on the sending or transformation side. Why would we ask the receiving team to fix the missing address if it never received that value?</p>
+    <p>Now change one detail. The actual request contains the new address, but the local system retains the old one. At this point we would look at the application processing, the address usage, transformation and validation rules, and whether the update was applied to the intended partner. A payload is the data carried by a message; it is not proof that every field was accepted. The application result establishes how the receiver handled it.</p>
+    <p>Partial updates require special care. An interface may distinguish between a field that is not included and a field that is explicitly cleared. Depending on the service and its configuration, a list of entries may represent additions to existing data or a complete replacement. SAP's partial data model and complete transmission indicators are relevant in some Business Partner SOAP scenarios. Do not assume that an omitted segment should be deleted. Read the applicable service contract before deciding what the missing data means. If the receiver has additional data maintained locally, a full replay can have a much wider effect than the correction we intended.</p>
+    <p>This is also a useful architecture discussion. Who owns the address, and who owns the local purchasing or accounting extension? If one system is authoritative for an attribute, the receiving system should not silently undo its change. But a centrally maintained BP does not necessarily mean every attribute in every receiving system belongs to the central master data team. A field-level ownership agreement turns a replication question into a decision that the right team can resolve.</p>
+    <h3>When the confirmation is missing</h3>
+    <p>Consider a final variation. The source system sent the request, but the confirmation did not arrive. The operations dashboard shows an uncertain result. An automatic retry looks attractive. Before using it, I want to know whether the receiving application already saved the intended change.</p>
+    <p>The safest first move is a read-only comparison using the source and target identity relationship. If the target partner exists and has the approved address, we have evidence of the business result. We may still need to reconcile the original request and its confirmation. A matching value alone does not prove which message produced it; another change could have produced the same result. If we have a correlated application result, however, there is a stronger basis for closing the incident.</p>
+    <p>If the response is missing and the target state cannot be established, resending is a new business decision. A repeated operation is called idempotent if applying the same logical operation again has the same intended effect. This property is not guaranteed just because an interface uses the same partner number or a reliable transport protocol. The receiver has to recognise the logical operation and handle it appropriately. The design must also account for a newer valid change that may have arrived in the meantime.</p>
+    <p>For example, the supplier address was changed again at eleven. An old message from ten arrives late. Even if the duplicate handling prevents a second new partner, we still have a problem if the older address replaces the newer approved one. Version checks, ordering or explicit reconciliation rules may be necessary. The correct solution depends on the interface and data ownership agreement. Those mechanisms must be verified in the actual receiving system; they cannot be inferred from an interface name.</p>
+    <h3>A helpful AI tool has a smaller role than we might expect</h3>
+    <p>An AI assistant can make this investigation easier. It can organise the available message references, summarise error texts, group similar incidents and suggest the next read-only check. But the model should not decide that an object was replicated just because a message looks successful. Give the assistant a small evidence contract instead. For each boundary, allow a result of proven, contradicted or unknown, together with its source reference. Validate system identifiers, partner identity and versions in application code. Show the suggested action to the accountable owner. No model-generated message should grant itself permission to repeat a business write.</p>
+    <p>I would begin with a simple rule-based diagnostic aid and add a language model when there is a genuine interpretation task. A rule can flag a reply belonging to a different receiver, or a message created before the approved change. A model may be useful when explaining an unfamiliar application log to a support analyst. The model does not need the whole supplier record or access to production write tools to do that job.</p>
+    <p>The value of this approach is not only a faster explanation. It creates a record of what the team knows and what it is still waiting to establish. When handing the incident to another team, say which partner and receiver were expected, identify the latest verified handoff, and name the first unresolved boundary. Add the source or target owner who can check it. That is much more actionable than asking everyone to inspect their interface.</p>
+    <p>Here is a way to remember the method for an interview or a support call: select, send, arrive, apply, identify. Selection proves scope. Sending proves that a request was created. Arrival proves that it reached the intended receiving boundary. Application proves the required business result. Identity connects that result to the right object and change. These are evidence questions rather than five guaranteed chronological steps. Some are established together; some need to be investigated in a different order. If the address is still wrong in the second country, explain which one you can prove, which you cannot, and what evidence would change your answer. That is a more valuable skill than memorising a list of transaction codes.</p>
+
+    <h2 id="after-listening-replication">After listening: classify the evidence</h2>
+    <p>Use Python 3.10 or newer to run the example below. Each flag represents independently checked evidence about one approved change for one receiver, not a field returned by an SAP API. A false flag means evidence contradicts the expectation; None means the evidence is missing. This deliberately simplified classifier only recommends the next read-only investigation. It never authorises a replay. A real implementation may need to revisit earlier stages when evidence conflicts.</p>
+    <p>In the address example, the last two cases contrast a matching target state without a correlated application result and a fully evidenced result. Change the receiving identity or change version and predict why the classifier will no longer close the case.</p>
+    <pre><code class="language-python"># Illustrative read-only evidence classifier. No SAP connection.
+from dataclasses import dataclass, replace
+
+@dataclass(frozen=True)
+class Evidence:
+    selected: bool | None = None
+    sent: bool | None = None
+    arrived: bool | None = None
+    identity_matches: bool | None = None
+    version_matches: bool | None = None
+    address_matches: bool | None = None
+    application_correlated: bool | None = None
+
+def next_check(e):
+    if e.selected is not True:
+        return "selection"
+    if e.sent is not True:
+        return "outbound request"
+    if e.arrived is not True:
+        return "delivery"
+    if e.identity_matches is not True:
+        return "identity"
+    if e.version_matches is not True:
+        return "change version"
+    if e.address_matches is not True:
+        return "payload and application"
+    if e.application_correlated is not True:
+        return "reconcile application evidence"
+    return "required result evidenced"
+
+good = Evidence(True, True, True, True, True, True, True)
+cases = [
+    (Evidence(), "selection"),
+    (replace(good, selected=False), "selection"),
+    (replace(good, sent=None), "outbound request"),
+    (replace(good, arrived=False), "delivery"),
+    (replace(good, identity_matches=False), "identity"),
+    (replace(good, version_matches=False), "change version"),
+    (replace(good, address_matches=False), "payload and application"),
+    (replace(good, application_correlated=None), "reconcile application evidence"),
+    (good, "required result evidenced"),
+]
+for e, expected in cases:
+    actual = next_check(e)
+    assert actual == expected, (e, actual, expected)
+    print(actual)
+print(f"{len(cases)} cases passed")
+</code></pre>
+    <p><strong>Expected result:</strong> nine classifications pass, including a wrong receiver identity, an old version, missing address data and missing correlated application evidence. These are local Python checks, not tests against SAP, a middleware service or an AI model.</p>
+    <p>For actual transaction and service evidence, see the diagnostic reference below and the SAP documentation on <a href="https://help.sap.com/docs/SAP_ERP/3eeb9608741f4ba484678c5288d6c962/64412aece113412eac43ca179dedb1d1.html">replication logs</a> and <a href="https://help.sap.com/docs/SAP_S4HANA_ON-PREMISE/44e06f22436c43e582db6ccd5250e29b/f69dc6a7cd2f418f9ae309b2906f2c57.html">BP confirmation</a>.</p>
+    <p>Use the following compact checks when you are working with the actual landscape. Exact monitor and service behaviour depends on the installed release and configuration.</p>
+
     <h2>Replication is a chain, not one status</h2>
     <p>A Business Partner can be correct in the source system and still be absent, incomplete, or duplicated in the target. The useful question is not simply whether “replication worked.” We need to know which decision in the chain was last proven.</p>
     <p>For the difference between DRF, ALE/IDoc, SLT and local CVI synchronization, see <a href="/atlas/data-quality/sap-master-data-replication-patterns/">SAP master data replication patterns</a>.</p>
@@ -122,6 +211,9 @@ sitemap: true
     <p><strong>The message exists but never reaches the target.</strong> Follow the configured SOAP, middleware, or ALE route. This is a delivery problem until evidence shows otherwise.</p>
     <p><strong>The target BP exists but one role or segment is missing.</strong> Compare payload scope with target processing. Check DRF segment filters, service coverage, CTI behavior where relevant, mapping, and target validation before resending the full BP.</p>
     <p><strong>A duplicate BP appears.</strong> Stop treating the incident as simple delivery. Establish source and target identifiers, confirmation history, key mapping, and how the target decided between create and update. Duplicate remediation can affect downstream documents and usually needs master-data governance ownership.</p>
+
+    <h2>Update log</h2>
+    <p><strong>25 December 2026:</strong> Added a spoken diagnostic walkthrough following an approved address change across two receivers, clarified evidence and replay boundaries, and added a locally checked Python evidence-classification example. The existing diagnostic reference and prior review date remain unchanged.</p>
 
     <h2>Official references</h2>
     <ul>
