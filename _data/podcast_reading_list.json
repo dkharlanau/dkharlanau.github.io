@@ -310,6 +310,15 @@
           "words": 2109,
           "minutes_low": 14,
           "minutes_high": 18
+        },
+        {
+          "title": "A Human Edit Is Not Always a Correction",
+          "url": "/labs/ai-ready/engineering/a-human-edit-is-not-always-a-correction/",
+          "source": "labs/ai-ready/engineering/a-human-edit-is-not-always-a-correction.md",
+          "stop_before": "After listening",
+          "words": 2025,
+          "minutes_low": 14,
+          "minutes_high": 17
         }
       ]
     },
