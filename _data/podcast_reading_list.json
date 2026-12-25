@@ -319,6 +319,15 @@
           "words": 2025,
           "minutes_low": 14,
           "minutes_high": 17
+        },
+        {
+          "title": "When the Record Is Not Enough",
+          "url": "/labs/ai-ready/engineering/when-the-record-is-not-enough/",
+          "source": "labs/ai-ready/engineering/when-the-record-is-not-enough.md",
+          "stop_before": "After listening",
+          "words": 2292,
+          "minutes_low": 15,
+          "minutes_high": 20
         }
       ]
     },
