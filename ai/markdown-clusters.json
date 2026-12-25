@@ -10436,8 +10436,8 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 7526,
-        "heading_count": 12,
+        "body_characters": 31487,
+        "heading_count": 16,
         "headings": [
           "Core idea",
           "Process and evidence map",
@@ -10449,8 +10449,12 @@
           "Useful measures",
           "Support takeaway",
           "Boundaries and process variants",
-          "Official references",
-          "Related Atlas Pages"
+          "Listen: follow the item to settlement",
+          "The sales order is not the shipment",
+          "From an outbound delivery to actual goods issue",
+          "Billing and accounting answer different questions",
+          "A payment received does not mean the invoice is cleared",
+          "The first missing transition is the beginning of the investigation"
         ],
         "internal_link_count": 10,
         "decision": "ready",

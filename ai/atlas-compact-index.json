@@ -4530,8 +4530,8 @@
         "Useful measures",
         "Support takeaway",
         "Boundaries and process variants",
-        "Official references",
-        "Related Atlas Pages"
+        "Listen: follow the item to settlement",
+        "The sales order is not the shipment"
       ],
       "sap_domain_keywords": [
         "business operations",
@@ -4561,8 +4561,8 @@
         "useful measures",
         "support takeaway",
         "boundaries and process variants",
-        "official references",
-        "related atlas pages",
+        "listen: follow the item to settlement",
+        "the sales order is not the shipment",
         "process",
         "source-backed",
         "explanation",
@@ -4601,11 +4601,12 @@
         "takeaway",
         "boundaries",
         "variants",
-        "official",
-        "references",
-        "related",
-        "atlas",
-        "pages"
+        "listen",
+        "follow",
+        "item",
+        "settlement",
+        "not",
+        "shipment"
       ],
       "expert_context": {
         "enabled": true,
