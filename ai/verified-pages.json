@@ -5,7 +5,7 @@
   "canonical_url": "https://dkharlanau.github.io/ai/verified-pages.json",
   "description": "Machine-readable inventory of all reviewed and verified indexable pages across the public site. Intended for AI agents and search crawlers that need to know which pages are trustworthy and retrieval-ready.",
   "source": "scripts/generate_atlas_artifacts.py",
-  "count": 526,
+  "count": 527,
   "collections": [
     "_blog",
     "_glossary",
@@ -14,6 +14,7 @@
     "datasets",
     "entities",
     "labs",
+    "learning",
     "scenarios",
     "skill-hub"
   ],
@@ -9830,7 +9831,7 @@
       "status": "reviewed",
       "verified": true,
       "last_reviewed": "2026-12-12",
-      "last_modified_at": "2026-12-22",
+      "last_modified_at": "2026-12-25",
       "author": "Dzmitryi Kharlanau",
       "tags": [
         "ai",
@@ -11556,7 +11557,7 @@
       "status": "reviewed",
       "verified": true,
       "last_reviewed": "2026-12-16",
-      "last_modified_at": "2026-12-16",
+      "last_modified_at": "2026-12-25",
       "author": "Dzmitryi Kharlanau",
       "tags": [
         "ai",
@@ -11667,7 +11668,7 @@
       "status": "reviewed",
       "verified": true,
       "last_reviewed": "2026-12-16",
-      "last_modified_at": "2026-12-16",
+      "last_modified_at": "2026-12-25",
       "author": "Dzmitryi Kharlanau",
       "tags": [
         "enterprise-architecture",
@@ -11756,7 +11757,7 @@
       "status": "reviewed",
       "verified": true,
       "last_reviewed": "2026-12-16",
-      "last_modified_at": "2026-12-16",
+      "last_modified_at": "2026-12-25",
       "author": "Dzmitryi Kharlanau",
       "tags": [
         "enterprise-architecture",
@@ -12122,7 +12123,7 @@
       "status": "reviewed",
       "verified": true,
       "last_reviewed": "2026-12-16",
-      "last_modified_at": "2026-12-16",
+      "last_modified_at": "2026-12-25",
       "author": "Dzmitryi Kharlanau",
       "tags": [
         "enterprise-architecture",
@@ -12491,6 +12492,19 @@
         "solution-design",
         "integration"
       ]
+    },
+    {
+      "url": "https://dkharlanau.github.io/learn/podcasts/",
+      "title": "Podcast Reading List | Engineering and Architecture",
+      "description": "Published engineering and architecture scripts ready to read aloud, with estimated duration and a private browser-based recording checklist.",
+      "type": "learning",
+      "section": "podcasts.md",
+      "status": "reviewed",
+      "verified": true,
+      "last_reviewed": "2026-12-25",
+      "last_modified_at": "2026-12-25",
+      "author": "",
+      "tags": []
     },
     {
       "url": "https://dkharlanau.github.io/scenarios/ai-pilots-for-sap-support-fail-before-value/",

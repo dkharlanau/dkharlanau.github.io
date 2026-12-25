@@ -1,0 +1,38 @@
+#podcast-reading-list [hidden] { display: none !important; }
+#podcast-reading-list .learn-routes li {
+  padding-block: var(--space-2);
+}
+#podcast-reading-list .learn-routes a {
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-1);
+  padding-block: var(--space-2);
+  overflow-wrap: anywhere;
+}
+#podcast-reading-list [data-podcast-progress] {
+  display: flex;
+  gap: var(--space-2);
+  align-items: center;
+  flex-wrap: wrap;
+  padding-block: var(--space-2);
+}
+#podcast-reading-list select {
+  max-width: 100%;
+  min-height: 2.75rem;
+  padding: .35rem .6rem;
+  color: var(--color-text);
+  background: var(--color-bg);
+  border: 1px solid var(--color-border);
+  border-radius: .35rem;
+  font: inherit;
+}
+#podcast-reading-list #podcast-queue-controls {
+  border: 1px solid var(--color-border);
+  border-radius: .5rem;
+  padding: var(--space-3);
+  margin-block: var(--space-4);
+}
+#podcast-reading-list select:focus-visible,
+#podcast-reading-list input:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}
