@@ -9,7 +9,7 @@ status: reviewed
 verified: true
 robots: index,follow
 sitemap: true
-last_modified_at: 2026-12-12
+last_modified_at: 2026-12-25
 last_reviewed: 2026-12-11
 review_method: "Agent source and independent editorial review of public RFPs, indexed SAP documentation and three locally executed synthetic RAC scenarios; 20 wrapper tests passed, no SAP tenant or business acceptance tested."
 search_intent: "How to prove SAP migration completeness and business correctness before cutover"
@@ -47,6 +47,68 @@ semantic_links:
 ---
 # Migration reconciliation: prove the load before cutover
 {: #the-load-is-green-can-the-business-use-the-data}
+
+Design the expected target data before you look at what the migration has produced. That is the principle I would use to prepare for an enterprise cutover. A migration can be technically successful and still leave a business with the wrong customers, prices or permissions. Reconciliation is how we make those differences visible. It is the process of comparing what should have happened with what actually happened, using an agreement that does not come from the result we are trying to check.
+
+Picture the last rehearsal before moving an order management process from an older ERP system to SAP S/4HANA. The loader has finished, the migration dashboard looks healthy, and both customer extracts contain the same number of rows. The team is under pressure to approve the load and concentrate on other problems. Someone in Sales opens a customer record and discovers that an order block is missing for one sales area. At the same time, another customer's sales area is absent from the new system. Those are not just two rows in a spreadsheet. One could allow an order that should not be accepted, and the other could prevent legitimate business.
+
+I want to separate the four questions that a release manager needs to answer. Did the loader run? Does the target contain the agreed population with the correct values? Can people execute their business processes with those records? And who accepts the remaining risk when the new system is opened? The questions are connected, but they require different evidence. It is very easy to answer the first and present it as the answer to all four.
+
+## How a matching count can mislead the team
+
+Start with a modest exercise. A customer identified as zero zero zero one exists in two organizational areas. One area has an order block and the other does not. Two further customers have one area each. That gives us four records in the source. Our target also has four. But the second area of the first customer has been replaced by an unexpected area, one of the other customer numbers has changed unexpectedly, and a block on a matched record is absent. Two keys match, two are missing and two are unexpected. A row count by itself cannot distinguish this load from a correct one.
+
+A key gives a record its identity. In our simple extract, we use the customer number together with the sales area. The sales area in an SAP setting identifies an organizational combination of sales organization, distribution channel and division. If we compare only the customer number, different organizational assignments may be collapsed into one. If we compare by a product name or remove leading zeros from identifiers without a business rule, we can accidentally treat separate records as the same object. We need to establish what identifies the record in this particular comparison, and how the source identity relates to the target identity.
+
+Once the keys are established, compare membership. Which keys are present on both sides? Which were expected but are missing? Which appear on the target even though the agreement did not include them? Also check uniqueness before turning the records into a lookup table. If a key occurs twice, a Python dictionary or an unchecked database join can hide the duplication or produce several matches. Depending on the data, either result can give us a misleading comparison.
+
+Only then do we compare the declared field values on matching records. The word declared is important. A blank value in an approved source field may intentionally represent the absence of a block. A missing column may instead mean the extraction is incomplete. An unavailable target value is different again. Treating all three as the same empty string can accept a record we actually could not verify.
+
+## Build the expected population using the migration agreement
+
+Let's change the case slightly. A company has decided to split an old organizational area ten into two successor areas, ten A and ten B. Area twenty will remain unchanged. Customer zero zero zero one is blocked in area ten and open in area twenty. The approved business rule says that the existing block must be carried to both new areas.
+
+Now the correct result is three target records, not two. If we insist on equal raw row counts, we will reject a correct transformation. If we match by customer alone, we might accept a target with a block in just one of the two successors. So where should we get the expected three rows?
+
+I would build them from the authoritative source snapshot and the approved mapping. For this example, the mapping is a small versioned list: area ten maps to ten A and ten B, while twenty stays twenty. The expected record for ten A carries the original block, as does ten B. The record for twenty remains open. We produce that set independently of the target and keep the mapping reference with it. The comparison now has a clear meaning. If ten B exists but its block is blank, that is a specific transformation or load discrepancy. If ten B is missing, that is a coverage issue.
+
+There is a complication when several source areas map to one target area. Suppose one predecessor is blocked and the other is open. Which outcome should survive the merge? A generic script cannot decide. Maybe the migration design requires a block if any predecessor is blocked. Maybe there is a different rule agreed with Sales, or the records represent different customer roles that must remain separate. I would stop the comparison at the ambiguous mapping and ask the owner to establish a rule. The small exercise in this study deliberately does not infer merge behaviour. It rejects overlapping destination identities and requires a separate approved cardinality and value policy.
+
+What if the migration team used the correct mapping to produce its loading file, and then reused precisely the same transformation code to calculate the expected output? That may be useful for checking whether the loader faithfully applied the prepared file, but a shared error could affect both the load and the comparison. For important rules, I would also have business-approved examples with expected outputs produced separately from the transformation. A reviewer could easily spot that both successors need the block in this three-row case. A set of these small cases gives us a way to check the transformation itself before running it over the entire population.
+
+## Make the two extracts comparable in time
+
+Assume that both extracts now contain the correct identifiers and the same values. Can we approve? There is still a question. The source was taken on Friday evening. The target was taken on Monday morning. Between those moments, the data owner might have changed a delivery address or removed a block. A real difference could be a valid later change rather than a failed migration. A match could also be accidental if the load and the later change have overwritten one another.
+
+A comparison cutoff is the point in the business history we intend to compare. In a simple migration rehearsal, we can extract a frozen source population and compare it with a target that has not received unrelated subsequent updates. If both systems must stay active, we need to establish the source change boundary and the corresponding target processing boundary. For example, the source might provide a stable snapshot and an ordered change log. The comparison can then include changes through a declared position, rather than comparing two extracts merely because their filenames carry the same date.
+
+This is not a requirement to use one particular database technology. Different business applications offer different mechanisms for extracting data consistently. Some provide version positions, some provide defined snapshot exports, and others require an operational freeze or a documented delta process. Confirm what the actual supported interface guarantees. Two timestamps written into a manifest are not proof that either system produced a consistent snapshot. If the team cannot establish a shared comparison context, I would call the result inconclusive instead of treating it as an approved migration.
+
+The same point applies to scope. If an export omits inactive customers or excludes an entire organization, a perfectly green comparison of the remaining rows does not tell us whether the intended population was loaded. Record the source selection and expected counts, the agreed exclusions, the mapping revision, the extraction evidence and the exact input files. A file fingerprint, such as a SHA-256 digest, lets us establish whether a report belongs to a particular file. It does not prove that the file came from the authoritative system or contains every record the business agreed to migrate.
+
+## Where I would put the reconciliation service
+
+The architecture contains two paths. The loading path extracts approved data, transforms it and uses a supported target interface or migration tool to create the records. The comparison path reads the relevant source and target evidence, builds the expected population under the approved rules, compares it with the observed target and produces an exception worklist. I would keep that comparison path read-only. It does not need permission to change customer master data simply because it can identify a difference.
+
+SAP's Migration Cockpit provides migration objects and supports simulation, mapping tasks and monitoring in the applicable migration scenarios. The precise supported approach depends on the edition, release and object. Use the built-in controls where they provide the required evidence. There is no architectural benefit in building a parallel comparison service just to reproduce a sufficient existing report. But when the programme has repeated rehearsals, complex transformations or several independent systems, a versioned comparison contract and reproducible exception report may be worth the extra work.
+
+For a first implementation, I would choose a small versioned configuration, Python or SQL, and an existing reconciliation runner if it already supports the required checks. Start with the approved identity, population and fields for one object family. Keep the evidence package and the rule version together. For a larger programme, consider a governed data-quality platform when the real difficulty is coordinating owners, remediation and long-running stewardship. The existing loading route can remain in place. The decision to buy another platform should follow from a missing capability, not the assumption that a bigger platform produces more trustworthy evidence.
+
+A large language model can help a consultant explain the worklist, group similar discrepancies or suggest questions to ask the data owner. If an exception is not clearly understood, the model can help draft an investigation, using information the analyst is authorized to see. It should not choose the mapping, decide that a missing block is harmless, or update the target on the basis of its explanation. These are deterministic controls and business decisions.
+
+## Move from a difference to a responsible decision
+
+A useful report does more than list incorrect values. It gives each exception a clear route. A source data problem belongs with the data owner. A mapping discrepancy needs investigation by the transformation owner and the business specialist. A rejected load needs the migration team's recovery procedure. A time or scope discrepancy requires evidence from the extraction owners. An agreed exception needs a named authority, exact scope and reason; the original finding remains visible. A target record that was not expected is not automatically a record we are allowed to delete.
+
+Suppose the team corrects the mapping and runs the load again. I would save a new evidence package rather than overwrite the previous one. The reviewer can see what changed between the two attempts. Then we repeat the independent comparisons and check the representative business processes. For example, use authorised test procedures to establish whether Sales can create an order for an open customer area and whether the intended restrictions apply to a blocked one. Good master data is necessary for that outcome, but it is not sufficient. Configuration, partner assignments, permissions and the surrounding process can still cause failures.
+
+An architect also has to clarify the acceptance criteria. A missing mandatory organization or a changed restriction can be sufficient to stop a release. A documented difference in an informational field might be acceptable if the owner agrees and the process is unaffected. That is a decision about the business effect, not a reason to hide a discrepancy from the comparison. I would avoid using a single percentage as the release gate. Ninety-nine point nine percent can conceal the one customer that matters most to a process.
+
+The local exercise in this study retains three actual observations from a pinned reconciliation engine: equal counts with mismatching keys and fields, a corrected target, and matching values with an incompatible declared cutoff. The new exercise focuses on an explicitly approved split and independently constructed expected records. Both are deliberately small. They help us test the comparison design without access to an ERP tenant, without loading data, and without implying a real business approval.
+
+When I review a migration plan, I keep four words in mind: population, meaning, time and ownership. Population tells us which records should exist. Meaning tells us what each field and transformation represents. Time tells us which version of the business we are comparing. Ownership tells us who can resolve differences and accept the outcome. If those four questions are answered, a successful loader becomes useful evidence within a much larger acceptance decision. If they are not, a green dashboard is a good reason to investigate, not a reason to open the new system.
+
+## After listening: comparison contracts and implementation
 
 The migration job has finished. Both files contain the same number of rows. Someone asks whether we can close the defect and move on. I would first ask a less comfortable question: are these the right records, in the right organizational scope, with the right business meaning?
 
@@ -241,3 +303,143 @@ The scope inventory is **v1, reviewed 11 December 2026**. It combines three disc
 <p id="e5"><strong>E5 — executable evidence:</strong> <a href="https://github.com/dkharlanau/reconciliation-as-code/tree/94d1d095a3072edb758214a32467a85d03bafcbd">Reconciliation as Code at the pinned revision</a>, the local wrapper and its tests. Existing <a href="/reusable-data-procedures/cases/sales-order-material-reconciliation/">Reusable Data Procedures reconciliation case</a> informed the separation of rules, input, exceptions and replay evidence. The wrapper is not a second RDP runtime or a production acceptance authority.</p>
 
 [SAP migration tools and loading boundaries](/labs/enterprise-context/integrations/data-migration/) · [Patterns P12, P14 and P17](/labs/solution-architecture-bytes/patterns/) · [Prepare a decision brief](/labs/solution-architecture-bytes/solution-navigator/) · [Task 18 and related problems](/labs/solution-architecture-bytes/tasks/)
+
+
+## After listening: build the approved split independently
+
+**Exercise.** Use the same two source records described above, with a formally declared one-to-two split and a one-to-one mapping for the remaining area. The expected population is built from the source plus the approved mapping before reading the target. Raw row counts differ by design. Each target key must appear exactly once; overlaps stop the exercise because a merge would require its own approved rule.
+
+This Python 3.10+ fixture models an already authorised mapping decision and a declared comparison context. Save it as `population.py` and run `python3 population.py`. The program produces a read-only scoped comparison. An explicit blank block is a valid string; a missing field is not. The files, mappings, source population and observations are prepared inputs. The exercise does not verify approval signatures, extract completeness, target permissions, SAP field semantics, financial history or concurrent changes.
+
+~~~python
+"""Prepared customer/area split example; read-only comparison, not SAP code."""
+from dataclasses import dataclass, replace
+
+@dataclass(frozen=True)
+class Row:
+    customer: str
+    area: str
+    block: str | None
+
+@dataclass(frozen=True)
+class Context:
+    scope: str
+    cutoff: str
+    mapping: str
+    complete: bool
+
+@dataclass(frozen=True)
+class Rule:
+    scope: str
+    version: str
+    approved: bool
+    areas: dict[str, tuple[str, ...]]
+
+CTX = Context("customer-area", "close-01", "split-v1", True)
+RULE = Rule(CTX.scope, CTX.mapping, True, {"10": ("10A", "10B"), "20": ("20",)})
+SOURCE = [Row("0001", "10", "01"), Row("0001", "20", "")]
+TARGET = [Row("0001", "10A", "01"), Row("0001", "10B", "01"), Row("0001", "20", "")]
+
+def index(rows):
+    result = {}
+    for r in rows:
+        if not r.customer or not r.area or not isinstance(r.block, str):
+            raise ValueError("invalid or missing field")
+        key = (r.customer, r.area)
+        if key in result:
+            raise ValueError("duplicate record")
+        result[key] = r.block
+    return result
+
+def expected_population(source, rule, context):
+    if rule.approved is not True or rule.scope != context.scope or rule.version != context.mapping:
+        raise ValueError("mapping not approved for this context")
+    source_index = index(source)
+    if not source_index:
+        raise ValueError("no source records in this exercise")
+    expected = {}
+    for (customer, area), block in source_index.items():
+        successors = rule.areas.get(area)
+        if not successors or any(not x for x in successors):
+            raise ValueError("unmapped source area")
+        for successor in successors:
+            key = (customer, successor)
+            if key in expected:
+                raise ValueError("overlap; explicit merge rule required")
+            expected[key] = block
+    return expected
+
+def compare(source, target, rule, source_context, target_context):
+    if (source_context != target_context or source_context.complete is not True
+            or not all((source_context.scope, source_context.cutoff, source_context.mapping))):
+        return {"status": "inconclusive context"}
+    try:
+        expected = expected_population(source, rule, source_context)
+        observed = index(target)
+    except ValueError as error:
+        return {"status": "inconclusive data", "reason": str(error)}
+    missing = sorted(expected.keys() - observed.keys())
+    extra = sorted(observed.keys() - expected.keys())
+    wrong = sorted(key for key in expected.keys() & observed.keys()
+                   if expected[key] != observed[key])
+    return {"status": "differences" if missing or extra or wrong else "scoped checks satisfied",
+            "expected_count": len(expected), "missing": missing, "extra": extra, "wrong": wrong}
+
+def checks():
+    count = 0
+    def check(actual, expected):
+        nonlocal count
+        assert actual == expected, (actual, expected)
+        count += 1
+    def run(source=SOURCE, target=TARGET, rule=RULE, sc=CTX, tc=CTX):
+        return compare(source, target, rule, sc, tc)
+    def status(**kwargs):
+        return run(**kwargs)["status"]
+    check(run(), {"status": "scoped checks satisfied", "expected_count": 3,
+                  "missing": [], "extra": [], "wrong": []})
+    check(expected_population(SOURCE, RULE, CTX),
+          {("0001","10A"): "01", ("0001","10B"): "01", ("0001","20"): ""})
+    wrong = [TARGET[0], replace(TARGET[1], block=""), TARGET[2]]
+    check(run(target=wrong)["wrong"], [("0001","10B")])
+    check(status(target=wrong), "differences")
+    check(run(target=TARGET[:1]+TARGET[2:])["missing"], [("0001","10B")])
+    check(status(target=TARGET[:1]+TARGET[2:]), "differences")
+    swapped = [TARGET[0], replace(TARGET[1], area="30"), TARGET[2]]
+    check(run(target=swapped)["missing"], [("0001","10B")])
+    check(run(target=swapped)["extra"], [("0001","30")])
+    check(status(target=swapped), "differences")
+    check(status(target=TARGET+[TARGET[0]]), "inconclusive data")
+    check(status(source=SOURCE+[SOURCE[0]]), "inconclusive data")
+    check(status(target=[TARGET[0],replace(TARGET[1],block=None),TARGET[2]]), "inconclusive data")
+    check(status(source=[replace(SOURCE[0],block=None),SOURCE[1]]), "inconclusive data")
+    check(status(rule=replace(RULE,approved=False)), "inconclusive data")
+    check(status(rule=replace(RULE,scope="supplier")), "inconclusive data")
+    check(status(rule=replace(RULE,version="old")), "inconclusive data")
+    check(status(rule=replace(RULE,areas={"10":("10A","10B")})), "inconclusive data")
+    check(status(rule=replace(RULE,areas={"10":("10A","10B"),"20":("10B",)})), "inconclusive data")
+    check(status(rule=replace(RULE,areas={"10":("10A","10A"),"20":("20",)})), "inconclusive data")
+    check(status(tc=replace(CTX,cutoff="close-02")), "inconclusive context")
+    check(status(tc=replace(CTX,scope="different")), "inconclusive context")
+    check(status(tc=replace(CTX,mapping="new")), "inconclusive context")
+    no_proof = replace(CTX,complete=False)
+    check(status(sc=no_proof,tc=no_proof), "inconclusive context")
+    no_cutoff = replace(CTX,cutoff="")
+    check(status(sc=no_cutoff,tc=no_cutoff), "inconclusive context")
+    check(status(source=[],target=[]), "inconclusive data")
+    check(status(target=list(reversed(TARGET))), "scoped checks satisfied")
+    check(status(target=[replace(TARGET[0],customer="1"),*TARGET[1:]]), "differences")
+    check(status(target=TARGET+[Row("0002","20","")]), "differences")
+    check(status(target=[replace(TARGET[0],customer=""),*TARGET[1:]]), "inconclusive data")
+    print(f"{count} checks passed")
+
+if __name__ == "__main__":
+    checks()
+~~~
+
+Expected: `29 checks passed`. For customer 0001 in area 10, the independently generated expected set contains 10A and 10B with block 01; area 20 remains open. If 10B is open, it is a wrong-value discrepancy. If 10B is replaced by area 30, the result contains both a missing and an unexpected key despite an equal expected/observed count. A missing mapping, unapproved version, duplicate source or target key, ambiguous merge, or incompatible comparison context prevents a reliable result. Twelve deliberately faulty implementations were rejected locally. No migration or corrective action is performed.
+
+**Evidence note.** See SAP's [Migration Process](https://help.sap.com/docs/SAP_S4HANA_ON-PREMISE/29193bf0ebdd4583930b2176cb993268/c67e14ff693e423aae2b96d9f3b0fc91.html) and [Migration Cockpit](https://help.sap.com/docs/PRODUCT_ID/d5699934e7004d048c4801b552f3b013/121b34742a904d10bca907bbf2fd5617.html) documentation for migration objects, mapping and simulation, and the stated release-specific boundaries. The original pinned runtime experiment was rerun on 25 December 2026: dirty target blocked, corrected target scoped checks satisfied, incompatible cutoff blocked even with all five data controls passing. This confirms the example only, not a product or migration acceptance claim.
+
+## Update log
+
+- 25 December 2026: expanded the spoken architecture reasoning for independent expected populations, identity, approved splits, comparison cutoffs, exception routing and business acceptance. Re-executed the three original pinned runtime scenarios, and added a separate 29-check split comparison fixture with 12 detected faulty variants. Original references, review date and practical material retained.
