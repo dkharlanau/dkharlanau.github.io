@@ -1,13 +1,32 @@
 #podcast-reading-list [hidden] { display: none !important; }
+#podcast-reading-list .learn-routes {
+  list-style: none;
+  padding: 0;
+  margin: var(--space-3) 0;
+}
 #podcast-reading-list .learn-routes li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: var(--space-3);
+  align-items: center;
+  border-top: 1px solid var(--color-border);
   padding-block: var(--space-2);
 }
+#podcast-reading-list .learn-routes li:last-child { border-bottom: 1px solid var(--color-border); }
+@media (max-width: 640px) {
+  #podcast-reading-list .learn-routes li { grid-template-columns: minmax(0, 1fr); gap: var(--space-1); }
+}
 #podcast-reading-list .learn-routes a {
+  display: grid;
+  text-decoration: none;
   grid-template-columns: minmax(0, 1fr);
   gap: var(--space-1);
   padding-block: var(--space-2);
   overflow-wrap: anywhere;
 }
+#podcast-reading-list .learn-routes a:hover strong,
+#podcast-reading-list .learn-routes a:focus-visible strong { text-decoration: underline; }
+#podcast-reading-list .learn-routes a span { color: var(--color-text-muted); }
 #podcast-reading-list [data-podcast-progress] {
   display: flex;
   gap: var(--space-2);
