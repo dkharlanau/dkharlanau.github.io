@@ -77,7 +77,7 @@ class Run:
     test: str
     test_revision: int
     build: str
-    environment: str
+    target: str
     sequence: int
     outcome: str
     observation: str
@@ -100,7 +100,7 @@ def assess(scope, links, runs, builds, build, environment):
         evidence = []
         for link in selected:
             relevant = [r for r in runs if
-                (r.test, r.test_revision, r.build, r.environment) ==
+                (r.test, r.test_revision, r.build, r.target) ==
                 (link.test, link.test_revision, build, environment)]
             if not relevant:
                 evidence.append(&quot;not executed&quot;)
@@ -146,7 +146,7 @@ expect(check(r=[])[0], &quot;evidence incomplete&quot;)
 expect(check(r=[])[1][&quot;same-channel&quot;], &quot;not executed&quot;)
 expect(check(r=[a])[1][&quot;different-channel&quot;], &quot;not executed&quot;)
 expect(check(r=[replace(a, build=&quot;B1&quot;), b])[1][&quot;same-channel&quot;], &quot;not executed&quot;)
-expect(check(r=[replace(a, environment=&quot;DEV&quot;), b])[1][&quot;same-channel&quot;], &quot;not executed&quot;)
+expect(check(r=[replace(a, target=&quot;DEV&quot;), b])[1][&quot;same-channel&quot;], &quot;not executed&quot;)
 expect(check(r=[replace(a, test_revision=1), b])[1][&quot;same-channel&quot;], &quot;not executed&quot;)
 expect(check(l=[replace(links[0], revision=1), links[1]])[1][&quot;same-channel&quot;], &quot;unlinked&quot;)
 expect(check(l=[links[0]])[1][&quot;different-channel&quot;], &quot;unlinked&quot;)
