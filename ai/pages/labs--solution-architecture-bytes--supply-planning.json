@@ -14,14 +14,14 @@
     "status": "reviewed",
     "verified": true,
     "last_reviewed": "2026-12-16",
-    "last_modified_at": "2026-12-16",
+    "last_modified_at": "2026-12-25",
     "evidence_review_mode": "Agent review of the public evidence and product scope. The scenario and size are illustrative. No client delivery or tenant test is claimed.",
     "publication_wave": null,
     "date_published": null,
-    "content_updated_at": "2026-12-16",
+    "content_updated_at": "2026-12-25",
     "last_reviewed_at": "2026-12-16",
     "schema_updated_at": null,
-    "significant_lastmod": "2026-12-16"
+    "significant_lastmod": "2026-12-25"
   },
   "search": {
     "intent": "From a promotion forecast in SAP IBP to a plant plan architecture, alternatives, risks and pilot size",
@@ -79,6 +79,10 @@
     {
       "title": "NHS Blood and Transplant · Supply chain planning market engagement",
       "url": "https://www.find-tender.service.gov.uk/Notice/076276-2025"
+    },
+    {
+      "title": "SAP S/4HANA Cloud Public Edition · Planning with Final Assembly (40)",
+      "url": "https://help.sap.com/docs/SAP_S4HANA_CLOUD/2bba750d1e124e1ea2a039bb1cd9b6c5/3923bf53d25ab64ce10000000a174cb4.html?q=Availability+Check"
     }
   ],
   "factual_review": {
