@@ -843,6 +843,15 @@
           "words": 2027,
           "minutes_low": 14,
           "minutes_high": 17
+        },
+        {
+          "title": "SAP Order-to-Cash Process",
+          "url": "/atlas/concepts/order-to-cash/#listen-item-flow-and-settlement",
+          "source": "atlas/concepts/order-to-cash.md",
+          "stop_before": "After listening",
+          "words": 2309,
+          "minutes_low": 15,
+          "minutes_high": 20
         }
       ]
     },
