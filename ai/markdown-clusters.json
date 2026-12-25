@@ -42971,13 +42971,15 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 3526,
-        "heading_count": 4,
+        "body_characters": 20719,
+        "heading_count": 6,
         "headings": [
           "What has to be live on Monday?",
           "Which records get a new SAP identity?",
           "Rehearse a small cutover",
-          "Who can call off the move?"
+          "Who can call off the move?",
+          "After listening: reconcile the obligation and history separately",
+          "Update log"
         ],
         "internal_link_count": 3,
         "decision": "ready",
@@ -43458,13 +43460,15 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 3473,
-        "heading_count": 4,
+        "body_characters": 22019,
+        "heading_count": 6,
         "headings": [
           "Would a better alert be enough?",
           "What can support infer from an alert?",
           "Trace one incident through the desk",
-          "How I would try to break the assistant"
+          "How I would try to break the assistant",
+          "After listening: verify the support boundary independently of a model",
+          "Update log"
         ],
         "internal_link_count": 1,
         "decision": "ready",
@@ -44066,13 +44070,15 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 3545,
-        "heading_count": 4,
+        "body_characters": 21803,
+        "heading_count": 6,
         "headings": [
           "One supplier or two legal entities?",
           "What survives the approval in MDG?",
           "Where the request can stop",
-          "What if approval succeeds only at the hub?"
+          "What if approval succeeds only at the hub?",
+          "After listening: prove the intended relationship",
+          "Update log"
         ],
         "internal_link_count": 1,
         "decision": "ready",
@@ -44362,13 +44368,15 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 3290,
-        "heading_count": 4,
+        "body_characters": 20418,
+        "heading_count": 6,
         "headings": [
           "Which pump belongs to whom?",
           "Where a shared intake splits in two",
           "Two paths through the depot",
-          "When the labels move"
+          "When the labels move",
+          "After listening: test the custody and decision boundary",
+          "Update log"
         ],
         "internal_link_count": 0,
         "decision": "ready",
@@ -45001,14 +45009,16 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 3969,
-        "heading_count": 5,
+        "body_characters": 22908,
+        "heading_count": 7,
         "headings": [
           "Establish who plans the journey",
           "Who can change the loading window?",
           "Compare ownership models",
           "Design for delayed and conflicting updates",
-          "Prove a limited lane"
+          "Prove a limited lane",
+          "After listening: check the accepted plan and charge evidence",
+          "Update log"
         ],
         "internal_link_count": 2,
         "decision": "ready",

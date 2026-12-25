@@ -14,14 +14,14 @@
     "status": "reviewed",
     "verified": true,
     "last_reviewed": "2026-12-16",
-    "last_modified_at": "2026-12-16",
+    "last_modified_at": "2026-12-25",
     "evidence_review_mode": "Agent editorial review of linked product scope and illustrative decisions. No customer deployment, delivery metrics or tenant tests are claimed.",
     "publication_wave": null,
     "date_published": null,
-    "content_updated_at": "2026-12-16",
+    "content_updated_at": "2026-12-25",
     "last_reviewed_at": "2026-12-16",
     "schema_updated_at": null,
-    "significant_lastmod": "2026-12-16"
+    "significant_lastmod": "2026-12-25"
   },
   "search": {
     "intent": "Customer returns and in-house repair in SAP S/4HANA architecture, pilot size and delivery risks",
@@ -69,6 +69,18 @@
     {
       "title": "Repair Quotation",
       "url": "https://help.sap.com/docs/SAP_S4HANA_CLOUD/adbae5bcd5994f159bf2847a11397b61/b0927d12a0c44b25a35aefbec44485e2.html"
+    },
+    {
+      "title": "Creating Returns Orders with Reference",
+      "url": "https://help.sap.com/docs/SAP_S4HANA_CLOUD/a376cd9ea00d476b96f18dea1247e6a5/cf078fc14bc44240b137269aba1f1787.html"
+    },
+    {
+      "title": "Customer Compensation",
+      "url": "https://help.sap.com/docs/SAP_S4HANA_CLOUD/a376cd9ea00d476b96f18dea1247e6a5/436368e8646443988837608bb121e92d.html"
+    },
+    {
+      "title": "Prepare and Release for Billing",
+      "url": "https://help.sap.com/docs/s4hana-cloud-best-practices/in-house-repair-3xk-br/prepare-and-release-for-billing"
     }
   ],
   "factual_review": {
