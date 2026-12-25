@@ -245,7 +245,7 @@ def inspect(order, deliveries, invoices, finance, complete=True):
         elif f.open_cents:
             issues.append("balance outstanding:"+i.key)
         elif not f.original_cleared:
-            issues.append("clearing unverified:"+i.key)
+            issues.append("clearing evidence missing:"+i.key)
     return tuple(issues) if issues else ("resolved",)
 
 o=OrderLine("O42",10,10,10000,"C1","P7","EUR")
@@ -267,7 +267,7 @@ case(("accounting missing:I2",),finance=(f1,))
 case(("balance outstanding:I1","accounting missing:I2"),finance=(replace(f1,applied_cents=50000,open_cents=10000),))
 case(("balance outstanding:I1",),finance=(replace(f1,applied_cents=50000,open_cents=10000,original_cleared=False),f2))
 case(("balance outstanding:I1",),finance=(replace(f1,applied_cents=50000,open_cents=10000,original_cleared=True),f2))
-case(("clearing unverified:I1",),finance=(replace(f1,original_cleared=False),f2))
+case(("clearing evidence missing:I1",),finance=(replace(f1,original_cleared=False),f2))
 case(("duplicate identity",),deliveries=(d1,d2,d2))
 case(("duplicate identity",),invoices=(i1,i2,i2))
 case(("duplicate identity",),finance=(f1,f2,f2))
@@ -298,7 +298,7 @@ for args,expected in cases:
     assert inspect(**args)==expected, (args,expected,inspect(**args))
 print(f"{len(cases)} checks passed")
 </code></pre>
-    <p><strong>Expected:</strong> 34 checks pass. For six and four pumps issued, billed, posted and properly cleared, the modeled fulfillment and financial results are resolved. If the second invoice has no accounting record and the first has 100 euros outstanding, the result identifies both problems. Even a cleared original item is not sufficient if a linked residual remains. Duplicate identities, wrong item or payer, unverified cancellations, overbilling and incomplete evidence cannot produce a resolved result. Eleven incorrect shortcuts are detected by the separate offline check set.</p>
+    <p><strong>Expected:</strong> 34 checks pass. For six and four pumps issued, billed, posted and properly cleared, the modeled fulfillment and financial results are resolved. If the second invoice has no accounting record and the first has 100 euros outstanding, the result identifies both problems. Even a cleared original item is not sufficient if a linked residual remains. Duplicate identities, wrong item or payer, cancellations without sufficient confirmation, overbilling and incomplete evidence cannot produce a resolved result. Eleven incorrect shortcuts are detected by the separate offline check set.</p>
     <p>For a real implementation, obtain effective documents through supported read interfaces, validate document and item relationships, ensure complete data collection and reconcile accounting and clearing evidence in the authorized landscape. This practice does not run an ERP system, simulate posting, check credit or availability, determine tax, or address every order-to-cash process variant. See SAP's <a href="https://help.sap.com/docs/SAP_S4HANA_CLOUD/a376cd9ea00d476b96f18dea1247e6a5/7269b753128eb44ce10000000a174cb4.html">billing document guidance</a>, <a href="https://help.sap.com/docs/SAP_S4HANA_CLOUD/a376cd9ea00d476b96f18dea1247e6a5/117e8357cb015c08e10000000a441470.html">billing cancellation guidance</a>, and <a href="https://help.sap.com/docs/SAP_S4HANA_CLOUD/918bca53037f408f91a2295d04ac16bc/279bad94d6414e05aab0cacf42eb3803.html?locale=en-US">partial payments compared with residual items</a>.</p>
     <h2 id="o2c-update-log">Update log</h2>
     <ul><li><time datetime="2026-12-25">25 December 2026</time>: added spoken item-level diagnosis, partial fulfilment, billing versus accounting, and clearing versus residual obligation. Added 34 offline checks with 11 rejected shortcuts; checked related technical sources. No real posting or system execution; previous reference material and source review preserved.</li></ul>
