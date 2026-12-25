@@ -36023,9 +36023,14 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 13002,
-        "heading_count": 13,
+        "body_characters": 29418,
+        "heading_count": 16,
         "headings": [
+          "Start with a business contract",
+          "Compare two configurations on the same work",
+          "Use a workload profile, not a single average",
+          "Work out what a useful result costs",
+          "Decide what evidence justifies the next change",
           "Design the comparison",
           "Capabilities to test",
           "Workflow controls and permissions",
@@ -36036,9 +36041,7 @@
           "Set the acceptance thresholds",
           "Build a representative test set",
           "Keep the comparison fair",
-          "Model choices for common tasks",
-          "Record the decision",
-          "Provider documentation"
+          "Model choices for common tasks"
         ],
         "internal_link_count": 3,
         "decision": "ready",
