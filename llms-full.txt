@@ -4992,6 +4992,177 @@ Home
 
 
 
+    Listen: responsibility, placement and retirement
+    The first decision about custom code is whether the business still needs the behaviour. Where the code runs is the second decision. If we reverse those two questions, a clean-core programme can spend a great deal of money rebuilding precisely the things that it should have removed.
+
+    Imagine a distributor preparing for an SAP S/4HANA upgrade. The current system has a custom order check. Before a sales order is accepted, the system checks whether a product can be sold to a particular type of customer in a particular country. It also records a reason when the order is rejected. The original implementation is twelve years old. Nobody wants to break it, but every major release seems to require another round of testing. One architect proposes moving it to a separate application on SAP Business Technology Platform, or BTP. Another suggests replacing it with standard configuration.
+
+    Both proposals could be sensible, but neither is ready for approval. We still have to understand exactly which decision the business needs. Is the rule a legal control? Does it protect an agreement with a supplier? Was it designed to compensate for something missing from a previous ERP release? These are three very different reasons for having a check. We cannot choose the right architecture until we know which reason applies.
+
+    Discover the responsibility, not just the source code
+
+    I would begin with an ordinary order. A customer asks to buy ten units of a product. What information does the system use to decide whether to accept that request? Where does the information come from? Who maintains it, and who can change it? What happens if the information is missing? Finally, what does the sales team see when an order is rejected?
+
+    We can follow this path through the application and write down the obligations it reveals. The rule must use the relevant customer category, product and destination. It must return the right business decision at the point where an order becomes binding. It must explain a rejection to the people who can resolve it. And if the source of the rule is not available, the system must follow an agreed exception process. An empty answer cannot quietly become permission.
+
+    Notice how we have changed the language of the discussion. We are no longer talking about keeping a program. We are talking about keeping a business capability. A capability is the ability to produce a defined outcome under particular conditions. The old program is only one implementation of that ability. It may contain several responsibilities that deserve different decisions.
+
+    For instance, the current program could validate the order, prepare an error message and store a history of decisions. A standard check might replace the validation while leaving the reporting need open. Keeping the original code merely because we need its history would be excessive. Equally, deleting the history because we no longer need the validation would be careless. We need to separate the responsibilities before we can separate the code.
+
+    Usage tells us where to look
+
+    Now consider another extension, a report with no recorded executions in the last three months. Is this a good retirement candidate? It is a good candidate for investigation. That is different from permission to remove it.
+
+    Suppose the report helps finance reconcile stock adjustments at year end. We collected usage information between February and April. Of course it looks unused. The observation took place during the wrong business cycle. A similar problem occurs with a recovery program that runs only after a rare integration failure. It can be valuable precisely because people rarely have to use it.
+
+    SAP provides tools for analysing custom ABAP code. The Custom Code Migration application can use collected usage information to help define which code needs to be considered in a migration. The SAP S/4HANA 2025 migration guide advises collecting a long enough history to include period-end activities, ideally a full year. The precise tool and scope depend on the source system and release. Usage information is evidence about observed execution, not a complete map of business obligations.
+
+    What would convince me that a report can disappear? I would look at the business calendar and monitoring coverage. I would investigate callers, scheduled jobs, interfaces, operational instructions, retained data and any external consumers. I would speak to the owner of the original responsibility. Then we would agree how to confirm that the business still works without the report. A documented decision to stop a report is not the same as a successful retirement.
+
+    Choose what needs to survive
+
+    There are four useful choices. We can retain the capability in its current form, replace it with standard functionality, rebuild it with a better design, or retire it entirely. These choices apply to a business responsibility rather than to every object in a technical inventory. One application may contain responsibilities that move in different directions.
+
+    Retaining is reasonable if we have a genuine need, a supported implementation and an owner who can operate it. It may be the right short-term answer while an upgrade is already under pressure. But I would attach a review condition. If a retained extension later relies on an interface that is no longer supported, or requires twice the expected support effort, the decision must be examined again. Retain does not mean keep forever.
+
+    Replacing with standard is attractive when the business accepts the standard result. Take our distributor. We might find a supported configuration that prevents the same prohibited sales. The test is not whether a configuration screen looks promising. It is whether the orders that must be accepted and rejected receive the expected result, including exceptions, authorizations and the moment of the check.
+
+    Rebuilding is appropriate when we must retain a capability but the current implementation causes unacceptable friction. Suppose there is now a requirement to combine SAP order data with a supplier's product restrictions service. A separate validation component may have a useful role in communicating with that service. We would still have to decide what occurs during a delay, what restrictions are stored locally, how long they remain valid, and which application makes the final order decision.
+
+    Finally, retirement is suitable when the need no longer exists. Perhaps a regional report was created for a process that closed two years ago. The business owner confirms that there is no successor requirement. Even here we need a transition plan. Retired software may have data that must be retained or exported, and integrations which expect a response. Deletion is usually the last step, not the first.
+
+    Where should a surviving extension live?
+
+    This is the point where clean core becomes a technical design question. A core system should use supported extension mechanisms and well-defined contracts, so that changes to the standard product do not unnecessarily break custom functionality. Clean core does not mean that every custom instruction has to run on another machine.
+
+    SAP documents several forms of extensibility. Key user extensibility provides certain configuration and application extension options within the system. Developer extensibility using ABAP Cloud can support custom logic within an appropriate application environment through released interfaces and extension points. Side-by-side extensibility places a separate application on a platform such as BTP and connects it through supported APIs or events. The available choices depend on the edition, release and specific application.
+
+    Here is the important distinction. Where must the business decision take effect? If the order check must prevent a transaction from being committed, a notification that arrives after the order was saved cannot replace it. An event-driven service is excellent for reviewing accepted orders or sending an alert. It is not automatically an appropriate place to enforce a rule before the order is accepted.
+
+    Imagine implementing the check as a remote service called by the order process. What if the service is slow? Do we allow the order, reject it, or put it into a state that requires review? The business must authorize that policy. A network failure should never choose the policy for us. We would need a time limit, appropriate retry behaviour, visibility into failure, and a way to recover the order without accidentally creating it twice. A separate runtime can isolate some kinds of change, but it introduces another boundary we must manage.
+
+    Where possible, I prefer a supported local control for an obligation that must be enforceable inside the order transaction. A separate component can help to maintain or distribute the information used by that control, if freshness and ownership are explicit. That is a design preference, not a claim that a suitable extension point exists for every order application. Check the actual system and the released contract for that purpose before promising the solution.
+
+    Measure the complete cost of a change
+
+    Let us return to the two competing proposals. Standard configuration costs money to adopt because people must learn it, data may need adjustment, and several order channels must be tested together. Rebuilding separately costs money too. We need to develop, deploy, monitor and support another service. It may also have advantages that neither of the other choices provides.
+
+    Here is a small numerical example. Retaining the extension requires twenty thousand euros of immediate work and fifty-five thousand a year to operate and change. A standard replacement costs one hundred and twenty thousand to introduce, then twenty-five thousand per year. These are illustrative planning figures, not actual customer costs or SAP prices.
+
+    Over three years, retaining costs one hundred and eighty-five thousand euros. Standard costs one hundred and ninety-five thousand. If we are only interested in the next three years, retaining wins on this simple calculation. Over five years, retaining costs two hundred and ninety-five thousand, while standard costs two hundred and forty-five thousand. The difference turns in favour of standard after about three years and four months, assuming the savings start immediately and costs stay constant.
+
+    But we need to be honest about the biggest assumption. The standard process must actually meet the requirements. If we introduce fifteen thousand euros of extra annual manual work because it does not cover a meaningful exception, the apparent five-year advantage disappears. Even worse, if a required regulatory check fails, it does not matter that the spreadsheet predicted savings. We cannot treat an unacceptable control failure as a cheap architectural option.
+
+    That is why I compare eligible options only after establishing process fit. Estimate costs using a shared time period, the same business scope and a realistic transition. Include recurring support, regression tests, platform consumption that really changes, and the time people spend coordinating deployments. An extension that is free to run can be expensive to change. A paid platform can be worth its cost if it enables a valuable capability with less overall friction.
+
+    Make retirement reversible until the evidence is sufficient
+
+    Before removing the current logic, I would plan the change like a small business migration. First collect examples of accepted and rejected orders and identify which applications rely on the result. Next test the target behaviour in a suitable environment. Separate any shadow comparison, where a proposed calculation is evaluated without deciding the actual order, from the authoritative check. A comparison must not accidentally send messages or post a second order.
+
+    At cutover, agree who owns the active decision and how we will know if something has gone wrong. Do not leave two controls that apply competing interpretations of the same business restriction. Keep a documented recovery route and a time-bounded way to restore the previous behaviour where feasible. Data changes may make a simple software rollback impossible, so design and test the recovery path rather than trusting a switch.
+
+    When the old component is no longer needed, reconcile outstanding cases and check consumers that still depend on the old output. A support team may need historical decisions after the new implementation is active. Preserve this ability for the applicable retention period. Only then remove unnecessary dependencies, schedules, permissions and code through the normal change process. We cannot count the expected savings until the operational burden has actually been removed.
+
+    There is a useful distinction here between the architectural recommendation and the release decision. We may recommend replacing the validation because the business case is compelling. We may still be unable to switch it off today because recovery tests are missing. That is not a contradiction. The recommendation describes the preferred destination. The release decision asks whether the evidence permits the next action.
+
+    If you want a short way to remember this process, use three questions. What responsibility survives? Where can it be enforced? What evidence lets us end the old implementation? These questions help us see beyond the name of a platform. In an interview, I would rather explain one extension through that reasoning than list twenty extensibility products. It shows how an architect connects a real business obligation with a technical boundary and the cost of living with the decision over time.
+
+    After listening: test the portfolio decision and removal gate
+    Use two independent outputs: a cost-ranked list of feasible target options and a gate for removing the old implementation. The example uses the figures in the discussion, whole euros, constant annual costs and no discounting. The gate represents an agreed evidence requirement for this case, not a universal SAP deletion rule. Each Boolean represents evidence that a responsible person or verified process has checked. The exercise cannot measure real usage, identify actual ABAP dependencies or make a production decision.
+    Copy the code into portfolio.py and run python3 portfolio.py using Python 3. No SAP system, external service or credentials are needed. First look at the three- and five-year totals. Then imagine that the standard option failed a control test, and see why it disappears from the eligible list. Finally change one field of the retirement record at a time: a required business cycle is missing, a consumer is still active, or the replacement is not authoritative. Even when standard wins the economic comparison, removal must remain blocked.
+    from dataclasses import dataclass, replace
+
+@dataclass(frozen=True)
+class Option:
+    name: str
+    change: int
+    annual: int
+    controls_pass: bool
+    owner: bool
+    supported: bool
+
+def compare(options, years):
+    eligible = [o for o in options if o.controls_pass and o.owner and o.supported]
+    return sorted(((o.change + years * o.annual, o.name)
+                   for o in eligible))
+
+@dataclass(frozen=True)
+class Retirement:
+    requirement_disposition: str
+    business_owner_approved: bool
+    observation_cycles: frozenset
+    required_cycles: frozenset
+    monitoring_complete: bool
+    dependency_inventory_complete: bool
+    open_consumers: int
+    retention_ready: bool
+    recovery_tested: bool
+    replacement_active: bool = False
+
+def retirement_gate(r):
+    return (
+        (r.requirement_disposition == "removed" or
+         (r.requirement_disposition == "replaced" and r.replacement_active))
+        and r.business_owner_approved
+        and r.required_cycles &lt;= r.observation_cycles
+        and r.monitoring_complete
+        and r.dependency_inventory_complete
+        and r.open_consumers == 0
+        and r.retention_ready
+        and r.recovery_tested
+    )
+
+retain = Option("retain", 20000, 55000, True, True, True)
+standard = Option("standard", 120000, 25000, True, True, True)
+rebuild = Option("rebuild", 150000, 35000, True, True, True)
+options = [retain, standard, rebuild]
+checks = [
+    compare(options, 3) == [(185000, "retain"), (195000, "standard"),
+                            (255000, "rebuild")],
+    compare(options, 5) == [(245000, "standard"), (295000, "retain"),
+                            (325000, "rebuild")],
+    compare([retain, replace(standard, annual=40000)], 5)[0] ==
+    (295000, "retain"),
+    compare([retain, replace(standard, controls_pass=False)], 5) ==
+    [(295000, "retain")],
+    compare([replace(standard, owner=False)], 5) == [],
+    compare([replace(standard, supported=False)], 5) == [],
+    compare([], 5) == [],
+]
+cycles = frozenset({"ordinary", "year-end", "recovery"})
+ready = Retirement("replaced", True, cycles, cycles, True, True, 0,
+                   True, True, True)
+checks += [
+    retirement_gate(ready),
+    retirement_gate(replace(ready, requirement_disposition="removed",
+                            replacement_active=False)),
+]
+# Each otherwise identical case must block removal.
+faults = [
+    {"requirement_disposition": "unknown"},
+    {"requirement_disposition": "required"},
+    {"replacement_active": False},
+    {"business_owner_approved": False},
+    {"observation_cycles": frozenset({"ordinary"})},
+    {"monitoring_complete": False},
+    {"dependency_inventory_complete": False},
+    {"open_consumers": 1},
+    {"retention_ready": False},
+    {"recovery_tested": False},
+    {"open_consumers": -1},
+]
+for fault in faults:
+    checks.append(not retirement_gate(replace(ready, **fault)))
+# A recommendation for the destination is not permission to remove the old code.
+checks.append(compare(options, 5)[0][1] == "standard" and
+              not retirement_gate(replace(ready, recovery_tested=False)))
+assert all(checks), [i for i, c in enumerate(checks) if not c]
+print(f"{len(checks)} local checks passed ({len(faults)} blocked variants)")
+
+    The expected result is 21 local checks, including 11 blocked variants. For a real portfolio, replace the illustrative inputs with a named capability owner, a representative monitoring window, dependency evidence, process-fit tests, a cost model and an approved change/recovery plan. SAP's Custom Code Migration Guide for SAP S/4HANA 2025 discusses collection and scoping; the SAP extension architecture guidance distinguishes on-stack and side-by-side choices. Confirm the applicable release and released API or extension point before implementation. The exercise does not perform an SAP conversion, validate a real extension or estimate actual platform cost.
+    Update log
+    25 December 2026: added the spoken decision walkthrough, an explicit distinction between transaction enforcement and separate runtime placement, a worked lifecycle-cost comparison, and a local evidence-gated retirement exercise. Existing framework, references and tables retained. The local exercise was executed; no SAP system was accessed.
+
     Core idea
     Most extension portfolios are not managed as portfolios. They are inherited. One report, user exit, sidecar app, integration rule, or workflow exception at a time. The result is a landscape where nobody can answer a basic management question: which custom logic still creates enough business value to justify its full lifecycle cost?
 
