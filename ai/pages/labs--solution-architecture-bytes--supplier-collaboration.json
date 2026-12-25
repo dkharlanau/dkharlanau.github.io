@@ -14,14 +14,14 @@
     "status": "reviewed",
     "verified": true,
     "last_reviewed": "2026-12-16",
-    "last_modified_at": "2026-12-20",
+    "last_modified_at": "2026-12-24",
     "evidence_review_mode": "Agent editorial review of linked product scope and illustrative decisions. No customer deployment, delivery metrics or tenant tests are claimed.",
     "publication_wave": null,
     "date_published": null,
-    "content_updated_at": "2026-12-20",
+    "content_updated_at": "2026-12-24",
     "last_reviewed_at": "2026-12-16",
     "schema_updated_at": null,
-    "significant_lastmod": "2026-12-20"
+    "significant_lastmod": "2026-12-24"
   },
   "search": {
     "intent": "Supplier collaboration across a procurement network architecture, pilot size and delivery risks",

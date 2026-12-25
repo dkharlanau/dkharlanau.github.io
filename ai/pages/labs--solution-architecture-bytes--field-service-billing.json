@@ -14,14 +14,14 @@
     "status": "reviewed",
     "verified": true,
     "last_reviewed": "2026-12-16",
-    "last_modified_at": "2026-12-16",
+    "last_modified_at": "2026-12-25",
     "evidence_review_mode": "Agent editorial review of linked product scope and illustrative decisions. No customer deployment, delivery metrics or tenant tests are claimed.",
     "publication_wave": null,
     "date_published": null,
-    "content_updated_at": "2026-12-16",
+    "content_updated_at": "2026-12-25",
     "last_reviewed_at": "2026-12-16",
     "schema_updated_at": null,
-    "significant_lastmod": "2026-12-16"
+    "significant_lastmod": "2026-12-25"
   },
   "search": {
     "intent": "From field service dispatch to billing in SAP S/4HANA architecture, pilot size and delivery risks",
@@ -73,6 +73,14 @@
     {
       "title": "United Utilities, field service planning requirement",
       "url": "https://www.find-tender.service.gov.uk/Notice/078893-2025/PDF#page=1"
+    },
+    {
+      "title": "SAP S/4HANA Inbound Events Confirmation",
+      "url": "https://help.sap.com/docs/SAP_FIELD_SERVICE_MANAGEMENT/fsm_integration/s4-inbound-events-confirmation.html"
+    },
+    {
+      "title": "Creating a Credit Memo Request with Reference to a Service Invoice",
+      "url": "https://help.sap.com/docs/SAP_S4HANA_ON-PREMISE/c9b5e9de6e674fb99fff88d72c352291/d522f0151e2f461894673460e0feb198.html"
     }
   ],
   "factual_review": {

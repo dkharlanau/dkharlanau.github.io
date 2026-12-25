@@ -42701,14 +42701,16 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 4018,
-        "heading_count": 5,
+        "body_characters": 13495,
+        "heading_count": 7,
         "headings": [
           "Define the commercial boundary",
           "What binds the approval to the order?",
           "Choose the application boundary",
           "Handle the order lifecycle",
-          "Prove the design with a buyer"
+          "Prove the design with a buyer",
+          "After listening: test a changing quote",
+          "Update log"
         ],
         "internal_link_count": 1,
         "decision": "ready",
@@ -43050,13 +43052,15 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 3487,
-        "heading_count": 4,
+        "body_characters": 19857,
+        "heading_count": 6,
         "headings": [
           "What evidence does Finance need?",
           "What did the recipient actually receive?",
           "Trace a rejected invoice",
-          "Would I roll this out to a second country?"
+          "Would I roll this out to a second country?",
+          "After listening: distinguish transport and business evidence",
+          "Update log"
         ],
         "internal_link_count": 1,
         "decision": "ready",
@@ -43245,13 +43249,15 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 3388,
-        "heading_count": 4,
+        "body_characters": 19975,
+        "heading_count": 6,
         "headings": [
           "What counts as a completed job?",
           "Which visit lines belong on the bill?",
           "Follow the van and the invoice",
-          "The part comes back on Monday"
+          "The part comes back on Monday",
+          "After listening: trace the approved actuals",
+          "Update log"
         ],
         "internal_link_count": 0,
         "decision": "ready",
@@ -43483,13 +43489,15 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 3305,
-        "heading_count": 4,
+        "body_characters": 19455,
+        "heading_count": 6,
         "headings": [
           "What problem is hidden in the inbox?",
           "Can two arrivals represent one liability?",
           "One delivery and two files",
-          "Would I pay for extraction?"
+          "Would I pay for extraction?",
+          "After listening: identify and match the invoice evidence",
+          "Update log"
         ],
         "internal_link_count": 1,
         "decision": "ready",
@@ -44676,8 +44684,8 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 8058,
-        "heading_count": 8,
+        "body_characters": 19702,
+        "heading_count": 9,
         "headings": [
           "What the buyer actually needs",
           "Where the two supplier channels meet",
@@ -44685,6 +44693,7 @@
           "Design the response loop",
           "A shipping date is not a delivery date",
           "After listening: test the planning rule",
+          "After listening: protect the accepted schedule",
           "Pilot with two supplier types",
           "Update log"
         ],
