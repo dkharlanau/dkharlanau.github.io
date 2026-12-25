@@ -774,6 +774,26 @@
           "words": 2366,
           "minutes_low": 16,
           "minutes_high": 20
+        },
+        {
+          "number": 45,
+          "title": "Selective BP replication: send only the customer block change",
+          "url": "/labs/solution-architecture-bytes/selective-bp-replication/",
+          "source": "labs/solution-architecture-bytes/selective-bp-replication/index.md",
+          "stop_before": "After listening",
+          "words": 2311,
+          "minutes_low": 15,
+          "minutes_high": 20
+        },
+        {
+          "number": 46,
+          "title": "Offline warehouse goods receipt with SAP S/4HANA: MDK, CAP or RAP?",
+          "url": "/labs/solution-architecture-bytes/offline-goods-receipt/",
+          "source": "labs/solution-architecture-bytes/offline-goods-receipt/index.md",
+          "stop_before": "After listening",
+          "words": 2310,
+          "minutes_low": 15,
+          "minutes_high": 20
         }
       ]
     },
