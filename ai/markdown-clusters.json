@@ -19569,9 +19569,15 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 4353,
-        "heading_count": 10,
+        "body_characters": 25003,
+        "heading_count": 16,
         "headings": [
+          "Listen: preserve the meaning of a partial update",
+          "A field can carry more than a value",
+          "A record has a business key, not only a customer number",
+          "From SAP segments to web service contracts",
+          "What if two applications change the record?",
+          "How I would implement and test the pattern",
           "The situation",
           "The mental model",
           "How to apply it",
@@ -19580,8 +19586,8 @@
           "Say it in a design review",
           "Trade-offs and failure modes",
           "Acceptance question",
-          "References and scope",
-          "Continue the design"
+          "After listening: rehearse the merge policy",
+          "Update log"
         ],
         "internal_link_count": 7,
         "decision": "ready",
