@@ -14,14 +14,14 @@
     "status": "reviewed",
     "verified": true,
     "last_reviewed": "2026-12-16",
-    "last_modified_at": "2026-12-16",
+    "last_modified_at": "2026-12-25",
     "evidence_review_mode": "Agent review of the public evidence and product scope. The scenario and size are illustrative. No client delivery or tenant test is claimed.",
     "publication_wave": null,
     "date_published": null,
-    "content_updated_at": "2026-12-16",
+    "content_updated_at": "2026-12-25",
     "last_reviewed_at": "2026-12-16",
     "schema_updated_at": null,
-    "significant_lastmod": "2026-12-16"
+    "significant_lastmod": "2026-12-25"
   },
   "search": {
     "intent": "Microsoft Fabric inventory reporting with SAP S/4HANA, Power BI design and pilot size",
@@ -79,6 +79,10 @@
     {
       "title": "South West London ICB · Technology Enablement contract details",
       "url": "https://www.find-tender.service.gov.uk/Notice/012646-2026"
+    },
+    {
+      "title": "SAP Help · Stock Transport Order with Delivery via Shipping",
+      "url": "https://help.sap.com/docs/SAP_S4HANA_ON-PREMISE/2d95c3180a974e0aad07556ee4d28e94/f960b6531de6b64ce10000000a174cb4.html"
     }
   ],
   "factual_review": {
