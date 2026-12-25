@@ -687,6 +687,36 @@
           "minutes_low": 15,
           "minutes_high": 19,
           "number": 38
+        },
+        {
+          "title": "SAP IDoc status 51 after a resend. Is it safe to reprocess?",
+          "url": "/labs/solution-architecture-bytes/idoc-reprocessing/",
+          "source": "labs/solution-architecture-bytes/idoc-reprocessing/index.md",
+          "stop_before": "After listening",
+          "words": 2157,
+          "minutes_low": 14,
+          "minutes_high": 18,
+          "number": 39
+        },
+        {
+          "title": "Migration reconciliation: prove the load before cutover",
+          "url": "/labs/solution-architecture-bytes/migration-reconciliation/",
+          "source": "labs/solution-architecture-bytes/migration-reconciliation/index.md",
+          "stop_before": "After listening",
+          "words": 2199,
+          "minutes_low": 15,
+          "minutes_high": 19,
+          "number": 40
+        },
+        {
+          "title": "SAP credit management: who owns the available credit?",
+          "url": "/labs/solution-architecture-bytes/credit-capacity/",
+          "source": "labs/solution-architecture-bytes/credit-capacity/index.md",
+          "stop_before": "After listening",
+          "words": 2367,
+          "minutes_low": 16,
+          "minutes_high": 20,
+          "number": 41
         }
       ]
     },

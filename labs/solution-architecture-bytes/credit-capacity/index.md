@@ -9,7 +9,7 @@ status: reviewed
 verified: true
 robots: index,follow
 sitemap: true
-last_modified_at: 2026-12-12
+last_modified_at: 2026-12-25
 last_reviewed: 2026-12-12
 review_method: "Agent review of SAP Help excerpts, four public KBA previews and ten local model tests. No SAP tenant test."
 search_intent: "SAP S/4HANA credit management design and concurrent sales order credit exposure"
@@ -55,6 +55,82 @@ semantic_links:
 ---
 # SAP credit management: who owns the available credit?
 {: #two-valid-credit-checks-one-broken-credit-limit}
+
+A credit check tells you whether a new commitment fits the available credit at a particular moment. It does not, by itself, protect that credit from the next request. The engineering principle for this lesson is to put the binding decision and the resulting commitment under one authority. We can use that principle whenever several channels compete for a shared business limit. Credit management is a particularly useful example because a small technical misunderstanding can create a real financial exposure.
+
+Imagine a distributor selling products through an internal sales organization and a customer portal. The customer has an agreed credit limit of one hundred thousand euros. Seventy thousand euros are already committed. The customer has thirty thousand left under this particular limit rule. A salesperson is preparing an order worth twenty thousand euros. Almost at the same time, the customer submits another twenty-thousand-euro order through the portal.
+
+Before we talk about SAP or integration, pause at this point. Each new order is smaller than the available thirty thousand. Both channels can be correct when they display that number. But if both turn the number into a promise, the commitments add up to one hundred and ten thousand euros. The design has broken its own rule, even though neither calculation was wrong. We have confused an observation with an action.
+
+In a credit process, the business may deliberately allow an order to exceed the nominal limit if an authorized analyst accepts the risk. That is a separate policy, not a technical failure. For this case, assume Finance has defined a hard limit without such exceptions. Our responsibility is to implement that policy and make deviations visible rather than decide what credit a real customer should receive.
+
+## A balance is not a booking
+
+Think of a small meeting room that is free between ten and eleven. Two people look at the calendar and both see an empty hour. The calendar has given them accurate information. If each person can promise the room without creating a booking, the two promises conflict. We can refresh the calendar more often, but there will always be an interval between reading it and acting on it.
+
+A credit balance has the same limitation. A cache, a synchronous API call and even a live database read can all provide a useful display. None of them automatically makes the next business action safe. We must identify the moment when the organization says that the order can proceed and make sure the amount can no longer be promised independently to another request.
+
+That does not mean an order must disappear when credit is insufficient. A system can retain the order in a state that requires a credit decision. It may acknowledge that the request has been received while withholding release for fulfillment. This distinction is also important for the customer's experience. A receipt should not look like a guarantee that goods will be delivered. A message saying that an order is under review may be more honest than a green success icon.
+
+My first question in a design workshop would therefore be about the meaning of acceptance. Does the portal take an order request, create a sales document, confirm credit approval, or promise delivery? Those are different events. Credit approval is also distinct from available-to-promise, which concerns the ability to provide goods on an agreed date. Two controls can succeed independently or one can prevent the order from progressing. I would not use one result as evidence of the other.
+
+## Understand what SAP is checking
+
+In SAP S/4HANA, Credit Management is part of Financial Supply Chain Management, often called FSCM. Sales and Distribution, or SD, calls the applicable check during configured business steps. Financial Accounting contributes relevant credit exposure, such as outstanding customer receivables. The exact checks depend on the rules configured for the credit account and the business process.
+
+Exposure means the amount that is already at risk under the credit policy. It is not simply the outstanding invoice balance. Depending on the configuration, open orders, delivery commitments, billing documents and open receivables can contribute at different stages. The purpose of the credit check is to examine the current business commitment in the context of those rules.
+
+We need to determine whose credit is being used. The person buying the goods may not be the party responsible for payment. A large customer might have its own sales offices but one central organization paying the invoices. In the documented SD design, the payer is a starting point for credit-account determination. The credit account and its segment must be resolved through the actual configured organizational and account relationships. This is not something the portal should guess from a displayed customer number.
+
+A credit segment lets the business manage limits within a defined organizational scope. A group may have a shared main-segment limit, local subsegments, or account relationships that reflect shared liability. These are business choices. Suppose the German sales organization has eighty thousand euros left under its local limit, but the whole group has only fifteen thousand left under a shared limit. A twenty-thousand-euro commitment can satisfy the local rule and still fail the group rule. If it is configured to check both, both constraints need to be met.
+
+There are also rules beyond the arithmetic. An account may have overdue debt, an expired limit, or a condition that requires manual attention. SAP allows credit check steps to be configured and applied to a document. I would start with the credit profile, the risk class, the checking rule, the account and segment determination, and the configured trigger in SD. Then I would follow the values shown in the credit-check log. A working API and a correct limit field do not establish that the correct policy was actually applied to an order.
+
+The detailed configuration in the second part of this article is deliberately written for reference, rather than as something we have to read aloud. The transaction names relate to particular SAP editions. Before implementing the same idea in another release, check the available business configuration, apps and integration interfaces. Do not assume that an on-premise extension point exists in Public Edition.
+
+## Choose where the decision happens
+
+The simplest architecture I would investigate is one where every channel submits its binding order through the supported SAP business process. The salesperson and the portal may have different interfaces, but they do not have competing rights to promise the same capacity. SAP decides according to the configured policy, and the channels communicate the resulting status. We still need to test what happens under actual parallel submission. Sharing an ERP system is not evidence that two operations are safely coordinated across every relevant account and integration route.
+
+If the portal sends a request asynchronously, we have another reasonable option. It can acknowledge submission immediately, retain a stable request identifier, and show a pending credit decision until the authoritative result arrives. The advantages are a simpler authority boundary and less pressure to implement a distributed decision. The disadvantage is that the customer may have to wait. In a business that needs immediate confirmation, this delay needs to be part of the design discussion.
+
+A third option is to create a shared reservation service. This is much harder to justify than it first appears. Every channel that can make a binding promise must participate. The service might serialize decisions for the same credit account using a transaction or another demonstrated concurrency control. It must know the applicable limit, the effective exposure, and which reservations have already been transferred into ERP. If one channel bypasses it, a perfectly implemented service cannot enforce a shared limit.
+
+For example, consider a proposed transaction that reads the current account state, applies the limit rule and records the accepted reservation. If all affected constraints are evaluated and updated in the same transaction, the second request observes the effect of the first. If the rules apply to a local and a main segment, the protection must cover both. A lock on a local segment alone cannot protect a shared parent. Database isolation, lock scope, retry behavior and transaction failure need to be checked together. I would build a small implementation of that control and test competing requests before choosing a framework or database.
+
+There is no reason to introduce this extra service if SAP already provides the required business behavior in the selected landscape. Nor should an integration team assume that SAP offers a supported remote operation to reserve credit just because a service can display it. The interface contract and the actual process must support the intended commitment.
+
+## Follow the commitment through the business process
+
+Suppose the first order has been accepted under our example policy. The exposure is now ninety thousand euros. Part of that order is delivered, then invoiced. What happens to the original commitment?
+
+In a conceptual ledger, it moves from one type of business commitment to another. If twelve thousand of a twenty-thousand-euro order has become a receivable, there may be eight thousand still open against the order and twelve thousand represented at a later stage. The important point is that we have not created an additional twenty thousand simply by creating a second document. In SAP the actual category values, timing and adjustments depend on document flow, pricing, billing relevance and the exposure settings. Reconcile the contributing documents; do not invent a correction by subtracting two aggregate balances.
+
+A similar problem appears when a custom reservation service creates an ERP order. Imagine that the external service reserved twenty thousand, and the ERP exposure report now includes the resulting twenty-thousand-euro commitment. If we add the external reservation to the reported ERP total without matching the business identity, we count the same obligation twice. If we remove the reservation as soon as the request is sent, before we can prove that ERP took responsibility, we may count neither.
+
+Here is the handover pattern I prefer to discuss with both teams. While the reservation is pending, it contributes to the available-capacity calculation. When an authoritative ERP observation proves the matching order and amount are included in the relevant exposure state, the local reservation can be replaced by that commitment. The read boundary and the replacement have to be coordinated. Do not transfer responsibility just because a response was successful or a document number exists. A successful response may describe a document that is still blocked, or an ERP report may not yet include the order.
+
+The example after listening uses a small ledger to demonstrate this accounting distinction. It represents complete exposure snapshots with a version, account and currency. It checks commitment identity and amount before replacing a local reservation. It is not the SAP algorithm and it does not simulate a real distributed transaction. Think of this as a way to specify the required behavior before deciding whether the systems can provide the necessary evidence.
+
+## A timeout is not a credit decision
+
+We also need to think about the moment when a remote request fails to return. Imagine the order was saved in SAP but the network connection broke before the portal received a response. If we immediately submit a new order with a new identity, we may create another commitment. If we release the reservation on timeout, another customer action may consume that amount while the first order still exists.
+
+A stable business request identity is useful here. It should identify the intended operation, with a defined organization, account, currency and amount, rather than identify only the network delivery attempt. A retry of the same operation should recover its result, not silently create another order. If the payload changes under the same identity, the system should detect a conflict and require a defined amendment. The receiving system must actually enforce the identity contract. Placing a UUID in an HTTP header is not sufficient.
+
+We can now distinguish recovery from reassessment. A held order might have been submitted when the available amount was too low. Ten thousand euros are later paid and the relevant exposure is reduced. We may now have capacity for it. Should a retry job automatically release the order? Not merely because the network request was repeated. Under the simple rule in this case, repeating a request retrieves the hold; a new authorized decision checks the current state. If the business wants automated reassessment after payment, specify the event and permitted rule, ensure the exposure change is effective and make the reassessment auditable. SAP's documented credit decision process supports checking and controlled release or rejection of a blocked document. Confirm the actual applicable workflow, not just the availability of a status field.
+
+## What I would want to see before release
+
+I would use a test account with known exposure and a clearly stated policy. Submit two different orders against it from the two channels with a synchronized start. Check the persisted business responses, the document status, the identified credit account and the resulting exposure independently of the user interface. Repeat with a shared main segment and different local channels. Also test where the payer is not the sold-to party.
+
+Then deliberately lose the reply after a save, compare the outcome of resubmission, change the limit between a provisional request and its decision, and simulate the effect of a payment reversal. For the handover, check whether the same commitment is counted twice or disappears when an ERP observation is delayed. A rejection test is equally important: try an unauthorized release and confirm that the actor cannot turn a hold into approval. These are concrete business acceptance tests, not just load-test numbers.
+
+I would trace the transaction from the portal request through the integration correlation identifier to the business document and credit check. Record the rule version and outcome where the supported interfaces permit it. Restrict sensitive credit details to authorized people; operational logs usually need identifiers and outcomes rather than payment histories or credit reports. An alert on unresolved outcomes is more useful here than a simple counter of HTTP failures.
+
+The idea I want to carry into other projects is to name three distinct things: the view, the decision and the commitment. A read tells us what the system knew. A decision applies the business rule to an action. A commitment is the durable effect that the next decision must take into account. If a portal can move from one to the next without knowing who owns the shared limit, I would change the architecture before improving its user interface.
+
+## After listening: SAP configuration and architecture reference
 
 For a shared hard limit, I would give the binding decision to the system that can account for every competing commitment. A portal can display an indicative balance. It can promise credit only if the decision also protects the amount against the next order.
 
@@ -235,3 +311,127 @@ The product references below draw on SAP Help excerpts reviewed on 11 December 2
 - <span id="s9">S9</span> — [Manage Credit Accounts](https://help.sap.com/docs/SAP_S4HANA_ON-PREMISE/3cb1182b4a184bdd93f8d62e3f1f0741/be5747120f22446dbaeabc02044722d3.html), [Public Edition DCD configuration](https://help.sap.com/docs/SAP_S4HANA_CLOUD/918bca53037f408f91a2295d04ac16bc/b899816c012c40c3ba6d510c02412e02.html), [Credit Check](https://help.sap.com/docs/SAP_S4HANA_CLOUD/918bca53037f408f91a2295d04ac16bc/811174d486d74c709469ef3d36f9b7bb.html).
 
 [Return to Solution Architecture Bytes](/labs/solution-architecture-bytes/) · [Prepare a decision brief](/labs/solution-architecture-bytes/solution-navigator/).
+
+## Exercise: transfer a reservation without counting it twice
+
+In this deliberately small local model, a complete account snapshot identifies the ERP commitments separately from its other exposure. Reservations remain in the comparison set while the matching ERP observation is being established. The model does not implement releases, amendments, real SAP exposure logic, currency conversion, authentication, persistence or concurrency. The snapshot completeness and authority flags are assumptions to establish outside this function, not a security mechanism. No data is sent to SAP.
+
+Save the following as `handover.py` and run `python3 handover.py`.
+
+~~~python
+"""Illustrative fixed-limit ledger; no ERP calls or actual locking."""
+from dataclasses import dataclass, replace
+
+@dataclass(frozen=True)
+class Commitment:
+    key: str
+    amount: int
+
+@dataclass(frozen=True)
+class Exposure:
+    account: str
+    currency: str
+    revision: int
+    complete: bool
+    authoritative: bool
+    other: int
+    matched: tuple[Commitment, ...] = ()
+
+def index(items):
+    result = {}
+    for item in items:
+        if (not item.key or type(item.amount) is not int
+                or item.amount <= 0 or item.key in result):
+            raise ValueError("invalid commitment")
+        result[item.key] = item.amount
+    return result
+
+def exposure_for_decision(previous, current, reservations):
+    """One account/currency, complete comparable snapshots; no releases."""
+    if (not previous.complete or not previous.authoritative
+            or not current.complete or not current.authoritative
+            or not previous.account or not previous.currency
+            or (current.account, current.currency) !=
+               (previous.account, previous.currency)
+            or type(previous.revision) is not int
+            or type(current.revision) is not int
+            or previous.revision < 0
+            or current.revision < previous.revision
+            or (previous.revision == current.revision and current != previous)):
+        return None
+    try:
+        old = index(previous.matched)
+        new = index(current.matched)
+        pending = index(reservations)
+        if (type(previous.other) is not int or previous.other < 0
+                or type(current.other) is not int or current.other < 0
+                or any(new.get(k) != v for k, v in old.items())
+                or any(pending.get(k) != v for k, v in new.items())):
+            return None
+        # "other" excludes the explicit matched commitments.
+        # Reservations not yet visible in ERP remain counted.
+        return current.other + sum(new.values()) + sum(
+            v for k, v in pending.items() if k not in new
+        )
+    except ValueError:
+        return None
+
+def decision(exposure, requested, limit=100_000):
+    if (exposure is None or type(requested) is not int or requested <= 0
+            or type(limit) is not int or limit <= 0):
+        return "review"
+    return "fits" if exposure + requested <= limit else "hold"
+
+def checks():
+    p = Exposure("group-01", "EUR", 1, True, True, 70_000)
+    a = Commitment("A", 20_000)
+    s = replace(p, revision=2, matched=(a,))
+    count = 0
+    def check(actual, expected):
+        nonlocal count
+        assert actual == expected, (actual, expected)
+        count += 1
+    def total(current=s, previous=p, reservations=(a,)):
+        return exposure_for_decision(previous, current, reservations)
+    check(total(p), 90_000)  # still reserved, not observed in ERP
+    check(total(), 90_000)  # handover, counted once
+    check(total(previous=s), 90_000)  # repeated observation
+    check(total(replace(s, revision=3), previous=s), 90_000)
+    check(decision(total(), 20_000), "hold")
+    check(decision(total(), 10_000), "fits")
+    check(decision(total(), 10_001), "hold")
+    check(decision(total(), 0), "review")
+    check(decision(total(), 10_000, 89_000), "hold")
+    check(total(replace(s, revision=3, other=60_000), previous=s), 80_000)
+    check(decision(total(replace(s, revision=3, other=60_000)),20_000),"fits")
+    check(total(p, previous=s), None)  # stale
+    check(total(s, previous=replace(s, revision=3)), None)
+    check(total(replace(s, revision=1)), None)  # conflicting revision
+    check(total(replace(s, complete=False)), None)
+    check(total(replace(s, authoritative=False)), None)
+    check(total(replace(s, account="other")), None)
+    check(total(replace(s, currency="USD")), None)
+    check(total(replace(s, matched=(Commitment("A", 19_000),))), None)
+    check(total(replace(s, matched=(Commitment("B", 20_000),))), None)
+    check(total(replace(s, matched=(a,a))), None)
+    check(total(reservations=(a,a)), None)
+    check(total(reservations=()), None)
+    check(total(replace(s, revision=3, matched=()), previous=s), None)
+    check(total(replace(s, other=-1)), None)
+    check(total(reservations=(Commitment("",20_000),)), None)
+    check(total(reservations=(Commitment("A",-20_000),)), None)
+    check(total(reservations=(a,Commitment("B",5_000))),95_000)
+    check(decision(None, 1), "review")
+    print(f"{count} checks passed")
+
+if __name__ == "__main__":
+    checks()
+~~~
+
+Expected result: `29 checks passed`. With 70,000 of unrelated exposure and reservation A for 20,000, the effective exposure remains 90,000 both before and after the matching ERP commitment becomes visible. A second request for 20,000 does not fit; a request for exactly 10,000 does under the example's hard-limit rule. The check rejects stale or conflicting snapshots, missing evidence, duplicate identities and different amounts. A missing previously observed commitment requires separate resolution, not an automatic credit release. Twelve intentionally faulty versions of this function failed the local checks. The existing ten-test ledger was also rerun. Neither experiment establishes actual ERP behavior.
+
+**Additional reading.** SAP's [Credit Exposure of Sales and Distribution Documents](https://help.sap.com/docs/SAP_S4HANA_ON-PREMISE/7b24a64d9d0941bda1afa753263d9e39/655cc418447e49218afbca8700a442e5.html), [Credit Check Process](https://help.sap.com/docs/SAP_S4HANA_ON-PREMISE/7b24a64d9d0941bda1afa753263d9e39/4e63bf186cc943be821bc0b8be3557a6.html) and [Check, Release, or Reject Sales Document](https://help.sap.com/docs/SAP_S4HANA_ON-PREMISE/3cb1182b4a184bdd93f8d62e3f1f0741/9522fb56efff4910a083706afe62c5e1.html) describe product concepts and configured decision processes. They do not establish the concurrency or reservation guarantees of a particular integration.
+
+## Update log
+
+- 25 December 2026: expanded the spoken explanation of credit authority, account and segment scope, provisional submission, shared limits, reservation handover and uncertain remote outcomes. Re-executed the existing ten local ledger tests and added a separate 29-check handover fixture with twelve rejected faulty variants. Retained the original technical practice, source register and review date.
