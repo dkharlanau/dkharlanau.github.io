@@ -744,6 +744,36 @@
           "minutes_low": 16,
           "minutes_high": 20,
           "number": 41
+        },
+        {
+          "number": 42,
+          "title": "Transport demand integration: SAP S/4HANA and external TMS",
+          "url": "/labs/solution-architecture-bytes/transport-demand-integration/",
+          "source": "labs/solution-architecture-bytes/transport-demand-integration/index.md",
+          "stop_before": "After listening",
+          "words": 2425,
+          "minutes_low": 16,
+          "minutes_high": 21
+        },
+        {
+          "number": 43,
+          "title": "SAP invoice approval: routing, identity and four-eyes control",
+          "url": "/labs/solution-architecture-bytes/approval-routing-and-identity/",
+          "source": "labs/solution-architecture-bytes/approval-routing-and-identity/index.md",
+          "stop_before": "After listening",
+          "words": 2367,
+          "minutes_low": 16,
+          "minutes_high": 20
+        },
+        {
+          "number": 44,
+          "title": "Document management for 65,000 users: architecture and sizing",
+          "url": "/labs/solution-architecture-bytes/enterprise-document-management/",
+          "source": "labs/solution-architecture-bytes/enterprise-document-management/index.md",
+          "stop_before": "After listening",
+          "words": 2366,
+          "minutes_low": 16,
+          "minutes_high": 20
         }
       ]
     },

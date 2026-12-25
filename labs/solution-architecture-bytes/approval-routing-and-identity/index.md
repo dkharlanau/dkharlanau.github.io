@@ -9,7 +9,7 @@ status: reviewed
 verified: true
 robots: index,follow
 sitemap: true
-last_modified_at: 2026-12-12
+last_modified_at: 2026-12-25
 last_reviewed: 2026-12-11
 review_method: "Agent review of indexed public requirements and SAP invoice-workflow documentation; proposed cross-system controls and pilot sizes remain untested."
 search_intent: "SAP S/4HANA supplier invoice approval WBS workflow dynamic approver original initiator four eyes"
@@ -48,6 +48,86 @@ semantic_links:
 ---
 # SAP invoice approval: routing, identity and four-eyes control
 {: #who-should-approve-an-invoice-when-the-creator-is-a-technical-user}
+
+**An approval is permission for a particular person to make a particular business decision.** It is not a green status attached to a document. When an invoice moves between applications, its submitter, its current content and the authority of the person approving it must remain clear. Otherwise, a technically successful integration can quietly remove the very control the workflow was supposed to provide.
+
+Imagine a maintenance company that receives an invoice for work carried out at one of its sites. The supplier sends a document for ten thousand euros. Anna, a project engineer, submits it through a purchasing portal. The portal creates a supplier invoice in the ERP system through an integration service. In SAP, the creator shown on the invoice is the communication account used by that service.
+
+The next step is approval. The company's policy says that the person responsible for the project must review the expense. If that person submitted the invoice, somebody else with the appropriate authority must review it instead. This is a form of separation of duties, sometimes called the four-eyes principle. We want another person to check a potentially important business action rather than allow one individual to request and approve it alone.
+
+Now ask a very ordinary question. What happens if the project owner is Anna? If the workflow compares the project owner with the communication account in SAP, they look like two different users. It sends the invoice to Anna. The application may show that a valid workflow was completed. Yet Anna has effectively approved her own submission.
+
+No one needed to break into a system. The problem was in the meaning of the information that crossed the interface.
+
+## Three identities in one transaction
+
+There are several people and systems involved in an approval. The integration service has a technical identity. It is allowed to connect to the ERP system and submit a particular type of message. The original submitter has a business identity. In our example, that is Anna. Finally, there is the actual person who makes the approval decision. We must record that person even if they are acting as a substitute for somebody else.
+
+The first identity explains who or what transmitted the message. The second explains who initiated the business request. The third explains who took responsibility for the decision. Authentication tells us that a party really is the identity it claims to be, within the degree of trust provided by the authentication process. Authorization tells us what that party is allowed to do. A communication account can be authenticated and authorized to create an invoice without having permission to approve the invoice as a business employee.
+
+I would therefore start at the boundary between the portal and ERP. When Anna logs in, the portal establishes who she is. When she submits the document, the portal records an authenticated reference to her business identity as part of the submission. The integration must preserve that reference through a trusted, supported contract. A service receiving the request can check its source, scope and integrity and map the reference to an employee identity recognized by the approval system.
+
+Why not simply add a field named submitted by and let the portal fill in Anna's email address? The problem is that a text field by itself is a claim. An untrusted caller could put somebody else's address there. Even a well-intentioned administrator could change it to make a failed workflow continue. The identity information needs to come from an authorized source, and any correction needs a controlled procedure and an audit trail.
+
+We should also be careful with aliases. Anna may have one user name in the portal and a different one in SAP. If she has access to a test or support account as well, comparing account strings may produce the wrong result. For a four-eyes control we care about the natural person, not merely whether two login names differ. This is why a trusted mapping to the same stable person reference matters.
+
+The system does not need to carry Anna's password or save her access token until the invoice is paid. A token can expire while an invoice is waiting for approval. The application needs to keep reliable evidence of the identity established at submission time; the integration service should use its own limited credentials for transport. Those are separate responsibilities.
+
+## Where does approval belong?
+
+Before selecting a workflow product, I would clarify which business action needs permission. An invoice can be entered or parked for further processing. It can then be posted, which creates an accounting effect. An invoice that has already been posted can also be blocked for payment. Releasing that block is different from approving the original accounting posting. A company may require more than one of these controls, but we cannot treat them as interchangeable.
+
+Suppose the finance team is concerned about recognizing an expense that has not been approved. If we allow the invoice to be posted and only place a payment block on it, we may have protected the payment but failed to protect the accounting action they were concerned about. Conversely, if the actual risk is paying an invoice with unresolved differences, a review at creation time might not be enough. Matching and other controls may produce new information afterward.
+
+SAP documents separate flexible workflow scenarios for supplier invoices parked as complete and for blocked invoices. Flexible Workflow is the mechanism through which you configure workflow conditions, steps and recipients, rather than implement every process from scratch. An approver can receive an assigned work item in My Inbox. We should establish which scenario is relevant to the business action, and then check what the standard workflow can do in the specific SAP edition and release.
+
+I would try to keep the approval close to the system that owns the invoice and its relevant state. That makes it easier to explain which document version was approved and to enforce the result before the financial action occurs. Sometimes a portal already owns the necessary approval and has a well-controlled integration into ERP. Sometimes we need a workflow across several systems. Either option may work, but only if we can show that an uncontrolled route through the ERP interface or user interface cannot bypass the required authorization.
+
+A green approval in a portal and an invoice number in SAP do not, by themselves, establish that connection. We need to know exactly which action the approval permits and how the system that executes the action verifies that permission.
+
+## One workflow, many responsibilities
+
+Now consider the same maintenance company after it expands. It has a hundred projects and a thousand individual work packages. In SAP Project System, a work breakdown structure, or WBS, represents the hierarchy of project work. A WBS element can be used as an accounting assignment, so the invoice can be associated with the work that should bear the cost.
+
+Imagine we create a separate workflow for each WBS element. Each workflow has a project reviewer and a financial approver. That will work for a small demonstration. But what happens when a project manager leaves? How many definitions have to change, and how can we prove we have updated the correct ones?
+
+I would prefer to model the stages once. The first step represents a review of the project cost. The second step represents an independent financial decision. The identities of the people who can perform these steps are not hard-coded into the process diagram. Instead, the system resolves them from governed responsibility data and the conditions of the invoice.
+
+For example, a project manager named David may be responsible for work package 12, while another manager is responsible for work package 13. The same process selects the appropriate project reviewer based on the accounting assignment. For finance, the amount and company code may determine which authorization is required. The process structure and the responsibility assignments each have their own lifecycle.
+
+There is an important difference between finding a responsible person and confirming that person has authority. A person may be listed as the WBS owner but lack the required approval role for the company code. Equally, a person may have a broad role in the system but not be the person responsible for this project. The business rules must define how these conditions fit together.
+
+An invoice can also cover more than one project. Perhaps six thousand euros belong to work package 12 and four thousand to work package 13. Should both project reviewers approve, or does the company use another authorized aggregation rule? That is a financial-control question. We should agree on the answer instead of silently taking the first accounting assignment returned by an API. If the business requires approvals from both owners, the workflow must know when both have actually been obtained.
+
+SAP's configuration documentation explains standard accounting-object responsibility mechanisms and a released extension called Determination of Workflow Agents for Supplier Invoice. A business add-in, or BAdI, is a supported extension point where specific logic can be introduced. I would check the standard recipients and responsibility assignments first. If they cannot express the agreed rule, I would examine the extension interface and available data in the target system. The existence of an extension does not prove that an original submitter field from a particular purchasing portal is available to it. We must verify that interface rather than assume it.
+
+## A task is not a permanent grant
+
+Let's return to Anna's ten-thousand-euro invoice. Imagine that it is now assigned to David, who has authority over this project. He goes on leave before opening the work item. Anna has been appointed as his substitute. The substitution may be legitimate for ordinary work, but it cannot automatically make Anna independent of her own submission.
+
+The same issue occurs when a person changes roles while a task is waiting. Perhaps David has been transferred to another department and has lost his authority over this WBS element. If we only checked on Monday, when the task was created, we may permit him to approve it on Wednesday even though he no longer has the relevant responsibility.
+
+I would separate routing from decision enforcement. Routing selects an appropriate recipient and creates a task. When someone actually approves, the application checks that the authenticated person is still an eligible actor under the relevant policy, has authority for this organization and amount, and is not prohibited from acting because of their role in the original submission. A substitute needs an effective delegation for this kind of decision, not just a link to somebody else's inbox.
+
+The task also needs to identify the version of the invoice it represents. Suppose David reviewed an invoice for ten thousand euros on Monday. On Tuesday somebody corrects its amount to twelve thousand euros. If we allow the old task to release the new invoice, his decision has been applied to something he did not review. Our business owner should define material changes. An amount, a currency, a supplier or an accounting assignment may be significant enough to require renewed approval. The safe default in this specific design is to create a new approval scope for material changes and prevent the old task from authorizing it.
+
+Think of the decision as a signed statement about a precise business object, rather than a stamp that can be moved to another object. We need a reference to the invoice, its approved revision, the task and the person who acted, together with evidence of the relevant policy and responsibility rules. A real workflow can preserve these records without exposing sensitive invoice details in every log.
+
+What if the reviewer clicks the approval button, the network drops and the application retries? We cannot assume the first action failed just because no response arrived. An authorized decision needs a stable identity so that a replay can be recognized. If the decision with that identity has already been stored, an identical retry should not create another approval. A different action reusing the same identity should be investigated or rejected. The final posting or release needs its own durable enforcement and recovery mechanism; recording an approval is not proof that a payment block was removed.
+
+## How I would test the design
+
+I would begin with a small local decision table rather than build a custom workflow platform immediately. Create one invoice, one initiator, an assigned project reviewer and an authorized substitute. Model the amount, company code, project and revision as part of the scope. Then test the normal approval and change one fact at a time.
+
+For example, ask the authorized reviewer to approve as a substitute for the project owner. Now revoke that delegation before the action is taken. The second action should not pass merely because the task exists. Use the same person as both submitter and substitute. Change the invoice amount after assignment. Present an old decision for a new revision. Give a user authority over the wrong company code. These cases reveal whether the system is checking the actual decision or only checking that somebody has a valid login.
+
+For a real implementation I would use the permitted ERP sandbox to test both manual and integrated submission. Compare the recorded technical account and the authenticated business submitter. Inspect the work item, routing decision, actual approver and authorization at the moment of approval. Exercise all supported posting or release routes and demonstrate that an old or unauthorized decision is not enough. Finally, interrupt one approval or downstream handover and verify that recovery preserves the business result without duplicate decisions or duplicate accounting effects.
+
+A normal workflow engine, authoritative identity data, an auditable policy and the ERP authorization model are the core of this solution. An AI assistant might summarize supporting documents for a reviewer or explain why a routing rule was selected. It should not be treated as the authority that grants financial permission. The rules need to produce a decision we can verify even if the assistant is unavailable.
+
+My memory cue is person, purpose and version. Who actually submitted the invoice and who is making the decision? What business action are they permitted to perform? Which version of the document have they reviewed? If I can answer those three questions and explain how the execution path enforces the result, I have a far stronger design than a workflow that merely sends an approval request to the right inbox.
+
+## After listening: approval design and implementation reference
 
 A supplier invoice reaches S/4HANA. Its creator is the communication account. The approval rule says that the cost-center owner must not approve an invoice they submitted. The integration works, but a key piece of business context has disappeared.
 
@@ -194,3 +274,168 @@ The same thinking applies to discount approvals, credit release, procurement req
 Reviewed 11 December 2026. The design is conceptual; exact extension, integration and workflow behavior in the target release remains to be verified.
 
 [Business Request Radar](/labs/solution-architecture-bytes/business-requests/) · [Pattern catalog](/labs/solution-architecture-bytes/patterns/) · [Task catalog](/labs/solution-architecture-bytes/tasks/)
+
+## Practice: verify the actual decision, not just the assigned recipient
+
+Use Python 3.10 or newer with no external packages. Save the code below as `approval.py` and run `python3 approval.py`. The inputs are prepared, already authenticated person references, exact invoice/task scope, current responsibility and delegation records, and earlier decisions. Monetary amounts are integer euro cents in the example, and times are illustrative integer ticks with an exclusive expiry boundary. The policy requires the current reviewer to have the right company, project, currency, action, stage and amount authority, independent of the original submitter and any earlier required approvers. A substitute also needs current delegation for that task. Prior approvals must themselves have been verified and bound to the same invoice revision; the exercise receives their stable person IDs as trusted inputs.
+
+~~~python
+from dataclasses import dataclass, replace
+
+@dataclass(frozen=True)
+class Scope:
+    invoice: str
+    revision: int
+    company: str
+    project: str
+    supplier: str
+    amount_cents: int
+    currency: str
+    action: str
+
+@dataclass(frozen=True)
+class Task:
+    key: str
+    scope: Scope
+    submitter: str
+    assigned: str
+    policy: str
+    stage: str
+    prior_people: tuple[str, ...] = ()
+
+@dataclass(frozen=True)
+class Grant:
+    person: str
+    company: str
+    project: str
+    currency: str
+    action: str
+    stage: str
+    limit_cents: int
+    starts: int
+    ends: int
+    active: bool
+
+@dataclass(frozen=True)
+class Delegation:
+    owner: str
+    substitute: str
+    task: str
+    starts: int
+    ends: int
+    active: bool
+
+@dataclass(frozen=True)
+class Request:
+    decision: str
+    task: str
+    scope: Scope
+    person: str
+    action: str
+
+# All person IDs are stable identities from an already authenticated and
+# validated mapping; request fields do not establish that mapping themselves.
+def evaluate(task, request, current_scope, current_policy, actor, submitter,
+             now, grants, delegation=None, recorded=(),):
+    if actor is None or submitter is None or task.submitter != submitter:
+        return "identity unresolved"
+    if request.person != actor:
+        return "identity unresolved"
+    # Recorded decisions only acknowledge exact retries, never authorize
+    # a new execution. No state mutation or ERP call is made here.
+    same_key = [r for r in recorded if r.decision == request.decision]
+    if same_key:
+        return "already recorded" if len(same_key) == 1 and same_key[0] == request else "decision conflict"
+    if task.key != request.task or task.scope != request.scope or task.scope != current_scope:
+        return "scope changed"
+    if task.policy != current_policy:
+        return "policy changed"
+    if request.action != task.scope.action:
+        return "wrong action"
+    if actor == submitter or actor in task.prior_people:
+        return "not independent"
+    if actor != task.assigned:
+        if not (delegation and delegation.active and delegation.owner == task.assigned
+                and delegation.substitute == actor and delegation.task == task.key
+                and delegation.starts <= now < delegation.ends):
+            return "not assigned"
+    if not any(g.person == actor and g.active and g.starts <= now < g.ends
+               and (g.company, g.project, g.currency, g.action, g.stage) ==
+               (current_scope.company, current_scope.project, current_scope.currency,
+                current_scope.action, task.stage)
+               and 0 < current_scope.amount_cents <= g.limit_cents for g in grants):
+        return "no current authority"
+    if any(r.task == task.key for r in recorded):
+        return "task already decided"
+    return "eligible to record"
+
+scope = Scope("INV-17", 1, "C1", "W12", "S-7", 1_000_000, "EUR", "release")
+task = Task("T1", scope, "A", "D", "v3", "project")
+grant = Grant("D", "C1", "W12", "EUR", "release", "project", 1_000_000, 1, 10, True)
+request = Request("R1", "T1", scope, "D", "release")
+delegation = Delegation("D", "B", "T1", 2, 8, True)
+substitute = replace(request, person="B")
+sub_grant = replace(grant, person="B")
+base = dict(task=task, request=request, current_scope=scope, current_policy="v3",
+            actor="D", submitter="A", now=3, grants=(grant,))
+cases = []
+def case(expected, **changes):
+    cases.append((dict(base, **changes), expected))
+
+case("eligible to record")
+case("eligible to record", actor="B", request=substitute, grants=(sub_grant,), delegation=delegation)
+case("identity unresolved", actor=None)
+case("identity unresolved", submitter=None)
+case("identity unresolved", submitter="OTHER")
+case("identity unresolved", request=replace(request, person="B"))
+case("scope changed", request=replace(request, task="T2"))
+for field, value in (("revision",2), ("amount_cents",1_200_000), ("supplier","S-8"),
+                     ("project","W13"), ("company","C2"), ("currency","USD"),
+                     ("action","post"), ("invoice","INV-18")):
+    case("scope changed", current_scope=replace(scope, **{field:value}))
+case("scope changed", request=replace(request, scope=replace(scope, revision=2)))
+case("policy changed", current_policy="v4")
+case("wrong action", request=replace(request, action="post"))
+case("not independent", task=replace(task, assigned="A"), actor="A",
+     request=replace(request, person="A"), grants=(replace(grant, person="A"),))
+case("not independent", task=replace(task, prior_people=("D",)))
+case("not independent", actor="A", request=replace(request, person="A"),
+     grants=(replace(grant, person="A"),), delegation=replace(delegation, substitute="A"))
+case("not assigned", actor="B", request=substitute, grants=(sub_grant,))
+for d in (replace(delegation, active=False), replace(delegation, ends=3),
+          replace(delegation, starts=4), replace(delegation, task="T2"),
+          replace(delegation, owner="X")):
+    case("not assigned", actor="B", request=substitute, grants=(sub_grant,), delegation=d)
+case("no current authority", grants=())
+for g in (replace(grant, active=False), replace(grant, ends=3),
+          replace(grant, starts=4), replace(grant, limit_cents=999_999),
+          replace(grant, company="C2"), replace(grant, project="W13"),
+          replace(grant, currency="USD"), replace(grant, action="post"),
+          replace(grant, stage="finance")):
+    case("no current authority", grants=(g,))
+case("no current authority", actor="B", request=substitute, delegation=delegation, grants=(grant,))
+case("already recorded", recorded=(request,))
+case("already recorded", recorded=(request,), grants=(), current_scope=replace(scope, revision=2))
+case("decision conflict", recorded=(replace(request, action="post"),))
+case("decision conflict", recorded=(request, request))
+case("task already decided", recorded=(replace(request, decision="OLD"),))
+
+def check(fn=evaluate):
+    for args, expected in cases:
+        actual = fn(**args)
+        assert actual == expected, (args, expected, actual)
+    return len(cases)
+
+if __name__ == "__main__":
+    print(f"{check()} checks passed")
+~~~
+
+Expected result: `43 checks passed`. The exact same invoice is eligible while David's grant is valid, and a substitute is eligible only while both the grant and the delegation are valid. Changed invoice scope, outdated policy, wrong organization, self-approval and expired responsibility all block a new decision. Eleven deliberately faulty shortcuts are rejected by the local check set. An identical already-recorded request is acknowledged as historical, even if the invoice has since changed: that status does not grant release or authorize any new effect. Conflicting reuse of a decision ID or a second decision on a closed task is rejected.
+
+This is a pure decision function using prepared inputs, not an identity provider, SAP extension, workflow engine or execution lock. In an actual system, obtain and validate the current invoice, task, authentication, identity mapping, policy, delegation and authorization using supported mechanisms; prevent concurrent changes between validation and the durable decision write, enforce uniqueness and bind any downstream release to the exact approved version. Verify the final accounting or payment outcome independently. None of those real-system controls was executed by this example.
+
+**Additional reading.** SAP documents [Flexible Workflow for Supplier Invoices in Public Edition](https://help.sap.com/docs/SAP_S4HANA_CLOUD/0e602d466b99490187fcbb30d1dc897c/73fe476d42454f5a95b1ee0ae7498d5e.html), [invoice-processing extension points](https://help.sap.com/docs/PRODUCT_ID/0e602d466b99490187fcbb30d1dc897c/5a27c5f57c3f4dffa6881ca587b22571.html) and the [separate release of blocked invoices](https://help.sap.com/docs/SAP_S4HANA_CLOUD/0e602d466b99490187fcbb30d1dc897c/ea000f40b88b4ff6b75e630aa2cf0e39.html). NIST's [SP 800-53 control catalog viewer](https://pages.nist.gov/oscal-tools/demos/csx/baseline-reviewer/) includes AC-5, Separation of Duties. These sources support the design context, not a claim that the proposed controls are already configured or compliant.
+
+## Update log
+
+- 25 December 2026: expanded the spoken explanation of trusted identity, approval scope, dynamic responsibility, substitution, revocation and version-bound recovery. Added a local 43-check decision exercise with 11 rejected incorrect variants; verified SAP documentation. Original source review, technical design, diagrams and acceptance criteria retained. No ERP, real identity provider, workflow or accounting action tested.
