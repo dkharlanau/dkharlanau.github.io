@@ -292,6 +292,15 @@
           "words": 2081,
           "minutes_low": 14,
           "minutes_high": 18
+        },
+        {
+          "title": "Keep the Meaning When a Tool Changes",
+          "url": "/labs/ai-ready/engineering/keep-the-tool-contract-stable/",
+          "source": "labs/ai-ready/engineering/keep-the-tool-contract-stable.md",
+          "stop_before": "After listening",
+          "words": 2062,
+          "minutes_low": 14,
+          "minutes_high": 18
         }
       ]
     },
