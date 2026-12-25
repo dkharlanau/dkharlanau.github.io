@@ -31928,12 +31928,18 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 3770,
-        "heading_count": 1,
+        "body_characters": 21655,
+        "heading_count": 7,
         "headings": [
-          "After listening: route the edit before you score it"
+          "The same edit can have different meanings",
+          "What did the assistant know?",
+          "How to collect feedback without teaching the wrong lesson",
+          "From review to a better system",
+          "After listening: route the edit before you score it",
+          "Separate model and system feedback",
+          "Update log"
         ],
-        "internal_link_count": 2,
+        "internal_link_count": 3,
         "decision": "ready",
         "reason": "Markdown has the minimum title, description, permalink, heading, and substantive-content signals.",
         "indexable": true,
