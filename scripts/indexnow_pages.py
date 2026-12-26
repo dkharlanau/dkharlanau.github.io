@@ -62,11 +62,15 @@ def deployed(repo, limit=2):
         receipt = next((s for s in statuses if s["state"] == "success"), None)
         if receipt:
             successful.append((deployment, receipt, statuses[0]["state"]))
-        if len(successful) == limit:
-            break
-    if not successful or successful[0][2] != "success":
-        raise ValueError("No active successful production Pages deployment")
-    return successful
+
+    # Native and custom Pages jobs can finish in reverse creation order.
+    # Only a current success may be submitted. Earlier receipts can serve
+    # as the baseline even after GitHub marks their deployments inactive.
+    successful.sort(key=lambda row: row[1]["created_at"], reverse=True)
+    for index, row in enumerate(successful):
+        if row[2] == "success":
+            return successful[index:index + limit]
+    raise ValueError("No active successful production Pages deployment")
 
 
 def prepare(repo, event, root):
