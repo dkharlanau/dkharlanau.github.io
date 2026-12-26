@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="560" viewBox="0 0 960 560" role="img" aria-labelledby="title desc">
+<title id="title">Exploded view of an unpowered paper enclosure model</title>
+<desc id="desc">A conceptual isometric paper model with a lifted cover, a removable board template on supports, a base, a front label and control marker, and a side connector template outside the opening. Labeled arrows show separate access for the eye, hand and cable. The illustration is not a drilling or wiring plan.</desc>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#37658f"/></marker></defs>
+<rect width="960" height="560" rx="22" fill="#f4f8fc"/>
+<g font-family="system-ui, sans-serif" fill="#173656">
+<text x="34" y="40" font-size="27" font-weight="700">Give every enclosure layer a purpose</text>
+<text x="34" y="67" font-size="16" fill="#59738a">Exploded paper model • illustrative only • no powered parts</text>
+<!-- lifted cover -->
+<g stroke="#365b77" stroke-width="2" stroke-linejoin="round">
+<path d="M255 164L465 88L710 173L498 250Z" fill="#d8e7f3"/>
+<path d="M255 164L498 250V266L255 180Z" fill="#b3cadc"/>
+<path d="M498 250L710 173V189L498 266Z" fill="#91b0c8"/>
+<path d="M285 170L465 104L670 175L498 238Z" fill="#edf4fa" stroke="#a0bbcf" stroke-dasharray="5 4"/>
+</g>
+<g stroke="#87a2b8" stroke-width="1.5" stroke-dasharray="6 6"><path d="M255 180V322M498 266V408M710 189V331"/></g>
+<!-- base -->
+<g stroke="#4b6578" stroke-width="2" stroke-linejoin="round">
+<path d="M228 355L450 274L744 374L521 455Z" fill="#e7dac3"/>
+<path d="M228 355L521 455V478L228 378Z" fill="#cbb58c"/>
+<path d="M521 455L744 374V397L521 478Z" fill="#aa936b"/>
+</g>
+<!-- rear panel and left wall -->
+<path d="M228 355L450 274V242L228 323Z" fill="#bacbd7" stroke="#4b6578" stroke-width="2"/>
+<path d="M450 274L744 374V341L450 242Z" fill="#d9e4ec" stroke="#4b6578" stroke-width="2"/>
+<!-- paper board supports -->
+<g fill="#a2b4c5" stroke="#486477" stroke-width="1.5">
+<path d="M386 324L405 317L423 323L404 330V341L386 335Z"/>
+<path d="M522 372L541 365L559 371L540 378V389L522 383Z"/>
+<path d="M477 291L496 284L514 290L495 297V308L477 302Z"/>
+<path d="M613 339L632 332L650 338L631 345V356L613 350Z"/>
+</g>
+<!-- board footprint intentionally paper, no wiring -->
+<g stroke="#225c76" stroke-width="2">
+<path d="M362 309L480 266L670 330L552 373Z" fill="#cce7e7"/>
+<path d="M362 309L552 373V379L362 315Z" fill="#90bdbf"/>
+<path d="M552 373L670 330V336L552 379Z" fill="#70a7a9"/>
+<path d="M476 303L516 288L568 306L528 321Z" fill="#eff7f7" stroke="#649a9d"/>
+<path d="M395 309L415 302L441 311L421 318Z" fill="#f3f6f8"/>
+</g>
+<text x="501" y="341" font-size="16" text-anchor="middle" fill="#225c76" transform="rotate(19 501 341)">BOARD TEMPLATE</text>
+<!-- front face -->
+<g stroke="#5d7485" stroke-width="2">
+<path d="M228 323L521 423V455L228 355Z" fill="#d5e4ef"/>
+<path d="M310 355L428 395V416L310 376Z" fill="#fff" stroke="#4d7290"/>
+<circle cx="469" cy="421" r="8" fill="#325d84"/>
+<path d="M521 423L744 341V374L521 455Z" fill="#c2d4df"/>
+<path d="M686 374L715 363V375L686 386Z" fill="#435d70"/>
+</g>
+<text x="327" y="370" font-size="11" font-weight="700" transform="rotate(19 327 370)">CHECK THE BAY</text>
+<!-- unplugged paper connector -->
+<g stroke="#365b77" stroke-width="1.7"><path d="M771 392L791 385L818 394L798 402Z" fill="#d8e4ed"/><path d="M771 392L798 402V414L771 404Z" fill="#b5c9d8"/><path d="M798 402L818 394V406L798 414Z" fill="#90aabd"/></g>
+<path d="M818 402Q846 410 854 432" fill="none" stroke="#6d8496" stroke-width="4" stroke-linecap="round"/>
+<!-- labels and clear paths -->
+<g stroke="#37658f" fill="none" stroke-width="2" marker-end="url(#arrow)">
+<path d="M180 162H238"/><path d="M540 92L540 146"/>
+<path d="M188 275H300L367 310"/>
+<path d="M189 461L228 461L261 382"/>
+<path d="M724 301L661 330"/>
+<path d="M796 358L724 374"/>
+<path d="M486 509L469 434"/>
+<path d="M198 395L306 378"/>
+</g>
+<g font-size="15" font-weight="600">
+<text x="40" y="156">Removable cover</text><text x="40" y="176" font-size="13" font-weight="400">lift path stays clear</text>
+<text x="540" y="88" text-anchor="middle">Room to open</text>
+<text x="40" y="268">Paper electronics</text><text x="40" y="288" font-size="13" font-weight="400">separate support layer</text>
+<text x="40" y="452">Rigid base</text><text x="40" y="472" font-size="13" font-weight="400">structure, not finish</text>
+<text x="733" y="292">Board removal</text><text x="733" y="311" font-size="13" font-weight="400">after disconnection</text>
+<text x="773" y="344">Cable exit</text><text x="773" y="362" font-size="13" font-weight="400">paper plug path</text>
+<text x="485" y="531" text-anchor="middle">Hand: reach the control</text>
+<text x="40" y="389">Eye: read the label</text>
+</g>
+<text x="34" y="548" font-size="12" fill="#59738a">Concept sketch, not to scale. It shows access requirements, not safe wiring, fastening or ventilation specifications.</text>
+</g></svg>
