@@ -136,6 +136,18 @@ normalize_whitespace %}
 <meta property="article:modified_time" content="{{ modified_raw | date_to_xmlschema }}" />
 {% endif %}
 
+<script>
+  // Keep cascade order if a local stylesheet request is interrupted.
+  document.addEventListener('error', function (event) {
+    const link = event.target;
+    if (!(link instanceof HTMLLinkElement) || link.rel !== 'stylesheet' || link.dataset.retried) return;
+    const url = new URL(link.href);
+    if (url.origin !== location.origin || !url.pathname.startsWith('/assets/')) return;
+    link.dataset.retried = 'true';
+    url.searchParams.set('retry', '1');
+    link.href = url.href;
+  }, true);
+</script>
 <link rel="stylesheet" href="{{ '/assets/material3.css' | relative_url }}?v={{ asset_version }}" />
 <link rel="stylesheet" href="{{ '/assets/main.css' | relative_url }}?v={{ asset_version }}" />
 <link rel="stylesheet" href="{{ '/assets/site.css' | relative_url }}?v={{ asset_version }}" />

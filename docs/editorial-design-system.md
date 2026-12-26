@@ -230,3 +230,15 @@ On the English homepage, the programme collection uses explanatory vector
 diagrams rather than decorative hero imagery. Titles and outcomes stay in HTML;
 the collection stacks at narrow widths. Its scope and ownership are registered
 as `home-programme-collection`.
+
+## Reading layout during a stylesheet interruption
+
+Keep the homepage's regular layout in site-focus.css. The shared layout layer
+uses low-specificity defaults for the existing portrait, margins and spacing.
+These defaults keep the content readable if the focus stylesheet is unavailable,
+including when JavaScript is disabled. They must not alter a normal render.
+
+The head retries a failed same-origin asset stylesheet once in its original
+position. Do not retry third-party font requests. The visual smoke test checks
+local stylesheets on each route and tests both recovery and fallback geometry
+on the homepage at desktop and mobile sizes.
