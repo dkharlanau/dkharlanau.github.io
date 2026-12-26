@@ -32924,12 +32924,19 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 4156,
-        "heading_count": 1,
+        "body_characters": 25690,
+        "heading_count": 8,
         "headings": [
-          "After listening: change the rule before the clock runs out"
+          "Three places to save work",
+          "What actually makes two requests equivalent?",
+          "A timer is not a policy change detector",
+          "Build the smallest system that can keep the promise",
+          "How would we know whether caching helped?",
+          "After listening: change the rule before the clock runs out",
+          "Guard a public fact before reusing it",
+          "Update log"
         ],
-        "internal_link_count": 2,
+        "internal_link_count": 4,
         "decision": "ready",
         "reason": "Markdown has the minimum title, description, permalink, heading, and substantive-content signals.",
         "indexable": true,

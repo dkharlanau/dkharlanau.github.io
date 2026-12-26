@@ -333,6 +333,18 @@
       "stop_before": "After listening",
       "group": "ai-deep-dives"
     },
+    "/labs/ai-ready/engineering/when-to-reuse-an-ai-answer/": {
+      "url": "/labs/ai-ready/engineering/when-to-reuse-an-ai-answer/",
+      "title": "When Can You Reuse an AI Answer?",
+      "teaches": "Distinguish model input, verified fact and answer caching; guard shared public reuse by scope, effective revision and freshness.",
+      "educational_level": "Intermediate",
+      "words": 2314,
+      "minutes_low": 16,
+      "minutes_high": 20,
+      "stop_before": "After listening",
+      "group": "ai-deep-dives",
+      "image": "/assets/img/learning/ai-engineering/public-policy-reuse.svg"
+    },
     "/labs/ai-ready/engineering/a-citation-is-not-the-whole-answer/": {
       "url": "/labs/ai-ready/engineering/a-citation-is-not-the-whole-answer/",
       "title": "A Citation Is Not the Whole Answer",
