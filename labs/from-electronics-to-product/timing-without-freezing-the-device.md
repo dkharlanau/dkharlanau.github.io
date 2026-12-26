@@ -8,7 +8,7 @@ verified: true
 robots: index,follow
 sitemap: true
 last_reviewed: 2026-12-21
-last_modified_at: 2026-12-21
+last_modified_at: 2026-12-26
 evidence_review_mode: selective_or_heuristic
 review_method: "Editorial and Arduino reference review, with offline timestamp replay checks. No board run claimed."
 search_intent: "how to use elapsed time to blink an Arduino LED without ignoring sensor input"
@@ -25,6 +25,10 @@ source_links:
     url: https://docs.arduino.cc/built-in-examples/digital/BlinkWithoutDelay/
   - title: "Arduino Language Reference: pulseIn()"
     url: https://docs.arduino.cc/language-reference/en/functions/advanced-io/pulseIn/
+  - title: "Arduino Language Reference: millis()"
+    url: https://docs.arduino.cc/language-reference/en/functions/time/millis/
+  - title: "Arduino Language Reference: attachInterrupt()"
+    url: https://docs.arduino.cc/language-reference/en/functions/external-interrupts/attachInterrupt/
 # ai-discovery-managed:start
 structured_data:
   type: TechArticle
@@ -46,19 +50,77 @@ semantic_links:
 
 **From Electronics to Product · Module 02 · Lesson 05**
 
-**Principle: wait for a deadline, not inside a pause.** If the light needs to stay on for half a second, remember when it came on and check the clock again on the next pass. Your program can keep checking the input in the meantime.
+**Principle: wait for a deadline, not inside a pause.** The fact that a light needs to stay on for half a second does not mean the whole device should wait for half a second. Remember when the light came on, return to the work that needs attention, and look at the clock again when the program comes back. That simple change in thinking is one of the most useful steps from writing a first Arduino experiment to designing a device that responds to the world around it.
 
-Take the parking guide from the last lesson. The box is close, and the LED starts to pulse. Someone pulls the box away just after the light turns on. If the sketch is halfway through a long `delay()`, it won't reach the next sensor check until that pause ends. That's the problem: the light has its own rhythm, but the device still needs to notice that the box has gone. In this context, a tabletop guide with one LED, the output should follow evidence about the box, not the other way around.
+Imagine our tabletop parking guide. We have a cardboard box, a low-voltage distance sensor, a controller board and a light. In the previous lesson we worked out how the sensor readings become a confirmed state: near, clear or unknown. Suppose the box is near and the guide starts to pulse its light. Just after the light comes on, someone removes the box. We want the light to stop because the reason for showing it has gone away. The difficulty is that the program might still be waiting for the first half-second of its animation to finish. We have built a device whose output prevents it from listening to its input.
 
-I would give each part of the program one question. Is a new reading ready? Has it been too long since the last report? Is it time to change the light? Nothing about the second or third question requires waiting. If the light is not due to change, leave it alone and return to the start of the loop. If the box is now clear, turn the light off without waiting for the end of a pulse. The timing belongs to the output; it doesn't get to delay the decision.
+The context is deliberately small: a learning device on a table, not a safety control or a real vehicle parking system. We can choose our own example intervals and compare the behaviour without claiming any measured hardware response. The same design question appears in more serious equipment, but the required reaction time, protection and independent failure controls in those products have to be established separately.
 
-There are two kinds of missing input. A sensor can report that it tried and got no echo. In that case the guide changes to unknown as soon as it sees the report. Or the measurement code can stop sending reports. Then there is no new message to read, not even a failure. Compare the current time with the time of the last report. If the input is overdue, stop displaying the old decision. A dark light still doesn't show whether the bay is clear or the report is missing; that difference belongs in the status you show when you test the device.
+## What happens when we write a pause?
 
-Here's an example with easy numbers. Start with the light on at zero. At 100 milliseconds, a fresh report still says the box is present. At 200, the box is gone. The light turns off then, even though its planned first pulse would have lasted 500 milliseconds. In a different run, there is no report after zero. The guide moves to unknown at 350 milliseconds in this exercise. Those are practice settings, not hardware guarantees. Choose a real expiry period only after you know how often a reading should arrive and how much delay you can live with.
+The Arduino board has a microcontroller, which is a small computer that executes instructions and can read or change its input and output pins. The typical Arduino sketch has two functions. The setup function prepares the connections and variables once. The loop function is called repeatedly. A digital output can set a light on, and the program can continue with the next instruction. The light does not need the program to stand beside it while it is on. The output hardware maintains the pin state until something changes it or the hardware stops operating.
 
-An Arduino sketch normally runs its main loop in sequence. Taking out the LED delay does not make every other operation instant. For example, the ultrasonic reading from Lesson 02 can still wait for a pulse. That puts a limit on the response time: if your sketch spends most of the gap waiting for an echo, it can't check the clock in the middle. Start with a bounded wait and measure the longest gap between checks. The important constraint is the longest gap you can tolerate, not just the typical one. If that is not fast enough, change how the input is collected rather than hoping that a shorter LED pulse will fix it.
+A first blinking sketch might set the output high, wait five hundred milliseconds, set it low, and wait another five hundred milliseconds. This is a useful way to learn because the sequence matches what we see. But the wait is part of the program, not part of the light. While the calling execution path is inside the delay function, it cannot move on to our next instruction to read the sensor. Some hardware features and interrupt routines can continue independently; a delay does not literally stop every part of the chip. The problem is the work that we have placed in the same sequential loop.
 
-**Remember: read, check the age, then draw the light.** A missed report is evidence of a gap, not evidence of an empty bay. Timing should help the guide report that difference promptly.
+Think about this in terms of an ordinary kitchen timer. If you put something in the oven, you do not need to stand there without moving for the next ten minutes. You can clear the table and check the timer occasionally. Of course, if you leave the kitchen for an hour, the timer will not help you react promptly. You need to return often enough. The equivalent in our Arduino program is a clock check and a loop that never spends too long on unrelated work.
+
+## Separate the tasks and give each one a clock
+
+Let us give the guide three responsibilities. The input part obtains a measurement and passes it through the state rule. The freshness part checks whether the latest report is still useful. The output part decides whether the light should be on right now. It is tempting to describe the three as separate threads, but we do not need them to be threads. They can simply be three short functions inside one loop. Each function does what is possible at the current time, saves any information it needs for the next visit, and returns.
+
+Suppose the box is detected at time zero. The light is on, and its planned on interval is five hundred milliseconds. At one hundred milliseconds we have another valid near report. The light should stay on; the new report confirms the condition but does not begin another animation. At two hundred milliseconds the input says that the box is clear. The desired output is now off, even though the original animation would have continued for three hundred more milliseconds. The state decision takes priority over the timing of the pulse. It should not have to ask the animation for permission to stop.
+
+Now take a different run. The box was detected at zero, but after that the measurement code stops providing reports. The state has not received a far reading, and it has not received a reported failure either. It has only received silence. In the example, we decide that after three hundred and fifty milliseconds without current evidence, the guide must no longer display the last confirmed state. At precisely that elapsed time, on the first loop pass that observes it, the guide goes to unknown. That is different from clear. A light that is off may mean either; the development console should retain the distinction. We will deal with a better human cue in the next lesson.
+
+The value of three hundred and fifty milliseconds is an exercise assumption. It is not the answer for every distance sensor. If a sensor normally needs half a second between meaningful acquisitions, that expiry period may be too short. If a process needs to react within a hundred milliseconds, it may be too long. To choose an expiry value, first ask how frequently the input can supply real observations, what variation in timing is expected, and how long the product can use a previous result. Then test the decision with delays near the proposed limit. There are two questions here: how old can a result be, and how quickly can the program notice that it is too old? The practical constraint is that normal gaps between useful reports must be shorter than the expiry interval if we expect the indication to remain continuously available, while that interval plus the longest gap between expiry checks must fit the acceptable duration of a stale indication. If both conditions cannot be met, the design needs a faster or more reliable measurement path, not a more optimistic timeout.
+
+## Read the clock as an elapsed duration
+
+Arduino provides a function called millis. It gives a count of milliseconds since the current program began running on the board. We can save the count at the time something happens, read it again later, and subtract the saved value. If the difference reaches the interval we chose, we know that the interval has passed. We are not asking whether the clock shows a particular calendar time. We are measuring the age of an event within this run.
+
+There is one important detail. A clock counter in a small computer has a fixed number of bits. The usual Arduino millisecond count is an unsigned 32-bit value, which eventually reaches its largest number and returns to zero after about forty-nine and a half days. Imagine a much smaller counter for a moment, one that goes from zero to ninety-nine and then starts again. If it showed ninety-five when the light came on and now shows three, eight ticks have passed. We crossed zero, but time did not go backwards. Comparing the two absolute clock labels would give the wrong answer.
+
+When the count wraps, unsigned subtraction with the correct counter width gives the elapsed count modulo that width, provided the interval being measured is less than one full turn. In practice, for this teaching model we stay far inside that range, reject ambiguous old or future timestamps and reset the state when the program restarts. With a 32-bit millisecond counter, a half-second interval is tiny compared with a full turn. However, a program that stops observing the timer for more than an entire counter cycle cannot recover that lost time from two clock values alone. For such a requirement we would need a longer timebase or an independent way to recognize the interruption.
+
+The usual Arduino pattern is to store the previous time in a suitable unsigned variable, read the current time and compare the unsigned difference with the chosen interval. Avoid changing the type to a small signed integer because the example happens to use small numbers. Arduino's Blink Without Delay example demonstrates this technique. The language reference for millis explains its return type and wraparound. If you use a different platform or a microsecond counter, check its resolution and width. A system that uses microseconds may wrap much sooner than one that counts milliseconds.
+
+## Keep freshness and animation phase independent
+
+There is another subtle trap when we connect this approach to the readings from Lesson 04. Imagine a report was captured at time zero, but it is delivered to the application at time three hundred. The fact that the application received a message just now does not make the observation new. It still describes what the sensor saw three hundred milliseconds ago. In a direct single-board sketch the capture time and processing time may be close together; in a more complex device, especially one that sends results over Wi-Fi or does inference in another process, the gap may be significant.
+
+For the local exercise below, a report has an acquisition number, a capture timestamp and an already decided state. We assume the timestamp belongs to this same clock and the report stream has a known session. A duplicate cannot refresh the age of the observation. An older report is ignored, and a contradictory copy of the same report makes the result unknown. A report that is already too old when it arrives is not shown as fresh. After a restart the receiver must establish a new session and begin with unknown rather than compare the previous session's clock labels with the new clock. On separate devices, we would need an agreed method of measuring age or transferring timestamps; copying millis values between unrelated devices does not synchronize their clocks.
+
+An animation also has its own time reference. With periodic fresh near reports, the pulse should continue its rhythm rather than restart with each reading. Suppose it was on for five hundred milliseconds, then off for five hundred. If a late loop wakes after several intended transitions, how do we catch up? For an indicator, I would normally calculate the current phase of the animation and set the light once. I would not send several rapid flashes that were missed during the delay. The past flashes would not mean anything to the person observing the guide today. This is a useful pattern for visual updates, but it must not be applied blindly to accounting events or machine commands that need to be processed individually.
+
+There are two ways to choose when something repeats. One is to wait an interval after the last actual update. This is simple and might fit a task that does not care about its original rhythm. A second way is to advance the scheduled phase by the elapsed number of intervals, skipping missed display changes. That preserves the intended rhythm better when the loop runs late. It also avoids holding a single initial timestamp forever and letting the phase change incorrectly after a full counter cycle. Both approaches depend on the clock being checked often enough. Neither one can cause the light to change while our program is blocked.
+
+## What if the sensor takes too long?
+
+Removing a delay does not make the rest of the loop nonblocking. A function called pulseIn, for example, can wait for an input transition and measure how long the pulse stays at a particular level. In our ultrasonic measurement, a pulse represents the time of the echo. The function has a timeout and can return zero when it does not receive the complete pulse according to its timing limits. It is easy to use for a first tabletop experiment, but calling it can keep the main loop occupied while the function waits. Its default timeout is much longer than the intervals in our exercise.
+
+This is a separate timeout from the report age. The pulse timeout controls the attempt to collect one measurement. The freshness deadline controls how long the last useful observation may inform the output. If the measurement attempt returns with no echo, we report unknown. If the reader stops producing reports, our freshness check should notice the silence. But if the same sequential loop is still waiting inside pulseIn, that check cannot run until control returns. We must select a bounded measurement wait from the sensor documentation, then include that wait and other work such as printing messages in the timing test. A clock check is only as responsive as the code that reaches it.
+
+Picture a program that normally reads an input every twenty milliseconds. A small tab passes through an optical sensor and produces a pulse that is high for eight milliseconds. If the pulse starts at eighteen and ends at twenty-six, the reading at twenty sees it. But if the same pulse starts at twenty-two and ends at thirty, the checks at twenty and forty both miss it. The sensor did produce a signal; the program simply did not sample it at the right moment. This is why we should compare the shortest useful signal with the longest actual gap between reads, rather than look only at the average rate.
+
+We can reduce the work in the loop, sample more frequently, or use hardware that records a transition when it occurs. On an Arduino board, a supported input interrupt can request a short function when a pin changes. That handler is not a second full application. It should capture the fact that an edge occurred, or update a small counter or timestamp as supported by the board, then return. The ordinary loop can interpret the result, update the light and print the message. A single flag may merge two events into one, so when each pulse matters we need a counting or buffering strategy with an explicit limit. For a more demanding measurement, a suitable timer capture peripheral may be a better option than software polling.
+
+We should also be careful with the shared information between the handler and the main loop. On some microcontrollers, reading a multi-byte counter may take more than one instruction. An interrupt between those instructions can lead to an inconsistent value. Use the appropriate atomic read or synchronization mechanism for the particular board, and keep the interrupt routine short. A variable marked volatile is a useful way to tell the compiler that the value may change unexpectedly in simple embedded code, but it is not a guarantee of an atomic update or thread safety. Arduino's attachInterrupt documentation describes supported pins and restrictions; the details of timing peripherals and synchronization depend on the board and its software framework.
+
+## Decide what the product needs before adding complexity
+
+For our tabletop guide I would begin with a normal loop, explicit elapsed-time checks, a short bounded input wait and a clear log of the accepted report age and desired output. We can learn a great deal from that. Use the existing low-voltage circuit and board documentation; the software exercise does not require any new wiring or physical hardware. If the measured loop gaps on the eventual device are too long for the required response, first locate which operation is blocking. Changing the processor or adding a new task is not necessarily the simplest fix. Reduce or redesign the blocking operation, and then test the timing again.
+
+Engineers often describe those checks as a latency budget. The time between an event and our response includes waiting to acquire the input, working out what it means, waiting until the output code can run, and the time the hardware needs to change. The state machine itself may require two independent acquisitions to confirm a near condition. A requirement to respond instantly cannot be met simply by removing delay if it ignores that confirmation step. The budget gives us a place to express each cost and decide which one can be reduced. When the product has consequences beyond our harmless desk experiment, an ordinary cooperative loop may be insufficient and independent protective measures may be required.
+
+Let us finish by following an example through the complete design. The sensor captures a fresh near reading, the state rule decides that the near condition is confirmed, and the light begins to pulse. We keep the acquisition time, the current state and the animation phase separately. A clear report arrives during the on phase: the light is turned off as soon as the loop can act on it. If instead the sensor goes quiet, the freshness deadline eventually changes the state to unknown. If a late loop misses a planned flash, it displays the phase that belongs to the current time rather than replaying the flash. If the input pulse itself is shorter than the read gap, we look at the input collection method instead of blaming the animation.
+
+Remember the three clocks of a responsive device: the age of the evidence, the deadline for the decision and the rhythm of the output. They may use the same millisecond counter, but they answer different questions. Before connecting a new motor, screen or light, ask which of those questions the new component changes. If you can explain that, you can design behaviour that is easier to understand, test and maintain.
+
+
+<figure>
+<img src="/assets/img/from-electronics-to-product/lesson-05-timing.svg" alt="A clear report at 200 milliseconds cancels a planned 500 millisecond pulse. Silence makes the state unknown at the 350 millisecond deadline. Two short pulses illustrate how read times can miss a signal." width="960" height="600" loading="lazy" decoding="async">
+<figcaption>Keep the output timeline subordinate to the current state. The arrival phase of a short input pulse determines whether a regular polling loop sees it.</figcaption>
+</figure>
 
 ## After listening
 
@@ -109,6 +171,177 @@ The light goes out at 200 milliseconds when the box moves, and the silent trace 
 
 [Back to Module 02](/labs/from-electronics-to-product/#module-behaviour) · [Previous: From Readings to States](/labs/from-electronics-to-product/from-readings-to-states/)
 
+
+### Replay a wrapped clock and late evidence
+
+Save the next block as `deadline_guide.py` and run `python3 deadline_guide.py`. No new parts, Arduino libraries, external services or hardware are used. This is a same-clock, single-session replay with illustrative timestamps and already-decided states, not a sensor decoder. Each report number belongs to one acquisition; timestamps represent capture rather than receipt. The state classifier from Lesson 04 must reset its confirmation count when useful evidence expires and earn a new present state before submitting it. The receiver must establish a new session after restart; timestamps and deadlines cannot span an unobserved full counter cycle. The replay assumes current reports cannot be delayed by half a counter cycle or more. It is not an authenticated message or network clock protocol.
+
+Before running, predict each result at 349 and 350 milliseconds, after 32-bit wraparound, and after the same report arrives twice. The added pure phase helper compares the calculated phase at late checks; with the example's 350 millisecond freshness deadline a long interruption would expire the state first.
+
+~~~python
+from dataclasses import dataclass
+
+MASK = (1 << 32) - 1
+EXPIRY = 350
+HALF_PERIOD = 500
+
+
+def elapsed(now, then):
+    return (now - then) & MASK
+
+
+def advance_phase(now, at, on):
+    steps = elapsed(now, at) // HALF_PERIOD
+    return (at + steps * HALF_PERIOD) & MASK, on ^ bool(steps % 2)
+
+
+@dataclass(frozen=True)
+class Report:
+    number: int
+    captured_ms: int
+    state: str
+
+
+class Guide:
+    """Same-clock, single-session replay. No real timer, sensor or output."""
+    def __init__(self):
+        self.last = None
+        self.state = "unknown"
+        self.phase_at = None
+        self.on_phase = False
+
+    def tick(self, now, report=None):
+        now &= MASK
+        if self.last is None or elapsed(now, self.last.captured_ms) >= EXPIRY:
+            self.state = "unknown"
+        if report is not None:
+            if self.last is None or report.number > self.last.number:
+                self.last = report
+                prior = self.state
+                fresh = elapsed(now, report.captured_ms) < EXPIRY
+                self.state = report.state if fresh and report.state in (
+                    "clear", "present"
+                ) else "unknown"
+                if self.state == "present" and prior != "present":
+                    self.phase_at = now
+                    self.on_phase = True
+            elif report.number == self.last.number and report != self.last:
+                self.state = "unknown"
+            # Duplicate or older report never refreshes the capture timestamp.
+        if self.state != "present":
+            self.phase_at = None
+            self.on_phase = False
+        else:
+            self.phase_at, self.on_phase = advance_phase(
+                now, self.phase_at, self.on_phase
+            )
+        return self.state, self.on_phase
+
+
+def report(number, captured, state="present"):
+    return Report(number, captured & MASK, state)
+
+
+def trace(guide, entries):
+    for now, r, state, led in entries:
+        assert guide.tick(now, r) == (state, led), (now, r, state, led)
+
+
+if __name__ == "__main__":
+    trace(Guide(), [
+        (0, None, "unknown", False),
+        (0, report(1, 0), "present", True),
+        (100, report(2, 100), "present", True),
+        (200, report(3, 200, "clear"), "clear", False),
+    ])
+    trace(Guide(), [
+        (0, report(1, 0), "present", True),
+        (349, report(1, 0), "present", True),
+        (350, report(1, 0), "unknown", False),
+        (351, report(2, 351), "present", True),
+        (352, report(1, 0, "clear"), "present", True),
+        (353, report(2, 351, "clear"), "unknown", False),
+        (354, report(2, 351), "unknown", False),
+        (355, report(3, 355), "present", True),
+        (400, report(4, 400, "unknown"), "unknown", False),
+    ])
+    trace(Guide(), [
+        (300, report(1, 0), "present", True),
+        (349, None, "present", True),
+        (350, None, "unknown", False),
+        (400, report(2, 30), "unknown", False),
+        (405, report(3, 406), "unknown", False),
+        (420, report(4, 415, "clear"), "clear", False),
+    ])
+    trace(Guide(), [
+        (0, report(1, 0), "present", True),
+        (250, report(2, 250), "present", True),
+        (499, report(3, 499), "present", True),
+        (500, None, "present", False),
+        (760, report(4, 760), "present", False),
+        (1000, report(5, 1000), "present", True),
+        (1100, report(6, 1100, "clear"), "clear", False),
+    ])
+    # Roll across zero with the same sensor session and pulse phase.
+    start = MASK - 99
+    trace(Guide(), [
+        (start, report(1, start), "present", True),
+        (start + 200, report(2, start + 200), "present", True),
+        (start + 499, report(3, start + 499), "present", True),
+        (start + 500, None, "present", False),
+        (start + 848, None, "present", False),
+        (start + 849, None, "unknown", False),
+    ])
+    assert elapsed(3, MASK - 4) == 8
+    # The phase algorithm skips missed intervals, rather than playing them.
+    # A late tick in this model has fresh evidence only if it arrives before
+    # expiry of the previous report. Isolate phase arithmetic for longer
+    # missed intervals in a separate check, not a claim about timely input.
+    at = MASK - 200
+    late = (at + 1700) & MASK
+    phase_at, on = advance_phase(late, at, True)
+    assert phase_at == (at + 1500) & MASK
+    assert elapsed(late, phase_at) == 200
+    assert not on
+    assert advance_phase((at + 1250) & MASK, at, True) == ((at + 1000) & MASK, True)
+    # Stable output after long runtime: repeatedly update bounded phase.
+    g = Guide()
+    g.tick(0, report(1, 0))
+    # No report or phase is left unobserved for a whole 32-bit cycle.
+    for t in range(250, 6001, 250):
+        assert g.tick(t, report(t // 250 + 1, t)) == (
+            "present", (t // HALF_PERIOD) % 2 == 0
+        )
+    # Startup/new session never uses any old state.
+    assert Guide().tick(100) == ("unknown", False)
+    print("62 illustrative timing checks passed; no board or real clock tested.")
+~~~
+
+The expected result is 62 offline checks. The comparison against incorrect variants changes eleven individual decisions (including a late expiry threshold, absolute time arithmetic, accepting an older report and restarting the light with every report). These are checks of example logic, not measured latency, sensor performance or verified physical output. Observe the original two exercises below and above separately; the shorter original example assumes simple monotonically increasing timestamps and a report that has already been decided.
+
+### A short Arduino clock pattern
+
+This fragment illustrates the idiom, not a complete sketch or an additional wiring plan. On a typical Arduino board with a 32-bit millisecond count, keep the saved timestamp in the same unsigned width as the clock. Read the current time and compare the unsigned difference to a short interval. Choose the actual sensor and freshness intervals separately, and make the decision only on accepted observations.
+
+~~~cpp
+#include <stdint.h>
+// At an accepted measurement, save the acquisition timestamp.
+uint32_t capturedAt = 0;
+bool haveMeasurement = false;
+
+bool measurementExpired(uint32_t now) {
+    return !haveMeasurement ||
+           uint32_t(now - capturedAt) >= uint32_t(350);
+}
+// In loop(), read uint32_t(millis()), process evidence,
+// apply expiry, then update the output. Do not wait inside this test.
+~~~
+
+On a future physical check using the existing documented wiring, log the largest time gap between visits to the input and output code under representative load. Compare each recorded gap to the shortest useful pulse and the response requirement, including time for the measurement itself and the state confirmation. This fragment was reviewed as a clock pattern only; no firmware compilation or board measurement is claimed. See Arduino's [millis reference](https://docs.arduino.cc/language-reference/en/functions/time/millis/) and [attachInterrupt reference](https://docs.arduino.cc/language-reference/en/functions/external-interrupts/attachInterrupt/) for the clock and the board-specific input interrupt restrictions.
+
+**Teach-back:** Which timer can cancel a light pulse, which timer controls when it should change, and why can both be late even if the LED code has no delay?
+
+
 ## A responsive loop can still miss a pulse
 {: #check-the-gap-between-reads}
 
@@ -145,6 +378,8 @@ print("A regular loop can miss the short pulse; a late check can miss both width
 Change the late check back to sixty milliseconds. The test that expects a miss should fail. Then explain why a missed beam signal does not prove that no tab passed. On a physical bench you would measure the shortest valid pulse and the read gaps under load, then repeat with different arrival times. This example checks detection of a single clean pulse. It does not check bounce, repeated pulses, or what hardware can capture.
 
 ## Update log
+
+- **2026-12-26:** Expanded the spoken explanation of cooperative timing, deadline precedence, stale report handling, counter wraparound and interrupt trade-offs. Added a timing diagram and 62 offline checks; 11 deliberately faulty variants rejected. No board or hardware measurements claimed.
 
 - **2026-12-21:** Added a timing exercise about short signals, arrival time and late input checks. Tested the Python replay only.
 

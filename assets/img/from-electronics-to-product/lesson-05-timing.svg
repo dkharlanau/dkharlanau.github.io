@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="600" viewBox="0 0 960 600" role="img" aria-labelledby="title desc">
+<title id="title">Three clocks, one responsive guide</title>
+<desc id="desc">On two time axes, a light starts at zero. In the first trace a clear report at 200 milliseconds ends the light before its planned 500 millisecond pulse. In the second trace a silent input makes the condition unknown at 350 milliseconds. The lower diagram compares two equally short input pulses, only one of which is sampled by a read at 20 milliseconds.</desc>
+<rect width="960" height="600" rx="24" fill="#f7faff"/>
+<g font-family="system-ui, sans-serif" fill="#173451">
+<text x="32" y="42" font-size="27" font-weight="700">Time belongs to each responsibility</text>
+<text x="32" y="67" font-size="16" fill="#536e84">Illustrative timing only • not measured on hardware</text>
+<rect x="26" y="90" width="908" height="290" rx="18" fill="#fff" stroke="#c4d6e6" stroke-width="2"/>
+<text x="46" y="122" font-size="20" font-weight="700">1. Decision overrides the planned light pulse</text>
+<text x="46" y="152" font-size="15">Box moves away</text>
+<text x="46" y="182" font-size="15">Accepted report</text>
+<text x="46" y="221" font-size="15">Light</text>
+<g stroke="#b9cadb" stroke-width="1.5">
+<path d="M200 153V234 M320 153V234 M440 153V234 M620 153V234 M800 153V234"/>
+</g>
+<g fill="#465f73" font-size="13" text-anchor="middle">
+<text x="200" y="248">0</text><text x="320" y="248">100</text><text x="440" y="248">200</text><text x="620" y="248">350</text><text x="800" y="248">500 ms</text>
+</g>
+<g font-size="14"><circle cx="200" cy="176" r="6" fill="#1e6ab2"/><text x="211" y="170">near</text><circle cx="320" cy="176" r="6" fill="#1e6ab2"/><text x="331" y="170">near</text><circle cx="440" cy="176" r="6" fill="#16835f"/><text x="451" y="170" fill="#16835f">clear</text></g>
+<path d="M200 216 V198 H440 V226 H899" fill="none" stroke="#246ac0" stroke-width="6" stroke-linejoin="round"/>
+<path d="M440 198 H800 V226" fill="none" stroke="#9cb4c9" stroke-width="3" stroke-dasharray="7 6"/>
+<text x="520" y="193" font-size="13" fill="#62798c">planned pulse (cancelled)</text>
+<text x="46" y="281" font-size="15">Reports stop</text>
+<text x="46" y="307" font-size="15">State / light</text>
+<g stroke="#b9cadb" stroke-width="1.5"><path d="M200 269V335 M620 269V335 M800 269V335"/></g>
+<rect x="200" y="290" width="420" height="32" rx="5" fill="#e4f0fd"/>
+<rect x="620" y="290" width="279" height="32" rx="5" fill="#f8ead1"/>
+<path d="M200 328 H620" stroke="#246ac0" stroke-width="5"/><path d="M620 328 H899" stroke="#8e9bab" stroke-width="5"/>
+<g font-size="15" text-anchor="middle"><text x="410" y="311" fill="#245e99">Present · light on</text><text x="759" y="311" fill="#805517">Unknown · light off</text><text x="620" y="351" fill="#805517">350 ms expiry</text></g>
+<text x="200" y="351" font-size="13" text-anchor="middle">0</text>
+<text x="800" y="351" font-size="13" text-anchor="middle">500 ms</text>
+<rect x="26" y="396" width="908" height="178" rx="18" fill="#fff" stroke="#c4d6e6" stroke-width="2"/>
+<text x="46" y="427" font-size="20" font-weight="700">2. A fast pulse can fall between two reads</text>
+<g stroke="#a9bdcf" stroke-width="2" stroke-dasharray="5 4"><path d="M200 446V544 M500 446V544 M800 446V544"/></g>
+<g font-size="13" text-anchor="middle"><text x="200" y="559">0</text><text x="500" y="559">20</text><text x="800" y="559">40 ms</text></g>
+<text x="46" y="467" font-size="15">18–26 ms</text><text x="46" y="515" font-size="15">22–30 ms</text>
+<path d="M200 489 H470 V456 H590 V489 H800" fill="none" stroke="#246ac0" stroke-width="4" stroke-linejoin="round"/>
+<path d="M200 537 H530 V504 H650 V537 H800" fill="none" stroke="#246ac0" stroke-width="4" stroke-linejoin="round"/>
+<circle cx="500" cy="456" r="7" fill="#16835f" stroke="#fff" stroke-width="2"/>
+<circle cx="500" cy="537" r="7" fill="#c38623" stroke="#fff" stroke-width="2"/>
+<text x="667" y="475" font-size="14" fill="#16835f">seen at 20</text>
+<text x="667" y="523" font-size="14" fill="#805517">missed at 20 and 40</text>
+</g></svg>
