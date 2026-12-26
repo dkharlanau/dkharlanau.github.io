@@ -968,6 +968,15 @@
           "words": 2072,
           "minutes_low": 14,
           "minutes_high": 18
+        },
+        {
+          "title": "Validate AI-Generated Requirements Working Skill",
+          "url": "/skill-hub/ai-assisted-analysis/validate-ai-generated-requirements-working-skill/#listen-claim-evidence-authority",
+          "source": "skill-hub/ai-assisted-analysis/validate-ai-generated-requirements-working-skill.md",
+          "stop_before": "After listening",
+          "words": 2379,
+          "minutes_low": 16,
+          "minutes_high": 20
         }
       ]
     },
