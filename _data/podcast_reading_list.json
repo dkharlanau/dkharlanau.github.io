@@ -873,11 +873,11 @@
           "url": "/labs/solution-architecture-bytes/idoc-reprocessing/",
           "source": "labs/solution-architecture-bytes/idoc-reprocessing/index.md",
           "stop_before": "After listening",
-          "words": 2157,
-          "minutes_low": 14,
-          "minutes_high": 18,
+          "words": 2566,
+          "minutes_low": 18,
+          "minutes_high": 22,
           "number": 39,
-          "teaches": "Distinguish a failed delivery, a repeated approval and a newer correction before choosing a recovery action.",
+          "teaches": "Distinguish delivery identity, scoped approval, complete-group version and business effect when evaluating IDoc recovery.",
           "educational_level": "Intermediate"
         },
         {
