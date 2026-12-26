@@ -345,10 +345,10 @@
           "url": "/labs/ai-ready/engineering/a-citation-is-not-the-whole-answer/",
           "source": "labs/ai-ready/engineering/a-citation-is-not-the-whole-answer.md",
           "stop_before": "After listening",
-          "words": 2081,
-          "minutes_low": 14,
-          "minutes_high": 18,
-          "teaches": "Evaluate whether a cited source supports each material claim in the answer.",
+          "words": 2246,
+          "minutes_low": 15,
+          "minutes_high": 19,
+          "teaches": "Evaluate claim support and verify that the evidence applies to the requested decision and record.",
           "educational_level": "Intermediate"
         },
         {

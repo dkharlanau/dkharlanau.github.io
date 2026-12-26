@@ -335,13 +335,14 @@
     "/labs/ai-ready/engineering/a-citation-is-not-the-whole-answer/": {
       "url": "/labs/ai-ready/engineering/a-citation-is-not-the-whole-answer/",
       "title": "A Citation Is Not the Whole Answer",
-      "teaches": "Evaluate whether a cited source supports each material claim in the answer.",
+      "teaches": "Evaluate claim support and verify that the evidence applies to the requested decision and record.",
       "educational_level": "Intermediate",
-      "words": 2081,
-      "minutes_low": 14,
-      "minutes_high": 18,
+      "words": 2246,
+      "minutes_low": 15,
+      "minutes_high": 19,
       "stop_before": "After listening",
-      "group": "ai-deep-dives"
+      "group": "ai-deep-dives",
+      "image": "/assets/img/ai-engineering/citation-case-applicability.svg"
     },
     "/labs/ai-ready/engineering/keep-the-tool-contract-stable/": {
       "url": "/labs/ai-ready/engineering/keep-the-tool-contract-stable/",
