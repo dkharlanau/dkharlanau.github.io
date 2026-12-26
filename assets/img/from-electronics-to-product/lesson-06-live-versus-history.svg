@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="520" viewBox="0 0 960 520" role="img" aria-labelledby="title desc">
+<title id="title">A live cue and a historical message make different promises</title>
+<desc id="desc">Two rows compare an active renderer and persistent electronic paper. A fresh clear observation may produce Move the box; when it expires the running renderer must show No reading, check the bay. A historical electronic paper message says Last observation, bay clear, 12:05, check the bay, and retains that same text if power is lost. No screen is assumed to prove its own health.</desc>
+<rect width="960" height="520" rx="22" fill="#f5f8fb"/>
+<g font-family="system-ui, sans-serif" fill="#153451">
+<text x="32" y="42" font-size="27" font-weight="700">A visible message is not always current</text>
+<text x="32" y="68" font-size="16" fill="#526d83">Illustrative tabletop guide • words and symbols carry the meaning</text>
+<rect x="28" y="90" width="904" height="190" rx="18" fill="#fff" stroke="#c8d7e3" stroke-width="1.6"/>
+<text x="48" y="121" font-size="19" font-weight="700">Live status (renderer still running)</text>
+<g font-size="14" fill="#526d83"><text x="55" y="150">Fresh observation</text><text x="568" y="150">Same observation expires</text></g>
+<rect x="52" y="162" width="348" height="90" rx="12" fill="#e4f2eb" stroke="#50876b" stroke-width="2"/>
+<circle cx="85" cy="207" r="20" fill="#fff" stroke="#27664a" stroke-width="2"/>
+<path d="M74 207 L82 215 L97 198" fill="none" stroke="#27664a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="118" y="198" font-size="16" font-weight="600">BAY CLEAR</text><text x="118" y="226" font-size="23" font-weight="700">MOVE THE BOX</text>
+<path d="M420 207 H546" stroke="#596e80" stroke-width="2.5" fill="none"/><path d="M546 207L533 200V214Z" fill="#596e80"/>
+<text x="484" y="193" font-size="14" text-anchor="middle" fill="#526d83">timeout</text>
+<rect x="562" y="162" width="348" height="90" rx="12" fill="#f5e9cb" stroke="#9a7734" stroke-width="2"/>
+<circle cx="595" cy="207" r="20" fill="#fff" stroke="#775823" stroke-width="2"/><text x="595" y="215" font-size="26" text-anchor="middle" font-weight="700" fill="#775823">?</text>
+<text x="628" y="198" font-size="16" font-weight="600">NO READING</text><text x="628" y="226" font-size="23" font-weight="700">CHECK THE BAY</text>
+<rect x="28" y="296" width="904" height="197" rx="18" fill="#fff" stroke="#c8d7e3" stroke-width="1.6"/>
+<text x="48" y="327" font-size="19" font-weight="700">Persistent history (image can survive power loss)</text>
+<g font-size="14" fill="#526d83"><text x="55" y="356">A past observation</text><text x="568" y="356">The same image can remain</text></g>
+<g fill="#fafafa" stroke="#687786" stroke-width="2"><rect x="52" y="368" width="348" height="100" rx="12"/><rect x="562" y="368" width="348" height="100" rx="12"/></g>
+<g font-size="15" fill="#1d2831"><text x="70" y="398" font-weight="600">LAST: BAY CLEAR</text><text x="70" y="420">12:05 (example time)</text><text x="70" y="449" font-size="21" font-weight="700">CHECK THE BAY</text><text x="580" y="398" font-weight="600">LAST: BAY CLEAR</text><text x="580" y="420">12:05 (example time)</text><text x="580" y="449" font-size="21" font-weight="700">CHECK THE BAY</text></g>
+<path d="M420 418 H546" stroke="#596e80" stroke-width="2.5" fill="none"/><path d="M546 418L533 411V425Z" fill="#596e80"/>
+<text x="484" y="403" font-size="14" text-anchor="middle" fill="#526d83">power lost</text>
+<text x="32" y="512" font-size="13" fill="#526d83">Neither a displayed text nor a lit indicator independently proves that the sensor and renderer are healthy.</text>
+</g></svg>

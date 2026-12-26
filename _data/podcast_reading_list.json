@@ -1042,6 +1042,16 @@
           "minutes_low": 19,
           "minutes_high": 25,
           "number": 5
+        },
+        {
+          "title": "A Cue Someone Can Understand",
+          "url": "/labs/from-electronics-to-product/a-cue-someone-can-understand/",
+          "source": "labs/from-electronics-to-product/a-cue-someone-can-understand.md",
+          "stop_before": "After listening",
+          "words": 2741,
+          "minutes_low": 18,
+          "minutes_high": 23,
+          "number": 6
         }
       ]
     }
