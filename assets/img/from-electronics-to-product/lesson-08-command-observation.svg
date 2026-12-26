@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="520" viewBox="0 0 960 520" role="img" aria-labelledby="title desc">
+  <title id="title">The request is not the position</title>
+  <desc id="desc">A paper guide: an accepted pause reading leads to a request at mark 80 while the observed pointer remains at mark 50. An independent pause card remains visible; if the active card is lost, a permanent check-bay label is the fallback. The sketch describes information, not a real parking or motion safety system.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="9" markerHeight="9" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#41698f"/></marker>
+  </defs>
+  <rect width="960" height="520" rx="20" fill="#f5f9fd"/>
+  <g font-family="Arial, sans-serif" fill="#14314d">
+    <text x="42" y="48" font-size="30" font-weight="700">The request is not the position</text>
+    <text x="42" y="78" font-size="17" fill="#486681">One unpowered paper comparison · no motor or sensor measurement</text>
+    <rect x="42" y="108" width="240" height="113" rx="13" fill="#fff" stroke="#8aafcd" stroke-width="2"/>
+    <text x="62" y="139" font-size="15" font-weight="700" fill="#42688b">1 · ACCEPTED READING</text>
+    <text x="62" y="177" font-size="27" font-weight="700">Pause</text>
+    <text x="62" y="202" font-size="16">The current distance state</text>
+    <path d="M282 166H342" stroke="#41698f" stroke-width="3" fill="none" marker-end="url(#arrow)"/>
+    <rect x="346" y="108" width="244" height="113" rx="13" fill="#fff" stroke="#8aafcd" stroke-width="2"/>
+    <text x="366" y="139" font-size="15" font-weight="700" fill="#42688b">2 · MOVEMENT REQUEST</text>
+    <text x="366" y="177" font-size="27" font-weight="700">Mark 80</text>
+    <text x="366" y="202" font-size="16">Target, not proof of arrival</text>
+    <path d="M590 166H650" stroke="#41698f" stroke-width="3" fill="none" marker-end="url(#arrow)"/>
+    <rect x="654" y="108" width="264" height="113" rx="13" fill="#fff" stroke="#8aafcd" stroke-width="2"/>
+    <text x="674" y="139" font-size="15" font-weight="700" fill="#42688b">3 · OBSERVED POSITION</text>
+    <text x="674" y="177" font-size="27" font-weight="700">Mark 50</text>
+    <text x="674" y="202" font-size="16">Result unconfirmed</text>
+    <path d="M162 221V272" stroke="#41698f" stroke-width="3" fill="none" marker-end="url(#arrow)"/>
+    <rect x="42" y="277" width="313" height="176" rx="15" fill="#fff" stroke="#8aafcd" stroke-width="2"/>
+    <text x="62" y="306" font-size="15" font-weight="700" fill="#42688b">INDEPENDENT ACTION CUE</text>
+    <rect x="64" y="325" width="269" height="64" rx="10" fill="#e4effa" stroke="#41698f"/>
+    <text x="198" y="366" text-anchor="middle" font-size="30" font-weight="700">PAUSE</text>
+    <text x="62" y="418" font-size="15" font-weight="700">No current cue?</text>
+    <text x="62" y="440" font-size="16">Pause and check the bay.</text>
+    <path d="M785 221V272" stroke="#41698f" stroke-width="3" fill="none" marker-end="url(#arrow)"/>
+    <rect x="386" y="277" width="532" height="176" rx="15" fill="#fff" stroke="#8aafcd" stroke-width="2"/>
+    <text x="408" y="306" font-size="15" font-weight="700" fill="#42688b">PAPER SCALE · ILLUSTRATIVE MARKS</text>
+    <line x1="444" y1="378" x2="860" y2="378" stroke="#9ebbd5" stroke-width="10" stroke-linecap="round"/>
+    <path d="M444 367V390M652 367V390M860 367V390" stroke="#41698f" stroke-width="2"/>
+    <text x="444" y="415" text-anchor="middle" font-size="16">20</text><text x="652" y="415" text-anchor="middle" font-size="16">50</text><text x="860" y="415" text-anchor="middle" font-size="16">80</text>
+    <path d="M638 341L666 341L652 367Z" fill="#154b76"/><text x="652" y="333" text-anchor="middle" font-size="16" font-weight="700">observed</text>
+    <path d="M846 341L874 341L860 367Z" fill="none" stroke="#a56e22" stroke-width="2" stroke-dasharray="5 3"/><text x="860" y="333" text-anchor="middle" font-size="16" font-weight="700" fill="#906020">requested</text>
+    <text x="652" y="440" text-anchor="middle" font-size="15" fill="#486681">A mismatch does not tell us why it happened.</text>
+    <text x="42" y="489" font-size="17" font-weight="700" fill="#365977">Ask, observe, fall back.</text>
+    <text x="272" y="489" font-size="16" fill="#486681">The cue and the visible pointer are separate evidence.</text>
+  </g>
+</svg>
