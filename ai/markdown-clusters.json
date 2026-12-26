@@ -41224,12 +41224,16 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 8219,
-        "heading_count": 4,
+        "body_characters": 24610,
+        "heading_count": 8,
         "headings": [
           "The problem: a tray is still at the mark when power returns",
+          "What a board loses and what it can remember",
+          "One arrival can produce several messages",
+          "Recover the physical state and the business state separately",
           "Make a part replaceable without hiding what changed",
           "After listening: rehearse a power cut on paper",
+          "Keep the original event when a receipt is lost",
           "Update log"
         ],
         "internal_link_count": 3,

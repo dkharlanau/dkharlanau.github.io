@@ -1258,6 +1258,18 @@
       "stop_before": "After listening",
       "group": "electronics-to-product",
       "image": "/assets/img/from-electronics-to-product/lesson-11-rule-comparison.svg"
+    },
+    "/labs/from-electronics-to-product/build-for-the-day-it-fails/": {
+      "url": "/labs/from-electronics-to-product/build-for-the-day-it-fails/",
+      "title": "Build for the Day It Fails",
+      "teaches": "Separate fresh physical observations from durable event receipts and verify both before resuming counted work.",
+      "educational_level": "Beginner",
+      "words": 2210,
+      "minutes_low": 15,
+      "minutes_high": 19,
+      "stop_before": "After listening",
+      "group": "electronics-to-product",
+      "image": "/assets/img/from-electronics-to-product/lesson-12-recovery.svg"
     }
   },
   "course_routes": {
