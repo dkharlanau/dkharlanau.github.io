@@ -890,6 +890,15 @@
           "words": 2103,
           "minutes_low": 14,
           "minutes_high": 18
+        },
+        {
+          "title": "SAP Transformation Recovery Framework",
+          "url": "/atlas/concepts/sap-transformation-recovery-framework/#listen-own-prove-retire",
+          "source": "atlas/concepts/sap-transformation-recovery-framework.md",
+          "stop_before": "After listening",
+          "words": 2338,
+          "minutes_low": 16,
+          "minutes_high": 20
         }
       ]
     },
