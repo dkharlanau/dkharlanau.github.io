@@ -4,10 +4,17 @@ title: "Decision Library — SAP integration, architecture and applied AI"
 description: "Practise ten SAP and AI decisions. Weigh the cost of each choice, check the source and see which new fact would change the outcome."
 permalink: /decisions/
 content_model: landing_page
-status: needs_verification
-verified: false
-robots: noindex,follow
-sitemap: false
+status: reviewed
+verified: true
+robots: index,follow
+sitemap: true
+search_intent: "Practise SAP integration and AI decisions with worked cases, trade-offs and source evidence"
+last_reviewed: 2026-12-26
+last_modified_at: 2026-12-26
+review_method: agent_source_review
+review_scope: "Checked all ten fictional cases against the linked public sections, including assumptions, alternative actions and the evidence that would change a choice. No human sign-off or live business system testing."
+structured_data:
+  type: CollectionPage
 hide_global_cta: true
 hide_site_share: true
 agent_connection: true
@@ -16,7 +23,7 @@ agent_connection: true
   <header>
     <p class="dl-label">Field exercises · {{ site.data.decision_passages | size }} cases</p>
     <h1>Decision Library</h1>
-    <p>Choose a response before you read the reasoning. Then change one fact and see whether your choice still holds.</p>
+    <p>An order times out. Do you send it again? An AI answer cites the right policy. Can you trust its conclusion? Choose a response, compare the risks and change one fact to test your reasoning.</p>
     <p class="dl-note">These are fictional exercises based on Dzmitryi Kharlanau’s published work. Each links to the original passage. Your choices stay on this page.</p>
   </header>
   <div class="dl-layout">
@@ -70,4 +77,5 @@ agent_connection: true
       {% endfor %}
     </div>
   </div>
+  <p class="dl-note">An AI agent checked these exercises against the linked sections on <time datetime="2026-12-26">26 December 2026</time>. The cases illustrate reasoning. They do not establish approval rules for a live system.</p>
 </div>

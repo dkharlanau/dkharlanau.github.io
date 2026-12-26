@@ -989,12 +989,29 @@ def test_home_ai_reading_links_match_citable_public_sections():
 def test_decision_library_has_stable_exercises_and_separate_sources():
     site = _require_site()
     page = html.unescape((site / "decisions/index.html").read_text())
-    assert "noindex" in ROBOTS_RE.search(page).group(1)
+    canonical = "https://dkharlanau.github.io/decisions/"
+    assert ROBOTS_RE.search(page).group(1) == "index,follow"
+    assert CANONICAL_RE.findall(page) == [canonical]
+    urls = [loc.text for loc in ET.parse(site / "sitemap-pages.xml").findall(".//{*}loc")]
+    assert urls.count(canonical) == 1
     assert 'href="/decisions/"' in (site / "index.html").read_text()
+    blocks = _jsonld_blocks((site / "decisions/index.html").read_text(), Path("decisions/index.html"))
+    collections = [node for block in blocks for node in _top_level_nodes(block)
+                   if node.get("@type") == "CollectionPage" and node.get("url") == canonical]
+    assert len(collections) == 1
+    listing = collections[0]["mainEntity"]
+    assert listing["@type"] == "ItemList"
     entries = json.loads((site / "ai/rag/decisions.json").read_text())["entries"]
     assert len({row["exercise"]["id"] for row in entries}) == len(entries)
-    for row in entries:
+    assert listing["numberOfItems"] == len(listing["itemListElement"]) == len(entries)
+    for position, row in enumerate(entries, 1):
         exercise = row["exercise"]
+        member = listing["itemListElement"][position - 1]
+        assert member["position"] == position
+        assert member["item"]["@type"] == "LearningResource"
+        assert member["item"]["name"] == row["question"]
+        assert member["item"]["url"] == canonical + "#" + exercise["id"]
+        assert member["item"]["isBasedOn"] == row["url"]
         slug = exercise["id"]
         assert page.count(f'<article id="{slug}"') == 1
         assert f'href="#{slug}"' in page

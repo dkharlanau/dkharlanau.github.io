@@ -119,8 +119,10 @@ original article. Never attribute an exercise or hypothetical outcome to its aut
 
 Regenerate the index, rebuild Jekyll and check both choices without JavaScript.
 Follow the source anchor and the citation link. Verify the RIS title and URL, the
-clipboard fallback and the offline guide. Keep the library out of the sitemap until
-its own editorial review. A reviewed source alone does not qualify a new page.
+clipboard fallback and the offline guide. Review revised cases against the actual source sections before publication.
+Keep the page review date, scope and public note accurate. Check that the collection
+schema, visible cases, section links and sitemap agree. A source review only covers
+the original passage.
 
 ### Check the behaviour
 

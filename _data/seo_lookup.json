@@ -234,6 +234,7 @@
     "/atlas/sap/sap-partner-determination-failures/": true,
     "/atlas/sap/sap-tm/": true,
     "/datasets/incident-lab/": true,
+    "/decisions/": true,
     "/entities/": true,
     "/lab/": true,
     "/labs/": true,
