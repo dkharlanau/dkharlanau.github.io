@@ -977,6 +977,15 @@
           "words": 2379,
           "minutes_low": 16,
           "minutes_high": 20
+        },
+        {
+          "title": "System Context Mapping",
+          "url": "/skill-hub/architecture/system-context-mapping-working-skill/#listen-responsibility-changes-hands",
+          "source": "skill-hub/architecture/system-context-mapping-working-skill.md",
+          "stop_before": "After listening",
+          "words": 2366,
+          "minutes_low": 16,
+          "minutes_high": 20
         }
       ]
     },
