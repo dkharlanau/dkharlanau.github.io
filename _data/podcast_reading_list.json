@@ -1333,6 +1333,18 @@
           "number": 11,
           "teaches": "Compare simple sensor rules and local model decisions using independent labels, uncertainty and end-to-end timing.",
           "educational_level": "Beginner"
+        },
+        {
+          "title": "Build for the Day It Fails",
+          "url": "/labs/from-electronics-to-product/build-for-the-day-it-fails/",
+          "source": "labs/from-electronics-to-product/build-for-the-day-it-fails.md",
+          "stop_before": "After listening",
+          "number": 12,
+          "teaches": "Separate fresh physical observations from durable event receipts and verify both before resuming counted work.",
+          "educational_level": "Beginner",
+          "words": 2210,
+          "minutes_low": 15,
+          "minutes_high": 19
         }
       ]
     }
