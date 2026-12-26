@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="353" viewBox="0 0 480 353" role="img" aria-labelledby="title desc">
+<title id="title">Late changes and independent business groups</title>
+<desc id="desc">Address revision 17 arrives after instruction revision 18. A single customer cursor of 18 rejects the address and loses the change. Separate authorized complete-group revisions let address advance from 16 to 17 while instruction stays 18. Dependent address fields must remain together.</desc>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0l10 5-10 5z" fill="#275c92"/></marker></defs>
+<rect width="480" height="353" rx="18" fill="#edf4fd"/>
+<g font-family="system-ui,sans-serif" fill="#142f4f">
+<text x="18" y="28" font-size="20" font-weight="700">Same approvals, different arrival order</text>
+<g stroke="#a4bfdf" fill="#fff" stroke-width="1.6">
+<rect x="18" y="42" width="203" height="49" rx="8"/>
+<rect x="259" y="42" width="203" height="49" rx="8"/>
+</g>
+<g text-anchor="middle" font-size="16" font-weight="650">
+<text x="119" y="62">Arrives first: A18</text><text x="119" y="80" font-size="15">Delivery instruction</text>
+<text x="361" y="62">Arrives later: A17</text><text x="361" y="80" font-size="15">Shipping address group</text>
+</g>
+<path d="M222 67h33" stroke="#275c92" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="18" y="106" width="444" height="92" rx="10" fill="#fff5e5" stroke="#d4b478" stroke-width="1.6"/>
+<text x="33" y="132" font-size="18" font-weight="700">Incorrect: one customer cursor</text>
+<text x="33" y="155" font-size="16">Customer = 18 → reject A17</text>
+<text x="33" y="177" font-size="16" font-weight="700" fill="#80502b">Address stays at 16 — change lost</text>
+<rect x="18" y="211" width="444" height="127" rx="10" fill="#fff" stroke="#a4bfdf" stroke-width="2"/>
+<text x="33" y="237" font-size="18" font-weight="700">If independently governed: group versions</text>
+<g fill="#dcecff" stroke="#a4bfdf">
+<rect x="33" y="253" width="198" height="47" rx="7"/>
+<rect x="249" y="253" width="198" height="47" rx="7"/>
+</g>
+<g text-anchor="middle" font-size="16" font-weight="650">
+<text x="132" y="273">Address: 16 → 17</text>
+<text x="132" y="290" font-size="14">Street + house together</text>
+<text x="348" y="273">Instruction: 18</text>
+<text x="348" y="290" font-size="14">Unchanged by A17</text>
+</g>
+<text x="33" y="321" font-size="14" fill="#375776">Do not split a joint approval or infer missing effects.</text>
+</g>
+</svg>

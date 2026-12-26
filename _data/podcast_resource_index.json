@@ -821,13 +821,14 @@
     "/labs/solution-architecture-bytes/idoc-reprocessing/": {
       "url": "/labs/solution-architecture-bytes/idoc-reprocessing/",
       "title": "SAP IDoc status 51 after a resend. Is it safe to reprocess?",
-      "teaches": "Distinguish a failed delivery, a repeated approval and a newer correction before choosing a recovery action.",
+      "teaches": "Distinguish delivery identity, scoped approval, complete-group version and business effect when evaluating IDoc recovery.",
       "educational_level": "Intermediate",
-      "words": 2157,
-      "minutes_low": 14,
-      "minutes_high": 18,
+      "words": 2566,
+      "minutes_low": 18,
+      "minutes_high": 22,
       "stop_before": "After listening",
-      "group": "architecture-bytes"
+      "group": "architecture-bytes",
+      "image": "/assets/img/learning/architecture-bytes/group-versions.svg"
     },
     "/labs/solution-architecture-bytes/migration-reconciliation/": {
       "url": "/labs/solution-architecture-bytes/migration-reconciliation/",

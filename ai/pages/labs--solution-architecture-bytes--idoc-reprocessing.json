@@ -14,14 +14,14 @@
     "status": "reviewed",
     "verified": true,
     "last_reviewed": "2026-12-12",
-    "last_modified_at": "2026-12-25",
+    "last_modified_at": "2026-12-26",
     "evidence_review_mode": "Agent review of SAP IDoc Channel monitoring guidance and a local three-delivery Interface as Code experiment. No SAP execution or customer records.",
     "publication_wave": null,
     "date_published": null,
-    "content_updated_at": "2026-12-25",
+    "content_updated_at": "2026-12-26",
     "last_reviewed_at": "2026-12-12",
     "schema_updated_at": null,
-    "significant_lastmod": "2026-12-25"
+    "significant_lastmod": "2026-12-26"
   },
   "search": {
     "intent": "Should I reprocess a status 51 IDoc in BD87 if a replacement already posted?",
@@ -82,6 +82,14 @@
     {
       "title": "Offline key check and counterexamples",
       "url": "https://github.com/dkharlanau/interface-as-code/blob/2531b5d370460e76dc1587caf2759e541336dbb0/tests/test_key_check.py"
+    },
+    {
+      "title": "IETF RFC 5789 — PATCH Method for HTTP",
+      "url": "https://www.rfc-editor.org/rfc/rfc5789.html"
+    },
+    {
+      "title": "IETF RFC 7396 — JSON Merge Patch",
+      "url": "https://www.rfc-editor.org/rfc/rfc7396.html"
     }
   ],
   "factual_review": {
