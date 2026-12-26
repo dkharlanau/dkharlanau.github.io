@@ -985,6 +985,16 @@
           "words": 2606,
           "minutes_low": 17,
           "minutes_high": 22
+        },
+        {
+          "number": 3,
+          "title": "When a Reading Can Be Trusted",
+          "url": "/labs/from-electronics-to-product/when-a-reading-can-be-trusted/",
+          "source": "labs/from-electronics-to-product/when-a-reading-can-be-trusted.md",
+          "stop_before": "After listening",
+          "words": 2658,
+          "minutes_low": 18,
+          "minutes_high": 23
         }
       ]
     }

@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="440" viewBox="0 0 960 440" role="img" aria-labelledby="title desc">
+<title id="title">A distance estimate and its illustrative allowance</title>
+<desc id="desc">The assumed half centimetre intervals for 8.8, 10.1 and 11.2 centimetres lie fully below, cross, and fully above the decision boundary at 10 centimetres respectively. The central interval requires a check.</desc>
+<rect width="960" height="440" rx="18" fill="#f4f8fd"/>
+<g font-family="Arial, sans-serif" fill="#163550">
+<text x="30" y="40" font-size="25" font-weight="bold">The estimate is not the whole decision</text>
+<text x="30" y="66" font-size="15">Teaching assumption: ±0.5 cm • threshold: 10 cm • not a measured sensor bound</text>
+<rect x="120" y="100" width="360" height="250" rx="4" fill="#e1ebf5"/>
+<rect x="480" y="100" width="360" height="250" rx="4" fill="#eef4fa"/>
+<path d="M120 100 V350 M300 100 V350 M660 100 V350 M840 100 V350" stroke="#c4d5e4" stroke-width="1"/>
+<path d="M480 93 V358" stroke="#183f69" stroke-width="3" stroke-dasharray="7 5"/>
+<text x="480" y="91" text-anchor="middle" font-size="16" font-weight="bold">10 cm limit</text>
+<g text-anchor="middle" font-size="15" fill="#34526b"><text x="120" y="377">8</text><text x="300" y="377">9</text><text x="480" y="377">10</text><text x="660" y="377">11</text><text x="840" y="377">12 cm</text></g>
+<g stroke-linecap="round">
+<path d="M174 151 H354" stroke="#2463a3" stroke-width="9"/><circle cx="264" cy="151" r="8" fill="#fff" stroke="#2463a3" stroke-width="3"/>
+<path d="M408 227 H588" stroke="#c07b15" stroke-width="9"/><circle cx="498" cy="227" r="8" fill="#fff" stroke="#c07b15" stroke-width="3"/>
+<path d="M606 303 H786" stroke="#2463a3" stroke-width="9"/><circle cx="696" cy="303" r="8" fill="#fff" stroke="#2463a3" stroke-width="3"/>
+</g>
+<g font-size="15" text-anchor="middle" font-weight="bold">
+<text x="264" y="135">8.8</text><text x="498" y="211">10.1</text><text x="696" y="287">11.2</text>
+</g>
+<g font-size="14" text-anchor="middle"><text x="174" y="178">8.3</text><text x="354" y="178">9.3</text><text x="408" y="254">9.6</text><text x="588" y="254">10.6</text><text x="606" y="330">10.7</text><text x="786" y="330">11.7</text></g>
+<g font-size="16" font-weight="bold"><text x="30" y="156">Near</text><text x="30" y="230" fill="#956315">Check</text><text x="30" y="307">Far</text></g>
+<circle cx="150" cy="410" r="6" fill="white" stroke="#2463a3" stroke-width="2"/>
+<text x="165" y="415" font-size="14">estimate</text><path d="M280 410 H335" stroke="#2463a3" stroke-width="7" stroke-linecap="round"/><text x="350" y="415" font-size="14">assumed interval</text><text x="620" y="415" font-size="14">No complete echo → no reading</text>
+</g>
+</svg>

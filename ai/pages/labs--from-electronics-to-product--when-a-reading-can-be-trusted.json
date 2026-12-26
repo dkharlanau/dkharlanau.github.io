@@ -14,14 +14,14 @@
     "status": "reviewed",
     "verified": true,
     "last_reviewed": "2026-12-21",
-    "last_modified_at": "2026-12-21",
+    "last_modified_at": "2026-12-26",
     "evidence_review_mode": "Editorial and NIST reference review, with host-side checks of the illustrated decision rule. No physical measurements claimed.",
     "publication_wave": null,
     "date_published": null,
-    "content_updated_at": "2026-12-21",
+    "content_updated_at": "2026-12-26",
     "last_reviewed_at": "2026-12-21",
     "schema_updated_at": null,
-    "significant_lastmod": "2026-12-21"
+    "significant_lastmod": "2026-12-26"
   },
   "search": {
     "intent": "how to check sensor repeatability and set a distance threshold",
@@ -64,6 +64,14 @@
     {
       "title": "NIST Engineering Statistics Handbook: What is a check standard?",
       "url": "https://www.itl.nist.gov/div898/handbook/mpc/section1/mpc12.htm"
+    },
+    {
+      "title": "NIST Engineering Statistics Handbook: Issues in calibration",
+      "url": "https://www.itl.nist.gov/div898/handbook/mpc/section3/mpc31.htm"
+    },
+    {
+      "title": "Arduino smoothing example",
+      "url": "https://docs.arduino.cc/built-in-examples/analog/Smoothing/"
     }
   ],
   "factual_review": {
