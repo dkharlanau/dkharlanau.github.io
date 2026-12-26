@@ -14,14 +14,14 @@
     "status": "reviewed",
     "verified": true,
     "last_reviewed": "2026-12-19",
-    "last_modified_at": "2026-12-19",
+    "last_modified_at": "2026-12-26",
     "evidence_review_mode": "Editorial review of indicator states and a repeatable offline comparison. No physical test or participant result claimed.",
     "publication_wave": null,
     "date_published": null,
-    "content_updated_at": "2026-12-19",
+    "content_updated_at": "2026-12-26",
     "last_reviewed_at": "2026-12-19",
     "schema_updated_at": null,
-    "significant_lastmod": "2026-12-19"
+    "significant_lastmod": "2026-12-26"
   },
   "search": {
     "intent": "design clear status indicators without relying on color",
@@ -64,6 +64,18 @@
     {
       "title": "W3C: Understanding Use of Color",
       "url": "https://www.w3.org/WAI/WCAG22/Understanding/use-of-color.html"
+    },
+    {
+      "title": "W3C: Understanding Contrast (Minimum)",
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html"
+    },
+    {
+      "title": "E Ink Technology: Benefits",
+      "url": "https://www.eink.com/tech/detail/Benefits"
+    },
+    {
+      "title": "Arduino: Using the Serial Monitor tool",
+      "url": "https://docs.arduino.cc/software/ide-v2/tutorials/ide-v2-serial-monitor"
     }
   ],
   "factual_review": {
