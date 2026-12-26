@@ -1,0 +1,35 @@
+<section class="decision-desk" aria-labelledby="desk-title">
+  <header>
+    <a href="https://dkharlanau.github.io/decisions/">Decision Library</a>
+    <h1 id="desk-title">Ask the library</h1>
+    <p>Bring a decision you’re weighing. See what to check first, what could change the call and where the reasoning comes from.</p>
+  </header>
+  <div class="desk-layout">
+    <div>
+      <form id="desk-form" autocomplete="off">
+        <label for="desk-input">What are you deciding?</label>
+        <p id="desk-original" hidden></p>
+        <textarea id="desk-input" rows="3" maxlength="700" spellcheck="false" required disabled aria-describedby="desk-privacy" placeholder="Our order timed out. Is it safe to retry?"></textarea>
+        <div class="desk-actions">
+          <button type="submit" disabled>Ask the library</button>
+          <button type="reset" hidden>Start over</button>
+        </div>
+        <p id="desk-privacy">Use public or fictional details only. Questions stay in this browser.</p>
+      </form>
+      <p id="desk-status" role="status"></p>
+      <section id="desk-answer" tabindex="-1" aria-labelledby="desk-answer-title" hidden></section>
+    </div>
+    <aside aria-labelledby="desk-examples">
+      <h2 id="desk-examples">Try a question</h2>
+      <div id="desk-samples"></div>
+      <details>
+        <summary>How it works</summary>
+        <p id="desk-method">This tool draws on Dzmitryi Kharlanau’s published writing. It cannot speak for him or approve an action.</p>
+        <p>Only the passages under “Sources” quote the articles. Check the original section and your local rules before acting.</p>
+        <a href="https://dkharlanau.github.io/search/">Search all articles</a>
+      </details>
+    </aside>
+  </div>
+  <noscript>JavaScript is needed to ask a question. You can still <a href="/decisions/">read the worked cases</a>.</noscript>
+</section>
+<script type="module" src="/assets/decision-desk.mjs"></script>

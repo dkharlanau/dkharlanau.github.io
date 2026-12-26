@@ -130,6 +130,7 @@
 .rdp__route-list { display: grid; gap: .65rem; }
 .rdp__route-list a {
   display: grid;
+  overflow-wrap: anywhere;
   grid-template-columns: 64px minmax(170px, .7fr) minmax(220px, 1.3fr) auto;
   gap: 1rem;
   align-items: center;

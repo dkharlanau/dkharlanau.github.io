@@ -924,6 +924,43 @@
       "documentation_anchor": "atlas-pathfinder"
     },
     {
+      "id": "decision-desk",
+      "title": "Cited decision review",
+      "status": "candidate",
+      "scope": "search",
+      "intent": "Test a proposed action against a reviewed passage and inspect the exact supporting words.",
+      "selectors": [
+        ".decision-desk",
+        "#desk-answer"
+      ],
+      "source_files": [
+        "ask/index.html",
+        "_includes/decision-desk.html",
+        "assets/decision-desk.css",
+        "assets/decision-desk.mjs",
+        "assets/decision-engine.mjs"
+      ],
+      "use_when": [
+        "A reader has a decision or an observation to check against published writing."
+      ],
+      "avoid_when": [
+        "The task needs an operational approval, a private record or live system access."
+      ],
+      "accessibility": [
+        "Preserve a labelled textarea, keyboard actions, live status and focusable source disclosures."
+      ],
+      "responsive": [
+        "Put the question and evidence first. Move suggested questions below them on narrow screens."
+      ],
+      "examples": [
+        {
+          "route": "/ask/",
+          "source_file": "ask/index.html"
+        }
+      ],
+      "documentation_anchor": "decision-desk"
+    },
+    {
       "id": "search-passage",
       "title": "Cited decision passage",
       "status": "candidate",

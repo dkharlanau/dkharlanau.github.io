@@ -395,6 +395,14 @@ Arrow keys, Home and End move focus and select the corresponding method.
 `assets/css/layout.css` keeps targets at least 44px tall, wraps the labels and
 leaves room above the linked heading. Example at `/knowledge/#knowledge-task-paths`.
 
+## decision-desk
+
+Candidate at [/ask/](/ask/). The question, provisional response and passages share
+one reading column. Each reference opens a native disclosure and moves keyboard
+focus to it. Suggested questions stack after the main task on a phone. Preserve
+the distinction between an article quotation, a guided case, a local model draft
+and an unresolved question. Keep ordinary search and the cases reachable on failure.
+
 ## search-passage
 
 Status: candidate.

@@ -19,6 +19,27 @@
   }
 }
 
+/* A failed route stylesheet must not leave edge-to-edge text or a native-size
+   portrait. The normal focus page rules win by specificity, even without JS. */
+:where(.focus-home) {
+  width: min(calc(100% - 2.5rem), 62rem);
+  margin-inline: auto;
+  padding-block: 1.5rem;
+}
+:where(.focus-home .home-profile) { text-align: center; }
+:where(.home-profile__heading) {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: .5rem;
+}
+img:where(.home-profile__portrait) {
+  width: auto;
+  height: clamp(7rem, 13vw, 9rem);
+}
+:where(.focus-home .home-profile__bio) { margin-block: 1rem; }
+:where(.focus-home .home-programmes) { margin-block-start: 2rem; }
+
 /* Keep reading surfaces visible on first paint, including while scripts load. */
 #content [data-reveal] {
   opacity: 1;

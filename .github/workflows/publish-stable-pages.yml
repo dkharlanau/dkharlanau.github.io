@@ -16,6 +16,12 @@ on:
       - 'agent-tools/**'
       - 'ai/**'
       - 'assets/**'
+      - 'ask/**'
+      - 'decisions/**'
+      - 'scripts/build_decision_evidence.py'
+      - 'scripts/decision-desk/**'
+      - 'scripts/desk.mjs'
+      - 'scripts/pack_agent_workspace.py'
       - 'atlas/**'
       - 'datasets/incident-lab/**'
       - 'labs/ai-ready/**'
@@ -78,6 +84,14 @@ jobs:
         with:
           python-version: '3.12'
 
+      - name: Set up the offline workspace exporter
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Install the skill map reader
+        run: python3 -m pip install pyyaml
+
       - name: Install PDF rendering dependencies
         if: steps.print.outputs.generate == 'true'
         run: |
@@ -128,6 +142,17 @@ jobs:
         with:
           source: ./
           destination: ./_site
+
+      - name: Build cited passages for the Decision Desk
+        run: |
+          # A container build can leave the output directories owned by root.
+          if [[ ! -w _site/assets || ! -w _site/assets/downloads ]]; then
+            mv _site _pages-container-output
+            cp -R _pages-container-output _site
+          fi
+          python3 scripts/build_decision_evidence.py _site
+          python3 scripts/pack_agent_workspace.py --desk "$RUNNER_TEMP/decision-library.zip"
+          cp "$RUNNER_TEMP/decision-library.zip" _site/assets/downloads/decision-library.zip
 
       - name: Check hidden files and agent discovery before packaging
         run: python3 scripts/check_agent_discovery.py _site

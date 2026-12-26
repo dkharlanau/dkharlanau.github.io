@@ -11,9 +11,12 @@ import { inspectPortraitFrames, screenshotPlan } from './lib/visual_details.mjs'
 const DEFAULT_ROUTES = [
   '/',
   '/about/',
+  '/ask/',
+  '/decisions/',
   '/atlas/ai-operations/ai-agent-for-sap-support/',
   '/knowledge/',
   '/labs/',
+  '/labs/enterprise-context/sales-processes/control-plane/',
   '/labs/ai-ready/engineering-course/foundations/',
   '/labs/enterprise-assurance/',
   '/labs/business-ai/cases/',
@@ -198,6 +201,8 @@ function buildFailureSummary(result) {
   if (result.status >= 400) failures.push(`HTTP ${result.status}`);
   if (result.pageErrors.length) failures.push(`${result.pageErrors.length} page error(s)`);
   if (result.audit.rootOverflow > 2) failures.push(`page overflows viewport by ${result.audit.rootOverflow}px`);
+  if (result.audit.missingStyles?.length) failures.push('missing stylesheets ' + result.audit.missingStyles.join(', '));
+  if (result.audit.homeError) failures.push(result.audit.homeError);
   if (result.audit.brokenImages.length) failures.push(`${result.audit.brokenImages.length} broken image(s)`);
   if (result.audit.frameCornerMismatches.length) failures.push(`${result.audit.frameCornerMismatches.length} mismatched portrait corner(s)`);
   if (result.audit.smallReadingControls?.length) failures.push('reading controls below the 44px target');
@@ -205,6 +210,38 @@ function buildFailureSummary(result) {
   if (result.audit.hugeTextBlocks.length) failures.push(`${result.audit.hugeTextBlocks.length} huge text block(s)`);
   if (result.audit.interactiveOverlaps.length) failures.push(`${result.audit.interactiveOverlaps.length} overlapping interactive pair(s)`);
   return failures;
+}
+
+function homeGeometry() {
+  const home = document.querySelector('.focus-home');
+  const portrait = home?.querySelector('.home-profile__portrait');
+  if (!home || !portrait) return 'missing homepage profile';
+  const box = home.getBoundingClientRect();
+  const photo = portrait.getBoundingClientRect();
+  const gutter = Math.min(box.left, document.documentElement.clientWidth - box.right);
+  if (gutter < 12) return 'homepage lost its reading margins';
+  if (photo.height < 60 || photo.height > 160 || photo.width > 190) return 'unexpected portrait size';
+  return '';
+}
+
+async function checkStyleRecovery(context, baseUrl) {
+  const page = await context.newPage();
+  const attempts = [];
+  try {
+    await page.route('**/assets/site-focus.css*', route => {
+      attempts.push(route.request().url());
+      return attempts.length === 1 ? route.abort('failed') : route.continue();
+    });
+    await page.goto(baseUrl + '/', { waitUntil: 'domcontentloaded', timeout: 20000 });
+    await page.waitForFunction(() => document.querySelector('link[href*="site-focus.css"]')?.sheet != null, null, { timeout: 5000 });
+    if (attempts.length !== 2 || !attempts[1].includes('retry=1')) throw Error('expected one stylesheet retry');
+    const recovered = await page.evaluate(homeGeometry);
+    if (recovered) throw Error(recovered);
+    // Also exercise the base layout in a persistent route stylesheet outage.
+    await page.evaluate(() => { document.querySelector('link[href*="site-focus.css"]').disabled = true; });
+    const fallback = await page.evaluate(homeGeometry);
+    if (fallback) throw Error(fallback);
+  } finally { await page.close(); }
 }
 
 async function auditPage(page, viewport) {
@@ -337,6 +374,9 @@ async function auditPage(page, viewport) {
     return {
       viewportWidth,
       viewportHeight,
+      missingStyles: [...document.querySelectorAll('link[rel="stylesheet"]')]
+        .filter(link => new URL(link.href).origin === location.origin && !link.disabled && !link.sheet)
+        .map(link => new URL(link.href).pathname),
       documentWidth: root.scrollWidth,
       documentHeight: root.scrollHeight,
       rootOverflow,
@@ -425,6 +465,10 @@ async function main() {
             await page.waitForSelector('#passage-source[href="/labs/solution-architecture-bytes/returns-and-repair/#architecture"]', { timeout: 3000 });
           }
           audit = await auditPage(page, viewport);
+          if (route === '/') {
+            audit.homeError = await page.evaluate(homeGeometry);
+            await checkStyleRecovery(context, baseUrl);
+          }
           screenshot = `${viewport.name}/${slugifyRoute(route)}.png`;
           const plan = screenshotPlan(screenshot, audit.documentHeight, viewport.height);
           console.log(`Capturing ${viewport.name} ${route} (${audit.documentHeight}px, ${plan.length} image(s))`);
@@ -441,6 +485,16 @@ async function main() {
               await page.screenshot({ ...options, fullPage: false });
             }
             screenshots.push(shot.path);
+          }
+          // Check reflow after capturing the standard mobile screenshots.
+          if (viewport.isMobile) {
+            await page.setViewportSize({ width: 320, height: viewport.height });
+            audit.narrowOverflow = await page.evaluate(() => {
+              const root = document.documentElement;
+              return root.scrollWidth - root.clientWidth;
+            });
+            if (audit.narrowOverflow > 2) throw Error('page overflows at 320px by ' + audit.narrowOverflow + 'px');
+            if (route === '/') audit.homeError ||= await page.evaluate(homeGeometry);
           }
         } catch (error) {
           navigationError = error.message;

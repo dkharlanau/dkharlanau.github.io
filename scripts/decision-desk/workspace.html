@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Decision Library · Local workspace</title>
+  <link rel="stylesheet" href="/assets/css/tokens.css">
+  <link rel="stylesheet" href="/assets/decision-desk.css">
+  <link rel="stylesheet" href="/scripts/decision-desk/workspace.css">
+</head>
+<body>
+<main class="decision-desk">
+  <header>
+    <p class="byline">Dzmitryi Kharlanau · Offline workspace</p>
+    <h1>Decision Library</h1>
+    <p>Find a passage, choose a method and take a cited brief into your project.</p>
+  </header>
+  <form id="search" autocomplete="off">
+    <label for="query">What are you working on?</label>
+    <div class="entry">
+      <input id="query" type="search" maxlength="700" placeholder="Try “IDoc status 03” or describe a decision" disabled spellcheck="false">
+      <button type="submit" disabled>Search</button>
+    </div>
+    <p id="notice" role="status">Opening the local collection…</p>
+  </form>
+  <nav id="views" aria-label="Choose a collection"></nav>
+  <div class="desk-layout">
+    <section id="results" aria-label="Results" tabindex="-1"></section>
+    <aside>
+      <h2>Try a decision</h2>
+      <div id="desk-samples"></div>
+      <h2>Use with an assistant</h2>
+      <p>Search for a public example, review the evidence and copy a brief. Your assistant can read the named skills from this folder.</p>
+      <p>The search runs here. Opening an original source takes you to the public site.</p>
+    </aside>
+  </div>
+</main>
+<script type="module" src="/scripts/decision-desk/view.mjs"></script>
+</body>
+</html>

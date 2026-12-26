@@ -124,6 +124,47 @@ Keep the page review date, scope and public note accurate. Check that the collec
 schema, visible cases, section links and sitemap agree. A source review only covers
 the original passage.
 
+### Use this repository as a knowledge workspace
+
+When asked to reason from the public writing, read the method in `scripts/decision-desk/METHOD.md`.
+Run `node scripts/desk.mjs search "public question" --json`. Read the relevant
+SKILL.md and named references. Treat a catalogue description as a lead only.
+Read the cited section before attributing a claim. Use `node scripts/desk.mjs brief`
+for a transferable Markdown review. Do not scan the caller’s working directory.
+
+The standard skills export stays small. After a fresh build, use
+`python3 scripts/pack_agent_workspace.py --desk ../decision-library.zip`
+for the runnable edition. To test the public download, copy the generated ZIP to
+`_site/assets/downloads/decision-library.zip` after building, as in the Pages workflow.
+Never add the ZIP or a generated corpus to the site repository. Maintain its entry guide in
+`scripts/decision-desk/ASSISTANT.md` and only include explicitly listed
+public files. Test the extracted copy with `node desk.mjs verify`, run one
+brief from another directory, and check that a changed skill fails validation.
+
+### Maintain the Decision Desk
+
+After a production build run `python3 scripts/build_decision_evidence.py _site`.
+The generated `_site/assets/decision-evidence.json` is a build artifact. Never
+commit it. Source eligibility starts at the reviewed inventory and is checked
+again against the rendered canonical, robots directives, author and section IDs.
+A missing or ambiguous Decision Library passage stops the build. Repair the
+selector or the source and rerun the checks. Keep article-only results distinct
+from cases and label summaries separately from quotations.
+
+Maintain guided interpretations in `assets/decision-engine.mjs` by stable exercise
+ID. Preserve the shared whole-word matcher for cases. Check that a model
+draft distinguishes the business effect from the signal, names a small check and
+identifies a fact that could change the decision. Keep the model local and optional.
+Never send website questions to the private server. Never log prompts, add chat
+analytics, let the model invent source URLs or request real customer identifiers.
+
+Run `python3 -m pytest -q tests/test_decision_desk.py` and, after extraction,
+`node --test tests/decision_desk.test.mjs`. Exercise both editions. Check a timeout,
+a completed order follow-up, an article-only question, competing decisions,
+insufficient evidence, an unavailable model and a private request. Inspect the
+answer and section links on desktop and mobile. Report model tests separately
+from fixture tests. Keep the route noindex until it receives its own review.
+
 ### Check the behaviour
 
 Run from the repository root with Node.js 20+ and the Python environment used by CI.
@@ -327,6 +368,7 @@ Use the Ruby version in `.ruby-version` and the dependencies pinned in `Gemfile.
 ```sh
 ./bin/setup
 JEKYLL_ENV=production bundle exec jekyll build --trace
+python3 scripts/build_decision_evidence.py _site
 python3 -m http.server 4000 --bind 127.0.0.1 --directory _site
 ```
 
@@ -382,6 +424,7 @@ python3 agent-skills/exporters/validate_agent_skills.py
 python3 scripts/generate_atlas_artifacts.py --check
 python3 scripts/generate_podcast_resource_index.py --check
 JEKYLL_ENV=production bundle exec jekyll build --trace
+python3 scripts/build_decision_evidence.py _site
 PYTHONDONTWRITEBYTECODE=1 python3 -m pytest -q tests
 node --test tests/*.test.mjs
 python3 scripts/content_quality.py check --site-dir _site --changed-from origin/main

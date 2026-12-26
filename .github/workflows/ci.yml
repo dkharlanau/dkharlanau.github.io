@@ -80,6 +80,16 @@ jobs:
       - name: Build Jekyll site
         run: bundle exec jekyll build --trace
 
+      - name: Build cited passages for the Decision Desk
+        run: |
+          python3 scripts/build_decision_evidence.py _site
+          python3 scripts/pack_agent_workspace.py --desk "$RUNNER_TEMP/decision-library.zip"
+          cp "$RUNNER_TEMP/decision-library.zip" _site/assets/downloads/decision-library.zip
+          unzip -q "$RUNNER_TEMP/decision-library.zip" -d "$RUNNER_TEMP/decision-library"
+          node "$RUNNER_TEMP/decision-library/desk.mjs" verify
+          node --test tests/decision_desk.test.mjs tests/workspace.test.mjs
+          python3 -m pytest -q tests/test_portable_desk.py
+
       - name: Verify agent skills, MCP routing and published discovery
         run: |
           python3 agent-skills/exporters/validate_agent_skills.py

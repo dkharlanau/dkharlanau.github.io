@@ -18,6 +18,43 @@ This is the source repository for my [personal site](https://dkharlanau.github.i
 
 The architecture studies pair public evidence with proposed pilots. Each traces a business decision through a diagram, names what the platforms already provide, and specifies the custom work, pilot scope and failure tests. The [workshop guide](https://dkharlanau.github.io/labs/solution-architecture-bytes/solution-navigator/) shows how to put one of these designs to the test with the people who own the process.
 
+## Use this folder as a knowledge workspace
+
+For the complete offline edition, [download the workspace ZIP](https://dkharlanau.github.io/assets/downloads/decision-library.zip),
+extract it and run **node desk.mjs** with Node.js 22 or later.
+
+You can also copy or clone this repository. With Node.js 22 or newer, run these commands
+from its root. No package installation, API key or website build is required.
+
+~~~sh
+node scripts/desk.mjs verify
+node scripts/desk.mjs
+~~~
+
+Open [the local library](http://127.0.0.1:4203/). Try “IDoc status 03”.
+Inspect the diagnostic workflow, read a skill, then copy a decision brief for
+an assistant. Search runs locally. The CLI also works from another project
+when given the path to the script.
+
+~~~sh
+node scripts/desk.mjs search "master data ownership" --json
+node scripts/desk.mjs skill sap-idoc-diagnostics
+node scripts/desk.mjs brief "Matching migration row counts" --workflow migration
+~~~
+
+A fresh checkout searches the reviewed catalogue and includes the worked
+passages. A production build followed by evidence extraction adds full passage
+search. The [portable edition](scripts/decision-desk/PORTABLE.md) bundles
+those passages with the reasoning method, skills and MCP servers. After a
+fresh build, export a new ZIP outside this checkout.
+
+~~~sh
+python3 scripts/pack_agent_workspace.py --desk ../decision-library.zip
+~~~
+
+Extract the ZIP and run **node desk.mjs**. The folder is also usable as a
+separate Git repository. Keep the included license terms with any copy.
+
 ## Try a decision before reading the explanation
 
 Open the [Decision Library](https://dkharlanau.github.io/decisions/#timeout).
@@ -29,6 +66,36 @@ The exercises are fictional. Only the source excerpt is quoted. “Quote and cit
 opens the passage in Search, where you can copy a section citation or download
 an RIS record. The exercises work without an AI account. The offline JSON and
 MCP lookup include the same teaching notes under `passage.exercise`.
+
+## Ask the library about a decision
+
+Try “Our order timed out. Should we retry it?” in the [Decision Desk](ask/index.html).
+The browser matches a worked case or retrieves relevant article sections. It keeps
+the question in the tab. Open a numbered reference to read the exact passage.
+Only that passage quotes the author.
+
+For an adaptive answer on your own Mac, build the public site, then run the
+local edition with an existing llama.cpp server and GGUF model. It needs Node 22+
+and a server that supports Unix sockets, reasoning control and JSON schemas.
+The Mac launcher detects a local LM Studio Qwen 3.5 9B installation. You can also
+set `DESK_SERVER` and `DESK_MODEL` to your own absolute file paths.
+
+```sh
+JEKYLL_ENV=production bundle exec jekyll build --trace
+python3 scripts/build_decision_evidence.py _site
+scripts/decision-desk/Start.command
+```
+
+Open [the local edition](http://127.0.0.1:4201/). Choose **Change one fact** and
+add “The receiver confirms one completed order under the same reference.”
+Each change revisits the original question. Use **Start over** for a new one.
+The local process unloads idle weights after 15 minutes. Ctrl+C stops it.
+
+The model sees only the question, the optional change, relevant text and
+instructions. It has no tools, account access or authority to act. The application
+selects the sources and validates citation numbers. A valid link cannot establish
+that an inference is sound. Check the evidence and local rules. Use public or
+fictional cases and keep sensitive information out of both editions.
 
 ## Follow a decision back to its source
 
@@ -111,6 +178,7 @@ Use the Ruby version in [`.ruby-version`](.ruby-version) and Bundler. From the r
 ```sh
 bundle install
 JEKYLL_ENV=production bundle exec jekyll build --trace
+python3 scripts/build_decision_evidence.py _site
 python3 -m http.server 4000 --bind 127.0.0.1 --directory _site
 ```
 
