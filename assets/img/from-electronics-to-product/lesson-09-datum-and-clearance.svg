@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="600" viewBox="0 0 960 600" role="img" aria-labelledby="title desc">
+ <title id="title">From cardboard to CAD: reference faces and remaining clearance</title>
+ <desc id="desc">A conceptual open enclosure shows the left inside wall, inside floor and front face as three reference surfaces. Two separate top-view sketches compare a centred board in rails with a wider offset board inside a smaller gap. The minimum clearance falls from one millimetre to a quarter millimetre. Dimensions are illustrative, and the diagram is not to scale.</desc>
+ <defs>
+  <marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#41688b"/></marker>
+  <marker id="dim" markerWidth="6" markerHeight="6" refX="3" refY="3" orient="auto-start-reverse"><path d="M6 0L0 3L6 6Z" fill="#305c82"/></marker>
+ </defs>
+ <rect width="960" height="600" rx="18" fill="#f4f8fc"/>
+ <g font-family="Arial,sans-serif" fill="#17344e">
+  <text x="38" y="42" font-size="29" font-weight="700">Measure from the same face</text>
+  <text x="38" y="68" font-size="16" fill="#456480">Conceptual paper model · dimensions in millimetres · not to scale</text>
+  <rect x="38" y="89" width="884" height="224" rx="14" fill="#fff" stroke="#a1bdd4" stroke-width="2"/>
+  <g stroke="#668bab" stroke-width="2" stroke-linejoin="round">
+   <path d="M89 239L327 239L448 169L210 169Z" fill="#e4eef7"/>
+   <path d="M89 239L210 169L210 110L89 180Z" fill="#bad3e6"/>
+   <path d="M89 239L327 239L327 252L89 252Z" fill="#7cabc9"/>
+   <path d="M327 239L448 169L448 182L327 252Z" fill="#9bbdd6"/>
+   <path d="M139 230L185 204L384 204L338 230Z" fill="#abc7dd"/>
+   <path d="M165 219L224 185L362 185L303 219Z" fill="#e5f2f2" stroke="#507696"/>
+   <path d="M221 202L244 189L279 189L256 202Z" fill="#7297b4"/>
+   <path d="M300 218L324 204L339 204L315 218Z" fill="#375e7d"/>
+  </g>
+  <path d="M146 180L117 159L117 123" fill="none" stroke="#41688b" stroke-width="2" marker-end="url(#arrow)"/>
+  <path d="M235 236L248 271L338 271" fill="none" stroke="#41688b" stroke-width="2" marker-end="url(#arrow)"/>
+  <path d="M89 247L56 266" fill="none" stroke="#41688b" stroke-width="2" marker-end="url(#arrow)"/>
+  <text x="79" y="113" font-size="14" font-weight="700">A · inside left wall</text>
+  <text x="346" y="276" font-size="14" font-weight="700">B · inside floor</text>
+  <text x="57" y="290" font-size="14" font-weight="700">C · front face</text>
+  <g transform="translate(510 117)">
+    <text x="0" y="0" font-size="17" font-weight="700">One coordinate system</text>
+    <text x="0" y="29" font-size="15">A: measure across the case.</text>
+    <text x="0" y="53" font-size="15">B: measure up from the floor.</text>
+    <text x="0" y="77" font-size="15">C: measure back from the front.</text>
+    <line x1="0" y1="94" x2="364" y2="94" stroke="#d4e3ee"/>
+    <text x="0" y="117" font-size="14" font-weight="700" fill="#42688b">Inside reference: 18 mm</text>
+    <text x="0" y="141" font-size="14">Outside reference: 20 mm</text>
+    <text x="0" y="165" font-size="13" fill="#456480">With a 2 mm wall; same connector location.</text>
+  </g>
+  <rect x="38" y="332" width="434" height="218" rx="14" fill="#fff" stroke="#a1bdd4" stroke-width="2"/>
+  <rect x="488" y="332" width="434" height="218" rx="14" fill="#fff" stroke="#a1bdd4" stroke-width="2"/>
+  <text x="58" y="360" font-size="17" font-weight="700">Nominal fit</text>
+  <text x="508" y="360" font-size="17" font-weight="700">Worst bounds + centre offset</text>
+  <g stroke="#527b9b" stroke-width="2">
+   <rect x="77" y="398" width="15" height="74" rx="3" fill="#8ab0ce"/><rect x="417" y="398" width="15" height="74" rx="3" fill="#8ab0ce"/>
+   <rect x="106" y="407" width="297" height="56" rx="3" fill="#dcece9"/>
+   <rect x="527" y="398" width="15" height="74" rx="3" fill="#8ab0ce"/><rect x="867" y="398" width="15" height="74" rx="3" fill="#8ab0ce"/>
+   <rect x="549" y="407" width="313" height="56" rx="3" fill="#dcece9"/>
+   <line x1="93" y1="386" x2="417" y2="386" marker-start="url(#dim)" marker-end="url(#dim)"/>
+   <line x1="543" y1="386" x2="867" y2="386" marker-start="url(#dim)" marker-end="url(#dim)"/>
+   <line x1="253" y1="398" x2="253" y2="469" stroke-dasharray="4 3" stroke="#54778a"/>
+   <line x1="705" y1="397" x2="705" y2="469" stroke-dasharray="4 3" stroke="#54778a"/>
+   <path d="M708 436L736 436" stroke="#a66b31" marker-end="url(#arrow)"/>
+  </g>
+  <text x="255" y="382" text-anchor="middle" font-size="14" font-weight="700">52 rail gap</text>
+  <text x="705" y="382" text-anchor="middle" font-size="14" font-weight="700">51.6 minimum rail gap</text>
+  <text x="255" y="432" text-anchor="middle" font-size="16" font-weight="700">50 board</text>
+  <text x="705" y="428" text-anchor="middle" font-size="16" font-weight="700">50.5 maximum board</text>
+  <text x="705" y="455" text-anchor="middle" font-size="13" fill="#845323">0.3 maximum offset</text>
+  <path d="M99 474V489H179" fill="none" stroke="#41688b" stroke-width="2" marker-end="url(#arrow)"/>
+  <text x="190" y="495" font-size="15" font-weight="700">1 mm per side</text>
+  <path d="M865 474V489H804" fill="none" stroke="#a66b31" stroke-width="2" marker-end="url(#arrow)"/>
+  <text x="508" y="495" font-size="15" font-weight="700" fill="#845323">0.25 mm smallest gap</text>
+  <text x="58" y="533" font-size="14">(52 − 50) ÷ 2</text>
+  <text x="508" y="533" font-size="14">(51.6 − 50.5) ÷ 2 − 0.3</text>
+  <text x="38" y="580" font-size="16" font-weight="700" fill="#365b79">Sits, plugs, slides.</text>
+  <text x="192" y="580" font-size="15" fill="#456480">A nominal drawing is not a physical fit test.</text>
+ </g>
+</svg>

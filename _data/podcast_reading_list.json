@@ -1081,6 +1081,16 @@
           "minutes_low": 18,
           "minutes_high": 23,
           "number": 8
+        },
+        {
+          "title": "From Cardboard to CAD",
+          "url": "/labs/from-electronics-to-product/from-cardboard-to-cad/",
+          "source": "labs/from-electronics-to-product/from-cardboard-to-cad.md",
+          "stop_before": "After listening",
+          "words": 2770,
+          "minutes_low": 18,
+          "minutes_high": 24,
+          "number": 9
         }
       ]
     }
