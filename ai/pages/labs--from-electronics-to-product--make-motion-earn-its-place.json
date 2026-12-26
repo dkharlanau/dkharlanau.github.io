@@ -13,15 +13,15 @@
   "publication": {
     "status": "reviewed",
     "verified": true,
-    "last_reviewed": "2026-12-19",
-    "last_modified_at": "2026-12-19",
-    "evidence_review_mode": "Editorial and offline diagram review. Paper exercise not physically performed; no hardware or participant result claimed.",
+    "last_reviewed": "2026-12-26",
+    "last_modified_at": "2026-12-26",
+    "evidence_review_mode": "Editorial review of actuator concepts against manufacturer documentation, diagram inspection and offline software-model checks. Paper exercise not physically performed; no hardware or participant result claimed.",
     "publication_wave": null,
     "date_published": null,
-    "content_updated_at": "2026-12-19",
-    "last_reviewed_at": "2026-12-19",
+    "content_updated_at": "2026-12-26",
+    "last_reviewed_at": "2026-12-26",
     "schema_updated_at": null,
-    "significant_lastmod": "2026-12-19"
+    "significant_lastmod": "2026-12-26"
   },
   "search": {
     "intent": "how to decide whether a moving cue improves a product and test a jam with paper",
@@ -64,6 +64,14 @@
     {
       "title": "Timing Without Freezing the Device",
       "url": "https://dkharlanau.github.io/labs/from-electronics-to-product/timing-without-freezing-the-device/"
+    },
+    {
+      "title": "Arduino servo motors guide",
+      "url": "https://docs.arduino.cc/learn/electronics/servo-motors/"
+    },
+    {
+      "title": "Oriental Motor stepper motor basics",
+      "url": "https://www.orientalmotor.com/stepper-motors/technology/stepper-motor-basics.html"
     }
   ],
   "factual_review": {

@@ -1071,6 +1071,16 @@
           "minutes_low": 17,
           "minutes_high": 22,
           "number": 7
+        },
+        {
+          "title": "Make Motion Earn Its Place",
+          "url": "/labs/from-electronics-to-product/make-motion-earn-its-place/",
+          "source": "labs/from-electronics-to-product/make-motion-earn-its-place.md",
+          "stop_before": "After listening",
+          "words": 2693,
+          "minutes_low": 18,
+          "minutes_high": 23,
+          "number": 8
         }
       ]
     }
