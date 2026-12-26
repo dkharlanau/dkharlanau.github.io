@@ -1252,9 +1252,63 @@ body.site .semantic-related h2 { margin: 0 0 var(--space-2); font: 600 1.3rem/1.
 .page-content .library-directory__section > h2 { margin: 0 0 var(--space-2); }
 .library-directory > .course-topics { gap: 0 var(--space-4); margin: 0 0 var(--space-5); padding: 0; border-top: 0; }
 .library-directory .course-topics a { font-size: 1rem; }
-.library-directory > .atlas-pathfinder { padding: 0; margin-block: var(--space-7); }
+.atlas-pathfinder { scroll-margin-top: calc(var(--header-height) + var(--space-4)); }
+.library-directory > .atlas-pathfinder { width: 100%; max-width: none; padding: 0; margin: var(--space-7) 0; }
 .library-directory > .atlas-pathfinder > .section-heading { margin: 0 0 var(--space-4); }
 .library-directory > .atlas-pathfinder > .section-heading h2 { margin: 0 0 var(--space-2); font: 600 1.5rem/1.25 var(--font-serif); }
+
+/* A symptom leads to a short reading path. Native links still work without JS. */
+.atlas-pathfinder .section-heading .lead {
+  max-width: 65ch;
+  font: 400 var(--text-md)/1.55 var(--font-sans);
+  color: var(--color-text-muted);
+}
+.atlas-pathfinder__steps {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--space-2);
+}
+.atlas-pathfinder__step {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: var(--space-2);
+  text-align: center;
+  text-wrap: balance;
+  font: 550 var(--text-md)/1.35 var(--font-sans);
+  text-decoration: none;
+  color: var(--color-text);
+  border-bottom: 2px solid var(--color-border);
+}
+.atlas-pathfinder__step:hover,
+.atlas-pathfinder__step[aria-selected="true"] {
+  color: var(--color-accent-hover);
+  border-color: currentColor;
+  background: var(--color-accent-soft);
+}
+.atlas-pathfinder__step[aria-selected="true"] { font-weight: 700; }
+.atlas-pathfinder__panel {
+  max-width: 68ch;
+  padding-block: var(--space-5) var(--space-3);
+  font-size: var(--text-base);
+  scroll-margin-top: calc(var(--header-height) + var(--space-3));
+}
+.atlas-pathfinder__panel[role="tabpanel"] > .eyebrow { display: none; }
+.atlas-pathfinder__panel h3 { margin: 0 0 var(--space-2); font-size: var(--text-xl); }
+.atlas-pathfinder__links { margin: 0 0 var(--space-4); padding-left: 1.5em; }
+.atlas-pathfinder__links li { margin: 0; }
+.atlas-pathfinder__links a { display: inline-block; min-height: 44px; padding-block: var(--space-2); }
+.atlas-pathfinder__links small { font-size: var(--text-sm); color: var(--color-text-muted); }
+.atlas-pathfinder :is(a, article):focus-visible { outline: 2px solid var(--color-accent); outline-offset: 3px; }
+
+@media (max-width: 50rem) {
+  .atlas-pathfinder__steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .atlas-pathfinder__links small { display: block; margin: -.4rem 0 var(--space-2); }
+}
+@media (max-width: 22rem) {
+  .atlas-pathfinder__steps { grid-template-columns: 1fr; }
+}
 
 /* Quiet navigation, legible bylines and article introductions. */
 .page-content:has(> .policy-page) {

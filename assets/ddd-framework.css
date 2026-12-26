@@ -643,7 +643,24 @@
 
 /* The framework reads as an essay, with lists for steps and definitions. */
 .ddd-reading {
-  width: min(100%, 48rem);
+  width: min(100%, var(--container-content));
+  font-size: var(--text-base);
+  line-height: var(--leading-body);
+}
+
+.ddd-reading .breadcrumbs { margin-bottom: var(--space-4); }
+.ddd-reading .ddd-hero__lead { font-size: inherit; }
+.ddd-reading .ddd-reading__links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+
+.ddd-reading .ddd-case__facts dt,
+.ddd-reading .ddd-system-map__node .ddd-label {
+  font: 600 var(--text-sm)/1.5 var(--font-sans);
+  letter-spacing: normal;
+  text-transform: none;
 }
 
 body.site .ddd-reading .ddd-hero {
@@ -665,8 +682,8 @@ body.site .ddd-reading .ddd-hero h1 {
 .ddd-reading__links {
   display: flex;
   flex-wrap: wrap;
-  gap: .6rem 1.25rem;
-  margin-top: 1.25rem;
+  gap: 0 var(--space-5);
+  margin-top: var(--space-4);
 }
 
 .ddd-reading .ddd-section {
@@ -686,8 +703,9 @@ body.site .ddd-reading .ddd-section h2 {
 }
 
 .ddd-reading .ddd-section p {
-  font-size: 1rem;
-  line-height: 1.65;
+  font-size: inherit;
+  line-height: var(--leading-body);
+  text-wrap: pretty;
 }
 
 .ddd-reading .ddd-unit {

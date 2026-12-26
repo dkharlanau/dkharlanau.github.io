@@ -9,26 +9,58 @@ robots: "noindex,follow"
 last_modified_at: 2026-12-12
 hide_global_cta: true
 hide_site_share: true
+agent_connection: true
 ---
 
 <section class="search-canvas">
   <header class="search-canvas__intro">
-    <h1>Search the site</h1>
+    <h1>Search the library</h1>
+    <p>Search by topic or ask a question. For selected decisions, you’ll see a passage from the original article and a question to take back to your team.</p>
   </header>
 
   <form class="search-canvas__form" role="search" method="get" action="/search/">
     <label class="visually-hidden" for="search-query">Search articles, guides and tools</label>
-    <input type="search" id="search-query" name="q" placeholder="Try IDoc or delivery block" />
+    <input type="search" id="search-query" name="q" placeholder="Topic or question" maxlength="240" required />
     <button type="submit">Search</button>
   </form>
   <noscript><p>Site search needs JavaScript. The links below work without it.</p></noscript>
+
+  <section class="search-passage" id="search-passage" aria-labelledby="passage-heading" hidden>
+    <h2 id="passage-heading">From the library</h2>
+    <figure>
+      <blockquote id="passage-text"></blockquote>
+      <figcaption><a id="passage-source" data-open-same-tab="true"></a></figcaption>
+    </figure>
+    <p class="search-passage__check"><strong>Check in your case</strong> <span id="passage-check"></span></p>
+    <details class="agent-connection__prompt">
+      <summary>Use this passage with an AI assistant</summary>
+      <pre id="passage-prompt"></pre>
+      <button type="button" class="btn btn--secondary" data-copy-target="passage-prompt" data-copy-status="passage-status">Copy prompt and source</button>
+      <p id="passage-status" class="agent-connection__status" role="status"></p>
+    </details>
+  </section>
 
   <div class="search-canvas__result-area">
     <p id="search-status" class="search-canvas__status" role="status"></p>
     <div id="search-filters" class="search-canvas__filters" role="group" aria-label="Filter search results" hidden></div>
     <ul id="search-results" class="search-result-list"></ul>
+    <button type="button" class="btn btn--secondary" id="search-more" hidden>Show more results</button>
     <div id="search-help" class="search-canvas__help">
-      <p>Suggested searches</p>
+      <h2>Try a decision question</h2>
+      <nav class="search-canvas__questions" aria-label="Decision questions">
+        {% for decision in site.data.decision_passages limit:3 %}
+        <a href="{{ decision.path }}#{{ decision.anchor }}" data-open-same-tab="true">{{ decision.question | escape }}</a>
+        {% endfor %}
+      </nav>
+      <details>
+        <summary>More decision questions</summary>
+        <nav class="search-canvas__questions" aria-label="More decision questions">
+          {% for decision in site.data.decision_passages offset:3 %}
+          <a href="{{ decision.path }}#{{ decision.anchor }}" data-open-same-tab="true">{{ decision.question | escape }}</a>
+          {% endfor %}
+        </nav>
+      </details>
+      <h2>Browse by topic</h2>
       <nav aria-label="Suggested searches">
         <a href="/search/?q=delivery%20block">Delivery block</a>
         <a href="/search/?q=IDoc">IDoc</a>
@@ -44,13 +76,13 @@ hide_site_share: true
       <a href="/atlas/diagnostics/">Diagnostics</a>
       <a href="/blog/">Journal</a>
       <a href="/scenarios/">Scenarios</a>
+      <a href="/frameworks/">Decision frameworks</a>
       <a href="/services/">Practice</a>
     </nav>
   </section>
 </section>
 
-<script>
-(function () {
+<script type="module">
   const params = new URLSearchParams(window.location.search);
   const queryInput = document.getElementById('search-query');
   const resultsList = document.getElementById('search-results');
@@ -60,7 +92,7 @@ hide_site_share: true
 
   {% assign first_entry = true %}
   {% assign empty_tags = '' | split: ',' %}
-  const SEARCH_INDEX = [
+  {% capture search_data %}[
   {% for page in site.pages %}
     {% assign page_path = page.url | default: page.permalink %}
     {% if page.search == false %}{% continue %}{% endif %}
@@ -99,10 +131,14 @@ hide_site_share: true
       {% endfor %}
     {% endunless %}
   {% endfor %}
-  ];
+  ]{% endcapture %}
+  const SEARCH_INDEX = {{ search_data | normalize_whitespace | replace: '<', '\u003c' }};
 
   function tokenize(value) {
-    return (value || '').toLowerCase().split(/\s+/).filter(Boolean);
+    // Drop question scaffolding without splitting compound identifiers like S/4.
+    const words = value.toLowerCase().match(/[\p{L}\p{N}]+(?:[/-][\p{L}\p{N}]+)*/gu) || [];
+    const filler = new Set('a an and are be can could did do does for from how i in is it my of on or our should the to we what when where which who why will with would you'.split(' '));
+    return [...new Set(words.filter(word => words.length === 1 || !filler.has(word)))];
   }
 
   function score(item, terms) {
@@ -150,7 +186,7 @@ hide_site_share: true
   }
 
   function renderFilters(items, query) {
-    filtersEl.innerHTML = '';
+    filtersEl.replaceChildren();
     const counts = items.reduce((map, item) => map.set(item.section, (map.get(item.section) || 0) + 1), new Map());
     const entries = [['All', items.length], ...[...counts.entries()].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))];
     entries.forEach(([section, count], index) => {
@@ -169,7 +205,12 @@ hide_site_share: true
   }
 
   function render(items, query, section = 'All') {
-    resultsList.innerHTML = '';
+    resultsList.replaceChildren();
+    if (passage && !items.length) {
+      statusEl.classList.add('visually-hidden');
+      statusEl.textContent = 'Found one passage from ' + passage.title;
+      return;
+    }
     if (!items.length) {
       statusEl.textContent = `No results for “${query}”. Try another keyword.`;
       filtersEl.hidden = true;
@@ -177,47 +218,99 @@ hide_site_share: true
       return;
     }
 
-    statusEl.textContent = section === 'All'
-      ? `Found ${items.length} result${items.length === 1 ? '' : 's'} for “${query}”.`
-      : `${items.length} ${section.toLowerCase()} result${items.length === 1 ? '' : 's'} for “${query}”.`;
-    items.forEach(item => {
-      const li = document.createElement('li');
-      li.className = 'search-result';
-      const link = document.createElement('a');
-      link.href = item.url;
-      const meta = document.createElement('span');
-      meta.className = 'search-result__meta';
-      meta.textContent = item.section;
-      const title = document.createElement('strong');
-      title.textContent = item.title;
-      const desc = document.createElement('p');
-      desc.className = 'search-result__description';
-      desc.textContent = item.description || '';
-      link.dataset.openSameTab = 'true';
-      link.append(title, meta);
-      if (item.description) link.appendChild(desc);
-      li.appendChild(link);
-      resultsList.appendChild(li);
-    });
+    const label = section === 'All' ? '' : section.toLowerCase() + ' ';
+    const suffix = passage ? 'related to this passage' : `for “${query}”`;
+    statusEl.textContent = `${items.length} ${label}result${items.length === 1 ? '' : 's'} ${suffix}`;
+    const batch = 12;
+    let shown = 0;
+    const more = document.getElementById('search-more');
+    function appendResults() {
+      const start = shown;
+      for (const item of items.slice(start, start + batch)) {
+        const li = document.createElement('li');
+        li.className = 'search-result';
+        const link = document.createElement('a');
+        link.href = item.url;
+        const meta = document.createElement('span');
+        meta.className = 'search-result__meta';
+        meta.textContent = item.section;
+        const title = document.createElement('strong');
+        title.textContent = item.title;
+        const desc = document.createElement('p');
+        desc.className = 'search-result__description';
+        desc.textContent = item.description || '';
+        link.dataset.openSameTab = 'true';
+        link.append(title, meta);
+        if (item.description) link.appendChild(desc);
+        li.appendChild(link);
+        resultsList.appendChild(li);
+        shown++;
+      }
+      more.hidden = shown === items.length;
+      if (start) {
+        resultsList.children[start].querySelector('a').focus();
+        statusEl.textContent = 'Showing ' + shown + ' of ' + items.length + ' results.';
+      }
+    }
+    more.onclick = appendResults;
+    appendResults();
   }
 
-  const query = (params.get('q') || '').trim();
-  if (queryInput && query) {
+  const query = (params.get('q') || '').trim().slice(0, 240);
+  let passage = null;
+  // Without scripting each sample question opens the cited section directly.
+  for (const link of helpEl.querySelectorAll('.search-canvas__questions a')) {
+    link.href = '/search/?' + new URLSearchParams({ q: link.textContent.trim() });
+  }
+  if (query) {
     queryInput.value = query;
+    helpEl.hidden = true;
+    const terms = tokenize(query);
+    statusEl.textContent = 'Searching…';
+    const passageData = terms.length >= 2 ? findPassage(query) : null;
+    const ranked = SEARCH_INDEX
+      .map(item => ({ item, relevance: score(item, terms) }))
+      .filter(result => result.relevance > 0)
+      .sort((a, b) => b.relevance - a.relevance || a.item.title.localeCompare(b.item.title));
+    let results = ranked.map(({ item }) => ({ ...item, section: sectionFor(item.url) }));
+    const found = await passageData;
+    if (found) {
+      const { match, item, href, prompt, matchPassage } = found;
+      passage = match;
+      document.getElementById('search-passage').hidden = false;
+      document.getElementById('passage-text').textContent = match.excerpt;
+      const link = document.getElementById('passage-source');
+      link.textContent = match.title;
+      link.href = href;
+      document.getElementById('passage-check').textContent = match.check;
+      document.getElementById('passage-prompt').textContent = prompt;
+      // Keep the source in the citation and list other matches below it.
+      results = results.filter(result => result.url !== item.url);
+      if (/^(who|what|when|where|why|how|should|can|does)\b|\?$/i.test(query)) {
+        results = results.filter(result =>
+          matchPassage([match], [result.title, result.intent, result.description].join(' ')));
+      }
+    }
+    renderFilters(results, query);
+    render(results, query);
   }
 
-  const terms = tokenize(query);
-  if (!terms.length) {
-    return;
+  async function findPassage(query) {
+    try {
+      const [{ matchPassage, readingPrompt }, response] = await Promise.all([
+        import('/mcp/sap-diagnostics-mcp/src/decision-search.mjs'),
+        fetch('/ai/rag/decisions.json', { signal: AbortSignal.timeout(2000) })
+      ]);
+      if (!response.ok) return null;
+      const match = matchPassage((await response.json()).entries, query);
+      if (!match) return null;
+      const source = new URL(match.url);
+      const item = SEARCH_INDEX.find(candidate => candidate.url === source.pathname);
+      if (!item || source.origin !== 'https://dkharlanau.github.io') return null;
+      return { match, item, href: source.pathname + source.hash, prompt: readingPrompt(match), matchPassage };
+    } catch {
+      // The optional index can be unavailable. Keep regular site search working.
+      return null;
+    }
   }
-
-  const results = SEARCH_INDEX
-    .map(item => ({ item, relevance: score(item, terms) }))
-    .filter(result => result.relevance > 0)
-    .sort((a, b) => b.relevance - a.relevance || a.item.title.localeCompare(b.item.title))
-    .map(result => ({ ...result.item, section: sectionFor(result.item.url) }));
-  helpEl.hidden = true;
-  renderFilters(results, query);
-  render(results, query);
-})();
 </script>

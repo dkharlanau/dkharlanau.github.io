@@ -1,6 +1,7 @@
 import html
 import json
 import re
+import unicodedata
 import xml.etree.ElementTree as ET
 from datetime import datetime
 from html.parser import HTMLParser
@@ -937,3 +938,32 @@ def test_written_podcast_catalog_and_learning_resources_match_visible_content():
             assert article["dateModified"].startswith(str(revised)[:10]), route
         if not (meta.get("date") or meta.get("published")):
             assert "datePublished" not in article, route
+
+
+def test_decision_excerpts_are_visible_at_their_cited_sections():
+    site = _require_site()
+
+    def normalize(value):
+        return unicodedata.normalize("NFC", " ".join(value.split())).replace("’", "'")
+
+    index = json.loads((site / "ai/rag/decisions.json").read_text())
+    inventory = {row["url"]: row for row in json.loads((site / "ai/verified-pages.json").read_text())["entries"]}
+    search = (site / "search/index.html").read_text()
+    entries, _ = json.JSONDecoder().raw_decode(search.split("const SEARCH_INDEX = ", 1)[1])
+    searchable = {row["url"] for row in entries}
+    assert index["entries"]
+    for row in index["entries"]:
+        url, anchor = row["url"].split("#")
+        route = urlparse(url).path
+        assert route in searchable
+        assert f'href="{route}#{anchor}" data-open-same-tab="true">{row["question"]}</a>' in html.unescape(search)
+        assert inventory[url]["title"] == row["title"]
+        assert inventory[url]["verified"] is True and inventory[url]["status"] == "reviewed"
+        source = (site / route.strip("/") / "index.html").read_text()
+        assert "noindex" not in ROBOTS_RE.search(source).group(1)
+        assert CANONICAL_RE.search(source).group(1) == url
+        main = source.split('<main ', 1)[1].split('</main>', 1)[0]
+        assert main.count(f' id="{anchor}"') == 1, row["url"]
+        section = re.split(r'<h[12]\b', main.split(f' id="{anchor}"', 1)[1], maxsplit=1)[0]
+        paragraphs = re.findall(r'<p\b[^>]*>(.*?)</p>', section, re.DOTALL)
+        assert any(normalize(row["excerpt"]) in normalize(_plain_text(p)) for p in paragraphs), row["url"]

@@ -78,15 +78,15 @@ No gradients. No tinted page sections. No large colored panels.
 
 | Token | Size | Use |
 |---|---|---|
-| `--text-xs` | 13px | Legal, fine print |
-| `--text-sm` | 14px | Metadata, breadcrumbs, captions, TOC |
-| `--text-md` | 16px | Supporting UI text |
-| `--text-base` | 17px | Body, mobile |
-| `--text-lg` | 19px | Body, desktop (≥768px) |
-| `--text-xl` | 22px | H4 |
-| `--text-2xl` | 26px | H3 |
-| `--text-3xl` | 34px | H2 |
-| `--text-4xl` | 44px | H1 |
+| `--text-xs` | 14px | Legal, fine print |
+| `--text-sm` | 15px | Metadata, breadcrumbs, captions, TOC |
+| `--text-md` | 17px | Supporting UI text |
+| `--text-base` | 18px | Body, mobile |
+| `--text-lg` | 21px | Body, desktop (≥768px) |
+| `--text-xl` | 24px | H4 |
+| `--text-2xl` | 28px | H3 |
+| `--text-3xl` | 38px | H2 |
+| `--text-4xl` | 48px | H1 |
 
 Body line-height 1.7. Sans: Inter with system fallbacks. Serif (Source Serif
 4) is reserved for article leads (`.note-subtitle`, `.lead`), blockquotes,

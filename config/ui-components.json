@@ -354,7 +354,8 @@
         "Fields stack in source order.",
         "The full row remains a usable target.",
         "A homepage insight may show its destination's actual update date above the title.",
-        "Stack guide titles and descriptions in a single column on small screens."
+        "Stack guide titles and descriptions in a single column on small screens.",
+        "Limit directory descriptions to 68ch and use the supporting text size."
       ],
       "examples": [
         {
@@ -871,7 +872,8 @@
       ],
       "accessibility": [
         "Use native buttons with aria-pressed and a live result count.",
-        "Keep visible keyboard focus and at least 44px button height."
+        "Keep visible keyboard focus and at least 44px button height.",
+        "Show results in batches of twelve and focus the first newly displayed link."
       ],
       "responsive": [
         "Wrap the controls instead of squeezing their labels."
@@ -883,6 +885,79 @@
         }
       ],
       "documentation_anchor": "search-filters"
+    },
+    {
+      "id": "atlas-pathfinder",
+      "title": "Diagnostic paths",
+      "status": "candidate",
+      "scope": "knowledge",
+      "intent": "Choose a symptom and follow the steps to a diagnostic, method and record.",
+      "selectors": [
+        ".atlas-pathfinder",
+        ".atlas-pathfinder__step",
+        ".atlas-pathfinder__panel"
+      ],
+      "source_files": [
+        "_includes/knowledge-task-paths.html",
+        "assets/css/layout.css",
+        "assets/product-system.js"
+      ],
+      "use_when": [
+        "The same task has several starting symptoms."
+      ],
+      "avoid_when": [
+        "The choices are independent destinations."
+      ],
+      "accessibility": [
+        "Keep anchor links and all panels available without JavaScript.",
+        "Support arrow keys, Home and End. Keep the selected tab and focus visible."
+      ],
+      "responsive": [
+        "Allow labels to wrap and stack steps on narrow screens."
+      ],
+      "examples": [
+        {
+          "route": "/knowledge/#knowledge-task-paths",
+          "source_file": "knowledge/index.md"
+        }
+      ],
+      "documentation_anchor": "atlas-pathfinder"
+    },
+    {
+      "id": "search-passage",
+      "title": "Cited decision passage",
+      "status": "candidate",
+      "scope": "search",
+      "intent": "Show an excerpt from a reviewed article alongside a question for the reader.",
+      "selectors": [
+        ".search-passage",
+        ".search-passage__check"
+      ],
+      "source_files": [
+        "search/index.md",
+        "assets/search-canvas.css",
+        "mcp/sap-diagnostics-mcp/src/decision-search.mjs"
+      ],
+      "use_when": [
+        "A single reviewed passage matches every concept group."
+      ],
+      "avoid_when": [
+        "The match is ambiguous or its source cannot be found."
+      ],
+      "accessibility": [
+        "Keep the citation adjacent to the quote and label the editorial question separately.",
+        "Use native disclosure and copy feedback for the optional prompt."
+      ],
+      "responsive": [
+        "Keep the citation and the check in the same single column as the quote."
+      ],
+      "examples": [
+        {
+          "route": "/search/?q=Who+should+approve+a+refund%3F",
+          "source_file": "search/index.md"
+        }
+      ],
+      "documentation_anchor": "search-passage"
     },
     {
       "id": "documentation-contract-editor",

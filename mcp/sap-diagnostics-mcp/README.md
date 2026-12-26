@@ -8,6 +8,16 @@ From this directory, run `npm install .` (there are no runtime dependencies), th
 
 `SAP_ATLAS_DATA_DIR` must point to a checkout containing `atlas/manifest.json`, `ai/atlas-compact-index.json`, `ai/rag/related.json`, and `ai/agent-tools.json`.
 
+## Decision lookup
+
+Call `find_decision_passage` with `{"query":"Can I retry an order after a timeout?"}`.
+It reads `ai/rag/decisions.json` locally and returns one excerpt, a link to its
+section and an editorial question. Only the excerpt quotes the original article.
+A broad or ambiguous question returns `no_clear_match`. An older checkout without
+the index returns `index_unavailable`. The client should cite the URL and ask
+for missing evidence before applying a scenario. The author has not assessed
+the caller's case.
+
 ## Skill routing
 
 With a current checkout, `get_skill_workflow` with no arguments lists public tasks.

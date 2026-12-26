@@ -47,6 +47,10 @@ tags:
       <h3>Read the site with web access</h3>
       <p>Paste the prompt above into your agent, then ask a specific question — for example, “How should I trace an IDoc that arrived but did not create the expected business document?” Your agent needs a browsing or HTTP retrieval tool. A URL pasted into a chat does not provide its contents by itself.</p>
       <p>The <a href="/llms.txt">source manifest</a> points to the public knowledge. For a retrieval pipeline, use the <a href="/ai/site-profile.json">site profile</a> and <a href="/ai/markdown-clusters.json">page index</a> to inspect available sources and their retrieval eligibility. If your agent has no web access, provide the relevant page text or downloaded file directly.</p>
+      <h3>Explore a decision with your agent</h3>
+      <p>Try <a href="/search/?q=Should+we+upgrade+the+model+or+fix+retrieval%3F">a question about retrieval</a>. Copy the passage and its source into your assistant, or use the <a href="/ai/rag/decisions.json">decision excerpts in JSON</a>. Each entry pairs a quotation with a question to test against your own situation. Only the excerpt quotes the article.</p>
+      <p>In a local checkout, run this read-only lookup with Node.js. It returns a cited passage or reports that it found no clear match.</p>
+      <pre><code>node scripts/ask-library.mjs "Can I retry an order after a timeout?"</code></pre>
       <h3>Add local MCP tools</h3>
       <p>For an MCP client that supports local stdio servers, install Node.js 20 or newer and Git, then clone the public repository on your computer:</p>
       <pre><code>git clone https://github.com/dkharlanau/dkharlanau.github.io.git</code></pre>
@@ -64,6 +68,7 @@ tags:
 }</code></pre>
       <p>Restart or reconnect the client and check that <code>search_diagnostics</code> is available. Ask it to search for IDoc diagnostics and inspect the returned URLs and review state. See the <a href="/mcp/sap-diagnostics-mcp/">MCP package guide</a> for the tool list and checks.</p>
       <p>The MCP package runs locally and reads public files. This GitHub Pages site provides static sources; it has no hosted MCP endpoint. No site account or API key is required. Keep your checkout current with <code>git pull --ff-only</code>.</p>
+      <p>To retrieve a decision passage in the same client, call <code>find_decision_passage</code> with <code>{"query":"When should we stop an AI pilot?"}</code>. If more than one topic fits, narrow the question.</p>
       <h3>Check the first answer</h3>
       <p>Look for source URLs, review status, and a clear distinction between evidence and assumptions. Local retrieval provides public context; any later access to SAP needs its own authorization.</p>
       <p>For reusable agent workflows, browse the <a href="https://github.com/dkharlanau/dkharlanau.github.io/tree/main/agent-skills">Agent Skills installation guide</a>. Choose a role profile rather than installing every skill.</p>

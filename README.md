@@ -8,6 +8,7 @@ This is the source repository for my [personal site](https://dkharlanau.github.i
 
 | If you want to… | Start with |
 | --- | --- |
+| Find a passage for a decision | [Search the library](https://dkharlanau.github.io/search/) or [choose a framework](https://dkharlanau.github.io/frameworks/) |
 | Compare an integration, automation or AI design | [Solution Architecture Bytes](https://dkharlanau.github.io/labs/solution-architecture-bytes/) |
 | Explore designs across cloud, open-source and enterprise platforms | [Cross-platform studies](https://dkharlanau.github.io/labs/solution-architecture-bytes/?track=independent#proposals) |
 | Diagnose an SAP process or integration | [Enterprise Atlas](https://dkharlanau.github.io/atlas/) and [Scenarios](https://dkharlanau.github.io/scenarios/) |
@@ -16,6 +17,60 @@ This is the source repository for my [personal site](https://dkharlanau.github.i
 | See my experience and public credentials | [About](https://dkharlanau.github.io/about/) and [LinkedIn](https://www.linkedin.com/in/dkharlanau/) |
 
 The architecture studies pair public evidence with proposed pilots. Each traces a business decision through a diagram, names what the platforms already provide, and specifies the custom work, pilot scope and failure tests. The [workshop guide](https://dkharlanau.github.io/labs/solution-architecture-bytes/solution-navigator/) shows how to put one of these designs to the test with the people who own the process.
+
+## Follow a decision back to its source
+
+[Who should approve a refund?](https://dkharlanau.github.io/search/?q=Who+should+approve+a+refund%3F)
+In the [returns study](https://dkharlanau.github.io/labs/solution-architecture-bytes/returns-and-repair/#architecture),
+an inspector can establish the condition of a returned pump. That finding alone
+doesn’t give the inspector authority to issue a credit. Which record identifies
+the person who can release it in your process?
+
+Try the same approach with [a missing order response](https://dkharlanau.github.io/search/?q=Can+I+retry+an+order+after+a+timeout%3F)
+or [an AI answer that cites the right document](https://dkharlanau.github.io/search/?q=Does+a+citation+prove+the+AI+answer+is+correct%3F).
+
+Search works with topics and short codes such as `IDoc`. For selected questions
+it also shows a passage, a link to the exact section and a follow-up question.
+Only the passage quotes the article. If the words point to several decisions
+or none, you still get ordinary search. The search URL includes your query.
+Use public examples and keep customer details out of it.
+
+## Use the library with an assistant
+
+**In a browser**, open “Use this passage with an AI assistant” below a quotation.
+Review the text and copy it into your preferred assistant. Ask which sentence
+supports the recommendation and what fact would change it. The site runs no
+language model and sends no prompt to an AI provider.
+
+**In a local checkout**, run the lookup with Node.js 20 or newer. The committed
+index works offline, without installing packages or building Jekyll.
+
+```sh
+node scripts/ask-library.mjs "Should we upgrade the model or fix retrieval?"
+node scripts/ask-library.mjs "AI"
+```
+
+The first command returns `matched` with a cited passage and a reusable prompt.
+The second returns `no_clear_match`. Inspect the [available questions and evidence](ai/rag/decisions.json)
+or [reviewed page inventory](ai/verified-pages.json) to see the scope of each.
+
+**In an MCP client**, connect the [read-only diagnostics server](mcp/sap-diagnostics-mcp/README.md)
+over stdio and call `find_decision_passage` with
+`{"query":"Can I retry an order after a timeout?"}`. The [setup guide](https://dkharlanau.github.io/machine/#agent-setup)
+covers both local tools and assistants with web access.
+
+**For another project**, run the following from a Git checkout with Python and
+PyYAML. Choose an unused output filename.
+
+```sh
+python3 scripts/pack_agent_workspace.py ../sap-workspace.zip
+```
+
+Start with `DECISION-REVIEW.md` for a single text file containing the public
+passages, questions and links. Open `START.md` for the included skills and MCP
+servers. The bundle is a snapshot. Rebuild it after updating the checkout.
+An assistant’s interpretation is its own. A real decision still belongs to
+the person responsible for the process.
 
 ## Open-source tools
 
@@ -39,11 +94,18 @@ Use public or synthetic material in contributions. Keep client documents, privat
 
 ## Work on the site
 
-Use the Ruby version in [`.ruby-version`](.ruby-version). The production Jekyll build generates the site into `_site/`.
+Use the Ruby version in [`.ruby-version`](.ruby-version) and Bundler. From the repository root, build the site and serve the generated files locally.
 
 ```sh
 bundle install
-JEKYLL_ENV=production bundle exec jekyll build
+JEKYLL_ENV=production bundle exec jekyll build --trace
+python3 -m http.server 4000 --bind 127.0.0.1 --directory _site
 ```
 
-Read [AGENTS.md](AGENTS.md) for repository rules and use [PROJECT_MAP.md](PROJECT_MAP.md) to find the source and checks for a route.
+Open `/search/` on the local server. Try a question, follow its citation and
+compare the exact words with the source. Try a single keyword to check the
+ordinary results. Use [AGENTS.md](AGENTS.md) for the editing and verification
+workflow, [PROJECT_MAP.md](PROJECT_MAP.md) for route ownership and the
+[content quality guide](docs/content-quality-pipeline.md#decision-passages)
+for the excerpt format. Changes belong in the source files. Jekyll replaces
+`_site/` on the next build.

@@ -18,6 +18,7 @@ const DEFAULT_ROUTES = [
   '/labs/enterprise-assurance/',
   '/labs/business-ai/cases/',
   '/frameworks/',
+  '/search/?q=Who+should+approve+a+refund%3F',
   '/machine/',
   '/products/',
   '/atlas/diagnostics/sap-idoc-diagnostics/',
@@ -199,6 +200,7 @@ function buildFailureSummary(result) {
   if (result.audit.rootOverflow > 2) failures.push(`page overflows viewport by ${result.audit.rootOverflow}px`);
   if (result.audit.brokenImages.length) failures.push(`${result.audit.brokenImages.length} broken image(s)`);
   if (result.audit.frameCornerMismatches.length) failures.push(`${result.audit.frameCornerMismatches.length} mismatched portrait corner(s)`);
+  if (result.audit.smallReadingControls?.length) failures.push('reading controls below the 44px target');
   if (result.audit.crowdedProcessSteps.length) failures.push(`${result.audit.crowdedProcessSteps.length} crowded process step(s)`);
   if (result.audit.hugeTextBlocks.length) failures.push(`${result.audit.hugeTextBlocks.length} huge text block(s)`);
   if (result.audit.interactiveOverlaps.length) failures.push(`${result.audit.interactiveOverlaps.length} overlapping interactive pair(s)`);
@@ -338,6 +340,8 @@ async function auditPage(page, viewport) {
       documentWidth: root.scrollWidth,
       documentHeight: root.scrollHeight,
       rootOverflow,
+      smallReadingControls: [...document.querySelectorAll('[data-path-target], .search-canvas__filters button, .search-canvas__form button')]
+        .filter(isVisible).filter(el => el.getBoundingClientRect().height < 44).map(label),
       crowdedProcessSteps,
       brokenImages,
       hugeTextBlocks,
@@ -417,6 +421,9 @@ async function main() {
           await page.addStyleTag({ content: '*,*::before,*::after{animation-duration:.001s!important;animation-delay:0s!important;transition-duration:.001s!important;scroll-behavior:auto!important}' });
           await page.evaluate(async () => { if (document.fonts?.ready) await document.fonts.ready; });
           await page.waitForTimeout(300);
+          if (route === '/search/?q=Who+should+approve+a+refund%3F') {
+            await page.waitForSelector('#passage-source[href="/labs/solution-architecture-bytes/returns-and-repair/#architecture"]', { timeout: 3000 });
+          }
           audit = await auditPage(page, viewport);
           screenshot = `${viewport.name}/${slugifyRoute(route)}.png`;
           const plan = screenshotPlan(screenshot, audit.documentHeight, viewport.height);
