@@ -341,6 +341,17 @@
           "educational_level": "Intermediate"
         },
         {
+          "title": "When Can You Reuse an AI Answer?",
+          "url": "/labs/ai-ready/engineering/when-to-reuse-an-ai-answer/",
+          "source": "labs/ai-ready/engineering/when-to-reuse-an-ai-answer.md",
+          "stop_before": "After listening",
+          "words": 2314,
+          "minutes_low": 16,
+          "minutes_high": 20,
+          "teaches": "Distinguish model input, verified fact and answer caching; guard shared public reuse by scope, effective revision and freshness.",
+          "educational_level": "Intermediate"
+        },
+        {
           "title": "A Citation Is Not the Whole Answer",
           "url": "/labs/ai-ready/engineering/a-citation-is-not-the-whole-answer/",
           "source": "labs/ai-ready/engineering/a-citation-is-not-the-whole-answer.md",
