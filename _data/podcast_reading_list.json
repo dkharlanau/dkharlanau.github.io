@@ -1309,6 +1309,18 @@
           "number": 9,
           "teaches": "Measure from consistent reference faces, check worst-case clearance and validate print scale.",
           "educational_level": "Beginner"
+        },
+        {
+          "title": "From a Signal to a Business Event",
+          "url": "/labs/from-electronics-to-product/from-a-signal-to-a-business-event/",
+          "source": "labs/from-electronics-to-product/from-a-signal-to-a-business-event.md",
+          "stop_before": "After listening",
+          "words": 2314,
+          "minutes_low": 16,
+          "minutes_high": 20,
+          "number": 10,
+          "teaches": "Turn confirmed sensor-state transitions into uniquely identified events and count them once in the correct round.",
+          "educational_level": "Beginner"
         }
       ]
     }

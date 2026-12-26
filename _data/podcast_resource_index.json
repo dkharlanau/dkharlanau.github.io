@@ -1233,6 +1233,18 @@
       "stop_before": "After listening",
       "group": "electronics-to-product",
       "image": "/assets/img/from-electronics-to-product/lesson-09-fit-paths.svg"
+    },
+    "/labs/from-electronics-to-product/from-a-signal-to-a-business-event/": {
+      "url": "/labs/from-electronics-to-product/from-a-signal-to-a-business-event/",
+      "title": "From a Signal to a Business Event",
+      "teaches": "Turn confirmed sensor-state transitions into uniquely identified events and count them once in the correct round.",
+      "educational_level": "Beginner",
+      "words": 2314,
+      "minutes_low": 16,
+      "minutes_high": 20,
+      "stop_before": "After listening",
+      "group": "electronics-to-product",
+      "image": "/assets/img/from-electronics-to-product/lesson-10-event-replay.svg"
     }
   },
   "course_routes": {
