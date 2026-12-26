@@ -1,0 +1,73 @@
+---
+layout: default
+title: "Decision Library — SAP integration, architecture and applied AI"
+description: "Practise ten SAP and AI decisions. Weigh the cost of each choice, check the source and see which new fact would change the outcome."
+permalink: /decisions/
+content_model: landing_page
+status: needs_verification
+verified: false
+robots: noindex,follow
+sitemap: false
+hide_global_cta: true
+hide_site_share: true
+agent_connection: true
+---
+<div class="decision-library">
+  <header>
+    <p class="dl-label">Field exercises · {{ site.data.decision_passages | size }} cases</p>
+    <h1>Decision Library</h1>
+    <p>Choose a response before you read the reasoning. Then change one fact and see whether your choice still holds.</p>
+    <p class="dl-note">These are fictional exercises based on Dzmitryi Kharlanau’s published work. Each links to the original passage. Your choices stay on this page.</p>
+  </header>
+  <div class="dl-layout">
+    <nav aria-label="Jump to a decision" id="cases">
+      <h2>Choose a case</h2>
+      <ol>
+        {% for row in site.data.decision_passages %}
+        <li><a href="#{{ row.exercise.id }}"><span>{{ forloop.index | prepend: '0' | slice: -2, 2 }}</span>{{ row.exercise.label | escape }}</a></li>
+        {% endfor %}
+      </ol>
+    </nav>
+    <div>
+      {% for row in site.data.decision_passages %}
+      {% assign ex = row.exercise %}
+      {% capture source %}{{ row.path | absolute_url }}#{{ row.anchor }}{% endcapture %}
+      <article id="{{ ex.id }}" aria-labelledby="{{ ex.id }}-title" tabindex="-1">
+        <p class="dl-label">Case {{ forloop.index | prepend: '0' | slice: -2, 2 }} · {{ ex.label | escape }}</p>
+        <h2 id="{{ ex.id }}-title">{{ row.question | escape }}</h2>
+        <p>{{ ex.scenario | escape }}</p>
+        <fieldset>
+          <legend>What would you do?</legend>
+          <label><input type="radio" name="choice-{{ ex.id }}" value="a"> {{ ex.option_a | escape }}</label>
+          <label><input type="radio" name="choice-{{ ex.id }}" value="b"> {{ ex.option_b | escape }}</label>
+          <div class="dl-probes" aria-live="polite">
+            <p class="dl-a">{{ ex.probe_a | escape }}</p>
+            <p class="dl-b">{{ ex.probe_b | escape }}</p>
+          </div>
+        </fieldset>
+        <details>
+          <summary>Compare the options</summary>
+          <h3>One way to decide</h3>
+          <p>{{ ex.reasoning | escape }}</p>
+          <h3>What each choice costs</h3>
+          <p>{{ ex.tradeoff | escape }}</p>
+          <h3>Change one fact</h3>
+          <p>{{ ex.reconsider | escape }}</p>
+          <p class="dl-check">{{ row.check | escape }}</p>
+          <details>
+            <summary>Discuss this case with an AI assistant</summary>
+            <p id="{{ ex.id }}-prompt">Consider this fictional case. {{ ex.scenario | escape }} Compare “{{ ex.option_a | escape }}” with “{{ ex.option_b | escape }}”. Read {{ source | escape }} and cite only the words you can verify. If unavailable, ask for the passage. Explain the trade-off and what evidence would reverse your choice. Then reassess under this hypothetical change. {{ ex.reconsider | escape }} Separate your interpretation from the author’s writing.</p>
+            <button class="btn btn--primary" type="button" data-show-on-load hidden data-copy-target="{{ ex.id }}-prompt" data-copy-status="{{ ex.id }}-status">Copy case and source</button>
+            <span role="status" id="{{ ex.id }}-status"></span>
+          </details>
+        </details>
+        <footer>
+          <a href="{{ source | escape }}">Read the original section</a>
+          <a href="/search/?q={{ row.question | url_encode }}">Quote and cite</a>
+          <a href="#cases">All cases ↑</a>
+        </footer>
+      </article>
+      {% endfor %}
+    </div>
+  </div>
+</div>

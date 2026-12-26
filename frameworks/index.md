@@ -39,6 +39,7 @@ tags:
   </section>
   <section class="library-directory__section" aria-labelledby="framework-cases-title">
     <h2 id="framework-cases-title">Try a decision</h2>
+    <p><a href="/decisions/">Decision Library</a> · Compare two options, then change one assumption.</p>
     <ul class="research-route-list research-route-list--directory" role="list">
       <li><a href="/search/?q=Who+should+approve+a+refund%3F"><strong>Who should approve a refund?</strong><small>Trace the boundary between evidence from an inspection and authority to release a credit.</small></a></li>
       <li><a href="/search/?q=When+should+I+use+an+API+or+an+event%3F"><strong>When should I use an API or an event?</strong><small>Decide which part of an order can wait and which needs an immediate answer.</small></a></li>

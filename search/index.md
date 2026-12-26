@@ -31,6 +31,7 @@ agent_connection: true
       <blockquote id="passage-text"></blockquote>
       <figcaption><a id="passage-source" data-open-same-tab="true"></a></figcaption>
     </figure>
+    <a id="passage-exercise" hidden>Try the decision exercise →</a>
     <p class="search-passage__check"><strong>Check in your case</strong> <span id="passage-check"></span></p>
     <details class="agent-connection__prompt">
       <summary>Cite this passage</summary>
@@ -54,6 +55,7 @@ agent_connection: true
     <button type="button" class="btn btn--secondary" id="search-more" hidden>Show more results</button>
     <div id="search-help" class="search-canvas__help">
       <h2>Try a decision question</h2>
+      <p><a href="/decisions/">Browse all decision exercises</a></p>
       <nav class="search-canvas__questions" aria-label="Decision questions">
         {% for decision in site.data.decision_passages limit:3 %}
         <a href="{{ decision.path }}#{{ decision.anchor }}" data-open-same-tab="true">{{ decision.question | escape }}</a>
@@ -289,6 +291,11 @@ agent_connection: true
       const link = document.getElementById('passage-source');
       link.textContent = match.title;
       link.href = href;
+      if (/^[a-z][a-z0-9-]*$/.test(match.exercise?.id || '')) {
+        const exercise = document.getElementById('passage-exercise');
+        exercise.href = '/decisions/#' + match.exercise.id;
+        exercise.hidden = false;
+      }
       const title = match.title.replace(/\s+/g, ' ').trim();
       const original = new URL(href, 'https://dkharlanau.github.io').href;
       document.getElementById('passage-citation').textContent =

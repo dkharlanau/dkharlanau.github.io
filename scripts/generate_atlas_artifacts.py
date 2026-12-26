@@ -926,7 +926,15 @@ def decision_passages_text(all_pages, inventory):
     reviewed = {entry["url"]: entry for entry in inventory["entries"]}
     selectors = yaml.safe_load((REPO_DIR / "_data/decision_passages.yml").read_text(encoding="utf-8"))
     entries = []
+    ids = set()
     for selector in selectors:
+        exercise = selector.get("exercise", {})
+        fields = {"id", "label", "scenario", "option_a", "option_b", "reasoning", "tradeoff", "reconsider", "probe_a", "probe_b"}
+        if (set(exercise) != fields or any(not isinstance(v, str) or not v.strip() for v in exercise.values())
+                or not re.fullmatch(r"[a-z][a-z0-9-]*", exercise["id"]) or exercise["id"] in ids
+                or exercise["option_a"] == exercise["option_b"]):
+            raise ValueError(f"Invalid decision exercise for {selector['path']}")
+        ids.add(exercise["id"])
         path = selector["path"]
         source = reviewed.get(canonical_url(path))
         if not source or path not in all_pages or not _is_retrieval_eligible(all_pages[path]["fm"]):
@@ -940,6 +948,7 @@ def decision_passages_text(all_pages, inventory):
             raise ValueError(f"Select a short, plain-text passage on {path}")
         entries.append({
             "question": selector["question"],
+            "exercise": exercise,
             "concepts": [group.split() for group in selector["concepts"]],
             "excerpt": excerpt,
             "check": selector["check"],
@@ -950,7 +959,7 @@ def decision_passages_text(all_pages, inventory):
     return json.dumps({
         "schema": "dkharlanau.decision_passages.v1",
         "source": f"{BASE_URL}/ai/verified-pages.json",
-        "description": "Only excerpt is quoted. Questions and checks are reading prompts. Confirm local rules and authority separately.",
+        "description": "Only excerpt is quoted. Exercises are fictional teaching examples. Checks are reading prompts. Review dates apply to the source only. Confirm local rules and authority separately.",
         "entries": entries,
     }, indent=2, ensure_ascii=False) + "\n"
 

@@ -15,6 +15,6 @@ No visible content is emitted.
 <link rel="alternate" type="application/json" href="{{ machine_url | absolute_url }}" />
   {% endfor %}
 {% endif %}
-{% if page.url == '/' or page.url == '/search/' or page.url == '/machine/' %}
+{% if page.url == '/' or page.url == '/search/' or page.url == '/machine/' or page.url == '/decisions/' %}
 <link rel="describedby" type="application/json" href="{{ '/ai/rag/decisions.json' | absolute_url }}" title="Decision questions with quoted passages and section links" />
 {% endif %}

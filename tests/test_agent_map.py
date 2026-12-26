@@ -84,6 +84,8 @@ def test_workspace_uses_only_its_bundled_files(tmp_path, monkeypatch):
             assert '> ' + entry['excerpt'] in guide
             assert '(' + entry['url'] + ')' in guide
             assert entry['check'] in guide
+            for field in ('scenario', 'probe_a', 'probe_b', 'tradeoff', 'reconsider'):
+                assert entry['exercise'][field] in guide
         kit.extractall(tmp_path)
     for server in ['sap-assessment-mcp', 'sap-diagnostics-mcp']:
         subprocess.run(['node', 'test/protocol-smoke.js'], cwd=tmp_path / 'mcp' / server,

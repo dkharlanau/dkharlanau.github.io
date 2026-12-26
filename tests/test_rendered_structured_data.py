@@ -984,3 +984,24 @@ def test_home_ai_reading_links_match_citable_public_sections():
     for route in ("", "search", "machine"):
         page = (site / route / "index.html").read_text(encoding="utf-8")
         assert 'rel="describedby" type="application/json" href="https://dkharlanau.github.io/ai/rag/decisions.json"' in page
+
+
+def test_decision_library_has_stable_exercises_and_separate_sources():
+    site = _require_site()
+    page = html.unescape((site / "decisions/index.html").read_text())
+    assert "noindex" in ROBOTS_RE.search(page).group(1)
+    assert 'href="/decisions/"' in (site / "index.html").read_text()
+    entries = json.loads((site / "ai/rag/decisions.json").read_text())["entries"]
+    assert len({row["exercise"]["id"] for row in entries}) == len(entries)
+    for row in entries:
+        exercise = row["exercise"]
+        slug = exercise["id"]
+        assert page.count(f'<article id="{slug}"') == 1
+        assert f'href="#{slug}"' in page
+        case = page.split(f'<article id="{slug}"')[1].split('</article>')[0]
+        assert f'href="{row["url"]}"' in case
+        assert case.count(f'name="choice-{slug}"') == 2
+        assert exercise["probe_a"] != exercise["probe_b"]
+        for key in ("scenario", "option_a", "option_b", "probe_a", "probe_b", "reasoning", "tradeoff", "reconsider"):
+            assert exercise[key] in case
+        assert row["question"] in case and row["check"] in case

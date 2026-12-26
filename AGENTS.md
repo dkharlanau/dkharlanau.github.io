@@ -108,6 +108,20 @@ The ordinary search index comes from Jekyll pages and collections. Its inclusion
 
 The first three examples appear immediately on Search. The others appear under “More decision questions”. Without JavaScript, the examples link directly to their sections. Keep section links usable when changing the interactive view.
 
+### Maintain the Decision Library
+
+The HTML in `decisions/index.html`, the search result, the CLI, MCP and the portable
+guide share the `exercise` record in each selector. Keep its `id` stable because readers
+link to that fragment. Use a fictional scenario with two plausible actions. Write a
+different challenge for each choice, explain the cost of both and name an observable
+change that could reverse the decision. The source review date applies only to the
+original article. Never attribute an exercise or hypothetical outcome to its author.
+
+Regenerate the index, rebuild Jekyll and check both choices without JavaScript.
+Follow the source anchor and the citation link. Verify the RIS title and URL, the
+clipboard fallback and the offline guide. Keep the library out of the sitemap until
+its own editorial review. A reviewed source alone does not qualify a new page.
+
 ### Check the behaviour
 
 Run from the repository root with Node.js 20+ and the Python environment used by CI.

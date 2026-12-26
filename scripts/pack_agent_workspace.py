@@ -94,6 +94,18 @@ Keep the first response short enough to start a conversation. Do not request pri
 
 [{row['title']}]({row['url']})
 
+### Fictional exercise
+{row['exercise']['scenario']}
+
+- {row['exercise']['option_a']} — {row['exercise']['probe_a']}
+- {row['exercise']['option_b']} — {row['exercise']['probe_b']}
+
+{row['exercise']['reasoning']}
+
+**Trade-off** — {row['exercise']['tradeoff']}
+
+**Reconsider if** — {row['exercise']['reconsider']}
+
 {row['check']}""")
     return "\n\n".join(sections) + "\n"
 
