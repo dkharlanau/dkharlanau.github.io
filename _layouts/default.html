@@ -180,6 +180,7 @@
     {% include learning-case.html %}
     {% unless page.study_course == 'engineering' %}{% include learning-practice.html %}{% endunless %}
     {% if page_faq %}{% include page-faq.html faq=page_faq %}{% endif %}
+    {% include seo/podcast-resource-note.html %}
     {% include seo/trust-strip.html %}
     {% include seo/semantic-related.html %}
     {% if page.sales_master_data_graph %}

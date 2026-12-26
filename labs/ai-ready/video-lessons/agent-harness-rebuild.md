@@ -12,7 +12,7 @@ last_reviewed: 2026-12-12
 evidence_review_mode: selective_or_heuristic
 review_method: "Agent page-level editorial review: Review orchestration alternatives, completion gates and synthetic SAP diagnostic contract; product history remains speaker-reported. Original talk and transcript were not independently rechecked in this pass; no live SAP or vendor experiment claimed."
 search_intent: "choose single or multi-agent harness architecture for SAP support"
-last_modified_at: 2026-12-17
+last_modified_at: 2026-12-24
 hide_global_cta: true
 tags: [ai, agents, harness, memory, evaluation, architecture, video-learning]
 career_impact: mapped
@@ -211,6 +211,7 @@ Before calling a connected version ready, repeat the lab cases, then add a stale
 ## Update log
 
 <ul class="ai-lesson-log" role="list" aria-labelledby="update-log">
+  <li><time datetime="2026-12-24">2026-12-24</time><span>Reworked the read-aloud narrative for the solo episode; retained the practical lesson and stable URL. <a href="https://github.com/dkharlanau/dkharlanau.github.io/pull/740">Publication record</a>.</span></li>
   <li><time datetime="2026-12-18">2026-12-18</time><span>Stated the outcome first and traced one order through the form and chat, including the model, dispatcher, tool and visible result.</span></li>
   <li><time datetime="2026-12-18">2026-12-18</time><span>Expanded the read-aloud lesson into a full walkthrough of the packing rule, workflow, agent, harness and tests. Fixed the two command flags for copying.</span></li>
   <li><time datetime="2026-12-18">2026-12-18</time><span>Added an English speaking exercise with a new decision to explain and a self-check.</span></li>

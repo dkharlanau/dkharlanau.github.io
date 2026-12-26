@@ -1,4 +1,4 @@
-# LLM Access Manifest (v1.22)
+# LLM Access Manifest (v1.23)
 
 | Field | Value |
 |-------|-------|
@@ -58,6 +58,8 @@ Useful entry points:
 - [AI Engineering](https://dkharlanau.github.io/labs/ai-ready/engineering-course/) teaches consultants and systems analysts to design and test a read-only factory assistant through browser cases and optional offline Python exercises.
 - [AI Engineering: Design, Test and Operate AI Agents](https://dkharlanau.github.io/labs/ai-ready/video-lessons/) offers 22 written lessons in four modules, a Python evaluation lab and an SAP capstone.
 - [From Sensor to Enterprise](https://dkharlanau.github.io/labs/industrial-ai/) traces shop floor observations through order changes, duplicate events and production reporting.
+- [From Electronics to Product](https://dkharlanau.github.io/labs/from-electronics-to-product/) follows circuits, signals, firmware, physical design and connected product evidence through twelve written lessons.
+- [Podcast Reading List](https://dkharlanau.github.io/learn/podcasts/) links reviewed written scripts with learning outcomes and estimated time to read aloud. It does not publish audio recordings or personal progress.
 - [IDoc reprocessing after a resend](https://dkharlanau.github.io/labs/solution-architecture-bytes/idoc-reprocessing/) tests duplicate keys against a failed delivery, a replacement and a later correction.
 - [SAP credit capacity study](https://dkharlanau.github.io/labs/solution-architecture-bytes/credit-capacity/) distinguishes an order retry from a credit reassessment in a synthetic ledger.
 - AI Ready workspace: https://dkharlanau.github.io/labs/ai-ready/
@@ -109,6 +111,8 @@ Use: `Route → Domain → Decision → Scenario → Evidence`.
 Treat only pages marked reviewed, verified, and indexable as retrieval-ready when those flags are required by the publication contract.
 
 ## Change Log
+
+- 2026-12-26 v1.23 — Added electronics and the written podcast reading list to the public learning routes.
 
 - 2026-12-12 v1.22 — Added the two course syllabi, architecture studies and credit experiment.
 

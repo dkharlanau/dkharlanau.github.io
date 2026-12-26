@@ -12,7 +12,7 @@ last_reviewed: 2026-12-12
 evidence_review_mode: selective_or_heuristic
 review_method: "Agent page-level editorial review: Review autonomy tiers, authorization, evidence ownership and synthetic BP incident; no production performance claim. Original recordings were not independently rechecked; no live SAP or vendor experiment claimed."
 search_intent: "design a read-only SAP AMS on-call AI assistant"
-last_modified_at: 2026-12-17
+last_modified_at: 2026-12-24
 hide_global_cta: true
 tags: [ai, operations, sap, ams, incident, autonomy, evaluation, video-learning]
 career_impact: mapped
@@ -236,6 +236,7 @@ Test a read-only assistant against a fixed manual checklist. Require the agent t
 ## Update log
 
 <ul class="ai-lesson-log" role="list" aria-labelledby="update-log">
+  <li><time datetime="2026-12-24">2026-12-24</time><span>Reworked the read-aloud narrative for the solo episode; retained the practical lesson and stable URL. <a href="https://github.com/dkharlanau/dkharlanau.github.io/pull/740">Publication record</a>.</span></li>
   <li><time datetime="2026-12-19">2026-12-19</time><span>Rewrote the support pilot around one purchasing incident and added a runnable, read-only evidence triage exercise.</span></li>
   <li><time datetime="2026-12-18">2026-12-18</time><span>Expanded the spoken lesson with a purchase-order investigation and criteria for widening a support assistant’s responsibilities.</span></li>
   <li><time datetime="2026-12-18">2026-12-18</time><span>Explained why drafting a proposed action is a separate step before execution. Added an English speaking exercise with a new decision to explain and a self-check.</span></li>

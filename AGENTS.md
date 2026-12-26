@@ -194,6 +194,12 @@ Rules:
 - Apply strong informational editing: remove filler, vague wording, decorative language, and claims that do not help the reader act.
 - An author perspective may appear near the end of an article when it adds useful judgment, caution, or interpretation. It must be natural, integrated, and restrained. Do not force it, do not use cliché labels such as "My take" or "Author's note" by default, and do not invent personal stories.
 
+## Written Podcast and Learning Resource Contract
+
+For any narrative prepared for the Podcast Reading List, load `agent-skills/skills/technical-podcast-editorial/SKILL.md` and `agent-skills/skills/learning-resource-publication/SKILL.md` before editing. These skills are working instructions, not content to copy into lessons. Keep the principal idea, concrete reasoning, spoken English and separate practice distinct; a text-only ear edit is not proof of recorded voice quality. Do not add introductions, repetitive conclusions, unsupported personal experiences or length padding.
+
+The curated `_data/podcast_reading_list.json` is the source of truth for recording-ready texts, their explicit learning outcomes, technical levels and estimates. Update the resource index with `python3 scripts/generate_podcast_resource_index.py` and verify it with `--check` whenever adding or changing a queue entry or course membership. Do not add `PodcastEpisode`, `PodcastSeries`, `AudioObject`, actual audio duration, audio RSS enclosure or a completed recording before real approved media exists. Personal reading/recording state remains private to the browser. Preserve actual publication dates, review evidence and stable URLs; no fabricated dates or Google ranking promises. Run the rendered learning-resource schema tests before release.
+
 ## Verification / Indexing Rules
 
 The repository uses a three-level content verification system:

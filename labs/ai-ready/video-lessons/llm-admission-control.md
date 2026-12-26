@@ -12,7 +12,7 @@ last_reviewed: 2026-12-12
 evidence_review_mode: selective_or_heuristic
 review_method: "Agent page-level editorial review: Review inference workload assumptions, overload and fairness; no hardware performance claim. Original recordings were not independently rechecked; no live SAP or vendor experiment claimed."
 search_intent: "LLM inference admission control goodput and enterprise workload priorities"
-last_modified_at: 2026-12-21
+last_modified_at: 2026-12-24
 hide_global_cta: true
 tags: [ai, inference, admission-control, kv-cache, latency, cost, gpu, sap, video-learning]
 career_impact: mapped
@@ -318,6 +318,7 @@ Open risk: Long generation may exceed its estimated memory budget.
 ## Update log
 
 <ul class="ai-lesson-log" role="list" aria-labelledby="update-log">
+  <li><time datetime="2026-12-24">2026-12-24</time><span>Reworked the read-aloud narrative for the solo episode; retained the practical lesson and stable URL. <a href="https://github.com/dkharlanau/dkharlanau.github.io/pull/740">Publication record</a>.</span></li>
   <li><time datetime="2026-12-21">2026-12-21</time><span>Added a two-worker exercise on when queue priority is not enough and what reserved capacity costs.</span></li>
   <li><time datetime="2026-12-19">2026-12-19</time><span>Rebuilt the spoken lesson around the dispatch replay, showing where the model runs, how the gateway makes its decision and what a longer job changes.</span></li>
   <li><time datetime="2026-12-18">2026-12-18</time><span>Expanded the spoken lesson with a dispatch deadline, queue priorities and a comparison that counts late and refused work.</span></li>

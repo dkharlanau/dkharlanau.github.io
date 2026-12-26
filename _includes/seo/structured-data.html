@@ -13,6 +13,7 @@ Rules:
 {% assign home_content = localized_home.content | default: site.data.home %}
 {% assign structured_language = page.locale | default: site.lang | default: 'en' %}
 {% assign canonical_url = page.url | absolute_url %}
+{% assign podcast_resource = site.data.podcast_resource_index.resources[page.url] %}
 {% assign site_home = '/' | absolute_url %}
 {% assign author_id = site_home | append: '#dkharlanau' %}
 {% assign author_profile_url = 'https://dkharlanau.github.io/about/' %}
@@ -29,6 +30,11 @@ Rules:
     {% if explicit_article_image == nil or explicit_article_image == '/assets/og/diagnostic-signal-default.jpg' %}
       {% assign explicit_article_image = structured_lesson_art.share %}
     {% endif %}
+  {% endif %}
+{% endif %}
+{% if podcast_resource.image %}
+  {% if explicit_article_image == nil or explicit_article_image == '/assets/og/diagnostic-signal-default.jpg' %}
+    {% assign explicit_article_image = podcast_resource.image %}
   {% endif %}
 {% endif %}
 {% assign article_image = '' %}
@@ -77,6 +83,8 @@ Rules:
   {% assign page_type = page.structured_data.type %}
 {% elsif page.profile_page %}
   {% assign page_type = 'ProfilePage' %}
+{% elsif page.url == '/learn/podcasts/' %}
+  {% assign page_type = 'CollectionPage' %}
 {% elsif page.data_catalog_page or page.url == '/notes/' or page.url == '/blog/' or page.url == '/news/' or page.url == '/radar/' or page.url == '/atlas/' or page.url == '/skill-hub/' or page.url == '/ai/' or page.url == '/services/' %}
   {% assign page_type = 'CollectionPage' %}
 {% elsif page.url contains '/atlas/' and url_parts.size == 3 and page.verified == true and page.status == 'reviewed' %}
@@ -237,6 +245,8 @@ Rules:
     {{ '/publications/' | absolute_url | jsonify }},
     {{ '/certifications/' | absolute_url | jsonify }}
   ],
+  {% elsif page.url == '/learn/podcasts/' %}
+  "mainEntity": {"@id": {{ canonical_url | append: '#written-scripts' | jsonify }}},
   {% elsif page_type == 'CollectionPage' and page.toolkit_page and page.url == '/lab/' %}
   {% assign toolkit_items = site.data.enterprise_engineering_toolkit.tools %}
   "mainEntity": {
@@ -308,9 +318,12 @@ Rules:
 </script>
 {% endif %}
 
+{% if allow_indexing and page.url == '/learn/podcasts/' %}{% include seo/podcast-reading-list-schema.html %}{% endif %}
+
 {% comment %} Article / TechArticle. The canonical page carries navigation and the work carries its sources. {% endcomment %}
 {% if page_type == 'Article' or page_type == 'TechArticle' %}
-{% assign study_course = site.data.study_courses[page.study_course] %}
+{% assign study_course_key = page.study_course | default: site.data.podcast_resource_index.course_routes[page.url] %}
+{% assign study_course = site.data.study_courses[study_course_key] %}
 {% if study_course %}
   {% assign course_url = study_course.path | absolute_url %}
   {% assign study_lessons = study_course.lessons %}
@@ -321,6 +334,9 @@ Rules:
     {% include seo/study-course.html %}
   {% endif %}
 {% endif %}
+{% assign is_written_learning_resource = false %}
+{% if podcast_resource %}{% assign is_written_learning_resource = true %}{% endif %}
+{% if study_course and page.url != study_course.path %}{% assign is_written_learning_resource = true %}{% endif %}
 {% assign article_headline = page_title %}
 {% if page.layout == 'blog' %}
   {% assign article_headline = page.title | default: page_title | strip_html | normalize_whitespace %}
@@ -357,7 +373,7 @@ Rules:
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": {% if page_type == 'TechArticle' %}["Article", "TechArticle"]{% else %}{{ page_type | jsonify }}{% endif %},
+  "@type": {% if page_type == 'TechArticle' %}["Article", "TechArticle"{% if is_written_learning_resource %}, "LearningResource"{% endif %}]{% elsif is_written_learning_resource %}["Article", "LearningResource"]{% else %}{{ page_type | jsonify }}{% endif %},
   "@id": "{{ canonical_url }}#article",
   "headline": {{ article_headline | jsonify }},
   "description": {{ page_description | truncate: 160, '' | jsonify }},
@@ -399,6 +415,24 @@ Rules:
       {% endfor %}
     {% endif %}
   {% endif %}
+  {% if podcast_resource %}
+  {% unless study_course %}"learningResourceType": "Written learning article",{% endunless %}
+  "educationalLevel": {{ podcast_resource.educational_level | jsonify }},
+  "educationalUse": "Self-study and speaking practice",
+  "teaches": {{ podcast_resource.teaches | jsonify }},
+  "hasPart": {
+    "@type": "LearningResource",
+    "@id": {{ canonical_url | append: '#read-aloud-manuscript' | jsonify }},
+    "name": {{ podcast_resource.title | prepend: 'Read-aloud manuscript: ' | jsonify }},
+    "url": {{ podcast_resource.url | absolute_url | jsonify }},
+    "learningResourceType": "Written read-aloud script",
+    "inLanguage": {{ structured_language | jsonify }},
+    "isAccessibleForFree": true,
+    "description": {{ podcast_resource.words | append: ' spoken words; estimated ' | append: podcast_resource.minutes_low | append: '–' | append: podcast_resource.minutes_high | append: ' minutes at 120–150 words per minute. This is a written script, not a recording.' | jsonify }},
+    "timeRequired": {{ podcast_resource.minutes_high | prepend: 'PT' | append: 'M' | jsonify }},
+    "isPartOf": {"@id": {{ canonical_url | append: '#article' | jsonify }}}
+  },
+  {% endif %}
   {% if article_section_name %}"articleSection": {{ article_section_name | replace: '-', ' ' | jsonify }},{% endif %}
   {% if article_published_test != article_published %}"datePublished": "{{ article_published | date_to_xmlschema }}",{% endif %}
   {% if article_modified_test != article_modified %}"dateModified": "{{ article_modified | date_to_xmlschema }}",{% endif %}
@@ -426,8 +460,8 @@ Rules:
   {% if page_type == 'TechArticle' %}
     {% if page.proficiency_level %},
   "proficiencyLevel": {{ page.proficiency_level | jsonify }}{% endif %}
-    {% if page.teaches %},
-  "teaches": {{ page.teaches | jsonify }}{% endif %}
+    {% if page.teaches %}{% unless podcast_resource %},
+  "teaches": {{ page.teaches | jsonify }}{% endunless %}{% endif %}
     {% if page.dependencies %},
   "dependencies": {{ page.dependencies | jsonify }}{% endif %}
   {% endif %}
@@ -603,7 +637,20 @@ Rules:
 {% endif %}
 
 {% comment %} BreadcrumbList (Google-supported rich result) for indexable pages with clear hierarchy. {% endcomment %}
-{% if allow_indexing and page.url == '/notes/' %}
+{% if allow_indexing and page.url == '/learn/podcasts/' %}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "@id": "{{ canonical_url }}#breadcrumb",
+  "itemListElement": [
+    {"@type": "ListItem", "position": 1, "name": "Home", "item": "{{ site_home }}"},
+    {"@type": "ListItem", "position": 2, "name": "Learn", "item": {{ '/learn/' | absolute_url | jsonify }}},
+    {"@type": "ListItem", "position": 3, "name": "Podcast Reading List", "item": {{ canonical_url | jsonify }}}
+  ]
+}
+</script>
+{% elsif allow_indexing and page.url == '/notes/' %}
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",

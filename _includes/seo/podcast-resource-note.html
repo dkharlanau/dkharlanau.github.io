@@ -1,0 +1,18 @@
+{% assign reading_resource = site.data.podcast_resource_index.resources[page.url] %}
+{% assign resource_robots = page.robots | default: '' %}
+{% if reading_resource and page.verified == true and page.status == 'reviewed' %}
+{% unless resource_robots contains 'noindex' %}
+<aside class="knowledge-trust-strip" id="read-aloud-manuscript" aria-label="Read-aloud learning resource">
+  <div class="knowledge-trust-strip__item knowledge-trust-strip__item--wide">
+    <span class="knowledge-trust-strip__label">Learning outcome · {{ reading_resource.educational_level | escape }}</span>
+    <strong>{{ reading_resource.teaches | escape }}</strong>
+  </div>
+  <div class="knowledge-trust-strip__item">
+    <span class="knowledge-trust-strip__label">Written read-aloud script</span>
+    <strong>{{ reading_resource.words }} spoken words · About {{ reading_resource.minutes_low }}–{{ reading_resource.minutes_high }} min</strong>
+    <span>Estimated at 120–150 words per minute; not an audio recording.</span>
+  </div>
+  <a class="knowledge-trust-strip__machine" href="{{ '/learn/podcasts/' | relative_url }}#{{ reading_resource.group | escape }}">Podcast Reading List</a>
+</aside>
+{% endunless %}
+{% endif %}

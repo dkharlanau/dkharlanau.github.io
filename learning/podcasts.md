@@ -9,8 +9,8 @@ status: reviewed
 verified: true
 robots: index,follow
 sitemap: true
-last_reviewed: 2026-12-25
-last_modified_at: 2026-12-25
+last_reviewed: 2026-12-26
+last_modified_at: 2026-12-26
 review_method: "Editorial inventory of published articles with explicitly prepared spoken narratives; reading times are estimates, not recorded durations."
 hide_global_cta: true
 ---
@@ -42,7 +42,7 @@ hide_global_cta: true
       <ol class="learn-routes" role="list">
         {% for item in group.items %}
           <li data-podcast-key="{{ item.url | escape }}">
-            <a href="{{ item.url | escape }}"><strong>{% if item.number %}{{ item.number }}. {% endif %}{{ item.title | escape }}</strong><span>About {{ item.minutes_low }}–{{ item.minutes_high }} min · Stop before: {{ item.stop_before | escape }}</span></a>
+            <a href="{{ item.url | escape }}"><strong>{% if item.number %}{{ item.number }}. {% endif %}{{ item.title | escape }}</strong><span>{{ item.teaches | escape }}</span><span>{{ item.educational_level | escape }} · {{ item.words }} spoken words · About {{ item.minutes_low }}–{{ item.minutes_high }} min · Stop before: {{ item.stop_before | escape }}</span></a>
             <div data-podcast-progress hidden>
               <label for="podcast-{{ group.id | escape }}-{{ forloop.index }}">My progress</label>
               <select id="podcast-{{ group.id | escape }}-{{ forloop.index }}" aria-label="My progress: {{ item.title | escape }}" data-podcast-status>
@@ -56,6 +56,6 @@ hide_global_cta: true
       </ol>
     </section>
   {% endfor %}
-  <p class="learn-note"><a href="/labs/ai-ready/video-lessons/">AI Engineering course</a> · <a href="/labs/solution-architecture-bytes/">Solution Architecture Bytes</a></p>
+  <p class="learn-note"><a href="/labs/ai-ready/video-lessons/">AI Engineering course</a> · <a href="/labs/solution-architecture-bytes/">Solution Architecture Bytes</a> · <a href="/labs/from-electronics-to-product/">From Electronics to Product</a></p>
 </div>
 <script src="/assets/js/podcast-reading-list.js" defer></script>

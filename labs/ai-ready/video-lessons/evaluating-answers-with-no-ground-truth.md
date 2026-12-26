@@ -12,7 +12,7 @@ last_reviewed: 2026-12-12
 evidence_review_mode: selective_or_heuristic
 review_method: "Agent page-level editorial review: Review rubric calibration, judge disagreement and critical safety checks; Netflix process remains attributed. Original recordings were not independently rechecked; no live SAP or vendor experiment claimed."
 search_intent: "evaluate subjective AI architecture answers with calibrated human rubrics"
-last_modified_at: 2026-12-21
+last_modified_at: 2026-12-24
 hide_global_cta: true
 tags: [ai, video-learning, architecture, sap, evaluation]
 career_impact: mapped
@@ -319,6 +319,7 @@ Related: [Assessment Practice](/labs/assessment/) · [Evals and Reliability](/la
 ## Update log
 
 <ul class="ai-lesson-log" role="list" aria-labelledby="update-log">
+  <li><time datetime="2026-12-24">2026-12-24</time><span>Reworked the read-aloud narrative for the solo episode; retained the practical lesson and stable URL. <a href="https://github.com/dkharlanau/dkharlanau.github.io/pull/740">Publication record</a>.</span></li>
   <li><time datetime="2026-12-21">2026-12-21</time><span>Added a repeat-trial exercise comparing case stability at the same overall pass count.</span></li>
   <li><time datetime="2026-12-19">2026-12-19</time><span>Distinguished a trial from a release, added two defensible designs and a replay that catches a polished rule violation.</span></li>
   <li><time datetime="2026-12-18">2026-12-18</time><span>Expanded the spoken lesson with a packing deadline, independent review and tests that distinguish writing style from a requirement failure.</span></li>

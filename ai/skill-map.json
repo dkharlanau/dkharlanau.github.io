@@ -236,6 +236,10 @@
       "sap-mdg-domain-solution-design",
       "sap-mdg-lineage-analysis"
     ],
+    "learning-publication": [
+      "technical-podcast-editorial",
+      "learning-resource-publication"
+    ],
     "sap-ams": [
       "incident-triage",
       "root-cause-analysis",
@@ -1449,6 +1453,47 @@
       ],
       "url": "https://raw.githubusercontent.com/dkharlanau/dkharlanau.github.io/main/agent-skills/skills/operating-model-design/SKILL.md",
       "sha256": "73443a44cb4cfa439d12b69c0376d59fc9c4ef83fdcfd86988cf1be6810dfbef"
+    },
+    "technical-podcast-editorial": {
+      "name": "technical-podcast-editorial",
+      "title": "Technical Podcast Editorial",
+      "category": "learning-publication",
+      "source_page": "learning/podcasts.md",
+      "path": "agent-skills/skills/technical-podcast-editorial/SKILL.md",
+      "outputs": [
+        "Recording-ready manuscript",
+        "Ear-edit review",
+        "Teach-back"
+      ],
+      "tags": [
+        "podcast",
+        "technical-writing",
+        "learning",
+        "editorial"
+      ],
+      "url": "https://raw.githubusercontent.com/dkharlanau/dkharlanau.github.io/main/agent-skills/skills/technical-podcast-editorial/SKILL.md",
+      "sha256": "94671f2ab5325b2446239f28a7622aa6967e52d9270b5de35e0040b2fcb4de92"
+    },
+    "learning-resource-publication": {
+      "name": "learning-resource-publication",
+      "title": "Learning Resource Publication",
+      "category": "learning-publication",
+      "source_page": "learning/podcasts.md",
+      "path": "agent-skills/skills/learning-resource-publication/SKILL.md",
+      "outputs": [
+        "Validated learning metadata",
+        "Publication receipt",
+        "Written-versus-audio contract"
+      ],
+      "tags": [
+        "schema",
+        "learning",
+        "publication",
+        "evidence",
+        "search"
+      ],
+      "url": "https://raw.githubusercontent.com/dkharlanau/dkharlanau.github.io/main/agent-skills/skills/learning-resource-publication/SKILL.md",
+      "sha256": "72b9061337ecb572da840242664875dfb1bf106e8ecddaa16ccbafa2c0130a97"
     },
     "research-with-coverage": {
       "name": "research-with-coverage",

@@ -1,0 +1,15 @@
+skills:
+  - name: technical-podcast-editorial
+    title: Technical Podcast Editorial
+    category: learning-publication
+    source_page: learning/podcasts.md
+    path: agent-skills/skills/technical-podcast-editorial/SKILL.md
+    outputs: [Recording-ready manuscript, Ear-edit review, Teach-back]
+    tags: [podcast, technical-writing, learning, editorial]
+  - name: learning-resource-publication
+    title: Learning Resource Publication
+    category: learning-publication
+    source_page: learning/podcasts.md
+    path: agent-skills/skills/learning-resource-publication/SKILL.md
+    outputs: [Validated learning metadata, Publication receipt, Written-versus-audio contract]
+    tags: [schema, learning, publication, evidence, search]

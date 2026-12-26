@@ -12,7 +12,7 @@ last_reviewed: 2026-12-22
 evidence_review_mode: selective_or_heuristic
 review_method: "Agent page-level editorial review: Review deterministic routing, calibrated classifiers, abstention and authorization separation; RDM remains speaker research. Original recordings were not independently rechecked; no live SAP or vendor experiment claimed. Added spoken-flow review, a primary Azure Architecture Center source check, and offline fallback route assertions."
 search_intent: "when to use rules classifiers or LLMs in enterprise agents"
-last_modified_at: 2026-12-22
+last_modified_at: 2026-12-24
 hide_global_cta: true
 tags: [ai, decision-models, classifiers, routing, cost, latency, sap, video-learning]
 career_impact: mapped
@@ -340,6 +340,7 @@ The exercise checks a routing policy with fixed flags. It doesn't process a phot
 ## Update log
 
 <ul class="ai-lesson-log" role="list" aria-labelledby="update-log">
+  <li><time datetime="2026-12-24">2026-12-24</time><span>Reworked the read-aloud narrative for the solo episode; retained the practical lesson and stable URL. <a href="https://github.com/dkharlanau/dkharlanau.github.io/pull/740">Publication record</a>.</span></li>
   <li><time datetime="2026-12-22">2026-12-22</time><span>Added a photo-reader fallback exercise that keeps verified facts separate from decisions that need an image.</span></li>
   <li><time datetime="2026-12-19">2026-12-19</time><span>Rebuilt the spoken lesson around one dispatch ticket, with an offline routing replay and separate checks for routing and investigation.</span></li>
   <li><time datetime="2026-12-18">2026-12-18</time><span>Expanded the spoken lesson with three support messages and a comparison that looks at accepted routes, handoffs and rare urgent cases.</span></li>

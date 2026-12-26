@@ -15,3 +15,67 @@ industrial:
 videos:
   path: /labs/ai-ready/video-lessons/
   lesson_source: ai_course
+electronics:
+  path: /labs/from-electronics-to-product/
+  lessons:
+    - what-the-circuit-is-doing
+    - a-sensor-is-making-a-measurement
+    - when-a-reading-can-be-trusted
+    - from-readings-to-states
+    - timing-without-freezing-the-device
+    - a-cue-someone-can-understand
+    - shape-is-part-of-the-interface
+    - make-motion-earn-its-place
+    - from-cardboard-to-cad
+    - from-a-signal-to-a-business-event
+    - compare-the-rule-before-choosing-ai
+    - build-for-the-day-it-fails
+architecture-bytes:
+  path: /labs/solution-architecture-bytes/
+  lessons:
+    - integration-cutover
+    - processor-settlement
+    - supplier-risk-evidence
+    - it-change-review
+    - field-installation-orchestration
+    - order-process-mining
+    - catalogue-stream
+    - subscription-access
+    - meeting-actions
+    - ticket-routing
+    - trip-recovery
+    - visual-inspection
+    - joule-time-off
+    - joule-retail-launch
+    - price-file-check
+    - desktop-dispatch
+    - archive-digitisation
+    - local-document-review
+    - offline-mobile-operations
+    - production-execution
+    - b2b-order-portal
+    - supplier-collaboration
+    - electronic-invoicing
+    - invoice-intake
+    - field-service-billing
+    - returns-and-repair
+    - partner-onboarding
+    - cutover-and-history
+    - transport-network
+    - integration-support
+    - supply-planning
+    - stock-analytics
+    - service-handover
+    - service-assistant
+    - workforce-access
+    - payroll-to-finance
+    - condition-monitoring
+    - engineering-drawings
+    - idoc-reprocessing
+    - migration-reconciliation
+    - credit-capacity
+    - transport-demand-integration
+    - approval-routing-and-identity
+    - enterprise-document-management
+    - selective-bp-replication
+    - offline-goods-receipt
