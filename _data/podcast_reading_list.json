@@ -1032,6 +1032,16 @@
           "words": 2698,
           "minutes_low": 18,
           "minutes_high": 23
+        },
+        {
+          "title": "Timing Without Freezing the Device",
+          "url": "/labs/from-electronics-to-product/timing-without-freezing-the-device/",
+          "source": "labs/from-electronics-to-product/timing-without-freezing-the-device.md",
+          "stop_before": "After listening",
+          "words": 2881,
+          "minutes_low": 19,
+          "minutes_high": 25,
+          "number": 5
         }
       ]
     }
