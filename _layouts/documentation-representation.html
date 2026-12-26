@@ -1,0 +1,18 @@
+---
+layout: default
+---
+{% comment %}
+  The benchmark measures the exact Markdown bytes of standalone contracts.
+  For collections only, nest their two heading levels under one page title.
+  Move the deeper level first to retain the hierarchy and generated anchor IDs.
+{% endcomment %}
+{% assign sections = content | split: '</h1>' %}
+{% if sections.size > 2 %}
+  {% assign task = page.name | remove: '.md' | remove: '-full' %}
+  <h1>{% if page.name contains 'full' %}Full contract descriptions{% else %}Contract summaries{% endif %}{% if page.path contains '/tasks/' %} for task {{ task | escape }}{% endif %}</h1>
+  {{ content
+    | replace: '<h2', '<h3' | replace: '</h2>', '</h3>'
+    | replace: '<h1', '<h2' | replace: '</h1>', '</h2>' }}
+{% else %}
+  {{ content }}
+{% endif %}

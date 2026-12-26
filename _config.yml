@@ -201,6 +201,7 @@ defaults:
   - scope:
       path: "datasets/documentation-research/v1/representations"
     values:
+      layout: documentation-representation
       robots: noindex, follow
       sitemap: false
   - scope:

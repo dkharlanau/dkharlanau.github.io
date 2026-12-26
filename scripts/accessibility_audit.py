@@ -14,7 +14,7 @@ literals are not mistaken for rendered headings, links, or images.
 Outputs a report; CI can fail on critical issues.
 
 Usage:
-    python3 scripts/accessibility_audit.py [--site-dir _site] [--fail-on-critical]
+    python3 scripts/accessibility_audit.py [--site-dir _site] [--fail-on-critical] [--strict-headings]
 """
 
 from __future__ import annotations
@@ -58,7 +58,9 @@ def semantic_html(text: str) -> str:
     return NON_DOM_RE.sub("", text)
 
 
-def check_page(html_path: Path, site_dir: Path, text: str) -> tuple[list[str], list[str]]:
+def check_page(
+    html_path: Path, site_dir: Path, text: str, *, strict_headings: bool = False
+) -> tuple[list[str], list[str]]:
     """Return (critical_issues, warnings) for a single HTML file."""
     critical: list[str] = []
     warnings: list[str] = []
@@ -86,18 +88,19 @@ def check_page(html_path: Path, site_dir: Path, text: str) -> tuple[list[str], l
         warnings.append("missing skip navigation link")
 
     # Headings
+    heading_issues = critical if strict_headings else warnings
     headings = HEADING_RE.findall(dom_text)
     h1_count = sum(1 for level, _ in headings if level == "1")
     if h1_count == 0:
         critical.append("missing <h1>")
     elif h1_count > 1:
-        warnings.append(f"multiple <h1> elements ({h1_count})")
+        heading_issues.append(f"multiple <h1> elements ({h1_count})")
 
     prev_level = 0
     for level_str, _ in headings:
         level = int(level_str)
         if prev_level > 0 and level > prev_level + 1:
-            warnings.append(f"skipped heading level (h{prev_level} to h{level})")
+            heading_issues.append(f"skipped heading level (h{prev_level} to h{level})")
         # Heading hierarchy is contextual. A later H2 resets the expected depth;
         # keeping the historical maximum would hide a later H2 -> H4 skip.
         prev_level = level
@@ -131,6 +134,10 @@ def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--site-dir", default="_site", help="Built site directory")
     parser.add_argument("--fail-on-critical", action="store_true", help="Exit non-zero on critical issues")
+    parser.add_argument(
+        "--strict-headings", action="store_true",
+        help="Treat multiple H1s and skipped heading levels as critical issues",
+    )
     parser.add_argument("--max-issues", type=int, default=100, help="Max issues to print per category")
     parser.add_argument(
         "--exclude-prefix",
@@ -157,7 +164,7 @@ def main() -> int:
             text = html_path.read_text(encoding="utf-8", errors="ignore")
         except Exception:
             continue
-        critical, warnings = check_page(html_path, site_dir, text)
+        critical, warnings = check_page(html_path, site_dir, text, strict_headings=args.strict_headings)
         all_critical.extend(critical)
         all_warnings.extend(warnings)
 

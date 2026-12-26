@@ -7,9 +7,9 @@ from pathlib import Path
 SCRIPT = Path(__file__).resolve().parents[1] / "scripts" / "accessibility_audit.py"
 
 
-def run_audit(site_dir: Path):
+def run_audit(site_dir: Path, *options: str):
     return subprocess.run(
-        [sys.executable, str(SCRIPT), "--site-dir", str(site_dir), "--fail-on-critical"],
+        [sys.executable, str(SCRIPT), "--site-dir", str(site_dir), "--fail-on-critical", *options],
         capture_output=True,
         text=True,
         check=False,
@@ -163,3 +163,22 @@ def test_accessibility_audit_detects_skip_after_heading_depth_resets(tmp_path):
     result = run_audit(site_dir)
     assert result.returncode == 0
     assert "skipped heading level (h2 to h4)" in result.stdout
+
+
+def test_strict_headings_rejects_duplicate_titles_and_skips(tmp_path):
+    write_valid_shell(tmp_path, "<h1>Page</h1><h1>Contract</h1><h3>Details</h3>")
+    assert run_audit(tmp_path).returncode == 0
+    result = run_audit(tmp_path, "--strict-headings")
+    assert result.returncode == 2
+    assert "multiple <h1> elements (2)" in result.stdout
+    assert "skipped heading level (h1 to h3)" in result.stdout
+
+
+def test_strict_headings_allows_peer_sections_and_preserves_other_warnings(tmp_path):
+    write_valid_shell(
+        tmp_path,
+        '<h1>Page</h1><h2>First</h2><h3>Details</h3><h2>Second</h2><a href="/">more</a>',
+    )
+    result = run_audit(tmp_path, "--strict-headings")
+    assert result.returncode == 0
+    assert "generic anchor text" in result.stdout
