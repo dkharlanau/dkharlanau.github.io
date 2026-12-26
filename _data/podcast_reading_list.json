@@ -312,9 +312,9 @@
           "url": "/labs/ai-ready/engineering/observability/",
           "source": "labs/ai-ready/engineering/observability.md",
           "stop_before": "After listening",
-          "words": 2484,
-          "minutes_low": 17,
-          "minutes_high": 21,
+          "words": 2160,
+          "minutes_low": 15,
+          "minutes_high": 18,
           "teaches": "Design useful traces and operational metrics without collecting unnecessary private data.",
           "educational_level": "Intermediate"
         },

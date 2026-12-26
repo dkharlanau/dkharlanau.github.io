@@ -304,9 +304,9 @@
       "title": "Follow One Request Before You Change the Model",
       "teaches": "Design useful traces and operational metrics without collecting unnecessary private data.",
       "educational_level": "Intermediate",
-      "words": 2484,
-      "minutes_low": 17,
-      "minutes_high": 21,
+      "words": 2160,
+      "minutes_low": 15,
+      "minutes_high": 18,
       "stop_before": "After listening",
       "group": "ai-deep-dives"
     },
