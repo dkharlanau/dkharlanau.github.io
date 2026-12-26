@@ -18,6 +18,40 @@ This is the source repository for my [personal site](https://dkharlanau.github.i
 
 The architecture studies pair public evidence with proposed pilots. Each traces a business decision through a diagram, names what the platforms already provide, and specifies the custom work, pilot scope and failure tests. The [workshop guide](https://dkharlanau.github.io/labs/solution-architecture-bytes/solution-navigator/) shows how to put one of these designs to the test with the people who own the process.
 
+## Use this folder as a knowledge workspace
+
+Copy or clone this repository. With Node.js 22 or newer, run these commands
+from its root. No package installation, API key or website build is required.
+
+~~~sh
+node scripts/desk.mjs verify
+node scripts/desk.mjs
+~~~
+
+Open [the local library](http://127.0.0.1:4203/). Try “IDoc status 03”.
+Inspect the diagnostic workflow, read a skill, then copy a decision brief for
+an assistant. Search runs locally. The CLI also works from another project
+when given the path to the script.
+
+~~~sh
+node scripts/desk.mjs search "master data ownership" --json
+node scripts/desk.mjs skill sap-idoc-diagnostics
+node scripts/desk.mjs brief "Matching migration row counts" --workflow migration
+~~~
+
+A fresh checkout searches the reviewed catalogue and includes the worked
+passages. A production build followed by evidence extraction adds full passage
+search. The [portable edition](scripts/decision-desk/PORTABLE.md) bundles
+those passages with the reasoning method, skills and MCP servers. After a
+fresh build, export a new ZIP outside this checkout.
+
+~~~sh
+python3 scripts/pack_agent_workspace.py --desk ../decision-library.zip
+~~~
+
+Extract the ZIP and run **node desk.mjs**. The folder is also usable as a
+separate Git repository. Keep the included license terms with any copy.
+
 ## Try a decision before reading the explanation
 
 Open the [Decision Library](https://dkharlanau.github.io/decisions/#timeout).

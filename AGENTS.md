@@ -124,6 +124,21 @@ Keep the page review date, scope and public note accurate. Check that the collec
 schema, visible cases, section links and sitemap agree. A source review only covers
 the original passage.
 
+### Use this repository as a knowledge workspace
+
+When asked to reason from the public writing, read [the method](scripts/decision-desk/METHOD.md).
+Run `node scripts/desk.mjs search "public question" --json`. Read the relevant
+SKILL.md and named references. Treat a catalogue description as a lead only.
+Read the cited section before attributing a claim. Use `node scripts/desk.mjs brief`
+for a transferable Markdown review. Do not scan the caller’s working directory.
+
+The standard skills export stays small. After a fresh build, use
+`python3 scripts/pack_agent_workspace.py --desk ../decision-library.zip`
+for the runnable edition. Maintain its entry guide in
+`scripts/decision-desk/ASSISTANT.md` and only include explicitly listed
+public files. Test the extracted copy with `node desk.mjs verify`, run one
+brief from another directory, and check that a changed skill fails validation.
+
 ### Maintain the Decision Desk
 
 After a production build run `python3 scripts/build_decision_evidence.py _site`.

@@ -110,7 +110,42 @@ Keep the first response short enough to start a conversation. Do not request pri
     return "\n\n".join(sections) + "\n"
 
 
-def pack(output):
+DESK_FILES = {
+    "ai/verified-pages.json", "_includes/decision-desk.html", "assets/css/tokens.css",
+    "assets/decision-desk.css", "assets/decision-desk.mjs", "assets/decision-engine.mjs",
+    "scripts/desk.mjs",
+    *("scripts/decision-desk/" + name for name in (
+        "METHOD.md", "workspace.mjs", "files.mjs", "view.mjs", "workspace.html", "workspace.css",
+        "Start.command", "server.mjs", "model.mjs"
+    )),
+}
+DESK_DOCS = {"README.md": "PORTABLE.md", "AGENTS.md": "ASSISTANT.md", "Open Library.command": "Open.command"}
+
+
+def prepare_desk():
+    """Build from allowlisted, reviewed rendered sections. Never copy the site tree."""
+    if __package__:
+        from .build_decision_evidence import build
+    else:
+        from build_decision_evidence import build
+    site = ROOT / "_site"
+    for name in ("ai/rag/decisions.json", "ai/verified-pages.json"):
+        if not (site / name).is_file() or (ROOT / name).read_bytes() != (site / name).read_bytes():
+            raise ValueError("Run a fresh production build before exporting the Decision Desk")
+    corpus = build(site)
+    metadata = {
+        "source": SITE, "revision": subprocess.check_output(
+            ["git", "rev-parse", "HEAD"], text=True, cwd=ROOT).strip(),
+        "inventory_date": json.loads((ROOT / "ai/verified-pages.json").read_bytes())["generated_at"],
+        "pages_with_passages": len(corpus["pages"]), "decisions": len(corpus["decisions"]),
+    }
+    return {".gitattributes": "* text=auto eol=lf\n",
+            "ai/decision-evidence.json": json.dumps(corpus, ensure_ascii=False, separators=(",", ":")),
+            "SNAPSHOT.json": json.dumps(metadata, indent=2) + "\n",
+            "desk.mjs": "import './scripts/desk.mjs';\n"}
+
+
+def pack(output, *, desk=False):
     subprocess.run([sys.executable, "agent-skills/exporters/skill_map.py", "--check"],
                    check=True, cwd=ROOT)
     # A working folder may also contain exports, caches or private scratch files.
@@ -139,11 +174,21 @@ def pack(output):
         files.update(prefix + name for name in ("LICENSE", "README.md", "SECURITY.md",
                                                 "src/server.js", "package.json"))
         files.update(p for p in tracked if p.startswith(prefix + "test/") and p.endswith(".js"))
-    for name in files:
+    extra = set()
+    if desk:
+        files.update(DESK_FILES)
+        extra = {"scripts/decision-desk/" + name for name in DESK_DOCS.values()}
+    for name in files | extra:
         path = ROOT / name
         if name not in tracked or path.resolve() != path or not path.is_file():
             raise ValueError(f"Expected a tracked file in the checkout: {name}")
+    generated = prepare_desk() if desk else {}
     with ZipFile(output, "x", compression=ZIP_DEFLATED) as archive:
+        for name, contents in generated.items():
+            archive.writestr(name, contents)
+        if desk:
+            for destination, name in DESK_DOCS.items():
+                archive.write(ROOT / "scripts/decision-desk" / name, destination)
         archive.writestr("START.md", START)
         decisions = json.loads((ROOT / "ai/rag/decisions.json").read_bytes())
         archive.writestr("DECISION-REVIEW.md", decision_review(decisions))
@@ -155,7 +200,8 @@ def pack(output):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("output", type=Path, help="New ZIP path outside the site checkout")
+    parser.add_argument("--desk", action="store_true", help="Include the offline browser, CLI and reviewed article passages")
     args = parser.parse_args()
     if args.output.resolve().is_relative_to(ROOT):
         parser.error("Choose an output path outside the site checkout")
-    pack(args.output)
+    pack(args.output, desk=args.desk)

@@ -14,7 +14,7 @@ if [[ ! -x "$binary" || ! -r "$model" ]]; then
   echo 'Set DESK_SERVER and DESK_MODEL to your local llama-server executable and GGUF file.'
   exit 1
 fi
-if [[ ! -s _site/assets/decision-evidence.json ]]; then
+if [[ ! -s _site/assets/decision-evidence.json && ! -s ai/decision-evidence.json ]]; then
   echo 'Build the site and run python3 scripts/build_decision_evidence.py first.'
   exit 1
 fi

@@ -1,5 +1,5 @@
 import { createServer } from 'node:http';
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { createDesk } from '../../assets/decision-engine.mjs';
 import { startModel, answer } from './model.mjs';
 
@@ -9,7 +9,8 @@ if (!binary || !weights) throw Error('Supply paths to a local llama-server and G
 const port = Number(process.env.DESK_PORT || 4201);
 const host = '127.0.0.1:' + port;
 const origin = 'http://' + host;
-const corpus = JSON.parse(read('_site/assets/decision-evidence.json'));
+const snapshot = existsSync(new URL('../../SNAPSHOT.json', import.meta.url));
+const corpus = JSON.parse(read(snapshot ? 'ai/decision-evidence.json' : '_site/assets/decision-evidence.json'));
 const review = createDesk(corpus);
 const html = '<!doctype html><html lang="en" data-desk="model"><meta charset="utf-8">' +
   '<meta name="viewport" content="width=device-width, initial-scale=1"><title>Ask the library · Local AI</title>' +

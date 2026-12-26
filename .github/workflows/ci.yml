@@ -83,7 +83,8 @@ jobs:
       - name: Build cited passages for the Decision Desk
         run: |
           python3 scripts/build_decision_evidence.py _site
-          node --test tests/decision_desk.test.mjs
+          node --test tests/decision_desk.test.mjs tests/workspace.test.mjs
+          python3 -m pytest -q tests/test_portable_desk.py
 
       - name: Verify agent skills, MCP routing and published discovery
         run: |
