@@ -720,8 +720,8 @@
   color: var(--color-accent-hover);
   text-decoration: none;
 }
-.research-route-list--directory strong { display: block; font: 600 var(--text-md)/1.4 var(--font-sans); }
-.research-route-list--directory small { display: block; max-width: 75ch; margin-top: .18rem; color: var(--color-text-muted); font: 400 1rem/1.5 var(--font-sans); }
+.research-route-list--directory strong { display: block; font: 600 var(--text-base)/1.4 var(--font-sans); }
+.research-route-list--directory small { display: block; max-width: 68ch; margin-top: var(--space-1); color: var(--color-text-muted); font: 400 var(--text-md)/1.55 var(--font-sans); text-wrap: pretty; }
 .research-route-list--directory a:is(:hover, :focus-visible) strong { text-decoration: underline; text-underline-offset: .18em; }
 .research-route-list--directory a:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 3px; }
 .library-directory__end { margin-top: var(--space-6); color: var(--color-text-muted); font-size: var(--text-md); }

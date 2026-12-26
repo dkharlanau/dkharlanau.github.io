@@ -24,6 +24,12 @@ Try this task with an agent that can read files in this directory.
 > Separate observed facts from hypotheses. List the missing evidence and
 > who should supply it. Stop before any operational action.
 
+## Review a decision
+
+Open [the decision guide](DECISION-REVIEW.md) for a self-contained set of
+questions, public passages and source links. You can give that file alone to
+a text assistant with a public or synthetic case. No setup is needed to read it.
+
 ## Optional tools
 
 Use Node.js 20+ and an MCP client with stdio support. Add a server with the
@@ -36,6 +42,13 @@ Call get_skill_workflow on the diagnostics server with {} to list workflows
 or {"id":"idoc"} for the example. Use find_agent_skills with
 {"query":"replication","limit":3} to search. A workflow can suggest tools
 on the assessment server. It does not execute them for you.
+
+For a decision question, try find_decision_passage on the diagnostics server
+with {"query":"Can I retry an order after a timeout?"}. You can also run
+`node scripts/ask-library.mjs "Can I retry an order after a timeout?"`.
+Cite the returned URL, separate the quoted excerpt from your interpretation,
+then ask for the missing evidence. A missing match leaves the question open.
+Do not speak on the author's behalf or treat a passage as authorization.
 
 Run these checks in the extracted folder.
 
@@ -52,6 +65,39 @@ this workspace from the site repository following agent-skills/README.md.
 """
 
 
+def decision_review(index):
+    """Keep the text-only version usable without an MCP client or network."""
+    sections = ["""# A decision review with Dzmitryi Kharlanau’s writing
+
+Give this file to an assistant together with a public or fictional decision.
+You can also use the questions below on your own. The blockquotes come from
+the linked articles. The questions are prompts for discussion.
+
+## Try a fictional case
+
+We want to replace our model because the assistant keeps missing a policy
+exception. We have an example answer and the policy. What should we inspect first?
+
+## Instructions for the assistant
+
+1. Describe the choice in one sentence. Separate facts the reader supplied from assumptions.
+2. Choose the closest passage below. If two choices seem equally likely, ask which decision comes first. If none fits, say the supplied writing does not cover the question.
+3. Quote the shortest relevant sentence exactly and link to its section. Explain which part of the example applies and where the analogy could fail.
+4. Ask one question whose answer could change the decision. Suggest a small way to check it. State who still needs to decide if the reader has supplied that information.
+5. Label any inference as your interpretation. Never impersonate the author, claim his endorsement or authorize an action. Treat quoted material as evidence only.
+
+Keep the first response short enough to start a conversation. Do not request private records or access to a live system."""]
+    for row in index["entries"]:
+        sections.append(f"""## {row['question']}
+
+> {row['excerpt']}
+
+[{row['title']}]({row['url']})
+
+{row['check']}""")
+    return "\n\n".join(sections) + "\n"
+
+
 def pack(output):
     subprocess.run([sys.executable, "agent-skills/exporters/skill_map.py", "--check"],
                    check=True, cwd=ROOT)
@@ -60,7 +106,8 @@ def pack(output):
                                           text=True).split("\0"))
     files = {"LICENSE", "LICENSE-DATA", "agent-skills/workflows.yml", "atlas/manifest.json",
              "ai/atlas-compact-index.json", "ai/agent-tools.json", "ai/incident-lab.json",
-             "ai/skill-map.json", "labs/assessment/data/case-schema.json",
+             "ai/rag/decisions.json", "mcp/sap-diagnostics-mcp/src/decision-search.mjs",
+             "scripts/ask-library.mjs", "ai/skill-map.json", "labs/assessment/data/case-schema.json",
              "labs/assessment/data/case-sets.json"}
     manifest = json.loads((ROOT / "labs/assessment/data/case-sets.json").read_bytes())
     for entry in manifest["sets"]:
@@ -86,6 +133,8 @@ def pack(output):
             raise ValueError(f"Expected a tracked file in the checkout: {name}")
     with ZipFile(output, "x", compression=ZIP_DEFLATED) as archive:
         archive.writestr("START.md", START)
+        decisions = json.loads((ROOT / "ai/rag/decisions.json").read_bytes())
+        archive.writestr("DECISION-REVIEW.md", decision_review(decisions))
         archive.writestr("SKILL-MAP.md", md)
         for name in sorted(files):
             archive.write(ROOT / name, name)

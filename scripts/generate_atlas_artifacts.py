@@ -5,6 +5,7 @@ Atlas Artifact Generator for dkharlanau.github.io
 Regenerates the static Atlas discovery layer:
   - atlas/manifest.json        — machine-readable index of all Atlas pages
   - llms-full.txt              — full-text concatenation of verified Atlas pages
+  - ai/rag/decisions.json     — selected passages and follow-up questions for local retrieval
   - ai/rag/related.json        — related-content graph from frontmatter
   - ai/atlas-compact-index.json — compact signal-matching index
   - ai/verified-pages.json     — site-wide inventory of reviewed, verified, indexable pages
@@ -920,6 +921,40 @@ def expert_context_markdown(fm, rel_path, all_pages, body=""):
     return "\n".join(lines)
 
 
+def decision_passages_text(all_pages, inventory):
+    """Select short, contiguous quotations. A changed or withdrawn source fails closed."""
+    reviewed = {entry["url"]: entry for entry in inventory["entries"]}
+    selectors = yaml.safe_load((REPO_DIR / "_data/decision_passages.yml").read_text(encoding="utf-8"))
+    entries = []
+    for selector in selectors:
+        path = selector["path"]
+        source = reviewed.get(canonical_url(path))
+        if not source or path not in all_pages or not _is_retrieval_eligible(all_pages[path]["fm"]):
+            raise ValueError(f"Decision passage requires a reviewed, indexable source: {path}")
+        _, body = parse_frontmatter(REPO_DIR / all_pages[path]["file"])
+        start, end = selector["start"], selector["end"]
+        if body.count(start) != 1 or end not in body.partition(start)[2]:
+            raise ValueError(f"Update decision passage boundaries for {path}")
+        excerpt = start + body.partition(start)[2].partition(end)[0] + end
+        if len(excerpt) > 550 or re.search(r"[<>\n]|\{[%{]|\]\(", excerpt):
+            raise ValueError(f"Select a short, plain-text passage on {path}")
+        entries.append({
+            "question": selector["question"],
+            "concepts": [group.split() for group in selector["concepts"]],
+            "excerpt": excerpt,
+            "check": selector["check"],
+            "url": source["url"] + "#" + selector["anchor"],
+            "title": source["title"],
+            "last_reviewed": source["last_reviewed"],
+        })
+    return json.dumps({
+        "schema": "dkharlanau.decision_passages.v1",
+        "source": f"{BASE_URL}/ai/verified-pages.json",
+        "description": "Only excerpt is quoted. Questions and checks are reading prompts. Confirm local rules and authority separately.",
+        "entries": entries,
+    }, indent=2, ensure_ascii=False) + "\n"
+
+
 def generate_verified_inventory(all_pages, check_mode=False):
     """Generate ai/verified-pages.json — site-wide verified, indexable pages.
 
@@ -1536,6 +1571,12 @@ def run_check(all_pages, atlas_files):
     # --- verified-pages.json ---
     print("\n[CHECK 6/9] verified-pages.json")
     inventory_generated = generate_verified_inventory(all_pages, check_mode=True)
+    decisions_path = REPO_DIR / "ai/rag/decisions.json"
+    try:
+        if decisions_path.read_text(encoding="utf-8") != decision_passages_text(all_pages, inventory_generated):
+            issues.append("ai/rag/decisions.json: stale passages, regenerate Atlas artifacts")
+    except (OSError, ValueError) as error:
+        issues.append(f"ai/rag/decisions.json: {error}")
     inventory_path = REPO_DIR / "ai" / "verified-pages.json"
     inventory_committed = {}
     inventory_committed_text = ""
@@ -1714,6 +1755,7 @@ def main():
     # Generate verified page inventory
     print("\n[5/5] Generating ai/verified-pages.json ...")
     inventory = generate_verified_inventory(all_pages)
+    (REPO_DIR / "ai/rag/decisions.json").write_text(decision_passages_text(all_pages, inventory), encoding="utf-8")
     print(f"  Verified pages: {inventory['count']}")
     print(f"  Collections: {', '.join(inventory['collections'])}")
 

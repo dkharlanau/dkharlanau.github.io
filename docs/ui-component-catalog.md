@@ -16,6 +16,8 @@ Choose from the reader task, not from visual similarity.
 | Enter a substantial Labs/research section | research-section-intro |
 | State a scope or ownership distinction | boundary-note |
 | Choose among peer destinations | route-list |
+| Find a diagnostic by symptom | atlas-pathfinder |
+| Inspect the evidence for a decision | search-passage |
 | Choose among three to six peer destinations with similar weight | faceted-route-grid (candidate) |
 | Remember and choose a compact skill family | skill-memory-grid (candidate) |
 | Inspect provenance and evidence | source-register |
@@ -121,7 +123,7 @@ One row equals one destination. The row should contain enough information to cho
 the route without adding a duplicate button. Do not use route lists for facts that
 are not links.
 
-Library and course directories use `.research-route-list--directory` with a linked title and an optional description. Use a semantic list with one destination per row. Dates and domain codes can help identify entries. A link title and its focus style supply the navigation cue.
+Library and course directories use `.research-route-list--directory` with a linked title and an optional description. Use a semantic list with one destination per row. Dates and domain codes can help identify entries. A link title and its focus style supply the navigation cue. Use `--text-base` for the title and `--text-md` for a description up to 68ch wide.
 
 Reference implementations include /research/ and /labs/enterprise-context/pricing/.
 
@@ -378,6 +380,30 @@ border, and the live status announces the result count. Labels use the reading
 UI scale, targets are at least 44px high, and the row wraps on mobile.
 Owner: `assets/search-canvas.css`; behavior: `search/index.md`.
 Legacy `/services/` results are labeled Practice without changing their URLs.
+
+Show up to twelve matches at a time. Keep the filter active when the reader
+requests more results and move focus to the first new link.
+
+## atlas-pathfinder
+
+Status: candidate.
+
+Reuse `_includes/knowledge-task-paths.html` for the same diagnostic paths in the
+Library, Atlas and Skill Hub. Supply a distinct scope for stable fragment links.
+The anchor list and all methods work before `assets/product-system.js` adds tabs.
+Arrow keys, Home and End move focus and select the corresponding method.
+`assets/css/layout.css` keeps targets at least 44px tall, wraps the labels and
+leaves room above the linked heading. Example at `/knowledge/#knowledge-task-paths`.
+
+## search-passage
+
+Status: candidate.
+
+At `/search/?q=Who+should+approve+a+refund%3F`, `search/index.md` displays one
+quotation with its linked source in a figure. Keep the follow-up question
+outside the quotation. The optional assistant prompt reuses the agent-connection
+disclosure and copy control. Keep a single reading column in `assets/search-canvas.css`.
+If the index is unavailable or several decisions match, ordinary search still works.
 
 ## documentation-contract-editor
 

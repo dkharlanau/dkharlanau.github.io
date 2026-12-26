@@ -17,7 +17,7 @@
     <nav class="atlas-pathfinder__steps" aria-label="Work starting points" data-path-tabs>
       {% for task_path in site.data.knowledge_paths.paths %}
       <a class="atlas-pathfinder__step" id="{{ path_scope }}-tab-{{ task_path.id }}" href="#{{ path_scope }}-path-{{ task_path.id }}" data-path-target="{{ path_scope }}-path-{{ task_path.id }}">
-        <span class="material-symbols-outlined" aria-hidden="true">{{ task_path.icon }}</span><span>{{ task_path.label }}</span>
+        {{ task_path.label | escape }}
       </a>
       {% endfor %}
     </nav>
@@ -31,7 +31,7 @@
           {% for task_step in task_path.steps %}
           {% assign step_url = task_step.url | split: '#' | first %}
           {% assign step_page = task_lookup_pages | where: 'permalink', step_url | first %}
-          <li><a href="{{ task_step.url }}">{{ task_step.label }}</a><br /><small>{% if step_page.verified == true and step_page.status == 'reviewed' %}{% if step_page.robots contains 'noindex' %}Working · review pending{% else %}Reviewed{% endif %}{% else %}Working · review pending{% endif %}</small></li>
+          <li><a href="{{ task_step.url }}">{{ task_step.label }}</a> <small>{% if step_page.verified == true and step_page.status == 'reviewed' %}{% if step_page.robots contains 'noindex' %}Working · review pending{% else %}Reviewed{% endif %}{% else %}Working · review pending{% endif %}</small></li>
           {% endfor %}
         </ol>
         <p><strong>Result to keep:</strong> {{ task_path.output }}</p>

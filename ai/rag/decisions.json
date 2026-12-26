@@ -1,0 +1,263 @@
+{
+  "schema": "dkharlanau.decision_passages.v1",
+  "source": "https://dkharlanau.github.io/ai/verified-pages.json",
+  "description": "Only excerpt is quoted. Questions and checks are reading prompts. Confirm local rules and authority separately.",
+  "entries": [
+    {
+      "question": "Who should approve a refund?",
+      "concepts": [
+        [
+          "refund",
+          "refunds"
+        ],
+        [
+          "approve",
+          "approves",
+          "approval",
+          "approved",
+          "authorise",
+          "authorize",
+          "authorised",
+          "authorized",
+          "release",
+          "releases",
+          "inspector",
+          "clerk"
+        ]
+      ],
+      "excerpt": "In this example, the original sale can be identified and the inspector finds the pump to be unopened and acceptable under the agreed return policy. That provides the evidence for the next logistics decision and the refund review. It does not mean that an inspector is authorised to release a credit memo.",
+      "check": "In your returns process, who can release the credit after inspection?",
+      "url": "https://dkharlanau.github.io/labs/solution-architecture-bytes/returns-and-repair/#architecture",
+      "title": "Customer returns and in-house repair in SAP S/4HANA",
+      "last_reviewed": "2026-12-16"
+    },
+    {
+      "question": "Can I retry an order after a timeout?",
+      "concepts": [
+        [
+          "retry",
+          "retries",
+          "retrying",
+          "replay",
+          "resend",
+          "resubmit",
+          "idempotent",
+          "idempotency"
+        ],
+        [
+          "order",
+          "orders",
+          "timeout",
+          "timeouts",
+          "timed",
+          "duplicate",
+          "duplicates",
+          "request",
+          "response"
+        ]
+      ],
+      "excerpt": "Before retrying an actual incident, search the receiver by a supported business reference or request key, consider whether the original request may still finish, and follow the owner's recovery procedure. A missing response alone does not establish that no order exists.",
+      "check": "Which reference would let the receiver distinguish a retry from a second order?",
+      "url": "https://dkharlanau.github.io/atlas/concepts/idempotency/#a-timeout-after-an-order-request",
+      "title": "Idempotency in SAP Integrations: Safe Retries and Duplicate Effects",
+      "last_reviewed": "2026-12-10"
+    },
+    {
+      "question": "Should we upgrade the model or fix retrieval?",
+      "concepts": [
+        [
+          "retrieval",
+          "rag",
+          "search",
+          "context"
+        ],
+        [
+          "model",
+          "models",
+          "llm",
+          "upgrade",
+          "smarter",
+          "improve"
+        ]
+      ],
+      "excerpt": "But I would want to know where the information needed for the answer was lost. If the model never received the right document, a change of model is an expensive way to avoid looking at the actual problem.",
+      "check": "Did the decisive passage reach the model, including the exception to the rule?",
+      "url": "https://dkharlanau.github.io/labs/ai-ready/video-lessons/retrieval-before-model-upgrade/#fix-retrieval-before-buying-a-smarter-model",
+      "title": "Fix Retrieval Before Buying a Smarter Model",
+      "last_reviewed": "2026-12-19"
+    },
+    {
+      "question": "When should I use an API or an event?",
+      "concepts": [
+        [
+          "api",
+          "apis",
+          "synchronous",
+          "sync",
+          "request",
+          "blocking"
+        ],
+        [
+          "event",
+          "events",
+          "asynchronous",
+          "async",
+          "notification"
+        ]
+      ],
+      "excerpt": "In this hypothetical case, an order-entry application needs to know whether an order can be accepted before the user continues. A supported request-response operation is a candidate; test its authorization, response time, error semantics and uncertain-write recovery. A later order-changed event can inform fulfillment or analytics, but it does not by itself answer the earlier blocking question.",
+      "check": "Can the user continue before the receiver confirms the outcome?",
+      "url": "https://dkharlanau.github.io/atlas/concepts/integration-pattern-decision-matrix/#apply-the-matrix-to-one-decision",
+      "title": "SAP Integration Pattern Decision Matrix",
+      "last_reviewed": "2026-12-13"
+    },
+    {
+      "question": "How do I compare the cost of integration options?",
+      "concepts": [
+        [
+          "integration",
+          "integrations",
+          "middleware",
+          "broker",
+          "interfaces",
+          "interface"
+        ],
+        [
+          "cost",
+          "costs",
+          "cheaper",
+          "tco",
+          "price",
+          "pricing",
+          "expensive"
+        ]
+      ],
+      "excerpt": "Start by checking that each candidate can meet the same business deadline, access rules and recovery requirements. A synchronous query, a mediated flow and an event are different interactions: price alone cannot make them interchangeable. For a suitable non-blocking update, compare the cost of delivering the business outcome across the whole path, including consumers and support.",
+      "check": "Who pays for recovery when a downstream consumer misses an update?",
+      "url": "https://dkharlanau.github.io/atlas/concepts/point-to-point-vs-middleware-vs-event-bus/#compare-the-lifecycle-cost-not-just-the-connection-count",
+      "title": "Point-to-Point, Middleware and Event Bus: SAP Integration Choices",
+      "last_reviewed": "2026-12-13"
+    },
+    {
+      "question": "When should we stop an AI pilot?",
+      "concepts": [
+        [
+          "pilot",
+          "rollout",
+          "trial"
+        ],
+        [
+          "ai",
+          "agent",
+          "model",
+          "llm"
+        ]
+      ],
+      "excerpt": "Watch the new behaviour without letting it decide. Compare it with the old process on the same cases. Give one named owner a way to stop it and keep the old process available.",
+      "check": "Which single failure would make the owner stop the pilot today?",
+      "url": "https://dkharlanau.github.io/labs/ai-ready/engineering/give-the-pilot-a-stop-rule/#give-the-pilot-a-stop-rule",
+      "title": "Give the Pilot a Stop Rule",
+      "last_reviewed": "2026-12-17"
+    },
+    {
+      "question": "What happens to queued work after a rollback?",
+      "concepts": [
+        [
+          "rollback",
+          "revert",
+          "reverted",
+          "reverting"
+        ],
+        [
+          "queue",
+          "queues",
+          "queued",
+          "pending",
+          "draft",
+          "drafts"
+        ]
+      ],
+      "excerpt": "For a known defect, I would hold affected drafts before they reach an adviser. If the input is still valid and nothing has been sent, we can prepare a fresh draft with the previous version. If a reply was already sent, a new draft is not a rollback. Someone needs to check what the customer actually received.",
+      "check": "Which items have already reached a customer, and which can still be held?",
+      "url": "https://dkharlanau.github.io/labs/ai-ready/engineering/a-rollback-does-not-empty-the-queue/#a-rollback-does-not-empty-the-queue",
+      "title": "A Rollback Does Not Empty the Queue",
+      "last_reviewed": "2026-12-18"
+    },
+    {
+      "question": "Does a citation prove the AI answer is correct?",
+      "concepts": [
+        [
+          "citation",
+          "citations",
+          "source",
+          "sources",
+          "evidence"
+        ],
+        [
+          "claim",
+          "claims",
+          "answer",
+          "answers",
+          "hallucination",
+          "grounded",
+          "grounding",
+          "prove"
+        ]
+      ],
+      "excerpt": "We have three different questions to answer. The first is whether the search system found the right document. The second is whether it supplied the specific evidence the question required. The third is whether the answer followed from that evidence.",
+      "check": "Which statement would you remove if the quoted passage were your only evidence?",
+      "url": "https://dkharlanau.github.io/labs/ai-ready/engineering/a-citation-is-not-the-whole-answer/#the-difference-between-finding-a-document-and-proving-a-claim",
+      "title": "A Citation Is Not the Whole Answer",
+      "last_reviewed": "2026-12-17"
+    },
+    {
+      "question": "Are matching row counts enough to approve a migration?",
+      "concepts": [
+        [
+          "migration",
+          "migrated",
+          "reconciliation",
+          "reconcile"
+        ],
+        [
+          "count",
+          "counts",
+          "matching",
+          "rows",
+          "totals",
+          "row",
+          "records"
+        ]
+      ],
+      "excerpt": "Two keys match, two are missing and two are unexpected. A row count by itself cannot distinguish this load from a correct one.",
+      "check": "For the same cutoff and scope, which business keys and values differ?",
+      "url": "https://dkharlanau.github.io/labs/solution-architecture-bytes/migration-reconciliation/#how-a-matching-count-can-mislead-the-team",
+      "title": "Migration reconciliation: prove the load before cutover",
+      "last_reviewed": "2026-12-11"
+    },
+    {
+      "question": "When should we revisit an architecture decision?",
+      "concepts": [
+        [
+          "architecture",
+          "architectural",
+          "adr"
+        ],
+        [
+          "decision",
+          "decisions",
+          "revisit",
+          "review",
+          "record",
+          "records",
+          "reconsider"
+        ]
+      ],
+      "excerpt": "The record must also say what would cause us to reconsider. For the distribution decision, one trigger could be a new requirement for an immediate confirmed outcome across several systems. Another could be repeated failures to meet the agreed freshness objective in healthy conditions.",
+      "check": "Which assumption would have to change for the rejected option to become preferable?",
+      "url": "https://dkharlanau.github.io/skill-hub/architecture/architecture-decision-record-working-skill/#listen-context-choice-consequence-review",
+      "title": "Architecture Decision Record",
+      "last_reviewed": ""
+    }
+  ]
+}

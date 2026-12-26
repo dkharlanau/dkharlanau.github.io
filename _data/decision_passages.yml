@@ -1,0 +1,101 @@
+# Exact start and end markers select one continuous passage from a reviewed page.
+# Each concept group needs one matching word. Questions and checks are editorial.
+- path: /labs/solution-architecture-bytes/returns-and-repair/
+  anchor: architecture
+  question: Who should approve a refund?
+  concepts:
+    - refund refunds
+    - approve approves approval approved authorise authorize authorised authorized release releases inspector clerk
+  start: In this example, the original sale
+  end: authorised to release a credit memo.
+  check: In your returns process, who can release the credit after inspection?
+
+- path: /atlas/concepts/idempotency/
+  anchor: a-timeout-after-an-order-request
+  question: Can I retry an order after a timeout?
+  concepts:
+    - retry retries retrying replay resend resubmit idempotent idempotency
+    - order orders timeout timeouts timed duplicate duplicates request response
+  start: Before retrying an actual incident
+  end: does not establish that no order exists.
+  check: Which reference would let the receiver distinguish a retry from a second order?
+
+- path: /labs/ai-ready/video-lessons/retrieval-before-model-upgrade/
+  anchor: fix-retrieval-before-buying-a-smarter-model
+  question: Should we upgrade the model or fix retrieval?
+  concepts:
+    - retrieval rag search context
+    - model models llm upgrade smarter improve
+  start: But I would want to know where the information
+  end: looking at the actual problem.
+  check: Did the decisive passage reach the model, including the exception to the rule?
+
+- path: /atlas/concepts/integration-pattern-decision-matrix/
+  anchor: apply-the-matrix-to-one-decision
+  question: When should I use an API or an event?
+  concepts:
+    - api apis synchronous sync request blocking
+    - event events asynchronous async notification
+  start: In this hypothetical case, an order-entry application
+  end: answer the earlier blocking question.
+  check: Can the user continue before the receiver confirms the outcome?
+
+- path: /atlas/concepts/point-to-point-vs-middleware-vs-event-bus/
+  anchor: compare-the-lifecycle-cost-not-just-the-connection-count
+  question: How do I compare the cost of integration options?
+  concepts:
+    - integration integrations middleware broker interfaces interface
+    - cost costs cheaper tco price pricing expensive
+  start: Start by checking that each candidate
+  end: including consumers and support.
+  check: Who pays for recovery when a downstream consumer misses an update?
+
+- path: /labs/ai-ready/engineering/give-the-pilot-a-stop-rule/
+  anchor: give-the-pilot-a-stop-rule
+  question: When should we stop an AI pilot?
+  concepts:
+    - pilot rollout trial
+    - ai agent model llm
+  start: Watch the new behaviour without letting it decide.
+  end: keep the old process available.
+  check: Which single failure would make the owner stop the pilot today?
+
+- path: /labs/ai-ready/engineering/a-rollback-does-not-empty-the-queue/
+  anchor: a-rollback-does-not-empty-the-queue
+  question: What happens to queued work after a rollback?
+  concepts:
+    - rollback revert reverted reverting
+    - queue queues queued pending draft drafts
+  start: For a known defect, I would hold affected drafts
+  end: check what the customer actually received.
+  check: Which items have already reached a customer, and which can still be held?
+
+- path: /labs/ai-ready/engineering/a-citation-is-not-the-whole-answer/
+  anchor: the-difference-between-finding-a-document-and-proving-a-claim
+  question: Does a citation prove the AI answer is correct?
+  concepts:
+    - citation citations source sources evidence
+    - claim claims answer answers hallucination grounded grounding prove
+  start: We have three different questions to answer.
+  end: The third is whether the answer followed from that evidence.
+  check: Which statement would you remove if the quoted passage were your only evidence?
+
+- path: /labs/solution-architecture-bytes/migration-reconciliation/
+  anchor: how-a-matching-count-can-mislead-the-team
+  question: Are matching row counts enough to approve a migration?
+  concepts:
+    - migration migrated reconciliation reconcile
+    - count counts matching rows totals row records
+  start: Two keys match, two are missing
+  end: distinguish this load from a correct one.
+  check: For the same cutoff and scope, which business keys and values differ?
+
+- path: /skill-hub/architecture/architecture-decision-record-working-skill/
+  anchor: listen-context-choice-consequence-review
+  question: When should we revisit an architecture decision?
+  concepts:
+    - architecture architectural adr
+    - decision decisions revisit review record records reconsider
+  start: The record must also say what would cause us to reconsider.
+  end: agreed freshness objective in healthy conditions.
+  check: Which assumption would have to change for the rejected option to become preferable?

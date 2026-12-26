@@ -108,6 +108,24 @@ schema, visible text and source URLs. A consumer can use those fields directly f
 diagnostic context. `scripts/generate_atlas_artifacts.py --check` verifies the generated
 inventory against the eligible source pages.
 
+### Decision passages
+
+Choose a reviewed, retrieval-eligible article in `ai/verified-pages.json`.
+In `_data/decision_passages.yml`, identify the visible section, the start and
+end of one short passage and at least two groups of matching words. The sample
+question and follow-up are editorial prompts. Only the excerpt quotes the author.
+
+Regenerate `ai/rag/decisions.json` with `python3 scripts/generate_atlas_artifacts.py`.
+Run the same command with `--check` to catch drift. After building the site, run
+`python3 -m pytest tests/test_rendered_structured_data.py` to verify the quotes,
+canonical URLs and fragments against the rendered HTML.
+
+Try `node scripts/ask-library.mjs "Should we upgrade the model or fix retrieval?"`
+or call `find_decision_passage` on the local diagnostics MCP server. Search uses
+the same matcher. It requires a word from every group and declines to choose
+between several matches. An assistant should cite the source, distinguish
+interpretation from evidence and ask about missing facts. No model runs on the site.
+
 ## Bulk integrity, meaning and discovery review
 
 The same `audit --site-dir _site` command also produces

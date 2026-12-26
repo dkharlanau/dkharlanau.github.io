@@ -319,3 +319,14 @@ def test_reviewed_page_can_disable_automatic_expert_context():
     assert gen.build_expert_context("scenarios/example.md", fm, {}) is None
     fm.pop("expert_context")
     assert gen.build_expert_context("scenarios/example.md", fm, {}) is not None
+
+
+def test_decision_passages_reject_withdrawn_sources():
+    from scripts import generate_atlas_artifacts as atlas
+
+    inventory = json.loads((REPO_ROOT / "ai/verified-pages.json").read_text())
+    pages = {urlparse(page["url"]).path: {"fm": {"verified": False}} for page in inventory["entries"]}
+    with pytest.raises(ValueError, match="reviewed, indexable source"):
+        atlas.decision_passages_text(pages, inventory)
+    with pytest.raises(ValueError, match="reviewed, indexable source"):
+        atlas.decision_passages_text(pages, {"entries": []})

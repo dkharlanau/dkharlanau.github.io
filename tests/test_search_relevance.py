@@ -15,6 +15,11 @@ def test_search_short_codes_and_compound_queries():
     end = source.index("function sectionFor(", start)
     checks = """
 const assert = require('node:assert/strict');
+assert.deepEqual(tokenize('Who should approve a refund?'), ['approve', 'refund']);
+assert.deepEqual(tokenize('Can I retry an order after a timeout?'), ['retry', 'order', 'after', 'timeout']);
+assert.deepEqual(tokenize('IDoc status 03'), ['idoc', 'status', '03']);
+assert.deepEqual(tokenize('IT'), ['it']);
+assert.equal(score({ title: 'Who should remove old SAP access?' }, tokenize('Who should approve a refund?')), 0);
 const course = { title: 'From Sensor to Enterprise', description: 'Industrial AI with ESP32' };
 const rank = (page, query) => score(page, tokenize(query));
 assert.ok(rank(course, 'Industrial AI') > rank({ title: 'AI Engineering' }, 'industrial ai'));

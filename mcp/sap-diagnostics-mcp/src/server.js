@@ -1,5 +1,6 @@
 #!/usr/bin/env node
 import fs from 'node:fs';
+import { matchPassage } from './decision-search.mjs';
 import path from 'node:path';
 import readline from 'node:readline';
 import { fileURLToPath } from 'node:url';
@@ -138,6 +139,7 @@ function workflow({ id }) {
 }
 
 const toolDefinitions = [
+  ['find_decision_passage', 'Find one cited excerpt about an architecture, integration or AI decision. No answer if ambiguous. Public questions only.', { query: { type: 'string', minLength: 1, maxLength: 240 } }],
   ['find_agent_skills', 'Find portable skills by keyword or installation profile', { query: { type: 'string' }, profile: { type: 'string' }, limit: { type: 'integer', minimum: 1, maximum: 10 } }],
   ['get_skill_workflow', 'List available workflows or get ordered steps and optional local MCP tools by ID', { id: { type: 'string' } }],
   ['search_diagnostics', 'Search reviewed Atlas diagnostics', { query: { type: 'string' }, limit: { type: 'integer' } }],
@@ -154,9 +156,22 @@ const toolDefinitions = [
   ['evaluate_incident_response', 'Find literal phrases in a synthetic response for human review; cannot evaluate safety or meaning', { case_id: { type: 'string' }, response: { type: 'object' } }],
   ['run_incident_loop', 'Evaluate a synthetic case, identify gaps, and return the next agent-loop step', { case_id: { type: 'string' }, response: { type: 'object' } }]
 ];
-const listTools = () => toolDefinitions.map(([name, description, properties]) => ({ name, description, inputSchema: { type: 'object', properties } }));
+const listTools = () => toolDefinitions.map(([name, description, properties]) => ({
+  name, description,
+  inputSchema: { type: 'object', properties, ...(name === 'find_decision_passage' ? { required: ['query'] } : {}) }
+}));
 
 function call(name, args = {}) {
+  if (name === 'find_decision_passage') {
+    if (typeof args.query !== 'string' || !args.query.trim() || args.query.length > 240) {
+      return { status: 'invalid_query', passage: null };
+    }
+    const index = 'ai/rag/decisions.json';
+    if (!fs.existsSync(path.join(root, index))) return { status: 'index_unavailable', passage: null };
+    const data = read(index);
+    const passage = matchPassage(data.entries, args.query);
+    return { status: passage ? 'matched' : 'no_clear_match', passage, limitations: [data.description, limitation] };
+  }
   if (name === 'find_agent_skills') return findSkills(args);
   if (name === 'get_skill_workflow') return workflow(args);
   if (name === 'search_diagnostics') return find(args.query || '', args.limit).map(diagnostic);
@@ -183,7 +198,7 @@ const respond = (id, result) => process.stdout.write(JSON.stringify({ jsonrpc: '
 readline.createInterface({ input: process.stdin }).on('line', (line) => {
   try {
     const message = JSON.parse(line);
-    if (message.method === 'initialize') respond(message.id, { protocolVersion: '2025-03-26', capabilities: { tools: {} }, serverInfo: { name: 'sap-diagnostics-mcp', version: '0.4.0' } });
+    if (message.method === 'initialize') respond(message.id, { protocolVersion: '2025-03-26', capabilities: { tools: {} }, serverInfo: { name: 'sap-diagnostics-mcp', version: '0.5.0' } });
     else if (message.method === 'tools/list') respond(message.id, { tools: listTools() });
     else if (message.method === 'tools/call') respond(message.id, { content: [{ type: 'text', text: JSON.stringify(call(message.params.name, message.params.arguments), null, 2) }] });
   } catch (error) {
