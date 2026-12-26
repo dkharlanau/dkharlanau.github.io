@@ -41320,13 +41320,14 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 8516,
-        "heading_count": 5,
+        "body_characters": 27510,
+        "heading_count": 6,
         "headings": [
           "The problem: one box can look like two arrivals",
           "Give the observation a name that survives a retry",
           "Start with paper, not a message broker",
           "After listening: replay one arrival, one retry and one late event",
+          "Check the transition and the saved receipt",
           "Update log"
         ],
         "internal_link_count": 3,

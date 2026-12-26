@@ -13,15 +13,15 @@
   "publication": {
     "status": "reviewed",
     "verified": true,
-    "last_reviewed": "2026-12-19",
-    "last_modified_at": "2026-12-19",
-    "evidence_review_mode": "Editorial and source review, offline event replay checked in Python and diagram inspected. No physical device, network or business system tested.",
+    "last_reviewed": "2026-12-26",
+    "last_modified_at": "2026-12-26",
+    "evidence_review_mode": "Editorial and primary source review, original event replay and confirmed-state transition plus SQLite close/reopen and rollback exercises executed, both diagrams inspected. No physical device, network, device storage or business system tested.",
     "publication_wave": null,
     "date_published": null,
-    "content_updated_at": "2026-12-19",
-    "last_reviewed_at": "2026-12-19",
+    "content_updated_at": "2026-12-26",
+    "last_reviewed_at": "2026-12-26",
     "schema_updated_at": null,
-    "significant_lastmod": "2026-12-19"
+    "significant_lastmod": "2026-12-26"
   },
   "search": {
     "intent": "how to turn a sensor reading into an event and handle duplicate and late messages",
@@ -64,6 +64,14 @@
     {
       "title": "CloudEvents v1.0.2 specification",
       "url": "https://github.com/cloudevents/spec/blob/v1.0.2/cloudevents/spec.md"
+    },
+    {
+      "title": "Arduino — State Change Detection",
+      "url": "https://docs.arduino.cc/built-in-examples/digital/StateChangeDetection/"
+    },
+    {
+      "title": "SQLite — Transaction Control",
+      "url": "https://www.sqlite.org/lang_transaction.html"
     }
   ],
   "factual_review": {

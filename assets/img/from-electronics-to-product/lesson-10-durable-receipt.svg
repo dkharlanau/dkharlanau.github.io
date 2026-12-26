@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="510" viewBox="0 0 480 510" role="img" aria-labelledby="title description">
+<title id="title">A lost acknowledgement does not mean a new arrival</title>
+<desc id="description">A confirmed arrival on the board creates one immutable record. The laptop commits a unique receipt, so the count becomes one. If acknowledgement disappears, the board resends the original record. After the laptop restarts, the saved receipt prevents another count. This is a conceptual data-flow diagram, not an electrical wiring diagram.</desc>
+<defs>
+ <marker id="arrow" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0 0l7 4-7 4z" fill="#38688d"/></marker>
+</defs>
+<rect width="480" height="510" rx="20" fill="#eef4fc"/>
+<g font-family="system-ui,sans-serif" fill="#172e49">
+ <text x="22" y="30" font-size="20" font-weight="700">One arrival, two deliveries</text>
+ <rect x="20" y="45" width="440" height="106" rx="12" fill="#fff" stroke="#9db6d1" stroke-width="2"/>
+ <g transform="translate(34 65)">
+  <rect width="70" height="57" rx="7" fill="#296c86" stroke="#1b4e61" stroke-width="2"/>
+  <rect x="22" y="16" width="26" height="23" rx="3" fill="#172e49"/>
+  <path d="M5 8h61M5 49h61" stroke="#dce8f2" stroke-width="5" stroke-dasharray="4 6"/>
+  <rect x="63" y="18" width="13" height="19" rx="2" fill="#bfcbd8"/>
+ </g>
+ <text x="130" y="70" font-weight="700" font-size="19">Device confirms arrival</text>
+ <text x="130" y="96" font-size="17">Bench 1 · e17 · round 7</text>
+ <text x="130" y="121" font-size="17">Keep the same record.</text>
+ <path d="M240 152v29" stroke="#38688d" stroke-width="2.5" marker-end="url(#arrow)"/>
+ <text x="254" y="174" font-size="15" fill="#325d81">deliver</text>
+ <rect x="20" y="187" width="440" height="105" rx="12" fill="#fff" stroke="#9db6d1" stroke-width="2"/>
+ <g transform="translate(35 210)">
+  <rect width="70" height="49" rx="5" fill="#d6e2ee" stroke="#547b99" stroke-width="2"/>
+  <rect x="5" y="5" width="60" height="36" rx="2" fill="#214c6e"/>
+  <path d="M-5 49h80l6 8H-11z" fill="#9db6d1"/>
+  <text x="35" y="31" text-anchor="middle" font-size="24" font-weight="700" fill="#fff">1</text>
+ </g>
+ <text x="130" y="212" font-weight="700" font-size="19">Laptop commits receipt</text>
+ <text x="130" y="238" font-size="17">Unique event stored on disk</text>
+ <text x="130" y="263" font-size="17" fill="#176351" font-weight="700">Round 7 count: 1</text>
+ <path d="M114 292v30h-50" fill="none" stroke="#a65a46" stroke-width="2" stroke-dasharray="5 5"/>
+ <path d="M58 316l12 12m0-12-12 12" stroke="#a65a46" stroke-width="3" stroke-linecap="round"/>
+ <text x="82" y="343" font-size="16" font-weight="700" fill="#91443d">Acknowledgement lost</text>
+ <path d="M326 293v54" stroke="#38688d" stroke-width="2.5" marker-end="url(#arrow)"/>
+ <text x="340" y="317" font-size="15">restart</text>
+ <rect x="20" y="359" width="440" height="130" rx="12" fill="#fff" stroke="#9db6d1" stroke-width="2"/>
+ <g transform="translate(40 379)">
+  <ellipse cx="30" cy="8" rx="31" ry="8" fill="#a9c7e1" stroke="#547b99" stroke-width="2"/>
+  <path d="M-1 8v45c0 11 62 11 62 0V8" fill="#d7e6f4" stroke="#547b99" stroke-width="2"/>
+  <ellipse cx="30" cy="8" rx="31" ry="8" fill="#a9c7e1" stroke="#547b99" stroke-width="2"/>
+  <path d="M-1 25c0 11 62 11 62 0M-1 41c0 11 62 11 62 0" fill="none" stroke="#547b99" stroke-width="1.5"/>
+  <path d="M24 36l8 8 13-17" fill="none" stroke="#176351" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+ </g>
+ <text x="130" y="386" font-weight="700" font-size="19">Retry: same e17, round 7</text>
+ <text x="130" y="412" font-size="17">Receipt is already there.</text>
+ <text x="130" y="438" font-size="17" fill="#176351" font-weight="700">Round 7 count: still 1</text>
+ <text x="130" y="463" font-size="15" fill="#325d81">Return the stored decision.</text>
+</g>
+</svg>
