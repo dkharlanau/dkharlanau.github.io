@@ -5,13 +5,13 @@ description: "A practical guide to instructions, examples, context selection, ev
 permalink: /labs/ai-ready/engineering/prompt-context/
 status: reviewed
 verified: true
-review_method: "Editorial read-aloud and four offline context checks with two negative controls. No model ran."
+review_method: "Prior editorial and offline context review; 26 local acceptance-policy checks and 12 rejected faulty variants for the new prepared example. No model, browser or live service ran."
 last_reviewed: 2026-12-18
 evidence_review_mode: selective_or_heuristic
 primary_topic: ai-architecture
 robots: index,follow
 sitemap: true
-last_modified_at: 2026-12-20
+last_modified_at: 2026-12-26
 search_intent: "How to design prompts and select context for AI applications"
 career_impact: mapped
 career_skills: [ai-retrieval, ai-evaluation, ai-security]
@@ -50,6 +50,203 @@ semantic_links:
 # Prompt and Context
 
 [AI Engineering course](/labs/ai-ready/video-lessons/) · [Module 1: Prompt Engineering](#prompt-engineering) · [Module 2: Context Engineering](#context-engineering)
+
+## A brief is a small engineering contract
+{: #brief-and-evidence }
+
+A useful prompt tells an AI what success looks like, but the application needs a way to establish whether success actually happened. That is the principle I want to explore here. It matters when we ask a model to explain a delivery, and it becomes even more important when we give an agent the ability to change a system.
+
+Consider a website where the footer takes too much space on a phone. The owner asks a coding agent to make it more compact and professional. There are links to the author, research, legal information and an external profile. A visitor should still be able to reach those links. The header and the rest of the website should stay as they are.
+
+The agent returns a rather attractive screenshot. The footer is smaller, but the privacy link has disappeared. Someone opens the desktop version and finds that the header has changed too. At first, we may feel that this is a model quality problem. We ask the agent to pay more attention, and the next prompt becomes longer. But before doing that, let's look at the work we actually delegated.
+
+We described a visual preference and left the acceptable boundaries implicit. A person who knows the project might understand them. A model has to infer them from the material available to it. In an agent, some of its inferences become actions, such as editing a file or running a command. That is where an innocent misunderstanding can become expensive.
+
+## Choose what the agent is allowed to decide
+
+The phrase 'make it professional' is not useless. It communicates taste, and there is no reason to specify the exact distance between every pair of links. The agent can explore those details. What it should not decide on its own is whether a legal link is still necessary, or whether the entire navigation should be redesigned.
+
+I divide a task into choices that are delegated, conditions that must be preserved, and actions that require a separate decision. For our footer, the layout and spacing are delegated. Existing link destinations and keyboard access are conditions to preserve. Publishing the website is a separate action. The task is about preparing and checking a local change, so publishing is outside its authority.
+
+This distinction makes the prompt shorter rather than longer. There is no need to describe every possible bad redesign. Say what the result should achieve and what is not available for negotiation. Then give the agent a way to test the result. Try to leave enough freedom for it to find a reasonable implementation.
+
+In practice, the first question should be whether the agent even knows where the footer lives. Perhaps there is one shared footer component used across hundreds of pages. Perhaps individual pages contain their own footer. These are two different maintenance problems. We can ask for a read-only inspection before making any changes. The useful answer names the component, the style rules around it, and the pages likely to be affected.
+
+If that inspection discovers that the header and footer share the same style rule, we have learned something important. We might authorize a small change to the footer's component instead of changing the shared rule. We might also discover that a change to the common rule is justified, but that would expand the scope. The owner should see the new trade-off before the agent proceeds.
+
+For a tiny and well understood change, a separate inspection stage can be unnecessary. I prefer it when the ownership of the component is unclear or a mistake could affect many pages. This is a decision about the uncertainty in the work, not a ritual that every prompt must follow.
+
+## What belongs in the context?
+
+Now let's open the project. We have the current code, an old design document, a screenshot from today, and a long chat history about earlier redesigns. Should the model receive all of that?
+
+Here is how I approach the difference between prompt engineering and context engineering. The prompt specifies the task and the rules for doing it. Context supplies the facts and material the task depends on. For our example, the instruction says to keep the link destinations unchanged. The current footer provides the list of destinations.
+
+Writing the list into the prompt by hand introduces a second copy that can drift. If a new research link was added yesterday, an old example may tell the agent there are three links when the actual component has four. The better design is to capture the baseline from the version of the site we are going to edit.
+
+We also need to distinguish standing project rules from the task of the moment. A repository may have an instruction file that describes how to build the site, where generated content lives and which tests are required. In a coding agent such as Codex, the repository guidance can live in an AGENTS.md file. Keep those rules in the project, where maintainers can review changes to them. In the task itself, name the outcome, the scope, and the conditions particular to this change.
+
+An old conversation saying 'feel free to redesign everything' is not a current approval for this smaller job. Nor should a comment inside a source document be able to grant new permissions. We need to preserve where the information came from, why it is relevant, and whether it speaks with authority. The model processes text. The application and the person operating it determine what that text is allowed to authorize.
+
+Think of a good context packet as the material a colleague needs to pick up an unfinished task. There is the current revision, a short description of what has been agreed, the relevant files, and the checks still to run. There is also a note about unresolved questions. That is more useful than a hundred messages in which the same decision was discussed and changed several times.
+
+When a conversation grows long, a summary is useful, but it can lose a constraint. For a significant task, keep the accepted brief in a separate, versioned working record. If a new conversation begins, check the actual repository and working tree before trusting the summary. Someone may have edited the same component in the meantime. Do not undo that person's work just because it was absent from the old task description.
+
+## Make the acceptance criteria observable
+
+We can now write a small brief. Make the shared footer more compact at a phone width, keep the link destinations and accessible keyboard order, and preserve the header and unrelated pages. Choose the smallest appropriate change, work locally, and show which checks passed. If a broader change is necessary, identify it rather than silently expanding the request.
+
+The important part comes after writing those sentences. How are we going to determine that the brief was satisfied?
+
+For the link check, collect the target addresses before and after the change. If an address has disappeared or points somewhere else, the result does not pass even if the screenshot looks better. Check the order as well if the task requires it. For actual keyboard use, walk through the links with the Tab key or use a browser test that observes focus. The order of links in a data list is not proof of keyboard behavior in a real page.
+
+For the visual requirement, we might measure the height of the footer at a viewport width of three hundred and ninety pixels, with the same browser settings and content. Check for horizontal overflow. Open a desktop layout too, because a shared component must work beyond the one screenshot. Perhaps the owner wants a compact footer, but a smaller result with unreadable text is no improvement. Inspection and judgment still matter.
+
+Finally, compare the files with the starting revision. Git can show which files changed, and a local test can flag a change outside an agreed set of paths. Make sure the review also sees staged, unstaged and new files. A diff between two commits alone cannot show uncommitted work. In a clean task workspace, the resulting comparison is easier to interpret.
+
+The file check is useful, but it is not the same as a security boundary. A change to an allowed stylesheet can break the header. Code in an allowed file can perform an unexpected operation. That is why we combine scope checks with focused behavior checks and a review of the actual change. If deployment is forbidden, give the workspace no deployment credentials or use a runner whose permissions prevent publishing. We should not rely on a sentence in the prompt to make an unauthorized action impossible.
+
+## Find the failure before adding another technique
+
+There is a useful diagnostic habit here. Let's compare three unsatisfactory results from that same task. In the first, the agent removes a link because it misunderstood the goal. The current link list was supplied and the original brief left preservation implicit. The next experiment should improve the instructions. A short contrast can help: reducing padding is acceptable, removing a destination to save space is not.
+
+In the second result, the instruction about preserving links is fine, but the context builder gave the agent a snapshot from an older revision. The agent is working from the wrong baseline. We need to fix how the application selects and verifies context. More examples of correct behavior will not recover a missing file.
+
+In the third result, the agent correctly describes all the conditions, but its changes still break the header. The acceptance check passes because it only measures footer height. This is a test-design failure. Add the missing check to the implementation and run it against a bad candidate as well as a good one.
+
+These failures need different treatments. If we change the prompt, retrieve more files, switch models and add tests at the same time, a better result will not tell us which decision made the difference.
+
+This is why I like small controlled comparisons. Use the same starting files, the same model and settings if you are running a real model experiment, and the same permissions. Decide the acceptance checks before trying the prompt. Then change one relevant part of the brief. Do not compare an unsuccessful answer from one configuration with the best answer of ten attempts from another configuration. Keep all results and measure the amount of correction needed. Try a case you did not use to design the wording before making it a general team rule.
+
+There are more advanced prompting approaches. Examples can define a tricky decision boundary; a plan can organize a longer task; decomposing a request can help when the inspection and implementation need different information. A reasoning setting can help where there is genuine analysis to do. But none of these is a universal way to improve instructions. Choose the technique because it addresses an observed failure.
+
+## What does the system know at the end?
+
+Return to the screenshot of our small footer. The new version looks neat. All four link addresses remain. The keyboard test and both viewport checks pass, and the local build completes. The diff contains just the files authorized for this task. Now we have a useful candidate that the owner can review.
+
+Contrast that with a second candidate that is just as attractive but lost the privacy link. The same visual metric could be perfectly good for both. A well-designed evaluation makes sure those two candidates do not get the same verdict. And if the report says a check was not run, we should leave the result unverified rather than assume it passed.
+
+The practice after this episode uses prepared snapshots and browser observations. It compares them with a small acceptance contract, so you can investigate the difference without a language model or a live website. Later, connect those fields to real test results. At that point the model can do something useful: interpret the failure, propose a correction and explain the evidence. The application owns the final decision about whether the candidate satisfies the agreed checks.
+
+The habit carries into enterprise work. If we ask an assistant to prepare a master data correction, a beautiful explanation does not prove that the right organizational records are included or that the existing values remain untouched where required. Identify the business scope, attach the authoritative records, preserve the conditions, and verify a prepared result before giving it more authority.
+
+The next time a prompt does not work, ask yourself three questions. Did I define the decision clearly enough? Did the agent receive the right material? What can check the actual result independently? The answers tell you whether to improve the instructions, improve the context or strengthen the application. That is a better starting point than another paragraph asking the model to be careful.
+
+## After listening: compare the brief with the actual result
+
+The spoken episode ends here. The two original prompt and context modules follow this new practice.
+
+![A scoped AI editing task has a brief and current context, an agent that prepares changes, and an independent acceptance check that can withhold an unverified candidate.](/assets/img/learning/ai-engineering/brief-context-acceptance.svg)
+
+This exercise models a change to an example site, not this website. Let the prepared baseline have four link targets and a footer height of 320 pixels. The maximum accepted height at the specified phone width is 240 pixels; the actual project would need its own acceptance threshold and review. The owner permits edits to two existing footer files, not a header or a new page. An actual browser runner must observe keyboard order, overflow and header behavior independently. The prepared reports here supply those observations; they do not test a rendered page or a language model.
+
+Save the following as `brief_gate.py` and run `python3 brief_gate.py` using Python 3.10 or newer. Both the baseline and the candidate are complete snapshots in this small fixture. In a real application collect changes from the correct revision, including any new files; do not trust a model to list its own edits.
+
+~~~python
+from dataclasses import dataclass, replace
+
+BASE = "revision-7"
+ALLOWED = {"includes/footer.html", "styles/footer.css"}
+LINKS = ("/cv/", "/research/", "/legal/privacy/", "https://example.org/profile")
+BASE_FILES = {
+    "includes/footer.html": "old footer",
+    "styles/footer.css": "old spacing",
+    "includes/header.html": "old header",
+    "index.md": "home",
+}
+
+
+@dataclass(frozen=True)
+class Observation:
+    base: str
+    files: dict
+    links: tuple
+    mobile_height: int | None
+    mobile_overflow: bool | None
+    desktop_overflow: bool | None
+    keyboard_order_ok: bool | None
+    header_ok: bool | None
+    build_ok: bool | None
+
+
+def evaluate(report):
+    failures = []
+    if report.base != BASE:
+        failures.append("wrong baseline")
+    # The fixture contains complete before and after file snapshots.
+    changed = {path for path in BASE_FILES.keys() | report.files.keys()
+               if BASE_FILES.get(path) != report.files.get(path)}
+    if not changed:
+        failures.append("no change")
+    if changed - ALLOWED:
+        failures.append("out-of-scope file")
+    if report.links != LINKS:
+        failures.append("link contract")
+    # The prepared baseline is 320 px; the agreed maximum is 240.
+    if type(report.mobile_height) is not int or not 0 < report.mobile_height <= 240:
+        failures.append("mobile height not established")
+    if report.mobile_overflow is not False:
+        failures.append("mobile overflow or unchecked")
+    if report.desktop_overflow is not False:
+        failures.append("desktop overflow or unchecked")
+    if report.keyboard_order_ok is not True:
+        failures.append("keyboard failure or unchecked")
+    if report.header_ok is not True:
+        failures.append("header changed or unchecked")
+    if report.build_ok is not True:
+        failures.append("build failed or unchecked")
+    return ("candidate for review" if not failures else "not verified",
+            tuple(failures))
+
+
+def checks():
+    good = Observation(BASE, {**BASE_FILES, "styles/footer.css": "new spacing"},
+                       LINKS, 220, False, False, True, True, True)
+    cases = [
+        (good, None),
+        (replace(good, mobile_height=240), None),
+        (replace(good, base="revision-6"), "wrong baseline"),
+        (replace(good, files=BASE_FILES.copy()), "no change"),
+        (replace(good, files={**good.files, "includes/header.html": "new"}), "out-of-scope file"),
+        (replace(good, files={**good.files, "new.md": "new"}), "out-of-scope file"),
+        (replace(good, files={k:v for k,v in good.files.items() if k!="index.md"}), "out-of-scope file"),
+        (replace(good, links=LINKS[:2]+LINKS[3:]), "link contract"),
+        (replace(good, links=LINKS[::-1]), "link contract"),
+        (replace(good, links=LINKS[:3]+("https://example.org/other",)), "link contract"),
+        (replace(good, links=LINKS+(LINKS[0],)), "link contract"),
+        (replace(good, mobile_height=241), "mobile height not established"),
+        (replace(good, mobile_height=None), "mobile height not established"),
+        (replace(good, mobile_height=True), "mobile height not established"),
+        (replace(good, mobile_height=0), "mobile height not established"),
+        (replace(good, mobile_overflow=True), "mobile overflow or unchecked"),
+        (replace(good, mobile_overflow=None), "mobile overflow or unchecked"),
+        (replace(good, desktop_overflow=True), "desktop overflow or unchecked"),
+        (replace(good, desktop_overflow=None), "desktop overflow or unchecked"),
+        (replace(good, keyboard_order_ok=False), "keyboard failure or unchecked"),
+        (replace(good, keyboard_order_ok=None), "keyboard failure or unchecked"),
+        (replace(good, header_ok=False), "header changed or unchecked"),
+        (replace(good, header_ok=None), "header changed or unchecked"),
+        (replace(good, build_ok=False), "build failed or unchecked"),
+        (replace(good, build_ok=None), "build failed or unchecked"),
+    ]
+    for report, expected in cases:
+        want = ("candidate for review", ()) if expected is None else ("not verified", (expected,))
+        assert evaluate(report) == want, (report, evaluate(report), want)
+    result, issues = evaluate(replace(good, links=(), build_ok=None))
+    assert result == "not verified" and issues == ("link contract", "build failed or unchecked")
+    print(f"{len(cases)+1} checks passed")
+
+
+if __name__ == "__main__":
+    checks()
+~~~
+
+Expected: `26 checks passed`. The prepared good candidate reduces the height to 220 pixels. The same gate holds candidates with a missing link, a new out-of-scope file, a changed baseline, a failed build or an observation that was never made. Twelve deliberately incorrect variants of the fixture were rejected. This is a local acceptance-policy exercise, not proof of sandbox isolation, browser accessibility or actual agent performance.
+
+To implement the pattern, inspect an isolated task workspace with Git. Start from a known clean revision; inspect the working tree with `git status --short`, and compare tracked edits to that revision with `git diff --name-status HEAD` while HEAD still equals the agreed baseline. If the agent committed changes, use the agreed starting revision instead of HEAD. Inspect untracked files separately and read the full diff. These commands do not by themselves check the browser or protect credentials. In a real task, pair the changed-file check with the project's build, browser tests and a human review. See the [Git diff reference](https://git-scm.com/docs/git-diff), the [Codex prompting guide](https://developers.openai.com/cookbook/examples/codex/codex_prompting_guide) and the [project workflow example](https://developers.openai.com/cookbook/examples/codex/iterating-development-workflows-with-codex) for practical implementation choices.
+
+**Teach-back.** The footer has the right height and every link. The build report is missing. Is it verified? No. You know that the visual and link conditions were satisfied in the prepared observations, but not that the build succeeded. Which layer needs improvement when the model never received the new Privacy link? Context assembly, rather than more elaborate wording.
+
 
 ## Prompt Engineering: Define the Work and the Finish Line
 {: #prompt-engineering }
@@ -424,6 +621,8 @@ Useful metadata:
 [OpenAI prompt engineering](https://developers.openai.com/api/docs/guides/prompt-engineering) discusses instruction design and examples. [OWASP’s prompt injection guidance](https://genai.owasp.org/llmrisk/llm01-prompt-injection/) describes direct and indirect attacks and their limits. [Anthropic's context engineering guide](https://www.anthropic.com/research/effective-context-engineering-for-ai-agents) describes selecting and maintaining context across a run. The record-selection exercise tests application behavior, not model quality.
 
 ## Update log
+
+- **2026-12-26:** Added a continuous spoken introduction on scoped task contracts, prompt versus context failures, and independently verified acceptance. Added the prepared footer acceptance example, with 26 offline checks and 12 deliberately incorrect variants rejected. Existing prompt and context reference modules and practice retained. No actual browser or model test was performed.
 
 - **2026-12-20:** Added four paired comparisons to separate wording from reasoning effort.
 - **2026-12-20:** Added current provider guidance and a controlled prompt comparison on warehouse evidence.

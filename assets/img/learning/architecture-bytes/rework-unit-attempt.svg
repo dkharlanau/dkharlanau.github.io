@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="400" viewBox="0 0 480 400" role="img" aria-labelledby="title desc">
+<title id="title">A rework attempt is not a new physical unit</title>
+<desc id="desc">One hundred housings undergo initial inspection: 94 pass, 6 fail. Four failures return for one approved rework attempt and pass, while two are scrapped. The 104 attempts represent 100 units, 98 passing and 2 scrapped. Quality releases 90 of the passing units and 8 await release.</desc>
+<rect width="480" height="400" rx="20" fill="#edf4fd"/>
+<g font-family="system-ui,sans-serif" fill="#142f4f">
+<rect x="14" y="14" width="452" height="107" rx="12" fill="#fff" stroke="#abc1d9" stroke-width="2"/>
+<text x="29" y="40" font-size="19" font-weight="700">1. First inspection — 100 housings</text>
+<rect x="29" y="55" width="205" height="48" rx="8" fill="#dcecff" stroke="#a4bfdf"/>
+<text x="131" y="74" text-anchor="middle" font-size="16" font-weight="600">94 pass</text>
+<text x="131" y="92" text-anchor="middle" font-size="15">First-pass yield: 94%</text>
+<rect x="246" y="55" width="205" height="48" rx="8" fill="#fff2da" stroke="#d3b16b"/>
+<text x="349" y="74" text-anchor="middle" font-size="16" font-weight="600">6 fail</text>
+<text x="349" y="92" text-anchor="middle" font-size="15">Need disposition</text>
+
+<rect x="14" y="135" width="452" height="110" rx="12" fill="#fff" stroke="#abc1d9" stroke-width="2"/>
+<text x="29" y="161" font-size="19" font-weight="700">2. Four reworked; two scrapped</text>
+<rect x="29" y="176" width="205" height="48" rx="8" fill="#dcecff" stroke="#a4bfdf"/>
+<text x="131" y="195" text-anchor="middle" font-size="16" font-weight="600">4 additional attempts</text>
+<text x="131" y="213" text-anchor="middle" font-size="15">Same 4 housings pass</text>
+<rect x="246" y="176" width="205" height="48" rx="8" fill="#fff2da" stroke="#d3b16b"/>
+<text x="349" y="195" text-anchor="middle" font-size="16" font-weight="600">2 scrap</text>
+<text x="349" y="213" text-anchor="middle" font-size="15">Final disposition</text>
+<text x="29" y="238" font-size="14" fill="#385879">104 attempts · 100 distinct units · 98 pass + 2 scrap</text>
+
+<rect x="14" y="260" width="452" height="126" rx="12" fill="#fff" stroke="#abc1d9" stroke-width="2"/>
+<text x="29" y="286" font-size="19" font-weight="700">3. Quality release is its own decision</text>
+<rect x="29" y="302" width="205" height="47" rx="8" fill="#dcecff" stroke="#a4bfdf"/>
+<text x="131" y="321" text-anchor="middle" font-size="16" font-weight="600">90 released</text>
+<text x="131" y="339" text-anchor="middle" font-size="15">Decision recorded</text>
+<rect x="246" y="302" width="205" height="47" rx="8" fill="#fff2da" stroke="#d3b16b"/>
+<text x="349" y="321" text-anchor="middle" font-size="16" font-weight="600">8 awaiting release</text>
+<text x="349" y="339" text-anchor="middle" font-size="15">Pass not permission</text>
+<text x="29" y="373" font-size="14" fill="#385879">100 blanks + 4 repair kits in this example only.</text>
+</g>
+</svg>

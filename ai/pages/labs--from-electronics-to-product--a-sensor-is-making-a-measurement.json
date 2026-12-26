@@ -15,7 +15,7 @@
     "verified": true,
     "last_reviewed": "2026-12-18",
     "last_modified_at": "2026-12-26",
-    "evidence_review_mode": "Editorial and Arduino reference review, with host-side distance and timeout checks. No physical board measurements claimed.",
+    "evidence_review_mode": "Editorial and Arduino reference review, with host-side distance and timeout checks; added TMP102 datasheet and 29 prepared register checks plus exhaustive 12-bit code round trips. No physical board measurements claimed.",
     "publication_wave": null,
     "date_published": null,
     "content_updated_at": "2026-12-26",
@@ -72,6 +72,10 @@
     {
       "title": "Arduino UNO R3 analog input tutorial",
       "url": "https://docs.arduino.cc/tutorials/uno-rev3/AnalogInput"
+    },
+    {
+      "title": "Texas Instruments TMP102 datasheet",
+      "url": "https://www.ti.com/lit/ds/symlink/tmp102.pdf"
     }
   ],
   "factual_review": {

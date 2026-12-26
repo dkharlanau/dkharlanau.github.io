@@ -127,13 +127,13 @@
     probe_b: "Which result would convince the owner to leave observation mode?"
 
 - path: /labs/ai-ready/engineering/a-rollback-does-not-empty-the-queue/
-  anchor: a-rollback-does-not-empty-the-queue
+  anchor: what-can-still-happen-after-the-system-says-stop
   question: What happens to queued work after a rollback?
   concepts:
     - rollback revert reverted reverting
     - queue queues queued pending draft drafts
-  start: For a known defect, I would hold affected drafts
-  end: check what the customer actually received.
+  start: Work that has not started sending may be held or reviewed again.
+  end: rather than blind repetition.
   check: Which items have already reached a customer, and which can still be held?
   exercise:
     id: "rollback"

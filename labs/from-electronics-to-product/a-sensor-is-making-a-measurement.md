@@ -10,7 +10,7 @@ sitemap: true
 last_reviewed: 2026-12-18
 last_modified_at: 2026-12-26
 evidence_review_mode: selective_or_heuristic
-review_method: "Editorial and Arduino reference review, with host-side distance and timeout checks. No physical board measurements claimed."
+review_method: "Editorial and Arduino reference review, with host-side distance and timeout checks; added TMP102 datasheet and 29 prepared register checks plus exhaustive 12-bit code round trips. No physical board measurements claimed."
 search_intent: "what an ultrasonic sensor measures and why no echo does not mean zero distance"
 hide_global_cta: true
 tags: [electronics, embedded-systems, industrial-design, product-engineering]
@@ -27,6 +27,8 @@ source_links:
     url: https://docs.arduino.cc/language-reference/en/functions/advanced-io/pulseIn/
   - title: "Arduino UNO R3 analog input tutorial"
     url: https://docs.arduino.cc/tutorials/uno-rev3/AnalogInput
+  - title: "Texas Instruments TMP102 datasheet"
+    url: https://www.ti.com/lit/ds/symlink/tmp102.pdf
 # ai-discovery-managed:start
 structured_data:
   type: TechArticle
@@ -50,7 +52,7 @@ semantic_links:
 
 **Principle: a sensor measures a physical quantity, not the business event you want to detect.** The first job of an engineer is to establish what the hardware actually observes, then preserve the limits of that observation as the information travels through the software.
 
-In the previous lesson we followed the current through a simple circuit. Now imagine that the same little board has to notice something around it. You are building a cardboard parking bay on a desk, and you would like the light to tell you when a model car is close to the back wall. You could buy an ultrasonic module, connect it to an Arduino and find a short program that prints the distance. But when the display suddenly says zero, what does that mean? Is the car touching the sensor, has it left the bay, or did the receiver fail to hear an echo? The program runs, yet we still do not know what happened. That is the problem this lesson addresses.
+In the previous lesson we followed the current through a simple circuit. Now the same little board has to notice something around it. You are building a cardboard parking bay on a desk, and you would like the light to tell you when a model car is close to the back wall. You could buy an ultrasonic module, connect it to an Arduino and find a short program that prints the distance. But when the display suddenly says zero, what does that mean? Is the car touching the sensor, has it left the bay, or did the receiver fail to hear an echo? The program runs, yet we still do not know what happened. That is the problem this lesson addresses.
 
 ## From the physical world to a number
 
@@ -58,7 +60,7 @@ Think of a sensor as a translator with a very limited vocabulary. A thermometer 
 
 A good first example is a light-dependent resistor, often called an LDR or photoresistor. As the amount of light changes, its resistance changes. If you connect one leg to the positive supply and the other straight to an analog input, you have not created a useful voltage measurement. An Arduino input draws very little current in normal operation. With almost no current through the resistor, there is almost no voltage drop across it. We need a second resistor to form a voltage divider, with a connection back to ground. The analog input reads the junction between them, so the voltage depends on their relative resistances.
 
-Suppose our reference circuit uses a nominal five-volt supply, an LDR at the top and a ten-kilohm fixed resistor at the bottom. If the two resistances happen to be ten kilohms each, the junction is halfway between supply and ground: about two and a half volts. If the LDR drops to two kilohms under brighter light, more of the supply voltage appears across the fixed resistor, and the junction rises to about four point two volts. If the LDR rises to forty kilohms in a darker room, the junction falls to one volt. These are calculations for an ideal divider, not measured values from a particular photoresistor. The arrangement is important. Swap the positions of the resistors and the voltage changes in the opposite direction.
+Our reference circuit uses a nominal five-volt supply, an LDR at the top and a ten-kilohm fixed resistor at the bottom. If the two resistances happen to be ten kilohms each, the junction is halfway between supply and ground: about two and a half volts. If the LDR drops to two kilohms under brighter light, more of the supply voltage appears across the fixed resistor, and the junction rises to about four point two volts. If the LDR rises to forty kilohms in a darker room, the junction falls to one volt. These are calculations for an ideal divider, not measured values from a particular photoresistor. The arrangement is important. Swap the positions of the resistors and the voltage changes in the opposite direction.
 
 This is where the analog-to-digital converter, or ADC, comes into the picture. The Arduino UNO R3 has a ten-bit ADC. It can express a measurement as one of 1,024 possible integer codes, from zero to 1,023. Think of a scale with discrete marks rather than an endless number of positions. With a nominal five-volt reference the step size is roughly five millivolts. An input at about the middle of the reference range should produce a number near 512. But the number 512 is not a measurement of light in lux. It is a voltage code, and the voltage is related to the LDR through the divider. To claim a number in lux, we would need a suitable conversion model and evidence about the physical sensor, including its response to different light sources.
 
@@ -66,13 +68,30 @@ A different board might have a three-point-three-volt input limit and a differen
 
 ## When to use each kind of sensor
 
-Let us put three small sensors side by side. The first is a button. Its circuit gives us a digital input, a high or a low voltage interpreted as a logical state. We need to define what happens when the switch is open; an input with no defined connection can float. In a common pull-up arrangement, the open switch reads high and the pressed switch connects the input to ground, so it reads low. High does not always mean yes. The wiring determines which electrical level represents the meaning you want. We will use that exact example in the practical section below.
+Compare three small sensors side by side. The first is a button. Its circuit gives us a digital input, a high or a low voltage interpreted as a logical state. We need to define what happens when the switch is open; an input with no defined connection can float. In a common pull-up arrangement, the open switch reads high and the pressed switch connects the input to ground, so it reads low. High does not always mean yes. The wiring determines which electrical level represents the meaning you want. We will use that exact example in the practical section below.
 
-The second sensor is the photoresistor divider. Its output can vary across a range, so we read the ADC rather than ask only whether the pin is high or low. The third is an ultrasonic module with a trigger and an echo interface. It uses digital signals, but the interesting information is not simply whether its echo pin is high. It is how long the pulse lasts. Imagine a stopwatch running between two electrical transitions. That is a time measurement expressed in microseconds, even though the wire only has two logical states.
-
-Many newer sensors communicate through interfaces such as I2C or SPI. An environmental sensor might contain its own ADC, compensation logic and digital registers. The controller reads bytes using the protocol defined by the manufacturer. A library can make that operation look like a call to read temperature, but it is still a request and a response, and the response can fail. A bus with multiple sensors needs the correct signal levels, wiring, addressing or chip selection, and timing. Read the selected module's documentation before choosing the library. The abstraction makes code easier to read; it does not remove the electrical interface.
+The second sensor is the photoresistor divider. Its output can vary across a range, so we read the ADC rather than ask only whether the pin is high or low. The third is an ultrasonic module with a trigger and an echo interface. It uses digital signals, but the interesting information is not simply whether its echo pin is high. It is how long the pulse lasts. A stopwatch running between two electrical transitions is a good mental picture. That is a time measurement expressed in microseconds, even though the wire only has two logical states.
 
 This is a useful distinction when you walk into an electronics store. The word digital on a package does not tell you that the product delivers a fully interpreted business fact. You may get a single level, a pulse, a sequence of bytes, a frame of pixels or a number in specified units. You choose your input interface by finding out which of those the device actually provides. A simple button may be the best answer when the model car is supposed to touch an end stop. A light beam can notice an object interrupting a known path. Distance sensing is attractive when you need a non-contact estimate of position, but the mounting and the target become part of the design.
+
+## How a sensor sends a number
+
+A more interesting connection appears when the sensor does the conversion for us. Think about adding a small temperature sensor to the parking station. We might want to know whether the air temperature has changed, because that can affect our distance estimate. Instead of putting an analog voltage on a pin, the temperature sensor can deliver a number as a series of bits.
+
+Let's follow that conversation. A common interface is I2C, pronounced I squared C. It uses two signal wires: a clock, called SCL, and a data line, called SDA. The clock provides a rhythm so that the receiving circuit knows when a bit is being transferred. The data line carries the address, requests and replies. There is also a power connection and a shared ground in an ordinary sensor circuit. Two signal wires do not mean that the entire sensor needs only two wires.
+
+There is a useful reason why these lines have pull-up resistors. The connected circuits can pull a line low, then release it so that a resistor brings it back up to the bus voltage. Several devices can share that arrangement without each having to drive the line high. The resistors belong to the electrical design of the bus. A sensor breakout may already contain them; blindly adding another pair changes the effective resistance. The signal voltage must be acceptable to each connected device.
+
+How does the controller select one sensor if several share those wires? It sends a device address. A temperature sensor such as the Texas Instruments TMP102 can respond at one of several addresses depending on its address pin. Within that sensor there are also registers, small locations where values and settings are stored. A device address selects the sensor. A register number selects information inside it. They are like two parts of a postal address: the building and the room.
+
+The controller first selects the temperature register, then requests its two bytes. We must check that the request was acknowledged and that both bytes arrived. In the normal twelve-bit operating mode of this example, the useful bits describe a signed number. Each count represents one sixteenth of a degree Celsius. If the number is four hundred, the answer is twenty-five degrees. A negative count is possible too; the datasheet tells us how to interpret it. The programming library handles basic communication, but we still need to know the register format.
+
+This is why a temperature of zero and the absence of a reply are quite different. Two valid zero bytes may describe zero degrees Celsius. An incomplete reply describes no accepted temperature. Neither a successful address scan nor an acknowledgment proves that the physical reading is accurate or fresh. The sensor may be returning its last completed measurement. The software has to understand the configured conversion interval and when a new observation becomes available.
+
+When choosing an interface, compare that arrangement with SPI, where a clock and a chip-select signal are commonly used to address an individual device, with separate data directions in the usual four-signal arrangement. UART uses agreed serial timing without a shared clock wire, commonly with a transmit and a receive line. These interfaces solve different connection problems. None defines how a specific sensor represents a temperature or distance.
+
+That distinction matters when you are building a device which has a display, a sensor and a microcontroller. Start with the device documentation, then choose the appropriate interface and software library. Give the rest of your application a measurement record with a known unit and a separate missing-reading state. That way the logic does not need to know whether the temperature came from an analog pin or two bytes on a bus.
+
 
 ## Follow the echo
 
@@ -99,7 +118,7 @@ The distinction between a missing reading and a number outside a specified opera
 
 There is a second timing question. The function waits for a pulse and has a timeout. Waiting for much longer than the task needs can leave your other code unable to respond promptly. If you choose a very short timeout, you may reject echoes that could have answered a legitimate question. Choose a bound with the manufacturer’s timing requirements and your maximum distance in mind. For example, a purely calculated round trip for one hundred centimetres takes about 5.8 milliseconds under our assumptions. That is not a recommended timeout for a real module: the trigger, receiver behaviour and subsequent measurement interval also need to be considered. We will deal with scheduling and responsiveness later in the course. For now, keep the duration of a pulse separate from the time allowed to obtain one.
 
-For a developer used to integration architecture, this is surprisingly familiar. A source does not return the business meaning of a record simply because a request completed. An interface contract defines units, status, allowable values and what a missing response means. A distance module is a physical source system. A program that hands a raw integer to a dashboard without telling it whether the integer represents time, voltage or centimetres has the same kind of interface problem as an enterprise integration with an ambiguous field.
+For a developer used to integration architecture, this is surprisingly familiar. A source does not return the business meaning of a record simply because a request completed. An interface contract defines units, status, allowable values and what a missing response means. A distance module is a physical source system. A dashboard may receive a raw integer with no indication of whether it represents time, voltage or centimetres. That is the same interface problem as an ambiguous field in an enterprise integration.
 
 Here is an example of what an honest record can contain: the sensor identity, the measurement attempt, the unit of the raw value, its outcome, the estimate when available and the assumptions used for conversion. You don't need an enterprise message broker to do this on a desk. A serial log with these fields is enough to begin. Later, if you send readings from an ESP32 to a local application over Wi-Fi, the receiving program will know whether it has received a reading or simply a report that the attempt failed. This also helps when you replace the module. You can keep the product logic and change the interface adapter, provided the new source can support the same measurement contract.
 
@@ -255,7 +274,112 @@ if __name__ == "__main__":
 
 Expected output: `31 illustrative checks passed`. Explain why the rejected echo keeps its original time but carries no accepted distance; then reverse the divider and explain why the voltage changes direction. Consult the actual sensor and board datasheets before choosing connections, range or timing.
 
+### Paper exercise: decode a digital temperature measurement
+{: #decode-a-digital-temperature-measurement}
+
+![Conceptual I2C request to TMP102 address 0x48, temperature register 0x00, a complete two-byte reply decoded as 25 degrees Celsius, and the contrast between valid zero and missing reply.](/assets/img/from-electronics-to-product/lesson-02-register-read.svg)
+
+The [TMP102 datasheet](https://www.ti.com/lit/ds/symlink/tmp102.pdf) specifies the individual device address, register pointer, normal and extended temperature formats, byte order and allowed voltages. For the normal-mode example, assume the address-select pin is connected to ground (7-bit device address `0x48`), the register pointer selects `0x00`, and the configuration was independently checked to be in normal 12-bit mode. The first byte carries the more significant bits. The lower four bits of the second byte should be zero in this mode. Extended mode uses a different bit layout.
+
+With Arduino's Wire library, the usual register read sequence on supported boards is to begin transmission to the 7-bit address, queue the register number, call [`endTransmission(false)`](https://docs.arduino.cc/language-reference/en/functions/communication/wire/endTransmission/) and check its status. Then [request two bytes](https://docs.arduino.cc/language-reference/en/functions/communication/wire/requestFrom/) and check the returned length before reading them. The repeated-start sequence avoids releasing the bus between pointer selection and the read. Do not assume every peripheral accepts the same sequence; consult its datasheet. The code below tests only the decoding policy for prepared reports. It does not make a physical connection, verify device identity or configuration, observe ACK/NACK, measure temperature accuracy, or guarantee freshness.
+
+The bare TMP102 supply rating is 1.4–3.6 V. A specific breakout may have its own regulator, pull-ups or level shifting; confirm the actual schematic and signal levels before connecting a board. In particular, do not connect its supply to 5 V or assume a 5 V bus is appropriate for a given breakout. The diagram illustrates the transaction, not a board-specific pinout. For this exercise you need no electronics at all.
+
+Save as `temperature_decode.py` and run with Python 3.10 or newer. Notice that `decoded` identifies a decoded value only; a separate check would establish whether that value is recent enough and suitable for the intended decision.
+
+~~~python
+"""Prepared TMP102 normal-mode bytes; no bus traffic or hardware."""
+from dataclasses import dataclass
+
+@dataclass(frozen=True)
+class Result:
+    status: str
+    celsius: float | None
+
+
+def decode(address, register, normal_mode, pointer_status, payload):
+    if type(address) is not int or address != 0x48:
+        return Result("wrong target", None)
+    if type(register) is not int or register != 0x00:
+        return Result("wrong register", None)
+    if normal_mode is not True:
+        return Result("mode not established", None)
+    if type(pointer_status) is not int or pointer_status != 0:
+        return Result("pointer failed", None)
+    if not isinstance(payload, (tuple, list)) or len(payload) != 2:
+        return Result("wrong reply length", None)
+    if any(type(b) is not int or not 0 <= b <= 255 for b in payload):
+        return Result("invalid byte", None)
+    high, low = payload
+    if low & 0x0F:
+        return Result("unexpected mode or format", None)
+    count = ((high << 8) | low) >> 4
+    if count & 0x800:
+        count -= 4096
+    return Result("decoded", count / 16)
+
+
+def checks():
+    def read(payload, **other):
+        kwargs = dict(address=0x48, register=0, normal_mode=True,
+                      pointer_status=0, payload=payload)
+        kwargs.update(other)
+        return decode(**kwargs)
+
+    cases = [
+        ((0x19, 0x00), {}, Result("decoded", 25)),
+        ((0x00, 0x00), {}, Result("decoded", 0)),
+        ((0x00, 0x10), {}, Result("decoded", 0.0625)),
+        ((0xFF, 0xF0), {}, Result("decoded", -0.0625)),
+        ((0xE7, 0x00), {}, Result("decoded", -25)),
+        ((0xFC, 0x00), {}, Result("decoded", -4)),
+        ((0x7F, 0xF0), {}, Result("decoded", 127.9375)),
+        ((0x80, 0x00), {}, Result("decoded", -128)),
+        ((0x32, 0x00), {}, Result("decoded", 50)),
+        ((0x64, 0x00), {}, Result("decoded", 100)),
+        ((0x19, 1), {}, Result("unexpected mode or format", None)),
+        ((0x19, 8), {}, Result("unexpected mode or format", None)),
+        ([], {}, Result("wrong reply length", None)),
+        ([0x19], {}, Result("wrong reply length", None)),
+        ([0x19, 0, 0], {}, Result("wrong reply length", None)),
+        (None, {}, Result("wrong reply length", None)),
+        ([256, 0], {}, Result("invalid byte", None)),
+        ([-1, 0], {}, Result("invalid byte", None)),
+        ([True, 0], {}, Result("invalid byte", None)),
+        ([25.0, 0], {}, Result("invalid byte", None)),
+        ([0x19, 0], {"address": 0x49}, Result("wrong target", None)),
+        ([0x19, 0], {"address": 0x90}, Result("wrong target", None)),
+        ([0x19, 0], {"register": 1}, Result("wrong register", None)),
+        ([0x19, 0], {"register": False}, Result("wrong register", None)),
+        ([0x19, 0], {"normal_mode": False}, Result("mode not established", None)),
+        ([0x19, 0], {"normal_mode": None}, Result("mode not established", None)),
+        ([0x19, 0], {"pointer_status": 2}, Result("pointer failed", None)),
+        ([0x19, 0], {"pointer_status": False}, Result("pointer failed", None)),
+        ([0x19, 0], {"pointer_status": 4}, Result("pointer failed", None)),
+    ]
+    for payload, other, want in cases:
+        actual = read(payload, **other)
+        assert actual == want, (payload, other, actual, want)
+    # Exhaustively verify the algebra for all possible signed 12-bit codes.
+    # These are representable values, not the device's operating temperature range.
+    for count in range(-2048, 2048):
+        raw = (count & 0xFFF) << 4
+        assert read((raw >> 8, raw & 255)) == Result("decoded", count / 16)
+    print(f"{len(cases)} fixture checks and 4096 code round trips passed")
+
+
+if __name__ == "__main__":
+    checks()
+~~~
+
+Expected: `29 fixture checks and 4096 code round trips passed`. The latter are all representable signed 12-bit integer codes, not temperatures tested on the sensor or its full physical operating range. The example values 25°C, 50°C, 100°C and −25°C match the manufacturer's encoding; no real sensor readings were taken. Thirteen deliberately incorrect implementations failed the local checks.
+
+**Explain it aloud:** Why can a sensor return two zero bytes and still be working? Why might a successful read contain a previous temperature? Which part of the code needs to change if the device uses a different signed format?
+
+
 ## Update log
+
+- **2026-12-26:** Added a spoken explanation of I2C device and register addressing, bus pull-ups, signed digital measurements, and the difference between a valid zero and an absent reply. Added a local register decoding exercise and diagram; 29 prepared checks and 4,096 code round trips passed, with 13 faulty variants rejected. No bus, board or sensor test.
 
 - **2026-12-26:** Expanded the spoken lesson with analog, digital, pulse and bus interfaces, a voltage-divider and ADC model, the ultrasonic measurement diagram, and 31 offline checks. No physical measurements or board test claimed.
 

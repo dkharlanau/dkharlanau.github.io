@@ -286,6 +286,17 @@
           "educational_level": "Beginner"
         },
         {
+          "title": "Prompt and Context | AI Engineering",
+          "url": "/labs/ai-ready/engineering/prompt-context/#brief-and-evidence",
+          "source": "labs/ai-ready/engineering/prompt-context.md",
+          "stop_before": "After listening",
+          "teaches": "Define a bounded agent task, diagnose prompt versus context failures, and check the candidate against independent acceptance conditions.",
+          "educational_level": "Beginner",
+          "words": 2094,
+          "minutes_low": 15,
+          "minutes_high": 18
+        },
+        {
           "title": "What Should Drive the Next Change?",
           "url": "/labs/ai-ready/engineering/what-should-drive-the-next-change/",
           "source": "labs/ai-ready/engineering/what-should-drive-the-next-change.md",
@@ -352,6 +363,17 @@
           "educational_level": "Intermediate"
         },
         {
+          "title": "A Rollback Does Not Empty the Queue",
+          "url": "/labs/ai-ready/engineering/a-rollback-does-not-empty-the-queue/",
+          "source": "labs/ai-ready/engineering/a-rollback-does-not-empty-the-queue.md",
+          "stop_before": "After listening",
+          "words": 2111,
+          "minutes_low": 15,
+          "minutes_high": 18,
+          "teaches": "Separate version routing, withdrawal, draft approval, outbound claim and reconciliation when AI work outlives a release.",
+          "educational_level": "Intermediate"
+        },
+        {
           "title": "A Citation Is Not the Whole Answer",
           "url": "/labs/ai-ready/engineering/a-citation-is-not-the-whole-answer/",
           "source": "labs/ai-ready/engineering/a-citation-is-not-the-whole-answer.md",
@@ -393,6 +415,17 @@
           "minutes_low": 14,
           "minutes_high": 17,
           "teaches": "Decide which human edits actually represent model errors suitable for evaluation.",
+          "educational_level": "Intermediate"
+        },
+        {
+          "title": "When a Better Score Hides a Worse Decision",
+          "url": "/labs/ai-ready/engineering/when-a-better-score-hides-a-worse-decision/",
+          "source": "labs/ai-ready/engineering/when-a-better-score-hides-a-worse-decision.md",
+          "stop_before": "After listening",
+          "words": 2008,
+          "minutes_low": 14,
+          "minutes_high": 17,
+          "teaches": "Compare paired outcomes and decision-specific errors; distinguish a protected test suite from evidence of production risk.",
           "educational_level": "Intermediate"
         },
         {
@@ -656,11 +689,11 @@
           "url": "/labs/solution-architecture-bytes/production-execution/",
           "source": "labs/solution-architecture-bytes/production-execution/index.md",
           "stop_before": "After listening",
-          "words": 1776,
-          "minutes_low": 12,
-          "minutes_high": 15,
+          "words": 2529,
+          "minutes_low": 17,
+          "minutes_high": 22,
           "number": 20,
-          "teaches": "Reconcile shop-floor confirmations and ERP records across a production interruption.",
+          "teaches": "Reconcile shop-floor confirmations and ERP across interruptions, distinguish units from rework attempts and quality release.",
           "educational_level": "Intermediate"
         },
         {
@@ -1219,10 +1252,10 @@
           "url": "/labs/from-electronics-to-product/what-the-circuit-is-doing/",
           "source": "labs/from-electronics-to-product/what-the-circuit-is-doing.md",
           "stop_before": "After listening",
-          "words": 2168,
-          "minutes_low": 14,
-          "minutes_high": 19,
-          "teaches": "Explain voltage, current, resistance and the connected nodes of a simple LED circuit.",
+          "words": 3027,
+          "minutes_low": 21,
+          "minutes_high": 26,
+          "teaches": "Explain voltage, current, resistance, connected LED circuit nodes and how a capacitor can buffer a brief supply disturbance.",
           "educational_level": "Beginner"
         },
         {
@@ -1231,10 +1264,10 @@
           "url": "/labs/from-electronics-to-product/a-sensor-is-making-a-measurement/",
           "source": "labs/from-electronics-to-product/a-sensor-is-making-a-measurement.md",
           "stop_before": "After listening",
-          "words": 2606,
-          "minutes_low": 17,
-          "minutes_high": 22,
-          "teaches": "Distinguish what a sensor actually observes from the state a product infers.",
+          "words": 3120,
+          "minutes_low": 21,
+          "minutes_high": 26,
+          "teaches": "Distinguish analog, digital and timed measurements; decode a signed sensor register without confusing zero with a missing reply.",
           "educational_level": "Beginner"
         },
         {

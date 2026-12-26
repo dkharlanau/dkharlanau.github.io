@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="426" viewBox="0 0 480 426" role="img" aria-labelledby="title desc">
+<title id="title">Three distinct places to investigate an agent failure</title>
+<desc id="desc">A task brief identifies outcome and unchanged conditions. The context packet gives the current revision and relevant files. An agent prepares a change. The application evaluates file scope, link destinations, viewport behavior and tests independently. An unchecked or failed condition keeps the candidate unverified.</desc>
+<defs><marker id="arr" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0L7 3.5L0 7Z" fill="#476787"/></marker></defs>
+<rect width="480" height="426" rx="18" fill="#edf4fd"/>
+<g font-family="system-ui,sans-serif" fill="#142f4f">
+<rect x="16" y="16" width="216" height="92" rx="10" fill="#fff" stroke="#aac1db"/>
+<text x="30" y="42" font-size="18" font-weight="700">1. Brief</text>
+<text x="30" y="65" font-size="15">Make footer compact</text>
+<text x="30" y="86" font-size="15">Keep links and header</text>
+<rect x="248" y="16" width="216" height="92" rx="10" fill="#fff" stroke="#aac1db"/>
+<text x="262" y="42" font-size="18" font-weight="700">2. Context</text>
+<text x="262" y="65" font-size="15">Current revision</text>
+<text x="262" y="86" font-size="15">Actual files and links</text>
+<path d="M124 108V126H240M356 108V126H240V143" fill="none" stroke="#476787" stroke-width="2" marker-end="url(#arr)"/>
+<rect x="97" y="145" width="286" height="64" rx="10" fill="#dcecff" stroke="#a4bfdf"/>
+<text x="240" y="172" text-anchor="middle" font-size="18" font-weight="700">Agent + LLM</text>
+<text x="240" y="193" text-anchor="middle" font-size="15">Prepare a local candidate</text>
+<path d="M240 209V229" stroke="#476787" stroke-width="2" marker-end="url(#arr)"/>
+<rect x="16" y="231" width="448" height="107" rx="10" fill="#fff" stroke="#aac1db"/>
+<text x="31" y="257" font-size="18" font-weight="700">3. Independent acceptance checks</text>
+<text x="31" y="281" font-size="15">Baseline &amp; changed files</text>
+<text x="31" y="302" font-size="15">All links &amp; keyboard focus</text>
+<text x="31" y="323" font-size="15">Height, overflow, header &amp; build</text>
+<path d="M240 338V345H124V352M240 345H356V352" fill="none" stroke="#476787" stroke-width="2" marker-end="url(#arr)"/>
+<rect x="16" y="354" width="216" height="56" rx="10" fill="#dcecff" stroke="#a4bfdf"/>
+<text x="124" y="377" font-size="16" font-weight="700" text-anchor="middle">All checks pass</text>
+<text x="124" y="397" font-size="14" text-anchor="middle">Candidate for review</text>
+<rect x="248" y="354" width="216" height="56" rx="10" fill="#fff2da" stroke="#d3b16b"/>
+<text x="356" y="377" font-size="16" font-weight="700" text-anchor="middle">Fail or unchecked</text>
+<text x="356" y="397" font-size="14" text-anchor="middle">Not verified</text>
+</g></svg>
