@@ -301,10 +301,10 @@
           "url": "/labs/ai-ready/engineering/what-does-the-system-mean-by-ready/",
           "source": "labs/ai-ready/engineering/what-does-the-system-mean-by-ready.md",
           "stop_before": "After listening",
-          "words": 1832,
-          "minutes_low": 12,
-          "minutes_high": 16,
-          "teaches": "Distinguish reservation facts, release policy and permission instead of mixing them in one status.",
+          "words": 2349,
+          "minutes_low": 16,
+          "minutes_high": 20,
+          "teaches": "Distinguish shared business meaning, graph inference, input validation, release policy and action permission.",
           "educational_level": "Intermediate"
         },
         {
