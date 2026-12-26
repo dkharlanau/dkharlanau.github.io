@@ -967,3 +967,20 @@ def test_decision_excerpts_are_visible_at_their_cited_sections():
         section = re.split(r'<h[12]\b', main.split(f' id="{anchor}"', 1)[1], maxsplit=1)[0]
         paragraphs = re.findall(r'<p\b[^>]*>(.*?)</p>', section, re.DOTALL)
         assert any(normalize(row["excerpt"]) in normalize(_plain_text(p)) for p in paragraphs), row["url"]
+
+
+def test_home_ai_reading_links_match_citable_public_sections():
+    site = _require_site()
+    home = (site / "index.html").read_text(encoding="utf-8")
+    section = home.split('<section class="home-ai"', 1)[1].split("</section>", 1)[0]
+    prompt = section.split('id="home-ai-prompt">', 1)[1].split("</p>", 1)[0]
+    entries = json.loads((site / "ai/rag/decisions.json").read_text())["entries"]
+    sources = {entry["url"] for entry in entries if entry["url"] in prompt}
+    assert len(sources) == 2
+    for url in sources:
+        assert f'href="{url}"' in section
+    providers = re.findall(r'<a href="([^"]+)" target="_blank" rel="noopener noreferrer">', section)
+    assert set(providers) == {"https://chatgpt.com/", "https://claude.ai/new", "https://www.perplexity.ai/"}
+    for route in ("", "search", "machine"):
+        page = (site / route / "index.html").read_text(encoding="utf-8")
+        assert 'rel="describedby" type="application/json" href="https://dkharlanau.github.io/ai/rag/decisions.json"' in page

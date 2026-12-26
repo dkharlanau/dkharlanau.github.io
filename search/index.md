@@ -33,6 +33,13 @@ agent_connection: true
     </figure>
     <p class="search-passage__check"><strong>Check in your case</strong> <span id="passage-check"></span></p>
     <details class="agent-connection__prompt">
+      <summary>Cite this passage</summary>
+      <p id="passage-citation"></p>
+      <button type="button" class="btn btn--secondary" data-copy-target="passage-citation" data-copy-status="citation-status" data-copy-success="Citation copied with its section link.">Copy citation</button>
+      <a id="passage-ris" download="kharlanau.ris">Download RIS</a>
+      <p id="citation-status" role="status"></p>
+    </details>
+    <details class="agent-connection__prompt">
       <summary>Use this passage with an AI assistant</summary>
       <pre id="passage-prompt"></pre>
       <button type="button" class="btn btn--secondary" data-copy-target="passage-prompt" data-copy-status="passage-status">Copy prompt and source</button>
@@ -282,6 +289,14 @@ agent_connection: true
       const link = document.getElementById('passage-source');
       link.textContent = match.title;
       link.href = href;
+      const title = match.title.replace(/\s+/g, ' ').trim();
+      const original = new URL(href, 'https://dkharlanau.github.io').href;
+      document.getElementById('passage-citation').textContent =
+        'Dzmitryi Kharlanau. “' + title + '.” ' + original;
+      const record = ['TY  - ELEC', 'AU  - Kharlanau, Dzmitryi', 'TI  - ' + title,
+        'UR  - ' + original, 'ER  - ', ''].join('\r\n');
+      document.getElementById('passage-ris').href =
+        'data:application/x-research-info-systems;charset=utf-8,' + encodeURIComponent(record);
       document.getElementById('passage-check').textContent = match.check;
       document.getElementById('passage-prompt').textContent = prompt;
       // Keep the source in the citation and list other matches below it.

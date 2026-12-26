@@ -179,3 +179,6 @@ body.site .search-canvas__help details + h2 { margin-top: var(--space-5); }
   .search-canvas__form { grid-template-columns: minmax(0, 1fr); }
   .search-canvas__browse, .search-passage { margin-top: var(--space-5); }
 }
+
+#passage-citation { overflow-wrap: anywhere; margin-bottom: var(--space-3); }
+#passage-ris { display: inline-flex; align-items: center; min-height: 44px; padding-inline: .75rem; }

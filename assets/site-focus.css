@@ -737,3 +737,42 @@ body[data-page="/learn/"] .page-content { width: min(calc(100% - 2 * var(--space
 }
 .product-course-programmes__description { color: var(--color-text-muted); }
 .course-module > h2[id^="module-"] { scroll-margin-top: calc(var(--header-height) + 1rem); }
+
+.home-ai {
+  padding-block: var(--space-5);
+  margin-top: var(--space-6);
+  border-block: 1px solid var(--color-border);
+}
+.home-ai h2 { font: 600 1.65rem/1.2 var(--font-serif); }
+.home-ai p { margin: var(--space-2) 0; line-height: 1.55; }
+.home-ai summary { cursor: pointer; padding-block: .65rem; font-weight: 550; }
+.home-ai details p { max-width: 70ch; overflow-wrap: anywhere; padding-left: 1rem; border-left: 2px solid var(--color-border); }
+.home-ai .home-ai__hint, .home-ai [role="status"] { font-size: var(--text-md); color: var(--color-text-muted); }
+.home-ai [role="status"]:empty, .home-ai button[hidden] { display: none; }
+.home-ai__actions { display: flex; align-items: center; flex-wrap: wrap; gap: .55rem; }
+.home-ai__actions button.btn {
+  background: var(--color-accent);
+  color: #fff;
+  min-height: 44px;
+  border-radius: .45rem;
+}
+.home-ai__actions button.btn:hover { background: var(--color-accent-hover); }
+.home-ai__actions a {
+  font-size: var(--text-md);
+  display: inline-flex;
+  align-items: center;
+  gap: .45rem;
+  min-height: 44px;
+  padding-inline: .9rem;
+  border: 1px solid var(--color-border);
+  border-radius: .45rem;
+  color: var(--color-text);
+  font-weight: 550;
+  text-decoration: none;
+}
+.home-ai__actions a:hover { border-color: currentColor; color: var(--color-accent-hover); }
+.home-ai :focus-visible { outline: 2px solid var(--color-accent); outline-offset: 3px; }
+@media (max-width: 39rem) {
+  .home-ai__actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .home-ai__actions > * { justify-content: center; padding-inline: .3rem; font-size: .94rem; }
+}
