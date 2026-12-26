@@ -1061,6 +1061,16 @@
           "minutes_low": 18,
           "minutes_high": 23,
           "number": 6
+        },
+        {
+          "title": "Shape Is Part of the Interface",
+          "url": "/labs/from-electronics-to-product/shape-is-part-of-the-interface/",
+          "source": "labs/from-electronics-to-product/shape-is-part-of-the-interface.md",
+          "stop_before": "After listening",
+          "words": 2564,
+          "minutes_low": 17,
+          "minutes_high": 22,
+          "number": 7
         }
       ]
     }

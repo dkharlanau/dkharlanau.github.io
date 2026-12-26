@@ -8,7 +8,7 @@ verified: true
 robots: index,follow
 sitemap: true
 last_reviewed: 2026-12-19
-last_modified_at: 2026-12-19
+last_modified_at: 2026-12-26
 evidence_review_mode: selective_or_heuristic
 review_method: "Editorial and source review; drawing geometry and image layout checked offline. No physical mock-up or participant result claimed."
 search_intent: "how to test a product enclosure for sight lines and control access with a paper mock-up"
@@ -46,30 +46,76 @@ semantic_links:
 
 **From Electronics to Product · Module 03 · Lesson 07**
 
-**Principle: design the shape around what people need to see, reach and remove.** A box can protect the electronics and still make the product harder to use. Before choosing a material or opening a drawing tool, try the shape with a piece of paper and the actions you expect someone to take.
+**Principle: design the shape around what people need to see, reach and remove.** An enclosure is part of the interface. It determines which information people can see, how they approach the controls, and whether they can maintain the device later. When we put electronics inside a box, we are making decisions that go beyond the appearance of the object. A beautiful shape can hide a useful function as easily as a poor program can.
+
+Think about the tabletop parking guide from the previous lessons. It has a distance sensor, a board, a cable and a status cue. We already know what its messages mean. A nearby box asks us to pause, a current clear observation lets us move the cardboard box, and missing evidence asks us to check the bay. Now we want to turn those components into something that looks like a finished desk object. We might put the board at the back, hide the wires with a wall and place the display behind a small window. Everything fits on the drawing. Yet when we place the object on the desk and stand in front of it, we can only see the upper line of the message. The lower line, which tells us what to do, is hidden behind the edge of the window.
 
 ## The problem: a good signal behind a bad edge
 
-In Lesson 06, the parking guide used a clear message: pause, move the box or check the bay. The first comparison keeps the same cue and changes only the shape around it. Put the guide on a low desk and imagine checking it while standing a step away. On a sketch, a small front window looks tidy. With the guide below your eyes, the top edge of that window may hide the lower line of the message. The electronics works. The enclosure hides the answer.
+This is the difference between the space a product occupies and the space people use around it. We can draw the enclosure exactly from the front and measure it with a ruler. But the user does not always look at that front view. They may approach the guide from above, from the side, or from a chair. A control that seems conveniently placed when we hold the object in our hands may become difficult to reach when it is sitting at the far end of the desk. That is why I would begin with the place and the task before working on the enclosure.
 
-That is a different problem from choosing a brighter light. Stand where the person actually looks from. Draw a line from their eye to the part of the message they need. If the edge of the case cuts across that line, more brightness will not move the edge. You can bring the cue closer to the front or tilt it up toward the person. If you move it to the top, check a second position too. The top of a low box can be easy to see while standing and hard to see from a chair across the desk.
+For a first prototype, put a written message on a piece of cardboard. Place it at the intended position on the desk. Look at it from the places where you would normally use it, before adding any electronics. The context here is an unpowered paper mock-up of a small tabletop learning guide, not a certified enclosure or a safety device. Our aim is to understand visibility, access and maintenance in a harmless model. We are not using paper to prove that electrical or thermal protection is adequate.
 
-## Give the box three jobs
+Introduce a simple idea called a sight line. Imagine a straight line between your eye and a point on the message. If the line crosses an opaque wall, you cannot see that point. If the line passes above the wall, the point may be visible. The height of the window's edge, the depth of the card behind it and the height of your eye determine the result. In a flat side drawing, we can understand the basic geometry without a complicated three-dimensional model.
 
-For this tabletop guide, I'd test three actions in the same context: read the cue at a glance, touch a marked control if the design needs one, and take the board out later without pulling the cable sideways. The control is just a paper dot for now. It helps test whether a hand would cover the cue. It is not a request to wire up a switch.
+Say the bottom line of text is twenty millimetres above the desk, and the label sits sixty millimetres behind the front edge of the box. Imagine two illustrative viewpoints, both one hundred millimetres in front of that edge. The first eye position is one hundred and eighty millimetres above the desk; the second is seventy millimetres above it. At the front edge, the line from the higher eye to the lower text passes eighty millimetres above the desk. The line from the lower eye passes at about thirty-nine millimetres. A lip forty-five millimetres high leaves the first line clear, but blocks the second. Reducing the lip to twenty-five millimetres clears both in this simple drawing. These are not recommended dimensions or measured human eye positions. They are numbers for understanding a relationship.
 
-The cable adds a constraint you won't see in a neat front view. The plug needs room to enter and leave in the right direction. If the back of the case sits close to a wall, a rear exit can make a compact object need a bigger footprint. A side exit might solve that and leave the sensor face alone, but now the plug may stick into the space where a hand rests. Draw the plug with its cable on the sketch, not just the hole. Use the size and exit direction of your own cable rather than treating the diagram as a drilling plan.
+To improve visibility we could remove part of the front wall, bring the label toward the front or change the angle of the label. None of those choices requires us to make the text brighter. We might choose a slightly larger opening instead of removing the lip completely, if we need that lip for support. But the opening has thickness, edges and different viewing angles. A real design should be tested with the complete text and the other walls in place. A clear line to one point does not prove that the whole message will be readable.
 
-Finally, imagine that the board needs replacing. Which part comes off first? Can the plug come out, and then the board, along a clear path? A removable flap or tray is only helpful if it has room to move where the guide is used. Mark the order on the paper: unplug, open, slide. If the cardboard props have to bend to make it work, find where the path crosses an edge. Changing that edge now takes a minute. Changing it after choosing fasteners or making a case costs more work.
-
-The [FAA's human-factors guide to displays](https://hf.tc.faa.gov/publications/2007-human-factors-criteria-for-displays/) discusses looking at a display from the intended eye position. We borrow that idea for a small desk object, not an aviation standard for the project. The useful habit is to test where people actually look from, including the places where your first sketch is weakest.
+Aircraft displays and workstation screens are different from our cardboard guide, but considering intended eye position is not limited to any one technology. The FAA's Human Factors Criteria for Displays discusses design criteria for displays. We can borrow the idea of checking actual viewing positions without treating aviation requirements as certification for a desk object. And OSHA's workstation guidance reminds us that even a clear screen becomes harder to read when light reflects from it.
 
 <figure>
   <img src="/assets/img/from-electronics-to-product/lesson-07-sight-line.svg" width="480" height="346" loading="lazy" decoding="async" alt="Two side sketches from the same eye position. In A, the top front lip intersects the sight line to the card. In B, the lip is removed from that line and the card is visible.">
   <figcaption>The eye and the card can stay in the same place. In the lower sketch, only the front edge changes. The dashed segment is the part of the view blocked in the first sketch. Not to scale.</figcaption>
 </figure>
 
-Once the box passes those checks, try it under the light you actually use. On the same front panel, a bare label can be readable while a shiny cover over the same words catches a bright reflection. That's a surface question, not another shape question. The same idea applies to what you touch. A small patch on a pull tab may be enough to tell your finger where to go; a rough finish everywhere may add nothing. Test what each patch is meant to help someone do.
+## Give the box three jobs
+
+The first job is to provide information. It includes the light, words, sensor opening, perhaps a symbol or a scale. If the information is on the outside, it should be visible from the normal position of the person using it. If the sensor is inside, it still needs a clear route to observe the thing it measures. A decorative grille is not automatically invisible to an ultrasonic sensor, a camera or a light sensor. Its effect depends on how the module works. Avoid covering a sensor simply because the front view looks better with a continuous surface; check the component's documentation and compare the actual reading with and without the intended cover later.
+
+The second job is interaction. Imagine a button beside the display. A person wants to acknowledge a reminder or choose a mode. Draw the button as a paper circle on the front, then use a finger to see whether reaching it covers the words. We can even use a paper outline of a hand to compare alternative positions without electronics. The button is not just a point. The finger arrives along a path, touches an area and then moves away. The surrounding space may need to accept that movement as well. A decorative recess can make a control harder to reach; a raised tab might make it easier to locate but also easier to press accidentally. We should decide which problem matters in the intended use.
+
+One person may operate the guide with the right hand and another with the left. If the control is on a side wall, the direction of approach will be different. A control on the front might be easy to see, but the user may cover the display exactly when it is giving feedback. For a design with only one occasional button, I would keep its purpose and location obvious and leave clear space between it and the information area. The paper comparison does not tell us how much force the final switch needs or which shape is comfortable for everyone. It tells us which candidates are worth developing.
+
+The third job is service. We need to assemble the object, connect it when the eventual electrical design has been checked, and take it apart for repair. A cable comes into the case through a physical plug. The plug needs a path to enter and leave, and the cable may need more room to curve without being pulled against an edge. A board needs room for the components on top, pins below, and whatever holds it in place. A removable cover needs room to lift. None of those requirements is visible in the footprint of the closed case.
+
+Picture the enclosure as a little room. People need a window to see into it, space at the door to use the handle, and a path for the furniture to leave when it needs repair. A room exactly the size of a chair could still fail as a place to keep that chair, because the door is too narrow to remove it. In the electronics enclosure the cable and board create the same problem. We can draw their paths with paper templates before we decide how to build the final case. Lesson 09 will turn those paths into measurements and a small fit test. Here we are choosing where those paths belong.
+
+## Give each layer a purpose
+
+Imagine an exploded drawing of the tabletop guide. At the bottom there is a base that supports the assembly. Above it, a board rests on its planned supports. A removable cover gives access to the board. At the front, the display or label has its own opening and support. The cable exits through a chosen side of the case, and there is room to remove the plug without forcing it against a wall. A paper model can represent those parts with different colors and thicknesses even though none of them is electrically active.
+
+This view makes it easier to choose materials. The base may need to be stiff because it supports the object. The front surface may need to be smooth because it carries a label. A curved wall might only need to maintain an outline, while separate internal supports bear the load. If I try to make every part from one thick, difficult-to-bend material, I may make assembly harder for no useful reason. If I make every part from a thin decorative material, walls may flex and look uneven. We should choose the structure and finish for their jobs, not because a single material looks attractive in a photograph.
+
+Cardboard is interesting for learning this distinction. Corrugated cardboard gets much of its stiffness from the corrugated layer between the outer sheets. It is relatively light and useful for testing volume. It does not naturally make every smooth curve, and exposed cut edges show its internal structure. Dense thin card can make a smooth facing panel or a curved cover over appropriate support. A separate surface sample lets us see what a finish looks like before applying it to the entire object. Think of a model building: the ribs establish the shape, the skin makes the surface. They can have separate responsibilities. Even if the surface looks smooth, we still need to check how it behaves at the seams and corners and whether it can be installed and removed.
+
+There is an equally important constraint once the electronics become real. Cardboard and ordinary paper are combustible. A low operating voltage by itself does not establish that a device cannot overheat, short circuit or start a fire. A cover that looks protective can retain heat, obstruct ventilation or let an internal part touch a conductive connector. For this exercise, use only paper copies of the electronics, with no power. Before selecting materials for powered hardware, establish the component manufacturer's electrical, mechanical and thermal requirements, actual load and cooling needs, insulation, cable protection and a suitable enclosure. A paper model is not a safe operating enclosure merely because the board fits. If high heat, moving mechanisms or exposed conductors are involved, competent verification and appropriate physical protection are necessary. The mock-up cannot resolve those requirements.
+
+
+<figure>
+<img src="/assets/img/from-electronics-to-product/lesson-07-exploded-paper-model.svg" width="960" height="560" loading="lazy" decoding="async" alt="Exploded paper enclosure with separate rigid base, board template and supports, removable cover, front label and control, and unplugged cable template. Access paths are identified for the eye, hand, board and cable.">
+<figcaption>Separate the structural parts from the surface and the access paths. The illustration is an unpowered paper concept, not a wiring or machining plan.</figcaption>
+</figure>
+
+## Treat the finish as an engineering choice
+
+Suppose we have found a shape that works from both intended viewing positions. We still need to choose how the surface looks and feels. Make two copies of the same label, one from plain matte paper and one covered with shiny transparent tape. In ordinary light they could both be readable. Under a lamp, the shiny sample might reflect a bright light exactly where the words are. The shape has not changed. The surface has changed the information reaching our eyes.
+
+A matte surface tends to scatter reflected light more diffusely, whereas a glossy surface can produce a more concentrated reflection. This does not mean every matte surface is easy to read or every glossy surface is a bad choice. A transparent cover may protect a label from wear, and a textured surface may be difficult to clean. The environment and task matter. Instead of redesigning the whole box to solve glare, first change one sample at the same location, under the same light, from the same position. This helps isolate the cause.
+
+We can use the same approach for touch. A removable cover may have a small tab that makes it easy to open. Perhaps the tab is smooth and difficult to grasp. A slight texture on that area could make it easier to find. Putting the same texture on the entire housing might make it look busy and add no useful improvement elsewhere. We can try a flat paper patch and a softly ridged paper patch on the same unpowered test tab. That tells us which idea we want to explore. It does not measure strength, friction, wear or cleaning performance of a final material.
+
+In product design people sometimes use the word affordance for the actions a thing makes possible. A raised edge may afford lifting. A handle may afford grasping. A visible mark can help someone discover that a flat square is a control. The mark is a cue to the action, not the physical ability itself. This connects to the cue design from the previous lesson. A label explains what an action means; the shape should make it discoverable and physically possible. When these agree, the product is easier to understand.
+
+## What to keep in a first prototype
+
+I would test one small paper case before investing time in a beautiful full housing. Start with two alternatives of the front edge, keep the same label and compare the standing and seated positions. Mark a possible control and try reaching it from both sides. Put a paper rectangle representing the board on the proposed base, use another piece for the cover, and see if the plug and board copies can leave in the intended sequence. Then compare surface samples without moving the enclosure. Take a photo or make a sketch of each change and note which requirement it improved. There is no need to solve every question with a single mock-up.
+
+The order matters. If the label is blocked by the wall, selecting a new finish will not restore the missing line of sight. If the cable cannot be disconnected, a softer material on the handle will not make the service path clear. If the grip is fine but the surface catches a reflection, we can work on the label rather than changing the whole case. Separating these questions makes each design decision smaller and less expensive. It also prevents two changed variables from making us misunderstand why one version works better.
+
+We can even calculate a few geometric questions offline. A simple side-view calculation can tell us whether a straight sight line crosses the top of a rectangular lip. A drawing can show whether the projected hand area overlaps the label. A paper service path can compare available space against required clearance. These are checks of assumptions, not actual readings from a person or proof of physical fit. If the drawing passes, the next step is to check the actual paper model under intended conditions. If the drawing fails, we can often improve the plan before cutting anything.
+
+The three words I would remember are eye, hand and cable. The eye needs a clear view of the message. The hand needs enough space to perform an action without hiding the information. The cable and the components need a path for installation and removal. Then check the surface and the material separately. When a prototype fails, ask which of these responsibilities failed before changing the design. That is how an enclosure becomes part of a useful product instead of just a box around electronics.
 
 ## After listening: compare two paper cases
 
@@ -82,6 +128,106 @@ You need paper or spare cardboard, tape, a pencil and the cue card from Lesson 0
 5. **Choose one change.** Keep the form that leaves the cue readable and the service path clear. If one design reads better but takes more desk space, record the space it needs. Fix a blocked action before adjusting color or adding a moving part.
 
 **Worked example:** the standing viewer can see “NO READING” in case A but the lip blocks “CHECK THE BAY.” They can't get the intended next action without leaning forward. In case B that second line is readable, but the back wall still blocks the paper plug. The useful change is the new front edge **and** a clear cable exit. Fixing one does not prove that the entire design is ready.
+
+
+### Check the drawn paths before cutting
+
+Save the Python example as `shape_checks.py` and run `python3 shape_checks.py`. It uses only standard-library arithmetic; it requires no hardware, CAD package or network. All numbers describe a illustrative side-view and front-view paper model, not an Arduino board, a SPINE part, or actual measurements of a person's hand or eye. The drawn front lip is five millimetres thick; we check both edges, and both text points, from both planned viewpoints. The two-millimetre reserve is an example geometry assumption, not a manufacturing or ergonomic standard. The hand rectangles are projected masks in one front view, not physical volumes. The three service clearances are independent straight-line paper paths for the plug, cover and tray; they are deliberately not a fit proof or a cutting template.
+
+~~~python
+from fractions import Fraction as F
+
+
+def height_at(x, eye, target):
+    # Side-view coordinates in millimetres; x increases into the case.
+    ex, ez = eye
+    tx, tz = target
+    assert ex < x < tx
+    return F(ez) + F(x - ex, tx - ex) * (tz - ez)
+
+
+def sight_margin(eye, target, lip):
+    x0, x1, height = lip
+    assert x0 <= x1
+    # A straight line has its minimum height at one of the lip edges.
+    return min(height_at(x0, eye, target), height_at(x1, eye, target)) - height
+
+
+def readable_geometry(eyes, targets, lip, margin=2):
+    # This is line clearance only, not actual readability.
+    return all(sight_margin(e, t, lip) >= margin for e in eyes for t in targets)
+
+
+def hand_clear(label, hand, margin=2):
+    # Both rectangles are projections in the same view, not physical volumes.
+    lx0, ly0, lx1, ly1 = label
+    hx0, hy0, hx1, hy1 = hand
+    assert lx0 < lx1 and ly0 < ly1 and hx0 < hx1 and hy0 < hy1
+    # At least one axis must have the intended gap.
+    return max(lx0 - hx1, hx0 - lx1, ly0 - hy1, hy0 - ly1) >= margin
+
+
+def service_clear(available, required, margin=2):
+    # One independent straight path per step, with a chosen reserve.
+    assert len(available) == len(required) == 3
+    return all(a - r >= margin for a, r in zip(available, required))
+
+
+EYES = ((-100, 180), (-100, 70))
+TARGETS = ((60, 20), (60, 35))
+TALL = (0, 5, 45)
+LOW = (0, 5, 25)
+LABEL = (10, 8, 60, 24)  # front projection, illustrative
+RIGHT = (62, 8, 80, 24)
+LEFT = (-10, 8, 8, 24)
+OVERLAP = (50, 14, 70, 30)
+NEEDED = (18, 30, 35)  # paper plug, cover lift, tray path
+AVAILABLE = (21, 33, 38)
+
+
+def candidate(lip, masks, room):
+    return (readable_geometry(EYES, TARGETS, lip),
+            all(hand_clear(LABEL, mask) for mask in masks),
+            service_clear(room, NEEDED))
+
+
+if __name__ == "__main__":
+    assert height_at(0, EYES[0], TARGETS[0]) == 80
+    assert height_at(0, EYES[1], TARGETS[0]) == F(155, 4)
+    assert sight_margin(EYES[0], TARGETS[0], TALL) == 30
+    assert sight_margin(EYES[1], TARGETS[0], TALL) == F(-125, 16)
+    assert readable_geometry((EYES[0],), TARGETS, TALL)
+    assert not readable_geometry(EYES, TARGETS, TALL)
+    assert readable_geometry(EYES, TARGETS, LOW)
+    # A thicker lip can block the same line at its far edge.
+    assert readable_geometry((EYES[1],), (TARGETS[0],), (0, 0, 35))
+    assert not readable_geometry((EYES[1],), (TARGETS[0],), (0, 10, 35))
+    assert not readable_geometry(EYES, TARGETS, (0, 5, 37))
+    assert hand_clear(LABEL, RIGHT)
+    assert hand_clear(LABEL, LEFT)
+    assert not hand_clear(LABEL, OVERLAP)
+    assert not hand_clear(LABEL, (60, 8, 80, 24))  # no reserve
+    assert not hand_clear(LABEL, (61, 8, 80, 24))  # one mm reserve
+    assert hand_clear(LABEL, (10, 26, 60, 40))
+    assert hand_clear(LABEL, (10, -6, 60, 6))
+    assert service_clear(AVAILABLE, NEEDED)
+    assert not service_clear((18, 33, 38), NEEDED)
+    assert not service_clear((21, 30, 38), NEEDED)
+    assert not service_clear((21, 33, 35), NEEDED)
+    assert service_clear((20, 32, 37), NEEDED)
+    assert not service_clear((20, 31, 37), NEEDED)
+    assert candidate(TALL, (RIGHT, LEFT), AVAILABLE) == (False, True, True)
+    assert candidate(LOW, (RIGHT, OVERLAP), AVAILABLE) == (True, False, True)
+    assert candidate(LOW, (RIGHT, LEFT), (21, 33, 28)) == (True, True, False)
+    assert candidate(LOW, (RIGHT, LEFT), AVAILABLE) == (True, True, True)
+    # Same nominal opening, but lower target point is not visible.
+    assert not readable_geometry((EYES[1],), ((60, 35), (60, 20)), TALL)
+    assert readable_geometry((EYES[1],), ((60, 35),), TALL)
+    print("29 illustrative geometry checks passed; no physical fabrication or fit tested.")
+~~~
+
+Predict which candidate fails when the lip is tall, when one hand overlaps the label, and when the service path is short. Expect 29 illustrative checks, including exact clearance boundaries and separate paths. Eleven deliberately faulty variants were rejected locally. If the numbers pass, move to the paper exercises above and below with actual unpowered templates. If they fail, change one thing and recompute. A clear projected line cannot establish legibility, sensor performance, temperature, structural integrity or safety.
+
 
 **Speak it through:** A colleague says a smaller window will look cleaner. What two viewing positions would you test? If the window passes, what would you check before gluing the case?
 
@@ -110,6 +256,7 @@ For the glare principle, see [OSHA's guide to workstation lighting and glare](ht
 ## Update log
 
 <ul class="ai-lesson-log" role="list" aria-labelledby="update-log">
+  <li><time datetime="2026-12-26">2026-12-26</time><span>Expanded the spoken lesson with sight-line reasoning, interaction and service paths, material responsibilities, and finish comparison. Added an exploded paper illustration and 29 offline checks; 11 faulty variants rejected. No physical model, hardware fit or participant results claimed.</span></li>
   <li><time datetime="2026-12-19">2026-12-19</time><span>Added a surface comparison for reading in two lighting conditions and finding a grip by touch.</span></li>
   <li><time datetime="2026-12-19">2026-12-19</time><span>Added side views and a paper enclosure test for sight lines, reach and cable clearance.</span></li>
 </ul>
