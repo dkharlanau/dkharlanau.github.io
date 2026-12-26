@@ -84,6 +84,7 @@ From the repository root, export one profile with `python3 agent-skills/exporter
 - [full-professional](https://raw.githubusercontent.com/dkharlanau/dkharlanau.github.io/main/agent-skills/profiles/full-professional.yml) · 48 skills
 - [integration-architecture](https://raw.githubusercontent.com/dkharlanau/dkharlanau.github.io/main/agent-skills/profiles/integration-architecture.yml) · 2 skills
 - [lead-architect](https://raw.githubusercontent.com/dkharlanau/dkharlanau.github.io/main/agent-skills/profiles/lead-architect.yml) · 23 skills
+- [learning-publication](https://raw.githubusercontent.com/dkharlanau/dkharlanau.github.io/main/agent-skills/profiles/learning-publication.yml) · 2 skills
 - [sap-ams](https://raw.githubusercontent.com/dkharlanau/dkharlanau.github.io/main/agent-skills/profiles/sap-ams.yml) · 17 skills
 - [sap-mdg](https://raw.githubusercontent.com/dkharlanau/dkharlanau.github.io/main/agent-skills/profiles/sap-mdg.yml) · 15 skills
 - [solution-architecture](https://raw.githubusercontent.com/dkharlanau/dkharlanau.github.io/main/agent-skills/profiles/solution-architecture.yml) · 5 skills
@@ -165,6 +166,11 @@ From the repository root, export one profile with `python3 agent-skills/exporter
 - [Operating Model Design](https://raw.githubusercontent.com/dkharlanau/dkharlanau.github.io/main/agent-skills/skills/operating-model-design/SKILL.md) · Operating Model Record
 - [Solution Option Evaluation](https://raw.githubusercontent.com/dkharlanau/dkharlanau.github.io/main/agent-skills/skills/solution-option-evaluation/SKILL.md) · Solution Option Evaluation Record
 - [Technical Debt Decision](https://raw.githubusercontent.com/dkharlanau/dkharlanau.github.io/main/agent-skills/skills/technical-debt-decision/SKILL.md) · Technical Debt Decision Record
+
+### Learning publication
+
+- [Learning Resource Publication](https://raw.githubusercontent.com/dkharlanau/dkharlanau.github.io/main/agent-skills/skills/learning-resource-publication/SKILL.md) · Validated learning metadata, Publication receipt, Written-versus-audio contract
+- [Technical Podcast Editorial](https://raw.githubusercontent.com/dkharlanau/dkharlanau.github.io/main/agent-skills/skills/technical-podcast-editorial/SKILL.md) · Recording-ready manuscript, Ear-edit review, Teach-back
 
 ### Problem solving
 

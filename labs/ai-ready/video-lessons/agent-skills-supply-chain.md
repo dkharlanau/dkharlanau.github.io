@@ -12,7 +12,7 @@ last_reviewed: 2026-12-12
 evidence_review_mode: selective_or_heuristic
 review_method: "Agent page-level editorial review: Review dependency closure, isolation, mock-data test and egress controls; reported investigations remain speaker-attributed. Original recordings were not independently rechecked; no live SAP or vendor experiment claimed."
 search_intent: "assess AI agent skills as software supply chain dependencies"
-last_modified_at: 2026-12-17
+last_modified_at: 2026-12-24
 hide_global_cta: true
 tags: [ai, skills, supply-chain, security, prompt-injection, sandbox, video-learning]
 career_impact: mapped
@@ -239,6 +239,7 @@ Run `python3 review_scope.py`. The first plan is only eligible for a restricted 
 ## Update log
 
 <ul class="ai-lesson-log" role="list" aria-labelledby="update-log">
+  <li><time datetime="2026-12-24">2026-12-24</time><span>Reworked the read-aloud narrative for the solo episode; retained the practical lesson and stable URL. <a href="https://github.com/dkharlanau/dkharlanau.github.io/pull/740">Publication record</a>.</span></li>
   <li><time datetime="2026-12-19">2026-12-19</time><span>Rewrote the comparison example and added a local decision exercise that does not execute a package.</span></li>
   <li><time datetime="2026-12-18">2026-12-18</time><span>Expanded the spoken lesson with a spreadsheet comparison, a dependency review and a small test with explicit access limits.</span></li>
   <li><time datetime="2026-12-18">2026-12-18</time><span>Explained how to repeat a restricted skill review after a dependency changes. Added an English speaking exercise with a new decision to explain and a self-check.</span></li>

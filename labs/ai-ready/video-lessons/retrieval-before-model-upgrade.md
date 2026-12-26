@@ -12,7 +12,7 @@ last_reviewed: 2026-12-19
 evidence_review_mode: selective_or_heuristic
 review_method: "Editorial and source review plus a deterministic offline trace exercise. No SAP, retrieval engine or model benchmark was run."
 search_intent: "diagnose retrieval failures before upgrading enterprise language models"
-last_modified_at: 2026-12-21
+last_modified_at: 2026-12-24
 hide_global_cta: true
 tags: [ai, video-learning, architecture, sap, evaluation]
 career_impact: mapped
@@ -258,6 +258,7 @@ An optional [industry talk on retrieval changes](https://www.youtube.com/watch?v
 ## Update log
 
 <ul class="ai-lesson-log" role="list" aria-labelledby="update-log">
+  <li><time datetime="2026-12-24">2026-12-24</time><span>Reworked the read-aloud narrative for the solo episode; retained the practical lesson and stable URL. <a href="https://github.com/dkharlanau/dkharlanau.github.io/pull/740">Publication record</a>.</span></li>
   <li><time datetime="2026-12-21">2026-12-21</time><span>Added a retrieval exercise on removing duplicate evidence before filling the model input.</span></li>
   <li><time datetime="2026-12-19">2026-12-19</time><span>Added separate checks for search results, the exact input sent to the model, and how the model uses that evidence. Included a nine-case Python exercise.</span></li>
   <li><time datetime="2026-12-18">2026-12-18</time><span>Expanded the spoken lesson with a contract renewal, three evidence checkpoints and a controlled comparison that separates retrieval from interpretation.</span></li>

@@ -12,7 +12,7 @@ last_reviewed: 2026-12-22
 evidence_review_mode: selective_or_heuristic
 review_method: "Agent page-level editorial review: Review task-oriented interfaces, sandbox isolation and deterministic composition; SAP interfaces are hypothetical. Original recordings and external product references were not independently rechecked; no live SAP or vendor experiment claimed. The added preview section received a spoken-flow editorial review, was checked against Kubernetes documentation, and tested locally with in-memory writer and sender stand-ins."
 search_intent: "design task oriented MCP tools and code mode for enterprise agents"
-last_modified_at: 2026-12-22
+last_modified_at: 2026-12-24
 hide_global_cta: true
 tags: [ai, video-learning, architecture, sap, evaluation]
 career_impact: mapped
@@ -337,6 +337,7 @@ Try adding `sent.append(("P20", "Thursday"))` just after the first preview. The 
 ## Update log
 
 <ul class="ai-lesson-log" role="list" aria-labelledby="update-log">
+  <li><time datetime="2026-12-24">2026-12-24</time><span>Reworked the read-aloud narrative for the solo episode; retained the practical lesson and stable URL. <a href="https://github.com/dkharlanau/dkharlanau.github.io/pull/740">Publication record</a>.</span></li>
   <li><time datetime="2026-12-22">2026-12-22</time><span>Added a Python preview exercise that catches an unintended write or notification.</span></li>
   <li><time datetime="2026-12-19">2026-12-19</time><span>Followed one address check from the language model through MCP to the business service. Added an offline Python exercise on change references, unavailable evidence and access checks.</span></li>
   <li><time datetime="2026-12-18">2026-12-18</time><span>Expanded the spoken lesson with an address verification tool, four test cases and a comparison with isolated code.</span></li>

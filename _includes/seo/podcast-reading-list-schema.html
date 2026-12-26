@@ -1,0 +1,28 @@
+{% comment %}Machine-readable collection of written manuscripts, not a Google podcast rich-result claim. The visible list and metadata share the same curated data.{% endcomment %}
+{% assign podcast_count = site.data.podcast_resource_index.resources | size %}
+{% assign podcast_position = 0 %}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ItemList",
+  "@id": {{ canonical_url | append: '#written-scripts' | jsonify }},
+  "name": "Podcast Reading List: written scripts",
+  "description": "Published learning articles prepared for reading aloud; durations are estimates, no audio recordings are included.",
+  "numberOfItems": {{ podcast_count }},
+  "mainEntityOfPage": {"@id": {{ canonical_url | append: '#webpage' | jsonify }}},
+  "itemListElement": [
+    {% for group in site.data.podcast_reading_list.groups %}
+      {% for item in group.items %}
+        {% assign podcast_position = podcast_position | plus: 1 %}
+        {% assign podcast_path = item.url | split: '#' | first %}
+        {
+          "@type": "ListItem",
+          "position": {{ podcast_position }},
+          "url": {{ item.url | absolute_url | jsonify }},
+          "item": {"@id": {{ podcast_path | absolute_url | append: '#read-aloud-manuscript' | jsonify }}, "name": {{ item.title | jsonify }}}
+        }{% unless podcast_position == podcast_count %},{% endunless %}
+      {% endfor %}
+    {% endfor %}
+  ]
+}
+</script>

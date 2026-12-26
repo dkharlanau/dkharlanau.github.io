@@ -12,7 +12,7 @@ last_reviewed: 2026-12-12
 evidence_review_mode: selective_or_heuristic
 review_method: "Agent page-level editorial review: Review exact-SHA evidence, stale tests and deterministic migration checks; vendor tools not benchmarked. Original recordings were not independently rechecked; no live SAP or vendor experiment claimed."
 search_intent: "verify AI generated pull request claims with exact commit evidence"
-last_modified_at: 2026-12-21
+last_modified_at: 2026-12-24
 hide_global_cta: true
 tags: [ai, pull-requests, github, testing, evidence, provenance, video-learning]
 career_impact: mapped
@@ -263,6 +263,7 @@ The [previous lesson on agent improvement](/labs/ai-ready/video-lessons/self-imp
 ## Update log
 
 <ul class="ai-lesson-log" role="list" aria-labelledby="update-log">
+  <li><time datetime="2026-12-24">2026-12-24</time><span>Reworked the read-aloud narrative for the solo episode; retained the practical lesson and stable URL. <a href="https://github.com/dkharlanau/dkharlanau.github.io/pull/740">Publication record</a>.</span></li>
   <li><time datetime="2026-12-19">2026-12-19</time><span>Rewrote the spoken review walkthrough and added a Python exercise that separates stale, partial and contradictory proof from a supported claim.</span></li>
   <li><time datetime="2026-12-18">2026-12-18</time><span>Expanded the spoken lesson with a spaces-only customer number and a review method that ties each claim to the tested revision.</span></li>
   <li><time datetime="2026-12-18">2026-12-18</time><span>Turned exact-version test evidence into a practical review record. Added an English speaking exercise with a new decision to explain and a self-check.</span></li>

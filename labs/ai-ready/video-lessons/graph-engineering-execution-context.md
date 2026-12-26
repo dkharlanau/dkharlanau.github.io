@@ -12,7 +12,7 @@ last_reviewed: 2026-12-19
 evidence_review_mode: selective_or_heuristic
 review_method: "Editorial and source review, eight offline proof/approval checks and rerun of both existing labs. No live SAP, carrier or model test."
 search_intent: "execution context and procedural graphs for SAP diagnostic agents"
-last_modified_at: 2026-12-21
+last_modified_at: 2026-12-24
 hide_global_cta: true
 tags: [ai, video-learning, architecture, sap, evaluation]
 career_impact: mapped
@@ -277,6 +277,7 @@ The [AI Engineer talk on graph engineering](https://ai.engineer/talks/g_NgCLTibi
 ## Update log
 
 <ul class="ai-lesson-log" role="list" aria-labelledby="update-log">
+  <li><time datetime="2026-12-24">2026-12-24</time><span>Reworked the read-aloud narrative for the solo episode; retained the practical lesson and stable URL. <a href="https://github.com/dkharlanau/dkharlanau.github.io/pull/740">Publication record</a>.</span></li>
   <li><time datetime="2026-12-21">2026-12-21</time><span>Added a replacement-label exercise for repeated records, cycles, forks and a search limit.</span></li>
   <li><time datetime="2026-12-19">2026-12-19</time><span>Added a three-part diagram and an eight-case exercise separating carrier handover, receipt evidence and case closure.</span></li>
   <li><time datetime="2026-12-18">2026-12-18</time><span>Expanded the spoken lesson with parcel reissue, an independent dispatch list and a concrete distinction between three graphs and one execution trace.</span></li>

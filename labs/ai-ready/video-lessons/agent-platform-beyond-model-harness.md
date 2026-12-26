@@ -12,7 +12,7 @@ last_reviewed: 2026-12-12
 evidence_review_mode: selective_or_heuristic
 review_method: "Agent page-level editorial review: Review harness versus runtime/control-plane responsibilities and four recovery cases; vendor experience remains attributed. Original talk and transcript were not independently rechecked in this pass; no live SAP or vendor experiment claimed."
 search_intent: "reliable enterprise agent platform sandbox state and recovery"
-last_modified_at: 2026-12-22
+last_modified_at: 2026-12-24
 hide_global_cta: true
 tags: [ai, video-learning, architecture, sap, evaluation]
 career_impact: mapped
@@ -352,6 +352,7 @@ Related: [Build and Operate](/labs/ai-ready/build-operate/) · [Safe Handoffs](/
 ## Update log
 
 <ul class="ai-lesson-log" role="list" aria-labelledby="update-log">
+  <li><time datetime="2026-12-24">2026-12-24</time><span>Reworked the read-aloud narrative for the solo episode; retained the practical lesson and stable URL. <a href="https://github.com/dkharlanau/dkharlanau.github.io/pull/740">Publication record</a>.</span></li>
   <li><time datetime="2026-12-22">2026-12-22</time><span>Added a status replay for late, duplicate and conflicting report updates.</span></li>
   <li><time datetime="2026-12-21">2026-12-21</time><span>Added a workflow-version exercise for resuming a saved report job after an upgrade or rollback.</span></li>
   <li><time datetime="2026-12-19">2026-12-19</time><span>Rewrote the report walkthrough to show who accepts, runs, saves and reports the job. Added a separate database inspection at both stop points.</span></li>

@@ -12,7 +12,9 @@
           "words": 1479,
           "minutes_low": 10,
           "minutes_high": 13,
-          "number": 1
+          "number": 1,
+          "teaches": "Choose a deterministic workflow or a bounded agent for an ambiguous warehouse request.",
+          "educational_level": "Beginner"
         },
         {
           "title": "Before You Ask an AI Agent to Try Again",
@@ -22,7 +24,9 @@
           "words": 1415,
           "minutes_low": 9,
           "minutes_high": 12,
-          "number": 2
+          "number": 2,
+          "teaches": "Recover a lost tool reply without repeating an action blindly.",
+          "educational_level": "Beginner"
         },
         {
           "title": "Your AI Agent Used a Token. Who Actually Did the Work?",
@@ -32,7 +36,9 @@
           "words": 1414,
           "minutes_low": 9,
           "minutes_high": 12,
-          "number": 3
+          "number": 3,
+          "teaches": "Separate requester identity, execution identity and the authority to act.",
+          "educational_level": "Beginner"
         },
         {
           "title": "A Skill File Is Not a Security Review",
@@ -42,7 +48,9 @@
           "words": 1389,
           "minutes_low": 9,
           "minutes_high": 12,
-          "number": 4
+          "number": 4,
+          "teaches": "Inspect the executable dependencies and permissions behind an agent skill.",
+          "educational_level": "Beginner"
         },
         {
           "title": "Give Your On-Call an AI Teammate, Not a Production Password",
@@ -52,7 +60,9 @@
           "words": 1400,
           "minutes_low": 9,
           "minutes_high": 12,
-          "number": 5
+          "number": 5,
+          "teaches": "Define evidence and stop conditions for each level of SAP support autonomy.",
+          "educational_level": "Intermediate"
         },
         {
           "title": "Your Self-Hosted LLM Must Learn to Say No",
@@ -62,7 +72,9 @@
           "words": 1345,
           "minutes_low": 9,
           "minutes_high": 12,
-          "number": 6
+          "number": 6,
+          "teaches": "Choose a request admission policy under limited model capacity.",
+          "educational_level": "Intermediate"
         },
         {
           "title": "Not Every Agent Decision Needs a Language Model",
@@ -72,7 +84,9 @@
           "words": 1475,
           "minutes_low": 10,
           "minutes_high": 13,
-          "number": 7
+          "number": 7,
+          "teaches": "Choose rules, a classifier or an LLM according to the decision and evidence needed.",
+          "educational_level": "Intermediate"
         },
         {
           "title": "Documentation for Humans and Agents: Small, Clear, Verifiable",
@@ -82,7 +96,9 @@
           "words": 1509,
           "minutes_low": 10,
           "minutes_high": 13,
-          "number": 8
+          "number": 8,
+          "teaches": "Write documentation that humans can use and retrieval systems can verify.",
+          "educational_level": "Intermediate"
         },
         {
           "title": "Fix Retrieval Before Buying a Smarter Model",
@@ -92,7 +108,9 @@
           "words": 1497,
           "minutes_low": 10,
           "minutes_high": 13,
-          "number": 9
+          "number": 9,
+          "teaches": "Diagnose retrieval and evidence quality before replacing a language model.",
+          "educational_level": "Intermediate"
         },
         {
           "title": "Three Graphs Behind a Dependable Agent",
@@ -102,7 +120,9 @@
           "words": 1393,
           "minutes_low": 9,
           "minutes_high": 12,
-          "number": 10
+          "number": 10,
+          "teaches": "Distinguish execution, context and procedure graphs when designing an agent.",
+          "educational_level": "Intermediate"
         },
         {
           "title": "One Changed Cell, One Defensible Decision",
@@ -112,7 +132,9 @@
           "words": 1423,
           "minutes_low": 9,
           "minutes_high": 12,
-          "number": 11
+          "number": 11,
+          "teaches": "Trace each proposed data change back to a specific observation and approval.",
+          "educational_level": "Intermediate"
         },
         {
           "title": "Let Rules Prove Facts, AI Review Context, and Humans Own Risk",
@@ -122,7 +144,9 @@
           "words": 1384,
           "minutes_low": 9,
           "minutes_high": 12,
-          "number": 12
+          "number": 12,
+          "teaches": "Separate deterministic verification, AI review and human release authority.",
+          "educational_level": "Intermediate"
         },
         {
           "title": "AI Can Translate Code. Can It Preserve the Whole Business Process?",
@@ -132,7 +156,9 @@
           "words": 1415,
           "minutes_low": 9,
           "minutes_high": 12,
-          "number": 13
+          "number": 13,
+          "teaches": "Plan legacy modernization around behavior, dependency evidence and parity tests.",
+          "educational_level": "Intermediate"
         },
         {
           "title": "A Cheap Model Can Still Run an Expensive Agent",
@@ -142,7 +168,9 @@
           "words": 1397,
           "minutes_low": 9,
           "minutes_high": 12,
-          "number": 14
+          "number": 14,
+          "teaches": "Compare the cost and latency of complete agent tasks, not just token prices.",
+          "educational_level": "Intermediate"
         },
         {
           "title": "Your Old Prompts May Be Slowing Down New Models",
@@ -152,7 +180,9 @@
           "words": 1394,
           "minutes_low": 9,
           "minutes_high": 12,
-          "number": 15
+          "number": 15,
+          "teaches": "Improve a prompt against separate development and evaluation cases.",
+          "educational_level": "Intermediate"
         },
         {
           "title": "How Do You Evaluate an AI Answer with No Single Right Answer?",
@@ -162,7 +192,9 @@
           "words": 1402,
           "minutes_low": 9,
           "minutes_high": 12,
-          "number": 16
+          "number": 16,
+          "teaches": "Calibrate reviewers and evaluate answers when there is no single ground truth.",
+          "educational_level": "Intermediate"
         },
         {
           "title": "Can an Agent Improve Itself Without Breaking Production?",
@@ -172,7 +204,9 @@
           "words": 1364,
           "minutes_low": 9,
           "minutes_high": 12,
-          "number": 17
+          "number": 17,
+          "teaches": "Approve an agent improvement only after the exact candidate passes independent checks.",
+          "educational_level": "Intermediate"
         },
         {
           "title": "Your PR Says Tests Passed. Show the Evidence.",
@@ -182,7 +216,9 @@
           "words": 1413,
           "minutes_low": 9,
           "minutes_high": 12,
-          "number": 18
+          "number": 18,
+          "teaches": "Tie an AI-generated code change to its exact reviewed evidence and test result.",
+          "educational_level": "Intermediate"
         },
         {
           "title": "The Agent Was Fine. The Platform Failed.",
@@ -192,7 +228,9 @@
           "words": 1377,
           "minutes_low": 9,
           "minutes_high": 12,
-          "number": 19
+          "number": 19,
+          "teaches": "Trace the application, model, worker and save hook through a recoverable task.",
+          "educational_level": "Intermediate"
         },
         {
           "title": "Stop Exposing Every API Method as an Agent Tool",
@@ -202,7 +240,9 @@
           "words": 1362,
           "minutes_low": 9,
           "minutes_high": 12,
-          "number": 20
+          "number": 20,
+          "teaches": "Choose bounded MCP operations and evaluate code-mode composition.",
+          "educational_level": "Intermediate"
         },
         {
           "title": "The Code Is Correct. Is It the Right Change?",
@@ -212,7 +252,9 @@
           "words": 1386,
           "minutes_low": 9,
           "minutes_high": 12,
-          "number": 21
+          "number": 21,
+          "teaches": "Turn product intent into constraints and tests a coding agent can follow.",
+          "educational_level": "Intermediate"
         },
         {
           "title": "One Consultant Gets Faster. Why Does the Team Still Work the Same?",
@@ -222,7 +264,9 @@
           "words": 1356,
           "minutes_low": 9,
           "minutes_high": 12,
-          "number": 22
+          "number": 22,
+          "teaches": "Evaluate AI adoption through shared delivery outcomes rather than individual speed.",
+          "educational_level": "Intermediate"
         }
       ]
     },
@@ -237,7 +281,9 @@
           "stop_before": "After listening",
           "words": 2088,
           "minutes_low": 14,
-          "minutes_high": 18
+          "minutes_high": 18,
+          "teaches": "Trace context, inference, a tool request, runtime checks and a verified result.",
+          "educational_level": "Beginner"
         },
         {
           "title": "What Should Drive the Next Change?",
@@ -246,7 +292,9 @@
           "stop_before": "After listening",
           "words": 1817,
           "minutes_low": 12,
-          "minutes_high": 16
+          "minutes_high": 16,
+          "teaches": "Choose a development method according to the uncertainty driving the next change.",
+          "educational_level": "Intermediate"
         },
         {
           "title": "What Does the System Mean by Ready?",
@@ -255,7 +303,9 @@
           "stop_before": "After listening",
           "words": 1832,
           "minutes_low": 12,
-          "minutes_high": 16
+          "minutes_high": 16,
+          "teaches": "Distinguish reservation facts, release policy and permission instead of mixing them in one status.",
+          "educational_level": "Intermediate"
         },
         {
           "title": "Follow One Request Before You Change the Model",
@@ -264,7 +314,9 @@
           "stop_before": "After listening",
           "words": 2484,
           "minutes_low": 17,
-          "minutes_high": 21
+          "minutes_high": 21,
+          "teaches": "Design useful traces and operational metrics without collecting unnecessary private data.",
+          "educational_level": "Intermediate"
         },
         {
           "title": "Choosing an AI model for a business workflow",
@@ -273,7 +325,9 @@
           "stop_before": "After listening",
           "words": 1969,
           "minutes_low": 13,
-          "minutes_high": 17
+          "minutes_high": 17,
+          "teaches": "Compare model candidates on representative tasks with cost, time and quality evidence.",
+          "educational_level": "Intermediate"
         },
         {
           "title": "One Deadline for the Whole Request",
@@ -282,7 +336,9 @@
           "stop_before": "After listening",
           "words": 2051,
           "minutes_low": 14,
-          "minutes_high": 18
+          "minutes_high": 18,
+          "teaches": "Allocate one end-to-end deadline across model calls, retries and fallback.",
+          "educational_level": "Intermediate"
         },
         {
           "title": "A Citation Is Not the Whole Answer",
@@ -291,7 +347,9 @@
           "stop_before": "After listening",
           "words": 2081,
           "minutes_low": 14,
-          "minutes_high": 18
+          "minutes_high": 18,
+          "teaches": "Evaluate whether a cited source supports each material claim in the answer.",
+          "educational_level": "Intermediate"
         },
         {
           "title": "Keep the Meaning When a Tool Changes",
@@ -300,7 +358,9 @@
           "stop_before": "After listening",
           "words": 2062,
           "minutes_low": 14,
-          "minutes_high": 18
+          "minutes_high": 18,
+          "teaches": "Keep tool contracts compatible across client versions and explicit about units.",
+          "educational_level": "Intermediate"
         },
         {
           "title": "A Valid AI Response Can Still Be Wrong",
@@ -309,7 +369,9 @@
           "stop_before": "After listening",
           "words": 2109,
           "minutes_low": 14,
-          "minutes_high": 18
+          "minutes_high": 18,
+          "teaches": "Separate structural output validation from the correctness of the requested business object.",
+          "educational_level": "Intermediate"
         },
         {
           "title": "A Human Edit Is Not Always a Correction",
@@ -318,7 +380,9 @@
           "stop_before": "After listening",
           "words": 2025,
           "minutes_low": 14,
-          "minutes_high": 17
+          "minutes_high": 17,
+          "teaches": "Decide which human edits actually represent model errors suitable for evaluation.",
+          "educational_level": "Intermediate"
         },
         {
           "title": "When the Record Is Not Enough",
@@ -327,7 +391,9 @@
           "stop_before": "After listening",
           "words": 2292,
           "minutes_low": 15,
-          "minutes_high": 20
+          "minutes_high": 20,
+          "teaches": "Write an evidence contract that detects missing, stale or mismatched business records.",
+          "educational_level": "Intermediate"
         },
         {
           "title": "Split by Case, Not by Row",
@@ -336,7 +402,9 @@
           "stop_before": "After listening",
           "words": 2138,
           "minutes_low": 14,
-          "minutes_high": 18
+          "minutes_high": 18,
+          "teaches": "Prevent related evaluation cases from leaking into separate development and test sets.",
+          "educational_level": "Intermediate"
         }
       ]
     },
@@ -352,7 +420,9 @@
           "words": 1848,
           "minutes_low": 12,
           "minutes_high": 16,
-          "number": 1
+          "number": 1,
+          "teaches": "Switch an order integration while preserving one authorised writer and rollback evidence.",
+          "educational_level": "Intermediate"
         },
         {
           "title": "Reconciling payouts across payment processors and a bank",
@@ -362,7 +432,9 @@
           "words": 1870,
           "minutes_low": 12,
           "minutes_high": 16,
-          "number": 2
+          "number": 2,
+          "teaches": "Reconcile processor settlements with bank deposits and handle late or duplicate records.",
+          "educational_level": "Intermediate"
         },
         {
           "title": "Reviewing supplier risk evidence with an AI agent",
@@ -372,7 +444,9 @@
           "words": 1985,
           "minutes_low": 13,
           "minutes_high": 17,
-          "number": 3
+          "number": 3,
+          "teaches": "Link each supplier risk recommendation to its control, service and source evidence.",
+          "educational_level": "Intermediate"
         },
         {
           "title": "Reviewing IT change drafts with ServiceNow and LangGraph",
@@ -382,7 +456,9 @@
           "words": 1636,
           "minutes_low": 11,
           "minutes_high": 14,
-          "number": 4
+          "number": 4,
+          "teaches": "Design change review that detects stale procedures, wrong environments and edits after approval.",
+          "educational_level": "Intermediate"
         },
         {
           "title": "Orchestrating field installations with Salesforce and Camunda",
@@ -392,7 +468,9 @@
           "words": 1628,
           "minutes_low": 11,
           "minutes_high": 14,
-          "number": 5
+          "number": 5,
+          "teaches": "Coordinate permits, equipment and appointments while handling a withdrawn permit.",
+          "educational_level": "Intermediate"
         },
         {
           "title": "Finding stalled orders with process mining and SQL",
@@ -402,7 +480,9 @@
           "words": 1780,
           "minutes_low": 12,
           "minutes_high": 15,
-          "number": 6
+          "number": 6,
+          "teaches": "Reconstruct a cross-system order process and measure the value of a single automation.",
+          "educational_level": "Intermediate"
         },
         {
           "title": "Keeping marketplace search current with Kafka and OpenSearch",
@@ -412,7 +492,9 @@
           "words": 1577,
           "minutes_low": 11,
           "minutes_high": 14,
-          "number": 7
+          "number": 7,
+          "teaches": "Separate catalogue search visibility from the authoritative checkout decision.",
+          "educational_level": "Intermediate"
         },
         {
           "title": "Subscription access with Stripe Entitlements and AWS Lambda",
@@ -422,7 +504,9 @@
           "words": 1636,
           "minutes_low": 11,
           "minutes_high": 14,
-          "number": 8
+          "number": 8,
+          "teaches": "Recover subscription access consistently across delayed events and cancelled entitlements.",
+          "educational_level": "Intermediate"
         },
         {
           "title": "Local meeting notes with whisper.cpp and Ollama",
@@ -432,7 +516,9 @@
           "words": 1564,
           "minutes_low": 10,
           "minutes_high": 14,
-          "number": 9
+          "number": 9,
+          "teaches": "Compare local speech recognition and structured action extraction with human review.",
+          "educational_level": "Intermediate"
         },
         {
           "title": "Routing multilingual support tickets with SetFit and Jira",
@@ -442,7 +528,9 @@
           "words": 1669,
           "minutes_low": 11,
           "minutes_high": 14,
-          "number": 10
+          "number": 10,
+          "teaches": "Evaluate multilingual support routing against simple rules and actual handoff outcomes.",
+          "educational_level": "Intermediate"
         },
         {
           "title": "Rebooking a disrupted trip with Temporal and Python",
@@ -452,7 +540,9 @@
           "words": 1584,
           "minutes_low": 11,
           "minutes_high": 14,
-          "number": 11
+          "number": 11,
+          "teaches": "Recover a disrupted trip when a booking reply is missing or a reversal is needed.",
+          "educational_level": "Intermediate"
         },
         {
           "title": "Visual inspection on an industrial PC with Anomalib and OpenVINO",
@@ -462,7 +552,9 @@
           "words": 1757,
           "minutes_low": 12,
           "minutes_high": 15,
-          "number": 12
+          "number": 12,
+          "teaches": "Evaluate a visual anomaly detector without treating lighting changes as defects.",
+          "educational_level": "Intermediate"
         },
         {
           "title": "Using Joule for leave requests in SAP SuccessFactors",
@@ -472,7 +564,9 @@
           "words": 1646,
           "minutes_low": 11,
           "minutes_high": 14,
-          "number": 13
+          "number": 13,
+          "teaches": "Distinguish time-off policy information, balances and an approved leave request.",
+          "educational_level": "Intermediate"
         },
         {
           "title": "A Joule skill for a retail launch across SAP and a store portal",
@@ -482,7 +576,9 @@
           "words": 1758,
           "minutes_low": 12,
           "minutes_high": 15,
-          "number": 14
+          "number": 14,
+          "teaches": "Verify stock, listing and fresh evidence before recommending a retail launch action.",
+          "educational_level": "Intermediate"
         },
         {
           "title": "Check a sales price file on a PC before it reaches SAP",
@@ -492,7 +588,9 @@
           "words": 1662,
           "minutes_low": 11,
           "minutes_high": 14,
-          "number": 15
+          "number": 15,
+          "teaches": "Detect overlapping validity periods in a price file before handing it to SAP.",
+          "educational_level": "Intermediate"
         },
         {
           "title": "An attended Windows robot for a carrier portal without an API",
@@ -502,7 +600,9 @@
           "words": 1662,
           "minutes_low": 11,
           "minutes_high": 14,
-          "number": 16
+          "number": 16,
+          "teaches": "Prepare a carrier booking through a desktop workflow and reconcile missing confirmations.",
+          "educational_level": "Intermediate"
         },
         {
           "title": "From scanned inspection cards to an SAP equipment history",
@@ -512,7 +612,9 @@
           "words": 1768,
           "minutes_low": 12,
           "minutes_high": 15,
-          "number": 17
+          "number": 17,
+          "teaches": "Digitise equipment history while keeping page evidence separate from approved asset facts.",
+          "educational_level": "Intermediate"
         },
         {
           "title": "A desktop review queue for files outside Microsoft 365",
@@ -522,7 +624,9 @@
           "words": 1845,
           "minutes_low": 12,
           "minutes_high": 16,
-          "number": 18
+          "number": 18,
+          "teaches": "Design a local document review that protects access and distinguishes detection from approval.",
+          "educational_level": "Intermediate"
         },
         {
           "title": "Offline mobile operations around SAP S/4HANA",
@@ -532,7 +636,9 @@
           "words": 2271,
           "minutes_low": 15,
           "minutes_high": 19,
-          "number": 19
+          "number": 19,
+          "teaches": "Choose offline application responsibilities, synchronisation evidence and recovery rules.",
+          "educational_level": "Intermediate"
         },
         {
           "title": "Shop floor execution with SAP Digital Manufacturing",
@@ -542,7 +648,9 @@
           "words": 1776,
           "minutes_low": 12,
           "minutes_high": 15,
-          "number": 20
+          "number": 20,
+          "teaches": "Reconcile shop-floor confirmations and ERP records across a production interruption.",
+          "educational_level": "Intermediate"
         },
         {
           "title": "B2B order portal connected to SAP S/4HANA",
@@ -552,7 +660,9 @@
           "words": 1865,
           "minutes_low": 12,
           "minutes_high": 16,
-          "number": 21
+          "number": 21,
+          "teaches": "Design distributor checkout around contract pricing, approvals and one business order.",
+          "educational_level": "Intermediate"
         },
         {
           "title": "Supplier collaboration across a procurement network",
@@ -562,7 +672,9 @@
           "words": 2285,
           "minutes_low": 15,
           "minutes_high": 20,
-          "number": 22
+          "number": 22,
+          "teaches": "Coordinate supplier confirmation revisions and shipment notices without losing history.",
+          "educational_level": "Intermediate"
         },
         {
           "title": "Electronic invoicing from SAP S/4HANA through Peppol",
@@ -572,7 +684,9 @@
           "words": 2035,
           "minutes_low": 14,
           "minutes_high": 17,
-          "number": 23
+          "number": 23,
+          "teaches": "Trace electronic invoice transport, rejection and correction through authoritative evidence.",
+          "educational_level": "Intermediate"
         },
         {
           "title": "Supplier invoice intake and matching in SAP S/4HANA",
@@ -582,7 +696,9 @@
           "words": 2137,
           "minutes_low": 14,
           "minutes_high": 18,
-          "number": 24
+          "number": 24,
+          "teaches": "Distinguish reading an invoice, identifying its obligation, matching it and approving action.",
+          "educational_level": "Intermediate"
         },
         {
           "title": "From field service dispatch to billing in SAP S/4HANA",
@@ -592,7 +708,9 @@
           "words": 2371,
           "minutes_low": 16,
           "minutes_high": 20,
-          "number": 25
+          "number": 25,
+          "teaches": "Connect field service work to billing and recover a corrected visit without duplication.",
+          "educational_level": "Intermediate"
         },
         {
           "title": "Customer returns and in-house repair in SAP S/4HANA",
@@ -602,7 +720,9 @@
           "words": 2225,
           "minutes_low": 15,
           "minutes_high": 19,
-          "number": 26
+          "number": 26,
+          "teaches": "Follow serialised products through inspection, returns, credit and repair decisions.",
+          "educational_level": "Intermediate"
         },
         {
           "title": "Business partner onboarding with SAP MDG and S/4HANA",
@@ -612,7 +732,9 @@
           "words": 2196,
           "minutes_low": 15,
           "minutes_high": 19,
-          "number": 27
+          "number": 27,
+          "teaches": "Determine whether a business partner should be created, extended or reviewed as a duplicate.",
+          "educational_level": "Intermediate"
         },
         {
           "title": "SAP S/4HANA cutover and access to legacy orders",
@@ -622,7 +744,9 @@
           "words": 2168,
           "minutes_low": 14,
           "minutes_high": 19,
-          "number": 28
+          "number": 28,
+          "teaches": "Plan trial migration, reconciliation, historical retention and controlled fallback.",
+          "educational_level": "Intermediate"
         },
         {
           "title": "Transport network integration with SAP S/4HANA",
@@ -632,7 +756,9 @@
           "words": 2358,
           "minutes_low": 16,
           "minutes_high": 20,
-          "number": 29
+          "number": 29,
+          "teaches": "Design transport booking changes, milestone recovery and freight charge review.",
+          "educational_level": "Intermediate"
         },
         {
           "title": "SAP integration support with a read-only AI assistant",
@@ -642,7 +768,9 @@
           "words": 2185,
           "minutes_low": 15,
           "minutes_high": 19,
-          "number": 30
+          "number": 30,
+          "teaches": "Connect monitored integration failures to approved recovery procedures and accountable support.",
+          "educational_level": "Intermediate"
         },
         {
           "title": "From a promotion forecast in SAP IBP to a plant plan",
@@ -652,7 +780,9 @@
           "words": 2305,
           "minutes_low": 15,
           "minutes_high": 20,
-          "number": 31
+          "number": 31,
+          "teaches": "Trace a demand promotion through supply constraints and released SAP requirements.",
+          "educational_level": "Intermediate"
         },
         {
           "title": "Can a Power BI stock report keep up with SAP transfers?",
@@ -662,7 +792,9 @@
           "words": 2179,
           "minutes_low": 15,
           "minutes_high": 19,
-          "number": 32
+          "number": 32,
+          "teaches": "Design inventory analytics that exposes mismatched refresh times and incomplete loads.",
+          "educational_level": "Intermediate"
         },
         {
           "title": "Keeping a customer case intact across chat, email and SAP",
@@ -672,7 +804,9 @@
           "words": 2452,
           "minutes_low": 16,
           "minutes_high": 21,
-          "number": 33
+          "number": 33,
+          "teaches": "Preserve case ownership and relevant evidence during contact-centre handoffs.",
+          "educational_level": "Intermediate"
         },
         {
           "title": "An AI assistant for dealer questions about SAP orders",
@@ -682,7 +816,9 @@
           "words": 2316,
           "minutes_low": 15,
           "minutes_high": 20,
-          "number": 34
+          "number": 34,
+          "teaches": "Separate policy context from current order facts and access checks in a dealer assistant.",
+          "educational_level": "Intermediate"
         },
         {
           "title": "When a job changes, who removes the old SAP access?",
@@ -692,7 +828,9 @@
           "words": 2347,
           "minutes_low": 16,
           "minutes_high": 20,
-          "number": 35
+          "number": 35,
+          "teaches": "Reconcile identity lifecycle changes and evidence of removal across HR and access systems.",
+          "educational_level": "Intermediate"
         },
         {
           "title": "Connecting SAP payroll to Finance through a late transfer",
@@ -702,7 +840,9 @@
           "words": 2217,
           "minutes_low": 15,
           "minutes_high": 19,
-          "number": 36
+          "number": 36,
+          "teaches": "Reconcile payroll postings while respecting retroactive changes and sensitive employee data.",
+          "educational_level": "Intermediate"
         },
         {
           "title": "From a sensor alert to an SAP maintenance decision",
@@ -712,7 +852,9 @@
           "words": 2412,
           "minutes_low": 16,
           "minutes_high": 21,
-          "number": 37
+          "number": 37,
+          "teaches": "Distinguish late readings and equipment identity before deciding on maintenance work.",
+          "educational_level": "Intermediate"
         },
         {
           "title": "Which drawing belongs on an SAP maintenance order?",
@@ -722,7 +864,9 @@
           "words": 2210,
           "minutes_low": 15,
           "minutes_high": 19,
-          "number": 38
+          "number": 38,
+          "teaches": "Trace controlled drawing revisions, equipment references and work already in progress.",
+          "educational_level": "Intermediate"
         },
         {
           "title": "SAP IDoc status 51 after a resend. Is it safe to reprocess?",
@@ -732,7 +876,9 @@
           "words": 2157,
           "minutes_low": 14,
           "minutes_high": 18,
-          "number": 39
+          "number": 39,
+          "teaches": "Distinguish a failed delivery, a repeated approval and a newer correction before choosing a recovery action.",
+          "educational_level": "Intermediate"
         },
         {
           "title": "Migration reconciliation: prove the load before cutover",
@@ -742,7 +888,9 @@
           "words": 2199,
           "minutes_low": 15,
           "minutes_high": 19,
-          "number": 40
+          "number": 40,
+          "teaches": "Design migration acceptance around reconciliation of source, target and exception evidence.",
+          "educational_level": "Intermediate"
         },
         {
           "title": "SAP credit management: who owns the available credit?",
@@ -752,7 +900,9 @@
           "words": 2367,
           "minutes_low": 16,
           "minutes_high": 20,
-          "number": 41
+          "number": 41,
+          "teaches": "Separate a displayed balance, a binding credit decision and a deliberate reassessment.",
+          "educational_level": "Intermediate"
         },
         {
           "number": 42,
@@ -762,7 +912,9 @@
           "stop_before": "After listening",
           "words": 2425,
           "minutes_low": 16,
-          "minutes_high": 21
+          "minutes_high": 21,
+          "teaches": "Choose a transport demand integration pattern and define batching, events and recovery.",
+          "educational_level": "Intermediate"
         },
         {
           "number": 43,
@@ -772,7 +924,9 @@
           "stop_before": "After listening",
           "words": 2367,
           "minutes_low": 16,
-          "minutes_high": 20
+          "minutes_high": 20,
+          "teaches": "Assign approval routing and preserve the verified initiator across ERP boundaries.",
+          "educational_level": "Intermediate"
         },
         {
           "number": 44,
@@ -782,7 +936,9 @@
           "stop_before": "After listening",
           "words": 2366,
           "minutes_low": 16,
-          "minutes_high": 20
+          "minutes_high": 20,
+          "teaches": "Compare document workflows, access, concurrent demand and storage before choosing a platform.",
+          "educational_level": "Intermediate"
         },
         {
           "number": 45,
@@ -792,7 +948,9 @@
           "stop_before": "After listening",
           "words": 2311,
           "minutes_low": 15,
-          "minutes_high": 20
+          "minutes_high": 20,
+          "teaches": "Choose a selective business-partner replication mechanism and verify its recovery semantics.",
+          "educational_level": "Intermediate"
         },
         {
           "number": 46,
@@ -802,7 +960,9 @@
           "stop_before": "After listening",
           "words": 2310,
           "minutes_low": 15,
-          "minutes_high": 20
+          "minutes_high": 20,
+          "teaches": "Choose an offline goods-receipt architecture and handle replay, security and integration failure.",
+          "educational_level": "Intermediate"
         }
       ]
     },
@@ -817,7 +977,9 @@
           "stop_before": "After listening",
           "words": 2099,
           "minutes_low": 14,
-          "minutes_high": 18
+          "minutes_high": 18,
+          "teaches": "Locate the first unproven boundary of an SAP business-partner replication incident.",
+          "educational_level": "Intermediate"
         },
         {
           "title": "Change requests and approval workflows in SAP MDG",
@@ -826,7 +988,9 @@
           "stop_before": "After listening",
           "words": 2158,
           "minutes_low": 14,
-          "minutes_high": 18
+          "minutes_high": 18,
+          "teaches": "Explain how change requests, decisions, validation and activation form an MDG control process.",
+          "educational_level": "Intermediate"
         },
         {
           "title": "Delta-Aware Merge / Patch Semantics | SAP Development Patterns",
@@ -835,7 +999,9 @@
           "stop_before": "The situation",
           "words": 2139,
           "minutes_low": 14,
-          "minutes_high": 18
+          "minutes_high": 18,
+          "teaches": "Distinguish missing fields, explicit clearing and deletion in a delta merge.",
+          "educational_level": "Intermediate"
         },
         {
           "title": "SAP Integration Suite: Cloud Integration, APIs and Events",
@@ -844,7 +1010,9 @@
           "stop_before": "After listening",
           "words": 2098,
           "minutes_low": 14,
-          "minutes_high": 18
+          "minutes_high": 18,
+          "teaches": "Choose integration runtime capabilities according to the actual API, event or B2B requirement.",
+          "educational_level": "Intermediate"
         },
         {
           "title": "SAP Partner Determination in Sales",
@@ -853,7 +1021,9 @@
           "stop_before": "After listening",
           "words": 2184,
           "minutes_low": 15,
-          "minutes_high": 19
+          "minutes_high": 19,
+          "teaches": "Trace partner determination from master data to sales document rules and results.",
+          "educational_level": "Intermediate"
         },
         {
           "title": "Event Contracts for SAP Integrations: Payloads, Versions and Consumers",
@@ -862,7 +1032,9 @@
           "stop_before": "After listening",
           "words": 2452,
           "minutes_low": 16,
-          "minutes_high": 21
+          "minutes_high": 21,
+          "teaches": "Define event meaning, version changes and consumer recovery in an integration contract.",
+          "educational_level": "Intermediate"
         },
         {
           "title": "SAP ATP Is Not Inventory",
@@ -871,7 +1043,9 @@
           "stop_before": "After listening",
           "words": 2027,
           "minutes_low": 14,
-          "minutes_high": 17
+          "minutes_high": 17,
+          "teaches": "Distinguish inventory quantity from an available-to-promise customer commitment.",
+          "educational_level": "Intermediate"
         },
         {
           "title": "SAP Order-to-Cash Process",
@@ -880,7 +1054,9 @@
           "stop_before": "After listening",
           "words": 2309,
           "minutes_low": 15,
-          "minutes_high": 20
+          "minutes_high": 20,
+          "teaches": "Explain how sales orders, delivery, billing and accounting depend on one another.",
+          "educational_level": "Intermediate"
         },
         {
           "title": "SAP Extension Retain, Rebuild, or Retire Framework",
@@ -889,7 +1065,9 @@
           "stop_before": "After listening",
           "words": 2103,
           "minutes_low": 14,
-          "minutes_high": 18
+          "minutes_high": 18,
+          "teaches": "Decide whether an existing SAP extension should be retained, rebuilt, replaced or retired.",
+          "educational_level": "Intermediate"
         },
         {
           "title": "SAP Transformation Recovery Framework",
@@ -898,7 +1076,9 @@
           "stop_before": "After listening",
           "words": 2338,
           "minutes_low": 16,
-          "minutes_high": 20
+          "minutes_high": 20,
+          "teaches": "Recover a transformation by deciding ownership, evidence of completion and what to retire.",
+          "educational_level": "Intermediate"
         }
       ]
     },
@@ -913,7 +1093,9 @@
           "stop_before": "What this skill is for",
           "words": 2051,
           "minutes_low": 14,
-          "minutes_high": 18
+          "minutes_high": 18,
+          "teaches": "Turn a vague non-functional requirement into a measurable condition and evidence test.",
+          "educational_level": "Intermediate"
         },
         {
           "title": "Architecture Decision Record",
@@ -922,7 +1104,9 @@
           "stop_before": "After listening",
           "words": 1984,
           "minutes_low": 13,
-          "minutes_high": 17
+          "minutes_high": 17,
+          "teaches": "Record a significant architecture decision along with alternatives and consequences.",
+          "educational_level": "Intermediate"
         },
         {
           "title": "Test Evidence Review Working Skill",
@@ -931,7 +1115,9 @@
           "stop_before": "After listening",
           "words": 1959,
           "minutes_low": 13,
-          "minutes_high": 17
+          "minutes_high": 17,
+          "teaches": "Check whether executed tests support the exact version and outcome claimed.",
+          "educational_level": "Intermediate"
         },
         {
           "title": "Interface Ownership Working Skill",
@@ -940,7 +1126,9 @@
           "stop_before": "After listening",
           "words": 2039,
           "minutes_low": 14,
-          "minutes_high": 17
+          "minutes_high": 17,
+          "teaches": "Assign interface decision rights and failure ownership across system boundaries.",
+          "educational_level": "Intermediate"
         },
         {
           "title": "Trade-Off Analysis Working Skill",
@@ -949,7 +1137,9 @@
           "stop_before": "After listening",
           "words": 2112,
           "minutes_low": 14,
-          "minutes_high": 18
+          "minutes_high": 18,
+          "teaches": "Compare architectural alternatives using explicit objectives, constraints and evidence.",
+          "educational_level": "Intermediate"
         },
         {
           "title": "Test Scenario Derivation Working Skill",
@@ -958,7 +1148,9 @@
           "stop_before": "After listening",
           "words": 2178,
           "minutes_low": 15,
-          "minutes_high": 19
+          "minutes_high": 19,
+          "teaches": "Derive tests from conditions, boundaries, combinations and sequence in a requirement.",
+          "educational_level": "Intermediate"
         },
         {
           "title": "Traceability Matrix Drafting Working Skill",
@@ -967,7 +1159,9 @@
           "stop_before": "After listening",
           "words": 2072,
           "minutes_low": 14,
-          "minutes_high": 18
+          "minutes_high": 18,
+          "teaches": "Trace requirements through design, implementation, verification and release evidence.",
+          "educational_level": "Intermediate"
         },
         {
           "title": "Validate AI-Generated Requirements Working Skill",
@@ -976,7 +1170,9 @@
           "stop_before": "After listening",
           "words": 2379,
           "minutes_low": 16,
-          "minutes_high": 20
+          "minutes_high": 20,
+          "teaches": "Validate AI-generated requirement claims against source evidence and decision authority.",
+          "educational_level": "Intermediate"
         },
         {
           "title": "System Context Mapping",
@@ -985,7 +1181,9 @@
           "stop_before": "After listening",
           "words": 2366,
           "minutes_low": 16,
-          "minutes_high": 20
+          "minutes_high": 20,
+          "teaches": "Map system responsibility, dependencies and integration boundaries.",
+          "educational_level": "Intermediate"
         },
         {
           "title": "Business Rules Discovery Working Skill",
@@ -994,7 +1192,9 @@
           "stop_before": "After listening",
           "words": 2423,
           "minutes_low": 16,
-          "minutes_high": 21
+          "minutes_high": 21,
+          "teaches": "Discover decision inputs, threshold boundaries, exceptions and policy versions.",
+          "educational_level": "Intermediate"
         }
       ]
     },
@@ -1010,7 +1210,9 @@
           "stop_before": "After listening",
           "words": 2168,
           "minutes_low": 14,
-          "minutes_high": 19
+          "minutes_high": 19,
+          "teaches": "Explain voltage, current, resistance and the connected nodes of a simple LED circuit.",
+          "educational_level": "Beginner"
         },
         {
           "number": 2,
@@ -1020,7 +1222,9 @@
           "stop_before": "After listening",
           "words": 2606,
           "minutes_low": 17,
-          "minutes_high": 22
+          "minutes_high": 22,
+          "teaches": "Distinguish what a sensor actually observes from the state a product infers.",
+          "educational_level": "Beginner"
         },
         {
           "number": 3,
@@ -1030,7 +1234,9 @@
           "stop_before": "After listening",
           "words": 2658,
           "minutes_low": 18,
-          "minutes_high": 23
+          "minutes_high": 23,
+          "teaches": "Compare measured readings with a reference and reject missing or unreliable observations.",
+          "educational_level": "Beginner"
         },
         {
           "number": 4,
@@ -1040,7 +1246,9 @@
           "stop_before": "After listening",
           "words": 2698,
           "minutes_low": 18,
-          "minutes_high": 23
+          "minutes_high": 23,
+          "teaches": "Turn a series of readings into stable states with explicit transitions and unknowns.",
+          "educational_level": "Beginner"
         },
         {
           "title": "Timing Without Freezing the Device",
@@ -1050,7 +1258,9 @@
           "words": 2881,
           "minutes_low": 19,
           "minutes_high": 25,
-          "number": 5
+          "number": 5,
+          "teaches": "Use elapsed-time reasoning to keep input reading responsive while an output changes.",
+          "educational_level": "Beginner"
         },
         {
           "title": "A Cue Someone Can Understand",
@@ -1060,7 +1270,9 @@
           "words": 2741,
           "minutes_low": 18,
           "minutes_high": 23,
-          "number": 6
+          "number": 6,
+          "teaches": "Design a cue that communicates a current state and remains understandable without color.",
+          "educational_level": "Beginner"
         },
         {
           "title": "Shape Is Part of the Interface",
@@ -1070,7 +1282,9 @@
           "words": 2564,
           "minutes_low": 17,
           "minutes_high": 22,
-          "number": 7
+          "number": 7,
+          "teaches": "Compare how enclosure form affects viewing, interaction and service access.",
+          "educational_level": "Beginner"
         },
         {
           "title": "Make Motion Earn Its Place",
@@ -1080,7 +1294,9 @@
           "words": 2693,
           "minutes_low": 18,
           "minutes_high": 23,
-          "number": 8
+          "number": 8,
+          "teaches": "Choose purposeful physical motion and distinguish a command from observed position.",
+          "educational_level": "Beginner"
         },
         {
           "title": "From Cardboard to CAD",
@@ -1090,7 +1306,9 @@
           "words": 2770,
           "minutes_low": 18,
           "minutes_high": 24,
-          "number": 9
+          "number": 9,
+          "teaches": "Measure from consistent reference faces, check worst-case clearance and validate print scale.",
+          "educational_level": "Beginner"
         }
       ]
     }

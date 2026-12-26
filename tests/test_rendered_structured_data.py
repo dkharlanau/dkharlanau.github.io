@@ -748,7 +748,7 @@ def study_courses():
 
 
 @pytest.mark.parametrize("key, count", [
-    ("engineering", 4), ("industrial", 4), ("videos", 22),
+    ("engineering", 4), ("industrial", 4), ("videos", 22), ("electronics", 12), ("architecture-bytes", 46),
 ])
 def test_course_parts_match_the_visible_syllabus_and_link_back(key, count):
     site = _require_site()
@@ -867,3 +867,73 @@ def test_expertise_graph_matches_cv_examples_and_credentials():
             badges.add(badge["@id"])
     assert covered == set(topics)
     assert badges == {badge["@id"] for badge in person["hasCredential"]}
+
+
+def test_written_podcast_catalog_and_learning_resources_match_visible_content():
+    site = _require_site()
+    origin = "https://dkharlanau.github.io"
+    queue = json.loads((REPO_ROOT / "_data/podcast_reading_list.json").read_text())
+    entries = [item for group in queue["groups"] for item in group["items"]]
+    expected = json.loads((REPO_ROOT / "_data/podcast_resource_index.json").read_text())["resources"]
+
+    def strict_object(pairs):
+        result = {}
+        for k, v in pairs:
+            assert k not in result, f"duplicate JSON-LD field: {k}"
+            result[k] = v
+        return result
+
+    def nodes(route):
+        f = site / route.strip("/") / "index.html"
+        markup = f.read_text(encoding="utf-8")
+        blocks = [json.loads(x, object_pairs_hook=strict_object) for x in SCRIPT_LD_RE.findall(markup)]
+        visible_types = _collect_types(blocks)
+        assert not ({"PodcastSeries", "PodcastEpisode", "AudioObject"} & visible_types), route
+        assert CANONICAL_RE.search(markup).group(1) == origin + route
+        assert not any("noindex" in content.lower() for content in ROBOTS_RE.findall(markup))
+        return markup, [node for block in blocks for node in _top_level_nodes(block)]
+
+    queue_url = "/learn/podcasts/"
+    queue_html, queue_nodes = nodes(queue_url)
+    collection, = [n for n in queue_nodes if n.get("@id") == origin + queue_url + "#webpage"]
+    item_list, = [n for n in queue_nodes if n.get("@id") == origin + queue_url + "#written-scripts"]
+    assert collection["@type"] == "CollectionPage"
+    assert collection["mainEntity"]["@id"] == item_list["@id"]
+    assert item_list["@type"] == "ItemList"
+    assert item_list["numberOfItems"] == len(entries)
+    assert re.findall(r'data-podcast-key="([^"]+)"', queue_html) == [item["url"] for item in entries]
+    assert len(item_list["itemListElement"]) == len(entries)
+    for position, (row, item) in enumerate(zip(item_list["itemListElement"], entries, strict=True), 1):
+        route = item["url"].split("#", 1)[0]
+        resource = expected[route]
+        assert row["position"] == position
+        assert row["url"] == origin + item["url"]
+        assert row["item"]["@id"] == origin + route + "#read-aloud-manuscript"
+        assert _plain_text(item["teaches"]) in _plain_text(queue_html)
+        markup, article_nodes = nodes(route)
+        article, = [n for n in article_nodes if n.get("@id") == origin + route + "#article"]
+        assert {"Article", "LearningResource"} <= _node_types(article)
+        assert article["author"]["@id"] == origin + "/#dkharlanau"
+        assert article["teaches"] == resource["teaches"]
+        assert article["educationalLevel"] == resource["educational_level"]
+        manuscript = article["hasPart"]
+        assert manuscript["@id"] == row["item"]["@id"]
+        assert manuscript["url"] == row["url"]
+        assert manuscript["timeRequired"] == f"PT{item['minutes_high']}M"
+        assert manuscript["isPartOf"]["@id"] == article["@id"]
+        assert "not a recording" in manuscript["description"]
+        assert str(item["words"]) + " spoken words" in manuscript["description"]
+        assert f'id="read-aloud-manuscript"' in markup
+        visible = _plain_text(markup[markup.find('id="read-aloud-manuscript"'):])
+        assert _plain_text(item["teaches"]) in visible
+        assert f'{item["words"]} spoken words' in visible
+        if resource.get("image"):
+            assert article["image"] == origin + resource["image"]
+            assert (site / resource["image"].lstrip("/")).is_file()
+        front = (REPO_ROOT / item["source"]).read_text().split("\n---\n", 1)[0]
+        meta = yaml.safe_load(front.removeprefix("---\n"))
+        revised = meta.get("significant_lastmod") or meta.get("content_updated_at") or meta.get("schema_updated_at") or meta.get("last_modified_at") or meta.get("updated")
+        if revised:
+            assert article["dateModified"].startswith(str(revised)[:10]), route
+        if not (meta.get("date") or meta.get("published")):
+            assert "datePublished" not in article, route
