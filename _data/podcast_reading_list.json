@@ -986,6 +986,15 @@
           "words": 2366,
           "minutes_low": 16,
           "minutes_high": 20
+        },
+        {
+          "title": "Business Rules Discovery Working Skill",
+          "url": "/skill-hub/business-analysis/business-rules-discovery-working-skill/#listen-discover-the-rule-before-routing",
+          "source": "skill-hub/business-analysis/business-rules-discovery-working-skill.md",
+          "stop_before": "After listening",
+          "words": 2423,
+          "minutes_low": 16,
+          "minutes_high": 21
         }
       ]
     },
