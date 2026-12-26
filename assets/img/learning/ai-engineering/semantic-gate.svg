@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="400" viewBox="0 0 480 400" role="img" aria-labelledby="title desc">
+<title id="title">From a finance fact to a release decision</title>
+<desc id="desc">OWL RL maps the specific finance relationship into the shared credit state. SHACL requires exactly one recognized state for order A7; missing or conflicting facts fail. The business rule separately combines accepted credit and stock. Even a valid hold blocks release. Action permission is checked separately.</desc>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0l10 5-10 5z" fill="#275c92"/></marker></defs>
+<rect width="480" height="400" rx="20" fill="#edf4fd"/>
+<g fill="#fff" stroke="#abc1d9" stroke-width="2">
+<rect x="14" y="14" width="452" height="108" rx="12"/>
+<rect x="14" y="142" width="452" height="105" rx="12"/>
+<rect x="14" y="267" width="452" height="119" rx="12"/>
+</g>
+<g fill="#142f4f" font-family="system-ui,sans-serif" font-size="20" font-weight="700">
+<text x="29" y="41">1. OWL RL — express shared meaning</text>
+<text x="29" y="170">2. SHACL — check the required fact</text>
+<text x="29" y="295">3. Policy — decide release eligibility</text>
+</g>
+<g fill="#dcecff" stroke="#a4bfdf" stroke-width="1.5">
+<rect x="30" y="57" width="190" height="42" rx="7"/>
+<rect x="264" y="57" width="185" height="42" rx="7"/>
+<rect x="30" y="185" width="200" height="43" rx="7"/>
+<rect x="30" y="310" width="190" height="43" rx="7"/>
+<rect x="260" y="310" width="189" height="43" rx="7"/>
+</g>
+<rect x="242" y="185" width="207" height="43" rx="7" fill="#fff2da" stroke="#d3b16b" stroke-width="1.5"/>
+<g fill="#142f4f" text-anchor="middle" font-family="system-ui,sans-serif" font-size="15" font-weight="600">
+<text x="125" y="75">Finance credit state</text><text x="125" y="92">A7: Clear</text>
+<text x="356" y="75">Shared credit state</text><text x="356" y="92">A7: Clear</text>
+<text x="130" y="202">One of Clear or Hold</text><text x="130" y="219">Conforms</text>
+<text x="345" y="202">Missing / conflicting</text><text x="345" y="219">Does not conform</text>
+<text x="125" y="328">Clear + sufficient stock</text><text x="125" y="345">Eligible</text>
+<text x="355" y="328">Hold + sufficient stock</text><text x="355" y="345">Blocked</text>
+</g>
+<g fill="none" stroke="#275c92" stroke-width="2" marker-end="url(#arrow)">
+<path d="M222 78h38"/><path d="M240 122v17"/><path d="M240 247v17"/>
+</g>
+<text x="29" y="373" fill="#385879" font-family="system-ui,sans-serif" font-size="15" font-weight="600">Action permission and committed result stay separate.</text>
+</svg>

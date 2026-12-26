@@ -291,13 +291,14 @@
     "/labs/ai-ready/engineering/what-does-the-system-mean-by-ready/": {
       "url": "/labs/ai-ready/engineering/what-does-the-system-mean-by-ready/",
       "title": "What Does the System Mean by Ready?",
-      "teaches": "Distinguish reservation facts, release policy and permission instead of mixing them in one status.",
+      "teaches": "Distinguish shared business meaning, graph inference, input validation, release policy and action permission.",
       "educational_level": "Intermediate",
-      "words": 1832,
-      "minutes_low": 12,
-      "minutes_high": 16,
+      "words": 2349,
+      "minutes_low": 16,
+      "minutes_high": 20,
       "stop_before": "After listening",
-      "group": "ai-deep-dives"
+      "group": "ai-deep-dives",
+      "image": "/assets/img/learning/ai-engineering/semantic-gate.svg"
     },
     "/labs/ai-ready/engineering/observability/": {
       "url": "/labs/ai-ready/engineering/observability/",
