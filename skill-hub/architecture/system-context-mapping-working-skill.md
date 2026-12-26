@@ -3,7 +3,7 @@ layout: default
 title: "System Context Mapping"
 description: "Define what a system does, what it depends on, what depends on it, and where the integration boundaries lie."
 permalink: /skill-hub/architecture/system-context-mapping-working-skill/
-last_modified_at: 2026-06-09
+last_modified_at: 2026-12-26
 status: reviewed
 verified: true
 ---
@@ -21,6 +21,152 @@ verified: true
   <p class="eyebrow">Skill Hub — Architecture</p>
   <h1>System Context Mapping</h1>
   <p class="lead">Define what a system does, what it depends on, what depends on it, and where the integration boundaries lie.</p>
+
+  <section>
+    <h2 id="listen-responsibility-changes-hands">Listen: Where responsibility changes hands</h2>
+    <p>A system context map should tell us where responsibility changes hands. It is not enough to know that two systems are connected. We need to know what crosses the boundary, who is allowed to make a business decision, and what the receiving side can expect. If we cannot explain that in simple language, a more detailed technical diagram will probably make the confusion harder to see rather than solve it.</p>
+    <p>Imagine a company that sells specialist equipment to businesses. A sales representative receives a new customer request and enters it in a customer relationship management application. The company uses a master data governance service to review customer information and a separate enterprise resource planning system to create sales orders. There is also a credit assessment service and a reporting platform. All five systems may contain the name of the same company. That does not mean all five have the right to change it, or that they agree on what it means for a customer to be ready for business.</p>
+    <p>Suppose the sales representative wants to create an order for a customer that was approved ten minutes ago. The sales application says the customer is ready, but the order system rejects the request. The credit service also has no result. The first question is not which system has a bug. It is what each system promised to do. If the governance service approved the customer but has not published the record yet, we have one type of problem. If the record has arrived and the order system has not accepted it, we have another. If a credit decision is required but was never made, we have a different business problem entirely. A good context map gives the team a way to distinguish these situations before a developer starts writing a fix.</p>
+    <h3>Put the right system in the middle</h3>
+    <p>For this case, let us put the governance service in the middle. Its purpose is to maintain approved customer master data and make that data available to the parties that need it. Notice the boundary in that sentence. It does not create an order, calculate a credit limit or promise that goods can be delivered. A credit assessment may use customer information, but the assessment belongs to a different business responsibility. The company has to agree on that separation. The product names alone do not establish it.</p>
+    <p>This is also why I would draw a system context map before choosing the integration technology. We can draw the sales user, the sales application, the governance service, the order system, the credit service and the reporting platform. However, we should only put a direct relationship on the context map when those two parties actually communicate with one another. If a report reads an approved customer from the order system, there is no direct connection between the reporting platform and the governance service just because the original information came from there. We can show that wider path on a landscape or a data lineage view.</p>
+    <p>Think of the map like the plan of a railway station. It shows the entrances, the destinations and where passengers change trains. It does not need to show every electrical cable under the floor. Later, we might need to examine the route that carries an individual request through the station. That is a different view. The purpose of the context view is to tell a sales manager, an analyst and a developer which parts take part in the system and why.</p>
+    <p>The C4 model offers a useful distinction here. A system context diagram shows a software system in its surroundings, including the people and other software systems that interact with it. A container diagram goes inside it and shows its applications and data stores. A sequence diagram can explain the order in which a particular exchange takes place. Trying to put those three views into one drawing often produces a picture that is difficult to use for any of them. Start at the boundary, then choose the next view according to the question.</p>
+    <h3>Follow a fact, not just a connection</h3>
+    <p>Now follow the customer name through the case. The sales application sends a proposed name and the required registration information. A data steward checks the proposal in the governance service. An approved name can then be published to the order system. The reporting team might receive a copy from the order system. At each step the same value can have a different meaning. The proposal is something a person asked for. The approved record is a decision. A reporting copy is information available for analysis at a particular time.</p>
+    <p>This distinction becomes even more important when we have multiple fields. A master data governance service may own the approved legal name while the sales team owns a contact preference, and the credit service owns the credit assessment. We should not write that the governance service owns every field about the customer. That would imply a power it may not have. Instead, name the field group or decision, its authority, the conditions under which that authority applies, and the consumers that keep copies.</p>
+    <p>Consider what happens if a sales application discovers a spelling mistake. It can send a proposal for a corrected legal name. That proposal can be entirely legitimate, but it does not replace the approved name until the responsible service has accepted the change. The same application might be able to update a contact preference directly if the organization has assigned it that responsibility. The context map makes these two interactions different, even if both use the same API gateway. One is a request to change an authoritative record. The other is a change by the authority itself.</p>
+    <p>A system that keeps a copy is not necessarily an owner. That sounds obvious until an integration stops working. A team might update a copy manually because a sales order is urgent. The immediate order may succeed, but when synchronization resumes the value can be overwritten, or two systems may now distribute conflicting records. The map should make it possible to explain whether this manual action is an allowed recovery procedure or an unauthorized change. It should never hide the exception by quietly calling the copy another source of truth.</p>
+    <h3>Give every arrow a business meaning</h3>
+    <p>I would now name each exchange using a verb and a business object. The sales application submits a customer change proposal. The governance service sends an approved customer revision. The order system acknowledges that it applied that revision, or reports that it could not. A data steward approves or rejects the proposal. These phrases tell us far more than arrows labelled REST, events or integration. A protocol tells us how a message travels. It does not tell us what it means.</p>
+    <p>There are two directions in the exchange between governance and the order system. The approved revision goes one way; the result of applying it goes the other. A synchronous API call can carry its response on that same connection, while an asynchronous exchange may produce a separate result later. The drawing can use separate directional relationships when the business meanings differ. The important part is that acceptance of the request, publication of the change and application of the change are not treated as the same event.</p>
+    <p>Imagine revision seven is approved. An integration service accepts the message and returns a successful response. Perhaps it has only put the message into a durable queue. We cannot conclude that the order system is ready to use revision seven at this point. We need evidence from the receiving boundary. Depending on the design, that could be an explicit application acknowledgement, a status API, or a reconciliation process that reads the applied revision. The actual contract must tell us which of these is authoritative. A green message count on an integration dashboard is not a business acknowledgement.</p>
+    <p>The credit service has its own relationship with the order system. It may supply an assessment that the order system evaluates under the company&#x27;s credit policy. We can show the information and the authority without pretending that an assessment alone guarantees an order will be accepted. Other controls may still reject it. The context map should express that distinction clearly: one system supplies a decision or an input, and another performs a business transaction under the rules for that transaction.</p>
+    <h3>Design across the boundary, not around the owner</h3>
+    <p>Let us change the case. A proposal arrives for a customer whose tax classification must be supplied by a finance team. The governance service can check whether a required field is present. It may not be the business authority that decides the correct classification. A developer could add a rule to infer the tax classification from a country and a company name. But if that inference creates a value without the required authority, it has crossed the wrong boundary. Even an accurate prediction in a hundred sample records would not give the service permission to make that decision.</p>
+    <p>The same reasoning applies to a language model. Imagine an AI assistant reads a request from a sales representative, extracts the proposed customer name, and checks whether the evidence contains a registration number. The application may let the model suggest a correction or prepare a change request. That is very different from letting it approve a customer. The model produces a proposal; the governance workflow and authorized steward decide whether it becomes an approved record. The assistant must not bypass this relationship by writing directly to the order system. A context map can help identify which AI tools require read access and which possible actions must remain behind a controlled interface.</p>
+    <p>Where should that AI assistant appear in the map? If it is a separate service directly interacting with the governance service, draw it as an adjacent system. If it is an implementation detail inside the governance application, it belongs in the next level of detail. In either case, its authority should still be limited by the application design. We should not place the model in the middle of every diagram simply because it is a new technology. The middle is the system that we have chosen to understand.</p>
+    <h3>Turn the map into a useful engineering tool</h3>
+    <p>I would keep the first version small enough to review with real owners. Write a short purpose statement, draw the direct relationships, and make a list of authoritative fields and decisions. Then take each relationship and ask a few questions: what starts the exchange, what evidence tells us it succeeded, what can fail, and who can repair it? For a manual approval the evidence might be a workflow decision tied to a particular revision. For a published customer record it might be a versioned event and a receiving-system acknowledgement. For a report it might be the last successful refresh time rather than a live transaction status.</p>
+    <p>The integration mechanism belongs in the interface summary. For example, an SAP master data governance implementation can use change requests, approval, activation and distribution, as described in the SAP product documentation. The exact deployment, supported interfaces, configuration and data responsibilities must be checked for the particular implementation. We could use a supported OData service for a lookup and an event for an approved change where the systems support these patterns. A message broker does not automatically give us exactly-once business processing. A receiving service still needs a way to identify the revision and handle repeated or out-of-order deliveries.</p>
+    <p>We can keep the diagram as text in a repository, draw it in a collaborative diagram tool, or represent the relationships in a small structured file. I like a structured companion file when teams need to compare changes or check the map automatically. The file can record the source, destination, intent, information group, business authority, and success evidence. A picture can be generated from that record, but a visual tool is not required to begin. Most of the useful work is deciding what those relationships mean and getting the relevant people to agree.</p>
+    <p>Then use a real change to challenge the map. The sales team asks to send an approved customer directly to the order system, without the governance step, to reduce the time before an order can be created. We can see that this would create a new route for a value owned by the governance service. We should separate the route change from the authority change. Perhaps we can reduce publication delay while preserving approval. Perhaps the business decides to delegate a limited authority to the sales application and accepts the additional controls. Either proposal needs a clear decision. Simply adding another arrow is not a decision.</p>
+    <p>Another useful challenge is the removal of a system. If the reporting platform is unavailable, customer approval and order creation may continue. If the governance service is unavailable, the sales team may still collect proposals but cannot claim that new proposals have been approved. If the order system is unavailable, a published revision might remain pending until the receiving service can apply it. These answers depend on the actual contract and recovery design; do not assume them from the system names. This exercise shows us which dependencies affect ordinary work, which affect freshness of information and which prevent a business decision.</p>
+    <p>The map cannot demonstrate that a message was delivered, that the software has the necessary access control, or that the system meets a particular response time. It describes intended relationships and boundaries. For incident investigation, use the map to locate the exchange, then use the relevant traces, status records and reconciliation evidence to establish what really happened. For implementation, supplement it with API contracts, data definitions and sequence diagrams. For an architectural review, compare the intended map with the actual deployment and permissions. Keep the date and the owners of the last review visible, and flag a missing or disputed relationship instead of inventing one.</p>
+    <p>Here is a simple test for whether your map is useful. Take a business fact, such as an approved customer name, and see if you can answer four questions without looking at the source code. Who proposes it? Who decides it? Who receives it? Who proves that it arrived? You may need more than one system to answer those questions, and that is normal. The goal is to know where the next responsibility begins. If two teams disagree, the map has helped us find a real architecture problem, not a drawing problem.</p>
+  </section>
+
+  <section>
+    <h2 id="after-listening-context-map">After listening: Check a boundary before you change it</h2>
+    <p>Use a simple text map first; draw it in a diagram tool when the relationships are agreed. The following example uses a local Python 3 script, with no external libraries, credentials, network, model or SAP connection. It checks an explicit example policy, not a discovered production landscape.</p>
+    <ol>
+      <li>Name Governance as the system in scope. Draw Sales, Order, Steward and AI assistant around it. Credit and Reporting belong in the wider landscape but are not direct neighbors in this example.</li>
+      <li>Copy the relationship and authority records below into a file named <code>check_context.py</code>, including the checks, and run <code>python3 check_context.py</code>. Expect the nineteen illustrative checks to pass.</li>
+      <li>Read the relationship tuples as source, destination, purpose, field group and required evidence type. Compare a publication from the authority with a proposal from the assistant. Remove the receiving acknowledgement or replace an applied revision with a queue receipt.</li>
+      <li>Before using such a check in a real project, agree the inventory independently with the owners, define permitted direct relationships and authenticated evidence, and test against actual interfaces. An empty map passes the structural validator: this is deliberate, to show that structural consistency does not establish completeness.</li>
+    </ol>
+    <pre><code class="language-python"># An agreed example design, not an exported SAP landscape.
+SYSTEM = &quot;Governance&quot;
+PARTIES = {&quot;Sales&quot;, SYSTEM, &quot;Order&quot;, &quot;Steward&quot;, &quot;AI assistant&quot;}
+AUTHORITY = {
+    &quot;legal_name&quot;: SYSTEM,
+    &quot;contact_preference&quot;: &quot;Sales&quot;,
+}
+# source, target, intent, field group, evidence
+RELATIONS = [
+    (&quot;Sales&quot;, SYSTEM, &quot;propose&quot;, &quot;legal_name&quot;, &quot;request_id&quot;),
+    (&quot;Steward&quot;, SYSTEM, &quot;review&quot;, &quot;legal_name&quot;, &quot;review_decision&quot;),
+    (&quot;AI assistant&quot;, SYSTEM, &quot;propose&quot;, &quot;legal_name&quot;, &quot;request_id&quot;),
+    (SYSTEM, &quot;Order&quot;, &quot;publish&quot;, &quot;legal_name&quot;, &quot;publication_id&quot;),
+    (&quot;Order&quot;, SYSTEM, &quot;applied&quot;, &quot;legal_name&quot;, &quot;applied_revision&quot;),
+    (&quot;Sales&quot;, SYSTEM, &quot;publish&quot;, &quot;contact_preference&quot;, &quot;publication_id&quot;),
+    (SYSTEM, &quot;Sales&quot;, &quot;applied&quot;, &quot;contact_preference&quot;, &quot;applied_revision&quot;),
+]
+INTENTS = {
+    &quot;propose&quot;: &quot;request_id&quot;,
+    &quot;review&quot;: &quot;review_decision&quot;,
+    &quot;publish&quot;: &quot;publication_id&quot;,
+    &quot;applied&quot;: &quot;applied_revision&quot;,
+}
+
+
+def validate(relations, authority):
+    errors = []
+    if len(relations) != len(set(relations)):
+        errors.append(&quot;duplicate relationship&quot;)
+    for source, target, intent, field, evidence in relations:
+        if source not in PARTIES or target not in PARTIES:
+            errors.append(&quot;unknown party&quot;)
+        if source == target or SYSTEM not in (source, target):
+            errors.append(&quot;not a direct context relationship&quot;)
+        if field not in authority or authority[field] not in PARTIES:
+            errors.append(&quot;unknown authority&quot;)
+        if intent not in INTENTS or INTENTS[intent] != evidence:
+            errors.append(&quot;wrong evidence type&quot;)
+        if intent == &quot;publish&quot; and authority.get(field) != source:
+            errors.append(&quot;publication by non-authority&quot;)
+        if intent == &quot;review&quot; and (source, target) != (&quot;Steward&quot;, SYSTEM):
+            errors.append(&quot;review outside agreed workflow&quot;)
+        if intent == &quot;applied&quot; and not any(
+            (a, b, c, d) == (target, source, &quot;publish&quot;, field)
+            for a, b, c, d, _ in relations
+        ):
+            errors.append(&quot;acknowledgement without publication&quot;)
+    for source, target, intent, field, _ in relations:
+        if intent == &quot;publish&quot; and (
+            target, source, &quot;applied&quot;, field, &quot;applied_revision&quot;
+        ) not in relations:
+            errors.append(&quot;missing receiving evidence&quot;)
+    return errors
+
+
+def applied_revision(expected, result):
+    # Matching acknowledgement, not transport success or a stale result.
+    return (
+        result.get(&quot;kind&quot;) == &quot;applied&quot;
+        and result.get(&quot;customer&quot;) == expected[&quot;customer&quot;]
+        and result.get(&quot;field&quot;) == expected[&quot;field&quot;]
+        and result.get(&quot;revision&quot;) == expected[&quot;revision&quot;]
+        and result.get(&quot;receiver&quot;) == expected[&quot;receiver&quot;]
+    )
+
+
+assert validate(RELATIONS, AUTHORITY) == []
+expected = dict(customer=&quot;C-17&quot;, field=&quot;legal_name&quot;, revision=7, receiver=&quot;Order&quot;)
+confirmed = dict(expected, kind=&quot;applied&quot;)
+assert applied_revision(expected, confirmed)
+bad_maps = [
+    RELATIONS + [(&quot;Sales&quot;, &quot;Order&quot;, &quot;publish&quot;, &quot;legal_name&quot;, &quot;publication_id&quot;)],
+    RELATIONS + [(&quot;AI assistant&quot;, SYSTEM, &quot;publish&quot;, &quot;legal_name&quot;, &quot;publication_id&quot;)],
+    RELATIONS + [(&quot;AI assistant&quot;, SYSTEM, &quot;review&quot;, &quot;legal_name&quot;, &quot;review_decision&quot;)],
+    RELATIONS + [(&quot;Reporting&quot;, SYSTEM, &quot;propose&quot;, &quot;legal_name&quot;, &quot;request_id&quot;)],
+    RELATIONS + [(&quot;Sales&quot;, SYSTEM, &quot;propose&quot;, &quot;tax_class&quot;, &quot;request_id&quot;)],
+    RELATIONS + [(&quot;Sales&quot;, SYSTEM, &quot;propose&quot;, &quot;legal_name&quot;, &quot;publication_id&quot;)],
+    RELATIONS + [RELATIONS[0]],
+    [row for row in RELATIONS if row != RELATIONS[4]],
+    [row for row in RELATIONS if row != RELATIONS[3]],
+    RELATIONS + [(&quot;Governance&quot;, &quot;Governance&quot;, &quot;propose&quot;, &quot;legal_name&quot;, &quot;request_id&quot;)],
+]
+for case in bad_maps:
+    assert validate(case, AUTHORITY), case
+for changes in [
+    {&quot;kind&quot;: &quot;queued&quot;}, {&quot;revision&quot;: 6}, {&quot;revision&quot;: 8},
+    {&quot;customer&quot;: &quot;C-18&quot;}, {&quot;receiver&quot;: &quot;Sales&quot;}, {&quot;field&quot;: &quot;contact_preference&quot;}
+]:
+    result = dict(confirmed, **changes)
+    assert not applied_revision(expected, result), result
+assert validate([], AUTHORITY) == []  # A checker cannot prove inventory completeness.
+print(&quot;19 illustrative checks passed; inventory completeness and real delivery not tested.&quot;)
+</code></pre>
+    <p>The map check cannot authenticate a receiving system or prove successful delivery. The sample matching function only compares the expected fields with a provided result. It needs authenticated, independently collected evidence in a real integration. Teach-back: explain why a queue receipt, a steward's approval and an applied record revision are three distinct facts.</p>
+    <h3>Further reading</h3>
+    <ul>
+      <li><a href="https://c4model.com/diagrams/system-context">C4 system context diagram</a> and <a href="https://c4model.com/introduction">C4 levels of detail</a> for choosing the right view.</li>
+      <li><a href="https://help.sap.com/docs/SAP_S4HANA_ON-PREMISE/6d52de87aa0d4fb6a90924720a5b0549/56a57357f2b1aa6be10000000a4450e5.html">SAP Master Data Governance (Classic Mode)</a> for change request, approval, activation and distribution concepts; check your edition and configuration.</li>
+    </ul>
+    <h3>Update log</h3>
+    <ul><li>2026-12-26: Added a spoken walkthrough of context boundaries, authority and receiving evidence, with local illustrative checks. Clarified that examples describe agreed responsibilities rather than universal SAP behavior.</li></ul>
+  </section>
 
   <section>
     <h2>What this skill is for</h2>
@@ -41,7 +187,7 @@ verified: true
   <section>
     <h2>Real work situations</h2>
     <h3>Example 1: SAP MDG as master data hub</h3>
-    <p>A company uses SAP MDG to govern material and customer master data. The system context map defines that MDG receives creation requests from SAP S/4HANA (via workflow), enriches and validates them, and distributes golden records to S/4HANA, Salesforce, and the data warehouse. The map shows that MDG does not perform transactional processing, does not store historical pricing, and does not send data to the logistics platform. This boundary prevents a project from incorrectly asking MDG to handle shipment tracking data.</p>
+    <p>A company uses SAP MDG to govern material and customer master data. The system context map defines that MDG receives creation requests from SAP S/4HANA (via workflow), enriches and validates them, and distributes golden records to S/4HANA, Salesforce, and the data warehouse. In this example, the agreed map shows that MDG does not perform transactional processing, does not store historical pricing, and does not send data to the logistics platform. This boundary prevents a project from incorrectly asking MDG to handle shipment tracking data.</p>
 
     <h3>Example 2: Custom pricing engine on SAP BTP</h3>
     <p>A development team builds a custom pricing engine on SAP BTP that calculates complex regional discounts. The system context map defines that the engine receives product and customer data from S/4HANA via OData, receives competitor price feeds from an external market data service, and returns calculated prices to S/4HANA and a mobile sales app. The map explicitly states that the engine does not update master data, does not handle currency conversion, and does not store historical prices. This prevents scope creep during enhancement requests.</p>
@@ -98,12 +244,12 @@ verified: true
   <section>
     <h2>Decision rules</h2>
     <ul>
-      <li>If a system both sends and receives data from another system, draw two separate arrows, not one bidirectional line, because the failure modes differ.</li>
+      <li>If the directions have distinct business meanings or failure modes, label them separately. A synchronous response can be described with its request when they form one exchange.</li>
       <li>If an integration uses a shared database or file system, classify it as a high-coupling boundary that requires explicit ownership.</li>
       <li>If a human actor performs a function that could be automated but is not, note it as a manual boundary, not as a system capability.</li>
       <li>If the system stores data but is not the system of record, note the actual system of record and the synchronization mechanism.</li>
       <li>If a boundary is disputed between two teams, record both views, flag the dispute, and escalate to architecture governance.</li>
-      <li>If the context map contains more than 15 external systems, consider decomposing into subsystem context maps.</li>
+      <li>If a map becomes difficult to read, keep the actual direct relationships and use focused views or a separate landscape diagram. Decompose into subsystems only when the system boundary and audience justify it.</li>
       <li>If an upstream system is external or SaaS, note the SLA, support channel, and escalation path explicitly.</li>
     </ul>
   </section>
@@ -121,7 +267,8 @@ verified: true
   <section>
     <h2>Templates</h2>
     <h3>System Context Map (Text format)</h3>
-    <pre><code>## System: &lt;Name&gt;
+    <pre><code>
+## System: &lt;Name&gt;
 
 ### Primary purpose
 <!-- One sentence. Example: Govern and distribute golden master data for materials and customers. -->
@@ -137,7 +284,7 @@ verified: true
 
 | System | Data / Event | Mechanism | Frequency | Owner |
 |--------|--------------|-----------|-----------|-------|
-| SAP S/4HANA | Golden material record | IDoc | Batch, hourly | MDM Team |
+| SAP S/4HANA | Golden material record | Configured replication interface | Batch, hourly | MDM Team |
 | Data Warehouse | Master data snapshot | OData extract | Daily | Data Team |
 
 ### Human actors
@@ -158,15 +305,15 @@ verified: true
 
 | Data element | System of record | Retention | Notes |
 |--------------|------------------|-----------|-------|
-| Golden material master | This system (MDG) | 10 years | Archival after 2 years of inactivity |
-| Customer master | This system (MDG) | 10 years | GDPR deletion workflow required |
+| Golden material master | This system (MDG) | Confirm retention policy | Confirm archive criteria |
+| Customer master | This system (MDG) | Confirm retention policy | Verify privacy and legal requirements |
 
 ### Integration boundaries
 
 | Interface ID | Direction | Protocol | Data format | Error handling | Owner |
 |--------------|-----------|----------|-------------|----------------|-------|
 | IF-001 | Inbound | OData | JSON | Retry 3x, then alert | Integration Team |
-| IF-002 | Outbound | IDoc | EDIFACT | Queue and retry | Integration Team |
+| IF-002 | Outbound | Configured replication interface | Agreed message schema | Queue and retry, verify application | Integration Team |
 </code></pre>
   </section>
 
@@ -175,7 +322,7 @@ verified: true
     <ul>
       <li>The system's primary purpose is stated in one sentence.</li>
       <li>Every upstream and downstream system is named with specific data and mechanism.</li>
-      <li>At least three "does NOT do" items are listed to clarify boundaries.</li>
+      <li>Material exclusions are listed to clarify boundaries, without inventing exclusions merely to reach a count.</li>
       <li>Every integration point has a defined error handling approach.</li>
       <li>Data at rest is listed with system of record and retention.</li>
       <li>The map has been validated by the system owner and at least one adjacent system owner.</li>
