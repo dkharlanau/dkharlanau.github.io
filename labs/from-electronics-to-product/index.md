@@ -10,7 +10,7 @@ verified: true
 robots: index,follow
 sitemap: true
 last_reviewed: 2026-12-16
-last_modified_at: 2026-12-19
+last_modified_at: 2026-12-26
 review_method: "Editorial review of the course sequence, starter exercises and linked technical references. No hardware construction or test results are claimed."
 search_intent: "How to turn an Arduino or ESP32 electronics prototype into a useful physical product"
 hide_global_cta: true
@@ -290,7 +290,48 @@ If the operator only needs a local cue, keep the first version offline. A connec
 
 Close with one change you would make and the check you would rerun after it. Keep your evidence labels honest: a paper rehearsal tests the rules and layout; a bench test checks the actual sensor and cue; a message replay checks what the receiver does with prepared events. None stands in for the next. For the bench version, stay with an isolated low-voltage setup and your exact board and component guides. Keep the guide hand-operated and clear of pinch points. No motor or external supply is needed for this project.
 
+### Build the first working decision model
+
+Before connecting a sensor, build the behaviour on your computer. The small program below has two independent parts. The station receives a fresh observation and decides which cue to show. The receiver keeps a record of inspections a person has confirmed. A box can reach the mark without being inspected. A person can inspect it without finding it acceptable. Those are three different facts, and they need different names.
+
+<figure>
+  <img src="/assets/img/from-electronics-to-product/inspection-station.svg" width="480" height="365" loading="lazy" decoding="async" alt="A cardboard guide moves a box by hand to an inspection mark. A prepared position card leads to the visible Inspect here cue. A separate operator confirmation carries an inspection ID and pass or fail outcome to the receiver.">
+  <figcaption>The physical guide, the station's cue and the receiver's record answer different questions. Build the paper guide before adding electronics.</figcaption>
+</figure>
+
+Download [the inspection station exercise](/assets/examples/electronics-capstone/inspection_station.py), save it as `inspection_station.py` and run it with Python 3.10 or later (only the standard library is used):
+
+~~~bash
+python3 inspection_station.py
+~~~
+
+Start by reading the four cue states in the program. They describe what the operator should do, not what the hardware looks like. A fresh clear observation arms the station. The first present observation gives the offered inspection a new identity. The second present observation keeps that identity. After the operator confirms the active inspection, the cue changes to **Move box away**. Removing the box and confirming a fresh clear mark allows a new offer. If the observation becomes unknown, the old offer is no longer usable. The program will not recover it from a present reading alone.
+
+Why put an identity on an inspection? A button on a screen could be pressed twice, and a delayed confirmation for an earlier box could reach the station after the next box is in place. The confirmation must refer to the offer that the station is actually displaying. In the bench version, the confirmation handler would also need a fresh validated observation; an expired observation should be treated as unknown. This exercise supplies checked observations in a known order rather than implementing sensor sampling or elapsed-time checks.
+
+The receiver uses a pair of values to recognise an inspection: the source device and its inspection ID. This follows the identity principle in the [CloudEvents specification](https://github.com/cloudevents/spec/blob/v1.0.2/cloudevents/spec.md), but the small Python record is not a CloudEvents message. A repeated, unchanged confirmation is a duplicate. A second confirmation under the same identity with a different outcome or round is a conflict. The round tells us where to count the result, not whether the result is a new event.
+
+Read the output after running the checks. In the prepared morning sequence there are three confirmed completed inspections and two passing results. One box failed inspection, but the inspection still happened. In a separate afternoon round, a second source sends a confirmation using the same local ID; it is distinct because it came from a different source. The number is deliberately small so you can trace every change from an observation to an offer, then to a confirmation and finally to the receiver. The code does not measure real quality or claim that a person actually inspected a box.
+
+Try three changes one at a time, and restore each change before trying the next:
+
+1. Make the station start armed rather than checking. Can a box already at the mark generate a fresh inspection after restart?
+2. Remove the comparison between the offered ID and the confirming ID. Can a delayed button press confirm the wrong box?
+3. Make the number of passes equal the number of completed inspections. What happens when one box fails its inspection?
+
+The original run checks 44 assertions and four explicit rejection cases. These changes should be rejected by the checks. A successful software test still leaves the earlier physical question open: can a person standing at the guide see the cue and understand it? Keep a separate line in your result sheet for that test. Do not write that the light works merely because the program returned the right text.
+
+The restart case creates a new in-memory station while keeping the receiver and a prepared confirmation in memory. It assumes unique run IDs and trusted local inputs. It does not prove that a real device can save and recover its pending event, that its clock and measurements remain current, or that another computer receives or commits a message over a network. Use the durable-record exercise in [Lesson 12](/labs/from-electronics-to-product/build-for-the-day-it-fails/) when you are ready to design those responsibilities. Do not add a motor or a powered mechanism to this capstone just to demonstrate the state machine.
+
+### Decide what to build next from the evidence
+
+If the paper path works but a person misses the cue, change the enclosure or the cue before adding more electronics. If an actual sensor later cannot distinguish the two marked positions reliably, check the placement and measurements from lessons two and three. If the measurement is reliable but it repeatedly starts an inspection for the same box, change the state logic. If a completed inspection disappears or counts twice on another screen, investigate the confirmation and receipt boundary rather than replacing the sensor.
+
+A small product becomes easier to develop when each failure has an owner and a repeatable check. Describe the smallest observed failure, the single change you made, and what you would test again. Then decide whether a network connection or a model would add something the operator actually needs. The course began with a circuit. It ends with a design decision that can be explained and checked without purchasing another component.
+
 *Capstone update, 19 December 2026: added a paper rehearsal, recovery checks and a result sheet. The outcomes above are expected; no hardware test is reported.*
+
+*Capstone update, 26 December 2026: added a hand-operated station sketch and a local Python decision model; executed 44 assertions and four rejection cases for state, confirmation, replay and round totals. No hardware, participant, firmware or network test was performed.*
 
 
 ## Continue with another course
