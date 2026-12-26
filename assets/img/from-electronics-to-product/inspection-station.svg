@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="365" viewBox="0 0 480 365" role="img" aria-labelledby="title desc">
+<title id="title">A hand-operated paper inspection station</title>
+<desc id="desc">A box moves along a cardboard guide by hand to a marked inspection point. A paper observation card represents a sensor input; the cue says Inspect here where the operator can see it. The operator separately records pass or fail with an inspection ID. Only accepted confirmations update completed and passed counts.</desc>
+<defs>
+ <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0l10 5-10 5z" fill="#275c92"/></marker>
+</defs>
+<rect width="480" height="365" rx="18" fill="#edf4fd"/>
+<g font-family="system-ui,sans-serif" fill="#142f4f">
+ <text x="18" y="27" font-size="21" font-weight="700">Prove the inspection, not just arrival</text>
+ <path d="M60 144 293 76 439 132 207 200Z" fill="#f3e0bd" stroke="#b1936a" stroke-width="2"/>
+ <path d="M60 144 207 200 207 211 60 155Z" fill="#c9a978" stroke="#a88c61" stroke-width="1.5"/>
+ <path d="M207 200 439 132 439 143 207 211Z" fill="#d7b987" stroke="#a88c61" stroke-width="1.5"/>
+ <path d="M91 139 323 71 323 83 91 151Z" fill="#c9a978" stroke="#a88c61" stroke-width="1.5"/>
+ <path d="M120 152 236 118" fill="none" stroke="#275c92" stroke-width="3" marker-end="url(#a)"/>
+ <path d="M259 102 327 129 282 141 214 115Z" fill="none" stroke="#236aa7" stroke-dasharray="5 4" stroke-width="2"/>
+ <g stroke="#9e7e52" stroke-width="1.8">
+  <path d="M253 86 302 71 349 90 300 105Z" fill="#e9cc96"/>
+  <path d="M253 86 300 105 300 137 253 118Z" fill="#cfa872"/>
+  <path d="M300 105 349 90 349 122 300 137Z" fill="#b9935f"/>
+ </g>
+ <path d="M276 79 322 98 322 108 333 105 333 94 286 76Z" fill="#a98d67" opacity=".7"/>
+ <path d="M275 143 280 158 293 158" fill="none" stroke="#275c92" stroke-width="1.6"/>
+ <rect x="294" y="147" width="150" height="22" rx="5" fill="#fff" stroke="#a4bfdf"/><text x="299" y="163" font-size="14" font-weight="600">Inspection mark</text>
+ <text x="66" y="106" font-size="14" font-weight="600">Move by hand</text>
+ <rect x="15" y="42" width="134" height="43" rx="7" fill="#fff" stroke="#a4bfdf"/>
+ <text x="82" y="59" font-size="13" text-anchor="middle">Observation card</text><text x="82" y="76" font-size="16" font-weight="700" text-anchor="middle">PRESENT</text>
+ <rect x="345" y="38" width="119" height="44" rx="7" fill="#dcecff" stroke="#a4bfdf"/>
+ <text x="405" y="55" font-size="13" text-anchor="middle">Visible cue</text>
+ <text x="405" y="73" font-size="15" font-weight="700" text-anchor="middle">Inspect here</text>
+ <path d="M149 64h190" fill="none" stroke="#275c92" stroke-width="2" marker-end="url(#a)"/>
+ <rect x="16" y="223" width="448" height="128" rx="12" fill="#fff" stroke="#abc1d9" stroke-width="2"/>
+ <text x="30" y="246" font-size="17" font-weight="700">Separate event: the operator confirms</text>
+ <g fill="#dcecff" stroke="#a4bfdf" stroke-width="1.5">
+  <rect x="30" y="258" width="140" height="53" rx="7"/>
+  <rect x="208" y="258" width="242" height="53" rx="7"/>
+ </g>
+ <path d="M173 284h31" fill="none" stroke="#275c92" stroke-width="2" marker-end="url(#a)"/>
+ <g text-anchor="middle" font-size="14" font-weight="650">
+  <text x="100" y="279">Pass / fail</text><text x="100" y="297">Inspection ID</text>
+  <text x="329" y="279">Receiver counts once</text><text x="329" y="297">Completed ≠ passed</text>
+ </g>
+ <text x="30" y="334" font-size="14" fill="#375776">Paper first. A visible cue is not an inspection result.</text>
+</g>
+</svg>

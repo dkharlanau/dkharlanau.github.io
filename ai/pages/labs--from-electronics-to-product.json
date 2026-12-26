@@ -14,14 +14,14 @@
     "status": "reviewed",
     "verified": true,
     "last_reviewed": "2026-12-16",
-    "last_modified_at": "2026-12-19",
+    "last_modified_at": "2026-12-26",
     "evidence_review_mode": "Editorial review of the course sequence, starter exercises and linked technical references. No hardware construction or test results are claimed.",
     "publication_wave": null,
     "date_published": null,
-    "content_updated_at": "2026-12-19",
+    "content_updated_at": "2026-12-26",
     "last_reviewed_at": "2026-12-16",
     "schema_updated_at": null,
-    "significant_lastmod": "2026-12-19"
+    "significant_lastmod": "2026-12-26"
   },
   "search": {
     "intent": "How to turn an Arduino or ESP32 electronics prototype into a useful physical product",
