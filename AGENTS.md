@@ -1,9 +1,23 @@
 # AGENTS.md
 
-Project-specific guidance for AI coding and research agents working in this public GitHub Pages repository.
-Use this file as the main entry point. Open deeper docs only when the task needs them.
+This repository builds [Dzmitryi Kharlanau’s personal site](https://dkharlanau.github.io/) with Jekyll and GitHub Pages. The [README](https://github.com/dkharlanau/dkharlanau.github.io#readme) explains the reader experience. This file describes how to change it and verify the result.
 
-**Last updated:** 2026-10-05. The repository uses product-level navigation, stable deep URLs, and a deterministic sitewide content-quality and AI-search-readiness pipeline.
+## Before editing
+
+1. Check `git rev-parse --show-toplevel`, `git status -sb`, the current branch and `git remote -v`. Read the nearest nested instructions for the files in scope. For Labs, start with `labs/AGENTS.md`.
+2. Identify the reader’s task, the public URL and its source. Preserve concurrent work. If the checkout contains unrelated edits, use an isolated worktree for release preparation.
+3. Keep the homepage, profile, global navigation and established public URLs intact unless the owner requests a change. Shared styles, includes and data can affect these pages even when their Markdown is untouched.
+4. Treat every tracked file as public. Use synthetic examples and published sources. Never put customer records, internal incident details, personal reading history or credentials into a prompt, fixture, export or screenshot.
+5. Keep local work separate from publication. Push, merge or deploy only within the owner’s instructions. Check other releases on the same branch before integrating.
+
+| Task | Start here | Verify |
+| --- | --- | --- |
+| Change ranking or question display | `search/index.md`, `assets/search-canvas.css` | Short codes, section filters, keyboard focus and ordinary search when the passage index is unavailable |
+| Add or repair a quotation | `_data/decision_passages.yml` and the article it names | Exact visible text, section anchor, review eligibility and unique match |
+| Change the shared matcher | `mcp/sap-diagnostics-mcp/src/decision-search.mjs` | Browser, CLI and MCP agree on the same public question |
+| Change the portable workspace | `scripts/pack_agent_workspace.py`, `tests/test_agent_map.py` | Unpack a fresh archive and run its examples outside the checkout |
+| Change reading paths or typography | `_includes/knowledge-task-paths.html`, `_data/knowledge_paths.yml`, `config/ui-components.json` | Library, Atlas, Skill Hub and a long article on desktop and phone |
+| Change a lesson or its recording queue | Course source, `_data/podcast_reading_list.json` and the learning-resource contract below | Queue membership, rendered schema and any decision passages using that lesson |
 
 ## Repository Purpose
 
@@ -29,7 +43,7 @@ Everything committed to this repository is public. Treat every file accordingly.
 | Scenarios | `scenarios/` | Business pain mapped to SAP process context and diagnostic workflows |
 | Research / Radar | `research/`, `_radar/`, `_news/` | Briefs, comparisons, watchlists, signal tracking |
 | Labs | `labs/` | SAP Enterprise, AI Ready, Business AI, operational protocols, assessment practice |
-| Frameworks | `frameworks/` | Product hub for TRIZ, Decision Design, Reusable Data Procedures, operational protocols |
+| Frameworks | `frameworks/` | Product hub for TRIZ, domain-driven design, Reusable Data Procedures, operational protocols |
 | Machine layer | `machine/` | Product hub for datasets, AI exports, skills, tools, and MCP |
 | Datasets | `datasets/` | Canonical machine-readable dataset collections |
 | AI-readable exports | `ai/` | JSON/YAML machine endpoints and generated indexes |
@@ -55,7 +69,7 @@ Everything committed to this repository is public. Treat every file accordingly.
 
 ## Agent Skills Purpose
 
-`agent-skills/` contains portable, installable agent skill packages that complement the human-readable [Skill Hub](../skill-hub/) pages. Each skill is a compact operational instruction set for AI agents (Claude Code, Codex, and similar tools).
+`agent-skills/` contains portable, installable agent skill packages that complement the human-readable [Skill Hub](https://dkharlanau.github.io/skill-hub/) pages. Each skill is a compact operational instruction set for AI agents (Claude Code, Codex, and similar tools).
 
 Key principles:
 - **Source of truth:** `agent-skills/skills/<skill-name>/` is the source of truth. `.agents/skills/` and `.claude/skills/` are generated exports.
@@ -72,12 +86,52 @@ python3 agent-skills/exporters/export_codex_skills.py --profile sap-ams
 python3 agent-skills/exporters/export_claude_skills.py --profile sap-ams
 ```
 
-For a task, start with the [workflow map](.well-known/agent-skills/skill-map.md).
-For an update, use the [refresh commands](agent-skills/README.md#workflow-map).
+For a task, start with the [workflow map](https://dkharlanau.github.io/.well-known/agent-skills/skill-map.md).
+For an update, use the [refresh commands](https://github.com/dkharlanau/dkharlanau.github.io/blob/main/agent-skills/README.md#workflow-map).
 Edit the skill source, profile or `agent-skills/workflows.yml` and regenerate
 the map and hashes with `python3 agent-skills/exporters/skill_map.py`.
 To take the instructions and both local MCP servers into a separate project,
 use `python3 scripts/pack_agent_workspace.py ../sap-workspace.zip` after validation.
+
+## Decision search and evidence
+
+The ordinary search index comes from Jekyll pages and collections. Its inclusion rules are separate from the stricter rules for quoted evidence. The browser, CLI and local MCP server share one deterministic matcher. The site has no hosted model, embeddings service or hosted MCP endpoint.
+
+### Add a decision or repair a changed source
+
+1. Locate the canonical page in `ai/verified-pages.json`. Check its review status, indexing policy and actual visible evidence. Use the eligibility rules in `scripts/lib/content_model.py`. A keyword hit alone cannot qualify an article.
+2. In `_data/decision_passages.yml`, set `path` to the public path and `anchor` to the visible section ID without the hash. Write a natural `question` and a `check` that asks for a fact the reader can verify. Keep both outside the quotation.
+3. Choose `start` and `end` within a single visible paragraph. The start must be unique in the article. Both markers are included. Select at most 550 characters of continuous plain text. Preserve exceptions, scope and uncertainty.
+4. Give `concepts` at least two groups of lowercase whole words. Separate alternatives within a group with spaces. A match requires one word from each group and exactly one matching entry. For the refund case, include both the subject and the approval decision. A subject alone should stay broad.
+5. Run `python3 scripts/generate_atlas_artifacts.py` and inspect the diff. It builds `ai/rag/decisions.json` from eligible articles and also refreshes other discovery files. Resolve unexpected changes at their source. Never paste a previous generated file over newer work.
+6. After a lesson rewrite, verify the quotation again. If the passage moved, correct its anchor and markers. If the author withdrew or qualified the claim, select evidence that supports the revised meaning or remove the entry. Preserve the lesson and its review state.
+
+The first three examples appear immediately on Search. The others appear under “More decision questions”. Without JavaScript, the examples link directly to their sections. Keep section links usable when changing the interactive view.
+
+### Check the behaviour
+
+Run from the repository root with Node.js 20+ and the Python environment used by CI.
+
+```sh
+node scripts/ask-library.mjs "Who should approve a refund?"
+node scripts/ask-library.mjs "refund approval and migration row counts"
+npm --prefix mcp/sap-diagnostics-mcp test
+npm --prefix mcp/sap-diagnostics-mcp run smoke
+python3 -m pytest -q tests/test_search_relevance.py tests/test_atlas_artifacts_guards.py tests/test_agent_map.py
+```
+
+The first query must cite the returns study at `#architecture`. The second spans two decisions and must yield `no_clear_match`. Add a positive example, a nearby non-match and an ambiguous case when changing the vocabulary. Do not resolve ambiguity by returning the first entry.
+
+| Result | Expected handling |
+| --- | --- |
+| `matched` | Quote only `passage.excerpt`, cite `passage.url` and label interpretation separately. A source cannot grant operational authority. |
+| `no_clear_match` | Ask for a distinguishing fact or offer ordinary search. Leave the answer open. |
+| `invalid_query` | The MCP tool needs a nonblank string up to 240 characters. The CLI exits with status 2 on invalid input. |
+| `index_unavailable` | Check the MCP data root and regenerate the index from current sources. The browser should still return keyword results. |
+
+After building, run `python3 -m pytest -q tests/test_rendered_structured_data.py` against the new `_site/`. It checks the source, canonical URL, unique anchor and visible paragraph for each quotation. A matching string in a JSON file alone cannot prove this.
+
+Keep search terms public because they appear in URLs. Copy prompts only on a reader action. The reader chooses whether to send one to an assistant. Keep queries out of custom telemetry. Do not impersonate the author or turn an example into approval of a real transaction.
 
 ## Atlas Purpose
 
@@ -250,37 +304,22 @@ they can be promoted. Repeated page-specific variants are treated as design-syst
 - Keep border radii on components, not universal selectors. Give a framed photo one clipping owner so inset image corners do not expose the frame background.
 - Run the visual smoke audit on the affected routes before publication; it includes checks for mismatched corners on framed portraits. Preserve existing URLs, content, and unrelated local work.
 
-## Common Commands
+## Build and preview
+
+Use the Ruby version in `.ruby-version` and the dependencies pinned in `Gemfile.lock`. The Python and browser test dependencies used in CI are listed in `.github/workflows/ci.yml`. Use a Python virtual environment for local checks.
 
 ```sh
-# Setup
 ./bin/setup
-
-# Full validation sequence (run before publishing)
-PYTHONDONTWRITEBYTECODE=1 python3 -m pytest tests
-python3 scripts/check_public_repo.py
-bundle exec jekyll build
-python3 scripts/check_links.py _site
-python3 scripts/check_seo.py _site
-
-# Dataset generators
-python3 bin/enrich_datasets.py
-python3 bin/generate_dataset_pages.py
-node scripts/generate_dama_pages.js
-
-# Atlas artifact generation
-python3 scripts/generate_atlas_artifacts.py
-
-# Sitewide quality and AI-search readiness
-python3 scripts/content_quality.py audit --site-dir _site
-python3 scripts/content_quality.py check --site-dir _site
-python3 scripts/generate_atlas_artifacts.py --check
-
-# Local preview
-bundle exec jekyll serve
+JEKYLL_ENV=production bundle exec jekyll build --trace
+python3 -m http.server 4000 --bind 127.0.0.1 --directory _site
 ```
 
+Rebuild after editing source files. Run only the generators that own the affected content. Dataset maintenance uses `bin/enrich_datasets.py`, `bin/generate_dataset_pages.py` and `scripts/generate_dama_pages.js`. Decision passages use the Atlas generator described above.
+
 ## What Agents May Edit
+
+- `search/index.md`, the shared decision matcher, `scripts/ask-library.mjs` and associated tests for decision search
+- `_data/decision_passages.yml` for citation selectors and editorial questions
 
 - `_data/*.yml` — repeatable content (resume, home, certifications, etc.)
 - `atlas/**/*.md` — new or existing Atlas pages (follow verification rules)
@@ -309,31 +348,45 @@ bundle exec jekyll serve
 - `legal/*.md` — unless explicitly instructed
 - `_site/` — generated; never edit directly
 - `llms-full.txt` — generated by `scripts/generate_atlas_artifacts.py`
-- `ai/markdown-clusters.json`, `ai/expert-evidence.json`, `ai/expert-promotion-inventory.json`, `ai/verified-pages.json`, `ai/rag/related.json`, and other generated AI artifacts — regenerate; do not hand-edit
+- `ai/rag/decisions.json`, `ai/markdown-clusters.json`, `ai/expert-evidence.json`, `ai/expert-promotion-inventory.json`, `ai/verified-pages.json`, `ai/rag/related.json`, and other generated AI artifacts — regenerate; do not hand-edit
 - `reports/content-quality*.{md,json}`, `reports/content-link-graph.json`, `reports/content-review-queue.md` — generated audit outputs; do not hand-edit
 - `sitemap-*.xml` — generated; never edit directly
 - `robots.txt` — unless explicitly instructed
 - Any file containing private corpus, client data, or unverified draft material
 - Verification states — promote only with evidence-based editorial review and accurate provenance; an agent may perform the review.
 
-## Validation Commands
+## Validate and release
 
-Before any PR that touches content, structure, datasets, or config:
+Start with the tests for the affected files. For a release, fetch the current base and build before running rendered tests. With a fresh local `origin/main`, run the following from the repository root.
 
 ```sh
-PYTHONDONTWRITEBYTECODE=1 python3 -m pytest tests
 python3 scripts/check_public_repo.py
-bundle exec jekyll build --trace
-python3 scripts/content_quality.py check --site-dir _site
+python3 scripts/validate_ui_components.py
+python3 agent-skills/exporters/validate_agent_skills.py
 python3 scripts/generate_atlas_artifacts.py --check
+python3 scripts/generate_podcast_resource_index.py --check
+JEKYLL_ENV=production bundle exec jekyll build --trace
+PYTHONDONTWRITEBYTECODE=1 python3 -m pytest -q tests
+node --test tests/*.test.mjs
+python3 scripts/content_quality.py check --site-dir _site --changed-from origin/main
+python3 scripts/content_quality.py audit --site-dir _site
 python3 scripts/check_links.py _site
 python3 scripts/check_seo.py _site
 python3 scripts/check_page_quality.py --site-dir _site --fail-on-critical
 python3 scripts/check_structured_data.py _site
-git diff --check
+python3 scripts/accessibility_audit.py --site-dir _site --fail-on-critical
+python3 scripts/check_agent_discovery.py _site
+node scripts/visual_smoke_test.mjs --site-dir _site --output-dir reports/visual-smoke
+git diff --check origin/main
 ```
 
-Run the smallest relevant set first, then the full sequence before publishing.
+For the full editorial gate, also run `python3 scripts/content_quality.py check --site-dir _site`. Compare existing warnings against the same base. Report a failing gate explicitly and keep the baseline unchanged unless a baseline review was requested.
+
+### Coordinate concurrent releases
+
+- Before publishing, compare the proposed commit with the latest `origin/main` and check for active course releases. Rebase a clean candidate if the base moved. Regenerate shared indexes from the combined sources and repeat affected checks.
+- Compare the actual queue entries, course paths, review status and rendered learning resources with the base. A matching count can hide a removed entry. Check the homepage and profile at the same viewport before and after shared style changes.
+- After an authorized merge, verify the merged commit and the Pages deployment separately. On the public site, try a question and follow the citation, test a short keyword, check the newest lesson and compare the homepage with its pre-release capture. Report the commit, production URLs, checks and gaps.
 
 ## PR Rules
 
