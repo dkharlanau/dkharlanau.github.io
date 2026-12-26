@@ -14,14 +14,14 @@
     "status": "reviewed",
     "verified": true,
     "last_reviewed": "2026-12-19",
-    "last_modified_at": "2026-12-19",
+    "last_modified_at": "2026-12-26",
     "evidence_review_mode": "Editorial and Arduino reference review, with offline checks of the state transitions. No board run claimed.",
     "publication_wave": null,
     "date_published": null,
-    "content_updated_at": "2026-12-19",
+    "content_updated_at": "2026-12-26",
     "last_reviewed_at": "2026-12-19",
     "schema_updated_at": null,
-    "significant_lastmod": "2026-12-19"
+    "significant_lastmod": "2026-12-26"
   },
   "search": {
     "intent": "how to turn noisy sensor readings into device states with hysteresis",
@@ -64,6 +64,10 @@
     {
       "title": "Arduino Built-In Examples: State Change Detection",
       "url": "https://docs.arduino.cc/built-in-examples/digital/StateChangeDetection/"
+    },
+    {
+      "title": "Texas Instruments comparator with and without hysteresis",
+      "url": "https://www.ti.com/tool/CIRCUIT060073"
     }
   ],
   "factual_review": {

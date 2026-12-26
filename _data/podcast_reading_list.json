@@ -1004,6 +1004,16 @@
           "words": 2658,
           "minutes_low": 18,
           "minutes_high": 23
+        },
+        {
+          "number": 4,
+          "title": "From Readings to States",
+          "url": "/labs/from-electronics-to-product/from-readings-to-states/",
+          "source": "labs/from-electronics-to-product/from-readings-to-states.md",
+          "stop_before": "After listening",
+          "words": 2698,
+          "minutes_low": 18,
+          "minutes_high": 23
         }
       ]
     }

@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="440" viewBox="0 0 960 440" role="img" aria-labelledby="title desc">
+<title id="title">The same reading can retain two different states</title>
+<desc id="desc">On approach from 15 to 12 centimetres the previous confirmed clear state is retained; two readings at or below 11 confirm present. Moving away through 12 retains present until 13 clears it. Startup or a missing echo resets to unknown.</desc>
+<defs><marker id="arr" markerWidth="9" markerHeight="9" refX="8" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 L8 4 L0 8Z" fill="#356994"/></marker></defs>
+<rect width="960" height="440" rx="16" fill="#f3f7fc"/>
+<g font-family="Arial,sans-serif" fill="#173653">
+<text x="30" y="40" font-size="25" font-weight="bold">Two limits, one remembered state</text>
+<text x="30" y="66" font-size="15">Illustrative parking guide • distances in centimetres • schematic, not to scale • not a safety control</text>
+<rect x="325" y="90" width="300" height="238" rx="8" fill="#e6eef6"/>
+<text x="475" y="112" font-size="16" font-weight="bold" text-anchor="middle">Between limits: retain the state</text>
+<path d="M325 119 V329 M625 119 V329" stroke="#7695b2" stroke-width="2" stroke-dasharray="6 5"/>
+<text x="325" y="350" text-anchor="middle" font-size="16" font-weight="bold">11 cm</text><text x="475" y="350" text-anchor="middle" font-size="16">12 cm</text><text x="625" y="350" text-anchor="middle" font-size="16" font-weight="bold">13 cm</text>
+<text x="36" y="145" font-size="17" font-weight="bold">Approach</text>
+<path d="M825 170 H314" stroke="#356994" stroke-width="3" fill="none" marker-end="url(#arr)"/>
+<circle cx="825" cy="170" r="8" fill="#fff" stroke="#356994" stroke-width="3"/>
+<circle cx="475" cy="170" r="8" fill="#fff" stroke="#356994" stroke-width="3"/>
+<text x="825" y="150" text-anchor="middle" font-size="15">15 cm</text>
+<text x="475" y="150" font-size="16" font-weight="bold" text-anchor="middle">CLEAR</text>
+<rect x="36" y="160" width="272" height="63" rx="9" fill="#d8eaf8" stroke="#467aa6"/>
+<text x="50" y="184" font-size="16" font-weight="bold">Two consecutive readings ≤11</text><text x="50" y="207" font-size="16">Confirm PRESENT</text>
+<text x="36" y="260" font-size="17" font-weight="bold">Move away</text>
+<path d="M170 288 H638" stroke="#356994" stroke-width="3" fill="none" marker-end="url(#arr)"/>
+<circle cx="170" cy="288" r="8" fill="#fff" stroke="#356994" stroke-width="3"/>
+<circle cx="475" cy="288" r="8" fill="#fff" stroke="#356994" stroke-width="3"/>
+<text x="170" y="313" text-anchor="middle" font-size="15">Confirmed close</text>
+<text x="475" y="268" text-anchor="middle" font-size="16" font-weight="bold">PRESENT</text>
+<rect x="642" y="261" width="282" height="63" rx="9" fill="#d8eaf8" stroke="#467aa6"/>
+<text x="658" y="286" font-size="16" font-weight="bold">One reading ≥13</text><text x="658" y="308" font-size="16">Establish CLEAR</text>
+<rect x="36" y="370" width="888" height="46" rx="9" fill="#fff" stroke="#9fb4c9"/>
+<text x="52" y="398" font-size="16" font-weight="bold">Startup or no echo → UNKNOWN</text><text x="505" y="398" font-size="16">Reset confirmation; require new evidence.</text>
+</g>
+</svg>
