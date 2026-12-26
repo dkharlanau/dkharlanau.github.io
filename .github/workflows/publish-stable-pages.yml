@@ -16,6 +16,9 @@ on:
       - 'agent-tools/**'
       - 'ai/**'
       - 'assets/**'
+      - 'ask/**'
+      - 'decisions/**'
+      - 'scripts/build_decision_evidence.py'
       - 'atlas/**'
       - 'datasets/incident-lab/**'
       - 'labs/ai-ready/**'
@@ -128,6 +131,9 @@ jobs:
         with:
           source: ./
           destination: ./_site
+
+      - name: Build cited passages for the Decision Desk
+        run: python3 scripts/build_decision_evidence.py _site
 
       - name: Check hidden files and agent discovery before packaging
         run: python3 scripts/check_agent_discovery.py _site

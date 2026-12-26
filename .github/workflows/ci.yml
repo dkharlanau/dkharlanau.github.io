@@ -80,6 +80,11 @@ jobs:
       - name: Build Jekyll site
         run: bundle exec jekyll build --trace
 
+      - name: Build cited passages for the Decision Desk
+        run: |
+          python3 scripts/build_decision_evidence.py _site
+          node --test tests/decision_desk.test.mjs
+
       - name: Verify agent skills, MCP routing and published discovery
         run: |
           python3 agent-skills/exporters/validate_agent_skills.py

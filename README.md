@@ -30,6 +30,36 @@ opens the passage in Search, where you can copy a section citation or download
 an RIS record. The exercises work without an AI account. The offline JSON and
 MCP lookup include the same teaching notes under `passage.exercise`.
 
+## Ask the library about a decision
+
+Try “Our order timed out. Should we retry it?” in the [Decision Desk](ask/index.html).
+The browser matches a worked case or retrieves relevant article sections. It keeps
+the question in the tab. Open a numbered reference to read the exact passage.
+Only that passage quotes the author.
+
+For an adaptive answer on your own Mac, build the public site, then run the
+local edition with an existing llama.cpp server and GGUF model. It needs Node 22+
+and a server that supports Unix sockets, reasoning control and JSON schemas.
+The Mac launcher detects a local LM Studio Qwen 3.5 9B installation. You can also
+set `DESK_SERVER` and `DESK_MODEL` to your own absolute file paths.
+
+```sh
+JEKYLL_ENV=production bundle exec jekyll build --trace
+python3 scripts/build_decision_evidence.py _site
+scripts/decision-desk/Start.command
+```
+
+Open [the local edition](http://127.0.0.1:4201/). Choose **Change one fact** and
+add “The receiver confirms one completed order under the same reference.”
+Each change revisits the original question. Use **Start over** for a new one.
+The local process unloads idle weights after 15 minutes. Ctrl+C stops it.
+
+The model sees only the question, the optional change, relevant text and
+instructions. It has no tools, account access or authority to act. The application
+selects the sources and validates citation numbers. A valid link cannot establish
+that an inference is sound. Check the evidence and local rules. Use public or
+fictional cases and keep sensitive information out of both editions.
+
 ## Follow a decision back to its source
 
 [Who should approve a refund?](https://dkharlanau.github.io/search/?q=Who+should+approve+a+refund%3F)
@@ -111,6 +141,7 @@ Use the Ruby version in [`.ruby-version`](.ruby-version) and Bundler. From the r
 ```sh
 bundle install
 JEKYLL_ENV=production bundle exec jekyll build --trace
+python3 scripts/build_decision_evidence.py _site
 python3 -m http.server 4000 --bind 127.0.0.1 --directory _site
 ```
 
