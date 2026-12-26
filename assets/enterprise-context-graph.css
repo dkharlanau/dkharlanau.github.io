@@ -325,7 +325,7 @@
 
 .context-graph .ecg-drill-list { border-top:1px solid var(--ecg-dark); }
 .context-graph .ecg-drill-list details { border-bottom:1px solid var(--ecg-line); }
-.context-graph .ecg-drill-list summary { display:grid; grid-template-columns:4rem minmax(10rem,.6fr) minmax(18rem,1.4fr); gap:1rem; align-items:center; padding:1.05rem 0; cursor:pointer; }
+.context-graph .ecg-drill-list summary { display:grid; overflow-wrap:anywhere; grid-template-columns:4rem minmax(10rem,.6fr) minmax(18rem,1.4fr); gap:1rem; align-items:center; padding:1.05rem 0; cursor:pointer; }
 .context-graph .ecg-drill-list summary span { color:var(--ecg-accent); font-family:var(--font-mono); font-size:.875rem; }
 .context-graph .ecg-drill-list summary strong { font-size:.86rem; }
 .context-graph .ecg-drill-list summary small { color:var(--ecg-soft); font-size:.8125rem; line-height:1.45; }

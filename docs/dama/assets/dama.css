@@ -247,7 +247,7 @@ select {
   color: var(--muted);
 }
 
-.page :is(h1, h2, h3, code, a, .tag) { overflow-wrap: anywhere; }
+.page :is(h1, h2, h3, p, code, a, .tag) { overflow-wrap: anywhere; }
 .page section > table { display: block; max-width: 100%; overflow-x: auto; }
 .dama-footer { margin-top: 2.5rem; padding-top: 1rem; border-top: 1px solid var(--border); color: var(--muted); font-size: .9375rem; }
 .dama-footer p { margin: .35rem 0; }
