@@ -7,10 +7,10 @@ status: reviewed
 verified: true
 robots: index,follow
 sitemap: true
-last_reviewed: 2026-12-19
-last_modified_at: 2026-12-19
+last_reviewed: 2026-12-26
+last_modified_at: 2026-12-26
 evidence_review_mode: selective_or_heuristic
-review_method: "Editorial and source review, offline comparison and negative control checked in Python, diagram inspected. No sensor, vision model or participant tested."
+review_method: "Editorial and primary source review, original two-rule and extended three-design offline comparisons executed in Python, both diagrams inspected. No sensor, trained vision model, participant, memory or latency benchmark tested."
 search_intent: "how to compare a sensor threshold and a second signal before choosing edge AI"
 hide_global_cta: true
 tags: [electronics, embedded-systems, industrial-design, product-engineering]
@@ -24,6 +24,10 @@ related:
 source_links:
   - title: "Edge Impulse: Model testing on held-out test data"
     url: https://docs.edgeimpulse.com/studio/projects/model-testing
+  - title: "OpenCV — Detection of ArUco markers"
+    url: https://docs.opencv.org/4.13.0/d5/dae/tutorial_aruco_detection.html
+  - title: "LiteRT for Microcontrollers"
+    url: https://developers.google.com/edge/litert/microcontrollers/overview
 # ai-discovery-managed:start
 structured_data:
   type: TechArticle
@@ -45,19 +49,31 @@ semantic_links:
 
 **From Electronics to Product · Module 04 · Lesson 11**
 
-**Principle: start with the simplest rule that can see what matters.** If two situations look identical to your sensor but need different decisions, changing the threshold cannot tell them apart. Find the missing observation before adding a model.
+**Principle: start with the simplest rule that can see what matters.** Intelligence in a product begins with information. If two situations look exactly the same to a sensor but require different decisions, we cannot solve the problem by changing the software alone. The device needs a better observation, a better physical design, or perhaps both.
 
 ## The problem: the guide lights up for the wrong thing
 
-Put yourself back at the [tabletop parking guide](/labs/from-electronics-to-product/from-a-signal-to-a-business-event/). Its original job was to say when a cardboard box reached the mark. A distance sensor and a light were enough to try that idea. Now change the job. The guide sits at a sorting bench, where an operator wants a cue only when a tray of the right kind reaches the mark. A spare piece of cardboard can be at exactly the same distance as the tray. If both stay there for the same time, neither a narrower distance threshold nor a longer wait separates them.
+Return to the [tabletop parking guide](/labs/from-electronics-to-product/from-a-signal-to-a-business-event/) from our earlier lessons. It originally had a straightforward purpose. When someone moved a cardboard box to the mark, an ultrasonic distance sensor and a small electronic board helped the person recognise that position. The board confirmed the state and switched on an LED. We did not need to identify the box.
 
-I would ask the operator to show me those two situations side by side. Which difference can they see that the device cannot? Perhaps the right tray always has a tab at one corner. If we design the guide so the tab must reach a marked slot, the slot gives us a second observation. In the paper exercise, a reader simply writes “yes,” “no,” or “unknown” for the tab. A physical design might use a suitably placed switch, but the exercise does not need one. The point is to make a business distinction observable, not to add electronics for its own sake.
+Now put the guide at a sorting bench. The operator wants the light only when the correct kind of tray reaches the mark. Someone leaves a scrap of cardboard in the same position. Both objects are ten centimetres from the sensor, both stay there for the same amount of time, and both give the same distance measurements. The device lights up for both, even though the operator would like different results.
+
+Is this a bad sensor? Not necessarily. It measures distance, and the distance is the same in both cases. The problem is that we have changed the meaning of the requested decision without changing what the device can observe. Moving the threshold from eleven to ten centimetres does not help if both objects are ten centimetres away. Waiting for three measurements instead of two may improve stability, but it does not establish which object is there.
+
+Before I think about AI, I want to know what a person notices when they identify the correct tray. Perhaps all the trays have a small tab in the same corner. The piece of cardboard does not. With a simple physical guide, the tab can be made to line up with a slot. A switch or an optical sensor placed at the slot could detect that additional feature. The distance signal tells us that something has reached the mark. The tab signal tells us something about its shape. Now a simple rule can combine those two observations.
+
+Here is a particularly useful way to think about electronics. A component has a physical property it responds to, and the program receives a representation of that response. A distance sensor does not return the meaning of an object. A switch does not return the word correct. It reports a condition at its position. The program can interpret both readings only within the assumptions of the design. A wrong tray with a similar tab could still be accepted. So the mechanical shape, location of the switch and the set of objects that can reach the guide matter as much as the code.
+
+A physical change can sometimes remove the uncertainty more cheaply than a second sensor. If the sorting tray fits into a particular shape and the wrong object cannot fit, the shape itself does part of the work. A simple jig, a fixed support that positions the tray, can make the sensor readings more repeatable. It must also be easy for the operator to use. A perfectly precise slot that makes people struggle with every tray might be a poor product even if it solves the technical classification problem.
 
 ## Compare the same situations, not two demonstrations
 
-Think through four cases before looking at code. The right tray arrives and both signs are clear. The cardboard scrap arrives with no tab. A right tray arrives, but the tab is hidden. A right tray arrives, and the tab takes too long to confirm. If your test only contains the first two, the extra signal looks like a clean win. The other two tell you what that extra signal costs the operator.
+We can test that design on paper before changing the electronics. Take a right tray with a visible tab, the cardboard scrap without one, a right tray whose tab is hidden and another right tray whose tab takes too long to confirm. Establish the expected answer independently, based on which tray the operator actually placed. Do not let the sensor reading define whether the tray is correct. Otherwise the rule that uses that sensor would win by definition.
 
-Use a separate answer key. For example, label the tray type on the back of each case card before writing the sensor observations on the front. The person scoring can read the back, but the program can use only the front. If you let the tab decide which trays are correct in the answer key, the tab rule will look better by definition. And for timing, start the clock at the same point for both designs. In the exercise it is the moment the object reaches the mark. Count wrong cues, missing cues and late cues separately. A light that eventually comes on may still miss the moment the operator needs it.
+The distance-only rule will give a cue for every object that reaches the mark. It can be fast and simple, but it will accept the wrong object. The second rule checks distance and tab together. It should reject the scrap, but it may leave the operator waiting when the tab cannot be observed. If the tab appears later than the deadline, a correct cue is no longer a useful timely cue. In an actual product, an old positive result should not light the display for another object.
+
+This is the difference between a technical demonstration and a comparison. A demonstration of the second rule might show two correctly classified objects. A comparison asks both designs to deal with the same cases, including failures. We record four things: correct cues delivered on time, false cues for the wrong object, missed cues for the right object, and late cues. When the system cannot decide, we also record a request for review. That review may be a missed automatic cue for a good tray. It is not an additional object or a second error to add to the same case.
+
+The cost of those outcomes determines what we build. At a desk where a person checks each tray individually, an occasional review may be easy. On a busy line, a review could interrupt the flow of work. A false cue could send the wrong tray to the wrong station. Neither quantity is automatically more important than the other. Agree on the priority before looking at the scores. Then a team can compare two designs using the same rule rather than change its priorities to match a favourite technology.
 
 <figure>
   <img src="/assets/img/from-electronics-to-product/lesson-11-rule-comparison.svg" width="480" height="330" loading="lazy" decoding="async" alt="A tray and a cardboard scrap both give a near reading. The second observation, whether the tray tab is present, distinguishes the two examples. An unknown tab gives no automatic cue and calls for manual review.">
@@ -66,11 +82,38 @@ Use a separate answer key. For example, label the tray type on the back of each 
 
 ## When a model might earn a place
 
-If we can control the shape of the trays, I would try the tab or a mechanical guide first. A visual mark that a simple camera program can read is another option in a fixed scene. If trays vary too much for a tab or mark, image classification may help. That means a program looks at an image and estimates which class it belongs to. It needs input where the difference is visible, examples to learn from, and tests it did not learn from. It does not follow that a camera must replace the existing sensor. Distance might still tell the device *when* to look, while the camera helps decide *what* is there.
+There is a third way to obtain the information our distance sensor is missing. We can add a camera. Instead of one distance value, the camera supplies an image, which is a grid of pixels representing the light that reached it. An image can contain information about the shape of the tray, its markings and its position. But it can also contain shadows, background objects, reflections and someone's hand moving through the scene.
 
-There are practical constraints before that step: lighting, the field of view, what the camera will capture and how long it takes before the operator receives a useful signal. On a real bench, I would test new trays and sessions, not just nearby frames from the same recording. Try changes in angle, lighting and worn markings. Check whether an unrecognised object can reach manual review, then measure delay with the actual device and cue. [Edge Impulse's model-testing guide](https://docs.edgeimpulse.com/studio/projects/model-testing) shows one way to evaluate held-out examples if you get that far. There is no model or camera in the exercise below.
+A camera does not automatically mean AI. If we can print a distinctive mark on the right trays, a standard computer vision program may be enough. OpenCV, for example, can detect square visual markers from a specified set of codes. A marker that cannot be read is still an unknown result. This technique works by designing a recognisable feature and detecting it, rather than learning the appearance of every tray from examples. If it satisfies the operator's need, we have no reason to replace it with a neural network.
 
-The second signal is not a winner by default. If a wrong cue is cheap to correct but an operator gets stopped on a quarter of the good trays, the change may not pay off. If a wrong cue sends a tray down the wrong path, rejecting uncertain cases could make sense, as long as manual review is usable. Write those priorities before you compare results. Otherwise it is too easy to choose the metric that makes your preferred design look good.
+If there are many permitted tray shapes and markings cannot be introduced, a learned image classifier may be useful. It accepts an image or part of an image and produces scores for categories it was trained to recognise. In a fixed scene with one object at the mark, classification might be sufficient. If several objects can appear at once and the program needs to identify where each one is, object detection is a different task. It can supply locations as well as categories. Start with the problem we intend to solve, because a more complex model often needs more data and more processing.
+
+How does the learned approach work technically? First prepare examples of the input and the expected category. The training program adjusts the model's internal parameters, often called weights, so its output becomes better at predicting the supplied labels. Training can be done on a separate computer. On the workbench, the deployed model performs inference. That means it executes the learned calculation on a new image and returns a result. It does not have to learn again every time a tray moves to the mark.
+
+The camera and model need an agreed input format. A small classifier may expect an image of a fixed width and height, with a particular number of colour channels and a specific scale for the pixel values. Preparing that input is called preprocessing. The program might crop the area around the mark and resize it, but if the crop removes the corner that distinguishes the trays, the model cannot recover that evidence. Use the same intended preprocessing when training, testing and running the device.
+
+The result has another boundary. A high score for the correct-tray category is not a proof of correctness, and a score of ninety percent does not necessarily mean that ninety out of a hundred decisions like this will be correct. Model scores need independent evaluation. A rule in the application can choose to show a cue only above a chosen boundary, send low scores to a no-cue state and send uncertain or invalid inputs to review. A wrong object that receives a high score is still a false cue, even though the score is high. A threshold is a design choice about the use of the prediction, not a replacement for the sensor and training evidence.
+
+One interesting architecture is to keep the distance sensor. It tells the device when something is at the mark and can help trigger the camera processing. The camera and classifier tell the application something about the kind of object. The application combines the observations, checks whether the result is usable, and decides what to show. If the camera cannot respond, the distance reading does not become proof that the object is the correct tray. The operator needs a clear indication that the classification has not been confirmed.
+
+Where should this processing run? For a first experiment, a connected laptop with a camera is a sensible starting point. A Python program can use OpenCV to check a marker or a suitable local inference library to run a trained model. The microcontroller can continue reading the sensor and updating the local indicator. That lets us test the shape of the solution without assuming that our small electronics board can already process camera images.
+
+Edge AI means that processing and inference happen close to the source, perhaps in the product itself or on a nearby computer, instead of sending every frame to a remote service. A microcontroller can run some sufficiently small models. LiteRT for Microcontrollers, for example, provides an inference runtime for supported small platforms. The entire application has to fit, not merely the model file. The firmware needs memory for image data, intermediate calculations and other tasks. Only supported model operations can run, and the particular board must support the camera and runtime.
+
+A larger embedded computer can have more memory, more flexible camera libraries and sometimes an accelerator for inference. It may also use more power, need more space, generate more heat, and take longer to boot. It is worth avoiding an unnecessary board upgrade until we have measured the actual bottleneck. Quantization is one way to represent model values using fewer bits, which can reduce storage and memory needs and may improve speed on supported hardware. It can also change the result. Evaluate the converted model that will actually run on the product, rather than quote the accuracy of a different version tested on a laptop.
+
+<figure>
+  <img src="/assets/img/from-electronics-to-product/lesson-11-edge-path.svg" width="480" height="530" loading="lazy" decoding="async" alt="Distance sensor and board establish whether an object is at the mark. A separate camera, image preprocessing and local classifier provide a category estimate. Application logic checks position, category, uncertainty and timing before giving a cue or asking for review.">
+  <figcaption>The sensor and model contribute different observations. The application owns the final response; this is an architecture sketch, not a wiring diagram.</figcaption>
+</figure>
+
+How do we know whether a model is worth that extra effort? Collect examples from the physical setup where it is intended to work. Include different objects, lighting, camera positions and sessions. Keep a separate set of examples to adjust the decision rule, and reserve an independent test set for the final comparison. Several consecutive frames of the same tray are not several independent test trials. If frames from one recording are divided between training and testing, the model may have already seen nearly the same scene. A score from that test can overstate performance on a new tray.
+
+In the final test, compare the distance rule, the physical tab rule and the model-based rule on the same independently labelled arrivals. Measure the entire interval from arrival at the mark to the visible cue. Preparing an image, waiting for a response and updating the output all take time in addition to inference. A model may recognise the tray correctly and still take too long to be useful. Record the working system's timing, not just the number reported by a model engine. The original six-card exercise teaches that distinction. The expanded example compares three designs with invented inputs and timings to test the decision logic, not to benchmark actual equipment.
+
+Keep the camera pointed at the necessary work area, rather than collecting everything in the room. Decide which images, if any, need to be retained, and how to handle consent and access when real people might appear. Local inference can reduce the need to transmit raw images; it does not by itself prove that no information leaves the product. A device may have another network or telemetry function. Check the whole design. Use low-voltage equipment with compatible interfaces and keep moving parts, powered wiring and heat away from the person during physical testing. The paper and Python examples here need no hardware at all.
+
+If you are building your first product, start with the visible behaviour on the desk. Can the operator distinguish the states? Can the simplest device observe what it needs? What happens when a sensor cannot give that observation? Then, and only then, compare a model with the simpler design. A camera can add information, and a model can interpret it, but neither can invent missing evidence. The most useful result may be discovering that a more carefully designed physical feature already solves the problem.
 
 ## After listening: run six test cards
 
@@ -159,9 +202,163 @@ Before choosing what to build, try to make the tab easier to observe. Then compa
 
 **Remember: same reading, different decision? Find the missing signal.**
 
+### Compare a local model with the same rule
+
+The six-card exercise above compares two fixed rules. Here there are three candidates: distance only, distance and tab, and distance plus a visual classifier. We use ten new paper cases with an independent answer key. The classifier scores and timestamps are explicitly prepared values, not predictions from an actual model or measurements from a camera.
+
+The visual rule uses fixed illustrative thresholds: a score of at least 0.80 is a candidate cue, a score at or below 0.20 means no cue, and the middle range or an invalid/missing score goes to review. The thresholds are assumed to have been selected before examining the test cards. The test does not train or calibrate the model. Every observation time is measured from the same hypothetical arrival point, and each design adds the same illustrative 20 milliseconds for updating its cue. For the comparison, a would-be late positive is counted as late; in a real product the application must suppress a stale cue independently.
+
+Save as `compare_designs.py` and run `python3 compare_designs.py` with Python 3.10 or later. Before running it, predict the results for a wrong tray with a tab, a good tray in glare, and a wrong tray with a high visual score. Which rule fails, and why? Check the strict acceptance limits first: no false cues, at least four timely cues and at most two reviews. Then consider how a different trial requirement changes the choice without changing any observation.
+
+~~~python
+"""Compare decision rules using prepared observations, not model outputs."""
+from dataclasses import dataclass, replace
+from math import isfinite
+
+
+@dataclass(frozen=True)
+class Case:
+    name: str
+    correct: bool  # independent label, used ONLY by the scorer
+    near: bool | None
+    tab: bool | None
+    distance_ms: int
+    tab_ms: int
+    score: float | None
+    model_ms: int
+
+
+CASES = [
+    Case("right tray", True, True, True, 120, 150, .90, 200),
+    Case("scrap", False, True, False, 120, 170, .10, 180),
+    Case("hidden tab", True, True, None, 120, 210, .90, 240),
+    Case("wrong tray with tab", False, True, True, 120, 150, .15, 210),
+    Case("glare", True, True, True, 120, 160, .50, 180),
+    Case("slow second signals", True, True, True, 120, 340, .92, 310),
+    Case("mark clear", False, False, False, 120, 160, .99, 160),
+    Case("unfamiliar wrong tray", False, True, False, 120, 160, .88, 220),
+    Case("distance unknown", True, None, True, 120, 160, .99, 160),
+    Case("camera unavailable", True, True, True, 120, 160, None, 180),
+]
+CUE_OVERHEAD_MS = 20  # illustrative fixed output time for every rule
+
+
+def distance_rule(c):
+    if c.near is None:
+        return "REVIEW", None
+    if not c.near:
+        return "NO_CUE", None
+    return "CUE", c.distance_ms + CUE_OVERHEAD_MS
+
+
+def tab_rule(c):
+    if c.near is not True:
+        return distance_rule(c)
+    if c.tab is None:
+        return "REVIEW", None
+    if not c.tab:
+        return "NO_CUE", None
+    return "CUE", max(c.distance_ms, c.tab_ms) + CUE_OVERHEAD_MS
+
+
+def vision_rule(c, low=.20, high=.80):
+    if not 0 <= low < high <= 1:
+        raise ValueError("Invalid decision thresholds")
+    if c.near is not True:
+        return distance_rule(c)
+    if c.score is None or not isfinite(c.score) or not 0 <= c.score <= 1:
+        return "REVIEW", None
+    if c.score >= high:
+        return "CUE", max(c.distance_ms, c.model_ms) + CUE_OVERHEAD_MS
+    if c.score <= low:
+        return "NO_CUE", None
+    return "REVIEW", None
+
+
+def score(rule, cases=CASES, deadline_ms=300):
+    result = dict(on_time=0, false=0, missed=0, late=0, review=0)
+    for c in cases:
+        decision, at = rule(c)
+        if decision == "REVIEW":
+            result["review"] += 1
+        if c.correct:
+            if decision != "CUE":
+                result["missed"] += 1
+            else:
+                result["on_time" if at <= deadline_ms else "late"] += 1
+        elif decision == "CUE":
+            result["false"] += 1
+    return result
+
+
+def passes(result, max_false, minimum_timely, max_review):
+    return (result["false"] <= max_false
+            and result["on_time"] >= minimum_timely
+            and result["review"] <= max_review)
+
+
+if __name__ == "__main__":
+    rules = (distance_rule, tab_rule, vision_rule)
+    counts = [score(r) for r in rules]
+    assert counts[0] == dict(on_time=5, false=3, missed=1, late=0, review=1)
+    assert counts[1] == dict(on_time=3, false=1, missed=2, late=1, review=2)
+    assert counts[2] == dict(on_time=2, false=1, missed=3, late=1, review=3)
+    assert all(sum(d[k] for k in ("on_time", "missed", "late")) == 6
+               for d in counts)
+    assert not any(passes(d, 0, 4, 2) for d in counts)
+    assert [passes(d, 1, 3, 2) for d in counts] == [False, True, False]
+    assert distance_rule(CASES[0]) == distance_rule(CASES[1])
+    assert tab_rule(CASES[2]) == ("REVIEW", None)
+    assert tab_rule(CASES[3]) == ("CUE", 170)
+    assert vision_rule(CASES[3]) == ("NO_CUE", None)
+    assert vision_rule(CASES[4]) == ("REVIEW", None)
+    assert vision_rule(CASES[5]) == ("CUE", 330)
+    assert vision_rule(CASES[6]) == ("NO_CUE", None)
+    assert vision_rule(CASES[7]) == ("CUE", 240)
+    assert vision_rule(CASES[8]) == ("REVIEW", None)
+    assert vision_rule(CASES[9]) == ("REVIEW", None)
+    assert vision_rule(replace(CASES[0], score=float("nan"))) == ("REVIEW", None)
+    assert vision_rule(replace(CASES[0], score=1.2)) == ("REVIEW", None)
+    assert vision_rule(replace(CASES[0], score=.80)) == ("CUE", 220)
+    assert vision_rule(replace(CASES[0], score=.20)) == ("NO_CUE", None)
+    assert score(vision_rule, deadline_ms=400)["late"] == 0
+    assert score(vision_rule, deadline_ms=400)["false"] == 1
+    assert score(vision_rule, deadline_ms=400)["missed"] == 3
+    # Flipping the independent answer key must not change the rule output.
+    for rule in rules:
+        assert all(rule(c) == rule(replace(c, correct=not c.correct))
+                   for c in CASES)
+    try:
+        vision_rule(CASES[0], low=.9, high=.8)
+    except ValueError:
+        pass
+    else:
+        raise AssertionError("An invalid threshold interval was accepted")
+    for rule, result in zip(rules, counts):
+        print(rule.__name__, result)
+    print("Three paper designs compared; strict acceptance limits: none passes.")
+~~~
+
+Expected paper results:
+
+| Design | Timely correct cues | False cues | Missed correct cues | Late correct cues | Review requests |
+|---|---:|---:|---:|---:|---:|
+| Distance only | 5 | 3 | 1 | 0 | 1 |
+| Distance and tab | 3 | 1 | 2 | 1 | 2 |
+| Distance and illustrative model | 2 | 1 | 3 | 1 | 3 |
+
+The table contains no measured performance. The ten labels include six correct arrivals. For each rule the timely, missed and late correct cues add up to six. A review overlaps a missed automatic cue when the tray is correct. The physical rule misses a hidden tab; the candidate classifier handles that case in the fixture but misses glare and a missing camera result. It also accepts a wrong tray whose prepared score is high. The strict limits reject all three. With illustrative acceptance of at most one false cue, three or more timely cues and at most two reviews, only the tab rule qualifies. Neither result establishes suitability for a real device.
+
+Change the high threshold comparison from inclusive to exclusive; the score of exactly 0.80 should fail its assertion. Restore it, then omit the fixed output time and note the failure of the time assertions. Use the stricter limit again and explain why loosening the requirement does not make the program faster. Do not tune thresholds on a final holdout and then reuse that same holdout as independent evidence of success.
+
+For a real first implementation, see [OpenCV marker detection](https://docs.opencv.org/4.13.0/d5/dae/tutorial_aruco_detection.html), [Edge Impulse image classification](https://docs.edgeimpulse.com/tutorials/end-to-end/image-classification), [its model testing workflow](https://docs.edgeimpulse.com/studio/projects/model-testing), and [LiteRT for Microcontrollers](https://developers.google.com/edge/litert/microcontrollers/overview). Choose a documented compatible board and camera, and measure actual end-to-end latency, memory, power and failure behavior before claiming a deployment is fit. No hardware, footage, trained model, quantization or production latency was tested here.
+
+**Teach it back:** why might a mechanical tab outperform a small neural network for this job? Explain what information the camera adds and why the confidence score alone cannot drive the cue.
+
 ## Update log
 
 <ul class="ai-lesson-log" role="list" aria-labelledby="update-log">
+  <li><time datetime="2026-12-26">2026-12-26</time><span>Expanded the read-aloud foundations of local vision and Edge AI, added a conceptual path diagram and three-design comparison with explicit uncertainty and acceptance limits.</span></li>
   <li><time datetime="2026-12-19">2026-12-19</time><span>Added an illustrated distance-versus-tab comparison and an offline exercise for false, missed, late and manual-review outcomes.</span></li>
 </ul>
 

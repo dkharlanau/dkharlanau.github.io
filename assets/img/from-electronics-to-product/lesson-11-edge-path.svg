@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="530" viewBox="0 0 480 530" role="img" aria-labelledby="title description">
+<title id="title">Distance and vision are different observations</title>
+<desc id="description">The left path uses a distance sensor and a board to confirm whether a tray is at the mark. The right path uses a camera, image preprocessing, and a local classifier to estimate its category. An application combines these observations and checks uncertainty and deadline before signalling or requesting review. This is a conceptual architecture, not electrical wiring.</desc>
+<defs><marker id="arr" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0 0l7 4-7 4z" fill="#38688d"/></marker></defs>
+<rect width="480" height="530" rx="20" fill="#eef4fc"/>
+<g font-family="system-ui,sans-serif" fill="#172e49">
+ <text x="22" y="31" font-size="20" font-weight="700">A camera adds a different signal</text>
+ <rect x="16" y="46" width="218" height="214" rx="11" fill="#fff" stroke="#9db6d1" stroke-width="2"/>
+ <rect x="246" y="46" width="218" height="214" rx="11" fill="#fff" stroke="#9db6d1" stroke-width="2"/>
+ <g transform="translate(83 59)">
+  <rect width="84" height="35" rx="5" fill="#346c78" stroke="#24505c" stroke-width="2"/>
+  <circle cx="21" cy="17" r="12" fill="#cad8e4" stroke="#547b99" stroke-width="2"/>
+  <circle cx="63" cy="17" r="12" fill="#cad8e4" stroke="#547b99" stroke-width="2"/>
+  <path d="M32 36v9m7-9v9m7-9v9m7-9v9" stroke="#547b99" stroke-width="2"/>
+ </g>
+ <g transform="translate(318 58)">
+  <rect x="0" y="0" width="70" height="44" rx="6" fill="#315a80" stroke="#214460" stroke-width="2"/>
+  <circle cx="35" cy="22" r="16" fill="#bcd5e7"/><circle cx="35" cy="22" r="10" fill="#193d58"/>
+  <circle cx="55" cy="8" r="3" fill="#c1e1d7"/>
+ </g>
+ <text x="125" y="124" text-anchor="middle" font-size="17" font-weight="700">Distance sensor</text>
+ <text x="355" y="124" text-anchor="middle" font-size="17" font-weight="700">Camera</text>
+ <path d="M125 133v19M355 133v19" fill="none" stroke="#38688d" stroke-width="2.2"/>
+ <rect x="30" y="152" width="190" height="45" rx="7" fill="#e0eaf6"/><text x="125" y="180" text-anchor="middle" font-size="16" font-weight="700">Board: state rule</text>
+ <rect x="260" y="150" width="190" height="45" rx="7" fill="#e0eaf6"/><text x="355" y="177" text-anchor="middle" font-size="16" font-weight="700">Crop + resize image</text>
+ <rect x="260" y="202" width="190" height="44" rx="7" fill="#e0eaf6"/><text x="355" y="228" text-anchor="middle" font-size="16" font-weight="700">Local classifier</text>
+ <text x="125" y="224" text-anchor="middle" font-size="16">At the mark?</text>
+ <path d="M125 261v21h115M355 261v21H240M240 282v15" stroke="#38688d" stroke-width="2.4" fill="none" marker-end="url(#arr)"/>
+ <rect x="20" y="302" width="440" height="99" rx="11" fill="#fff" stroke="#9db6d1" stroke-width="2"/>
+ <text x="240" y="327" text-anchor="middle" font-size="18" font-weight="700">Application decides the cue</text>
+ <text x="240" y="351" text-anchor="middle" font-size="17">Position + category estimate</text>
+ <text x="240" y="375" text-anchor="middle" font-size="16">Check uncertainty and elapsed time.</text>
+ <path d="M240 402v13" stroke="#38688d" stroke-width="2.3" fill="none"/>
+ <path d="M240 415H125v18" stroke="#38688d" stroke-width="2.3" fill="none" marker-end="url(#arr)"/>
+ <path d="M240 415H355v18" stroke="#38688d" stroke-width="2.3" fill="none" marker-end="url(#arr)"/>
+ <rect x="20" y="439" width="210" height="70" rx="10" fill="#e3f2ed" stroke="#79aa9e" stroke-width="2"/>
+ <circle cx="43" cy="462" r="9" fill="#277960"/><text x="60" y="467" font-size="17" font-weight="700" fill="#176351">Cue confirmed</text>
+ <text x="32" y="490" font-size="15" fill="#176351">Timely, accepted result</text>
+ <rect x="250" y="439" width="210" height="70" rx="10" fill="#f9e8e3" stroke="#c58e80" stroke-width="2"/>
+ <text x="266" y="465" font-size="17" font-weight="700" fill="#91443d">No cue / review</text>
+ <text x="262" y="488" font-size="15" fill="#91443d">Rejected or unknown</text>
+</g>
+</svg>
