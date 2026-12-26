@@ -8,7 +8,7 @@ verified: true
 robots: index,follow
 sitemap: true
 last_reviewed: 2026-12-17
-last_modified_at: 2026-12-25
+last_modified_at: 2026-12-26
 review_method: "Editorial read-aloud, primary ALCE reference and seven executed checks with hand-labelled evidence. No model ran."
 evidence_review_mode: selective_or_heuristic
 primary_topic: ai-architecture
@@ -45,63 +45,75 @@ semantic_links:
 ---
 # A Citation Is Not the Whole Answer
 
-**Check that the evidence supports every part of an answer that could change someone's decision.** Finding a relevant document is a useful step, but it does not tell us whether the actual recommendation follows from that document.
+**Check that the evidence supports every part of an answer that could change someone's decision.** A correctly cited source can still lead to a wrong recommendation. The difficult part of building an AI assistant is knowing which link in the argument needs to be verified before a person can act on it.
 
-Imagine a customer calling a furniture shop. They bought a shelf eighteen days ago and want to return it. An adviser types the question into an AI assistant. The answer comes back almost immediately: standard orders can be returned within thirty calendar days, but made-to-order items are excluded. There is a link to the company's returns policy. If the adviser knows this shelf was made to order, the answer appears to give them a good reason to refuse the return.
+A customer asks a furniture shop whether they can return a shelf they bought eighteen days ago. An AI assistant tells the adviser that the shop's standard returns window is thirty calendar days, but made-to-order items are excluded. It supplies a link to the returns policy. This example is about the shop's own voluntary returns procedure, not the customer's statutory rights or a final decision to refuse a return.
 
-Now imagine that we are reviewing the assistant before it goes live. We open the saved passage from the policy that was sent to the language model. It really does mention thirty calendar days. The next sentence says that refunds go back to the original payment method. There is nothing about made-to-order items. Would you approve the answer? The document name is correct. The first part of the answer is correct against the passage. The second part may even agree with the full policy. But the part that changes the customer's outcome is exactly the part that we cannot verify.
+Open the passage that the assistant actually used. It confirms the thirty-day window and then explains how refunds are paid. It says nothing about made-to-order items. The citation is genuine, and the first part of the answer is supported. The most important part, the exception that could change the advice, is not established by the retrieved evidence.
+
+The adviser may be tempted to trust the answer because it arrived with a source. An engineer needs a different test. Keep that same source and swap only the passage containing the exception. If the evaluation still passes, we may be measuring whether the system can attach a link, rather than whether it can support a decision.
 
 ## The difference between finding a document and proving a claim
 
-Let's consider what happens inside the assistant. The application receives the question and asks a search service to find relevant sections. It may use an ordinary text search, a vector search, or a combination of the two. The result is a small set of passages, which the application sends to a large language model, or LLM. The model uses the question and those passages to produce an answer. This is the basic idea behind retrieval-augmented generation, often called RAG. It gives the model access to information without requiring that information to be stored in the model itself.
+Let's put the example into an architecture. The application receives the question. It establishes what the adviser is allowed to see and asks a search component to retrieve relevant parts of the approved policy. The component may look for matching words or search for passages with related meaning. It returns a small set of excerpts, and the application sends those excerpts to a large language model. The model, or LLM, uses the context to write the reply. This approach is called retrieval-augmented generation, often shortened to RAG.
 
-A search result and the model's answer have different jobs. Search tries to find useful material. Generation tries to explain something in a way that a person can use. Neither step, on its own, establishes that the answer is supported by the material. A search engine can return a highly relevant passage about refunds without the exclusion that matters. A model can supply an exclusion from a previous example or from general knowledge. A link may be copied correctly even when the explanation adds information that was never retrieved.
+Why use retrieval in the first place? The model may have general knowledge about returns policies, but the shop has its own rules and those rules change. Retrieving documents gives the model a way to use the actual information maintained by the organisation. It does not force the model to rely exclusively on that information. A model can reproduce a link correctly and add a sentence from somewhere else. That extra sentence might be true in another company, or under another version of the policy, but wrong here.
 
-This is why I separate three questions. Did we find the right source? Did we find the right evidence? Did the answer stay within the evidence? If we measure only the first question, the team can improve its search score while leaving the adviser in exactly the same difficult position. We need the other two checks as well.
+We have three different questions to answer. The first is whether the search system found the right document. The second is whether it supplied the specific evidence the question required. The third is whether the answer followed from that evidence. We might improve ranking so that the returns policy is always at the top of the search results. That would not help if we still feed the model only the section about refunds.
 
-There is a useful distinction between a claim that is unsupported and one that is contradicted. Suppose the passage says nothing about special orders. The model's statement about special orders is unsupported by that passage. We do not know whether the wider policy agrees with it. Now suppose the passage explicitly says that made-to-order shelves can be returned. In that case, the statement is contradicted. The difference affects the next step. With missing evidence, I might retrieve another approved section. With a contradiction, I need to investigate why the answer and the source disagree. Perhaps the model misread a sentence, or perhaps the two passages use different versions of the policy.
+There is also a difference between missing support and a direct contradiction. If the policy excerpt says nothing about special orders, the exclusion is unsupported by that excerpt. If it explicitly says those orders are included, the answer contradicts the evidence. With missing information, we can retrieve the relevant section or tell the adviser what still needs confirmation. With a direct contradiction, we need to check which interpretation or revision is correct. It makes little sense to solve both cases with the same message that simply says the AI failed.
 
 ## Learn to review the answer in small decisions
 
-I would start with the business decision, rather than asking somebody to score the whole answer from one to five. We want to know whether an adviser has enough evidence to decide if this customer can use the standard returns procedure. To do that, we need the time limit, the rule for the order category, and the order information that makes the rule relevant. The first two come from the policy. The third should come from the customer's actual order, not from a guess about the appearance or price of the shelf.
+Begin with what the adviser must decide. The return window is one piece of evidence. The category rule is another. The category of the customer's actual order is a third, and that third fact does not come from the policy document.
 
-Think of the answer as a small argument. One statement gives a deadline. Another describes an exception. A third might say that the exception applies to this order. We can check each statement separately, and then check whether they fit together. Even if both policy statements are supported, the assistant must not conclude that this shelf is made to order without evidence about the order itself. The customer's wording could simply mean they selected a colour from the standard range.
+Suppose we retrieve both paragraphs of the correct policy. We can now support the claim that the voluntary returns window is thirty calendar days and that made-to-order items are excluded. But the customer only says they selected a particular colour. Was the item actually manufactured to order, or was it a standard item sold in several colours? Those are two different situations. We need the authoritative order line, not an assumption made from the customer's wording.
 
-I would also pay attention to small words that change the meaning of a business rule. Thirty calendar days and thirty business days are not the same limit. The words “may” and “must” describe different obligations. An exclusion for one product category does not automatically apply to a neighbouring category. These details are easy to overlook in an answer that sounds confident, especially when it is delivered in a chat window and the source is hidden behind a link.
+Picture two order records on the screen. The first refers to a made-to-order shelf purchased eighteen days ago. The second refers to a standard shelf purchased on the same day. Both customers ask the same question, and both answers cite exactly the same policy. The distinction comes from the context of each order. If a search tool returns the first record while the adviser is working on the second order, the assistant might create an entirely convincing explanation for the wrong customer.
 
-Suppose we have a second passage from the same authorised policy revision. That passage describes the exception, while the first describes the deadline. It is perfectly reasonable for an answer to use both passages. We should not demand that every fact appear in one paragraph. We should demand that the combined evidence actually establishes each needed fact, and that the passages belong to rules that may be used together. Combining a deadline from the latest policy with an exclusion from an older policy simply because both sentences are accessible would not solve the problem.
+This is the problem of applicability. Citation support is about whether a passage establishes a statement. Applicability is about whether that statement belongs to this particular decision. For our example, verify the exact order line and the record version authorised for this check. Then verify that the policy owner selected the revision that applies to this transaction. The most recent document is not necessarily the applicable one. An organisation may have changed its policy after the purchase. The choice must follow the business rule about effective dates, not an assumption made by the model.
+
+Units and qualifications deserve similar care. Thirty business days and thirty calendar days are different conditions. A rule that excludes made-to-order items from the standard procedure does not establish that every other form of return is unavailable. Two individually true claims can lead to an unsupported conclusion if we omit the condition that connects them. That is why the test must cover the argument as well as individual sentences.
+
+Sometimes the required evidence is in more than one passage. A document may put the window in the general section and the exception in a section for special orders. An answer can use both. We should not force the entire explanation to come from a single paragraph. Instead, check that both sections are authorised, refer to the applicable revision and support the facts required by that specific recommendation. If two approved passages disagree, preserve the disagreement rather than selecting whichever one produces a more convenient answer.
 
 ## Design a check that can change the system's behaviour
 
-The simplest implementation is possible when the business has a policy service or a maintained decision table. An application can request the return window and the rule for the order category as structured fields. The response might contain a policy revision, the number of days, the unit of time and the list of categories governed by that rule. A conventional function can check these values before the language model is asked to explain the result. There is no need to ask another LLM whether thirty business days equals thirty calendar days.
+There are two possible starting points for implementation. If the business maintains structured policy rules, do not spend time teaching a language model to reconstruct those rules from the documents. Retrieve the relevant policy record and order record. A regular program can compare dates and categories, enforce the known conditions and produce a result that the model can explain. There is no need for an LLM to calculate whether eighteen days falls within a thirty-day period.
 
-If the policy exists only in documents, the implementation is different. Preserve section identifiers during indexing so the search service can return a particular paragraph, not merely the address of a long PDF. The application should retain the revision, exact excerpt and its source location for the answer under review, with access and retention controls appropriate to the document. The model can be asked to return claims together with the passages it used. That output makes review easier, but the fact that a model lists a passage does not prove that the passage supports what it says.
+The situation is different when the policy exists only in documents. The search index needs to keep the document identifier, a revision and the section identity alongside the text. OpenSearch, for example, lets a team use exact-match keyword fields for those identifiers and separate text fields for content search. Filtering by an approved revision may narrow the candidates, but it is not the same as enforcing the user's access rights. The application must perform the appropriate access check before exposing a passage.
 
-The checker can start with a few examples labelled by a person who understands the policy. For each material claim, the reviewer records supported, missing, or contradicted, and points to the relevant passage when there is one. The application then has a clear reason to allow a draft, retrieve more evidence, or ask for review. With unstructured text, a separate natural language inference model or LLM judge can assist with that labelling. Natural language inference is a task that compares a statement with a premise and asks whether it follows, conflicts, or cannot be established. I would still evaluate that judge against independent human examples, including exceptions and contradictory passages. Asking the same model to grade its own answer without an independent reference can repeat the same mistake.
+When the search component returns an excerpt, the application can preserve a reference to the particular revision and section provided to the model. Ask the model to identify the important claims in its draft and the evidence it used for each claim. This representation helps a reviewer open the right passages without searching a long document again. The claim list itself is still model output. It may be incomplete or attach the wrong reference. A separate check must decide which material claims are required, including ones the model omitted.
 
-An ordinary database and a few Python tests are enough to begin. For a document retrieval system, a search engine such as OpenSearch can carry chunk identifiers and revision metadata. A tracing system can connect the retrieval results with the model call and the checker outcome, so that the team can reproduce a particular disputed answer. In a real service, do not put full customer records or confidential passages into traces by default. Use restricted evidence storage and references, and grant reviewers only the access they actually need.
+Start with human-labelled cases. A person who knows the policy describes whether each material claim is supported, missing or contradicted by a specific passage. For conflicting passages, keep the conflicting support rather than assigning a confident pass. A labelled example should include the intended subject and applicable revision, because a true sentence about a different order is not evidence for this one.
+
+With free text, a natural language inference model or an LLM judge can assist that review. Natural language inference asks whether a statement follows from a given premise, contradicts it or cannot be established from it. A judge can help with language variation, but I would not rely on it to discover which record belongs to the question. An independent application check of identity, authority and version is simpler and more reliable for those known fields. The judge itself needs tests against independently reviewed examples before it becomes a release gate. Asking the same model to mark its own answer without independent expectations risks repeating its own errors.
+
+For one team, a simple spreadsheet of reviewed claims and a small Python test may be enough to discover the main failure. Once the retrieval application is larger, retain the claim references and the review state with the run's trace identifier. Avoid turning the telemetry pipeline into an archive of customer records. Approved document references and controlled evidence storage let an authorised reviewer reopen the disputed passage without broadening access to it.
 
 ## Test a pair, not just a collection of good answers
 
-The review I would run first is small. Take the original returns question, the original answer and the two lines that support it. Then make a second test that changes just one of those lines. Replace the exclusion with the sentence about refunds. Keep the document identifier, deadline and answer identical. A checker that passes both has revealed a specific weakness. It may be checking source presence, or relevance, rather than support.
+Take the original answer and the two pieces of policy that support it. In the next test, remove the exception, replace it with the sentence about refund method and leave the source identifier unchanged. The answer should lose support at exactly the exception. If the checker gives both versions a passing result, it has failed a very specific test.
 
-Create a third version that explicitly reverses the exclusion. A useful checker must distinguish that contradiction from the missing clause. And there is a fourth version worth keeping: add the refund sentence to the complete passage without removing anything. The extra detail should not turn an otherwise supported answer into a failure. We want a checker that responds to changes that matter, not one that treats any change to the passage as suspicious.
+Create a third case that reverses the exclusion. That should produce a contradiction, not just a missing claim. In a fourth case, keep the complete policy and add the refund detail. The additional detail should not invalidate the earlier support. These paired changes help us discover whether the checker responds to meaningful differences rather than merely different text.
 
-I would also rehearse the case where the evidence is split between two sections, and the case where one section belongs to a superseded revision. Both may give the model enough words to produce the same sentence. Only one is an approved combination for this test. Those cases help us separate evidence coverage from source eligibility. The local practice below makes that distinction with prepared reviewer labels; it does not pretend to read and interpret the actual legal text.
+There is one more important pair. Keep both approved policy passages and the proposed recommendation identical. Replace only the order evidence with a record that has a different order line identifier. The policy still supports the category rule. The claimed conclusion about this shelf cannot be accepted. Repeat the comparison with a stale order version, or with the category missing. A checker that trusts the link and the category value while ignoring the subject of that value will be unable to distinguish these cases.
 
-This way of testing matters when we change the model, the search index or the chunk size. If the new system gets more questions right overall but starts dropping the exception from important decisions, an average accuracy score can be misleading. I would keep a named set of decision-critical claims, review missing and conflicting support separately, and agree with the policy owner which failures should prevent a release. Measure honest requests for more evidence as well. A system that refuses every difficult request can avoid unsupported answers while becoming useless to the adviser.
+These tests apply when we change the chunk size, the retrieval strategy, the prompt or the language model. Consider a new version that improves the average answer score but begins to omit the exception when the evidence is split across two passages. That is not a safe improvement for a decision with an exception. Keep the exact failure examples, describe which ones block a release and measure whether the system still answers straightforward questions correctly. Refusing all the questions may reduce unsupported claims, but it is not a useful assistant.
 
-Research also gives us a reason to measure these dimensions independently. In their 2023 ALCE study, Tianyu Gao and colleagues evaluated answers with citations by looking at readability, correctness and citation quality. Those are related but different properties. The findings concern their benchmark and models at the time, not an accuracy estimate for the furniture shop. The design lesson is that we should measure the part of the system that actually matters to our decision, rather than assume that fluent, cited prose is verified.
+The ALCE study by Tianyu Gao and colleagues, published in 2023, makes a related distinction. It evaluates the language quality of cited answers, their correctness and the quality of their citations. Those measures are separate for a reason. They help identify different failures in a retrieval and generation system. They do not establish an accuracy rate for our shop, our order data or the current language models. That is something the intended application must evaluate on its own representative cases.
 
 ## Let the user notice the difference
 
-What should happen at the service desk when we retrieve only the deadline? I would prefer an answer that says the standard window is thirty calendar days, and that the rule for this particular order category still needs confirmation. The adviser can see exactly what is known and what is missing. If the system is allowed to search the relevant policy section again, it can try that within its normal time and access limits. If it cannot obtain the evidence, it can route the question for human review. It should not quietly remove the exception and imply that the standard rule applies to everyone.
+What answer should the adviser receive if only the return window has been verified? Start by stating what the evidence supports. The standard window is thirty calendar days. The rule for this order category still needs confirmation. We can try to retrieve another approved section within the time allowed, and if we cannot confirm it, route the question to the responsible person. A fluent sentence should not silently turn the absence of an exception into permission.
 
-The same reasoning applies in an enterprise setting. Imagine an assistant explaining why a sales order is blocked. A link to a processing guide may support the general description of a credit check, but it cannot prove that this particular order failed that check. The current order and its authorised credit-status information are needed for the second claim. An architecture that keeps those two kinds of evidence separate gives the consultant a much clearer starting point for investigation.
+Even when the policy evidence is complete, an unknown order category needs a different next step. We have no reason to ask the model to reinterpret the policy. The missing evidence belongs to the particular order. Check the authorised order record instead. If the record is unavailable or inconsistent, explain that limitation. The assistant's job in this design is to help the adviser understand the standard procedure; it cannot make the final return decision or settle a legal entitlement.
 
-There is a cost to this approach. Recording individual claims takes work, and checking every sentence with another model could add latency and expense. I would use the strongest checks for statements that can cause a financial loss, deny a service, change a business record or trigger another action. For a simple explanation of how the portal works, a lighter review may be sufficient. Where structured data can supply the decision, keep the decision in code and let the model explain it. Where interpretation genuinely requires text, invest in a representative set of review examples before leaving the decision to an automated judge.
+The same distinction is useful in enterprise systems. An assistant explaining why a sales order is blocked might retrieve a guide to credit checks. The guide can support an explanation of how a credit check works. It cannot prove the current order failed its check. The order's own authorised status evidence is required for that claim. Knowing which piece is missing is much more useful to a consultant than being given a collection of relevant documents.
 
-The question I would take into an architecture review is this: if I remove one piece of evidence, which part of the recommendation must change? If the team cannot answer, it probably has a document search demonstration rather than a decision it can defend. A citation gives the reader a place to look. Evidence gives them a reason to accept a particular statement. Keep those roles separate when you build and test an assistant.
+Checking each statement takes work. A low-risk explanation may require a lighter review, while statements that can trigger a change or cause someone to deny a service deserve independent checks. Where a maintained rule and structured data can determine the result, let those components do their jobs. Use the model to explain the result, not to create unsupported authority.
+
+For your next architecture review, take one sentence of the answer and ask what evidence would have to change for that sentence to change. Then ask whether that evidence is actually about the user's question. A citation helps the reader locate a source. A verified claim tells them what the source establishes. An applicable decision tells them what those facts mean for this case. We need all three before the assistant can justify its advice.
 
 ## After listening: change one fact, not the citation
 
@@ -216,6 +228,138 @@ LLM draft + claim references ------> independent claim review
 
 For a real implementation, use the search service's source and revision metadata, an application-enforced access check, and an independently reviewed set of material claims. Keep the order category and policy decision separate. The diagram shows an explanation workflow, not an automatic refusal or external action.
 
+### After listening: apply supported claims to the right order
+
+The coverage exercise above has one deliberately limited output: the policy claims are supported. This does not prove which order line they apply to. In the following fixture, the approved policy revision and expected order-line revision come from the responsible application. The policy coverage status stands for the output of the independent claim-review step. The example uses a voluntary shop rule, not statutory consumer rights.
+
+<figure>
+  <img src="/assets/img/ai-engineering/citation-case-applicability.svg" width="480" height="515" loading="lazy" decoding="async" alt="The same applicable policy and authorised request go through two order-record checks. The matching order 41 line 10 version 3 is a candidate for the standard procedure; a made-to-order record for order 42 must be held for review because it refers to a different order.">
+  <figcaption>Keep the policy citation constant and change the order record. The evidence must match the exact request before the decision is explained.</figcaption>
+</figure>
+
+Save as `applicability.py` and run `python3 applicability.py` with Python 3.10 or later. Predict the result for a matching standard item, a matching made-to-order item and a different order with the same category and date. Then test a missing category, a stale version, and a policy that lacks supporting evidence. The model, policy service and order service are not running; these are prepared facts and expected decisions.
+
+The application supplies the relevant policy version, verified access, and the expected order-line version. The simple fixture assumes that the data types and reviewed fields are valid; it does not implement authentication, determine real effective dates, retrieve current order data, calculate any legal right, infer facts from prose or make an external decision. Its date convention is explicitly zero through thirty calendar days after purchase, inclusive.
+
+~~~python
+"""Apply reviewed policy facts to one exact authorised order line."""
+from dataclasses import dataclass, replace
+from datetime import date, timedelta
+
+
+@dataclass(frozen=True)
+class Request:
+    order: str
+    line: str
+    order_revision: str
+    policy_revision: str
+    checked_on: date
+
+
+@dataclass(frozen=True)
+class PolicyProof:
+    source: str
+    revision: str
+    coverage: str
+    window: int
+    unit: str
+    excluded: frozenset[str]
+
+
+@dataclass(frozen=True)
+class OrderLine:
+    order: str
+    line: str
+    revision: str
+    permitted: bool
+    category: str | None
+    purchased_on: date | None
+
+
+def assess(request, policy, item):
+    # The permitted version is chosen by the policy owner, not by an LLM.
+    if policy is None or (policy.source, policy.revision) != (
+            "returns-policy", request.policy_revision):
+        return "REVIEW_POLICY_SCOPE"
+    if policy.coverage != "policy claims supported":
+        return "REVIEW_POLICY_EVIDENCE"
+    if policy.unit != "calendar_days" or policy.window < 0:
+        return "REVIEW_POLICY_RULE"
+    if item is None or not item.permitted:
+        return "REVIEW_ORDER_ACCESS"
+    if (item.order, item.line, item.revision) != (
+            request.order, request.line, request.order_revision):
+        return "REVIEW_ORDER_SCOPE"
+    if item.category not in {"standard", "made_to_order"}:
+        return "REVIEW_ORDER_CATEGORY"
+    if item.purchased_on is None:
+        return "REVIEW_ORDER_DATE"
+    age = (request.checked_on - item.purchased_on).days
+    if age < 0:
+        return "REVIEW_ORDER_DATE"
+    if item.category in policy.excluded:
+        return "OUTSIDE_CATEGORY_RULE"
+    if age > policy.window:
+        return "OUTSIDE_WINDOW"
+    # A candidate explanation only: this function never refuses or refunds.
+    return "STANDARD_PROCEDURE_CANDIDATE"
+
+
+if __name__ == "__main__":
+    now = date(2026, 12, 26)  # exercise date, not a live order
+    q = Request("order-41", "10", "v3", "r2", now)
+    p = PolicyProof("returns-policy", "r2", "policy claims supported",
+                    30, "calendar_days", frozenset({"made_to_order"}))
+    order = OrderLine("order-41", "10", "v3", True, "standard",
+                      now - timedelta(days=18))
+    custom = replace(order, category="made_to_order")
+    scenarios = [
+        (q, p, order, "STANDARD_PROCEDURE_CANDIDATE"),
+        (q, p, custom, "OUTSIDE_CATEGORY_RULE"),
+        # Same policy, wrong business object.
+        (q, p, replace(custom, order="order-42"), "REVIEW_ORDER_SCOPE"),
+        (q, p, replace(custom, line="20"), "REVIEW_ORDER_SCOPE"),
+        (q, p, replace(custom, revision="v2"), "REVIEW_ORDER_SCOPE"),
+        (q, p, replace(order, permitted=False), "REVIEW_ORDER_ACCESS"),
+        (q, p, None, "REVIEW_ORDER_ACCESS"),
+        (q, p, replace(order, category=None), "REVIEW_ORDER_CATEGORY"),
+        (q, p, replace(order, category="unclassified"), "REVIEW_ORDER_CATEGORY"),
+        (q, p, replace(order, purchased_on=None), "REVIEW_ORDER_DATE"),
+        (q, p, replace(order, purchased_on=now + timedelta(days=1)),
+         "REVIEW_ORDER_DATE"),
+        (q, p, replace(order, purchased_on=now - timedelta(days=30)),
+         "STANDARD_PROCEDURE_CANDIDATE"),
+        (q, p, replace(order, purchased_on=now - timedelta(days=31)),
+         "OUTSIDE_WINDOW"),
+        (q, p, replace(order, purchased_on=now), "STANDARD_PROCEDURE_CANDIDATE"),
+        (q, replace(p, revision="r3"), order, "REVIEW_POLICY_SCOPE"),
+        (q, replace(p, source="other-handbook"), order, "REVIEW_POLICY_SCOPE"),
+        (q, None, order, "REVIEW_POLICY_SCOPE"),
+        (q, replace(p, coverage="retrieve or review"), order,
+         "REVIEW_POLICY_EVIDENCE"),
+        (q, replace(p, coverage="review conflict"), custom,
+         "REVIEW_POLICY_EVIDENCE"),
+        (q, replace(p, unit="business_days"), order, "REVIEW_POLICY_RULE"),
+        (q, replace(p, window=-1), order, "REVIEW_POLICY_RULE"),
+        # Newest is not automatically applicable; the policy owner selects it.
+        (replace(q, policy_revision="r1"), replace(p, revision="r1"),
+         order, "STANDARD_PROCEDURE_CANDIDATE"),
+    ]
+    for number, (request, proof, item, expected) in enumerate(scenarios, 1):
+        actual = assess(request, proof, item)
+        assert actual == expected, (number, expected, actual)
+    print(f"{len(scenarios)} applicability checks passed.")
+~~~
+
+Expected result: 22 applicability checks pass. A matching standard order within the window becomes a candidate for the standard procedure. The same approved policy does not make an unrelated record applicable. A made-to-order classification for the wrong order goes to review, not to a decision about the requested one. The older revision case is intentional: the policy owner may select it for the transaction, so the checker must not blindly force the newest revision.
+
+For a failure rehearsal, remove the order-line version comparison. The stale-version test should fail. Restore it, then change the date boundary from greater than thirty to greater than or equal to thirty. The exact-deadline assertion should fail. These tests verify the decision contract, not model accuracy or real policy semantics.
+
+For implementation background, see [OpenSearch keyword fields for exact identifiers](https://docs.opensearch.org/latest/field-types/supported-field-types/keyword/) and [Gao et al., ALCE](https://aclanthology.org/2023.emnlp-main.398/). For a complementary research perspective on why inference can fail when its premise and claim refer to different contexts, see [On Reference (In-)Determinacy in Natural Language Inference](https://aclanthology.org/2025.findings-naacl.450/). Its results are about the authors' evaluation, not this fixture.
+
+**Teach it back:** If the policy is supported but the order category is unknown, which component needs to supply evidence? Why is another model call not enough?
+
 ## Update log
 
+- 2026-12-26: Revised the spoken explanation to distinguish claim support from case applicability, added an order-line evidence diagram and 22-check local decision fixture. Reran the existing seven and fourteen checks; all use labelled inputs, not a model, policy service or production system.
 - 2026-12-25: Expanded the spoken explanation, added a claim-by-claim review pattern and a 14-check local fixture for multi-passage coverage, version and permission boundaries. The original seven-case exercise remains unchanged. No model, search service or production system ran.
