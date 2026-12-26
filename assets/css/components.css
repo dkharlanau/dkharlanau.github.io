@@ -542,7 +542,7 @@ a.card h3 {
   line-height: 1;
 }
 
-.facet-route-card h3 {
+.facet-route-card :is(h2, h3) {
   margin: 0;
   align-self: center;
   color: var(--color-text);

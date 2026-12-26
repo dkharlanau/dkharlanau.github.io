@@ -47070,7 +47070,7 @@
       "source_file": "research/notes/aif-alerting-events.md",
       "canonical_url": "https://dkharlanau.github.io/research/notes/aif-alerting-events/",
       "title": "AIF Alerts, Events and Destinations: Research Draft",
-      "description": "Working notes on SAP AIF alerting, event handling, destinations and DRF integration.",
+      "description": "Draft troubleshooting questions and next actions for SAP AIF alerts, workflow events, proxy destinations and DRF replication.",
       "content_type": "research",
       "section": "notes",
       "clusters": [
@@ -47078,7 +47078,12 @@
         "sap-integration"
       ],
       "primary_cluster": "research",
-      "tags": [],
+      "tags": [
+        "sap-aif",
+        "alerting",
+        "event-handling",
+        "data-replication"
+      ],
       "related_urls": [],
       "permalink": "/research/notes/aif-alerting-events/",
       "status": "needs_verification",
@@ -47090,7 +47095,7 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 25296,
+        "body_characters": 25389,
         "heading_count": 14,
         "headings": [
           "Configure an AIF alert that reaches the right person.",
