@@ -66,6 +66,8 @@
     </div>
   </section>
 
+  {% include home-ai-reading.html %}
+
   <div class="home-reading">
     {% assign articles = site.blog | where: 'verified', true | sort: 'date' | reverse %}
     {% if articles.size > 0 %}

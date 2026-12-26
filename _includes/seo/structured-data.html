@@ -247,6 +247,28 @@ Rules:
   ],
   {% elsif page.url == '/learn/podcasts/' %}
   "mainEntity": {"@id": {{ canonical_url | append: '#written-scripts' | jsonify }}},
+  {% elsif page_type == 'CollectionPage' and page.url == '/decisions/' %}
+  "mainEntity": {
+    "@type": "ItemList",
+    "@id": {{ canonical_url | append: '#cases' | jsonify }},
+    "name": "Decision Library",
+    "numberOfItems": {{ site.data.decision_passages.size }},
+    "itemListElement": [
+      {% for decision in site.data.decision_passages %}
+      {
+        "@type": "ListItem",
+        "position": {{ forloop.index }},
+        "item": {
+          "@type": "LearningResource",
+          "name": {{ decision.question | jsonify }},
+          "url": {{ canonical_url | append: '#' | append: decision.exercise.id | jsonify }},
+          "learningResourceType": "Exercise",
+          "isBasedOn": {{ decision.path | absolute_url | append: '#' | append: decision.anchor | jsonify }}
+        }
+      }{% unless forloop.last %},{% endunless %}
+      {% endfor %}
+    ]
+  },
   {% elsif page_type == 'CollectionPage' and page.toolkit_page and page.url == '/lab/' %}
   {% assign toolkit_items = site.data.enterprise_engineering_toolkit.tools %}
   "mainEntity": {

@@ -31,7 +31,15 @@ agent_connection: true
       <blockquote id="passage-text"></blockquote>
       <figcaption><a id="passage-source" data-open-same-tab="true"></a></figcaption>
     </figure>
+    <a id="passage-exercise" hidden>Try the decision exercise →</a>
     <p class="search-passage__check"><strong>Check in your case</strong> <span id="passage-check"></span></p>
+    <details class="agent-connection__prompt">
+      <summary>Cite this passage</summary>
+      <p id="passage-citation"></p>
+      <button type="button" class="btn btn--secondary" data-copy-target="passage-citation" data-copy-status="citation-status" data-copy-success="Citation copied with its section link.">Copy citation</button>
+      <a id="passage-ris" download="kharlanau.ris">Download RIS</a>
+      <p id="citation-status" role="status"></p>
+    </details>
     <details class="agent-connection__prompt">
       <summary>Use this passage with an AI assistant</summary>
       <pre id="passage-prompt"></pre>
@@ -47,6 +55,7 @@ agent_connection: true
     <button type="button" class="btn btn--secondary" id="search-more" hidden>Show more results</button>
     <div id="search-help" class="search-canvas__help">
       <h2>Try a decision question</h2>
+      <p><a href="/decisions/">Browse all decision exercises</a></p>
       <nav class="search-canvas__questions" aria-label="Decision questions">
         {% for decision in site.data.decision_passages limit:3 %}
         <a href="{{ decision.path }}#{{ decision.anchor }}" data-open-same-tab="true">{{ decision.question | escape }}</a>
@@ -282,6 +291,19 @@ agent_connection: true
       const link = document.getElementById('passage-source');
       link.textContent = match.title;
       link.href = href;
+      if (/^[a-z][a-z0-9-]*$/.test(match.exercise?.id || '')) {
+        const exercise = document.getElementById('passage-exercise');
+        exercise.href = '/decisions/#' + match.exercise.id;
+        exercise.hidden = false;
+      }
+      const title = match.title.replace(/\s+/g, ' ').trim();
+      const original = new URL(href, 'https://dkharlanau.github.io').href;
+      document.getElementById('passage-citation').textContent =
+        'Dzmitryi Kharlanau. “' + title + '.” ' + original;
+      const record = ['TY  - ELEC', 'AU  - Kharlanau, Dzmitryi', 'TI  - ' + title,
+        'UR  - ' + original, 'ER  - ', ''].join('\r\n');
+      document.getElementById('passage-ris').href =
+        'data:application/x-research-info-systems;charset=utf-8,' + encodeURIComponent(record);
       document.getElementById('passage-check').textContent = match.check;
       document.getElementById('passage-prompt').textContent = prompt;
       // Keep the source in the citation and list other matches below it.

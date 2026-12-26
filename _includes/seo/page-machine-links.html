@@ -1,6 +1,6 @@
 {% comment %}
 Per-page machine-readable discovery links.
-No visible content is emitted. Homepage rendered text remains unchanged.
+No visible content is emitted.
 {% endcomment %}
 <link rel="alternate" type="application/rss+xml" href="{{ '/rss.xml' | absolute_url }}" title="{{ site.title }} RSS" />
 <link rel="describedby" type="application/json" href="{{ '/trust/trust.json' | absolute_url }}" title="Trust Center" />
@@ -14,4 +14,7 @@ No visible content is emitted. Homepage rendered text remains unchanged.
   {% for machine_url in page.machine_readable %}
 <link rel="alternate" type="application/json" href="{{ machine_url | absolute_url }}" />
   {% endfor %}
+{% endif %}
+{% if page.url == '/' or page.url == '/search/' or page.url == '/machine/' or page.url == '/decisions/' %}
+<link rel="describedby" type="application/json" href="{{ '/ai/rag/decisions.json' | absolute_url }}" title="Decision questions with quoted passages and section links" />
 {% endif %}

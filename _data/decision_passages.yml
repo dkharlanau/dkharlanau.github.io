@@ -9,6 +9,17 @@
   start: In this example, the original sale
   end: authorised to release a credit memo.
   check: In your returns process, who can release the credit after inspection?
+  exercise:
+    id: "refund"
+    label: "Refund authority"
+    scenario: "A returned pump passes inspection. The customer is waiting for a credit. Can the inspector approve the credit?"
+    option_a: "Release the credit on inspection"
+    option_b: "Send the evidence for approval"
+    reasoning: "An inspection establishes the condition of the pump. Route the inspection and original sale to the person who can approve the credit."
+    tradeoff: "Another handoff costs time. Automatic release risks paying outside the inspector’s authority."
+    reconsider: "The approved policy explicitly delegates release for this return type and amount, and the system records who exercised it."
+    probe_a: "Which rule gives the inspector authority to issue credit for this amount?"
+    probe_b: "Who can approve it today, and what evidence would let them decide without another inspection?"
 
 - path: /atlas/concepts/idempotency/
   anchor: a-timeout-after-an-order-request
@@ -19,6 +30,17 @@
   start: Before retrying an actual incident
   end: does not establish that no order exists.
   check: Which reference would let the receiver distinguish a retry from a second order?
+  exercise:
+    id: "timeout"
+    label: "Order timeouts"
+    scenario: "An order request times out after 30 seconds. The customer still needs the goods. Should the operator send it again?"
+    option_a: "Send the order again"
+    option_b: "Check the receiver first"
+    reasoning: "Look up the original business reference and check for work still in flight. A second request could create a second shipment."
+    tradeoff: "Waiting may cost a dispatch slot. A duplicate can tie up inventory and require a reversal."
+    reconsider: "The receiver guarantees duplicate protection for the same key and payload, the key is still valid and the recovery procedure permits replay."
+    probe_a: "What prevents two shipments if the first request completes a minute later?"
+    probe_b: "When does waiting threaten dispatch, and who can escalate an unresolved lookup?"
 
 - path: /labs/ai-ready/video-lessons/retrieval-before-model-upgrade/
   anchor: fix-retrieval-before-buying-a-smarter-model
@@ -29,6 +51,17 @@
   start: But I would want to know where the information
   end: looking at the actual problem.
   check: Did the decisive passage reach the model, including the exception to the rule?
+  exercise:
+    id: "retrieval"
+    label: "Model upgrades"
+    scenario: "A support assistant keeps missing an exception in the returns policy. Should the team buy a more capable model?"
+    option_a: "Upgrade the model"
+    option_b: "Trace the missing exception"
+    reasoning: "Inspect the exact text supplied for a failed question. If the exception never arrived, fix retrieval and rerun that case."
+    tradeoff: "Tracing takes engineering time. An upgrade adds recurring cost and leaves a missing passage missing."
+    reconsider: "The current policy and its exception already reach the model. A controlled comparison on the same inputs shows another model handles the exception more reliably."
+    probe_a: "Can you show the new model the missing exception if retrieval never returned it?"
+    probe_b: "If the exception was in the input all along, which test would isolate a reasoning error?"
 
 - path: /atlas/concepts/integration-pattern-decision-matrix/
   anchor: apply-the-matrix-to-one-decision
@@ -39,6 +72,17 @@
   start: In this hypothetical case, an order-entry application
   end: answer the earlier blocking question.
   check: Can the user continue before the receiver confirms the outcome?
+  exercise:
+    id: "api-or-event"
+    label: "APIs and events"
+    scenario: "A clerk must confirm whether the system accepted an order before the customer leaves. Can the clerk continue after publishing a request?"
+    option_a: "Wait for a confirmed response"
+    option_b: "Publish an event and continue"
+    reasoning: "Wait for the order system to confirm acceptance. A response from a message broker only confirms receipt by the broker. If the reply times out, check the order status before retrying."
+    tradeoff: "Waiting adds latency and exposes the clerk to outages. Continuing early can turn an unconfirmed order into a promise."
+    reconsider: "The clerk can leave the order pending, the customer accepts later confirmation and a named team handles overdue responses."
+    probe_a: "If the reply times out, how will the clerk learn whether the order was created?"
+    probe_b: "What will the clerk tell the customer if the order is later rejected?"
 
 - path: /atlas/concepts/point-to-point-vs-middleware-vs-event-bus/
   anchor: compare-the-lifecycle-cost-not-just-the-connection-count
@@ -49,6 +93,17 @@
   start: Start by checking that each candidate
   end: including consumers and support.
   check: Who pays for recovery when a downstream consumer misses an update?
+  exercise:
+    id: "integration-cost"
+    label: "Integration costs"
+    scenario: "Three consumers need a price change by morning. A direct connection has the lowest build estimate. Is that enough to choose it?"
+    option_a: "Choose the lowest build cost"
+    option_b: "Compare full delivery costs"
+    reasoning: "First exclude designs that miss the deadline or access rules. Then price a missed update from detection through replay and reconciliation for all three consumers."
+    tradeoff: "A shared service adds operating cost. Separate interfaces can multiply recovery work and make ownership harder to trace."
+    reconsider: "Only one consumer remains and an existing direct connection meets the same recovery objective at lower measured cost."
+    probe_a: "Does the estimate include a missed price update at the third consumer?"
+    probe_b: "Which measured cost would justify a more expensive design for just three consumers?"
 
 - path: /labs/ai-ready/engineering/give-the-pilot-a-stop-rule/
   anchor: give-the-pilot-a-stop-rule
@@ -59,6 +114,17 @@
   start: Watch the new behaviour without letting it decide.
   end: keep the old process available.
   check: Which single failure would make the owner stop the pilot today?
+  exercise:
+    id: "pilot"
+    label: "Pilot stop rules"
+    scenario: "An invoice assistant saves time on routine cases. In a simulation, it recommends releasing a duplicate invoice. Should the pilot expand?"
+    option_a: "Expand and monitor"
+    option_b: "Keep the assistant in observation mode"
+    reasoning: "Treat one missed duplicate as a reason to pause expansion. Keep release decisions with the existing team. Have the pilot owner rerun the failed example against both processes in a test environment."
+    tradeoff: "Observation postpones savings. Expansion exposes more invoices to a known failure."
+    reconsider: "The owner verifies the duplicate control on the failed case and representative variations, agrees on an exposure limit and tests the fallback."
+    probe_a: "Which safeguard would catch the duplicate that already passed the pilot?"
+    probe_b: "Which result would convince the owner to leave observation mode?"
 
 - path: /labs/ai-ready/engineering/a-rollback-does-not-empty-the-queue/
   anchor: a-rollback-does-not-empty-the-queue
@@ -69,6 +135,17 @@
   start: For a known defect, I would hold affected drafts
   end: check what the customer actually received.
   check: Which items have already reached a customer, and which can still be held?
+  exercise:
+    id: "rollback"
+    label: "Queued work"
+    scenario: "A faulty reply generator has been rolled back. Twelve replies are still queued and three have reached customers. Can the team rerun the batch?"
+    option_a: "Regenerate every reply"
+    option_b: "Separate drafts from sent replies"
+    reasoning: "Hold affected drafts. Check delivery records before rebuilding unsent replies from valid inputs. Assign a person to review what each customer received."
+    tradeoff: "Checking delivery takes longer. A blanket replay can send conflicting advice twice."
+    reconsider: "A separate batch has no deliveries in progress. Records confirm that every reply remains unsent and the inputs are valid. The team can use the approved regeneration process for that batch."
+    probe_a: "How will you prevent a second message from contradicting the first three?"
+    probe_b: "How will you classify a reply whose delivery status is unknown?"
 
 - path: /labs/ai-ready/engineering/a-citation-is-not-the-whole-answer/
   anchor: the-difference-between-finding-a-document-and-proving-a-claim
@@ -79,6 +156,17 @@
   start: We have three different questions to answer.
   end: The third is whether the answer followed from that evidence.
   check: Which statement would you remove if the quoted passage were your only evidence?
+  exercise:
+    id: "citation"
+    label: "AI citations"
+    scenario: "An assistant cites the correct warranty policy and says a repair is free. The passage only describes how to request inspection. Can the team keep the claim?"
+    option_a: "Keep the claim with its citation"
+    option_b: "Withhold the unsupported promise"
+    reasoning: "Find the sentence that establishes free repair for this product and date. Until then, retain only the supported instruction about inspection."
+    tradeoff: "A narrower reply may require follow-up. An unsupported promise creates an expectation the service desk may have to reverse."
+    reconsider: "A current clause explicitly covers the full cost of this repair. The product and dates qualify, and no exclusion applies."
+    probe_a: "Which sentence actually promises a free repair?"
+    probe_b: "What useful next step can you give the customer while coverage is unresolved?"
 
 - path: /labs/solution-architecture-bytes/migration-reconciliation/
   anchor: how-a-matching-count-can-mislead-the-team
@@ -89,6 +177,17 @@
   start: Two keys match, two are missing
   end: distinguish this load from a correct one.
   check: For the same cutoff and scope, which business keys and values differ?
+  exercise:
+    id: "migration"
+    label: "Migration acceptance"
+    scenario: "Both systems report four open orders. The source has A, B, C and D. The target has A, B, E and F. Can the team sign off?"
+    option_a: "Accept the matching totals"
+    option_b: "Reconcile by business key"
+    reasoning: "Hold approval. At the same cutoff, identify C and D as missing and E and F as unexpected. Compare quantities and values for A and B as well."
+    tradeoff: "Key-level comparison takes longer than a count. Equal totals can conceal lost orders and unexpected liabilities."
+    reconsider: "An approved mapping accounts for each changed key, the quantities and values reconcile and the responsible owner accepts any documented exceptions."
+    probe_a: "Which target orders correspond to C and D?"
+    probe_b: "How will you distinguish a legitimate key change from a missing order?"
 
 - path: /skill-hub/architecture/architecture-decision-record-working-skill/
   anchor: listen-context-choice-consequence-review
@@ -99,3 +198,14 @@
   start: The record must also say what would cause us to reconsider.
   end: agreed freshness objective in healthy conditions.
   check: Which assumption would have to change for the rejected option to become preferable?
+  exercise:
+    id: "revisit"
+    label: "Architecture reviews"
+    scenario: "An event feed was chosen when an overnight delay was acceptable. Several teams now want immediate confirmation. Should the architecture change?"
+    option_a: "Keep the existing decision"
+    option_b: "Reopen the decision record"
+    reasoning: "Check whether confirmation is now required before work continues. Compare that requirement with the assumption recorded when the feed was chosen."
+    tradeoff: "Reopening a decision consumes design time. Keeping an obsolete assumption can force every consumer to invent its own workaround."
+    reconsider: "Teams confirm that a pending state is acceptable and measurements show the existing feed meets the agreed freshness target. Keep the decision and record the evidence."
+    probe_a: "Which requirement still allows an overnight delay?"
+    probe_b: "What evidence would let you close the review without replacing the feed?"

@@ -31064,13 +31064,13 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 1472,
+        "body_characters": 1544,
         "heading_count": 2,
         "headings": [
           "Choose a method",
           "Try a decision"
         ],
-        "internal_link_count": 10,
+        "internal_link_count": 11,
         "decision": "deferred",
         "reason": "Noindex or sitemap-disabled content is not exposed as a retrieval candidate.",
         "indexable": false,
@@ -49656,7 +49656,7 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 8644,
+        "body_characters": 9582,
         "heading_count": 4,
         "headings": [
           "From the library",
@@ -49664,7 +49664,7 @@
           "Browse by topic",
           "Browse by section"
         ],
-        "internal_link_count": 10,
+        "internal_link_count": 12,
         "decision": "deferred",
         "reason": "Noindex or sitemap-disabled content is not exposed as a retrieval candidate.",
         "indexable": false,

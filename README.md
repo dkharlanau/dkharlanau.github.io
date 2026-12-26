@@ -18,6 +18,18 @@ This is the source repository for my [personal site](https://dkharlanau.github.i
 
 The architecture studies pair public evidence with proposed pilots. Each traces a business decision through a diagram, names what the platforms already provide, and specifies the custom work, pilot scope and failure tests. The [workshop guide](https://dkharlanau.github.io/labs/solution-architecture-bytes/solution-navigator/) shows how to put one of these designs to the test with the people who own the process.
 
+## Try a decision before reading the explanation
+
+Open the [Decision Library](https://dkharlanau.github.io/decisions/#timeout).
+A customer needs an order, but the request timed out. Choose whether to send it again
+or check the receiver. Each choice raises a different question. Compare the risks,
+change one assumption and follow the link to the original passage.
+
+The exercises are fictional. Only the source excerpt is quoted. “Quote and cite”
+opens the passage in Search, where you can copy a section citation or download
+an RIS record. The exercises work without an AI account. The offline JSON and
+MCP lookup include the same teaching notes under `passage.exercise`.
+
 ## Follow a decision back to its source
 
 [Who should approve a refund?](https://dkharlanau.github.io/search/?q=Who+should+approve+a+refund%3F)

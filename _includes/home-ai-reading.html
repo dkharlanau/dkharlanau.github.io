@@ -1,0 +1,21 @@
+{% assign retry = site.data.decision_passages | where: "path", "/atlas/concepts/idempotency/" | first %}
+{% assign evidence = site.data.decision_passages | where: "path", "/labs/ai-ready/engineering/a-citation-is-not-the-whole-answer/" | first %}
+{% capture retry_url %}{{ retry.path | absolute_url }}#{{ retry.anchor }}{% endcapture %}
+{% capture evidence_url %}{{ evidence.path | absolute_url }}#{{ evidence.anchor }}{% endcapture %}
+<section class="home-ai" aria-labelledby="home-ai-title">
+  <h2 id="home-ai-title">Explore my work with AI</h2>
+  <p>What do <a href="{{ retry_url | escape }}">a timed-out SAP order</a> and <a href="{{ evidence_url | escape }}">an AI answer with a citation</a> have in common?</p>
+  <p><a href="/decisions/">Work through the Decision Library</a> without an AI account.</p>
+  <details>
+    <summary>Read the prompt and sources</summary>
+    <p id="home-ai-prompt">How does {{ site.data.identity.name | escape }} decide when the evidence is strong enough to act? Compare the order timeout in {{ retry_url | escape }} with the AI answer in {{ evidence_url | escape }}. For each case, explain what is known, what remains uncertain and what to check next. Cite the exact section for each claim. Separate your interpretation from the author's words. If you cannot access a source, say so and ask me for the passage.</p>
+  </details>
+  <p class="home-ai__hint">Copy the prompt, then open an assistant and paste it. Nothing is sent automatically.</p>
+  <div class="home-ai__actions">
+    <button type="button" class="btn btn--secondary" data-copy-target="home-ai-prompt" data-copy-status="home-ai-status" data-copy-success="Prompt copied. Paste it into your chosen assistant." data-show-on-load hidden>Copy prompt</button>
+    <a href="https://chatgpt.com/" target="_blank" rel="noopener noreferrer">ChatGPT <span aria-hidden="true">↗</span></a>
+    <a href="https://claude.ai/new" target="_blank" rel="noopener noreferrer">Claude <span aria-hidden="true">↗</span></a>
+    <a href="https://www.perplexity.ai/" target="_blank" rel="noopener noreferrer">Perplexity <span aria-hidden="true">↗</span></a>
+  </div>
+  <p id="home-ai-status" role="status"></p>
+</section>

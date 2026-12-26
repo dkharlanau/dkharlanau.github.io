@@ -1,0 +1,45 @@
+.page-content:has(.decision-library) { max-width: 68rem; width: calc(100% - 2.5rem); margin-inline: auto; padding-inline: 0; }
+.decision-library { padding-block: clamp(1.75rem, 5vw, 4rem); line-height: 1.6; }
+.decision-library > header { max-width: 43rem; margin-bottom: 2.25rem; }
+.decision-library h1 { font: 600 clamp(2.35rem,5vw,3.8rem)/1.08 var(--font-serif); margin: .5rem 0 1rem; letter-spacing: -.03em; }
+.decision-library p { margin: .7rem 0; overflow-wrap: anywhere; }
+.decision-library .dl-label { margin: 0; color: var(--color-accent-hover); font: 600 .86rem/1.5 var(--font-sans); letter-spacing: .045em; text-transform: uppercase; }
+.dl-layout { display: grid; grid-template-columns: 15rem minmax(0, 40rem); gap: clamp(2rem, 6vw, 6rem); align-items: start; }
+.decision-library :is(nav,article) { border-top: 1px solid var(--color-border); padding-block: 1.5rem 2.5rem; scroll-margin-top: calc(var(--header-height, 5rem) + 1rem); }
+.decision-library article:target { border-color: var(--color-accent); }
+.decision-library article h2 { font: 600 clamp(1.6rem,3vw,2.05rem)/1.18 var(--font-serif); margin: .5rem 0 1rem; text-wrap: balance; }
+.decision-library :is(nav h2,h3,legend,summary) { font: 600 1rem/1.45 var(--font-sans); }
+.decision-library h3 { margin: 1.25rem 0 0; }
+.decision-library nav ol { list-style: none; margin: .6rem 0 0; padding: 0; }
+.decision-library nav li { margin: 0; }
+.decision-library nav a, .decision-library footer a { display: flex; gap: .7rem; align-items: center; min-height: 44px; }
+.decision-library nav a { text-decoration: none; color: var(--color-text); }
+.decision-library nav span { color: var(--color-text-muted); font-variant-numeric: tabular-nums; }
+.decision-library nav a:hover { text-decoration: underline; }
+.decision-library fieldset { margin: 1.4rem 0 .6rem; padding: 0; border: 0; min-width: 0; }
+.decision-library legend { padding: 0; }
+.decision-library label { display: flex; align-items: center; min-height: 48px; padding: .6rem .9rem; gap: .8rem; border-radius: .45rem; border: 1px solid var(--color-border); margin-top: .5rem; cursor: pointer; font-size: 1rem; }
+.decision-library input { flex: none; margin: 0; width: 1.1rem; height: 1.1rem; accent-color: var(--color-accent); }
+.decision-library label:has(:checked), .decision-library label:hover { border-color: var(--color-accent); background: var(--color-surface); }
+.decision-library summary { min-height: 44px; padding-block: .7rem; color: var(--color-accent-hover); cursor: pointer; }
+.decision-library .dl-check { border-left: 3px solid var(--color-accent); padding-left: 1rem; font-family: var(--font-serif); font-size: 1.25rem; }
+.decision-library footer { display: flex; flex-wrap: wrap; gap: 0 1.2rem; margin-top: .6rem; }
+.decision-library :is(nav a,footer a,.dl-note,details details p,[role=status]) { font-size: 1rem; }
+.decision-library :is(.dl-note,[role=status]) { color: var(--color-text-muted); }
+.decision-library [hidden] { display: none; }
+.decision-library :focus-visible { outline: 2px solid var(--color-accent); outline-offset: 3px; }
+@media (min-width: 54rem) and (min-height: 700px) {
+  .decision-library nav { position: sticky; top: calc(var(--header-height, 5rem) + 1rem); }
+}
+@media (max-width: 54rem) {
+  .dl-layout { display: block; }
+  .decision-library nav ol { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); column-gap: .75rem; }
+  .decision-library nav a { font-size: .94rem; gap: .35rem; line-height: 1.25; padding-block: .35rem; }
+  .decision-library nav { padding-block: 1rem calc(var(--header-height, 5rem) + 1rem); }
+}
+.decision-library .dl-probes p { display: none; margin: 1rem 0 .4rem; padding-left: 1rem; border-left: 3px solid var(--color-accent); }
+.decision-library fieldset:has(input[value="a"]:checked) .dl-a,
+.decision-library fieldset:has(input[value="b"]:checked) .dl-b { display: block; }
+/* Keep the previous case's links clear of the sticky header on fragment jumps. */
+.decision-library article:not(:last-child) { padding-bottom: calc(var(--header-height, 5rem) + 1rem); }
+.decision-library article:last-child:target { min-height: calc(100svh - var(--header-height, 5rem)); }
