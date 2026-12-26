@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="480" viewBox="0 0 960 480" role="img" aria-labelledby="title desc">
+<title id="title">Follow an ultrasonic measurement</title>
+<desc id="desc">A trigger-and-echo module sends sound twenty centimetres to a flat target and receives a return. The forty centimetre round trip takes about 1166 microseconds. A valid pulse yields a distance estimate, a missing complete pulse yields no reading.</desc>
+<defs><marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 L8 4 L0 8Z" fill="#2463a3"/></marker></defs>
+<rect width="960" height="480" rx="18" fill="#f4f8fd"/>
+<g font-family="Arial, sans-serif" fill="#173653">
+<text x="35" y="43" font-size="25" font-weight="bold">Sound travels there and back</text>
+<text x="35" y="69" font-size="15">Illustrative timing model • approximate speed 343 m/s</text>
+<rect x="35" y="106" width="183" height="135" rx="12" fill="#e4edf8" stroke="#48759f" stroke-width="2"/>
+<circle cx="184" cy="143" r="24" fill="#fff" stroke="#527b9f" stroke-width="5"/><circle cx="184" cy="209" r="24" fill="#fff" stroke="#527b9f" stroke-width="5"/>
+<text x="48" y="150" font-size="17" font-weight="bold">Transmitter</text><text x="49" y="214" font-size="17" font-weight="bold">Receiver</text>
+<rect x="779" y="102" width="64" height="145" rx="6" fill="#b6cadf" stroke="#48759f" stroke-width="2"/>
+<text x="812" y="91" text-anchor="middle" font-size="16" font-weight="bold">Flat target</text>
+<path d="M220 143 H766" stroke="#2463a3" stroke-width="4" fill="none" marker-end="url(#arrow)"/>
+<path d="M775 209 H224" stroke="#2463a3" stroke-width="4" stroke-dasharray="10 6" fill="none" marker-end="url(#arrow)"/>
+<text x="490" y="129" text-anchor="middle" font-size="17">20 cm outward</text>
+<text x="490" y="197" text-anchor="middle" font-size="17">20 cm return</text>
+<text x="497" y="233" text-anchor="middle" font-size="16" font-weight="bold">40 cm total travel</text>
+<rect x="35" y="268" width="890" height="89" rx="12" fill="#fff" stroke="#9ab7d6"/>
+<text x="53" y="292" font-size="15" font-weight="bold">Echo output</text>
+<path d="M55 333 H215 V304 H600 V333 H635" fill="none" stroke="#2463a3" stroke-width="3"/>
+<path d="M215 343 H600 M215 337 V349 M600 337 V349" stroke="#7597b8" stroke-width="2"/>
+<text x="408" y="325" font-size="17" text-anchor="middle">≈ 1166 µs</text>
+<text x="655" y="318" font-size="17" font-weight="bold">0.0343 × 1166 ÷ 2</text><text x="655" y="340" font-size="17">≈ 20 cm</text>
+<rect x="35" y="376" width="432" height="74" rx="10" fill="#e1effb" stroke="#6b9bc7"/>
+<text x="52" y="402" font-size="17" font-weight="bold">Complete pulse → estimate</text><text x="52" y="428" font-size="16">Check units and operating range.</text>
+<rect x="483" y="376" width="442" height="74" rx="10" fill="#fff" stroke="#859bad"/>
+<text x="500" y="402" font-size="17" font-weight="bold">Timeout → no reading</text><text x="500" y="428" font-size="16">No distance; not zero centimetres.</text>
+</g></svg>

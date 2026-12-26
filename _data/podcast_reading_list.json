@@ -975,6 +975,16 @@
           "words": 2168,
           "minutes_low": 14,
           "minutes_high": 19
+        },
+        {
+          "number": 2,
+          "title": "A Sensor Is Making a Measurement",
+          "url": "/labs/from-electronics-to-product/a-sensor-is-making-a-measurement/",
+          "source": "labs/from-electronics-to-product/a-sensor-is-making-a-measurement.md",
+          "stop_before": "After listening",
+          "words": 2606,
+          "minutes_low": 17,
+          "minutes_high": 22
         }
       ]
     }
