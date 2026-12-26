@@ -1246,6 +1246,18 @@
       "stop_before": "After listening",
       "group": "electronics-to-product",
       "image": "/assets/img/from-electronics-to-product/lesson-10-event-replay.svg"
+    },
+    "/labs/from-electronics-to-product/compare-the-rule-before-choosing-ai/": {
+      "url": "/labs/from-electronics-to-product/compare-the-rule-before-choosing-ai/",
+      "title": "Compare the Rule Before Choosing AI",
+      "teaches": "Compare simple sensor rules and local model decisions using independent labels, uncertainty and end-to-end timing.",
+      "educational_level": "Beginner",
+      "words": 2211,
+      "minutes_low": 15,
+      "minutes_high": 19,
+      "stop_before": "After listening",
+      "group": "electronics-to-product",
+      "image": "/assets/img/from-electronics-to-product/lesson-11-rule-comparison.svg"
     }
   },
   "course_routes": {

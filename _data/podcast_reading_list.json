@@ -1321,6 +1321,18 @@
           "number": 10,
           "teaches": "Turn confirmed sensor-state transitions into uniquely identified events and count them once in the correct round.",
           "educational_level": "Beginner"
+        },
+        {
+          "title": "Compare the Rule Before Choosing AI",
+          "url": "/labs/from-electronics-to-product/compare-the-rule-before-choosing-ai/",
+          "source": "labs/from-electronics-to-product/compare-the-rule-before-choosing-ai.md",
+          "stop_before": "After listening",
+          "words": 2211,
+          "minutes_low": 15,
+          "minutes_high": 19,
+          "number": 11,
+          "teaches": "Compare simple sensor rules and local model decisions using independent labels, uncertainty and end-to-end timing.",
+          "educational_level": "Beginner"
         }
       ]
     }
