@@ -277,6 +277,18 @@
       "group": "ai-deep-dives",
       "image": "/assets/img/learning/ai-engineering/ai-elements-request-flow.svg"
     },
+    "/labs/ai-ready/engineering/prompt-context/": {
+      "url": "/labs/ai-ready/engineering/prompt-context/#brief-and-evidence",
+      "title": "Prompt and Context | AI Engineering",
+      "teaches": "Define a bounded agent task, diagnose prompt versus context failures, and check the candidate against independent acceptance conditions.",
+      "educational_level": "Beginner",
+      "words": 2094,
+      "minutes_low": 15,
+      "minutes_high": 18,
+      "stop_before": "After listening",
+      "group": "ai-deep-dives",
+      "image": "/assets/img/learning/ai-engineering/brief-context-acceptance.svg"
+    },
     "/labs/ai-ready/engineering/what-should-drive-the-next-change/": {
       "url": "/labs/ai-ready/engineering/what-should-drive-the-next-change/",
       "title": "What Should Drive the Next Change?",
@@ -345,6 +357,18 @@
       "group": "ai-deep-dives",
       "image": "/assets/img/learning/ai-engineering/public-policy-reuse.svg"
     },
+    "/labs/ai-ready/engineering/a-rollback-does-not-empty-the-queue/": {
+      "url": "/labs/ai-ready/engineering/a-rollback-does-not-empty-the-queue/",
+      "title": "A Rollback Does Not Empty the Queue",
+      "teaches": "Separate version routing, withdrawal, draft approval, outbound claim and reconciliation when AI work outlives a release.",
+      "educational_level": "Intermediate",
+      "words": 2111,
+      "minutes_low": 15,
+      "minutes_high": 18,
+      "stop_before": "After listening",
+      "group": "ai-deep-dives",
+      "image": "/assets/img/learning/ai-engineering/rollback-two-doors.svg"
+    },
     "/labs/ai-ready/engineering/a-citation-is-not-the-whole-answer/": {
       "url": "/labs/ai-ready/engineering/a-citation-is-not-the-whole-answer/",
       "title": "A Citation Is Not the Whole Answer",
@@ -389,6 +413,18 @@
       "minutes_high": 17,
       "stop_before": "After listening",
       "group": "ai-deep-dives"
+    },
+    "/labs/ai-ready/engineering/when-a-better-score-hides-a-worse-decision/": {
+      "url": "/labs/ai-ready/engineering/when-a-better-score-hides-a-worse-decision/",
+      "title": "When a Better Score Hides a Worse Decision",
+      "teaches": "Compare paired outcomes and decision-specific errors; distinguish a protected test suite from evidence of production risk.",
+      "educational_level": "Intermediate",
+      "words": 2008,
+      "minutes_low": 14,
+      "minutes_high": 17,
+      "stop_before": "After listening",
+      "group": "ai-deep-dives",
+      "image": "/assets/img/learning/ai-engineering/paired-eval-slices.svg"
     },
     "/labs/ai-ready/engineering/when-the-record-is-not-enough/": {
       "url": "/labs/ai-ready/engineering/when-the-record-is-not-enough/",
@@ -624,13 +660,14 @@
     "/labs/solution-architecture-bytes/production-execution/": {
       "url": "/labs/solution-architecture-bytes/production-execution/",
       "title": "Shop floor execution with SAP Digital Manufacturing",
-      "teaches": "Reconcile shop-floor confirmations and ERP records across a production interruption.",
+      "teaches": "Reconcile shop-floor confirmations and ERP across interruptions, distinguish units from rework attempts and quality release.",
       "educational_level": "Intermediate",
-      "words": 1776,
-      "minutes_low": 12,
-      "minutes_high": 15,
+      "words": 2529,
+      "minutes_low": 17,
+      "minutes_high": 22,
       "stop_before": "After listening",
-      "group": "architecture-bytes"
+      "group": "architecture-bytes",
+      "image": "/assets/img/learning/architecture-bytes/rework-unit-attempt.svg"
     },
     "/labs/solution-architecture-bytes/b2b-order-portal/": {
       "url": "/labs/solution-architecture-bytes/b2b-order-portal/",
@@ -1144,23 +1181,23 @@
     "/labs/from-electronics-to-product/what-the-circuit-is-doing/": {
       "url": "/labs/from-electronics-to-product/what-the-circuit-is-doing/",
       "title": "What the Circuit Is Doing",
-      "teaches": "Explain voltage, current, resistance and the connected nodes of a simple LED circuit.",
+      "teaches": "Explain voltage, current, resistance, connected LED circuit nodes and how a capacitor can buffer a brief supply disturbance.",
       "educational_level": "Beginner",
-      "words": 2168,
-      "minutes_low": 14,
-      "minutes_high": 19,
+      "words": 3027,
+      "minutes_low": 21,
+      "minutes_high": 26,
       "stop_before": "After listening",
       "group": "electronics-to-product",
-      "image": "/assets/img/from-electronics-to-product/lesson-01-three-nodes.svg"
+      "image": "/assets/img/from-electronics-to-product/lesson-01-capacitor-reserve.svg"
     },
     "/labs/from-electronics-to-product/a-sensor-is-making-a-measurement/": {
       "url": "/labs/from-electronics-to-product/a-sensor-is-making-a-measurement/",
       "title": "A Sensor Is Making a Measurement",
-      "teaches": "Distinguish what a sensor actually observes from the state a product infers.",
+      "teaches": "Distinguish analog, digital and timed measurements; decode a signed sensor register without confusing zero with a missing reply.",
       "educational_level": "Beginner",
-      "words": 2606,
-      "minutes_low": 17,
-      "minutes_high": 22,
+      "words": 3120,
+      "minutes_low": 21,
+      "minutes_high": 26,
       "stop_before": "After listening",
       "group": "electronics-to-product",
       "image": "/assets/img/from-electronics-to-product/lesson-02-measurement-path.svg"

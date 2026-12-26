@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="452" viewBox="0 0 480 452" role="img" aria-labelledby="title desc">
+<title id="title">Read an I2C temperature register, then interpret the bytes</title>
+<desc id="desc">Conceptual transaction, not physical wiring. A controller selects a TMP102 with address 0x48 and pointer 0x00, checks acknowledgement, then receives two bytes. In the 12-bit mode 0x19 and 0x00 combine to a count of 400, yielding 25 degrees Celsius. A missing or incomplete reply produces no reading.</desc>
+<defs><marker id="arr" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0L7 3.5L0 7Z" fill="#476787"/></marker></defs>
+<rect width="480" height="452" rx="18" fill="#edf4fd"/>
+<g font-family="system-ui,sans-serif" fill="#142f4f">
+<text x="20" y="30" font-size="18" font-weight="700">Select device, then register</text>
+<rect x="16" y="47" width="145" height="124" rx="10" fill="#fff" stroke="#aac1db" stroke-width="2"/>
+<text x="88" y="74" font-size="17" font-weight="700" text-anchor="middle">Controller</text>
+<text x="88" y="96" font-size="14" text-anchor="middle">I2C library</text>
+<text x="88" y="124" font-size="14" text-anchor="middle">Select 0x48</text>
+<text x="88" y="143" font-size="14" text-anchor="middle">Pointer 0x00</text>
+<rect x="319" y="47" width="145" height="124" rx="10" fill="#fff" stroke="#aac1db" stroke-width="2"/>
+<text x="391" y="74" font-size="17" font-weight="700" text-anchor="middle">TMP102</text>
+<text x="391" y="96" font-size="14" text-anchor="middle">Temperature</text>
+<rect x="333" y="107" width="116" height="44" rx="6" fill="#dcecff"/>
+<text x="391" y="125" font-size="14" text-anchor="middle">Register</text>
+<text x="391" y="143" font-size="14" font-weight="700" text-anchor="middle">0x00</text>
+<path d="M161 82H319" stroke="#245a9f" stroke-width="3"/>
+<path d="M161 119H319" stroke="#476787" stroke-width="3"/>
+<text x="240" y="75" text-anchor="middle" font-size="15" font-weight="700">SCL (clock)</text>
+<text x="240" y="112" text-anchor="middle" font-size="15" font-weight="700">SDA (data)</text>
+<text x="240" y="149" text-anchor="middle" font-size="13">Shared bus</text>
+<text x="240" y="164" text-anchor="middle" font-size="12">Power/GND not shown</text>
+<rect x="16" y="184" width="448" height="154" rx="10" fill="#fff" stroke="#aac1db"/>
+<text x="30" y="210" font-size="18" font-weight="700">Decode the complete reply</text>
+<rect x="30" y="222" width="172" height="44" rx="7" fill="#dcecff"/>
+<text x="116" y="240" text-anchor="middle" font-size="13">First byte</text>
+<text x="116" y="257" text-anchor="middle" font-size="16" font-weight="700">0x19</text>
+<rect x="214" y="222" width="236" height="44" rx="7" fill="#e7edf5"/>
+<text x="332" y="240" text-anchor="middle" font-size="13">Second byte</text>
+<text x="332" y="257" text-anchor="middle" font-size="16" font-weight="700">0x00</text>
+<text x="30" y="287" font-size="15">Normal mode: 12-bit signed count = 400</text>
+<text x="30" y="308" font-size="15">400 × 0.0625°C = 25°C</text>
+<text x="30" y="326" font-size="14">Example bytes, not a measured temperature</text>
+<rect x="16" y="350" width="216" height="84" rx="10" fill="#dcecff" stroke="#aac1db"/>
+<text x="124" y="377" font-size="16" font-weight="700" text-anchor="middle">0x00, 0x00</text>
+<text x="124" y="399" font-size="15" text-anchor="middle">Decoded: 0°C</text>
+<text x="124" y="420" font-size="13" text-anchor="middle">Check freshness separately</text>
+<rect x="248" y="350" width="216" height="84" rx="10" fill="#fff2da" stroke="#d3b16b"/>
+<text x="356" y="377" font-size="16" font-weight="700" text-anchor="middle">No / short reply</text>
+<text x="356" y="399" font-size="15" text-anchor="middle">No reading</text>
+<text x="356" y="420" font-size="13" text-anchor="middle">Do not replace with zero</text>
+</g></svg>

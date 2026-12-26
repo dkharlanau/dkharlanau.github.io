@@ -261,9 +261,9 @@
           "drafts"
         ]
       ],
-      "excerpt": "For a known defect, I would hold affected drafts before they reach an adviser. If the input is still valid and nothing has been sent, we can prepare a fresh draft with the previous version. If a reply was already sent, a new draft is not a rollback. Someone needs to check what the customer actually received.",
+      "excerpt": "Work that has not started sending may be held or reviewed again. A claimed intent means that the system authorised a sending worker to start that particular attempt. It is not proof that delivery succeeded. If the worker disappears, the intent remains visible for investigation. A confirmed delivery needs a different response, since the customer may already be acting on it. If the result is unknown, reconciliation is the next step rather than blind repetition.",
       "check": "Which items have already reached a customer, and which can still be held?",
-      "url": "https://dkharlanau.github.io/labs/ai-ready/engineering/a-rollback-does-not-empty-the-queue/#a-rollback-does-not-empty-the-queue",
+      "url": "https://dkharlanau.github.io/labs/ai-ready/engineering/a-rollback-does-not-empty-the-queue/#what-can-still-happen-after-the-system-says-stop",
       "title": "A Rollback Does Not Empty the Queue",
       "last_reviewed": "2026-12-18"
     },

@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="414" viewBox="0 0 480 414" role="img" aria-labelledby="title desc">
+<title id="title">A local capacitor supplies a brief current deficit</title>
+<desc id="desc">A conceptual circuit has a supply, a capacitor and load across the same two rails. The capacitor starts charged. When an additional load needs more current than the supply provides, the capacitor transfers charge, its voltage falls and the source must recover to recharge it. A short disturbance and a long shortage have different results.</desc>
+<defs>
+ <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0l10 5-10 5z" fill="#275c92"/></marker>
+</defs>
+<rect width="480" height="414" rx="20" fill="#edf4fd"/>
+<g font-family="system-ui,sans-serif" fill="#142f4f">
+<rect x="14" y="14" width="452" height="162" rx="12" fill="#fff" stroke="#abc1d9" stroke-width="2"/>
+<text x="29" y="40" font-size="19" font-weight="700">1. One voltage across three branches</text>
+<path d="M75 63H405 M75 143H405" stroke="#275c92" stroke-width="2.5" fill="none"/>
+<path d="M75 63v18 M75 125v18 M240 63v33 M240 108v35 M405 63v18 M405 125v18" stroke="#275c92" stroke-width="2" fill="none"/>
+<rect x="29" y="81" width="92" height="44" rx="7" fill="#dcecff" stroke="#a4bfdf"/>
+<rect x="364" y="81" width="82" height="44" rx="7" fill="#dcecff" stroke="#a4bfdf"/>
+<path d="M220 96h40 M220 108h40" stroke="#142f4f" stroke-width="3" fill="none"/>
+<circle cx="240" cy="63" r="3" fill="#275c92"/><circle cx="240" cy="143" r="3" fill="#275c92"/>
+<text x="75" y="107" text-anchor="middle" font-size="15" font-weight="600">Supply</text>
+<text x="405" y="107" text-anchor="middle" font-size="15" font-weight="600">Load</text>
+<text x="263" y="91" font-size="14" font-weight="600">C</text>
+<text x="240" y="164" font-size="14" text-anchor="middle">Capacitor in parallel · conceptual only</text>
+<text x="29" y="66" font-size="14" font-weight="600">+</text><text x="28" y="147" font-size="14" font-weight="600">−</text>
+
+<rect x="14" y="186" width="452" height="128" rx="12" fill="#fff" stroke="#abc1d9" stroke-width="2"/>
+<text x="29" y="212" font-size="19" font-weight="700">2. Brief load step: current deficit</text>
+<rect x="29" y="227" width="192" height="46" rx="8" fill="#dcecff" stroke="#a4bfdf"/>
+<rect x="259" y="227" width="192" height="46" rx="8" fill="#fff2da" stroke="#d3b16b"/>
+<text x="125" y="246" text-anchor="middle" font-size="15" font-weight="600">Source supplies</text>
+<text x="125" y="264" text-anchor="middle" font-size="15">130 mA</text>
+<text x="355" y="246" text-anchor="middle" font-size="15" font-weight="600">Load needs</text>
+<text x="355" y="264" text-anchor="middle" font-size="15">150 mA</text>
+<text x="29" y="296" font-size="15" font-weight="600">Capacitor supplies the 20 mA gap; voltage falls.</text>
+
+<rect x="14" y="324" width="452" height="76" rx="12" fill="#fff" stroke="#abc1d9" stroke-width="2"/>
+<text x="29" y="350" font-size="19" font-weight="700">3. Recharge or run out of reserve</text>
+<text x="29" y="372" font-size="15">Short gap: less voltage lost.</text>
+<text x="29" y="390" font-size="15">Long shortage: a capacitor cannot fix the supply.</text>
+</g>
+<path d="M224 250h32" fill="none" stroke="#275c92" stroke-width="2" marker-end="url(#a)"/>
+</svg>

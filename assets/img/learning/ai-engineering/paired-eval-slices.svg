@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="380" viewBox="0 0 480 380" role="img" aria-labelledby="title desc">
+<title id="title">A higher overall score can hide two regressions</title>
+<desc id="desc">Twelve prepared cases yield eight correct baseline outcomes and ten candidate outcomes. Four cases improve, two regress and six remain correct. One of six expected non-ready cases incorrectly says ready and one of six expected-ready cases is missed. Release gate holds. Zero observed errors after a correction would not prove zero risk.</desc>
+<rect width="480" height="380" rx="20" fill="#edf4fd"/>
+<g font-family="system-ui,sans-serif" fill="#142f4f">
+<rect x="14" y="14" width="452" height="100" rx="12" fill="#fff" stroke="#abc1d9" stroke-width="2"/>
+<text x="29" y="41" font-size="19" font-weight="700">1. Overall result improves</text>
+<rect x="29" y="53" width="158" height="43" rx="8" fill="#e7edf5" stroke="#abc1d9"/>
+<rect x="293" y="53" width="158" height="43" rx="8" fill="#dcecff" stroke="#a4bfdf"/>
+<text x="108" y="73" font-size="15" text-anchor="middle" font-weight="600">Baseline</text>
+<text x="108" y="91" font-size="15" text-anchor="middle">8 / 12 correct</text>
+<text x="372" y="73" font-size="15" text-anchor="middle" font-weight="600">Candidate</text>
+<text x="372" y="91" font-size="15" text-anchor="middle">10 / 12 correct</text>
+<text x="240" y="81" font-size="17" text-anchor="middle" font-weight="600">+2 net</text>
+
+<rect x="14" y="124" width="452" height="116" rx="12" fill="#fff" stroke="#abc1d9" stroke-width="2"/>
+<text x="29" y="151" font-size="19" font-weight="700">2. Pair the same twelve cases</text>
+<g font-size="15" font-weight="600" text-anchor="middle">
+<rect x="29" y="164" width="132" height="54" rx="7" fill="#dcecff" stroke="#a4bfdf"/>
+<text x="95" y="187">4 improved</text><text x="95" y="205" font-weight="400">Wrong → right</text>
+<rect x="174" y="164" width="132" height="54" rx="7" fill="#fff2da" stroke="#d3b16b"/>
+<text x="240" y="187">2 regressed</text><text x="240" y="205" font-weight="400">Right → wrong</text>
+<rect x="319" y="164" width="132" height="54" rx="7" fill="#e7edf5" stroke="#abc1d9"/>
+<text x="385" y="187">6 preserved</text><text x="385" y="205" font-weight="400">Right → right</text>
+</g>
+<text x="29" y="232" font-size="13" fill="#385879">Four gains and two losses make the same net +2.</text>
+<rect x="14" y="250" width="452" height="116" rx="12" fill="#fff" stroke="#abc1d9" stroke-width="2"/>
+<text x="29" y="277" font-size="19" font-weight="700">3. Inspect the decision boundaries</text>
+<text x="29" y="300" font-size="15" font-weight="600">Unsupported ready: 1 / 6 expected non-ready</text>
+<text x="29" y="321" font-size="15">Missed ready: 1 / 6 expected ready</text>
+<rect x="29" y="331" width="422" height="25" rx="7" fill="#fff2da" stroke="#d3b16b"/>
+<text x="240" y="349" font-size="15" font-weight="700" text-anchor="middle">HOLD — practice gate; not a traffic rate</text>
+</g>
+</svg>

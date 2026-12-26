@@ -8,9 +8,9 @@ verified: true
 robots: index,follow
 sitemap: true
 last_reviewed: 2026-12-21
-last_modified_at: 2026-12-25
+last_modified_at: 2026-12-26
 evidence_review_mode: selective_or_heuristic
-review_method: "Editorial and source review of UNO R3 pins, the breadboard connections the 5 V LED path, and paper checks on voltage drop under load. No physical board validation or measured current claimed."
+review_method: "Editorial and source review of UNO R3 pins, breadboard connections, the 5 V LED path, voltage drop and capacitive reserve. No physical board validation or measured current claimed."
 search_intent: "how to build and understand a current-limited external Arduino LED circuit"
 hide_global_cta: true
 tags: [electronics, embedded-systems, industrial-design, product-engineering]
@@ -50,7 +50,7 @@ semantic_links:
 
 An electrical circuit needs a complete path for charge to move and components that control how much current can flow. Once you understand these two ideas, a breadboard stops looking like a collection of mysterious holes. You can look at the board, work out which pieces belong together, and predict what should happen before you switch anything on.
 
-I would start with a very small product. Imagine a light that tells someone whether a box is in the right place at a workbench. Eventually, we could add a distance sensor, a small computer and some logic. But today we want to understand the light itself. The problem is that a dark LED does not tell us whether the current has no path, the program did not switch the pin, or the component is connected incorrectly. If we cannot explain why one light turns on, adding a clever sensor will not help us diagnose why the product stays dark.
+Start with a small product: a light that tells someone whether a box is in the right place at a workbench. Eventually, we could add a distance sensor, a small computer and some logic. But today we want to understand the light itself. The problem is that a dark LED does not tell us whether the current has no path, the program did not switch the pin, or the component is connected incorrectly. If we cannot explain why one light turns on, adding a clever sensor will not help us diagnose why the product stays dark.
 
 ## What is moving through the wire?
 
@@ -70,7 +70,7 @@ When we complete the path to the other battery terminal, current can flow. The p
 
 You might see a pin marked five volts on a board. Does that mean five units of electricity flow out of it? No. Voltage is not an amount of moving charge. It is a difference in electric potential between two points. One volt corresponds to one joule of energy per coulomb of charge.
 
-Imagine a simple source with a positive terminal at five volts relative to its negative terminal. For each coulomb that moves through an ideal external circuit from the positive terminal to the negative terminal, five joules of electrical energy can be transferred. This tells us about energy per amount of charge. It does not tell us how much charge flows in one second.
+Take a source with a positive terminal at five volts relative to its negative terminal. For each coulomb that moves through an ideal external circuit from the positive terminal to the negative terminal, five joules of electrical energy can be transferred. This tells us about energy per amount of charge. It does not tell us how much charge flows in one second.
 
 That second quantity, the current, depends on what we connect. If the path is open, there can still be five volts between the source terminals. There is practically no sustained current along the incomplete path. If we connect a component with very little resistance across those terminals, we may create a short circuit and excessive current. The same voltage source can therefore be part of two very different situations.
 
@@ -100,7 +100,36 @@ In our estimate with a two hundred and twenty ohm resistor, the resistor has abo
 
 The resistor mainly converts its share of electrical energy to heat. For an ordinary quarter-watt resistor in this example, the calculated forty-one milliwatts are below its nominal rating. We still need the correct component and suitable operating conditions. A different circuit might dissipate much more power even when the resistor has the same appearance.
 
-This distinction matters again when we choose a power supply for a product. Imagine adding three indicators that draw the same current independently, in parallel, from a suitable supply. The supply has to provide the sum of their currents, as well as the electronics that control them. Separate branches can share a voltage but draw different currents. A motor, display or radio may draw more under certain conditions than when it is idle. A digital output pin is a signal source with limited current capability, not a general-purpose source for powering several motors.
+This distinction matters when the product grows. Add three indicators that draw the same current independently, in parallel, from a suitable supply. The supply has to provide the sum of their currents, as well as the electronics that control them. Separate branches can share a voltage but draw different currents. A motor, display or radio may draw more under certain conditions than when it is idle. A digital output pin is a signal source with limited current capability, not a general-purpose source for powering several motors.
+
+## Why a circuit sometimes needs a little reserve
+
+A resistor and a capacitor do fundamentally different jobs. The resistor opposes the flow of current and dissipates energy, mainly as heat. A capacitor can temporarily store electrical energy. I like to think of it as a small reserve next to the place where energy is needed, rather than a second power supply.
+
+Picture two metal plates separated by a very thin insulating material. Connect one plate to the positive side of a low-voltage source and the other to the negative side. The source moves charge through the two outside connections. One plate loses electrons while the other gains them. The insulation prevents ordinary conduction straight through the gap. An electric field develops between the plates and stores energy. The charged capacitor has a voltage across its terminals.
+
+The amount of charge separated on the plates depends on the voltage and the capacitance. Capacitance is the ability to store separated charge for a given voltage. It is measured in farads. The capacitors we find on small electronic boards are normally much smaller, so we often see microfarads or nanofarads instead. One microfarad is one millionth of a farad.
+
+If a charged capacitor remains connected across a steady supply, it does not keep drawing the same charging current forever. In an ideal capacitor there is no continuous current once its voltage stops changing. A real component can leak a small amount. If the supply is removed and we give the capacitor a path through a suitable load, the capacitor can transfer some of its stored energy to that load. Its voltage falls as it discharges.
+
+Here is the connection to our earlier explanation of current. Current is charge transferred per second. If the capacitor transfers charge to a load, then it supplies current during that interval. It does not store a quantity of current inside itself. It stores energy in its electric field, with charge separated across its plates. This may sound like a small difference in language, but it helps us understand why a capacitor cannot keep supplying a circuit forever.
+
+Consider a small inspection station. Its controller and a light run from a suitable regulated power supply. Most of the time the station needs a modest current. At one moment, a second load starts and the demand rises quickly. The wires and the power supply cannot always respond to a rapid change immediately. The voltage at the board may fall briefly. If the board voltage falls below the level it needs, the controller can reset or behave incorrectly. We might see the program restart and initially think we have a software bug.
+
+A capacitor connected across the supply rails, close to the load, already has approximately the same voltage as the supply. When the load needs more current than the upstream source is providing at that instant, some current can come from the capacitor. The capacitor does not sense the failure or make a decision about it. Its electrical connection and the changing voltage determine how charge flows. As charge leaves its plates, the voltage falls. When the source recovers, it can replenish the reserve.
+
+<figure>
+  <img src="/assets/img/from-electronics-to-product/lesson-01-capacitor-reserve.svg" width="480" height="414" loading="lazy" decoding="async" alt="Conceptual supply, load and capacitor share two rails. During a brief 20 milliampere deficit, the capacitor supplies charge as its voltage falls; in a long shortage it cannot replace the supply.">
+  <figcaption>Capacitance is a local reserve, not an unlimited power source. Illustration only; no board pinout or physical build plan.</figcaption>
+</figure>
+
+This is only a short-term solution. A current shortfall of twenty milliamperes lasting five milliseconds removes a small amount of charge. A larger capacitance can provide it with a smaller drop in voltage than a smaller capacitance. Now let the same shortfall continue ten times as long. The capacitor has to transfer ten times as much charge, and the voltage drops much further. It cannot compensate for a supply which is too weak to support the product continuously.
+
+Real capacitors also have resistance and inductance inside their structure and connections. They may lose effective capacitance under operating conditions. A ceramic capacitor close to a chip can help with very short changes; a larger component may be useful over a longer interval. That is why electronics designers often speak of decoupling or local supply buffering. It is not a rule to add the largest capacitor we can find. The board and regulator documentation must guide the choice, along with actual current demand and allowed voltage range.
+
+For a beginner, the key distinction is between a sustained shortage and a short disturbance. A suitable power supply must support the expected continuous load, and its behaviour during changes must also be adequate. A local reserve can help with a brief gap, but it cannot repair a poor connector, an undersized supply, or an actuator connected directly to a logic output. For our later motion lesson, do not assume a motor can draw its power from a microcontroller signal pin. A motor or its driver needs a correctly rated power path. The signal tells it what to do; the power path gives it energy to do it.
+
+There is one important safety point. A charged capacitor can retain a voltage even after the source is disconnected. Some types are polarised and have a required positive and negative orientation. The voltage rating matters. We will calculate a simple example on paper instead of charging an unknown capacitor or deliberately creating a voltage drop on a real board. The purpose is to learn what a designer needs to know before selecting components.
 
 ## How the breadboard becomes a circuit
 
@@ -108,7 +137,7 @@ Think of a breadboard as a small city with roads hidden below its surface. The h
 
 What happens if we put the two leads of a resistor in B5 and C5? They both enter the same road. The metal strip provides a very low resistance path between them. The resistor is effectively bypassed. If we then attach an LED and expect that resistor to protect it, we have made a dangerous wiring error.
 
-Now imagine choosing three separate nodes. The first is row five on the A to E side. Put a jumper from D8 into A5 and one resistor lead into B5. The second resistor lead goes into B8. The anode of the LED goes into C8. Its cathode goes into C9, on the third node. Put a jumper from E9 to the board's ground.
+Now choose three separate nodes on paper. The first is row five on the A to E side. Put a jumper from D8 into A5 and one resistor lead into B5. The second resistor lead goes into B8. The anode of the LED goes into C8. Its cathode goes into C9, on the third node. Put a jumper from E9 to the board's ground.
 
 Follow the path with your finger. Conventional current leaves D8 through the jumper. The first metal strip carries it to the resistor's first lead. The resistor connects row five to row eight through its resistance. The second strip connects the resistor to the LED. The LED connects row eight to row nine in the correct direction. The third strip carries current to the ground jumper. We do not need a separate jumper between B5 and A5 because the metal strip already connects them.
 
@@ -228,6 +257,107 @@ print(f"{len(checks)} paper circuit checks passed")
 
 Expected: `30 paper circuit checks passed`. Compare the nominal 220, 330 and 1,000 ohm results. Then predict why the same resistor on B5 and C5 is bypassed, why F8 is separate from C8, and why a missing ground path does not become fixed by changing the sketch. At the assumed maximum supply, minimum forward drop and minimum resistance, the estimated current and resistor heat are checked against the selected example limits. The result "within assumed limits" is not electrical certification or a claim that a real component is safe. Eleven deliberately faulty variants of the calculation or node audit were rejected. Consult the [UNO R3 pinout](https://docs.arduino.cc/static/c57a658e0f7afad334f6f73e82dfd83d/A000066-full-pinout.pdf), [Arduino Blink guide](https://docs.arduino.cc/tutorials/uno-rev3/Blink/) and [NIST definitions of electric current and voltage](https://www.nist.gov/pml/owm/si-units-electric-current) for the underlying board and unit definitions.
 
+### Paper exercise: how long can the reserve help?
+
+Use Python 3.10 or newer. Save the following as `reserve_budget.py` and run `python3 reserve_budget.py`. This is a calculation, not a test of an Arduino, a particular motor or an actual regulator. We assume a load needs 150 mA while an upstream source supplies 130 mA for a short interval. The initial local voltage is 4.9 V, and the illustrative minimum is 4.7 V. These numbers are prepared example conditions, not recommended values for any real board.
+
+The additional 20 mA must come from the capacitor under the simplified model. Multiply the current in amperes by the interval in seconds to get charge in coulombs. Divide by capacitance in farads to get the change in voltage. The exercise also includes an assumed equivalent series resistance (ESR), which adds an immediate voltage loss during the deficit step. It excludes inductance, leakage, charging dynamics, changes in supply response, real regulator stability, and changes in load current as voltage falls.
+
+~~~python
+"""Paper-only constant deficit approximation. No board or hardware is operated."""
+from math import isfinite, isclose
+
+def estimate(load_ma, source_ma, duration_ms, capacitance_uf, esr_ohm,
+             start_v, min_v):
+    values = (load_ma, source_ma, duration_ms, capacitance_uf,
+              esr_ohm, start_v, min_v)
+    if not all(type(v) in (int, float) and isfinite(v) for v in values):
+        raise ValueError("finite numeric inputs required")
+    if (min(load_ma, source_ma, duration_ms, esr_ohm) < 0
+            or capacitance_uf <= 0 or start_v <= 0 or min_v <= 0
+            or start_v < min_v):
+        raise ValueError("invalid assumptions")
+    # The upstream current is assumed constant over this interval.
+    deficit_a = max(0, load_ma - source_ma) / 1000
+    duration_s = duration_ms / 1000
+    capacitance_f = capacitance_uf / 1_000_000
+    charge_c = deficit_a * duration_s
+    cap_drop = charge_c / capacitance_f
+    # Idealised series resistance for that deficit step; excludes inductance.
+    esr_drop = deficit_a * esr_ohm if duration_s > 0 else 0
+    voltage = start_v - cap_drop - esr_drop
+    if voltage <= 0:
+        return "model no longer applicable", charge_c, None
+    return ("within assumed margin" if voltage >= min_v else "margin exceeded",
+            charge_c, voltage)
+
+def verify():
+    checks = 0
+    def eq(actual, expected):
+        nonlocal checks
+        assert actual == expected, (actual, expected)
+        checks += 1
+    def near(actual, expected):
+        eq(isclose(actual, expected, rel_tol=1e-9, abs_tol=1e-12), True)
+
+    # All current/voltage values describe the prepared case, not UNO ratings.
+    r = estimate(150, 130, 5, 470, .1, 4.9, 4.7)
+    eq(r[0], "margin exceeded")
+    near(r[1], .0001)
+    near(r[2], 4.9 - .0001/.000470 - .002)
+    larger = estimate(150, 130, 5, 1000, .1, 4.9, 4.7)
+    eq(larger[0], "within assumed margin")
+    near(larger[2], 4.798)
+    long = estimate(150, 130, 50, 1000, .1, 4.9, 4.7)
+    eq(long[0], "margin exceeded")
+    near(long[1], .001)
+    near(long[2], 3.898)
+    eq(estimate(150, 150, 5, 470, .1, 4.9, 4.7),
+       ("within assumed margin", 0, 4.9))
+    eq(estimate(80, 130, 5, 470, .1, 4.9, 4.7),
+       ("within assumed margin", 0, 4.9))
+    eq(estimate(150, 130, 0, 470, .1, 4.9, 4.7),
+       ("within assumed margin", 0, 4.9))
+    eq(estimate(150, 130, 1000, 470, .1, 4.9, 4.7)[0],
+       "model no longer applicable")
+    eq(estimate(150, 130, 5, 1000, 6, 4.9, 4.7)[0],
+       "margin exceeded")  # assumed greater equivalent resistance
+    near(estimate(150, 130, 5, 1000, 0, 4.9, 4.7)[2], 4.8)
+    eq(estimate(150, 130, 5, 1000, .1, 4.9, 4.85)[0],
+       "margin exceeded")
+    # Reject malformed or out-of-range examples. Never silently fix units.
+    bad = [
+        (-1,130,5,470,.1,4.9,4.7),
+        (150,-1,5,470,.1,4.9,4.7),
+        (150,130,-5,470,.1,4.9,4.7),
+        (150,130,5,0,.1,4.9,4.7),
+        (150,130,5,-470,.1,4.9,4.7),
+        (150,130,5,470,-.1,4.9,4.7),
+        (150,130,5,470,.1,4.5,4.7),
+        (150,130,5,470,.1,4.9,0),
+        (150,130,5,470,.1,float("nan"),4.7),
+        (True,130,5,470,.1,4.9,4.7),
+        (150,130,"5",470,.1,4.9,4.7),
+    ]
+    for args in bad:
+        try:
+            estimate(*args)
+        except ValueError:
+            checks += 1
+        else:
+            raise AssertionError(args)
+    print(f"{checks} paper-only capacitor checks passed.")
+
+if __name__ == "__main__":
+    verify()
+~~~
+
+**Expected result:** 26 checks pass. The illustrative 470 µF reserve with the assumed 0.1 Ω ESR transfers 0.0001 coulombs over a five-millisecond deficit; the estimated local voltage is about 4.685 V, below the assumed 4.7 V minimum. With 1,000 µF and the same assumptions it is about 4.798 V, within the model's margin. Extend the deficit to fifty milliseconds and the latter estimate falls to about 3.898 V. These are not component selections; in a real circuit the response could be different. If the idealised calculation reaches zero volts, the model is no longer applicable and returns no voltage estimate.
+
+**Challenge:** first predict what changes if the supply meets the load demand. Next double the deficit duration, not the capacitance. Ask whether a larger reserve would fix a load that draws too much all the time. Finally, remove the conversion from microfarads to farads or mistakenly use the full load current instead of the deficit; the numerical checks should catch those mistakes.
+
+**Technical boundary.** The assumptions are simple enough to see the physics, not enough to select a real capacitor. Check actual capacitance and tolerance, voltage rating, polarity, temperature, effective capacitance at bias, ESR, inrush and the regulator's permitted output capacitance. A charged capacitor can remain energised after disconnecting power. Do not wire, charge or discharge an unfamiliar component for this exercise. [OpenStax's capacitance and dielectric explanation](https://openstax.org/books/physics/pages/18-5-capacitors-and-dielectrics) and [energy equation](https://openstax.org/books/university-physics-volume-2/pages/8-3-energy-stored-in-a-capacitor) explain the field and charge model. [Analog Devices' decoupling tutorial MT-101](https://www.analog.com/media/en/training-seminars/tutorials/MT-101.pdf) explains why real capacitor structures and placement matter. [Arduino's servo motor guidance](https://docs.arduino.cc/learn/electronics/servo-motors/) explains why motor power needs its own appropriate supply considerations. No hardware validation is claimed.
+
 ## Original bench walkthrough
 
 Give current a complete path and a limit. For a simple LED, that means a path from an output pin through a resistor and the LED, back to ground. Before you switch it on, you should be able to point to the whole path. That habit will save you more time than memorising a diagram.
@@ -325,6 +455,8 @@ A blinking LED shows that the sketch, the pin and the light can work together. I
 This is a bench exercise for a low-voltage USB-powered board. The figures above are expected values, not reported hardware measurements. For the next topic, return to [what a sensor can measure](/labs/from-electronics-to-product/#lesson-02).
 
 ## Update log
+
+- **2026-12-26:** Added a spoken explanation of charge storage, temporary supply buffering, and why a capacitor cannot fix a sustained shortage. Added a schematic and 26 paper-only checks; retained the existing breadboard, LED and voltage-drop exercises.
 
 - **2026-12-25:** Expanded the spoken foundations of charge, voltage, current, resistance, energy and power. Added a three-node cutaway and 30 paper calculation and connection checks, with eleven faulty variants rejected. Original diagrams, bench exercise and voltage-drop diagnosis retained. No hardware measured or operated.
 
