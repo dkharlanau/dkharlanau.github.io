@@ -167,6 +167,12 @@ async function setup() {
     byId('method').prepend('Matches ' + corpus.decisions.length + ' worked decisions and searches ' + corpus.pages.length +
       ' reviewed pages. No AI service receives your question. ');
     review = createDesk(corpus);
+    const download = node('a', 'Download the offline library (ZIP)');
+    download.href = '/assets/downloads/decision-library.zip';
+    download.download = 'decision-library.zip';
+    const takeaway = node('p');
+    takeaway.append(download);
+    byId('samples').parentElement.append(takeaway, node('p', 'Unzip the folder and run node desk.mjs with Node 22 or later. Includes the decision method, skills and local search.'));
   }
   const questions = ['Can I retry an order after a timeout?', 'Should we upgrade the model or fix retrieval?',
     'Which SAP support tasks should we automate first?', 'Are matching row counts enough to approve a migration?'];

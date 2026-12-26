@@ -52,3 +52,4 @@
   .decision-desk header { margin-bottom: 1.45rem; }
   .decision-desk { font-size: 1.035rem; }
 }
+.decision-desk aside a[download] { display: inline-flex; align-items: center; min-height: 44px; color: var(--color-accent-hover); font-weight: 550; }

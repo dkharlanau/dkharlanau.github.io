@@ -20,7 +20,10 @@ The architecture studies pair public evidence with proposed pilots. Each traces 
 
 ## Use this folder as a knowledge workspace
 
-Copy or clone this repository. With Node.js 22 or newer, run these commands
+For the complete offline edition, [download the workspace ZIP](https://dkharlanau.github.io/assets/downloads/decision-library.zip),
+extract it and run **node desk.mjs** with Node.js 22 or later.
+
+You can also copy or clone this repository. With Node.js 22 or newer, run these commands
 from its root. No package installation, API key or website build is required.
 
 ~~~sh
