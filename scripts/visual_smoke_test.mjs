@@ -16,6 +16,7 @@ const DEFAULT_ROUTES = [
   '/atlas/ai-operations/ai-agent-for-sap-support/',
   '/knowledge/',
   '/labs/',
+  '/labs/enterprise-context/sales-processes/control-plane/',
   '/labs/ai-ready/engineering-course/foundations/',
   '/labs/enterprise-assurance/',
   '/labs/business-ai/cases/',
@@ -484,6 +485,16 @@ async function main() {
               await page.screenshot({ ...options, fullPage: false });
             }
             screenshots.push(shot.path);
+          }
+          // Check reflow after capturing the standard mobile screenshots.
+          if (viewport.isMobile) {
+            await page.setViewportSize({ width: 320, height: viewport.height });
+            audit.narrowOverflow = await page.evaluate(() => {
+              const root = document.documentElement;
+              return root.scrollWidth - root.clientWidth;
+            });
+            if (audit.narrowOverflow > 2) throw Error('page overflows at 320px by ' + audit.narrowOverflow + 'px');
+            if (route === '/') audit.homeError ||= await page.evaluate(homeGeometry);
           }
         } catch (error) {
           navigationError = error.message;

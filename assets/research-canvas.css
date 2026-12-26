@@ -11,7 +11,8 @@
 .page-content:has(.research-canvas) > .ps-breadcrumbs,
 .page-content:has(.research-canvas) > .note-backlink,
 .page-content:has(.research-canvas) > .site-share,
-.page-content:has(.research-canvas) > .page-faq {
+.page-content:has(.research-canvas) > .page-faq,
+.page-content:has(.research-canvas) > .research-canvas__boundary {
   width: min(calc(100% - 2 * var(--space-5)), var(--container-medium));
   margin-inline: auto;
 }
@@ -641,7 +642,8 @@
 @media (max-width: 800px) {
   .research-canvas { --rc-width: min(calc(100% - 2 * var(--space-4)), 42rem); }
   .research-canvas__hero { grid-template-columns: 1fr; padding-block: var(--space-7); }
-  .research-canvas__boundary { grid-template-columns: 1fr; }
+  .research-canvas__boundary { grid-template-columns: minmax(0, 1fr); }
+  .research-canvas__boundary > :not(.material-symbols-outlined) { grid-column: 1; }
   .research-canvas__boundary > .material-symbols-outlined { display: none; }
   .research-canvas__inventory > header {
     align-items: flex-start;

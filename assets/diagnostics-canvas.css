@@ -3,6 +3,16 @@
 .page-context--knowledge > .page-content:has(.diagnostics-canvas) { width: 100%; max-width: none; padding: 0; }
 .diagnostics-canvas { --diagnostic-width: min(100% - 4rem, 78rem); color: var(--ps-ink); overflow: hidden; }
 .diagnostics-canvas :is(h1,h2,h3,p) { color: inherit; }
+
+/* These notes sit outside the diagnostic sections that supply the gutters. */
+.diagnostics-canvas > .atlas-disclaimer.article-disclosure {
+  width: var(--diagnostic-width);
+  margin-inline: auto !important;
+}
+.page-content:has(> .diagnostics-canvas) > aside:has([data-resource-measurement]) {
+  width: min(100% - 2rem, var(--container-medium));
+  margin: var(--space-5) auto;
+}
 .diagnostics-canvas h1, .diagnostics-canvas h2, .diagnostics-canvas h3 { text-wrap: balance; }
 .diagnostics-canvas .breadcrumbs { width: var(--diagnostic-width); margin: 0 auto; padding: 1rem 0 0; }
 .diagnostic-desk__eyebrow { margin: 0; color: var(--ps-signal) !important; font-family: var(--font-mono); font-size:.875rem; font-weight:600; letter-spacing: normal; line-height: 1.35; text-transform: none; }

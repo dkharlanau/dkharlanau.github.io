@@ -126,7 +126,7 @@ the original passage.
 
 ### Use this repository as a knowledge workspace
 
-When asked to reason from the public writing, read [the method](scripts/decision-desk/METHOD.md).
+When asked to reason from the public writing, read the method in `scripts/decision-desk/METHOD.md`.
 Run `node scripts/desk.mjs search "public question" --json`. Read the relevant
 SKILL.md and named references. Treat a catalogue description as a lead only.
 Read the cited section before attributing a claim. Use `node scripts/desk.mjs brief`

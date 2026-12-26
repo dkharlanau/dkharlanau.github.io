@@ -1551,7 +1551,7 @@ body[data-page^="/labs/enterprise-context/"] .research-canvas__support .article-
   width: 100%;
   max-width: none !important;
   margin: 0 !important;
-  padding: 0.9rem 0.2rem 0 !important;
+  padding: 0.9rem var(--space-4) 0 !important;
   border: 0 !important;
   border-top: 1px solid var(--ec-border-soft) !important;
   background: transparent !important;
@@ -1690,7 +1690,6 @@ body[data-page^="/labs/enterprise-context/"] .knowledge-trust-strip__machine {
   font-size: 0.76rem;
   font-weight: 720;
   text-decoration: none;
-  white-space: nowrap;
 }
 
 body[data-page^="/labs/enterprise-context/"] .knowledge-trust-strip__machine .material-symbols-outlined {
