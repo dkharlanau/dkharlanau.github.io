@@ -5,6 +5,7 @@ import { readFileSync, existsSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { tmpdir } from 'node:os';
 import { cases, choices } from '../agent-skills/skills/prototype-review/scripts/brief.mjs';
+import { checkHarness, harnessText } from '../agent-skills/skills/prototype-review/scripts/harness.mjs';
 import { checkTrace, traceText } from '../agent-skills/skills/prototype-review/scripts/trace.mjs';
 import { review, markdown } from '../agent-skills/skills/prototype-review/scripts/review.mjs';
 
@@ -174,6 +175,133 @@ test('invalid command input yields no design report', () => {
     assert.equal(cli.stdout, '');
     assert.ok(cli.stderr);
   }
+});
+
+const inspectPlan = nets => checkHarness({ board: 'pico', nets }, catalog);
+const plan = () => JSON.parse(readFileSync(new URL('references/harness.json', root)));
+
+test('Nano ESP32 uses explicit labels or GPIO numbers, with a separate wireless cue path', () => {
+  const example = sample('beacon');
+  assert.ok(has(example, 'pin-led', 'check'));
+  assert.ok(has(example, 'freshness', 'check'));
+  assert.match(example.test, /expiry/);
+  assert.ok(has(sample('beacon', { board: 'pico', pin: 15 }), 'board'));
+  assert.ok(has(sample('beacon', { board: 'esp32', pinUse: 'adc', pin: 25 }), 'adc2-radio'));
+  const labels = [44, 43, 5, 6, 7, 8, 9, 10, 17, 18, 21, 38, 47, 48, 1, 2, 3, 4, 11, 12, 13, 14];
+  for (const [i, gp] of labels.entries()) {
+    const label = i < 14 ? 'D' + i : 'A' + (i - 14);
+    const a = sample('beacon', { pin: label.toLowerCase() });
+    assert.equal(a.brief.pin, label);
+    assert.deepEqual(a.checks, sample('beacon', { pin: 'GPIO' + gp }).checks);
+    assert.ok(a.checks.some(row => row.text.includes(label + ' maps to GPIO' + gp + '.')));
+    assert.equal(a.stops, 0);
+  }
+  for (const pin of ['GPIO0', 'GPIO45', 'GPIO46', 'GPIO19', 'A8', 'D14']) assert.ok(has(sample('beacon', { pin }), 'pin-header'));
+  for (const pin of [3, '3', 'gpio06', ' D3', ['D3'], true, 'D3.0', 'GP3', 'GPIO-1']) {
+    assert.throws(() => sample('beacon', { pin }), /label/);
+  }
+  assert.ok(has(sample('beacon', { pin: 'GPIO3' }), 'pin-boot', 'check'));
+  assert.ok(has(sample('beacon', { pin: 'D3', signal: 'digital5' }), 'board'));
+  assert.ok(has(sample('beacon', { pin: 'A4', pinUse: 'adc' }), 's3-adc2', 'check'));
+  assert.ok(has(sample('beacon', { pin: 'D13', pinUse: 'adc' }), 'pin-header'));
+  const pair = { board: 'nano-esp32', signal: 'i2c33', pin: 'A4', clockPin: 'GPIO12' };
+  assert.equal(sample('bus', pair).stops, 0);
+  assert.ok(has(sample('bus', { ...pair, clockPin: 'GPIO11' }), 'bus-shared'));
+});
+
+test('Pico header positions match each signal and reject non-signal contacts', () => {
+  for (const board of ['pico', 'pico-w']) {
+    for (const [gp, header] of [[0,1],[1,2],[2,4],[3,5],[4,6],[5,7],[6,9],[7,10],[8,11],[9,12],
+      [10,14],[11,15],[12,16],[13,17],[14,19],[15,20],[16,21],[17,22],[18,24],[19,25],
+      [20,26],[21,27],[22,29],[26,31],[27,32],[28,34]]) {
+      const check = headerPin => run({ board, goal: 'general', pinUse: 'output', pin: gp, headerPin });
+      assert.ok(!has(check(header), 'pin-position'));
+      assert.ok(has(check(40), 'pin-position'));
+      assert.match(markdown(check(40)), /Position 40 is VBUS/);
+    }
+    assert.match(markdown(sample('screen', { board, clockHeaderPin: 30 })), /Position 30 is RUN/);
+    assert.ok(has(sample('bus', { board, signal: 'i2c33', headerPin: 6, clockHeaderPin: 6 }), 'pin-position'));
+  }
+  for (const patch of [{ headerPin: 0 }, { headerPin: 41 }, { clockHeaderPin: 2.5 }, { pin: 19, clockPin: '' },
+    { board: 'pi5' }, { board: 'esp32', headerPin: null, clockHeaderPin: null }]) {
+    assert.throws(() => sample('screen', patch));
+  }
+  assert.throws(() => run({ goal: 'general', board: 'pico', headerPin: 1 }));
+  assert.throws(() => run({ goal: 'general', board: 'pico', pinUse: 'output', pin: 1, clockHeaderPin: 2 }));
+});
+
+test('hardware SPI checks every exposed TX/SCK combination including cross-controller pairs', () => {
+  const valid = [[[3, 7, 19], [2, 6, 18, 22]], [[11, 15, 27], [10, 14, 26]]];
+  for (const board of ['pico', 'pico-w']) {
+    for (let pin = 0; pin < 30; pin++) {
+      for (let clockPin = 0; clockPin < 30; clockPin++) {
+        const r = run({ board, goal: 'general', pinUse: 'spi', pin, clockPin });
+        const bus = valid.findIndex(([data, clock]) => data.includes(pin) && clock.includes(clockPin));
+        assert.equal(r.stops === 0, bus !== -1, [board, pin, clockPin].join(' '));
+        if (bus !== -1) assert.ok(r.checks.some(c => c.text.includes('Check SPI' + bus + ' selection')));
+      }
+    }
+  }
+});
+
+test('one side loses the full offset, even when the total looks adequate', () => {
+  const data = { openingMm: 16, partMm: 12, accessMm: 3 };
+  assert.match(sample('case', { ...data, offsetMm: 0 }).math[2], /0.5 mm/);
+  assert.ok(has(sample('case', { ...data, offsetMm: 0.5 }), 'fit-offset'));
+  assert.ok(has(sample('case', { ...data, offsetMm: 0.501 }), 'fit-offset'));
+  assert.ok(!has(sample('case', { ...data, offsetMm: 0.499 }), 'fit-offset'));
+  assert.match(sample('case', { ...data, offsetMm: 0.5, partMm: 12.001 }).math[2], /-0\.0005 mm/);
+  assert.ok(has(sample('case', { accessMm: null, offsetMm: 1 }), 'fit-missing', 'check'));
+  assert.throws(() => sample('case', { offsetMm: -1 }));
+});
+
+test('cable plan resolves aliases and conflicts independently of route proximity', () => {
+  const original = plan();
+  const a = checkHarness(original, catalog);
+  assert.equal(a.stops, 2);
+  assert.ok(has(a, 'pin-owner') && has(a, 'pin-position'));
+  assert.deepEqual(a.contacts[0].centreMm, [8.89, -13.97]);
+  assert.equal(a.contacts[0].distanceMm, 19.344);
+  assert.deepEqual(a.contacts[0].closest, [19]);
+  assert.ok(has(a, 'route-tip', 'check'));
+  original.nets[0].headerPin = 25;
+  assert.equal(checkHarness(original, catalog).stops, 1);
+  original.nets.pop();
+  assert.equal(checkHarness(original, catalog).stops, 0);
+  const input = { id: 'a', pinUse: 'input', pin: 0, tipMm: [-8.89, 24.13] };
+  assert.equal(inspectPlan([input]).contacts[0].distanceMm, 0);
+  assert.ok(!has(inspectPlan([input]), 'route-tip', 'check'));
+  const tie = inspectPlan([{ ...input, tipMm: [0, 24.13] }]);
+  assert.deepEqual(tie.contacts[0].closest, [1, 40]);
+  assert.ok(has(tie, 'route-tip', 'check'));
+  assert.match(harnessText(tie), /40 \(VBUS\)/);
+  const signal = { id: 'in', pinUse: 'input', pin: 'D4' };
+  const shared = checkHarness({ board: 'nano-esp32', nets: [signal, { id: 'out', pinUse: 'output', pin: 'GPIO7' }] }, catalog);
+  assert.ok(has(shared, 'pin-owner'));
+  assert.match(harnessText(shared), /GPIO7 is already claimed/);
+  assert.ok(has(inspectPlan([{ id: 'hidden', pinUse: 'input', pin: 23 }]), 'pin-header'));
+  for (const patch of [{ pin: null }, { id: 'a b' }, { id: '<b>' }, { pinUse: 'none' }, { supply: 'usb' },
+    { tipMm: [0] }, { tipMm: [0, '1'] }, { tipMm: [1e8, 0] }, { tipMm: [null, 0] }, { clockTipMm: [0,0] }]) {
+    assert.throws(() => inspectPlan([{ ...input, ...patch }]));
+  }
+  for (const nets of [[], 'none', [null], Array(41).fill(input), [input, input]]) assert.throws(() => inspectPlan(nets));
+  assert.throws(() => checkHarness({ board: 'pi5', nets: [input] }, catalog));
+  assert.throws(() => checkHarness({ board: 'nano-esp32', nets: [{ ...signal, tipMm: [0, 1] }] }, catalog));
+  assert.throws(() => checkHarness({ ...plan(), extra: 1 }, catalog));
+  assert.throws(() => checkHarness(plan(), { ...catalog, version: 2 }));
+});
+
+test('the cable CLI accepts files and stdin without executing data', () => {
+  for (const [args, input] of [[['references/harness.json'], ''], [['-'], JSON.stringify(plan())]]) {
+    const cli = spawnSync(process.execPath, ['scripts/run.mjs', '--harness', ...args, '--json'],
+      { cwd: fileURLToPath(root), input, encoding: 'utf8' });
+    assert.equal(cli.status, 0, cli.stderr);
+    assert.deepEqual(JSON.parse(cli.stdout), checkHarness(plan(), catalog));
+  }
+  const bad = spawnSync(process.execPath, ['scripts/run.mjs', '--harness', '-'],
+    { cwd: fileURLToPath(root), input: '{"nets":[]}', encoding: 'utf8' });
+  assert.equal(bad.status, 2);
+  assert.equal(bad.stdout, '');
 });
 
 const trace = () => JSON.parse(readFileSync(new URL('references/trace.json', root)));

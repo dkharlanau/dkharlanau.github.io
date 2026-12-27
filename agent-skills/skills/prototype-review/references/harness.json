@@ -1,0 +1,8 @@
+{
+  "board": "pico",
+  "nets": [
+    { "id": "display", "pinUse": "spi", "pin": 19, "clockPin": 18, "headerPin": 19, "clockHeaderPin": 24, "tipMm": [-8.89, -21.59] },
+    { "id": "select", "pinUse": "output", "pin": 17, "headerPin": 22 },
+    { "id": "button", "pinUse": "input", "pin": 18, "headerPin": 24 }
+  ]
+}

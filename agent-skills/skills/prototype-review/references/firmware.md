@@ -8,6 +8,16 @@ Trace each disputed resource from reset through boot, global construction, setup
 
 For example, in [Arduino LiquidCrystal 1.0.7](https://github.com/arduino-libraries/LiquidCrystal/blob/1.0.7/src/LiquidCrystal.cpp), follow a constructor into `init` and `begin`. The library configures outputs even if the explicit call in `setup` is conditional. Verify the installed source and selected pins. A host stub can record calls, but it cannot establish the voltages or the timing on a particular board.
 
+## Can this build show the cue?
+
+Compare the actual launchers, build flags, packaging exclusions and defaults. Trace the producer, availability of the required service, relay, receiver and visible output separately. A connected link can carry an inactive state. Distinguish an unconfigured image, a test fixture and the intended deployment. Inspect the physical indicator, its active level and sight line through the assembled case. A status channel may go dark while another power indicator stays lit.
+
+Write a short replay with the exact update order. Keep authentication opaque and use only synthetic state changes. Mark the last eligible observation, request, reply, acceptance, expiry and output update. Time each requirement from its own origin. When a sender stops, a reply may already be in flight. Earlier sensor staleness does not belong in that interval. Test delivery of an explicit off state, silence with the link up, and detected disconnect separately. An expiry check in a blocked loop cannot guarantee an output deadline.
+
+**Hold the same source event through a gap.** First refresh it continuously, then drop enough updates for local expiry and deliver that same still-active cue again. Trace whether the receiver restarts the pattern, how many visible transitions result and whether the opposite issue can merge two cues. Include one timestamped counterexample, or say why you could not establish one. Distinguish a logical dimming value, a digital threshold and the signal a person can actually see.
+
+For example, a synthetic sender reports one active state for 2 s. A receiver pulses on entry, expires after 500 ms and refreshes every 200 ms. Accept at 0 and 200 ms, miss 400 and 600, expire at 700 and accept again at 800. One source event can produce two entries. A state refresh cannot by itself identify a new event. Decide whether to show current status, preserve a distinct event identity or require fresh confirmation.
+
 ## Cross-check the sensing geometry
 
 When a drawing is available, reconstruct the expected reading from the physical target as well as from the signal conversion. Use a common datum, include the active surface and thickness, and check the nearest edge of the usable target. Compare against the decision band and name the missing tolerance, alignment or interference measurement. A matching nominal distance can still miss a narrow face. Keep this short calculation in the answer alongside the replay.
