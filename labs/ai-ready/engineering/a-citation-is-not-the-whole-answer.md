@@ -1,14 +1,14 @@
 ---
 layout: default
 title: "A Citation Is Not the Whole Answer"
-description: "Keep the source link, remove the exception, and test whether an AI evaluator notices that part of an answer lost its support."
+description: "Test an AI answer that cites the right policy and still promises a free repair. Check each claim, the applicable exception and the missing cost."
 permalink: /labs/ai-ready/engineering/a-citation-is-not-the-whole-answer/
 status: reviewed
 verified: true
 robots: index,follow
 sitemap: true
 last_reviewed: 2026-12-17
-last_modified_at: 2026-12-26
+last_modified_at: 2026-12-27
 review_method: "Editorial read-aloud, primary ALCE reference and seven executed checks with hand-labelled evidence. No model ran."
 evidence_review_mode: selective_or_heuristic
 primary_topic: ai-architecture
@@ -117,7 +117,13 @@ For your next architecture review, take one sentence of the answer and ask what 
 
 ## After listening: change one fact, not the citation
 
-**Problem.** An evaluator that checks only the source identifier passes both answers, even when the adviser has lost the reason to refuse the return.
+[Can an adviser promise a free repair?](/decisions/#citation) Try reviewing this sentence from a fictional support assistant. “Send the pump for inspection and we will cover the repair.”
+
+The cited clause says the owner may request an inspection. I would keep “You can request an inspection” and remove both the shipping instruction and the promise of payment. The customer still needs an approved shipping method and a coverage decision.
+
+Now add a current clause covering parts for this serial number and date. Labour is still unresolved. An evaluator that accepts “free repair” has missed the difference between one covered cost and the entire bill. Write the remaining question in the review record so the next adviser knows what to check.
+
+The return-policy example below repeats that test with a fixed source identifier. If the missing clause never reached the assistant, [inspect the passages it actually received](/lab/documentation-contracts/#missing-rule).
 
 **Operating context.** The exercise uses one policy and one answer with two claims. Treat the fields as notes a reviewer made from the excerpt, not as text the program understands.
 
@@ -361,5 +367,6 @@ For implementation background, see [OpenSearch keyword fields for exact identifi
 
 ## Update log
 
+- 2026-12-27 · Added a repair exercise that separates inspection, shipping, parts and labour.
 - 2026-12-26: Revised the spoken explanation to distinguish claim support from case applicability, added an order-line evidence diagram and 22-check local decision fixture. Reran the existing seven and fourteen checks; all use labelled inputs, not a model, policy service or production system.
 - 2026-12-25: Expanded the spoken explanation, added a claim-by-claim review pattern and a 14-check local fixture for multi-passage coverage, version and permission boundaries. The original seven-case exercise remains unchanged. No model, search service or production system ran.

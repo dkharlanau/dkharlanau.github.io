@@ -1,7 +1,7 @@
 ---
 layout: course-lesson
 title: "Fix Retrieval Before Buying a Smarter Model"
-description: "Improve retrieval before upgrading models: evidence quality, multimodal search, source freshness and SAP RAG evaluation."
+description: "Trace an incorrect RAG answer from the search results to the prompt. See why doubling the token budget missed a rule and test a contract renewal in Python."
 permalink: /labs/ai-ready/video-lessons/retrieval-before-model-upgrade/
 study_course: videos
 status: reviewed
@@ -12,7 +12,7 @@ last_reviewed: 2026-12-19
 evidence_review_mode: selective_or_heuristic
 review_method: "Editorial and source review plus a deterministic offline trace exercise. No SAP, retrieval engine or model benchmark was run."
 search_intent: "diagnose retrieval failures before upgrading enterprise language models"
-last_modified_at: 2026-12-24
+last_modified_at: 2026-12-27
 hide_global_cta: true
 tags: [ai, video-learning, architecture, sap, evaluation]
 career_impact: mapped
@@ -150,6 +150,10 @@ Close the article and explain this in English: search shows W-14's January renew
 
 ## Practice: find the first broken handoff
 
+**Would twice as much space recover the missing rule?** In my [42-question retrieval test](/lab/documentation-contracts/#missing-rule), the escalation rule ranked fourth. The search supplied only three candidates. Raising the budget from 512 to 1,024 tokens gave the reader exactly the same 372 tokens. Following an explicit reference recovered the missing fact within 256 tokens on that question.
+
+Try the [model upgrade decision](/decisions/#retrieval) before running the renewal example. Draw a line under the last step you can prove. If the search found the new clause but the prompt contains only its heading, inspect how the passage was assembled. If the full 60-day clause arrived and the answer still says 30 days, keep the input fixed and test the answer separately.
+
 Copy the Python block into `retrieval_trace.py` and run `python3 retrieval_trace.py`. No packages, model, network or business data are needed. January 15 is in the renewal period. The older clause is included as a plausible but wrong answer for that date. The test expectations are set from that exercise policy, separately from the code that labels the traces. The same complete passage is passed into both the working-answer and wrong-answer tests, so you can see why a correct input is not sufficient.
 
 ~~~python
@@ -258,6 +262,7 @@ An optional [industry talk on retrieval changes](https://www.youtube.com/watch?v
 ## Update log
 
 <ul class="ai-lesson-log" role="list" aria-labelledby="update-log">
+  <li><time datetime="2026-12-27">2026-12-27</time><span>Connected the renewal trace to a measured fourth-place retrieval failure and a model comparison decision.</span></li>
   <li><time datetime="2026-12-24">2026-12-24</time><span>Reworked the read-aloud narrative for the solo episode; retained the practical lesson and stable URL. <a href="https://github.com/dkharlanau/dkharlanau.github.io/pull/740">Publication record</a>.</span></li>
   <li><time datetime="2026-12-21">2026-12-21</time><span>Added a retrieval exercise on removing duplicate evidence before filling the model input.</span></li>
   <li><time datetime="2026-12-19">2026-12-19</time><span>Added separate checks for search results, the exact input sent to the model, and how the model uses that evidence. Included a nine-case Python exercise.</span></li>

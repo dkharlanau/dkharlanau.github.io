@@ -1,14 +1,14 @@
 ---
 layout: default
 title: "A Rollback Does Not Empty the Queue"
-description: "Decide what happens to queued AI drafts after a rollback, and test which items can move forward."
+description: "Twelve AI replies are queued after rollback and three were sent. Separate drafts, unknown deliveries and customer corrections before restarting the worker."
 permalink: /labs/ai-ready/engineering/a-rollback-does-not-empty-the-queue/
 status: reviewed
 verified: true
 robots: index,follow
 sitemap: true
 last_reviewed: 2026-12-18
-last_modified_at: 2026-12-26
+last_modified_at: 2026-12-27
 review_method: "Editorial review, Temporal and SQLite documentation, six retained and 50 additional local checks. No model or delivery service ran."
 evidence_review_mode: selective_or_heuristic
 primary_topic: ai-architecture
@@ -122,7 +122,15 @@ The mental picture I use is two doors. Routing controls the entrance, where new 
 
 ## After listening: roll back with work still in the queue
 
-**Problem.** A rollback changes the version for new requests, but a draft created by the faulty version may still reach an adviser.
+[Can you rerun a batch of fifteen replies?](/decisions/#rollback) Twelve still appear in the queue and three have reached customers. Pause the sender before counting. Suppose the delivery log shows that a worker also claimed one of those twelve and lost the response. The queue still lists it. How many drafts can you safely regenerate?
+
+| Distinct replies | What the evidence shows | Next action |
+|---|---|---|
+| 11 | No send attempt, original inputs available | Quarantine the old drafts. Recheck the inputs and regenerate only through the approved workflow. |
+| 1 | A send attempt with an unknown outcome | Hold this reply and reconcile the delivery ID with the provider. |
+| 3 | Delivery confirmed | Review the customer impact and decide whether a correction is due. |
+
+**Check the count.** Eleven plus one plus three accounts for all fifteen replies. If the provider confirms delivery of the disputed reply, move it to the delivered group. You now have four customer outcomes to review and still only eleven candidates for regeneration. The [timeout example](/atlas/concepts/idempotency/) explains why a missing acknowledgement makes replay risky.
 
 **When to use it.** Use the release check when work can outlive a deployment. If a request and its review finish together and nothing waits for later, a separate queue guard may add no value.
 
@@ -379,4 +387,5 @@ if __name__ == "__main__":
 
 ## Update log
 
+- 2026-12-27 · Added a 15-reply recovery exercise with one uncertain delivery.
 - 2026-12-26: Expanded the spoken explanation of withdrawal, approval binding and action recovery; retained the original six cases and added a local SQLite approval and intent gate, 50 checks and a diagram.
