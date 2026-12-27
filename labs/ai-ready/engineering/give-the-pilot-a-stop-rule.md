@@ -1,7 +1,7 @@
 ---
 layout: default
 title: "Give the Pilot a Stop Rule"
-description: "Plan a limited AI rollout with an existing workflow as a fallback. Compare cases, specify a stop signal and rehearse the handoff before expanding."
+description: "Decide whether to expand an AI pilot when four answers out of five are correct. Rehearse the stop rule, fallback and restart check with a local replay."
 permalink: /labs/ai-ready/engineering/give-the-pilot-a-stop-rule/
 status: reviewed
 verified: true
@@ -12,7 +12,7 @@ review_method: "Editorial and source review, with pass and hold paths checked in
 evidence_review_mode: selective_or_heuristic
 primary_topic: ai-architecture
 search_intent: "AI agent pilot stop rule shadow comparison rollback and verification"
-last_modified_at: 2026-12-19
+last_modified_at: 2026-12-27
 hide_global_cta: true
 career_impact: mapped
 career_skills: [ai-evaluation, delivery-lifecycle, delivery-testing]
@@ -61,9 +61,13 @@ The sequence I'd remember is **watch, compare, stop**. Watch the new behaviour w
 
 ## After listening: rehearse a stop
 
-**Problem.** An average score can hide the one wrong instruction that matters to the warehouse.
+**The problem with four correct answers out of five**
 
-**Example.** If the old workflow records a stale reservation but the new draft tells someone to pick the items, pause the candidate. If both say the order needs a fresh read, compare how long it takes a reviewer to confirm that answer. Those are different measures.
+In the replay below, the current model gets three cases right. It holds two routine orders unnecessarily. The candidate gets all four routine cases right. Its only error is to clear an order whose reservation has gone stale. Would you switch?
+
+I would hold the switch. I can send a delayed order to a reviewer. I cannot rely on a reviewer to catch every instruction that wrongly clears a pick. Keep the existing check in control and send the failed case through the fallback. Before another trial, verify that a fresh request reaches the restored version and still blocks the stale reservation.
+
+[Try the same decision with a duplicate invoice](/decisions/#pilot). Write down which mistake stops the pilot, who can restart it and what evidence they need. If work can outlive the switch, [account for the drafts still in the queue](/labs/ai-ready/engineering/a-rollback-does-not-empty-the-queue/).
 
 **Scope.** The proposed pilot drafts an explanation for warehouse support. It cannot change stock or tell the packing desk to start. Model output must not override the read-only reservation check. To build that boundary, call the check in ordinary application code, give the model only the result it needs for the note, and keep the original workflow available behind a server-side switch. Restrict and redact logs; record the decision and evidence reference rather than copying full prompts or customer records.
 
@@ -154,6 +158,7 @@ Try dropping the critical-case check. The candidate with the better average will
 ## Update log
 
 <ul class="ai-lesson-log" role="list" aria-labelledby="update-log">
+  <li><time datetime="2026-12-27">2026-12-27</time><span>Added a five-case release decision and an invoice exercise for testing the stop rule.</span></li>
   <li><time datetime="2026-12-19">2026-12-19</time><span>Added a controlled model-switch exercise and a fresh-request check for rollback.</span></li>
 </ul>
 

@@ -10114,7 +10114,7 @@
       "source_file": "atlas/concepts/idempotency.md",
       "canonical_url": "https://dkharlanau.github.io/atlas/concepts/idempotency/",
       "title": "Idempotency in SAP Integrations: Safe Retries and Duplicate Effects",
-      "description": "Design and test idempotency for SAP integration retries, including request keys, receiver commits and uncertain timeouts.",
+      "description": "An SAP order times out. Decide when to look up the receiver, reuse the request key or stop a retry after duplicate protection expires.",
       "content_type": "atlas",
       "section": "concepts",
       "clusters": [
@@ -10143,17 +10143,18 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 6161,
-        "heading_count": 6,
+        "body_characters": 7339,
+        "heading_count": 7,
         "headings": [
           "A timeout after an order request",
+          "Would you resend req-042 tomorrow?",
           "Design the contract, not just the key",
           "What Cloud Integration can and cannot establish",
           "ETags and HTTP methods answer different questions",
           "Related guides",
           "Sources and review limitations"
         ],
-        "internal_link_count": 5,
+        "internal_link_count": 7,
         "decision": "ready",
         "reason": "Markdown has the minimum title, description, permalink, heading, and substantive-content signals.",
         "indexable": true,
@@ -10288,7 +10289,7 @@
       "source_file": "atlas/concepts/integration-pattern-decision-matrix.md",
       "canonical_url": "https://dkharlanau.github.io/atlas/concepts/integration-pattern-decision-matrix/",
       "title": "SAP Integration Pattern Decision Matrix",
-      "description": "Compare request-response, document exchange, events, files and replication by business need, evidence and recovery responsibilities.",
+      "description": "Choose between an API call, an event and a scheduled transfer in SAP. Test the choice against the promise an order clerk can make to a customer.",
       "content_type": "atlas",
       "section": "concepts",
       "clusters": [
@@ -10321,7 +10322,7 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 5960,
+        "body_characters": 6614,
         "heading_count": 5,
         "headings": [
           "Compare candidates against the requirement",
@@ -10330,7 +10331,7 @@
           "Record the decision",
           "Scope, sources and review limits"
         ],
-        "internal_link_count": 7,
+        "internal_link_count": 9,
         "decision": "ready",
         "reason": "Markdown has the minimum title, description, permalink, heading, and substantive-content signals.",
         "indexable": true,
@@ -10469,7 +10470,7 @@
       "source_file": "atlas/concepts/point-to-point-vs-middleware-vs-event-bus.md",
       "canonical_url": "https://dkharlanau.github.io/atlas/concepts/point-to-point-vs-middleware-vs-event-bus/",
       "title": "Point-to-Point, Middleware and Event Bus: SAP Integration Choices",
-      "description": "Compare direct connections, mediation and event brokers by timing, transformation, ownership and recovery in SAP integration designs.",
+      "description": "Compare three SAP integration designs for a missed price update. Work out when the cost of coordinating direct interfaces tips the decision toward mediation.",
       "content_type": "atlas",
       "section": "concepts",
       "clusters": [
@@ -10502,18 +10503,19 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 9694,
-        "heading_count": 7,
+        "body_characters": 10358,
+        "heading_count": 8,
         "headings": [
           "Compare the responsibilities",
           "Decide the interaction before the product",
           "A worked choice: order validation and later updates",
           "Compare the lifecycle cost, not just the connection count",
+          "What to verify with each team",
           "SAP components in context",
           "Related guides",
           "Sources and review limits"
         ],
-        "internal_link_count": 10,
+        "internal_link_count": 11,
         "decision": "ready",
         "reason": "Markdown has the minimum title, description, permalink, heading, and substantive-content signals.",
         "indexable": true,
@@ -31887,7 +31889,7 @@
       "source_file": "labs/ai-ready/engineering/a-citation-is-not-the-whole-answer.md",
       "canonical_url": "https://dkharlanau.github.io/labs/ai-ready/engineering/a-citation-is-not-the-whole-answer/",
       "title": "A Citation Is Not the Whole Answer",
-      "description": "Keep the source link, remove the exception, and test whether an AI evaluator notices that part of an answer lost its support.",
+      "description": "Test an AI answer that cites the right policy and still promises a free repair. Check each claim, the applicable exception and the missing cost.",
       "content_type": "labs",
       "section": "ai-ready",
       "clusters": [
@@ -31911,7 +31913,7 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 28906,
+        "body_characters": 29817,
         "heading_count": 9,
         "headings": [
           "The difference between finding a document and proving a claim",
@@ -31924,7 +31926,7 @@
           "After listening: apply supported claims to the right order",
           "Update log"
         ],
-        "internal_link_count": 3,
+        "internal_link_count": 5,
         "decision": "ready",
         "reason": "Markdown has the minimum title, description, permalink, heading, and substantive-content signals.",
         "indexable": true,
@@ -31983,7 +31985,7 @@
       "source_file": "labs/ai-ready/engineering/a-rollback-does-not-empty-the-queue.md",
       "canonical_url": "https://dkharlanau.github.io/labs/ai-ready/engineering/a-rollback-does-not-empty-the-queue/",
       "title": "A Rollback Does Not Empty the Queue",
-      "description": "Decide what happens to queued AI drafts after a rollback, and test which items can move forward.",
+      "description": "Twelve AI replies are queued after rollback and three were sent. Separate drafts, unknown deliveries and customer corrections before restarting the worker.",
       "content_type": "labs",
       "section": "ai-ready",
       "clusters": [
@@ -32007,7 +32009,7 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 27563,
+        "body_characters": 28572,
         "heading_count": 8,
         "headings": [
           "Follow the work, not just the deployed program",
@@ -32019,7 +32021,7 @@
           "Recheck the work before creating and claiming a local intent",
           "Update log"
         ],
-        "internal_link_count": 4,
+        "internal_link_count": 6,
         "decision": "ready",
         "reason": "Markdown has the minimum title, description, permalink, heading, and substantive-content signals.",
         "indexable": true,
@@ -32190,7 +32192,7 @@
       "source_file": "labs/ai-ready/engineering/give-the-pilot-a-stop-rule.md",
       "canonical_url": "https://dkharlanau.github.io/labs/ai-ready/engineering/give-the-pilot-a-stop-rule/",
       "title": "Give the Pilot a Stop Rule",
-      "description": "Plan a limited AI rollout with an existing workflow as a fallback. Compare cases, specify a stop signal and rehearse the handoff before expanding.",
+      "description": "Decide whether to expand an AI pilot when four answers out of five are correct. Rehearse the stop rule, fallback and restart check with a local replay.",
       "content_type": "labs",
       "section": "ai-ready",
       "clusters": [
@@ -32214,7 +32216,7 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 10138,
+        "body_characters": 10825,
         "heading_count": 4,
         "headings": [
           "After listening: rehearse a stop",
@@ -32222,7 +32224,7 @@
           "After listening: replay and verify the switch",
           "Update log"
         ],
-        "internal_link_count": 6,
+        "internal_link_count": 8,
         "decision": "ready",
         "reason": "Markdown has the minimum title, description, permalink, heading, and substantive-content signals.",
         "indexable": true,
@@ -34564,7 +34566,7 @@
       "source_file": "labs/ai-ready/video-lessons/evidence-backed-ai-prs.md",
       "canonical_url": "https://dkharlanau.github.io/labs/ai-ready/video-lessons/evidence-backed-ai-prs/",
       "title": "Your PR Says Tests Passed. Show the Evidence.",
-      "description": "How to keep AI-generated pull requests reviewable: source provenance, exact commit tested, trace evidence and falsifiable claims.",
+      "description": "Investigate a green build that repaired a stale file before checking it. Compare two copies of one commit and test whether the change affects a real decision.",
       "content_type": "labs",
       "section": "ai-ready",
       "clusters": [
@@ -34591,14 +34593,15 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 16046,
-        "heading_count": 11,
+        "body_characters": 17084,
+        "heading_count": 12,
         "headings": [
           "A real example from this site: green CI, stale metadata",
           "The customer number that looked empty",
           "Read the diff before reading the summary",
           "Give the assistant a useful job",
           "Speak it through",
+          "Did the check repair its own evidence?",
           "The difference between explanation and evidence",
           "A compact evidence ledger",
           "Why an evidence graph helps",
@@ -34606,7 +34609,7 @@
           "30-minute review exercise",
           "Update log"
         ],
-        "internal_link_count": 5,
+        "internal_link_count": 6,
         "decision": "ready",
         "reason": "Markdown has the minimum title, description, permalink, heading, and substantive-content signals.",
         "indexable": true,
@@ -34855,9 +34858,10 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 26808,
+        "body_characters": 27563,
         "heading_count": 16,
         "headings": [
+          "Start with a failure you need to explain",
           "Module ·",
           "Observability: how to track an AI workflow",
           "One case to carry through the course",
@@ -34872,10 +34876,9 @@
           "AI engineering trends worth trying",
           "Connect tools without giving up control",
           "Treat context as an engineering input",
-          "Follow relationships when a direct lookup falls short",
-          "Test behaviour before you release"
+          "Follow relationships when a direct lookup falls short"
         ],
-        "internal_link_count": 80,
+        "internal_link_count": 88,
         "decision": "ready",
         "reason": "Markdown has the minimum title, description, permalink, heading, and substantive-content signals.",
         "indexable": true,
@@ -35050,7 +35053,7 @@
       "source_file": "labs/ai-ready/video-lessons/retrieval-before-model-upgrade.md",
       "canonical_url": "https://dkharlanau.github.io/labs/ai-ready/video-lessons/retrieval-before-model-upgrade/",
       "title": "Fix Retrieval Before Buying a Smarter Model",
-      "description": "Improve retrieval before upgrading models: evidence quality, multimodal search, source freshness and SAP RAG evaluation.",
+      "description": "Trace an incorrect RAG answer from the search results to the prompt. See why doubling the token budget missed a rule and test a contract renewal in Python.",
       "content_type": "labs",
       "section": "ai-ready",
       "clusters": [
@@ -35075,7 +35078,7 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 18147,
+        "body_characters": 19042,
         "heading_count": 10,
         "headings": [
           "The problem: two quotes, one decision",
@@ -35089,7 +35092,7 @@
           "Take the test to a real system",
           "Update log"
         ],
-        "internal_link_count": 2,
+        "internal_link_count": 4,
         "decision": "ready",
         "reason": "Markdown has the minimum title, description, permalink, heading, and substantive-content signals.",
         "indexable": true,
@@ -43691,7 +43694,7 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 13487,
+        "body_characters": 14484,
         "heading_count": 5,
         "headings": [
           "Give the order one identity across the switch",
@@ -43700,7 +43703,7 @@
           "The acceptance test is a business count",
           "Update log"
         ],
-        "internal_link_count": 0,
+        "internal_link_count": 2,
         "decision": "ready",
         "reason": "Markdown has the minimum title, description, permalink, heading, and substantive-content signals.",
         "indexable": true,
@@ -44132,7 +44135,7 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 42970,
+        "body_characters": 43139,
         "heading_count": 16,
         "headings": [
           "How a matching count can mislead the team",
@@ -44152,7 +44155,7 @@
           "Turn the study into a small implementation project",
           "Defend the decision when one condition changes"
         ],
-        "internal_link_count": 8,
+        "internal_link_count": 9,
         "decision": "ready",
         "reason": "Markdown has the minimum title, description, permalink, heading, and substantive-content signals.",
         "indexable": true,
@@ -44658,7 +44661,7 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 20418,
+        "body_characters": 21334,
         "heading_count": 6,
         "headings": [
           "Which pump belongs to whom?",
@@ -44668,7 +44671,7 @@
           "After listening: test the custody and decision boundary",
           "Update log"
         ],
-        "internal_link_count": 0,
+        "internal_link_count": 1,
         "decision": "ready",
         "reason": "Markdown has the minimum title, description, permalink, heading, and substantive-content signals.",
         "indexable": true,
@@ -51378,14 +51381,18 @@
       "source_file": "skill-hub/architecture/architecture-decision-record-working-skill.md",
       "canonical_url": "https://dkharlanau.github.io/skill-hub/architecture/architecture-decision-record-working-skill/",
       "title": "Architecture Decision Record",
-      "description": "Record why a significant architectural choice was made, what options were rejected, and what consequences follow.",
+      "description": "Write an architecture decision record with alternatives, evidence and a review trigger. Test a 30-second promise from commit to visibility.",
       "content_type": "skill-hub",
       "section": "architecture",
       "clusters": [
         "skill-hub"
       ],
       "primary_cluster": "skill-hub",
-      "tags": [],
+      "tags": [
+        "solution-architecture",
+        "architecture-decisions",
+        "decision-making"
+      ],
       "related_urls": [],
       "permalink": "/skill-hub/architecture/architecture-decision-record-working-skill/",
       "status": "reviewed",
@@ -51397,7 +51404,7 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 32572,
+        "body_characters": 33376,
         "heading_count": 16,
         "headings": [
           "Listen: keep the reasoning behind an architecture decision",
@@ -51417,7 +51424,7 @@
           "Inputs required",
           "Questions to ask"
         ],
-        "internal_link_count": 13,
+        "internal_link_count": 15,
         "decision": "ready",
         "reason": "Markdown has the minimum title, description, permalink, heading, and substantive-content signals.",
         "indexable": true,

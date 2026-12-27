@@ -1,7 +1,7 @@
 ---
 layout: default
 title: "Idempotency in SAP Integrations: Safe Retries and Duplicate Effects"
-description: "Design and test idempotency for SAP integration retries, including request keys, receiver commits and uncertain timeouts."
+description: "An SAP order times out. Decide when to look up the receiver, reuse the request key or stop a retry after duplicate protection expires."
 tags: [concept, sap-integration, reliability, idempotency]
 permalink: /atlas/concepts/idempotency/
 parent: Concepts
@@ -11,8 +11,8 @@ status: reviewed
 verified: true
 review_method: agent_source_review
 last_reviewed: 2026-12-10
-last_modified_at: 2026-12-10
-content_updated_at: 2026-12-10
+last_modified_at: 2026-12-27
+content_updated_at: 2026-12-27
 search_intent: "How can SAP integrations retry safely without duplicate business effects?"
 atlas_section: concepts
 domain: Integration
@@ -51,6 +51,18 @@ Idempotency is a property of a defined operation and its implementation. A broke
 In this hypothetical example, a purchasing application asks a receiver to create an order using request key `req-042`. The receiver creates the order, but its response is lost. The sender retries with the **same** key and the same intended operation. An endpoint that implements the agreed idempotency contract can recognize the retry and return the existing result rather than create another order.
 
 Before retrying an actual incident, search the receiver by a supported business reference or request key, consider whether the original request may still finish, and follow the owner's recovery procedure. A missing response alone does not establish that no order exists.
+
+### Would you resend req-042 tomorrow?
+
+Assume the receiver protects each key for 24 hours from the first submission and its search screen can lag behind the write. The clock and lookup behaviour are fictional. These are the questions I would take to the receiver team.
+
+- **After 30 seconds the search screen is empty.** Keep the request open. Check the authoritative status or escalate to the receiver. The first write may still commit.
+- **At hour two the result is still unknown.** If the receiver guarantees protection for concurrent and completed requests and permits replay, resend the identical request with `req-042`. Record a new attempt against the same operation.
+- **At hour 25 the result is still unknown.** Hold the request for reconciliation. Reusing the expired key or issuing a new one could create a second order.
+
+If the receiver confirms an order number at any point, attach it to the original request and stop sending.
+
+[Make the call after a 30-second timeout](/decisions/#timeout). Then [switch the route during a retry](/labs/solution-architecture-bytes/integration-cutover/) and check whether the new sender can still identify the original operation.
 
 ## Design the contract, not just the key
 

@@ -11,7 +11,7 @@ sitemap: true
 last_reviewed: 2026-12-12
 review_method: "Agent editorial review of the course directory, exercises and evidence distinctions; individual speaker claims and linked lesson reviews remain separate."
 search_intent: "written AI engineering course with sequential lessons on agents, retrieval, evaluation and production"
-last_modified_at: 2026-12-25
+last_modified_at: 2026-12-27
 hide_global_cta: true
 tags: [ai, video-learning, agents, sap, architecture, security, evaluation, tools]
 career_impact: mapped
@@ -58,9 +58,16 @@ The course is for architects, consultants, analysts and developers who want to t
 
 [Start Module 1 · Lesson 01](/labs/ai-ready/video-lessons/agent-harness-rebuild/) · [Podcast Reading List](/learn/podcasts/)
 
-The four modules build on each other: design the agent, give it evidence, evaluate its answers, then decide whether it is ready for a limited pilot. At each checkpoint, try the idea on a different case. Can you explain why your design works, what could break it, and how you would find out?
+## Start with a failure you need to explain
 
-I update the course as the field changes. I select recent engineering talks, documentation and experiments for what they help you understand or test. The written lessons stand on their own; the external references are there when you want to go deeper.
+The warehouse assistant says “Ready to pack.” Before you change the model, find the last piece of evidence you trust.
+
+- **The reservation never reached the assistant.** [Trace the retrieval step](/labs/ai-ready/video-lessons/retrieval-before-model-upgrade/) and [see why a rule ranked fourth](/lab/documentation-contracts/). Find the missing passage.
+- **The answer cites the right document.** [Check what the passage actually supports](/labs/ai-ready/engineering/a-citation-is-not-the-whole-answer/). Rewrite the advice so the operator knows what still needs checking.
+- **The tests passed, but a rule changed.** [Review the exact commit](/labs/ai-ready/video-lessons/evidence-backed-ai-prs/) and [try an order at the approval threshold](/lab/documentation-workbench/). Choose a test that would fail on the wrong version.
+- **The faulty version is already running.** [Rehearse the stop](/labs/ai-ready/engineering/give-the-pilot-a-stop-rule/) and [account for work still in the queue](/labs/ai-ready/engineering/a-rollback-does-not-empty-the-queue/). Decide what can resume.
+
+For a first pass, follow the four modules in order. At the end, [try a decision without the walkthrough](/decisions/#pilot) and explain what evidence would change your answer.
 
 <nav class="course-topics" aria-label="Course modules">
   {% for module in site.data.ai_course.modules %}

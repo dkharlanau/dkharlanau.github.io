@@ -185,7 +185,10 @@ async function mount(root) {
   if (corpus.synthetic !== true || !Array.isArray(corpus.records)) throw new Error('The example collection is not the expected synthetic corpus.');
   records = corpus.records; records.forEach(check);
   for (const record of records) { const option = document.createElement('option'); option.value = record.id; option.textContent = `${record.domain} · ${record.title}`; el('example').append(option); }
-  selectedId = records[0].id; apply(records[0]);
+  const initial = records.find(record => record.id === 'SUP-COMM') ?? records[0];
+  selectedId = initial.id;
+  el('example').value = selectedId;
+  apply(initial);
   el('example').addEventListener('change', () => { selectedId = el('example').value; apply(records.find((record) => record.id === selectedId)); });
   el('purpose').addEventListener('change', renderProjection); el('budget').addEventListener('input', renderProjection);
   el('apply').addEventListener('click', () => { try { apply(JSON.parse(el('editor').value)); } catch (error) { announceError(`${error.message} The last valid record remains active.`); } });

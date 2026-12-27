@@ -1,7 +1,7 @@
 ---
 layout: course-lesson
 title: "Your PR Says Tests Passed. Show the Evidence."
-description: "How to keep AI-generated pull requests reviewable: source provenance, exact commit tested, trace evidence and falsifiable claims."
+description: "Investigate a green build that repaired a stale file before checking it. Compare two copies of one commit and test whether the change affects a real decision."
 permalink: /labs/ai-ready/video-lessons/evidence-backed-ai-prs/
 study_course: videos
 status: reviewed
@@ -12,7 +12,7 @@ last_reviewed: 2026-12-12
 evidence_review_mode: selective_or_heuristic
 review_method: "Agent page-level editorial review: Review exact-SHA evidence, stale tests and deterministic migration checks; vendor tools not benchmarked. Original recordings were not independently rechecked; no live SAP or vendor experiment claimed."
 search_intent: "verify AI generated pull request claims with exact commit evidence"
-last_modified_at: 2026-12-24
+last_modified_at: 2026-12-27
 hide_global_cta: true
 tags: [ai, pull-requests, github, testing, evidence, provenance, video-learning]
 career_impact: mapped
@@ -132,7 +132,16 @@ Close the article and take about a minute to answer aloud in English. A pull req
 <p>Ask for results tied to the proposed commit, covering a blank cell, a spaces-only value and a valid number. If the shared rule serves several imports, check affected callers too. Say what was not rerun rather than treating old results as new proof.</p>
 </details>
 
-A pull request can show that a change passed the cases the team agreed to run. It cannot tell you what to do when a new failure shows up in a pilot. In the [Module 4 workshop](/labs/ai-ready/engineering/give-the-pilot-a-stop-rule/) you can write and rehearse that decision before rollout.
+## Did the check repair its own evidence?
+
+To investigate a green build like the one above, take two clean copies of the exact commit under review. Use the same tool versions and inputs in both. Pick one tracked output, such as the companion file for the lesson that changed.
+
+1. **Copy A.** Run the consistency check before running any generator. Save its exit status, the mismatch and the file as committed. Verify that the check itself left the file untouched.
+2. **Copy B.** Run the generator, compare the file with the committed version and repeat the check. Save the diff even if the check passes.
+
+If A reports a stale date, B changes that date and B passes, the reviewer can reproduce the gap. Attach the diff to the review, commit the corrected output and run the first check on the new revision. If the generator changes the file on every run, isolate the changing field before attributing the difference to the patch.
+
+A second question is whether the tests can catch a change in meaning. [Try the €10,000 approval rule](/lab/documentation-workbench/#boundary-test) and name the one input that separates the two versions. Then decide [which failure should stop a pilot](/labs/ai-ready/engineering/give-the-pilot-a-stop-rule/).
 
 **Source:** Stephen Chin and Cassandra Chin, *“Your PR Says the Tests Passed. Prove It.”*, AI Engineer, 10 November 2026 (23 min). [Original talk and presentation](https://ai.engineer/talks/gbeuC0ud1p4-your-pr-says-tests-passed-prove-it).
 
@@ -263,6 +272,7 @@ The [previous lesson on agent improvement](/labs/ai-ready/video-lessons/self-imp
 ## Update log
 
 <ul class="ai-lesson-log" role="list" aria-labelledby="update-log">
+  <li><time datetime="2026-12-27">2026-12-27</time><span>Added a two-copy check for a generator that can mask stale committed output.</span></li>
   <li><time datetime="2026-12-24">2026-12-24</time><span>Reworked the read-aloud narrative for the solo episode; retained the practical lesson and stable URL. <a href="https://github.com/dkharlanau/dkharlanau.github.io/pull/740">Publication record</a>.</span></li>
   <li><time datetime="2026-12-19">2026-12-19</time><span>Rewrote the spoken review walkthrough and added a Python exercise that separates stale, partial and contradictory proof from a supported claim.</span></li>
   <li><time datetime="2026-12-18">2026-12-18</time><span>Expanded the spoken lesson with a spaces-only customer number and a review method that ties each claim to the tested revision.</span></li>

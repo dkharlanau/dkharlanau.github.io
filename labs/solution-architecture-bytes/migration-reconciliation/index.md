@@ -9,7 +9,7 @@ status: reviewed
 verified: true
 robots: index,follow
 sitemap: true
-last_modified_at: 2026-12-25
+last_modified_at: 2026-12-27
 last_reviewed: 2026-12-11
 review_method: "Agent source and independent editorial review of public RFPs, indexed SAP documentation and three locally executed synthetic RAC scenarios; 20 wrapper tests passed, no SAP tenant or business acceptance tested."
 search_intent: "How to prove SAP migration completeness and business correctness before cutover"
@@ -110,11 +110,14 @@ When I review a migration plan, I keep four words in mind: population, meaning, 
 
 ## After listening: comparison contracts and implementation
 
-The migration job has finished. Both files contain the same number of rows. Someone asks whether we can close the defect and move on. I would first ask a less comfortable question: are these the right records, in the right organizational scope, with the right business meaning?
+[Would you accept four open orders on each side?](/decisions/#migration) Take the case one step further. An approved conversion table maps C to E and D to F. A and B match. All four keys now have an explanation, and the total open quantity agrees. Here is what the order owner sees for the same product and unit.
 
-A missing customer and an unexpected customer can cancel each other out in a row count. A correct general record can still have the wrong sales-area data. A comparison can be perfectly repeatable while using yesterday's source and today's target. The design must make those differences visible before anyone treats the result as acceptance.
+- **Order C becomes E.** Six units were open at the source. The target shows four. Two are missing.
+- **Order D becomes F.** Four units were open at the source. The target shows six. Two are unexpected.
 
-This study turns that problem into a reusable solution: define the comparison contract, choose the control approach, produce exceptions, and establish who may accept the result. It includes a small experiment using my existing **Reconciliation as Code** project. All test records are synthetic. The experiment is independent of SAP and does not establish readiness for a real cutover.
+The two units missing from E have a counterpart on F. A total of ten hides both exceptions. Keep them separate. Ask the owner to check each original order at the agreed cutoff and rerun the comparison after correction. If the owner authorises a redistribution, retain that decision and rebuild the expectation independently of the load.
+
+The experiment below uses my **Reconciliation as Code** project and synthetic records. It tests a comparison method independently of SAP. A real cutover still needs its own acceptance evidence.
 
 ## A requirement buyers actually put in writing
 
@@ -442,4 +445,5 @@ Expected: `29 checks passed`. For customer 0001 in area 10, the independently ge
 
 ## Update log
 
+- 2026-12-27 · Added a four-order sign-off exercise where approved key changes and equal totals conceal two quantity errors.
 - 25 December 2026: expanded the spoken architecture reasoning for independent expected populations, identity, approved splits, comparison cutoffs, exception routing and business acceptance. Re-executed the three original pinned runtime scenarios, and added a separate 29-check split comparison fixture with 12 detected faulty variants. Original references, review date and practical material retained.
