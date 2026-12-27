@@ -1765,7 +1765,7 @@
     },
     {
       "title": "Idempotency in SAP Integrations: Safe Retries and Duplicate Effects",
-      "description": "Design and test idempotency for SAP integration retries, including request keys, receiver commits and uncertain timeouts.",
+      "description": "An SAP order times out. Decide when to look up the receiver, reuse the request key or stop a retry after duplicate protection expires.",
       "url": "https://dkharlanau.github.io/atlas/concepts/idempotency/",
       "atlas_section": "concepts",
       "domain": "Integration",
@@ -1791,7 +1791,7 @@
     },
     {
       "title": "SAP Integration Pattern Decision Matrix",
-      "description": "Compare request-response, document exchange, events, files and replication by business need, evidence and recovery responsibilities.",
+      "description": "Choose between an API call, an event and a scheduled transfer in SAP. Test the choice against the promise an order clerk can make to a customer.",
       "url": "https://dkharlanau.github.io/atlas/concepts/integration-pattern-decision-matrix/",
       "atlas_section": "concepts",
       "domain": "",
@@ -1898,7 +1898,7 @@
     },
     {
       "title": "Point-to-Point, Middleware and Event Bus: SAP Integration Choices",
-      "description": "Compare direct connections, mediation and event brokers by timing, transformation, ownership and recovery in SAP integration designs.",
+      "description": "Compare three SAP integration designs for a missed price update. Work out when the cost of coordinating direct interfaces tips the decision toward mediation.",
       "url": "https://dkharlanau.github.io/atlas/concepts/point-to-point-vs-middleware-vs-event-bus/",
       "atlas_section": "concepts",
       "domain": "",

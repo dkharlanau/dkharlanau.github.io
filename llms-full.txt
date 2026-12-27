@@ -3685,6 +3685,19 @@ In this hypothetical example, a purchasing application asks a receiver to create
 
 Before retrying an actual incident, search the receiver by a supported business reference or request key, consider whether the original request may still finish, and follow the owner's recovery procedure. A missing response alone does not establish that no order exists.
 
+### Would you resend req-042 tomorrow?
+
+Assume the receiver protects each key for 24 hours from the first submission and its search screen can lag behind the write. The clock and lookup behaviour are fictional. These are the questions I would take to the receiver team.
+
+| Evidence after the timeout | Operator action |
+|---|---|
+| The search screen is empty after 30 seconds. | Keep the request open. Check the authoritative status or escalate to the receiver. The first write may still commit. |
+| The receiver confirms an order number for this request. | Attach the number to the original request and stop sending. |
+| At hour two the result is still unknown. The receiver guarantees protection for concurrent and completed requests, and its recovery procedure permits replay. | Replay the identical request with `req-042` under that procedure. Record a new attempt against the same operation. |
+| At hour 25 the result is still unknown. | Hold the request for reconciliation. Reusing the expired key or issuing a new one could create a second order. |
+
+[Make the call after a 30-second timeout](/decisions/#timeout). Then [switch the route during a retry](/labs/solution-architecture-bytes/integration-cutover/) and check whether the new sender can still identify the original operation.
+
 ## Design the contract, not just the key
 
 1. **Identity and scope.** Agree which caller creates the key, how it remains stable across retries, and whether the tenant, operation or caller forms part of its scope. Two deliberately separate orders must not accidentally share one key.
@@ -3756,6 +3769,10 @@ No row implies a universal latency, availability or delivery guarantee. Compare 
 ## Apply the matrix to one decision
 
 In this hypothetical case, an order-entry application needs to know whether an order can be accepted before the user continues. A supported request-response operation is a candidate; test its authorization, response time, error semantics and uncertain-write recovery. A later order-changed event can inform fulfillment or analytics, but it does not by itself answer the earlier blocking question.
+
+**Change the promise at the counter.** Suppose the customer will accept a receipt that says “Request 417 received. We will confirm by 16:00.” The clerk can now finish once the request is durably recorded and traceable. The order team must still publish or expose the final decision, find requests pending at 16:00 and contact the customer. A receipt marked “Order accepted” would require different evidence.
+
+[Choose the response the clerk can give](/decisions/#api-or-event). Test it by withholding the order system’s reply. If the clerk can only start again, the design still needs a [way to resolve an uncertain write](/atlas/concepts/idempotency/).
 
 A reporting team may also need order history in a data platform. A supported replication path or federated query may fit depending on freshness, source load, historical requirements and availability. The [data federation guide](/atlas/concepts/data-federation/) and [change-data-capture guide](/atlas/concepts/cdc-change-data-capture/) explain those separate decisions. The team should verify the source and target capabilities rather than assume that every connector propagates every change or deletion.
 
@@ -4137,7 +4154,9 @@ REVIEWED: 2026-12-13
 Point-to-point, middleware and event bus: SAP integration choices
 
 
-A direct connection, an integration flow and an event broker solve different parts of an integration problem. They are not mutually exclusive: a consumer can receive an event from a broker, pass it through middleware for mapping, and call a target API. Decide first what the business process needs, then choose which components have a useful job.
+In the example below, three applications need the same price update by morning. Direct interfaces cost the least to build. I would ask the team to price one bad morning before choosing them. Two consumers applied the update, the third missed it, and the shop opens in an hour. Who finds the gap, repairs it and proves the prices agree?
+
+The answer can involve more than one component. A consumer can receive an event from a broker, use middleware to map it and call a target API. Compare complete routes to a verified price in each application.
 
 ## Compare the responsibilities
 
@@ -4179,9 +4198,18 @@ Suppose a fictional organisation needs three consuming applications to receive u
 | Annual contract changes and consumer coordination | 12 | 8 | 5 |
 | **Three-year total** | **150** | **178** | **209** |
 
-The calculation is initial cost plus three years of the annual rows. Under these assumptions, the direct approach is cheapest, even though its annual support and coordination work is higher. If direct-interface coordination costs rise by an additional €20,000 each year, its three-year total becomes €210,000; the broker illustration remains €209,000 only if its costs and the requirement remain unchanged. A new consumer may change both designs, so this sensitivity is a question to test, not a forecast.
+**When does the choice change?** Direct delivery costs €45,000 up front and €35,000 per year. Over three years that leaves a €28,000 advantage over mediation. Spread across three years, about €9,333 of additional direct coordination work per year would erase it. Keep the other estimates fixed and try two cases.
 
-Before funding a choice:
+| Extra cost each year for direct delivery | Three years of direct delivery | Lowest three-year cost |
+|---|---:|---|
+| €8,000 | €174,000 | Direct by €4,000 |
+| €20,000 | €210,000 | Mediation at €178,000 |
+
+In the second case the broker beats direct delivery by €1,000. Choosing it on that comparison alone would overlook a €31,000 saving from mediation. If a fourth consumer joins, estimate the extra work for **all three** options again.
+
+[Try the missed price update](/decisions/#integration-cost). Ask each team to show how it would identify the missing consumer and replay only what is needed. Use those steps to check the support estimate.
+
+## What to verify with each team
 
 - **Check the shared costs.** Distinguish incremental platform charges from allocated costs that the organisation will pay anyway. Include integration development, consumer changes, observability, support and recovery on comparable terms.
 - **Price the scenario.** Estimate volumes, peak demand, retention, data transfer and the number and timing of consumer changes. Use actual contracts and service limits; the figures above are not vendor quotes.

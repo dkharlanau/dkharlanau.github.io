@@ -7744,7 +7744,7 @@
       "verified": true,
       "status": "reviewed",
       "title": "Your PR Says Tests Passed. Show the Evidence.",
-      "expert_domain": "sap-process-operations",
+      "expert_domain": "sap-integration",
       "decision": "excluded",
       "reason": "Reviewed and indexable, but treated as navigation, template, thin, or non-article content."
     },

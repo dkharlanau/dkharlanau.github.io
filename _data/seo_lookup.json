@@ -237,6 +237,8 @@
     "/decisions/": true,
     "/entities/": true,
     "/lab/": true,
+    "/lab/documentation-contracts/": true,
+    "/lab/documentation-workbench/": true,
     "/labs/": true,
     "/labs/ai-fluency/": true,
     "/labs/ai-ready/": true,

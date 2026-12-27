@@ -3,7 +3,7 @@
   "id": "https://dkharlanau.github.io/labs/ai-ready/engineering/a-citation-is-not-the-whole-answer/#knowledge",
   "url": "https://dkharlanau.github.io/labs/ai-ready/engineering/a-citation-is-not-the-whole-answer/",
   "title": "A Citation Is Not the Whole Answer",
-  "description": "Keep the source link, remove the exception, and test whether an AI evaluator notices that part of an answer lost its support.",
+  "description": "Test an AI answer that cites the right policy and still promises a free repair. Check each claim, the applicable exception and the missing cost.",
   "language": "en",
   "author": {
     "id": "https://dkharlanau.github.io/#dkharlanau",
@@ -14,14 +14,14 @@
     "status": "reviewed",
     "verified": true,
     "last_reviewed": "2026-12-17",
-    "last_modified_at": "2026-12-26",
+    "last_modified_at": "2026-12-27",
     "evidence_review_mode": "selective_or_heuristic",
     "publication_wave": null,
     "date_published": null,
-    "content_updated_at": "2026-12-26",
+    "content_updated_at": "2026-12-27",
     "last_reviewed_at": "2026-12-17",
     "schema_updated_at": null,
-    "significant_lastmod": "2026-12-26"
+    "significant_lastmod": "2026-12-27"
   },
   "search": {
     "intent": "test whether an AI citation supports each claim and exception",
