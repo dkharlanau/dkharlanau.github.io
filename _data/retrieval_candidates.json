@@ -1,0 +1,116 @@
+{
+  "questions": 42,
+  "changed": [
+    "Q03",
+    "Q28"
+  ],
+  "rows": [
+    {
+      "budget": 256,
+      "method": "Top three",
+      "tokens": 243,
+      "facts": 2,
+      "records": [
+        "SUP-COMM",
+        "DAT-BACK"
+      ],
+      "complete": 38
+    },
+    {
+      "budget": 256,
+      "method": "Follow references",
+      "tokens": 255,
+      "facts": 3,
+      "records": [
+        "SUP-COMM",
+        "SUP-P1"
+      ],
+      "complete": 39
+    },
+    {
+      "budget": 256,
+      "method": "Top four",
+      "tokens": 243,
+      "facts": 2,
+      "records": [
+        "SUP-COMM",
+        "DAT-BACK"
+      ],
+      "complete": 38
+    },
+    {
+      "budget": 512,
+      "method": "Top three",
+      "tokens": 372,
+      "facts": 2,
+      "records": [
+        "SUP-COMM",
+        "DAT-BACK",
+        "DAT-QUAL"
+      ],
+      "complete": 41
+    },
+    {
+      "budget": 512,
+      "method": "Follow references",
+      "tokens": 369,
+      "facts": 3,
+      "records": [
+        "SUP-COMM",
+        "SUP-P1",
+        "DAT-BACK"
+      ],
+      "complete": 42
+    },
+    {
+      "budget": 512,
+      "method": "Top four",
+      "tokens": 498,
+      "facts": 3,
+      "records": [
+        "SUP-COMM",
+        "DAT-BACK",
+        "DAT-QUAL",
+        "SUP-P1"
+      ],
+      "complete": 42
+    },
+    {
+      "budget": 1024,
+      "method": "Top three",
+      "tokens": 372,
+      "facts": 2,
+      "records": [
+        "SUP-COMM",
+        "DAT-BACK",
+        "DAT-QUAL"
+      ],
+      "complete": 41
+    },
+    {
+      "budget": 1024,
+      "method": "Follow references",
+      "tokens": 369,
+      "facts": 3,
+      "records": [
+        "SUP-COMM",
+        "SUP-P1",
+        "DAT-BACK"
+      ],
+      "complete": 42
+    },
+    {
+      "budget": 1024,
+      "method": "Top four",
+      "tokens": 498,
+      "facts": 3,
+      "records": [
+        "SUP-COMM",
+        "DAT-BACK",
+        "DAT-QUAL",
+        "SUP-P1"
+      ],
+      "complete": 42
+    }
+  ]
+}

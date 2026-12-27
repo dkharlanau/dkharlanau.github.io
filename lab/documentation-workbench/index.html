@@ -1,15 +1,19 @@
 ---
 layout: default
-title: "Documentation Workbench — Explore Rules, Context and Change"
-description: "Explore synthetic documentation records, compare readable and compact views, and see why a change needs review before updating an approved rule."
+title: "Test a business rule at the exact approval threshold"
+description: "Compare two order approval rules at €10,000. Test the boundary, apply an exception and see what a policy owner must check before accepting a change."
+search_intent: "Test an inclusive versus exclusive approval threshold and distinguish a policy change from a configuration defect"
 permalink: /lab/documentation-workbench/
 type: tool
-status: needs_verification
-verified: false
-robots: noindex,follow
-sitemap: false
+status: reviewed
+verified: true
+robots: index,follow
+sitemap: true
+last_reviewed: 2026-12-27
+review_method: agent_source_review
+review_scope: "Compared the inclusive and exclusive models below, at and above the threshold and with an exemption. Checked the missing source path. Fictional policy and model outcomes only. No live ERP test or human validation."
 date: 2026-12-03
-last_modified_at: 2026-12-03
+last_modified_at: 2026-12-27
 hide_global_cta: true
 tags:
   - documentation
@@ -32,14 +36,24 @@ structured_data:
 <article class="documentation-workbench" id="documentation-workbench"
          data-corpus-url="{{ '/datasets/documentation-research/v1/corpus.json' | relative_url }}">
   <header class="note-header">
-    <p class="eyebrow">Research tool · Synthetic examples</p>
-    <h1>Documentation workbench</h1>
-    <p class="note-subtitle">Keep the rule, its scope and its evidence together. Explore what changes when a document becomes a small, testable knowledge record.</p>
-    <p><strong>Research in progress.</strong> This is an experimental tool awaiting human review. All records are invented. No live system, AI model or enterprise source is connected.</p>
-    <p><a href="/research/documentation-as-a-system/">Read the study and measured results</a> · <a href="#start">Try a record</a> · <a href="#use-in-work">Use the approach in your work</a></p>
-    <p>For record editing and context-budget exploration, open the companion <a href="/lab/documentation-contracts/">Documentation Contract Lab</a>.</p>
+    <p class="eyebrow">Documentation Workbench · Synthetic order review</p>
+    <h1>Does a €10,000 order need approval?</h1>
+    <p class="note-subtitle">The signed rule says “at least €10,000”. The proposed change says “above €10,000”. Tests at €9,999 and €10,001 both agree. Which order would you try next?</p>
+    <p>Use an external order for exactly €10,000. The approved rule requires approval at that amount. The proposed rule lets the order through. Now mark it as internal. Both rules exempt that order, so an internal test alone would hide the difference.</p>
+    <p><a href="#boundary-test">Run the boundary test</a> · <a href="#start">Inspect the approved rule</a> · <a href="#use-in-work">Plan a review</a></p>
+    <p class="dw-help">The rules are fictional. The workbench compares local models and has no connection to a live order system.</p>
   </header>
 
+  <section class="dw-section" id="boundary-test" aria-labelledby="boundary-heading">
+    <h2 id="boundary-heading">Try to make the two decisions disagree</h2>
+    <p>Keep <strong>Order approval threshold</strong> selected. Under <a href="#dw-change-title">Change the evidence</a>, choose <strong>Different boundary operator</strong>, leave the proposed value at <code>&gt;</code> and select <strong>Compare evidence</strong>. Open the boundary case below the result. Enter <code>10000</code> with the exception off, then test the same amount with the exception on.</p>
+    <details>
+      <summary>What would justify changing the approved rule?</summary>
+      <p>A difference tells the reviewer where to look. Ask the commerce policy owner for the signed revision covering this market, release and date. If it still includes equality, correct the candidate. If the owner approved a new boundary for a later release, retain both versions and test either side of the effective date.</p>
+      <p>Try <strong>Missing source</strong> with the same order. The workbench withholds the candidate result. The safe conclusion is that the comparison lacks evidence. An exemption would require evidence of its own.</p>
+      <p>For a different ownership question, <a href="/decisions/#refund">decide who can release a refund after inspection</a>.</p>
+    </details>
+  </section>
   <p class="dw-loading" id="dw-loading" role="status">Loading the synthetic research corpus…</p>
   <noscript>
     <div class="callout callout--note">
@@ -162,7 +176,7 @@ structured_data:
 
   <section class="dw-section" id="use-in-work" aria-labelledby="dw-use-title">
     <h2 id="dw-use-title">Use the approach in your work</h2>
-    <p>Choose one process with frequent questions or changes. Turn its decision rules into records with stable IDs. Keep explanations and tutorials as readable prose, and link them to the records they use.</p>
+    <p>Keep three ordinary test orders around the threshold and one exempt order at the boundary. When someone changes the rule, record which outcomes should change and why. If an assistant missed the exception entirely, <a href="/lab/documentation-contracts/">check which evidence reached it</a>.</p>
     <p><a class="btn btn--secondary" href="https://github.com/dkharlanau/dkharlanau.github.io/blob/main/datasets/documentation-research/v1/authoring-template.md">Open the blank Markdown template</a></p>
     <ol>
       <li><strong>State the scope.</strong> Name the product, market, version, unit and effective dates. Similar words can describe different rules.</li>

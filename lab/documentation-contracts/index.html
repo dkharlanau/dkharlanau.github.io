@@ -1,14 +1,18 @@
 ---
 layout: default
-title: "Documentation Contract Lab — Inspect Evidence and Context"
-description: "Edit a synthetic documentation contract, generate Markdown and compact context, and inspect changes to rules, exceptions and evidence."
+title: "RAG retrieval test | Why more context missed a rule"
+description: "Replay a retrieval failure on 42 synthetic questions. Compare a larger token budget, one explicit reference and a fourth search result."
+search_intent: "Diagnose a missing rule in retrieved context before increasing the token budget"
 permalink: /lab/documentation-contracts/
-status: needs_verification
-verified: false
-robots: noindex,follow
-sitemap: false
+status: reviewed
+verified: true
+robots: index,follow
+sitemap: true
+last_reviewed: 2026-12-27
+review_method: agent_source_review
+review_scope: "Replayed the published 42-question baseline and two post hoc alternatives with tiktoken 0.14.0. Checked Q28 against the source records. Synthetic evidence retention only. No model answers or human validation."
 date: 2026-12-03
-last_modified_at: 2026-12-03
+last_modified_at: 2026-12-27
 hide_global_cta: true
 primary_topic: documentation-engineering
 tags: [documentation, context-engineering, research, enterprise-architecture]
@@ -21,19 +25,44 @@ structured_data:
 </nav>
 <article class="note-detail dc-workbench" id="dc-workbench" data-corpus="{{ '/datasets/documentation-contracts/corpus.json' | relative_url }}">
   <header class="note-header">
-    <p class="eyebrow">Research tool · Working prototype</p>
-    <h1>Documentation Contract Lab</h1>
-    <p class="note-subtitle">Edit a knowledge record, compare its views, and inspect what fits into a context budget.</p>
-    <p>Use fictional examples from commerce, SaaS, data operations, integration, support and ERP. This prototype checks declared fields; it has no connection to a live system or AI model.</p>
-    <p><a href="/research/executable-knowledge-architecture/">Read the research and findings</a> · <a href="/research/executable-knowledge-architecture/method/">Inspect the experiment</a></p>
-    <p>For numeric conditions, exceptions and boundary cases in executable rule models, open the companion <a href="/lab/documentation-workbench/">Documentation Workbench</a>. This lab focuses on record editing and complete context views under a byte budget.</p>
-    <p class="dc-note">Research in progress. The material is awaiting human review. Edits stay in this tab until you download them.</p>
+    <p class="eyebrow">Documentation Contract Lab · Synthetic retrieval test</p>
+    <h1>Why more context missed a rule</h1>
+    <p class="note-subtitle">An incident lead has 15 minutes to acknowledge an outage. Can the support team promise customers that service will return in 15 minutes?</p>
+    <p>No. In this fictional service, confirmation starts the clock for the incident lead to respond. The rule sets no recovery deadline. The first search result covered customer updates. It named the escalation policy, but the passage explaining what those 15 minutes meant ranked fourth.</p>
+    <p><a href="#missing-rule">Compare the three searches</a> · <a href="#dc-choose-title">Inspect the records</a> · <a href="/decisions/#retrieval">Decide whether to upgrade the model</a></p>
   </header>
+  <section class="dc-section" id="missing-rule" aria-labelledby="retrieval-heading">
+    <h2 id="retrieval-heading">What the search actually supplied</h2>
+    <p>Question 28 asked what a public incident update could say about recovery estimates and customer identifiers. The answer key required three facts. The customer update record supplied two. The last fact lived in the escalation rule, <code>SUP-P1</code>.</p>
+    <p>The search ranked 18 records by the words in the question using BM25. With only the first three candidates available, doubling the budget from 512 to 1,024 tokens left the same 372 tokens in the context. The fourth record never reached the step that chose what would fit.</p>
+    <p><strong>Two changes recovered the rule.</strong> Taking four candidates worked at 512 tokens. At 256, a different record filled the space first. Giving priority to the record named in the first result put all three facts into 255 tokens.</p>
+    <details>
+      <summary>Inspect all nine comparisons and reproduce the result</summary>
+      <div class="table-scroll study-table" tabindex="0" role="region" aria-label="Evidence retained by retrieval method">
+        <table class="study-table__table">
+          <caption>Question 28 and the full set of {{ site.data.retrieval_candidates.questions }} questions</caption>
+          <thead><tr><th scope="col">Token limit</th><th scope="col">Selection</th><th scope="col">Records that fit Q28</th><th scope="col">Tokens used</th><th scope="col">Facts in Q28</th><th scope="col">Complete questions</th></tr></thead>
+          <tbody>
+            {% for row in site.data.retrieval_candidates.rows %}
+            <tr><td>{{ row.budget }}</td><th scope="row">{{ row.method | escape }}</th><td>{{ row.records | join: ", " | escape }}</td><td>{{ row.tokens }}</td><td>{{ row.facts }} / 3</td><td>{{ row.complete }} / {{ site.data.retrieval_candidates.questions }}</td></tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+      <p>Each run packs whole records in order, skipping any that do not fit. The reference variant moves known record IDs mentioned in the first hit’s facts just behind that hit, then keeps three candidates. It follows only one level. The four-record comparison keeps the original ranking. All runs use the same task-specific view, with the task category supplied in advance.</p>
+      <p>From the <a href="https://github.com/dkharlanau/dkharlanau.github.io/blob/main/scripts/compare_retrieval_candidates.py">repository checkout</a>, install <code>tiktoken==0.14.0</code> and run <code>python3 scripts/compare_retrieval_candidates.py --check</code>. The script checks the original scores before comparing alternatives. It counts the serialized context with <code>cl100k_base</code>.</p>
+      <p><a href="/datasets/documentation-contracts/tasks.json">Questions and required facts</a> · <a href="/datasets/documentation-contracts/results.json">Original measurements</a> · <a href="/research/executable-knowledge-architecture/method/">Original protocol</a></p>
+    </details>
+    <p>Both alternatives were designed after this miss surfaced. Following references changed the first three candidates for just two of the 42 questions. A complete result means that every required fact was present. No model answered these questions.</p>
+    <p>For a similar failure, first inspect the candidate list. If the rule ranked fourth, try the extra result. If a tight budget crowds it out, test the reference against an unrelated or obsolete link before adopting that approach. If the passage was present all along, <a href="/labs/ai-ready/video-lessons/retrieval-before-model-upgrade/">trace what happened after retrieval</a>.</p>
+  </section>
   <p id="dc-load-state" role="status">Loading the synthetic examples…</p>
   <noscript><p>The editor requires JavaScript. The <a href="/research/executable-knowledge-architecture/">research article</a> and <a href="/datasets/documentation-contracts/corpus.json">complete source records</a> remain available.</p></noscript>
   <div id="dc-controls" hidden>
     <section class="dc-section" aria-labelledby="dc-choose-title">
-      <h2 id="dc-choose-title">Choose the job before shortening the document</h2>
+      <h2 id="dc-choose-title">Inspect the two rules</h2>
+      <p>Read the scope of <strong>Incident customer updates</strong>. Then select <strong>Critical service incident escalation</strong> and find the sentence that limits the promise. This editor works on one record at a time and measures bytes. It runs separately from the token comparison above.</p>
+      <p class="dc-note">All records are fictional. Edits stay in this tab unless you download them.</p>
       <div class="dc-grid">
         <div class="dc-field"><label for="dc-example">Example record</label><select id="dc-example"></select></div>
         <div class="dc-field"><label for="dc-purpose">What will the reader do?</label><select id="dc-purpose"><option value="operate">Apply the existing rule</option><option value="explain">Explain or change the decision</option></select></div>
@@ -84,7 +113,7 @@ structured_data:
   <section class="dc-section" aria-labelledby="dc-use-title">
     <h2 id="dc-use-title">What to take into a real project</h2>
     <p>Start with a rule people repeatedly ask about. Keep its scope, conditions, exceptions, owner and source revision in one record. Keep the reasoning alongside it. Generate reference pages and context from that record, and connect source changes to a review queue.</p>
-    <p>The next engineering step is an authorized source adapter, independent tests and an approval workflow. The prototype does not implement identity, access control, source authentication or automatic updates.</p>
+    <p>If the right record arrived but its wording changed, <a href="/lab/documentation-workbench/">test a change at the exact approval threshold</a>. The examples here use local fixtures with no external approval or production system.</p>
     <p><a href="/research/executable-knowledge-architecture/">Read the full design, trade-offs and findings</a> · <a href="https://github.com/dkharlanau/dkharlanau.github.io/tree/main/datasets/documentation-contracts">Open the reproducible corpus</a></p>
   </section>
   {% include atlas/author-block.html %}

@@ -248,3 +248,18 @@ test('comparison and rendering do not mutate the canonical record', () => {
 test('committed results reproduce exactly from current source and fixtures', () => {
   execFileSync(process.execPath, [new URL('../scripts/benchmark_documentation.mjs', import.meta.url).pathname, '--check'], { stdio: 'pipe' });
 });
+
+test('workbench example distinguishes equality from an internal order exemption', () => {
+  const changed = clone(approval);
+  changed.rule.operator = '>';
+  for (const [value, exempt, reference, candidate] of [
+    [9999, false, 'NO_APPROVAL_REQUIRED', 'NO_APPROVAL_REQUIRED'],
+    [10000, false, 'APPROVAL_REQUIRED', 'NO_APPROVAL_REQUIRED'],
+    [10001, false, 'APPROVAL_REQUIRED', 'APPROVAL_REQUIRED'],
+    [10000, true, 'EXEMPT', 'EXEMPT'],
+  ]) {
+    const sample = input(approval, value, exempt);
+    assert.equal(evaluateRule(approval, sample).result, reference);
+    assert.equal(evaluateRule(changed, sample).result, candidate);
+  }
+});
