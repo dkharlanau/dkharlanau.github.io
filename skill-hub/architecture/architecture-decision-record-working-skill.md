@@ -4,6 +4,7 @@ title: "Architecture Decision Record"
 description: "Write an architecture decision record with alternatives, evidence and a review trigger. Test a 30-second promise from commit to visibility."
 permalink: /skill-hub/architecture/architecture-decision-record-working-skill/
 last_modified_at: 2026-12-27
+tags: [solution-architecture, architecture-decisions, decision-making]
 status: reviewed
 verified: true
 ---

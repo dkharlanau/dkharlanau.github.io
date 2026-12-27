@@ -51388,7 +51388,11 @@
         "skill-hub"
       ],
       "primary_cluster": "skill-hub",
-      "tags": [],
+      "tags": [
+        "solution-architecture",
+        "architecture-decisions",
+        "decision-making"
+      ],
       "related_urls": [],
       "permalink": "/skill-hub/architecture/architecture-decision-record-working-skill/",
       "status": "reviewed",

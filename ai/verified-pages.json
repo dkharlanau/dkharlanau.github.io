@@ -13377,7 +13377,11 @@
       "last_reviewed": "",
       "last_modified_at": "2026-12-27",
       "author": "Dzmitryi Kharlanau",
-      "tags": [],
+      "tags": [
+        "solution-architecture",
+        "architecture-decisions",
+        "decision-making"
+      ],
       "expert_context": {
         "enabled": true,
         "domain": "sap-architecture",
