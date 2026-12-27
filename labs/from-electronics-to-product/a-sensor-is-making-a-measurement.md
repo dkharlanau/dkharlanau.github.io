@@ -8,7 +8,7 @@ verified: true
 robots: index,follow
 sitemap: true
 last_reviewed: 2026-12-18
-last_modified_at: 2026-12-26
+last_modified_at: 2026-12-27
 evidence_review_mode: selective_or_heuristic
 review_method: "Editorial and Arduino reference review, with host-side distance and timeout checks; added TMP102 datasheet and 29 prepared register checks plus exhaustive 12-bit code round trips. No physical board measurements claimed."
 search_intent: "what an ultrasonic sensor measures and why no echo does not mean zero distance"
@@ -92,6 +92,32 @@ When choosing an interface, compare that arrangement with SPI, where a clock and
 
 That distinction matters when you are building a device which has a display, a sensor and a microcontroller. Start with the device documentation, then choose the appropriate interface and software library. Give the rest of your application a measurement record with a known unit and a separate missing-reading state. That way the logic does not need to know whether the temperature came from an analog pin or two bytes on a bus.
 
+
+## Read the limits before you buy the part
+
+A useful way to choose a component is to treat its datasheet as a contract with conditions. It tells us what we can expect from the particular device, provided that we operate it within the stated conditions. The name of the sensor is not that contract. A product listing may say it works with Arduino, but an Arduino UNO and an ESP32 can have different power and signal voltages. We need a little more information before connecting anything.
+
+Stay with the temperature sensor from the previous section. The TMP102 is a small integrated circuit that measures temperature and sends a digital number. A shop may sell a module with the TMP102 mounted on a small board. Those are two different things. The bare chip has its own electrical limits; the module may add a regulator, resistors or a circuit that translates signal voltages. The module's schematic and documentation tell us whether those extra circuits are really present. A photo and the words "Arduino compatible" do not establish the connection requirements.
+
+Open the manufacturer's datasheet for the exact part. There are two sections I look at before the application examples. The first lists the recommended operating conditions. These are the conditions within which the part is designed to perform its specified job. The second lists absolute maximum ratings. They describe electrical and environmental stress limits, not a set of values we should aim to reach. Being below an absolute maximum does not mean the device is guaranteed to work properly.
+
+For the bare TMP102, the manufacturer's revision I datasheet gives a recommended supply range of one point four to three point six volts. The absolute maximum supply rating is four volts. Now try three supply examples on paper. Three point three volts is inside the recommended range. Three point seven volts is below the absolute maximum but outside the recommended range. Five volts exceeds even that stress limit. The middle example is important. It shows why checking only whether we are below the larger number is not enough.
+
+There is a second question. What does three point three volts mean on the power supply label? A real regulator has tolerances and the voltage can change with load and temperature. In our example, assume the complete voltage range is within five percent of three point three volts, including the variations we have specified. The lowest value is about three point one four volts; the highest is about three point four seven volts. This illustrative range is still inside the sensor's recommended supply limits. A nominal three point five five volts with the same tolerance is different. Its upper end is about three point seven three volts. Although the value printed on the label is below three point six, the proposed supply range is not.
+
+Those calculations are not a recommendation to connect either source. We have only checked the supply-voltage requirement, under our stated assumptions. Transients, polarity, available current and other conditions also matter. In particular, I squared C has its own signal rules. Look at the chip's input thresholds, its allowed pin voltages, the actual pull-up voltage and the controller's limits. Supplying the chip with the right voltage does not make every connected signal suitable. Do not assume a bare sensor, a module, and a five-volt controller can be wired together directly.
+
+The next table worth reading is the electrical characteristics. It usually distinguishes minimum, typical and maximum values under specific test conditions. Typical describes a representative result, rather than a bound on all parts. Minimum and maximum values apply only with their stated conditions and notes. For the TMP102, read the temperature-error row for minus twenty-five to eighty-five degrees Celsius. Revision I gives a typical error of plus or minus half a degree. The maximum error under those conditions is plus or minus two degrees. We cannot replace the maximum with the more attractive typical figure just because the display has several decimal places.
+
+This is a good bridge to the next lesson. Even when we decode a value such as twenty-five degrees correctly, the sensor does not necessarily know the exact air temperature beside our object. It senses its own temperature and can be influenced by its mounting, nearby electronics and the time needed for thermal equilibrium. If the business decision depends on a difference of half a degree, we need to ask whether those measurement limits are sufficient before choosing this part.
+
+I keep four short questions on a component note: What exact part and package is it? What power and signals may reach it? What does it promise under those conditions? What must we verify in the actual assembly? With those answers on paper, we can decide whether the sensor fits our product or needs a different interface. The remaining unknowns become questions for the supplier or for a later bench test. The datasheet is an input to engineering judgment, not a certificate of compatibility.
+
+
+<figure>
+  <img src="/assets/img/from-electronics-to-product/lesson-02-supply-window.svg" width="960" height="455" loading="lazy" decoding="async" alt="Bare TMP102 recommended supply window 1.4 to 3.6 V, absolute maximum supply 4 V. Example 3.3 V plus or minus five percent fits only the voltage window; 3.55 V plus or minus five percent exceeds the operating maximum. Five volts exceeds the absolute maximum.">
+  <figcaption>Compare the entire proposed supply interval, not just the number on the label. Data: TMP102 datasheet, revision I, sections 5.1 and 5.3. No wiring or compatibility claim.</figcaption>
+</figure>
 
 ## Follow the echo
 
@@ -377,7 +403,81 @@ Expected: `29 fixture checks and 4096 code round trips passed`. The latter are a
 **Explain it aloud:** Why can a sensor return two zero bytes and still be working? Why might a successful read contain a previous temperature? Which part of the code needs to change if the device uses a different signed format?
 
 
+### Paper exercise: compare the supply window with the datasheet
+
+Use sections 5.1, 5.3 and 5.5 of the [TMP102 datasheet (revision I)](https://www.ti.com/lit/ds/symlink/tmp102.pdf). Note the supply rating, the recommended operating range and the stated conditions for typical and maximum error. The case inputs are assumed steady-state voltage intervals; no electrical hardware is required. This is only a comparison of the known supply range with that one part's limits. It cannot approve a module, signals, wiring, transient behavior, thermal setup or a real sensor.
+
+Save the following as `voltage_window.py` and run Python 3. Decimal values are supplied as strings so the example can distinguish an exact bound from a value just outside it.
+
+~~~python
+from decimal import Decimal, InvalidOperation
+
+MIN_V = Decimal("1.4")
+MAX_V = Decimal("3.6")
+ABS_MAX = Decimal("4.0")
+
+def supply_check(nominal, tolerance_percent):
+    """Only a documented steady supply interval for bare TMP102, Rev I."""
+    if nominal is None or tolerance_percent is None:
+        return "unknown interval"
+    if type(nominal) is not str or type(tolerance_percent) is not str:
+        return "invalid interval"
+    try:
+        v, t = Decimal(nominal), Decimal(tolerance_percent)
+    except InvalidOperation:
+        return "invalid interval"
+    if not v.is_finite() or not t.is_finite() or v < 0 or not 0 <= t <= 100:
+        return "invalid interval"
+    low = v * (1 - t / 100)
+    high = v * (1 + t / 100)
+    if high > ABS_MAX:
+        return "exceeds stress ceiling"
+    if low < MIN_V or high > MAX_V:
+        return "outside operating window"
+    if low == MIN_V or high == MAX_V:
+        return "within window; no margin at a boundary"
+    return "supply window only; other checks remain"
+
+CASES = (
+    ("3.3", "5", "supply window only; other checks remain"),
+    ("3.55", "5", "outside operating window"),
+    ("3.7", "0", "outside operating window"),
+    ("5", "0", "exceeds stress ceiling"),
+    ("3.6", "0", "within window; no margin at a boundary"),
+    ("1.4", "0", "within window; no margin at a boundary"),
+    ("1.5", "10", "outside operating window"),
+    ("4", "0", "outside operating window"),
+    ("4.0001", "0", "exceeds stress ceiling"),
+    ("3.5", "20", "exceeds stress ceiling"),
+    ("3.0", "20", "within window; no margin at a boundary"),
+    ("3.0", "20.01", "outside operating window"),
+    ("2.0", "30", "within window; no margin at a boundary"),
+    ("2.0", "30.01", "outside operating window"),
+    ("1.399", "0", "outside operating window"),
+    ("0", "0", "outside operating window"),
+    (None, "5", "unknown interval"),
+    ("3.3", None, "unknown interval"),
+    ("3.3", "-1", "invalid interval"),
+    ("-1", "0", "invalid interval"),
+    ("3.3", "101", "invalid interval"),
+    ("NaN", "0", "invalid interval"),
+    ("3.3", "Infinity", "invalid interval"),
+    ("oops", "5", "invalid interval"),
+    (True, "5", "invalid interval"),
+    (3.3, "5", "invalid interval"),
+)
+if __name__ == "__main__":
+    for nominal, tolerance, expected in CASES:
+        actual = supply_check(nominal, tolerance)
+        assert actual == expected, (nominal, tolerance, expected, actual)
+    print(f"{len(CASES)} supply-interval checks passed; not a compatibility test.")
+~~~
+
+Expect 26 supply-interval checks. Eleven deliberately incorrect implementations were rejected locally. The upper bound is not the nominal voltage, and the four-volt absolute maximum is never treated as an operating target. Missing evidence produces an unknown result. A range that fits produces a qualified answer, not a connection instruction.
+
 ## Update log
+
+- **2026-12-27:** Added a datasheet reading decision, supply tolerance diagram and 26 offline interval checks. Distinguishes typical versus maximum error, bare chip versus module, and operating range versus stress limit; no hardware tested.
 
 - **2026-12-26:** Added a spoken explanation of I2C device and register addressing, bus pull-ups, signed digital measurements, and the difference between a valid zero and an absent reply. Added a local register decoding exercise and diagram; 29 prepared checks and 4,096 code round trips passed, with 13 faulty variants rejected. No bus, board or sensor test.
 

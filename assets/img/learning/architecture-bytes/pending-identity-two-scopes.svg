@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="338" viewBox="0 0 480 338" role="img" aria-labelledby="title desc">
+<title id="title">One identity decision, two separately governed purchasing relationships</title>
+<desc id="desc">Buyer A requests A100 and P100; buyer B requests B100 and P200. A shared, policy-qualified identity claim may be pending, then observations establish a governed BP. Each request retains separate scope and needs applicable approval; neither inherits permission from the other.</desc>
+<defs><marker id="a" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0L7 3.5L0 7Z" fill="#476787"/></marker></defs>
+<rect width="480" height="338" rx="18" fill="#edf4fd"/>
+<g font-family="system-ui,sans-serif" fill="#142f4f">
+<rect x="16" y="14" width="216" height="69" rx="10" fill="#fff" stroke="#aac1db"/>
+<text x="30" y="39" font-size="17" font-weight="700">Request R-A</text>
+<text x="30" y="62" font-size="15">A100 / P100</text>
+<rect x="248" y="14" width="216" height="69" rx="10" fill="#fff" stroke="#aac1db"/>
+<text x="262" y="39" font-size="17" font-weight="700">Request R-B</text>
+<text x="262" y="62" font-size="15">B100 / P200</text>
+<path d="M124 83V101H240M356 83V101H240V116" fill="none" stroke="#476787" stroke-width="2" marker-end="url(#a)"/>
+<rect x="58" y="118" width="364" height="88" rx="10" fill="#dcecff" stroke="#a4bfdf"/>
+<text x="240" y="144" text-anchor="middle" font-size="18" font-weight="700">One pending identity claim</text>
+<text x="240" y="167" text-anchor="middle" font-size="15">Verified scheme + jurisdiction + ID</text>
+<text x="240" y="190" text-anchor="middle" font-size="15">Reconcile actual activation, not assumed BP</text>
+<path d="M240 206V222H124V238" fill="none" stroke="#476787" stroke-width="2" marker-end="url(#a)"/><path d="M240 222H356V238" fill="none" stroke="#476787" stroke-width="2" marker-end="url(#a)"/>
+<rect x="16" y="240" width="216" height="65" rx="10" fill="#fff" stroke="#aac1db"/>
+<text x="124" y="264" font-size="16" font-weight="700" text-anchor="middle">Scope A review</text>
+<text x="124" y="287" font-size="14" text-anchor="middle">A100 and P100</text>
+<rect x="248" y="240" width="216" height="65" rx="10" fill="#fff" stroke="#aac1db"/>
+<text x="356" y="264" font-size="16" font-weight="700" text-anchor="middle">Scope B review</text>
+<text x="356" y="287" font-size="14" text-anchor="middle">B100 and P200</text>
+<text x="240" y="324" text-anchor="middle" font-size="15" font-weight="700">Identity reuse ≠ approval reuse</text>
+</g></svg>

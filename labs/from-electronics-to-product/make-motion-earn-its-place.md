@@ -27,6 +27,14 @@ source_links:
     url: https://docs.arduino.cc/learn/electronics/servo-motors/
   - title: "Oriental Motor stepper motor basics"
     url: https://www.orientalmotor.com/stepper-motors/technology/stepper-motor-basics.html
+  - title: "Arduino UNO R3 official pinout"
+    url: https://docs.arduino.cc/static/c57a658e0f7afad334f6f73e82dfd83d/A000066-full-pinout.pdf
+  - title: "Arduino transistor motor control"
+    url: https://docs.arduino.cc/learn/electronics/transistor-motor-control/
+  - title: "Microchip AN3343 low-side MOSFET gate drivers"
+    url: https://www.microchip.com/content/dam/mchp/documents/APID/ProductDocuments/ProductBrief/AN3343-Application-Note-DS90003343.pdf
+  - title: "Texas Instruments: MOSFET selection and switching losses"
+    url: https://www.ti.com/lit/an/sdaa165b/sdaa165b.pdf
 # ai-discovery-managed:start
 structured_data:
   type: TechArticle
@@ -50,11 +58,11 @@ semantic_links:
 
 **Principle: use movement to reveal a change that a static cue cannot show as clearly.** A mechanism should have a reason to move. It might show progress, direction, a changing relationship or something that a person could not easily notice in a number. But motion also introduces another question. If we ask a part to move and it does not move, what will the person believe? A good kinetic product makes both the purpose of the motion and the limits of its information clear.
 
-Think about our tabletop parking guide. A distance sensor reports how close a cardboard box is to a marked position. The indicator displays a short message. When the box comes too close, the correct action in our exercise is to pause. We have already explored how to produce a reliable state from the readings, how to keep the software responsive and how to make the message clear. Now imagine replacing the simple indicator with a little pointer that turns toward a mark as the box approaches. We can see the distance closing without reading a changing number. That is an interesting idea. But before we choose a motor, let us ask whether the movement really helps.
+Think about our tabletop parking guide. A distance sensor reports how close a cardboard box is to a marked position. The indicator displays a short message. When the box comes too close, the correct action in our exercise is to pause. We have already explored how to produce a reliable state from the readings, how to keep the software responsive and how to make the message clear. Replace the indicator in your mental picture with a little pointer that turns as the box approaches. We could see the distance closing without reading a changing number. Before choosing a motor, I want to know whether the movement really helps.
 
 ## The problem: the guide says one thing and shows another
 
-Suppose the box moves toward the stop mark on the desk. A fixed card says move slowly while there is room, and pause when the box reaches the stop mark. This gives us the actions we need at two points. A pointer moving across a scale can add something: we may see the remaining space changing between those points. If the person needs to judge how fast the gap is closing, the pointer may be useful. If the person only needs to know whether to pause, the static card or a label on a small display might already be sufficient.
+As the box moves toward the stop mark on the desk, we have two ways to present its progress. A fixed card says move slowly while there is room, and pause when the box reaches the stop mark. This gives us the actions we need at two points. A pointer moving across a scale can add something: we may see the remaining space changing between those points. If the person needs to judge how fast the gap is closing, the pointer may be useful. If the person only needs to know whether to pause, the static card or a label on a small display might already be sufficient.
 
 There are actually two things we can vary in this experiment. One is the amount of information. A fixed card with only two states tells us less than a scale with several intervals. A fixed screen could also show a scale with several intervals, without physically moving anything. The other difference is how the information is presented: a moving object, a changing symbol, or a number on a screen. To decide whether physical motion adds value, compare alternatives that communicate the same information. Otherwise we may credit the motor with an improvement that really came from adding an intermediate value.
 
@@ -67,7 +75,7 @@ This is a tabletop teaching model with a paper box, not a parking aid for a real
 
 ## Motion does not have to begin with a motor
 
-We can learn a surprising amount about a kinetic object without electricity. Imagine attaching a small paper arrow to a circle using a paper fastener that lets it turn. You can move the arrow by hand and see whether someone notices its direction. A second simple model has a paper tab that slides along a guide. It converts the same hand movement into a visible change along a straight path. Those two models do not need a controller, a sensor or a driver. They are ways to discover which physical language is most useful.
+We can learn a surprising amount about a kinetic object without electricity. A small paper arrow attached to a circle with a paper fastener can turn around its centre. You can move the arrow by hand and see whether someone notices its direction. A second simple model has a paper tab that slides along a guide. It converts the same hand movement into a visible change along a straight path. Those two models do not need a controller, a sensor or a driver. They are ways to discover which physical language is most useful.
 
 There are several ways in which mechanical parts can change a motion. A pivot constrains movement around an axis. A sliding guide keeps movement along a path. A lever transfers a force across a distance from its pivot. A linkage connects moving parts so the movement of one creates a defined movement in another. A cam has a shaped surface that creates a motion as it turns, and a gear transmits rotation and changes the relationship between speed and torque. These are concepts we can see and explore with harmless paper models. A mechanism can transform motion and change the force required, but it does not create energy.
 
@@ -85,15 +93,45 @@ A stepper motor provides another approach. It is designed to move in a series of
 
 A simple continuous rotation motor is a third possibility. It can be useful where continuous rotational movement is the requirement, rather than a precise angle. To manage position, speed or direction in a specific application, we may need a driver, feedback and mechanical limits. It would be a mistake to choose any motor only by its size or its rated torque. Consider the precise load and movement, available power, heat, sound and how to observe the result. Arduino's servo guidance and the stepper motor manufacturer documentation linked below explain these foundations. They do not establish what motor is suitable for our particular sculpture. Actual power, protection and mechanical risks depend on the selected components and verified design.
 
+## A control signal is not the power for the load
+
+Before we return to the moving pointer, there is a small but important electrical problem. The controller must tell a motor or a light when to work, but it cannot necessarily provide the energy that the component needs. A driver is the connection between these two responsibilities. It receives a control signal and manages the current that reaches a load.
+
+We can understand the idea without a motor. Picture a larger indicator for our parking guide. It needs a hundred milliamperes from a five-volt source, according to our example specification. The official Arduino UNO R3 pinout lists twenty milliamperes as the maximum current for an input or output pin. We design with margin below that limit. If we connect the indicator directly to a pin and ask it to supply a hundred milliamperes, we are asking the wrong part of the circuit to do the work. No software library can increase the electrical rating of that pin.
+
+Think of a small lever that opens a separate water valve. Moving the lever requires some effort, but the water comes from a different source. A transistor can perform a similar function in an electronic circuit. The pin controls the transistor, while a correctly rated power supply provides the energy for the indicator. The analogy is about the separation of control and power, not about unlimited current.
+
+There are several families of transistors. A bipolar junction transistor, or BJT, has a base, collector and emitter. A suitable base current controls a larger current through the collector and emitter. For a switching circuit, the base resistor and available pin current need to be calculated rather than chosen at random. A MOSFET is another common device, particularly useful as a switch. In the N-channel example we are discussing, the terminals are gate, drain and source. The voltage between the gate and the source controls the conducting channel between the drain and source.
+
+Here is how to read the simplest conceptual diagram. The indicator is connected to the positive side of its supply. Its return goes through the transistor to the negative side. This arrangement is called low-side switching, because the switch is on the return side of the load. The controller sends its signal from one of its general-purpose input and output pins, called GPIO, to the gate through an appropriate drive circuit. For this non-isolated example, the controller and the load supply have a common ground reference. The load current belongs in its intended power path, not through a digital pin or a thin signal return. Separate positive rails must not be connected together simply because they have the same nominal voltage.
+
+When the MOSFET switches on, it is useful to think of the channel as a small resistance. When it switches off, the intended path through the channel is interrupted. Real components also have leakage, capacitance and an internal diode. This is not a universal isolation switch, and a MOSFET cannot be treated as a mechanical contact that blocks every possible direction of current.
+
+What does the gate need? A common misunderstanding is that the threshold voltage on a datasheet tells us the required voltage for a reliable switch. Threshold is the condition at which a specified small current begins to flow. It is not a guarantee of low channel resistance at the load current. At the actual gate-to-source voltage supplied by the controller, we need a suitable specified on-resistance, relevant temperature conditions and enough margin for the complete design. A MOSFET that works well with a five-volt control signal may not be suitable for an ESP32 with three-point-three-volt logic.
+
+You can see the importance of this with a calculation. For simplicity, replace our indicator with a purely resistive load of fifty ohms. At five volts it would take about a hundred milliamperes with an ideal switch. If the conducting switch has a small resistance of a tenth of an ohm, almost all the voltage remains across the load. If that resistance rises to ten ohms, the switch takes a significant share of the voltage, and it also dissipates more heat in this example. The load now receives about eighty-three milliamperes instead of a hundred. In the ten-ohm example, the switch dissipates about seventy milliwatts, compared with roughly one milliwatt for the low-resistance case. These are illustrative resistance values, not actual measured characteristics of a chosen transistor. The real calculation must include the part's operating conditions and switching behavior.
+
+The MOSFET gate is insulated, but electrically it behaves in part like a small capacitor. It needs to be charged and discharged when switching. That is why a gate driver may be needed, even though the gate does not normally take a large steady current. We also need a defined off state when the controller resets and its output is not yet actively driving the signal. A suitable gate-to-source pull-down path can help establish that state. The gate resistor, pull-down, driver, circuit layout and startup behavior must fit the actual device; the conceptual picture is not a complete wiring diagram.
+
+Now think of a motor instead of our resistive example. Its windings store energy in a magnetic field, so their current cannot change instantly. Switching the current off needs a suitable path for that energy, or voltage can rise to a damaging level. A simple one-direction brushed-motor switch may use a flyback diode. A stepper driver or an H-bridge uses a different, device-specific arrangement to control winding current and direction. Do not copy the one-switch indicator circuit into a stepper or servo design. Read the actual driver's datasheet and follow its power, protection and control requirements.
+
+The important distinction for our product is clear. The microcontroller decides what to request. The driver controls the electrical energy, within its specified limits. The actuator converts that energy into motion. Feedback tells us what the mechanism really did. If we keep those roles separate, we can investigate a failed movement by asking which responsibility was not fulfilled, rather than making the microcontroller responsible for everything.
+
+
+<figure>
+  <img src="/assets/img/from-electronics-to-product/lesson-08-control-and-power.svg" width="960" height="520" loading="lazy" decoding="async" alt="Blue control signal goes from the microcontroller to the MOSFET gate drive. Orange load current flows from positive load supply through the indicator and switch to the negative supply. A shared ground forms the reference; the load does not draw its operating current through the GPIO.">
+  <figcaption>Separate the signal and power paths. The diagram shows relationships, not a complete circuit or a hardware connection plan.</figcaption>
+</figure>
+
 ## Separate the reading, the command and the result
 
-Let us return to the paper pointer. We mark three possible locations along a scale: plenty of space, approaching the boundary, and pause. The distance sensor can provide an accepted reading, the controller can translate the reading into a target position, and the mechanism may or may not reach that position. These are three different facts. The system needs to keep them separate if the pointer is meant to communicate something about the current situation.
+Back at the paper pointer, we can now separate the request from the result. We mark three possible locations along a scale: plenty of space, approaching the boundary, and pause. The distance sensor can provide an accepted reading, the controller can translate the reading into a target position, and the mechanism may or may not reach that position. These are three different facts. The system needs to keep them separate if the pointer is meant to communicate something about the current situation.
 
-Imagine an order of events. At the beginning of our exercise, the box is far away. The pointer shows plenty of space. A new accepted reading tells us that the box has reached the pause boundary. The controller requests the pause position. A folded edge catches the paper pointer halfway along the scale. The request is correct, and the reading is correct, but the visible output is wrong. If the software reports that the pointer is at pause just because it sent the correct command, the log becomes misleading as well.
+Follow one movement. At the beginning of our exercise, the box is far away. The pointer shows plenty of space. A new accepted reading tells us that the box has reached the pause boundary. The controller requests the pause position. A folded edge catches the paper pointer halfway along the scale. The request is correct, and the reading is correct, but the visible output is wrong. If the software reports that the pointer is at pause just because it sent the correct command, the log becomes misleading as well.
 
 For an actual mechanism, the firmware can record a requested position and the time when it was requested. It can then compare that with an appropriate observation of the physical result. An end switch can indicate that a particular endpoint was reached when the switch state is observed, under the assumptions of the design. It does not tell us the position at every intermediate point. An encoder can measure angular or linear displacement, but the chosen reference and the sensor's relationship to the visible part matter. If we do not have feedback, say that the position is requested or estimated, rather than verified. The words matter because they tell the user or the engineer which evidence actually exists.
 
-The physical observation also needs to correspond to the current request. Suppose the pointer was at pause earlier, and the application has saved that observation. Then we ask it to move away and back to pause again. An old observation at pause is not evidence that the new movement reached pause, even though the number is identical. We need a new observation made after the current request, with an appropriate reference to the current target or movement attempt. Similarly, if the mechanism was observed at a point but no longer provides evidence, we may no longer know that it remains there. Freshness and command identity are two separate conditions. In the [timing lesson](/labs/from-electronics-to-product/timing-without-freezing-the-device/) we used freshness for the distance input; here we apply it to the information-bearing output.
+The physical observation also needs to correspond to the current request. The pointer may have reached pause earlier, and the application may still have that observation in memory. Then we ask it to move away and back to pause again. An old observation at pause is not evidence that the new movement reached pause, even though the number is identical. We need a new observation made after the current request, with an appropriate reference to the current target or movement attempt. Similarly, if the mechanism was observed at a point but no longer provides evidence, we may no longer know that it remains there. Freshness and command identity are two separate conditions. In the [timing lesson](/labs/from-electronics-to-product/timing-without-freezing-the-device/) we used freshness for the distance input; here we apply it to the information-bearing output.
 
 A real observation may have uncertainty, and a request may take time to complete. There is a useful distinction between a part that is moving toward its target and a part whose expected movement time has expired. While it is in transition we should not pretend that it has arrived. After the deadline, if no acceptable observation confirms the target, report that the result is not confirmed. That does not prove why it failed. The input could be missing, a sensor could be wrong, the part could be blocked or the command could have been lost. Once the expected motion has failed, we should not simply keep increasing force or sending repeated commands to a real mechanism. Any physical recovery policy needs an explicit assessment of the fault and the safety of the next action.
 
@@ -114,7 +152,7 @@ When comparing designs, we should also think about attention and time. A pointer
 
 ## Learn with the smallest comparison
 
-I would make the paper versions before selecting any new electronics. Put the same marks on two designs. One uses a fixed scale with labeled positions; the other uses a paper arrow that changes position. Try the same scenario, at the same distance, with the same labels. Ask whether the moving version makes a useful change easier to recognize. A person who does not know the design may be able to explain what they see; if not, that is evidence that we need to revise the cue. If we only try the model ourselves, we can identify ambiguity and mechanical geometry but cannot claim someone else understood it.
+Make the paper versions before selecting any new electronics. Put the same marks on two designs. One uses a fixed scale with labeled positions; the other uses a paper arrow that changes position. Try the same scenario, at the same distance, with the same labels. Ask whether the moving version makes a useful change easier to recognize. A person who does not know the design may be able to explain what they see; if not, that is evidence that we need to revise the cue. If we only try the model ourselves, we can identify ambiguity and mechanical geometry but cannot claim someone else understood it.
 
 Next, hold the paper arrow at the old mark while the state changes. The correct expected behavior is not to pretend that the pointer arrived. Check the independent cue and the fallback wording. Cover the active cue separately to represent a lost display. Those are two different failures: the movement does not agree with the current state, and the person no longer has an active status to read. Keep both cases in the test record.
 
@@ -259,9 +297,70 @@ Expect 29 paper-model checks. Predict the result before running each: a pointer 
 
 For the underlying actuator concepts, read [Arduino's servo motor guide](https://docs.arduino.cc/learn/electronics/servo-motors/) and [Oriental Motor's stepper motor basics](https://www.orientalmotor.com/stepper-motors/technology/stepper-motor-basics.html). The articles explain the technology; they do not validate this paper model or specify a motor for a physical prototype.
 
+### Paper exercise: follow the power rather than the GPIO
+
+Use the conceptual indicator, not a motor, with a nominal five-volt source and a purely resistive fifty-ohm load. Do not construct this circuit from the illustration. The Python example compares an ideal series switch and two illustrative conducting resistances. It does not simulate the MOSFET's gate behavior, transient losses, protection, inductive load, temperature or real device suitability.
+
+Save as `switch_budget.py`. Predict the current, the voltage across each component, and the heat in the switch before running it.
+
+~~~python
+from math import isclose, isfinite
+
+def budget(volts, load_ohms, switch_ohms):
+    """Ideal steady-state resistive circuit only, not a transistor model."""
+    values = (volts, load_ohms, switch_ohms)
+    if any(type(v) not in (int, float) or not isfinite(v) for v in values):
+        raise ValueError("finite numbers required")
+    if volts < 0 or load_ohms <= 0 or switch_ohms < 0:
+        raise ValueError("invalid model")
+    current = volts / (load_ohms + switch_ohms)
+    load_v = current * load_ohms
+    switch_v = current * switch_ohms
+    load_w = current**2 * load_ohms
+    switch_w = current**2 * switch_ohms
+    supply_w = volts * current
+    return current, load_v, switch_v, load_w, switch_w, supply_w
+
+def run_checks(fn=budget):
+    cases = (
+        (5, 50, 0, (0.1, 5, 0, 0.5, 0, 0.5)),
+        (5, 50, 0.1, (5/50.1, 250/50.1, 0.5/50.1,
+                       1250/50.1**2, 2.5/50.1**2, 25/50.1)),
+        (5, 50, 10, (1/12, 25/6, 5/6, 25/72, 5/72, 5/12)),
+        (3, 30, 30, (0.05, 1.5, 1.5, 0.075, 0.075, 0.15)),
+        (0, 50, 10, (0, 0, 0, 0, 0, 0)),
+    )
+    count = 0
+    for u, r, rs, expected in cases:
+        actual = fn(u, r, rs)
+        for got, want in zip(actual, expected, strict=True):
+            assert isclose(got, want, abs_tol=1e-12, rel_tol=1e-12)
+            count += 1
+        assert isclose(actual[1]+actual[2], u, abs_tol=1e-12)
+        assert isclose(actual[3]+actual[4], actual[5], abs_tol=1e-12)
+        count += 2
+    for invalid in ((-1,50,0), (5,0,0), (5,50,-1), (5,50,float("inf")),
+                    (float("nan"),50,1), (5,False,1), (5,True,1), ("5",50,1)):
+        try:
+            fn(*invalid)
+        except ValueError:
+            count += 1
+        else:
+            raise AssertionError(invalid)
+    return count
+
+if __name__ == "__main__":
+    print(f"{run_checks()} arithmetic checks passed.")
+~~~
+
+Expect 48 arithmetic and input checks. Ten deliberately wrong implementations were rejected locally. Verify the sum of the voltage drops equals the supply voltage and that the source power equals the sum of both component powers in this simplified steady-state model. Notice that a less effective conducting switch can reduce the load current and still dissipate more heat.
+
+References: [UNO R3 pinout](https://docs.arduino.cc/static/c57a658e0f7afad334f6f73e82dfd83d/A000066-full-pinout.pdf), [Arduino transistor motor control](https://docs.arduino.cc/learn/electronics/transistor-motor-control/), [Microchip AN3343 low-side MOSFET drivers](https://www.microchip.com/content/dam/mchp/documents/APID/ProductDocuments/ProductBrief/AN3343-Application-Note-DS90003343.pdf) and [Texas Instruments on switching losses and gate drive](https://www.ti.com/lit/an/sdaa165b/sdaa165b.pdf). The sources explain device behavior, but do not establish any combination of selected components as safe to build.
+
 ## Update log
 
 <ul class="ai-lesson-log" role="list" aria-labelledby="update-log">
+  <li><time datetime="2026-12-26">2026-12-26</time><span>Explained control versus load current, BJT and MOSFET roles, gate voltage, default state and driver boundaries; added a conceptual signal/power diagram and 48 offline arithmetic checks.</span></li>
   <li><time datetime="2026-12-26">2026-12-26</time><span>Expanded the spoken lesson with mechanism selection, actuator responsibilities, requested-versus-observed position, independent status and failure evidence. Added an annotated paper-scale sketch and 29 offline checks; 11 deliberate faults rejected. No powered prototype or participant result claimed.</span></li>
   <li><time datetime="2026-12-19">2026-12-19</time><span>Added a paper comparison for fixed and moving cues, with separate tests for a jam and loss of the active cue.</span></li>
 </ul>

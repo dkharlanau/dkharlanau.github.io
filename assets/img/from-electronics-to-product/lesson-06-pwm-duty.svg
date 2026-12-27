@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 440" width="480" height="440" role="img" aria-labelledby="title desc">
+  <title id="title">PWM duty cycle and LED current</title>
+  <desc id="desc">Three waveforms with the same five-volt high level and two-millisecond period. High intervals are 0.5, 1 and 1.5 milliseconds respectively. The ideal example has 9.09 milliamperes while high in all three cases.</desc>
+  <rect width="480" height="440" rx="16" fill="#f2f5f8"/>
+  <g font-family="system-ui, sans-serif" fill="#1d2936">
+    <text x="22" y="32" font-size="20" font-weight="700">Same voltage. Different on-time.</text>
+    <text x="22" y="56" font-size="14">Ideal 500 Hz example · each period is 2 ms</text>
+    <g fill="#fff" stroke="#c3ccd6">
+      <rect x="14" y="77" width="452" height="96" rx="10"/>
+      <rect x="14" y="182" width="452" height="96" rx="10"/>
+      <rect x="14" y="287" width="452" height="96" rx="10"/>
+    </g>
+    <g font-size="16" font-weight="700">
+      <text x="28" y="106">25%</text><text x="28" y="211">50%</text><text x="28" y="316">75%</text>
+    </g>
+    <g font-size="13">
+      <text x="28" y="125">0.5 ms on</text><text x="28" y="145">2.27 mA avg</text>
+      <text x="28" y="230">1.0 ms on</text><text x="28" y="250">4.55 mA avg</text>
+      <text x="28" y="335">1.5 ms on</text><text x="28" y="355">6.82 mA avg</text>
+      <text x="139" y="102">5 V</text><text x="139" y="149">0 V</text>
+      <text x="139" y="207">5 V</text><text x="139" y="254">0 V</text>
+      <text x="139" y="312">5 V</text><text x="139" y="359">0 V</text>
+    </g>
+    <g fill="none" stroke="#a8b7c6" stroke-width="1" stroke-dasharray="3 4">
+      <path d="M181 92V153M313 92V153M445 92V153M181 197V258M313 197V258M445 197V258M181 302V363M313 302V363M445 302V363"/>
+      <path d="M181 99H445M181 145H445M181 204H445M181 250H445M181 309H445M181 355H445"/>
+    </g>
+    <g fill="none" stroke="#1260a5" stroke-width="3" stroke-linejoin="round">
+      <path d="M181 145V99H214V145H313V99H346V145H445"/>
+      <path d="M181 250V204H247V250H313V204H379V250H445"/>
+      <path d="M181 355V309H280V355H313V309H412V355H445"/>
+    </g>
+    <g font-size="11" text-anchor="middle">
+      <text x="181" y="166">0</text><text x="313" y="166">2 ms</text><text x="445" y="166">4 ms</text>
+      <text x="181" y="271">0</text><text x="313" y="271">2 ms</text><text x="445" y="271">4 ms</text>
+      <text x="181" y="376">0</text><text x="313" y="376">2 ms</text><text x="445" y="376">4 ms</text>
+    </g>
+    <text x="22" y="407" font-size="15" font-weight="700">While high: 9.09 mA in all three cases.</text>
+    <text x="22" y="425" font-size="13">Example: 5 V high, 2 V LED drop, 330 Ω resistor.</text>
+  </g>
+</svg>

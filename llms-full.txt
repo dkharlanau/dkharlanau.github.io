@@ -7214,6 +7214,129 @@ Home
 
     For a missing customer refund after a return, see returns processing diagnostics.
     When an expected customer invoice is missing, first identify what should be billed: an order, a delivery or another billing-relevant document. A billing block can be an intentional control. A missing invoice can also have another cause, so capture the document status and processing message before deciding what to change.
+    Listen: find the missing billing boundary
+    The first question in a billing incident is not how to remove a block. It is which business event we expected, and whether the system has actually reached it. An invoice that was never created, an invoice that exists without an accounting document, and an invoice that was posted but never reached the customer are three different problems. They may all arrive at the support desk under the same subject: missing invoice.
+    Consider a simple example. A company sells twenty chairs to a customer. The customer has accepted the delivery of all twenty. The sales team expects an invoice, but the customer calls and says that nothing has arrived. The account manager asks the support team to release the billing block. How do we know that such a block exists? And even if we find one, how do we know that it should be removed?
+    This is a case in which a solution architect can bring order to the investigation before another configuration change is made. We need to identify the business document, map the stages that should follow it, and trace the evidence at the first incomplete stage.
+    What exactly needs to be billed?
+    Start with the document flow. A sales order records the commercial request. A delivery may represent the logistics execution. A billing document records a claim or adjustment that the business issues to the customer. The financial posting, where applicable, transfers relevant billing data to Financial Accounting. The output process prepares and distributes information from the billing document according to its own rules.
+    Different processes use a different billing reference. In our furniture example we assume delivery-related billing. Other sales processes can be order-related, and some use a billing document request. We cannot make the existence of a delivery a universal prerequisite. The item, its billing relevance, and the process being used help identify which document should be billed. That is why the first conversation with the support requester should name the expected reference rather than just the customer account.
+    The order is for twenty chairs, but the invoice already covers twelve. It would be incorrect to say that the order has not been billed simply because the customer expects another invoice. We must preserve the eight remaining chairs as a separate question. Are they still billable, already included in another billing reference, canceled, or subject to a different rule? The actual billed quantity is something we establish from the relevant item flow and effective documents, not from the number of invoice headers.
+    Partial billing is supported in documented SAP billing scenarios, but its availability and behavior depend on the process and configuration. Both the SAP S/4HANA documentation for creating billing documents and the cloud billing app describe ways to refer to individual items and, in applicable cases, partial quantities. This gives us a useful concept, not permission to create several invoices for every order. For our worked example, we assume that all twenty chairs belong to the same relevant delivery item, that twelve have been effectively billed, and that eight remain to be investigated.
+    A due list is not the whole process
+    The billing due list is a worklist of items that are relevant for a billing operation under particular selection criteria. It is not a list of every sales document that should ever produce an invoice. An item may be absent because the date or another selection criterion excludes it. Perhaps a prerequisite is missing, a control prevents billing, or no billable quantity remains.
+    Take our eight chairs. A person looks at the current due list and cannot find them. Does that mean the system has placed a billing block? No. We have evidence that the item was not in the list we looked at. We do not yet have the reason.
+    The next useful comparison is the selected reference against the billing run's actual parameters. SAP documents filtering by selection criteria and detailed processing logs in the cloud Create Billing Documents - VF04 app. Its exact availability depends on edition, release and authorizations. We can inspect the applicable billing app, documented statuses and run log in the landscape where the process actually runs. We should not transfer a classic transaction or a particular screen from one edition to another without checking.
+    Suppose the last invoice for twelve chairs was posted and sent successfully. The outstanding item has a planned billing date after the current selection cutoff. In this situation, adjusting a block would not establish eligibility. The team needs to decide whether the date and selection are correct for the business process. If the date is correct, waiting for the planned run may be the right outcome. If the date is wrong, investigate how it was derived and who is accountable for correcting it. We do not redefine the billing schedule just to make the due list look complete.
+    Now change one fact. The item is inside the planned selection, but there is a documented block at an applicable document level. We have a different investigation. In an ERP sales process, SAP describes header and item billing blocks, including the effect a sales-order block can have on a collective delivery billing run. We must confirm the level and effective reason for this particular item. A block can express a deliberate commercial review, a missing condition or another controlled exception. The existence of a reason code does not tell us whether the business owner has completed the review.
+    The natural temptation during a busy closing period is to ask someone with more permissions to release the item and see whether billing works. That changes production state before we have understood the control. A better diagnostic outcome is a short record showing the item, the actual reason, the current evidence and the person responsible. If authorized business owners decide to release the hold, that release is a separate controlled action. The analyst can then verify the expected billable remainder and the result of the approved process.
+    Follow the invoice beyond its number
+    Consider a different outcome for the same eight chairs. The billing team finds an invoice for the remaining eight chairs. The customer still says they have not received it. At this point our original question changes. We are not trying to create an invoice for eight chairs. We are investigating what happened to a billing document that already exists.
+    The first boundary to check is whether it is the intended billing document. Does it refer to the correct delivery item and quantity, and is it still effective? A canceled invoice or a credit document is not interchangeable with an active invoice. If document flow is incomplete or the relevant records are unavailable, ask for better evidence before calculating the remaining quantity.
+    Next, establish the financial posting situation. Some billing documents may not be intended for financial posting, depending on their type and purpose. For an effective invoice that does require posting, a billing document number is not proof that the required accounting step succeeded. SAP's Manage Billing Documents documentation describes documents awaiting posting and possible reasons why posting may not succeed, including account determination. The responsible team examines that posting status and the related messages. It should not create another billing document just because the first has not reached Financial Accounting.
+    A third boundary is the customer-facing output. The documented standard output path in the relevant SAP billing apps can be triggered when the financial posting occurs. The actual output determination, timing, destination and channel still depend on configuration. Even a successfully posted invoice does not prove that an email was received or that an external recipient processed a message. Establish what evidence the interface can provide: an output item, a processing status, an external delivery acknowledgement, or a response from the receiving system.
+    If the invoice is already posted and the output attempt failed, involve the output or integration owner. If the outcome of a transmission is unknown, investigate the original attempt using a stable document and message reference. Do not assume failure permits automatic repetition. The right recovery procedure depends on whether the interface supports duplicate detection or controlled retransmission. A second email might annoy a customer; a second accepted external invoice could create a much more significant problem. We need to understand that contract before proposing a retry.
+    What an AI assistant should and should not do
+    A useful AI support assistant can gather the relevant facts from controlled read-only tools and explain the boundary that needs attention. It can make the story easier to follow, especially when the evidence is spread across the sales process, billing application, Financial Accounting and an output service.
+    A large language model can summarize the messages, but do not ask it to infer a billing number from a similar order or decide that a block is unauthorized. An application should first resolve the exact reference and item. It can compare quantities under the proper semantics and check whether the records may be relied on. A regular program can keep track of which evidence was available, which stage was already complete, and which details are still missing. The language model can explain the resulting investigation plan in the support user's language.
+    There is no need to give this assistant authority to clear a billing hold, post financial documents or retransmit invoices as part of its normal explanation. That would combine diagnostic work with operational commitment. Start with evidence access and an explicit no-evidence result. Where actual execution is required, use a separately authorized action and verify its effect. The distinction is as important for the person reviewing the AI output as for the person designing the tool.
+    Make the next question small enough to answer
+    A good incident note might say that twelve chairs have already been billed against the expected delivery item. Eight remain in the approved quantity for this example. The outstanding reference is absent from a particular billing selection, and there is not yet sufficient evidence to explain why. The next question belongs to the billing team: does the actual selection include the item, and what does the processing log establish?
+    That is a better message than a list of every place in SAP where billing can go wrong. It tells the next specialist which fact will change the decision. In the next example, if the missing invoice already exists but is not posted, the note points to the posting status instead. The support engineer should not return to the sales order and start changing master data merely because the symptom still mentions billing.
+    At the end of a change, prove the business result, not just the fact that a job ran. Check the reference, effective billing quantity, required financial posting and applicable output state. A billing delay may affect invoicing and collection, but the consequences for revenue recognition depend on the contract and accounting policy. The accounting team owns that assessment.
+    The principle is simple enough to carry into an interview. Before repairing a missing invoice, establish the intended reference, the effective billable remainder and the first incomplete boundary. A worklist, billing document, accounting document and output receipt are different kinds of evidence. Once you learn to distinguish them, the next action becomes much clearer.
+    After listening: follow the reference, not the symptom
+    This Python 3.10+ exercise uses reviewer-prepared evidence for one delivery item with integer units and, where already billed, one existing effective invoice that requires accounting posting. The assumed quantity is an established case input, not a universal SAP calculation. An unknown value is not zero or false. All records are examples; no SAP connection, actual document, write, payment, accounting result or output attempt is used.
+    Save the code as billing_boundary.py and run python3 billing_boundary.py. Predict what changes when twelve effective billed units become twenty, when the same invoice is not posted, and when the expected item is missing from the selected list. The fixture chooses a next investigation, never a release, creation, posting or retransmission. When an existing invoice and a billable remainder both have issues, the example deliberately checks the existing document first; real teams can investigate independent issues in parallel. It is not a universal precedence rule.
+    from dataclasses import dataclass, replace
+from typing import Optional
+
+@dataclass(frozen=True)
+class Evidence:
+    # Reviewer-prepared facts for one delivery item; no SAP reads or writes.
+    same_reference: Optional[bool]
+    flow_complete: Optional[bool]
+    expected_units: int
+    effective_billed_units: Optional[int]  # cancellations/reversals resolved by reviewer
+    in_selection: Optional[bool]
+    held: Optional[bool]
+    existing_invoice_posted: Optional[bool]  # only for invoices requiring posting
+    output_confirmed: Optional[bool]  # defined evidence for successful output
+    created_invoice: Optional[bool] = True
+
+def investigate(e):
+    flags = (e.same_reference, e.flow_complete, e.in_selection, e.held,
+             e.existing_invoice_posted, e.output_confirmed, e.created_invoice)
+    if any(v is not None and type(v) is not bool for v in flags):
+        return "invalid evidence"
+    if (type(e.expected_units) is not int or e.expected_units &lt;= 0
+        or (e.effective_billed_units is not None
+            and (type(e.effective_billed_units) is not int
+                 or e.effective_billed_units &lt; 0))):
+        return "invalid evidence"
+    if e.same_reference is not True or e.flow_complete is not True:
+        return "establish reference and flow"
+    n = e.effective_billed_units
+    if n is None:
+        return "reconcile effective billing"
+    if n &gt; e.expected_units:
+        return "reconcile quantity discrepancy"
+    # Inspect existing invoice boundaries independently of the open quantity.
+    if n &gt; 0:
+        if e.created_invoice is not True:
+            return "reconcile effective billing"
+        if e.existing_invoice_posted is not True:
+            return "inspect existing posting"
+        if e.output_confirmed is not True:
+            return "inspect existing output"
+    elif e.created_invoice is not False:
+        return "reconcile effective billing"
+    if n == e.expected_units:
+        return "no open quantity in fixture"
+    if e.in_selection is not True:
+        return "inspect selection and relevance"
+    if e.held is None:
+        return "establish effective hold"
+    if e.held:
+        return "refer hold to owner"
+    return "inspect billing eligibility and log"
+
+BASE = Evidence(True, True, 20, 12, True, False, True, True)
+CASES = (
+    (BASE, "inspect billing eligibility and log"),
+    (replace(BASE, in_selection=False), "inspect selection and relevance"),
+    (replace(BASE, in_selection=None), "inspect selection and relevance"),
+    (replace(BASE, held=True), "refer hold to owner"),
+    (replace(BASE, held=None), "establish effective hold"),
+    (replace(BASE, effective_billed_units=20), "no open quantity in fixture"),
+    (replace(BASE, effective_billed_units=20, held=True), "no open quantity in fixture"),
+    (replace(BASE, effective_billed_units=20, existing_invoice_posted=False), "inspect existing posting"),
+    (replace(BASE, effective_billed_units=20, output_confirmed=False), "inspect existing output"),
+    (replace(BASE, effective_billed_units=20, output_confirmed=None), "inspect existing output"),
+    (replace(BASE, existing_invoice_posted=None, held=True), "inspect existing posting"),
+    (replace(BASE, output_confirmed=False, in_selection=False), "inspect existing output"),
+    (replace(BASE, effective_billed_units=None), "reconcile effective billing"),
+    (replace(BASE, effective_billed_units=21), "reconcile quantity discrepancy"),
+    (replace(BASE, same_reference=False), "establish reference and flow"),
+    (replace(BASE, flow_complete=None), "establish reference and flow"),
+    (replace(BASE, effective_billed_units=0, created_invoice=False), "inspect billing eligibility and log"),
+    (replace(BASE, effective_billed_units=0, created_invoice=True), "reconcile effective billing"),
+    (replace(BASE, created_invoice=False), "reconcile effective billing"),
+    (replace(BASE, effective_billed_units=-1), "invalid evidence"),
+    (replace(BASE, effective_billed_units=True), "invalid evidence"),
+    (replace(BASE, same_reference=1), "invalid evidence"),
+    (replace(BASE, expected_units=0), "invalid evidence"),
+)
+
+if __name__ == "__main__":
+    for e, expected in CASES:
+        actual = investigate(e)
+        assert actual == expected, (e, expected, actual)
+    print(f"{len(CASES)} case checks passed; no operational action produced.")
+
+    Check 23 expected results. The important pair holds the original symptom constant while changing the evidence about which boundary is incomplete. A fully billed quantity does not hide an unresolved posting or output. When the effective quantity cannot be established, no billable remainder is inferred. An existing document's output status cannot establish that a customer received an email unless the agreed delivery evidence supports that claim.
+    Primary references: Create Billing Documents - VF04 (S/4HANA Cloud Public Edition); Creating Billing Documents (S/4HANA on-premise); Manage Billing Documents - Version 2 (S/4HANA Cloud). These describe specific application behavior, not observed results in a particular customer system. The existing diagnostic checklist follows.
+
     Find the billing problem and affected reference
     Follow document flow and check whether the item has already been billed, partially billed or is still awaiting a billing prerequisite. Some processes use order-related billing; do not assume an outbound delivery exists. SAP's Create Billing Documents documentation describes several types of billing reference and partial billing in its cloud app.
     Inspect the applicable billing block and reason at the relevant document and item level, along with incompletion and other statuses. In the ERP sales-order blocking process SAP documents header and item billing blocks and explains that a delivery blocked through its underlying sales order is excluded from collective billing. Product edition, configuration and processing mode matter.
@@ -7231,6 +7354,8 @@ Home
     Evidence and accounting
     Keep the reference and item, billing status, block reason, relevant dates, processing message, owner and decision together. Delayed billing may affect invoicing and collection. Revenue recognition depends on the contract and accounting policy, so ask the accounting owner rather than deriving it from the presence of a block.
     For the earlier decision between a missing delivery and a missing invoice, see the delivery and billing scenario. For order-level holds, see sales order block diagnosis.
+    Update log
+    26 Dec 2026 — Added a spoken walkthrough and 23 offline case checks for reference, effective quantity, due-list selection, hold, posting and output boundaries. No SAP system or model tested.
     Review limits
     This guide uses the linked SAP documentation and a synthetic example. No SAP system was tested; screens, permissions and behavior depend on the edition, release and configuration.
 
@@ -10648,6 +10773,119 @@ Home
 
 
     Start with the active value in SAP Master Data Governance (MDG) and the time it became effective. Then find the Data Replication Framework (DRF) run that should have included that change. In a classic SAP GUI setup, use DRFLOG for the replication history. Keep DRFOUT for examining the replication options and any separately approved run.
+    Listen: Follow one change to each target
+    One change, two responsibilities
+    In a distributed system, a successful replication is not a property of the source record alone. It is a statement about a particular change, a particular receiver and a particular business result. If we understand that principle, we can diagnose a surprising number of master-data incidents without starting by changing the integration configuration.
+    Consider a company that makes small industrial pumps. It has a central master-data system and two factories. Each factory uses its own SAP S/4HANA system. Both factories buy the same pump seal, but the second factory uses a different plant code. The two systems do not have to use identical technical keys. They do have to agree on the meaning of the material and the fields that each factory is supposed to receive.
+    On Monday morning, the data team changes the purchasing group for this material in central SAP Master Data Governance, or MDG. A purchasing group represents the buyer or group of buyers responsible for purchasing activities. In this case, the old group is 110 and the new one is 120. Both factories should receive the change within their agreed replication window. The first factory sees group 120. The second still sees group 110. A colleague suggests executing replication again. That suggestion sounds reasonable, especially if someone is waiting to create a purchase order. But before we execute anything, we need to understand what exactly was supposed to happen.
+    There are several quite different explanations. Perhaps the second factory was never included in the selection. Perhaps its message contained the material but not the changed field. Perhaps the message is waiting in an integration platform. Perhaps the receiver accepted the request but could not apply the value. Or perhaps it applied the correct value and a later process replaced it. All of these paths can give the user the same experience: an old value on the screen. They do not have the same solution.
+    Establish the expectation before reading the log
+    The first useful piece of evidence is the approved source change. I want to know the object type, central key, changed field, plant or other organisational scope, and the time that the value became active. A change request can exist before the result is active. When we compare the target with a proposed value rather than the active data, we may diagnose a failure that never occurred.
+    The second piece is the distribution rule. Who should receive the field, in what form, and when? A purchasing attribute that is valid for one factory may deliberately be excluded from another. A local value in a receiver can even be correct when it differs from the value in the central system. The business owner needs to establish the expected transformation and ownership. We cannot use equality between two database cells as the universal definition of success.
+    For our pump seal, both factories really do require the new attribute. In the second factory we also know its local material key and plant. There is an agreed five-minute delivery window in this example, not an SAP standard. If someone checks after thirty seconds, a scheduled process may still be operating normally. If the attribute is used in a different planning process, the business might require a different window. The architecture needs a measurable expectation before the support team can call something late.
+    Now we can draw a small evidence map, even on paper. Across the top are the two factories. Down the side are the source change, the selection, the outgoing message, the application of the change and the current value in the target. We keep the results for each receiver separate. A green mark in the first column is useful as a comparison. It cannot fill an empty cell in the second column.
+    What DRF actually controls
+    The Data Replication Framework, or DRF, helps manage the distribution of master data. A replication model groups outbound implementations. An outbound implementation describes how data for a business object is transferred, with a relationship to the receiving systems and applicable settings. These are configuration concepts, not another name for the material itself.
+    In a classic SAP GUI environment, the two configuration entry points are DRFIMG for the replication settings and DRFF for applicable filter criteria. For execution and diagnosis, there are two other transactions. DRFOUT executes a replication; DRFLOG helps us examine the history. In other deployments the applications and available details can differ. There is a useful distinction between opening a configuration or a log for investigation and starting a process that sends master data. The second is an operational action. It belongs to an authorised run with an agreed scope.
+    Our next step is therefore to find the actual run associated with the missing change. We need the model, outbound implementation, receiver, mode, time and object selection. Say the source change became active at ten minutes past nine, and the last scheduled run for the second factory finished at five minutes past nine. That run cannot establish the delivery of a change which was not active yet. The right question is whether a later run should have picked it up.
+    Now move the timeline forward. There is a later run for each target. The log for the first factory confirms that the material was selected. The second run has a successful overall result, but its log does not list individual objects. What can we conclude? Only that a run exists and its reported overall status is successful. We still need evidence that this material and relevant scope were included. A missing line in a summary is not proof that the system skipped an object. Inspect the available detail, the actual selection and the outbound reference. Only then describe a specific exclusion.
+    In this case the data engineer finds selection evidence for a plant filter that excluded the required second-plant scope. If the second plant is deliberately outside the replication agreement, the problem is an incorrect expectation. If the business owner confirms the second plant is required and the real selection excluded that material, it is a source-side scope problem. We should correct that narrow rule through the normal change process, not remove filters globally just to make the symptom disappear.
+    There is another useful test. A manually selected replication may work while a scheduled change-based run fails. SAP's documentation distinguishes replication modes, including changes, manual selection and initialisation. The mode and effective criteria matter. A successful manual test only tells us about that test's execution. It does not prove that the scheduled path would select the same data tomorrow. Compare those paths before declaring the issue resolved. Where a supported test-run option is available, it can help inspect scope without an actual delivery. Confirm the behavior for the chosen implementation and version first.
+    Follow the right message, then look at the target
+    Let us change one fact in the case. The plant rules were correct and the actual outbound record proves that the material was selected for the second factory. We are no longer investigating the same boundary. We now check whether the relevant field and organisational scope were included in the message sent for this receiver.
+    The master data may exist centrally while its message is incomplete. A filter may select the object but the outbound representation may omit a segment or field. Custom mapping or a receiver-specific transformation can also change what is delivered. This is why I compare the intended target value with the actual message at the boundary, using the correct business key. A payload sent to the first factory is not evidence about the payload for the second factory.
+    When the field is present, follow the message through the real configured route. An ABAP web-service monitor or an integration platform may have a correlated request and response. The important thing is to match those records to the same object change and receiver. Tools depend on the transport and the landscape. A technical acknowledgement is evidence of the step it acknowledges. It need not establish a successful application update, especially where processing continues asynchronously, after the original request has returned.
+    It is possible to see a warning about confirmation even when the receiving system has already applied the data. SAP's cloud MDG documentation describes such a situation when the receiver is not configured to return the SOAP confirmation. It is equally possible to see an earlier successful result while the latest change is missing. We should not turn either status colour into more evidence than it actually represents.
+    At the receiver, resolve the central identifier to the correct local object and plant, then inspect the actual field and its history. If the mapped object does not exist or the local organisational extension is missing, there may be a receiver-side prerequisite, not a replication-filter defect. If the field was rejected by a validation, the application error belongs to that step. If a record was saved with the correct value and later changed, we have a different investigation: which writer changed it and which system owns the field?
+    The most convincing resolution proves the intended value on the right target, under the expected business interpretation. A later correct read cannot necessarily prove that a particular message caused the update. For that conclusion we need correlated application evidence. This distinction matters if the same field has several writers. We can close a business discrepancy when the expected data is independently verified, but the incident's original cause may still be unknown.
+    From troubleshooting to an architecture decision
+    The design question is how to reduce the cost of the next incident. I do not want an analyst to spend an hour switching between systems just to discover which receiver has the latest change. For a critical field I would keep a small reconciliation record, outside the particular transport implementation if necessary. It should connect a source object and change reference, intended target, relevant scope, expected value or protected digest, evidence about selection and transfer, and a timestamped target observation. A digest is useful only when it is calculated over the same agreed representation on both sides.
+    This is not a proposal for a universal new SAP status table. It is a support and reconciliation pattern. Standard application logs and supported interfaces should be used first. A separate record is justified only when the evidence that crosses systems cannot be joined reliably using the existing tools. It must have clear access restrictions, retention rules and an owner.
+    AI can assist here by reading authorised diagnostic evidence and suggesting the next question. It should not infer a plant-filter error from a successful run with missing detail. Nor should it decide that a manual replication is safe because a user reports that a field is missing. Treat the model as an assistant with read-only access, and require a separate, controlled decision before changing selection rules or sending data again. A deterministic evidence check can make these boundaries much harder to overlook, even without an LLM.
+    To prepare for a solution architecture interview, try explaining our case without naming any SAP transaction. One source approved a change. Two receivers had different outcomes. The first point where documented expectations and observed behavior differ tells us where to investigate next. Then bring the tools back into the explanation. This is the skill I want to keep: distinguish the intended distribution, the particular attempt and the verified target state, instead of treating replication as a single green or red light.
+
+    After listening
+    Explain why the same old value can result from a missing scheduled selection, an incomplete outbound payload, or a later writer. For the two factories, write one expected target record for each and identify which evidence is missing before considering an authorised rerun.
+    The Python exercise models one receiver at a time. True and false are established facts; None means unknown. In this bounded fixture, a correlated target read means the exact mapped target, scope, expected interpretation and observation time have been established, not that a particular application message caused the value. A matching run is relevant to the active change and receiver. The function returns a next investigation question, not a diagnosis, an SAP status mapping, or permission to write. It calls no SAP service.
+    from dataclasses import dataclass, replace
+
+@dataclass(frozen=True)
+class Evidence:
+    expected: bool | None
+    active: bool | None
+    matching_run: bool | None
+    selected: bool | None
+    matching_message: bool | None
+    correct_payload: bool | None
+    target_read_correlated: bool | None
+    target_value_correct: bool | None
+
+def next_question(e):
+    """Teaching fixture, not an SAP status mapper or execution policy."""
+    if any(v is not None and type(v) is not bool for v in vars(e).values()):
+        return "invalid evidence"
+    if e.expected is not True:
+        return "confirm intended distribution"
+    if e.active is not True:
+        return "confirm active source change"
+    # Target correctness and causal attribution are distinct.
+    if e.target_read_correlated is True and e.target_value_correct is True:
+        return "target verified; cause separate"
+    if e.matching_run is not True:
+        return "find matching run"
+    if e.selected is None:
+        return "establish actual selection"
+    if e.selected is False:
+        return "investigate selection"
+    if e.matching_message is not True:
+        return "correlate outbound evidence"
+    if e.correct_payload is not True:
+        return "establish payload content"
+    if e.target_read_correlated is not True:
+        return "resolve and inspect target"
+    if e.target_value_correct is None:
+        return "establish actual target value"
+    return "trace application and later writers"
+
+BASE = Evidence(True, True, True, True, True, True, True, False)
+CASES = [
+    (BASE, "trace application and later writers"),
+    (replace(BASE, expected=False), "confirm intended distribution"),
+    (replace(BASE, expected=None), "confirm intended distribution"),
+    (replace(BASE, active=False), "confirm active source change"),
+    (replace(BASE, active=None), "confirm active source change"),
+    (replace(BASE, matching_run=False), "find matching run"),
+    (replace(BASE, matching_run=None), "find matching run"),
+    (replace(BASE, selected=None), "establish actual selection"),
+    (replace(BASE, selected=False), "investigate selection"),
+    (replace(BASE, matching_message=False), "correlate outbound evidence"),
+    (replace(BASE, matching_message=None), "correlate outbound evidence"),
+    (replace(BASE, correct_payload=False), "establish payload content"),
+    (replace(BASE, correct_payload=None), "establish payload content"),
+    (replace(BASE, target_read_correlated=False), "resolve and inspect target"),
+    (replace(BASE, target_read_correlated=None), "resolve and inspect target"),
+    (replace(BASE, target_value_correct=None), "establish actual target value"),
+    (replace(BASE, target_value_correct=True), "target verified; cause separate"),
+    (replace(BASE, target_value_correct=True, matching_message=None), "target verified; cause separate"),
+    (replace(BASE, target_value_correct=True, target_read_correlated=False), "resolve and inspect target"),
+    (replace(BASE, expected=None, target_value_correct=True), "confirm intended distribution"),
+    (replace(BASE, active=False, target_value_correct=True), "confirm active source change"),
+    (replace(BASE, matching_run=False, selected=True), "find matching run"),
+    (replace(BASE, selected=False, correct_payload=False), "investigate selection"),
+    (replace(BASE, selected=None, correct_payload=True), "establish actual selection"),
+    (replace(BASE, matching_message=False, correct_payload=True), "correlate outbound evidence"),
+    (replace(BASE, active=1), "invalid evidence"),
+    (replace(BASE, target_value_correct="green"), "invalid evidence"),
+]
+if __name__ == "__main__":
+    for evidence, expected in CASES:
+        actual = next_question(evidence)
+        assert actual == expected, (evidence, expected, actual)
+    print(f"{len(CASES)} cases passed; no replication action produced.")
+
+    Run the 27 cases. Notice how an unknown selection result is not an exclusion, an unrelated run cannot prove selection, and a correct observed value does not prove the cause of that state. The fixture intentionally does not calculate replication SLA or decide whether to repeat an SAP run. It is designed to teach evidence boundaries, not to replace the application logs.
+    Primary references: Maintaining Purchasing Data in Material Master Record; Execution of Data Replication - SAP Easy Access; Replicate by Replication Model; Display Replication Status (MDG cloud edition). These document product-specific mechanisms and examples, not a tested customer configuration. The original diagnostic checklist follows.
+
     Which step differs between the two receivers?
     For the same object and change, record the replication model, outbound implementation, target system, run time and selection criteria. Confirm whether the route uses scheduled changes, direct replication or a manual selection. Available filters and log detail depend on the implementation. A successful manual test may have used different criteria from the scheduled run.
 
@@ -10660,6 +10898,9 @@ Home
     Now change one fact. The material also has a valid plant B extension that predates both runs. Inspect the second implementation’s actual selection and outbound content. If the message contains the expected segment, switch to the receiver’s validation and application logs. Expanding the source filter would miss the cause and risk distributing unrelated records.
     Agree on the expected result
     Have the data owner confirm which target should receive which fields. For a Business Partner, separate delivery from local customer or supplier synchronization. Reconcile one approved object, its target key and the exact changed value before considering a wider replication run.
+
+    Update log
+    26 December 2026: added a spoken two-receiver investigation, evidence-boundary exercise, and edition-specific documentation references.
 
     SAP documentation
 

@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="326" viewBox="0 0 480 326" role="img" aria-labelledby="t d">
+<title id="t">Asynchronous inspection receipts stay with the original carton</title>
+<desc id="d">Carton A captures frame A at 10 milliseconds, and carton B captures frame B at 30 milliseconds. B returns at 60 milliseconds, before A at 80 milliseconds. Each receipt is matched by identity, not arrival order.</desc>
+<rect width="480" height="326" rx="16" fill="#f2f5f8"/>
+<g font-family="system-ui,sans-serif" fill="#172b43">
+<text x="20" y="33" font-size="20" font-weight="700">Match by identity, not arrival order</text>
+<text x="20" y="56" font-size="13">Prepared clock observations · not measured latency</text>
+<rect x="16" y="77" width="448" height="73" rx="10" fill="#fff" stroke="#c4d0dc"/>
+<rect x="16" y="159" width="448" height="73" rx="10" fill="#fff" stroke="#c4d0dc"/>
+<g font-size="15" font-weight="700"><text x="28" y="100">Carton A</text><text x="28" y="182">Carton B</text></g>
+<g font-size="13"><text x="28" y="121">Frame A</text><text x="28" y="140">Request A</text><text x="28" y="203">Frame B</text><text x="28" y="222">Request B</text></g>
+<g stroke="#b8c6d4" stroke-width="1" stroke-dasharray="3 4"><path d="M151 77V232M211 77V232M301 77V232M361 77V232"/></g>
+<g stroke-width="4" fill="none" stroke-linecap="round"><path d="M151 116H361" stroke="#245ea8"/><path d="M211 198H301" stroke="#0c766e"/></g>
+<circle cx="151" cy="116" r="5" fill="#245ea8"/><circle cx="361" cy="116" r="6" fill="#245ea8"/>
+<circle cx="211" cy="198" r="5" fill="#0c766e"/><circle cx="301" cy="198" r="6" fill="#0c766e"/>
+<g font-size="12" font-weight="600"><text x="163" y="108" fill="#245ea8">A in flight</text><text x="220" y="190" fill="#0c766e">B in flight</text><text x="372" y="104">A result</text><text x="372" y="123">No referral</text><text x="313" y="190">B result</text><text x="313" y="209">Refer</text></g>
+<g font-size="12" text-anchor="middle"><text x="151" y="249">10 ms</text><text x="211" y="249">30 ms</text><text x="301" y="249">60 ms</text><text x="361" y="249">80 ms</text></g>
+<rect x="16" y="263" width="448" height="48" rx="10" fill="#e1eaf6"/>
+<text x="29" y="284" font-size="15" font-weight="700">Receipt B returns first; it still belongs to B.</text>
+<text x="29" y="301" font-size="12">The review outcome does not authorize a product decision.</text>
+</g>
+</svg>

@@ -7,7 +7,7 @@ study_sections:
 - {id: the-cap-decision, label: When to use CAP}
 - {id: follow-one-task-through-the-boundaries, label: Receipt walkthrough, exercise: true}
 - {id: when-the-reply-is-lost, label: Recovery decisions}
-- {id: build-the-first-vertical-slice, label: Pilot exercise}
+- {id: build-the-first-vertical-slice, label: Pilot design}
 - {id: what-would-change-the-decision, label: Recommendation}
 - {id: study-title, label: Practice questions}
 title: Offline mobile operations around SAP S/4HANA
@@ -20,7 +20,7 @@ status: reviewed
 verified: true
 robots: index,follow
 sitemap: true
-last_modified_at: '2026-12-24'
+last_modified_at: '2026-12-27'
 last_reviewed: '2026-12-16'
 review_method: Agent editorial review of an illustrative architecture and linked public product documentation. No
   customer deployment or target-system test is claimed.
@@ -80,10 +80,10 @@ semantic_links:
 
 {% include labs/solution-byline.html %}
 
-An offline application can record what a person observed, but it cannot promise a change to a shared system that it has not contacted. This is the principle I would use to design a mobile warehouse application. The screen may show a successful save; the inventory may still be unchanged.
+An offline application can promise to remember an observation. It cannot promise that a shared system has accepted a business transaction. A successful save on a warehouse scanner is not yet a goods receipt in SAP. That difference should guide the architecture from the first screen to the recovery procedure.
 {: .journal-lead}
 
-Let us follow a single pallet. The delivery note says forty-eight cartons. The receiving operator counts thirty-six. The wireless connection drops just as she records the count. Five minutes later, Sales asks whether those cartons are available for an urgent order. Before discussing the app, I would ask where the warehouse puts this pallet while the scanner is offline. That answer connects the software to the physical process. If the cartons remain in a marked receiving area, the count can be useful before a goods movement is posted. If they disappear into shared storage immediately, our architecture must deal with an entirely different risk.
+Let us follow a single pallet. The delivery note says forty-eight cartons. The receiving operator counts thirty-six. The wireless connection drops just as she records the count. Five minutes later, Sales asks whether those cartons are available for an urgent order. Before discussing the app, ask where the warehouse puts this pallet while the scanner is offline. That answer connects the software to the physical process. If the cartons remain in a marked receiving area, the count can be useful before a goods movement is posted. If they disappear into shared storage immediately, our architecture must deal with an entirely different risk.
 
 It is tempting to describe this project as an application that synchronises data. I think the more useful description is an application that records observations, requests decisions from an authoritative system and learns their outcomes. Each part takes place at a different time. During an outage, we can continue the first part without pretending that the other two have happened.
 
@@ -92,65 +92,56 @@ It is tempting to describe this project as an application that synchronises data
 
 {% include labs/offline-mobile-flow.html %}
 
-Consider a distributor that wants one app for receiving, picking and exceptions across several warehouses. The first site uses SAP Inventory Management. That is the system recording goods movements in our example. The second runs Extended Warehouse Management (EWM). I would start with a partial receipt against a purchase order at the first site.
+Consider a distributor that wants one app for receiving, picking and exceptions across several warehouses. The first site uses SAP Inventory Management. That is the system recording goods movements in our example. The second runs Extended Warehouse Management (EWM). A partial receipt against a purchase order at the first site is a sensible pilot.
 
-I would use SAP Mobile Development Kit (MDK) for the app. Before the shift, it downloads assigned work into an encrypted local store. [SAP Mobile Services]({{ page.source_links[0].url }}) handles offline OData synchronisation. OData is a standard way for client software to request business records and submit changes over HTTP. Mobile Services adds the machinery for working with a local copy of data and synchronising it. Defining requests specify which data the device downloads. That means we can limit a particular device to the assignments it actually needs rather than copying an entire warehouse.
+SAP Mobile Development Kit, or MDK, is a candidate for the mobile app. Before the shift, it downloads assigned work into an encrypted local store. [SAP Mobile Services]({{ page.source_links[0].url }}) handles offline OData synchronisation. OData is a standard way for client software to request business records and submit changes over HTTP. Mobile Services adds the machinery for working with a local copy of data and synchronising it. Defining requests specify which data the device downloads. That means we can limit a particular device to the assignments it actually needs rather than copying an entire warehouse.
 
 Think about the difference between a downloaded task and an instruction that is still valid. A task on a device is a copy of a server record from the last successful download. We can display it without a network, but a supervisor could have changed its assignment since then. We therefore give the downloaded task a version, store the version with the operator’s observation, and check it again before any consequential action. The version must represent the relevant business changes; a decorative timestamp is of little use.
 
-If the app downloads only open tasks, a completed task can disappear before the operator sees the result. I would give recent submissions their own download query.
+If the app downloads only open tasks, a completed task can disappear before the operator sees the result. Give recent submissions their own download query, with retention and access rules that match the shift handover.
 
 SAP Business Technology Platform (BTP) hosts Mobile Services and, in this proposal, a service built with the SAP Cloud Application Programming Model (CAP). The CAP application exposes a small OData service to the app and keeps a record of each submission for the supervisor. Its [SAP integration]({{ page.source_links[4].url }}) calls the appropriate backend API. S/4HANA decides whether to post the receipt.
 
 ### What we add to the SAP mobile stack
 
-I would draw the first boundary at the word “saved”. The handset can promise to remember a count. Only the inventory system can give me a posted receipt. Between those two events someone has to remember which submission we are looking for.
+The first boundary is the word “saved”. The handset can promise to remember a count. Only the inventory system can give me a posted receipt. Between those two events someone has to remember which submission we are looking for.
 
 {% include labs/solution-architecture.html %}
 
-Imagine three separate records: the downloaded assignment, the saved observation and the actual material document. I would keep the observation immutable after submission. A correction should be distinguishable from a retry, because a retry means delivering the same observation again, while a correction means that a person has changed what they are reporting.
+We need three separate records: the downloaded assignment, the saved observation and the actual material document. Once submitted, the observation stays unchanged. A correction should be distinguishable from a retry, because a retry means delivering the same observation again, while a correction means that a person has changed what they are reporting.
 
 The server-side worker accepts S17 for 36 cartons. SAP posts the movement, then the reply disappears. On restart the same S17 must lead to a document number and year or to an investigation. A unique key in the CAP database alone cannot prove what happened in SAP.
 
 ## What can the warehouse do offline?
 {: #start-with-the-operating-model}
 
-For the pilot, I would agree on one measurable requirement with the site manager. Receiving must be able to unload a truck during a 30-minute outage and account for every pallet when the network returns. The warehouse manager suggests a marked bay where the team can hold goods until SAP confirms the receipt.
+Agree on one measurable requirement with the site manager before starting the pilot. Receiving must be able to unload a truck during a 30-minute outage and account for every pallet when the network returns. The warehouse manager suggests a marked bay where the team can hold goods until SAP confirms the receipt.
 
-<div class="table-scroll study-table study-table--compact" role="region" aria-label="Proposed rules for offline warehouse work" tabindex="0">
-  <table class="study-table__table">
-    <thead><tr><th scope="col">Activity</th><th scope="col">Offline</th><th scope="col">Back online</th></tr></thead>
-    <tbody>
-      <tr><th scope="row">Receiving</th><td>Count and hold</td><td>Check and post receipt</td></tr>
-      <tr><th scope="row">Picking</th><td>Pause shared picks</td><td>Verify assignment</td></tr>
-      <tr><th scope="row">Damage</th><td>Isolate cartons</td><td>Review stock status</td></tr>
-    </tbody>
-  </table>
-</div>
+The receiving team can count the goods and keep them in that bay. When the network returns, it checks the purchase order and posts the receipt. Picking has a different rule: pause shared picks and verify the assignment before continuing. Damaged cartons can be isolated offline, but somebody must review their stock status before releasing them.
 
-Offline capability is therefore not one switch for the whole app. I would give every business action its own offline policy. A count is evidence; a reservation is an allocation of a shared resource. Taking a photo of damage may be possible without the network, while deciding that the damaged carton can return to sellable inventory may require an authoritative check. We should not force these very different acts through the same green confirmation button.
+Offline capability is therefore not one switch for the whole app. Every business action needs its own offline policy. A count is evidence; a reservation is an allocation of a shared resource. Taking a photo of damage may be possible without the network, while deciding that the damaged carton can return to sellable inventory may require an authoritative check. We should not force these very different acts through the same green confirmation button.
 
-Why pause a pick when the same scanner can receive goods? Two operators may have downloaded the same worklist. If one takes the last carton, the other has no way to know. To control the risk of a double pick, I would allow offline picking only where the site can guarantee exclusive access to the stock throughout the outage.
+Why pause a pick when the same scanner can receive goods? Two operators may have downloaded the same worklist. If one takes the last carton, the other has no way to know. To control the risk of a double pick, allow offline picking only where the site can guarantee exclusive access to the stock throughout the outage.
 
-At the EWM site the starting point is the [inbound delivery]({{ page.source_links[8].url }}), the handling unit and the warehouse steps the site actually uses. The mobile screen may look identical. The operation behind **Confirm** can be quite different. I would verify the supported EWM process before reusing any posting logic from the first site.
+At the EWM site the starting point is the [inbound delivery]({{ page.source_links[8].url }}), the handling unit and the warehouse steps the site actually uses. The mobile screen may look identical. The operation behind **Confirm** can be quite different. Reusing the posting logic from the first site requires checking the supported EWM process first.
 
 My answer to Sales is “I can confirm the count.” Even after posting, the cartons may be in quality inspection or committed to another order. The next check is [availability for the requested date](/labs/enterprise-context/atp/).
 
 ## Would I build a CAP service?
 {: #the-cap-decision}
 
-Imagine a scanner breaks at the end of the shift. Can the supervisor find out which receipts SAP accepted, which ones need attention and which ones never left that device?
+A scanner breaks at the end of the shift. Can the supervisor find out which receipts SAP accepted, which ones need attention and which ones never left that device?
 
-A server can list the submissions it received. How could it list the ones it never saw? I would keep a physical handover procedure for unacknowledged pallets. For submissions that did reach the server, I want an answer from any authorised workstation.
+A server can list the submissions it received. How could it list the ones it never saw? The warehouse needs a physical handover procedure for unacknowledged pallets. For submissions that did reach the server, I want an answer from any authorised workstation.
 
 First, try the standard warehouse application with the actual devices and network coverage. If offline capture is essential, test MDK and Mobile Services against a released backend service. Can it restrict work by operator, retain submissions, return a result after the task closes and support a supervisor’s investigation? If it can, I would leave CAP out.
 
-For this distributor I assume two different backends and one supervisor queue across sites. That is where I would pay for a separate service, its database and the team to operate it. I would model two objects.
+For this distributor I assume two different backends and one supervisor queue across sites. That is where a separate service, its database and the team to operate it might justify their cost. Start with two objects.
 
 - **Assigned task.** At the first site this is an application assignment against a purchase order item. At the second it can refer to an EWM task. Refresh the assignment and its version when work changes.
 - **Submission.** A record of what the operator observed. Keep its ID, task version, quantity, unit and capture time. Record the outcome and SAP reference separately.
 
-A developer could use a CAP database for the submissions and a separate service handler to validate them. I would enforce a unique identifier at the database level, compare the submitted payload with what has already been accepted for that identifier, and store the attempt and result as explicit states. If an identical submission arrives twice, the second arrival should refer to the first record. If the same identifier arrives with a different quantity, reject the conflict for investigation instead of changing the original count. A generated identifier makes retries technically recognisable, but it does not tell us whether two humans were looking at the same pallet. For that, the process must have its own stable pallet or task reference.
+A developer could use a CAP database for the submissions and a separate service handler to validate them. Enforce a unique identifier at the database level. Compare the submitted payload with what the service already accepted for that identifier. Store each attempt and its outcome as explicit states. If an identical submission arrives twice, the second arrival should refer to the first record. If the same identifier arrives with a different quantity, reject the conflict for investigation instead of changing the original count. A generated identifier makes retries technically recognisable, but it does not tell us whether two humans were looking at the same pallet. For that, the process must have its own stable pallet or task reference.
 
 In this design, the service restricts reads and writes by operator and warehouse assignment. A filter on the device only affects the download. Check the chosen runtime’s [CAP authorisation rules]({{ page.source_links[2].url }}) and test a request for a different warehouse.
 
@@ -176,7 +167,7 @@ In this design, the service restricts reads and writes by operator and warehouse
 
 {% include labs/solution-choice.html %}
 
-Notice how a receiving operator could complete one part of the job while another part is waiting. On the device, I would show the count and a label such as Saved on device. After the upload is acknowledged, that label changes to Received by service. Only when the system returns evidence of the posting should the app say Posted in SAP. An operator should not need to understand the network protocol to distinguish these states. The labels are part of the control, not decoration.
+Notice how a receiving operator could complete one part of the job while another part is waiting. The device can show the count and a label such as Saved on device. After the service confirms acceptance of that specific submission, the label changes to Received by service. Only when the service publishes the result for that exact submission and the device receives it should the app say Posted in SAP. An operator should not need to understand the network protocol to distinguish these states. The labels are part of the control, not decoration.
 
 For a concrete API example, SAP documents a create operation for a material document in the [Material Document API for S/4HANA Cloud Public Edition]({{ page.source_links[6].url }}). The [document number and year]({{ page.source_links[7].url }}) identify the result. Before using this operation, check the release, permitted movement and reference document at the target site.
 
@@ -189,15 +180,21 @@ Make one change to the example. SAP posts the 36 cartons at 08:25. The connectio
 
 A unique key on S17 stops a second copy of the same submission in CAP. The remote posting has its own transaction. [CAP’s transaction documentation]({{ page.source_links[5].url }}) explains why a local commit cannot guarantee the result of a separate transaction.
 
-My design would record the posting attempt before calling SAP. After a restart, the worker can then distinguish a new submission from one it may already have sent. If the outcome is **uncertain**, block automatic reposting. A **rejected** request needs a reason and a correction. Combining both under “Error” invites someone to press Retry on a receipt that may already exist.
+Record the posting attempt before calling SAP. After a restart, the worker can then distinguish a new submission from one it may already have sent. If the outcome is **uncertain**, block automatic reposting. A **rejected** request needs a reason and a correction. Combining both under “Error” invites someone to press Retry on a receipt that may already exist.
 
-There is a second engineering decision here. What happens if the worker crashes before the request leaves the service? Its record might already indicate that an attempt started. Unless we have proof that no posting call was made, we should treat the attempt as uncertain. This can create some investigations even when no document exists. That is a trade-off I would make for a stock posting where a duplicate could misstate inventory. The alternative is to prove that the backend supports a safe, stable idempotency key or a reliable lookup for the exact operation, and build the recovery around that verified capability. I would not assume that an arbitrary header or text field is unique.
+There is a second engineering decision here. What happens if the worker crashes before the request leaves the service? Its record might already indicate that an attempt started. Unless we have proof that no posting call was made, we should treat the attempt as uncertain. This can create some investigations even when no document exists. That is a trade-off I would make for a stock posting where a duplicate could misstate inventory. The alternative is to prove that the backend supports a safe, stable idempotency key or a reliable lookup for the exact operation, and build the recovery around that verified capability. An arbitrary header or text field is not sufficient evidence of uniqueness.
 
-Imagine the supervisor has reassigned the task while the device was offline. The server must check the current assignment rather than trusting the copy on the device. Now imagine two operators both count thirty-six cartons. The amount is the same, but are these different pallets or two observations of one pallet? A submission identifier cannot answer that. The physical reference and assignment history are needed. Both cases should go to the person who owns the warehouse process if the relevant facts cannot be established.
+Now the supervisor reassigns the task while the device is offline. The server must check the current assignment rather than trusting the copy on the device. In another case, two operators both count thirty-six cartons. The amount is the same, but are these different pallets or two observations of one pallet? A submission identifier cannot answer that. The physical reference and assignment history are needed. Both cases should go to the person who owns the warehouse process if the relevant facts cannot be established.
 
-There is also a difference between an upload error and a posting error. If the offline OData service rejects an uploaded request, the app can expose the failed request through the ErrorArchive mechanism. If our service accepted the submission but the background posting later failed, then the service owns that outcome. An operator needs both types of evidence, but should not have to interpret an integration log. The supervisor queue should guide a decision: correct an invalid request, investigate an uncertain outcome, or release a confirmed receipt.
+There is one trap in the mobile framework that is worth explaining. The SAP MDK [synchronisation documentation]({{ page.source_links[0].url }}) distinguishes upload from download. An upload can finish without a communication error even if individual requests fail at the backend. The device can inspect those errors through ErrorArchive, which is a special collection of failed requests. Completing an upload does not refresh the local entities. A download is a separate operation.
 
-The expandable questions below are useful for comparing those cases.
+Suppose the scanner sends two submissions in one upload. The service accepts S17, but rejects S18 because its assignment is outdated. The upload callback alone cannot tell the operator that both were accepted. The app needs the evidence for each submission. It should show S18 as requiring attention, and S17 as awaiting a result until the service supplies one. If a download fails afterwards, the app cannot infer the result of either receipt from that failure.
+
+The practical distinction is between a problem delivering the observation and a problem posting the business transaction. If the offline OData service rejects a request, the app should surface the relevant ErrorArchive entry. If our service accepted the submission but the background posting failed, the service owns the outcome. The supervisor queue needs both kinds of evidence, with distinct actions. Correct an invalid request, investigate an uncertain outcome, or identify the document that confirms a receipt.
+
+This is also why I would keep the last confirmed result and the freshness of the device display as separate fields. If S17 was confirmed at eight twenty-six and the next download fails, that failure does not undo the historical receipt. It does mean that the phone cannot confirm whether a later change has occurred. Display the known result with its time and mark the refresh as incomplete. A network status icon cannot serve as a business status.
+
+A handover is a useful way to test this distinction. Look separately at the assignment on the device, the observation on the service and the material document in SAP.
 
 <details class="solution-study__detail">
   <summary>The supervisor reassigned R42 while the phone was offline.</summary>
@@ -218,18 +215,18 @@ The expandable questions below are useful for comparing those cases.
 
 Give two operators a scanner each, disconnect one and reassign its task from the supervisor’s workstation. Then run a valid partial receipt and interrupt the reply after posting. Hand the second scanner to the next shift. Ask them to locate the pallet and prove how many cartons SAP received.
 
-For the first implementation, I would use a small test service with a controllable response delay before connecting to a real SAP test system. Simulate success, a business rejection, a lost response, and a worker restart. Assert that the app never reports a posted receipt until it has a record of the authoritative result. Then run the same scenarios against the permitted backend service, including the hardest case where the backend commits but the response is interrupted. A mock helps exercise the state machine; it cannot prove what the remote API actually does.
+For the first implementation, use a small test service with a controllable response delay before connecting to a real SAP test system. Simulate success, a business rejection, a lost response, and a worker restart. Also simulate a successful upload containing a rejected request and a failed download. Assert that the app never reports a posted receipt until it has a record of the authoritative result for the submission. Then run the same scenarios against the permitted backend service, including the hardest case where the backend commits but the response is interrupted. A mock helps exercise the state machine; it cannot prove what the remote API actually does.
 
 The receiving supervisor should be able to show the pallet, the integration team to trace S17 and the inventory team to find exactly one matching document for the valid receipt. Measure the age of unresolved submissions, the time needed to clear them and how long a replacement device takes to download its work. Repeat with a revoked user and check what remains on the device after sign-out.
 
 ## What would change my decision?
 {: #what-would-change-the-decision}
 
-If a shift can continue safely with a marked bay and a later posting, offline capture has a clear purpose. If the next activity needs an immediate stock guarantee, I would price reliable coverage at that point in the warehouse before funding an offline extension.
+If a shift can continue safely with a marked bay and a later posting, offline capture has a clear purpose. If the next activity needs an immediate stock guarantee, price reliable coverage at that point in the warehouse before funding an offline extension.
 
-For the next workshop I would take the [goods receipt design](/labs/solution-architecture-bytes/offline-goods-receipt/) and run the same MDK client against two options, a CAP application and a suitable released ABAP service. I would ask both teams to demonstrate recovery after a lost reply. The [integration operations guide](/labs/enterprise-context/integration-operations/) helps define who investigates the exceptions.
+For the next workshop, take the [goods receipt design](/labs/solution-architecture-bytes/offline-goods-receipt/) and run the same MDK client against two options, a CAP application and a suitable released ABAP service. Ask both teams to demonstrate recovery after a lost reply and a partial upload failure. The [integration operations guide](/labs/enterprise-context/integration-operations/) helps define who investigates the exceptions.
 
-The mental model I would keep is **observe, submit, prove**. Observe the physical event, submit the observation under a stable identity, and prove the outcome from the system that owns it. None of these steps is interchangeable.
+The mental model is **observe, submit, prove**. Observe the physical event, submit the observation under a stable identity, and prove the outcome from the system that owns it. None of these steps is interchangeable.
 
 *The SAP references describe product behaviour. This proposed workflow still needs testing in the target landscape.*
 
@@ -237,6 +234,83 @@ The mental model I would keep is **observe, submit, prove**. Observe the physica
 
 Sketch three records: assignment R42 version 7, submission S17 for 36 cartons, and a material document reference. Try a repeated submission with identical data, a changed quantity under the same ID, an expired assignment, and a lost remote response. In each case explain whether a new posting is permitted and what evidence would release the pallet. Then compare an acknowledged receipt with a confirmed posting. The example state checks are offline reasoning exercises, not proof of a working SAP integration.
 
+### Practice: separate the receipt from its transport
+
+Test a small projection of the device display, using plain Python. The inputs stand for evidence already classified by the adapter for one exact submission. The model does not call MDK, CAP or SAP. A successful upload without per-submission evidence is deliberately treated as unconfirmed. Freshness refers to observing the latest service result; it is not a statement about the current inventory.
+
+~~~python
+from dataclasses import dataclass, replace
+
+@dataclass(frozen=True)
+class Evidence:
+    upload_ok: bool = False
+    rejected_request: bool = False
+    service_received: bool = False
+    outcome: str = ""
+    document: tuple = ()
+    refreshed: bool = False
+
+def display(e):
+    # Per-submission evidence, not just the batch status.
+    if e.rejected_request and (e.service_received or e.outcome or e.document):
+        state = "inconsistent evidence"
+    elif e.rejected_request:
+        state = "request rejected"
+    elif e.outcome == "posted" and e.service_received and len(e.document) == 2 and all(e.document):
+        state = "posted in SAP"
+    elif e.outcome == "unknown" and e.service_received:
+        state = "investigate posting"
+    elif e.outcome == "rejected" and e.service_received:
+        state = "posting rejected"
+    elif e.outcome or e.document:
+        state = "inconsistent evidence"
+    elif e.service_received:
+        state = "received by service"
+    elif e.upload_ok:
+        state = "upload finished; awaiting evidence"
+    else:
+        state = "saved on device"
+    return state, "refreshed" if e.refreshed else "refresh incomplete"
+
+count = 0
+
+def check(e, state, freshness):
+    global count
+    assert display(e) == (state, freshness), (e, display(e))
+    count += 1
+
+local = Evidence()
+uploaded = replace(local, upload_ok=True)
+error = replace(uploaded, rejected_request=True)
+pending = replace(uploaded, service_received=True)
+posted = replace(pending, outcome="posted", document=("5000001234", "2026"))
+uncertain = replace(pending, outcome="unknown")
+rejected = replace(pending, outcome="rejected")
+cases = [
+    (local, "saved on device"),
+    (uploaded, "upload finished; awaiting evidence"),
+    (error, "request rejected"),
+    (pending, "received by service"),
+    (posted, "posted in SAP"),
+    (uncertain, "investigate posting"),
+    (rejected, "posting rejected"),
+    (replace(posted, document=()), "inconsistent evidence"),
+    (replace(posted, document=("5000001234", "")), "inconsistent evidence"),
+    (replace(posted, service_received=False), "inconsistent evidence"),
+    (replace(posted, rejected_request=True), "inconsistent evidence"),
+    (replace(local, document=("5000001234", "2026")), "inconsistent evidence"),
+]
+for evidence, state in cases:
+    check(evidence, state, "refresh incomplete")
+    check(replace(evidence, refreshed=True), state, "refreshed")
+
+print(f"{count} display-evidence checks passed.")
+~~~
+
+Expected: `24 display-evidence checks passed.` Try replacing per-submission evidence with the upload flag, or treating a failed refresh as a new posting failure. The tests should reject both shortcuts. The real adapter must authenticate, correlate and validate the returned result, handle inconsistent evidence and maintain correct per-request ErrorArchive state. This example does not establish device persistence, backend API idempotency, posting, permissions or real network behavior.
+
 ## Update log
+
+- **27 December 2026:** Clarified successful upload versus individual request errors and separate download, strengthened the handover and freshness explanation, and added a local display-evidence exercise. Verified the cited MDK synchronisation and error-handling documentation; no SAP or device test performed.
 
 - **24 December 2026:** Expanded the spoken explanation of offline business policies, work versions, immutable submissions, ambiguous posting outcomes, recovery controls and pilot validation.
