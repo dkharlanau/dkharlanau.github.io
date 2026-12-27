@@ -96,12 +96,30 @@ try {
   assert.equal(await el('#kit input:checked').count(), 0);
   await el('#project-context').selectOption('child');
   assert.match(await el('#review-title').innerText(), /Specialist/);
+  await el('#project-supply').selectOption('mains');
+  assert.match(await el('#review-text').textContent(), /Mains, high energy or exposed wiring/);
+  assert.match(await el('#project-supply-hint').innerText(), /exposed wiring/);
   assert.deepEqual(requests, []);
 
   for (const width of [320, 390, 768, 921, 1280]) {
     await page.setViewportSize({ width, height: 850 });
     await page.evaluate(() => document.querySelectorAll('.prototype-review details').forEach(d => { d.open = true; }));
     assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), 'Overflow at ' + width);
+    // A native select clips its value without overflowing the page.
+    const clipped = await page.evaluate(() => {
+      const pen = document.createElement('canvas').getContext('2d');
+      const items = [];
+      for (const select of document.querySelectorAll('#project-supply, #project-context, #project-load')) {
+        const style = getComputedStyle(select);
+        pen.font = [style.fontWeight, style.fontSize, style.fontFamily].join(' ');
+        const space = select.clientWidth - parseFloat(style.paddingLeft) - parseFloat(style.paddingRight) - 12;
+        for (const option of select.options) {
+          if (pen.measureText(option.label).width > space) items.push(option.label);
+        }
+      }
+      return items;
+    });
+    assert.deepEqual(clipped, [], 'Safety choices clipped at ' + width + ' px · ' + clipped.join(', '));
   }
   await page.setViewportSize({ width: 390, height: 844 });
   await el('#review-jump').click();

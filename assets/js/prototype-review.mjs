@@ -41,6 +41,18 @@ const titles = {
   supply: 'Power source', signal: 'Signal at the board', load: 'Output or load', pinUse: 'Pin role'
 };
 
+// Native select controls clip their selected text instead of wrapping it.
+// Keep short menu labels here. Reports use the complete descriptions in brief.mjs.
+const menuLabels = {
+  goal: { vision: 'Linux camera app', fit: 'Enclosure and access' },
+  context: { bench: 'Supervised bench', product: 'Product or public use',
+    child: 'Child access or small parts', critical: 'Medical, vehicle or safety' },
+  supply: { usb: 'Isolated low voltage', dual: 'USB and a second feed',
+    battery: 'Cells, pack or charging', mains: 'Mains or high energy' },
+  load: { motor: 'Motor or coil with driver', direct: 'Motor or coil on GPIO', heat: 'Heater or high current' },
+  examples: { counter: 'Wi-Fi inspection counter', swap: 'LED swap from R3 to R4', case: 'Plug trapped by case' }
+};
+
 function createFields({ boards }) {
   const options = Object.entries(boards).map(([id, board]) => [id, board.name]);
   const groups = {
@@ -59,7 +71,9 @@ function createFields({ boards }) {
       control.name = key;
       control.id = label.htmlFor = 'project-' + key;
       if (menu[key]) {
-        for (const [value, title] of Object.entries(menu[key])) control.add(new Option(title, value));
+        for (const [value, title] of Object.entries(menu[key])) {
+          control.add(new Option(menuLabels[key]?.[value] || title, value));
+        }
       } else {
         control.type = 'text';
         control.inputMode = ['pin', 'clockPin'].includes(key) ? 'numeric' : 'decimal';
@@ -67,7 +81,13 @@ function createFields({ boards }) {
         control.placeholder = 'Unknown';
       }
       field.append(label, control);
-      if (key === 'board') field.append(node('small'));
+      if (key === 'board' || key === 'supply') {
+        const hint = node('small');
+        hint.id = control.id + '-hint';
+        control.setAttribute('aria-describedby', hint.id);
+        if (key === 'supply') hint.textContent = 'For exposed wiring, choose mains or high energy. Keep clear and seek qualified help.';
+        field.append(hint);
+      }
       byId(group + '-fields').append(field);
     }
   }
@@ -78,7 +98,9 @@ function createFields({ boards }) {
     box.value = id;
     byId('kit').append(node('label', box, name));
   }
-  for (const [id, example] of Object.entries(cases)) byId('review-case').add(new Option(example.name, id));
+  for (const [id, example] of Object.entries(cases)) {
+    byId('review-case').add(new Option(menuLabels.examples[id] || example.name, id));
+  }
   byId('review-case').add(new Option('My own project', 'new'));
 }
 
