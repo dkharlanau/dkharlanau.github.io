@@ -47,10 +47,14 @@ function compareInputs(a, b) {
     const x = a.steps[i], y = b.steps[i];
     if (x.ms !== y.ms) return { runs: [a.name, b.name], times: [x.ms, y.ms] };
     if (x.sensor !== y.sensor || x.sensor === 'unreported' ||
-        x.down === null || x.down !== y.down || !!x.reset !== !!y.reset) break;
+        x.down === null || x.down !== y.down || !!x.reset !== !!y.reset) return;
     if (x.expect !== null && y.expect !== null && x.expect !== y.expect) {
       return { runs: [a.name, b.name], ms: x.ms, expected: [x.expect, y.expect] };
     }
+  }
+  if (a.steps.length !== b.steps.length) {
+    const end = Math.min(a.steps.length, b.steps.length);
+    return { runs: [a.name, b.name], times: [a.steps[end]?.ms ?? null, b.steps[end]?.ms ?? null] };
   }
 }
 
@@ -134,7 +138,8 @@ export function traceText(report) {
   const lines = [report.decision, 'Source · ' + report.source + '   Target · ' + report.target +
     '   Tested · ' + (report.tested ?? 'unknown'), ...report.limits];
   for (const pair of report.unaligned) {
-    lines.push(pair.runs.join(' / ') + ' · Steps no longer align at ' + pair.times.join(' and ') + ' ms.');
+    const mismatch = pair.times.map(t => t === null ? 'end of record' : t + ' ms');
+    lines.push(pair.runs.join(' / ') + ' · Steps no longer align (' + mismatch.join(' / ') + ').');
   }
   for (const pair of report.ambiguous) {
     lines.push(pair.runs.join(' / ') + ' · Same logged inputs through ' + pair.ms + ' ms require different decisions. Check for missing inputs or revise the claim.');

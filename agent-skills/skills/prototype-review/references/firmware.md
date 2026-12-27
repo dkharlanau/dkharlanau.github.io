@@ -8,6 +8,10 @@ Trace each disputed resource from reset through boot, global construction, setup
 
 For example, in [Arduino LiquidCrystal 1.0.7](https://github.com/arduino-libraries/LiquidCrystal/blob/1.0.7/src/LiquidCrystal.cpp), follow a constructor into `init` and `begin`. The library configures outputs even if the explicit call in `setup` is conditional. Verify the installed source and selected pins. A host stub can record calls, but it cannot establish the voltages or the timing on a particular board.
 
+## Cross-check the sensing geometry
+
+When a drawing is available, reconstruct the expected reading from the physical target as well as from the signal conversion. Use a common datum, include the active surface and thickness, and check the nearest edge of the usable target. Compare against the decision band and name the missing tolerance, alignment or interference measurement. A matching nominal distance can still miss a narrow face. Keep this short calculation in the answer alongside the replay.
+
 ## Find a counterexample
 
 1. Name the unit that must be counted. A valid sample, a latched detection, a press, an acknowledgement and a physical arrival can all have different totals. Write the criterion first. Label arrivals independently of the device, using a scripted history or paper tokens.

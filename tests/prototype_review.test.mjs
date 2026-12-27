@@ -206,6 +206,11 @@ test('the first differing decision uses only its prefix and rejects unaligned co
   assert.equal(misaligned.ambiguous.length, 0);
   assert.deepEqual(misaligned.unaligned[0].times, [500, 510]);
   last.ms = 500;
+  const partial = structuredClone(data);
+  partial.runs[1].steps.length = 5;
+  const incomplete = checkTrace(partial);
+  assert.deepEqual(incomplete.unaligned[0].times, [500, null]);
+  assert.ok(incomplete.limits.length);
   for (const change of [{ down: true }, { sensor: 'clear' }, { reset: true }, { sensor: 'unreported' }]) {
     const copy = structuredClone(data);
     Object.assign(copy.runs[1].steps[3], change);
