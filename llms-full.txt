@@ -417,7 +417,7 @@ Preserve the requester context
 
 Do not authorize a response only because the integration can reach the data. Carry a verified requester or workload identity through the retrieval and tool boundary. Map it to the business scope required for the use case, such as system, client, company code, sales organization, purchasing organization, plant, data domain, or support assignment.
 
-Use separate technical credentials where the platform requires them, but apply policy using the requester, resource, action, and context. Re-evaluate authorization for each sensitive retrieval or action instead of treating the first chat login as permanent permission.
+Use separate technical credentials where the platform requires them, but apply policy using the requester, resource, action, and context. Re-evaluate authorization for each sensitive retrieval or action instead of treating the first chat login as permanent permission. The retail Joule study considers access boundaries across SAP and a store portal.
 
 Filter before generation
 
@@ -2046,7 +2046,7 @@ Does the KEDB describe symptoms, evidence, cause, fix, owner, and prevention?
 
 Can a new support person safely follow the runbook without hidden context?
 
-Operational memory decays quickly when tickets are closed without a decision log. The most valuable entries are the ones that explain why a fix was chosen, not just what was changed.
+Operational memory decays quickly when tickets are closed without a decision log. The most valuable entries are the ones that explain why a fix was chosen, not just what was changed. The IT change review study examines what happens when a draft relies on stale operational evidence.
 
 What a usable entry contains
 
@@ -3067,7 +3067,7 @@ Home
 
     1. Define the business outcome before the AI use case
     Start with an operational measure that already matters: mean time to diagnose, ticket rework, backlog age, manual evidence-collection time, first-contact resolution, exception leakage, or avoidable escalation. Record the present baseline, measurement window, process owner, and known seasonal effects. “Faster answers” is not a business outcome unless it improves a downstream service or cost measure.
-    In a study of 5,172 customer-support agents at one firm, access to AI assistance increased the number of issues resolved per hour by 15% on average, with larger gains among less-experienced workers. This result concerns one tool and workflow. Teams need a local baseline and comparison design for an SAP pilot.
+    In a study of 5,172 customer-support agents at one firm, access to AI assistance increased the number of issues resolved per hour by 15% on average, with larger gains among less-experienced workers. This result concerns one tool and workflow. Teams need a local baseline and comparison design for an SAP pilot. Explore open research on AI in ERP for more evidence and evaluation questions.
 
     2. Decompose the workflow into tasks
     Do not assess “support” or “order management” as one use case. Separate retrieval, classification, recommendation, approval, execution, verification, and exception handling. Then choose a control task by task.
@@ -3102,7 +3102,7 @@ Home
       Correct: benefit exists but retrieval quality, user adoption, latency, or review effort prevents dependable use.
       Stop: the team cannot reproduce outputs, material errors escape review, access boundaries fail, or the pilot shifts cost without improving the target outcome.
 
-    The companion scenario, Why AI pilots in SAP support fail before they create value, converts these gates into a readiness review.
+    The pilot stop-rule exercise applies these gates to a concrete decision. The companion scenario, Why AI pilots in SAP support fail before they create value, converts these gates into a readiness review.
 
     Which outage should stop the pilot?
     Take a migration assistant that compares two authorized records and writes a support note. Turn off the model after the comparison. I still want the discrepancy in the worklist, with the two values and their timestamps. The explanation can wait.
@@ -4507,7 +4507,7 @@ Home
     Real cost reduction usually comes from fewer moving parts, cleaner boundaries, and stronger run-state knowledge. That means AMS cost cannot be reviewed separately from extension strategy, integration architecture, master data governance, and release design. When those areas stay weak, AMS becomes the place where the bill arrives.
 
     Where AI may create value, and where it usually does not
-    AI helps when the main cost is retrieval, triage preparation, runbook search, or pattern comparison across repeated incidents. Deterministic automation is usually better when the action is repetitive, rules are explicit, and the result must be predictable: reprocessing rules, control checks, reconciliation steps, and release validation. If the support model has no usable knowledge layer, AI will mostly expose that weakness faster.
+    AI helps when the main cost is retrieval, triage preparation, runbook search, or pattern comparison across repeated incidents. Deterministic automation is usually better when the action is repetitive, rules are explicit, and the result must be predictable: reprocessing rules, control checks, reconciliation steps, and release validation. If the support model has no usable knowledge layer, AI will mostly expose that weakness faster. Compare enterprise AI pilot options and their controls before selecting a use case.
 
     Expected decision outputs
 
@@ -5059,7 +5059,7 @@ Home
 
     Before removing the current logic, I would plan the change like a small business migration. First collect examples of accepted and rejected orders and identify which applications rely on the result. Next test the target behaviour in a suitable environment. Separate any shadow comparison, where a proposed calculation is evaluated without deciding the actual order, from the authoritative check. A comparison must not accidentally send messages or post a second order.
 
-    At cutover, agree who owns the active decision and how we will know if something has gone wrong. Do not leave two controls that apply competing interpretations of the same business restriction. Keep a documented recovery route and a time-bounded way to restore the previous behaviour where feasible. Data changes may make a simple software rollback impossible, so design and test the recovery path rather than trusting a switch.
+    At cutover, agree who owns the active decision and how we will know if something has gone wrong. Do not leave two controls that apply competing interpretations of the same business restriction. Keep a documented recovery route and a time-bounded way to restore the previous behaviour where feasible. Data changes may make a simple software rollback impossible, so design and test the recovery path rather than trusting a switch. The order integration cutover study explores active ownership and recovery in a migration.
 
     When the old component is no longer needed, reconcile outstanding cases and check consumers that still depend on the old output. A support team may need historical decisions after the new implementation is active. Preserve this ability for the applicable retention period. Only then remove unnecessary dependencies, schedules, permissions and code through the normal change process. We cannot count the expected savings until the operational burden has actually been removed.
 

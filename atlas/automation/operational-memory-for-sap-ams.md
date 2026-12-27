@@ -88,7 +88,7 @@ source_links:
 
 </ul>
 
-<p>Operational memory decays quickly when tickets are closed without a decision log. The most valuable entries are the ones that explain why a fix was chosen, not just what was changed.</p>
+<p>Operational memory decays quickly when tickets are closed without a decision log. The most valuable entries are the ones that explain why a fix was chosen, not just what was changed. The <a href="/labs/solution-architecture-bytes/it-change-review/">IT change review study</a> examines what happens when a draft relies on stale operational evidence.</p>
 
 <h2>What a usable entry contains</h2>
 

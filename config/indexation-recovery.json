@@ -38,6 +38,8 @@
     {"prefix": "/notes/", "score": 40}
   ],
   "priority_routes": [
+    {"path": "/skill-hub/", "tier": "P0", "focus": "learning", "reason": "Indexed entry point linking AI development lessons."},
+    {"path": "/labs/ai-ready/video-lessons/", "tier": "P0", "focus": "learning", "reason": "Entry point for AI engineering lessons and related exercises."},
     {"path": "/about/", "tier": "P0", "focus": "profile", "reason": "Primary professional entity and trust page."},
     {"path": "/", "tier": "P0", "focus": "profile", "reason": "Canonical Personal SAP & AI Lab homepage."},
     {"path": "/lab/", "tier": "P0", "focus": "engineering", "reason": "Reviewed Enterprise Engineering Toolkit and practical experiments."},
