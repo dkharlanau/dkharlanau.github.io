@@ -4,6 +4,8 @@
 
 Start at the connector. Read the board revision, module suffix, carrier markings and regulator or translator part number. Match the schematic to the populated parts. Retrieve the linked sources in [boards.json](boards.json) and locate the matching row or table before giving pin-specific advice. Treat the board snapshot as a starting point. Check for errata, add-on boards and clone differences.
 
+Include [startup and library effects](firmware.md) in the pin list. Label both the device and the numbering system. A breadboard coordinate, connector contact and controller pin can share a printed name. A mode switch may change the harness, while a linked driver can still touch an output on boot. Check the active build before declaring a conflict or a spare pin.
+
 Separate the USB input, regulator output, logic supply, ADC reference and allowable input range. They answer different questions. A 5 V connector can supply a board whose inputs operate at 3.3 V. Never treat a damage limit as an operating target. Keep polarity, common reference or isolation boundary and connector orientation explicit.
 
 ## Trace power in both directions

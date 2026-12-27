@@ -6,6 +6,8 @@ Write one sentence a person can act on. “Inspect this box once” requires a w
 
 Scope the active build. Match variant, quantity, revision, photographs, schematics and firmware target before combining sources. For a kit, separate parts in hand from missing parts, tools and consumables. Reuse the smallest adequate part when possible. Keep cost, lead time, service access and library support explicit. A catalogue entry does not establish ownership.
 
+For staged builds, reconcile the selected stage and every cumulative requirement against the harness, firmware flags and actual inventory. Separate later options and mutually exclusive lessons. Count repeated links and long runs by endpoint, length and connector type. A bundle quantity is provisional until its contents and available stock are confirmed. Distinguish an uncovered requirement from a confirmed shortage.
+
 ## Choose the next branch
 
 | Decision | Start with | Try to falsify it |

@@ -5,6 +5,7 @@ import { readFileSync, existsSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { tmpdir } from 'node:os';
 import { cases, choices } from '../agent-skills/skills/prototype-review/scripts/brief.mjs';
+import { checkTrace, traceText } from '../agent-skills/skills/prototype-review/scripts/trace.mjs';
 import { review, markdown } from '../agent-skills/skills/prototype-review/scripts/review.mjs';
 
 const root = new URL('../agent-skills/skills/prototype-review/', import.meta.url);
@@ -172,5 +173,130 @@ test('invalid command input yields no design report', () => {
     assert.equal(cli.status, 2);
     assert.equal(cli.stdout, '');
     assert.ok(cli.stderr);
+  }
+});
+
+const trace = () => JSON.parse(readFileSync(new URL('references/trace.json', root)));
+const issues = run => run.issues.map(f => f.id);
+const single = () => {
+  const data = trace();
+  data.runs = data.runs.slice(1);
+  data.reportMs = data.sampleMs;
+  data.runs[0].steps = data.runs[0].steps.slice(0, 3);
+  return data;
+};
+
+test('identical input histories can force a duplicate or a missed arrival', () => {
+  for (const choice of [0, 1]) {
+    const data = trace();
+    for (const run of data.runs) run.steps.at(-1).actual = choice;
+    const { runs, ambiguous } = checkTrace(data);
+    assert.deepEqual(issues(runs[0]), choice ? ['extra', 'duplicate'] : []);
+    assert.deepEqual(issues(runs[1]), choice ? [] : ['missed']);
+    assert.deepEqual(ambiguous, [{ ms: 500, runs: data.runs.map(r => r.name), expected: [0, 1] }]);
+  }
+});
+
+test('the first differing decision uses only its prefix and rejects unaligned comparisons', () => {
+  const data = trace(), last = data.runs[1].steps.at(-1);
+  data.runs[1].steps.push({ ...last, ms: 600, actual: 0, expect: 0, down: false });
+  assert.equal(checkTrace(data).ambiguous.length, 1);
+  last.ms = 510;
+  const misaligned = checkTrace(data);
+  assert.equal(misaligned.ambiguous.length, 0);
+  assert.deepEqual(misaligned.unaligned[0].times, [500, 510]);
+  last.ms = 500;
+  for (const change of [{ down: true }, { sensor: 'clear' }, { reset: true }, { sensor: 'unreported' }]) {
+    const copy = structuredClone(data);
+    Object.assign(copy.runs[1].steps[3], change);
+    assert.equal(checkTrace(copy).ambiguous.length, 0);
+  }
+});
+
+test('a fresh press needs a current arrival from initial edge through acceptance', () => {
+  const data = single(), steps = data.runs[0].steps;
+  const held = steps.at(-1);
+  assert.deepEqual(issues(checkTrace(data).runs[0]), []);
+  steps.splice(2, 0, { ...held, ms: 195, expect: 0, actual: 0, ready: false });
+  assert.deepEqual(issues(checkTrace(data).runs[0]), ['early-press']);
+  steps[2].ready = true;
+  steps.splice(3, 0, { ...steps[2], ms: 198, sensor: 'invalid' });
+  assert.deepEqual(issues(checkTrace(data).runs[0]), ['interrupted-press']);
+  held.ref = 'B';
+  assert.ok(issues(checkTrace(data).runs[0]).includes('changed-arrival'));
+  held.ref = '-';
+  held.sensor = 'invalid';
+  held.ready = false;
+  held.expect = 0;
+  const flags = issues(checkTrace(data).runs[0]);
+  for (const id of ['empty', 'no-presence', 'no-offer', 'extra']) assert.ok(flags.includes(id));
+});
+
+test('a reset cannot erase independent identities or turn a held button into a new press', () => {
+  const data = single(), steps = data.runs[0].steps;
+  const last = steps.at(-1);
+  steps.push({ ...last, ms: 250, reset: true, expect: 0, actual: 0 },
+    { ...last, ms: 300, expect: 0 });
+  assert.deepEqual(issues(checkTrace(data).runs[0]), ['extra', 'duplicate', 'no-fresh-press']);
+  steps.at(-1).expect = 1;
+  assert.ok(issues(checkTrace(data).runs[0]).includes('check-expectation'));
+});
+
+test('the same final total can hide a duplicate and a missed acknowledgement', () => {
+  const data = trace();
+  data.runs = data.runs.slice(1);
+  const run = data.runs[0];
+  run.steps[2].actual = 2;
+  run.steps.at(-1).actual = 0;
+  const [r] = checkTrace(data).runs;
+  assert.equal(r.knownExpected, r.knownActual);
+  assert.deepEqual(issues(r), ['extra', 'duplicate', 'missed']);
+});
+
+test('plans, missing evidence, sparse latest-value reports and other builds stay open', () => {
+  const data = single();
+  assert.equal(checkTrace(data).limits.length, 0);
+  data.tested = 'Other target';
+  data.reportMs *= 3;
+  assert.equal(checkTrace(data).limits.length, 2);
+  data.source = 'plan';
+  assert.throws(() => checkTrace(data));
+  for (const s of data.runs[0].steps) s.actual = null;
+  const result = checkTrace(data);
+  assert.equal(result.runs[0].knownActual, null);
+  assert.equal(result.runs[0].unknown, 3);
+  assert.equal(result.limits.length, 4);
+  assert.match(traceText(result), /acknowledged unknown/);
+  const incomplete = single();
+  incomplete.runs[0].steps[1].ref = null;
+  assert.equal(checkTrace(incomplete).runs[0].unknown, 1);
+});
+
+test('trace rows reject malformed flags, repeated time, unsafe labels and outsize inputs', () => {
+  for (const patch of [{ ms: -1 }, { ms: 0 }, { actual: -1 }, { expect: true }, { down: 1 },
+    { ready: 'false' }, { ref: '<b>' }, { sensor: 'probably' }, { reset: 0 }, { payload: 42 }]) {
+    const data = single();
+    Object.assign(data.runs[0].steps[1], patch);
+    assert.throws(() => checkTrace(data));
+  }
+  const data = single();
+  for (const patch of [{ runs: [] }, { runs: Array(17).fill(data.runs[0]) }, { reportMs: 0 },
+    { target: '\n' }, { runs: [...data.runs, ...data.runs] }, { source: 'verified' }]) {
+    assert.throws(() => checkTrace({ ...data, ...patch }));
+  }
+  data.runs[0].steps = Array(16385).fill(data.runs[0].steps[0]);
+  assert.throws(() => checkTrace(data), /16384/);
+});
+
+test('offline trace CLI accepts stdin, agrees with the shared engine and fails closed', () => {
+  const cli = input => spawnSync(process.execPath,
+    [fileURLToPath(new URL('scripts/run.mjs', root)), '--trace', '-', '--json'],
+    { cwd: tmpdir(), encoding: 'utf8', input });
+  const data = trace();
+  const result = cli(JSON.stringify(data));
+  assert.equal(result.status, 0, result.stderr);
+  assert.deepEqual(JSON.parse(result.stdout), checkTrace(data));
+  for (const bad of ['{', '{}', 'null', JSON.stringify(cases.counter.brief)]) {
+    assert.equal(cli(bad).status, 2);
   }
 });

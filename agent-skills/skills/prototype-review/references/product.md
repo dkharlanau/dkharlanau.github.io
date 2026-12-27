@@ -12,6 +12,8 @@ For motion concepts, draw the load path. Static moment is perpendicular force ti
 
 ## Make behaviour testable without hardware
 
+For embedded controls, check [startup, timing and trace evidence](firmware.md) against the exact build. Compare what a person can see with what the controller recorded.
+
 Separate sensing, validation, state transition, output and acknowledgement. Give every sample a time and validity. Use an explicit unknown state for missing, impossible or stale observations. Check both sides of each threshold and the exact boundary. Debounce prevents repeated transitions. Hysteresis separates entry and exit thresholds. Neither can restore missing data. Use a monotonic time base, test rollover, and keep long tasks out of the capture path.
 
 For the [course station](https://dkharlanau.github.io/labs/from-electronics-to-product/#capstone), start unarmed. A fresh clear arms the next offer. A held box keeps that identity. Loss of evidence or a restart invalidates the offer. Require a new clear before a new arrival. Count only a deliberate confirmation against the active ID. Reject late confirmations. Keep a repeated delivery idempotent and conflicting payloads visible.

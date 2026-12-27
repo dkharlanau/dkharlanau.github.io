@@ -9,7 +9,8 @@ FILES = (
     "SKILL.md", "agents/openai.yaml",
     "references/boards.json", "references/method.md", "references/electronics.md",
     "references/product.md", "references/safety.md", "references/templates.md",
-    "references/examples.md", "scripts/brief.mjs", "scripts/pins.mjs",
+    "references/examples.md", "references/firmware.md", "references/trace.json",
+    "scripts/brief.mjs", "scripts/pins.mjs", "scripts/trace.mjs",
     "scripts/review.mjs", "scripts/run.mjs",
 )
 
