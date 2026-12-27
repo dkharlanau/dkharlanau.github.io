@@ -112,10 +112,8 @@ When I review a migration plan, I keep four words in mind: population, meaning, 
 
 [Would you accept four open orders on each side?](/decisions/#migration) Take the case one step further. An approved conversion table maps C to E and D to F. A and B match. All four keys now have an explanation, and the total open quantity agrees. Here is what the order owner sees for the same product and unit.
 
-| Source order | Expected target | Open units expected | Open units found | Difference |
-|---|---|---:|---:|---:|
-| C | E | 6 | 4 | −2 |
-| D | F | 4 | 6 | +2 |
+- **Order C becomes E.** Six units were open at the source. The target shows four. Two are missing.
+- **Order D becomes F.** Four units were open at the source. The target shows six. Two are unexpected.
 
 The two units missing from E have a counterpart on F. A total of ten hides both exceptions. Keep them separate. Ask the owner to check each original order at the agreed cutoff and rerun the comparison after correction. If the owner authorises a redistribution, retain that decision and rebuild the expectation independently of the load.
 

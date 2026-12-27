@@ -61,7 +61,9 @@ The sequence I'd remember is **watch, compare, stop**. Watch the new behaviour w
 
 ## After listening: rehearse a stop
 
-**Would you switch from three correct answers to four?** In the five-case replay below, the current model blocks two routine orders unnecessarily. The candidate gets all four routine cases right. Its only error is to clear an order whose reservation has gone stale.
+**The problem with four correct answers out of five**
+
+In the replay below, the current model gets three cases right. It holds two routine orders unnecessarily. The candidate gets all four routine cases right. Its only error is to clear an order whose reservation has gone stale. Would you switch?
 
 I would hold the switch. I can send a delayed order to a reviewer. I cannot rely on a reviewer to catch every instruction that wrongly clears a pick. Keep the existing check in control and send the failed case through the fallback. Before another trial, verify that a fresh request reaches the restored version and still blocks the stale reservation.
 

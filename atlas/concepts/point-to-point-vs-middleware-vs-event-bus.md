@@ -76,10 +76,8 @@ Suppose a fictional organisation needs three consuming applications to receive u
 
 **When does the choice change?** Direct delivery costs €45,000 up front and €35,000 per year. Over three years that leaves a €28,000 advantage over mediation. Spread across three years, about €9,333 of additional direct coordination work per year would erase it. Keep the other estimates fixed and try two cases.
 
-| Extra cost each year for direct delivery | Three years of direct delivery | Lowest three-year cost |
-|---|---:|---|
-| €8,000 | €174,000 | Direct by €4,000 |
-| €20,000 | €210,000 | Mediation at €178,000 |
+- **An extra €8,000 a year** brings direct delivery to €174,000. It still beats mediation by €4,000.
+- **An extra €20,000 a year** brings direct delivery to €210,000. Mediation now costs the least at €178,000.
 
 In the second case the broker beats direct delivery by €1,000. Choosing it on that comparison alone would overlook a €31,000 saving from mediation. If a fourth consumer joins, estimate the extra work for **all three** options again.
 

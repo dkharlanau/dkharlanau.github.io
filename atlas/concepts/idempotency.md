@@ -56,12 +56,11 @@ Before retrying an actual incident, search the receiver by a supported business 
 
 Assume the receiver protects each key for 24 hours from the first submission and its search screen can lag behind the write. The clock and lookup behaviour are fictional. These are the questions I would take to the receiver team.
 
-| Evidence after the timeout | Operator action |
-|---|---|
-| The search screen is empty after 30 seconds. | Keep the request open. Check the authoritative status or escalate to the receiver. The first write may still commit. |
-| The receiver confirms an order number for this request. | Attach the number to the original request and stop sending. |
-| At hour two the result is still unknown. The receiver guarantees protection for concurrent and completed requests, and its recovery procedure permits replay. | Replay the identical request with `req-042` under that procedure. Record a new attempt against the same operation. |
-| At hour 25 the result is still unknown. | Hold the request for reconciliation. Reusing the expired key or issuing a new one could create a second order. |
+- **After 30 seconds the search screen is empty.** Keep the request open. Check the authoritative status or escalate to the receiver. The first write may still commit.
+- **At hour two the result is still unknown.** If the receiver guarantees protection for concurrent and completed requests and permits replay, resend the identical request with `req-042`. Record a new attempt against the same operation.
+- **At hour 25 the result is still unknown.** Hold the request for reconciliation. Reusing the expired key or issuing a new one could create a second order.
+
+If the receiver confirms an order number at any point, attach it to the original request and stop sending.
 
 [Make the call after a 30-second timeout](/decisions/#timeout). Then [switch the route during a retry](/labs/solution-architecture-bytes/integration-cutover/) and check whether the new sender can still identify the original operation.
 

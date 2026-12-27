@@ -162,11 +162,9 @@ For a migration like this, keep three words in mind: identity, authority, outcom
 
 **My check on the drawing**
 
-| Attempt | Operation on order revision 3 | What the operator must establish |
-|---|---|---|
-| 1 on the old route | Shipment A | The request left. Its outcome is unknown. Keep the operation open. |
-| 2 after the switch | Shipment A | Keep the original operation key and payload. Allow the new writer to retry only after retiring the old writer and confirming that the receiver can safely recognise the repeat. |
-| 3 on the new route | Shipment B | Assign a different operation key. Reusing A’s key could suppress a genuine second shipment. |
+1. **Shipment A, old route.** The request left and the outcome is unknown. Keep the operation open.
+2. **Shipment A, new route.** Keep the original operation key and payload. Allow the new writer to retry only after retiring the old writer and confirming that the receiver can safely recognise the repeat.
+3. **Shipment B, new route.** Assign a different operation key. Reusing A’s key could suppress a genuine second shipment.
 
 The attempt IDs change each time. Record the routing revision used for each claim separately from the accepted order revision. A routing switch cannot recall a request already in flight. If the new route uses a different caller identity, [check the scope of the receiver’s key](/atlas/concepts/idempotency/) before attempt two. In the [timeout exercise](/decisions/#timeout), try explaining what evidence would let you release that hold.
 

@@ -83,3 +83,20 @@ test('rendered collection supplies the automation rule and all reviewed case lin
   assert.ok(candidates.sources.some(s => s.url.endsWith('#the-basic-rule') && s.excerpt.includes('rules are stable')));
   for (const row of corpus.decisions) assert.equal(desk(row.question).sources[0].url, row.url);
 });
+
+test('each published exercise and its source section link back to one another', {
+  skip: !existsSync(new URL('../_site/decisions/index.html', import.meta.url))
+}, () => {
+  const published = path => readFileSync(new URL('../_site' + path + 'index.html', import.meta.url), 'utf8');
+  const library = published('/decisions/');
+  for (const { url, exercise } of decisions) {
+    const { pathname, hash } = new URL(url);
+    const article = published(pathname);
+    assert.ok(article.includes(`id="${hash.slice(1)}"`), url);
+    assert.ok(article.includes(`href="/decisions/#${exercise.id}"`), pathname);
+    const start = library.indexOf(`<article id="${exercise.id}"`);
+    assert.ok(start >= 0, exercise.id);
+    const section = library.slice(start, library.indexOf('</article>', start));
+    assert.ok(section.includes(`href="${url}"`), exercise.id);
+  }
+});

@@ -62,7 +62,7 @@ The course is for architects, consultants, analysts and developers who want to t
 
 The warehouse assistant says “Ready to pack.” Before you change the model, find the last piece of evidence you trust.
 
-- **The reservation never reached the assistant.** [Trace the retrieval step](/labs/ai-ready/video-lessons/retrieval-before-model-upgrade/) and [inspect a real search over synthetic records](/lab/documentation-contracts/). Find the missing passage.
+- **The reservation never reached the assistant.** [Trace the retrieval step](/labs/ai-ready/video-lessons/retrieval-before-model-upgrade/) and [see why a rule ranked fourth](/lab/documentation-contracts/). Find the missing passage.
 - **The answer cites the right document.** [Check what the passage actually supports](/labs/ai-ready/engineering/a-citation-is-not-the-whole-answer/). Rewrite the advice so the operator knows what still needs checking.
 - **The tests passed, but a rule changed.** [Review the exact commit](/labs/ai-ready/video-lessons/evidence-backed-ai-prs/) and [try an order at the approval threshold](/lab/documentation-workbench/). Choose a test that would fail on the wrong version.
 - **The faulty version is already running.** [Rehearse the stop](/labs/ai-ready/engineering/give-the-pilot-a-stop-rule/) and [account for work still in the queue](/labs/ai-ready/engineering/a-rollback-does-not-empty-the-queue/). Decide what can resume.

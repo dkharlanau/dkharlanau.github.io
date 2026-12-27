@@ -124,11 +124,9 @@ The mental picture I use is two doors. Routing controls the entrance, where new 
 
 [Can you rerun a batch of fifteen replies?](/decisions/#rollback) Twelve still appear in the queue and three have reached customers. Pause the sender before counting. Suppose the delivery log shows that a worker also claimed one of those twelve and lost the response. The queue still lists it. How many drafts can you safely regenerate?
 
-| Distinct replies | What the evidence shows | Next action |
-|---|---|---|
-| 11 | No send attempt, original inputs available | Quarantine the old drafts. Recheck the inputs and regenerate only through the approved workflow. |
-| 1 | A send attempt with an unknown outcome | Hold this reply and reconcile the delivery ID with the provider. |
-| 3 | Delivery confirmed | Review the customer impact and decide whether a correction is due. |
+1. **Eleven drafts never left.** Quarantine the old drafts. Recheck the inputs and regenerate only through the approved workflow.
+2. **One attempt has an unknown outcome.** Hold this reply and reconcile the delivery ID with the provider.
+3. **Three deliveries are confirmed.** Review the customer impact and decide whether a correction is due.
 
 **Check the count.** Eleven plus one plus three accounts for all fifteen replies. If the provider confirms delivery of the disputed reply, move it to the delivered group. You now have four customer outcomes to review and still only eleven candidates for regeneration. The [timeout example](/atlas/concepts/idempotency/) explains why a missing acknowledgement makes replay risky.
 
