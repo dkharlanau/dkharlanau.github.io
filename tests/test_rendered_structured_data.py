@@ -577,10 +577,12 @@ def test_reviewed_scenario_emits_techarticle_and_product_breadcrumb():
     assert len(articles) == 1
     assert articles[0]["articleSection"] == "Scenarios"
     assert len(breadcrumbs) == 1
-    assert [item["name"] for item in breadcrumbs[0]["itemListElement"][:3]] == [
-        "Home",
-        "Knowledge",
-        "Scenarios",
+    items = breadcrumbs[0]["itemListElement"]
+    assert [item["name"] for item in items[:2]] == ["Home", "Scenarios"]
+    assert [item["item"] for item in items] == [
+        "https://dkharlanau.github.io/",
+        "https://dkharlanau.github.io/scenarios/",
+        articles[0]["url"],
     ]
 
 

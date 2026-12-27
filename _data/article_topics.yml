@@ -1,0 +1,125 @@
+# Curated fallbacks for existing articles. Keys resolve in knowledge_entities.yml.
+# Explicit primary_topic, primary_entity and entity_mentions take precedence.
+/atlas/ai-operations/ai-ml-sidecars-for-sap/: {primary: sap-business-ai}
+/atlas/ai-operations/ai-ready-process-documentation/: {mentions: [ai-architecture], primary: documentation-engineering}
+/atlas/ai-operations/authorization-aware-ai-for-sap/: {mentions: [ai-architecture], primary: sap-business-ai}
+/atlas/ai-operations/practical-ai-ml-for-sap-support/: {primary: sap-business-ai}
+/atlas/ai-operations/prompts-agents-graphs/architecture-selection-guide/: {primary: solution-architecture}
+/atlas/ai-operations/prompts-agents-graphs/sap-business-partner-change-case/: {primary: sap-business-partner-cvi}
+/atlas/ai-tools/ai-assisted-testing-and-quality/: {primary: sap-testing}
+/atlas/ai-tools/ai-code-review-agents/: {primary: ai-architecture}
+/atlas/ai-tools/ai-coding-agents-landscape/: {primary: ai-architecture}
+/atlas/ai-tools/mcp-for-development-workflows/: {primary: ai-architecture}
+/atlas/ai-tools/repomix-for-ai-codebase-analysis/: {primary: ai-architecture}
+/atlas/ai-tools/repository-context-packaging/: {primary: ai-architecture}
+/atlas/automation/agent-assisted-development-workflows/: {primary: ai-architecture}
+/atlas/automation/operational-memory-for-sap-ams/: {primary: documentation-engineering}
+/atlas/automation/rule-based-automation-vs-ai/: {primary: business-ai}
+/atlas/automation/sap-ams-operating-model/: {primary: sap-architecture-decisions}
+/atlas/concepts/cdc-change-data-capture/: {primary: sap-integration}
+/atlas/concepts/data-quality-controls/: {primary: sap-mdg}
+/atlas/concepts/dead-letter-queue/: {primary: sap-integration}
+/atlas/concepts/enterprise-ai-around-sap-decision-framework/: {mentions: [ai-architecture], primary: business-ai}
+/atlas/concepts/event-catalog/: {primary: sap-integration}
+/atlas/concepts/event-contracts/: {primary: sap-integration}
+/atlas/concepts/event-driven-architecture/: {primary: sap-integration}
+/atlas/concepts/idempotency/: {primary: sap-integration}
+/atlas/concepts/integration-pattern-decision-matrix/: {primary: sap-integration}
+/atlas/concepts/point-to-point-vs-middleware-vs-event-bus/: {mentions: [solution-architecture], primary: sap-integration}
+/atlas/concepts/rest-vs-odata-vs-soap-vs-idoc-vs-events/: {primary: sap-integration}
+/atlas/concepts/retry-and-error-handling/: {primary: sap-integration}
+/atlas/concepts/sap-ams-cost-reduction-framework/: {primary: sap-architecture-decisions}
+/atlas/concepts/sap-atp-is-not-inventory/: {primary: advanced-atp}
+/atlas/concepts/sap-event-driven-architecture/: {primary: sap-integration}
+/atlas/concepts/sap-extension-retain-rebuild-retire-framework/: {mentions: [sap-integration], primary: sap-architecture-decisions}
+/atlas/concepts/sap-integration-architecture/: {primary: sap-integration}
+/atlas/concepts/sap-stock-exists-not-promisable/: {primary: advanced-atp}
+/atlas/concepts/synchronous-vs-asynchronous-integration/: {primary: sap-integration}
+/atlas/data-quality/master-data-governance-failure-modes/: {primary: sap-mdg}
+/atlas/data-quality/sap-master-data-quality/: {primary: sap-mdg}
+/atlas/data-quality/sap-master-data-replication-patterns/: {primary: sap-mdg}
+/atlas/diagnostics/idoc-aif-integration-diagnostics/: {mentions: [sap-aif], primary: sap-idoc}
+/atlas/diagnostics/sap-ale-distribution-model-diagnostics/: {primary: sap-integration}
+/atlas/diagnostics/sap-application-log-diagnostics/: {primary: sap-performance-operations}
+/atlas/diagnostics/sap-authorization-diagnostics/: {primary: sap-performance-operations}
+/atlas/diagnostics/sap-background-job-diagnostics/: {primary: sap-performance-operations}
+/atlas/diagnostics/sap-billing-block-analysis/: {primary: sap-billing}
+/atlas/diagnostics/sap-bp-relationship-diagnostics/: {primary: sap-business-partner-cvi}
+/atlas/diagnostics/sap-btp-cloud-integration-diagnostics/: {primary: sap-integration}
+/atlas/diagnostics/sap-business-partner-replication-diagnostics/: {mentions: [sap-integration], primary: sap-business-partner-cvi}
+/atlas/diagnostics/sap-consignment-procurement-diagnostics/: {primary: sap-procurement}
+/atlas/diagnostics/sap-credit-management-diagnostics/: {primary: sap-credit-management}
+/atlas/diagnostics/sap-customer-master-replication-diagnostics/: {primary: sap-business-partner-cvi}
+/atlas/diagnostics/sap-customer-vendor-master-diagnostics/: {primary: sap-business-partner-cvi}
+/atlas/diagnostics/sap-cvi-synchronization-diagnostics/: {mentions: [sap-mdg-business-partner], primary: sap-business-partner-cvi}
+/atlas/diagnostics/sap-delivery-block-analysis/: {primary: sap-shipping}
+/atlas/diagnostics/sap-delivery-processing-diagnostics/: {primary: sap-shipping}
+/atlas/diagnostics/sap-goods-receipt-diagnostics/: {primary: sap-inventory-management}
+/atlas/diagnostics/sap-incompletion-procedure-diagnostics/: {primary: sales-diagnostics}
+/atlas/diagnostics/sap-integration-diagnostics-hub/: {primary: sap-integration}
+/atlas/diagnostics/sap-integration-error-handling-diagnostics/: {primary: sap-integration}
+/atlas/diagnostics/sap-interface-monitoring-diagnostics/: {primary: sap-integration}
+/atlas/diagnostics/sap-inventory-posting-diagnostics/: {primary: sap-inventory-management}
+/atlas/diagnostics/sap-invoice-verification-diagnostics/: {primary: sap-procurement}
+/atlas/diagnostics/sap-lock-enqueue-diagnostics/: {primary: sap-performance-operations}
+/atlas/diagnostics/sap-master-data-governance-workflow-diagnostics/: {primary: sap-mdg}
+/atlas/diagnostics/sap-material-document-diagnostics/: {primary: sap-inventory-management}
+/atlas/diagnostics/sap-mdg-to-s4-replication-diagnostics/: {primary: sap-mdg}
+/atlas/diagnostics/sap-middleware-ownership-diagnostics/: {primary: sap-integration}
+/atlas/diagnostics/sap-movement-types-diagnostics/: {primary: sap-inventory-management}
+/atlas/diagnostics/sap-odata-service-diagnostics/: {primary: sap-integration}
+/atlas/diagnostics/sap-physical-inventory-diagnostics/: {primary: sap-inventory-management}
+/atlas/diagnostics/sap-purchase-order-creation-diagnostics/: {primary: sap-procurement}
+/atlas/diagnostics/sap-purchase-requisition-diagnostics/: {primary: sap-procurement}
+/atlas/diagnostics/sap-purchasing-info-record-diagnostics/: {primary: sap-procurement}
+/atlas/diagnostics/sap-purchasing-organization-data-diagnostics/: {primary: sap-procurement}
+/atlas/diagnostics/sap-reservation-diagnostics/: {primary: sap-inventory-management}
+/atlas/diagnostics/sap-rfc-destination-diagnostics/: {primary: sap-rfc-monitoring}
+/atlas/diagnostics/sap-rfq-quota-arrangement-diagnostics/: {primary: sap-procurement}
+/atlas/diagnostics/sap-sales-order-block-diagnosis/: {primary: sales-diagnostics}
+/atlas/diagnostics/sap-short-dump-diagnostics/: {primary: sap-performance-operations}
+/atlas/diagnostics/sap-soap-diagnostics/: {primary: sap-integration}
+/atlas/diagnostics/sap-stock-transfer-diagnostics/: {primary: sap-inventory-management}
+/atlas/diagnostics/sap-subcontracting-procurement-diagnostics/: {primary: sap-procurement}
+/atlas/diagnostics/sap-three-way-match-diagnostics/: {primary: sap-procurement}
+/atlas/diagnostics/sap-update-termination-diagnostics/: {primary: sap-performance-operations}
+/atlas/diagnostics/sap-vendor-confirmation-diagnostics/: {primary: sap-procurement}
+/atlas/glossary/business-partner/: {primary: sap-business-partner-cvi}
+/atlas/maps/event-driven-architecture-map/: {primary: sap-integration}
+/atlas/maps/integration-architecture-map/: {primary: sap-integration}
+/atlas/maps/integration-monitoring-reliability-map/: {primary: sap-integration}
+/atlas/maps/procure-to-pay-map/: {primary: sap-procurement}
+/atlas/sap/business-events/: {primary: sap-integration}
+/atlas/sap/cloud-connector/: {primary: sap-integration}
+/atlas/sap/development-patterns/adapter/: {primary: solution-architecture}
+/atlas/sap/development-patterns/anti-corruption-layer/: {primary: solution-architecture}
+/atlas/sap/development-patterns/cap-event-handler/: {primary: sap-integration}
+/atlas/sap/development-patterns/cap-service-facade/: {primary: sap-integration}
+/atlas/sap/development-patterns/decision-table/: {primary: solution-architecture}
+/atlas/sap/development-patterns/decorator/: {primary: solution-architecture}
+/atlas/sap/development-patterns/design-review/: {primary: solution-architecture}
+/atlas/sap/development-patterns/factory-method/: {primary: solution-architecture}
+/atlas/sap/development-patterns/idempotent-consumer/: {primary: sap-integration}
+/atlas/sap/development-patterns/released-api-boundary/: {primary: sap-integration}
+/atlas/sap/development-patterns/repository-and-dependency-injection/: {primary: solution-architecture}
+/atlas/sap/development-patterns/retry-and-dead-letter/: {primary: sap-integration}
+/atlas/sap/development-patterns/strategy-policy/: {primary: solution-architecture}
+/atlas/sap/development-patterns/test-data-builder/: {primary: sap-testing}
+/atlas/sap/development-patterns/transactional-outbox/: {primary: sap-integration}
+/atlas/sap/development-patterns/unit-of-work/: {primary: solution-architecture}
+/atlas/sap/idoc/: {primary: sap-idoc}
+/atlas/sap/integration-monitoring/: {primary: sap-integration}
+/atlas/sap/sap-ariba-integration-context/: {primary: sap-integration}
+/atlas/sap/sap-ewm-integration-overview/: {primary: sap-ewm}
+/atlas/sap/sap-ibp-integration-overview/: {primary: sap-integration}
+/atlas/sap/sap-integration-suite/: {primary: sap-integration}
+/atlas/sap/sap-partner-determination-failures/: {primary: sales-diagnostics}
+/atlas/sap/sap-tm/: {primary: sap-tm}
+/notes/system-architecture/: {primary: solution-architecture}
+/scenarios/ai-pilots-for-sap-support-fail-before-value/: {primary: business-ai}
+/scenarios/custom-extensions-driving-sap-change-cost/: {primary: sap-architecture-decisions}
+/scenarios/idoc-api-integration-failures-ownership/: {mentions: [sap-idoc], primary: sap-integration}
+/scenarios/invoice-verification-three-way-match-delays/: {primary: sap-procurement}
+/scenarios/master-data-issues-blocking-sales-orders/: {primary: sales-diagnostics}
+/scenarios/pricing-account-determination-billing-failures/: {mentions: [sap-billing], primary: sap-pricing}
+/scenarios/vendor-supplier-master-data-procurement-issues/: {primary: sap-mdg}

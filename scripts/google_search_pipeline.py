@@ -258,6 +258,37 @@ def submit_sitemap(session, site_url: str, sitemap_url: str) -> dict[str, Any]:
     return {"status": "submitted", "http_status": response.status_code}
 
 
+def sitemap_processing(session, site_url: str, sources: list[str]) -> dict[str, Any]:
+    """Keep public sitemap discovery, submission and Google's processing state separate."""
+    endpoint = f"{SITEMAP_API_ROOT}/sites/{quote(site_url, safe='')}/sitemaps"
+    response = session.get(endpoint, timeout=30)
+    if response.status_code != 200:
+        return {"status": "unavailable", "http_status": response.status_code}
+    listings = {item["path"]: item for item in response.json().get("sitemap", []) if item.get("path")}
+    rows = []
+    for url in sources:
+        record = listings.get(url, {})
+        errors = int(record.get("errors", 0))
+        warnings = int(record.get("warnings", 0))
+        if not record:
+            state = "not listed separately"
+        elif errors:
+            state = "errors"
+        elif record.get("isPending"):
+            state = "pending"
+        elif record.get("lastDownloaded"):
+            state = "downloaded"
+        else:
+            state = "no download recorded"
+        rows.append({
+            "url": url, "state": state, "pending": record.get("isPending"),
+            "last_downloaded": record.get("lastDownloaded"),
+            "last_submitted": record.get("lastSubmitted"),
+            "errors": errors if record else None, "warnings": warnings if record else None,
+        })
+    return {"status": "ok", "sources": rows}
+
+
 def inspect_url(session, site_url: str, page_url: str) -> dict[str, Any]:
     response = session.post(
         INSPECTION_ENDPOINT,
@@ -612,6 +643,24 @@ def build_markdown(report: dict[str, Any]) -> str:
     if summary.get("inspection_skipped_reason"):
         lines.append(f"- Inspection note: {summary['inspection_skipped_reason']}")
 
+    processing = report.get("sitemap_processing", {})
+    if processing:
+        lines.extend(["", "## Sitemap processing", ""])
+        if processing.get("status") == "ok":
+            lines.extend([
+                "A download confirms a sitemap fetch only. Child maps can be discovered through the index.",
+                "",
+                "| Sitemap | State | Last submission | Last download | Errors | Warnings |",
+                "| --- | --- | --- | --- | ---: | ---: |",
+            ])
+            for row in processing["sources"]:
+                errors = row["errors"] if row["errors"] is not None else "—"
+                warnings = row["warnings"] if row["warnings"] is not None else "—"
+                lines.append(f"| {row['url']} | {row['state']} | {row['last_submitted'] or '—'} | "
+                             f"{row['last_downloaded'] or '—'} | {errors} | {warnings} |")
+        else:
+            lines.append("Search Console sitemap status was unavailable for this run.")
+
     monitor_urls = report.get("monitor_urls", [])
     if monitor_urls:
         by_url = {item["url"]: item for item in report["urls"]}
@@ -851,6 +900,12 @@ def run(args: argparse.Namespace) -> tuple[dict[str, Any], int]:
         report["sitemap_submission"] = submit_sitemap(session, args.site_url, args.sitemap_url)
     else:
         report["sitemap_submission"] = {"status": "not_requested"}
+
+    try:
+        report["sitemap_processing"] = sitemap_processing(session, args.site_url, sitemap_sources)
+    except Exception as exc:
+        # A missing API permission must not discard inspection results or expose request details.
+        report["sitemap_processing"] = {"status": "unavailable", "error_type": type(exc).__name__}
 
     try:
         report["search_analytics"] = collect_search_analytics(session, args.site_url)

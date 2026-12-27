@@ -1,0 +1,30 @@
+# First public version of the current route. Dates are UTC days of successful
+# github-pages deployments of the commit adding the reviewed page.
+# Evidence: https://api.github.com/repos/dkharlanau/dkharlanau.github.io/deployments/{deployment}/statuses
+/labs/ai-ready/engineering/field-guide/:
+  deployment: 8657617397
+  published: '2026-12-18'
+/labs/ai-ready/engineering/give-the-pilot-a-stop-rule/:
+  deployment: 8636282496
+  published: '2026-12-17'
+/labs/from-electronics-to-product/:
+  deployment: 8592525168
+  published: '2026-12-16'
+/labs/solution-architecture-bytes/:
+  deployment: 8483536657
+  published: '2026-12-11'
+/labs/solution-architecture-bytes/business-requests/:
+  deployment: 8483536657
+  published: '2026-12-11'
+/labs/solution-architecture-bytes/market-demand/:
+  deployment: 8483536657
+  published: '2026-12-11'
+/labs/solution-architecture-bytes/patterns/:
+  deployment: 8483536657
+  published: '2026-12-11'
+/labs/solution-architecture-bytes/solution-navigator/:
+  deployment: 8483536657
+  published: '2026-12-11'
+/labs/solution-architecture-bytes/tasks/:
+  deployment: 8483536657
+  published: '2026-12-11'

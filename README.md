@@ -178,9 +178,16 @@ Use the Ruby version in [`.ruby-version`](.ruby-version) and Bundler. From the r
 ```sh
 bundle install
 JEKYLL_ENV=production bundle exec jekyll build --trace
+python3 scripts/build_search_metadata.py _site
 python3 scripts/build_decision_evidence.py _site
 python3 -m http.server 4000 --bind 127.0.0.1 --directory _site
 ```
+
+The search step requires Python 3.12 and PyYAML. It checks the rendered HTML
+sitemaps, completes JSON-LD from visible navigation, illustrations and source links,
+and leaves the homepage unchanged. Run `python3 scripts/check_structured_data.py _site`
+to validate the result. The existing Google Search report tracks sitemap processing
+and live links between monitored pages separately from URL inspection results.
 
 Open `/search/` on the local server. Try a question, follow its citation and
 compare the exact words with the source. Try a single keyword to check the
