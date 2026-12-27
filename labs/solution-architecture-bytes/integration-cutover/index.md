@@ -23,7 +23,7 @@ status: reviewed
 verified: true
 robots: index,follow
 sitemap: true
-last_modified_at: '2026-12-24'
+last_modified_at: 2026-12-27
 last_reviewed: '2026-12-16'
 review_method: Agent review of public sources and the proposed design. The scenario and pilot size are illustrative.
   The failure examples and acceptance criteria are proposed for a future pilot.
@@ -160,8 +160,19 @@ For a migration like this, keep three words in mind: identity, authority, outcom
 
 **After listening: design the operation record.** Try the same accepted order with two shipment operations, revision three, and three delivery attempts. The first attempt times out, the second repeats the first operation, and the third requests the second shipment. Draw the four records you would retain: accepted revision, outbound operation identity, claim with routing revision, and target outcome. Which fields remain stable across the retry? Which must change?
 
+**My check on the drawing**
+
+| Attempt | Operation on order revision 3 | What the operator must establish |
+|---|---|---|
+| 1 on the old route | Shipment A | The request left. Its outcome is unknown. Keep the operation open. |
+| 2 after the switch | Shipment A | Keep the original operation key and payload. Allow the new writer to retry only after retiring the old writer and confirming that the receiver can safely recognise the repeat. |
+| 3 on the new route | Shipment B | Assign a different operation key. Reusing A’s key could suppress a genuine second shipment. |
+
+The attempt IDs change each time. Record the routing revision used for each claim separately from the accepted order revision. A routing switch cannot recall a request already in flight. If the new route uses a different caller identity, [check the scope of the receiver’s key](/atlas/concepts/idempotency/) before attempt two. In the [timeout exercise](/decisions/#timeout), try explaining what evidence would let you release that hold.
+
 A local SQLite outbox demonstration saved the order and event together, deliberately rolled back a partial write, and replayed two distinct operation identities. Eight checks passed. The replay target was a prepared idempotent set, not a warehouse. The remaining integration test is to establish how the actual fulfilment system recognises duplicate operations and whether its lookup is authoritative after an uncertain request.
 
 ## Update log
 
+- 2026-12-27 · Worked through two shipment identities across three attempts and a change of writer.
 - **24 December 2026:** Expanded the spoken case study with operation identity, single-writer authority, transactional outbox, cutover recovery and an additional local practice.

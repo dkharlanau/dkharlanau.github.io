@@ -23,7 +23,7 @@ status: reviewed
 verified: true
 robots: index,follow
 sitemap: true
-last_modified_at: '2026-12-25'
+last_modified_at: 2026-12-27
 last_reviewed: '2026-12-16'
 review_method: Agent editorial review of linked product scope and illustrative decisions. No customer deployment,
   delivery metrics or tenant tests are claimed.
@@ -150,6 +150,12 @@ The principle is useful beyond pump repairs. It applies equally to returns of le
 
 ## After listening: test the custody and decision boundary
 
+[Who can release the €400 credit for P21?](/decisions/#refund) Decide before looking at the code. Keep the pump, the amount and the inspection result fixed. Change only the time of release.
+
+Suppose the inspector has written authority for this return type up to and including €400, valid until noon. All other release conditions are met. At 11:58 the inspector records the inspection. At 12:03 the credit is still waiting. If policy requires authority at release, route it to the refund clerk. The earlier inspection remains usable.
+
+For a control, try release at 11:59. The delegation now covers the inspector. In both runs, ask for the decision time, the policy version and the identity of the person releasing the credit. The model below takes those decisions as inputs. It cannot establish whether a delegation was valid.
+
 This small Python model uses prepared values and explicit inspection, quote and release references. The refund amount and approval policy are illustrative. It distinguishes receipt and identity from a scoped financial or repair proposal; the decisions and instructions are trusted inputs in the example. A real implementation obtains them from authenticated business authorities and supported document flows. The in-memory ledger does not implement durable transactions, real inventory movement, credit posting, concurrency or remote replay.
 
 ```python
@@ -253,4 +259,5 @@ All 24 illustrative checks should pass. A legitimate later arrival of the same s
 
 ## Update log
 
+- 2026-12-27 · Added a timed delegation exercise for the inspector and the refund clerk.
 - 25 December 2026: Expanded the spoken study on individual custody, identity, stock and financial decisions, quotation revision and recovery; added 24 local evidence checks.

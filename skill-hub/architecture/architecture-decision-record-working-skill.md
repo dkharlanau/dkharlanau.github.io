@@ -1,9 +1,9 @@
 ---
 layout: default
 title: "Architecture Decision Record"
-description: "Record why a significant architectural choice was made, what options were rejected, and what consequences follow."
+description: "Write an architecture decision record with alternatives, evidence and a review trigger. Test a 30-second promise from commit to visibility."
 permalink: /skill-hub/architecture/architecture-decision-record-working-skill/
-last_modified_at: 2026-12-25
+last_modified_at: 2026-12-27
 status: reviewed
 verified: true
 ---
@@ -57,6 +57,10 @@ verified: true
   <section>
     <h2 id="after-listening-decision-evidence">After listening: connect the record to evidence</h2>
     <p>Create a proposed ADR for customer distribution. Keep the decision question neutral. Record direct calls, durable asynchronous delivery and relevant scheduled extraction as separate options. Identify mandatory constraints before weighting preferences. Write down the scope of the thirty-second target, the observation point, owner and review triggers. Mark every unperformed test as pending.</p>
+    <p><strong>Write the review trigger so a colleague can test it.</strong> Suppose an approved change commits at 09:00:00. The broker receives it at 09:00:02 and the order screen first shows it at 09:00:47. Which timestamp would you put in the decision record?</p>
+    <p>My proposed entry would read, “Measure from commit to visibility on the order screen under the agreed workload. The order team investigates any observation over 30 seconds. Check delivery, application and cache timestamps before changing the transport.” In this fictional trace the team owes an investigation. The broker receipt alone would hide a 17-second miss.</p>
+    <p><a href="/decisions/#revisit">Revisit an overnight feed when the promise changes</a>. If the clerk needs a confirmed outcome before proceeding, use the <a href="/atlas/concepts/integration-pattern-decision-matrix/">integration matrix</a> to separate that decision from the reporting feed.</p>
+
     <p>Copy this standalone Python 3 example into <code>check_adr.py</code> and run <code>python3 check_adr.py</code>. It models decision eligibility and evidence status separately, tests stale or missing consumer confirmations and follows a replacement record without looping. It does not automate architectural approval. The acceptance evidence in the second example is a declared test fixture, not real integration evidence.</p>
     <pre><code class="language-python">from copy import deepcopy
 

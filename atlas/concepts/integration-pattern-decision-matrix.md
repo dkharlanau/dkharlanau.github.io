@@ -1,7 +1,7 @@
 ---
 layout: default
 title: "SAP Integration Pattern Decision Matrix"
-description: "Compare request-response, document exchange, events, files and replication by business need, evidence and recovery responsibilities."
+description: "Choose between an API call, an event and a scheduled transfer in SAP. Test the choice against the promise an order clerk can make to a customer."
 tags: [concept, sap-integration, architecture, reliability, data-architecture]
 permalink: /atlas/concepts/integration-pattern-decision-matrix/
 parent: Concepts
@@ -13,8 +13,8 @@ status: reviewed
 verified: true
 review_method: agent_source_review
 last_reviewed: 2026-12-13
-last_modified_at: 2026-12-13
-content_updated_at: 2026-12-13
+last_modified_at: 2026-12-27
+content_updated_at: 2026-12-27
 search_intent: "How do I choose an SAP integration pattern for a business requirement?"
 related:
   - /atlas/concepts/point-to-point-vs-middleware-vs-event-bus/
@@ -45,6 +45,10 @@ No row implies a universal latency, availability or delivery guarantee. Compare 
 ## Apply the matrix to one decision
 
 In this hypothetical case, an order-entry application needs to know whether an order can be accepted before the user continues. A supported request-response operation is a candidate; test its authorization, response time, error semantics and uncertain-write recovery. A later order-changed event can inform fulfillment or analytics, but it does not by itself answer the earlier blocking question.
+
+**Change the promise at the counter.** Suppose the customer will accept a receipt that says “Request 417 received. We will confirm by 16:00.” The clerk can now finish once the request is durably recorded and traceable. The order team must still publish or expose the final decision, find requests pending at 16:00 and contact the customer. A receipt marked “Order accepted” would require different evidence.
+
+[Choose the response the clerk can give](/decisions/#api-or-event). Test it by withholding the order system’s reply. If the clerk can only start again, the design still needs a [way to resolve an uncertain write](/atlas/concepts/idempotency/).
 
 A reporting team may also need order history in a data platform. A supported replication path or federated query may fit depending on freshness, source load, historical requirements and availability. The [data federation guide](/atlas/concepts/data-federation/) and [change-data-capture guide](/atlas/concepts/cdc-change-data-capture/) explain those separate decisions. The team should verify the source and target capabilities rather than assume that every connector propagates every change or deletion.
 

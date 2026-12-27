@@ -1,7 +1,7 @@
 ---
 layout: default
 title: "Point-to-Point, Middleware and Event Bus: SAP Integration Choices"
-description: "Compare direct connections, mediation and event brokers by timing, transformation, ownership and recovery in SAP integration designs."
+description: "Compare three SAP integration designs for a missed price update. Work out when the cost of coordinating direct interfaces tips the decision toward mediation."
 tags: [concept, sap-integration, architecture, reliability, event-driven]
 permalink: /atlas/concepts/point-to-point-vs-middleware-vs-event-bus/
 parent: Concepts
@@ -13,8 +13,8 @@ status: reviewed
 verified: true
 review_method: agent_source_review
 last_reviewed: 2026-12-13
-last_modified_at: 2026-12-21
-content_updated_at: 2026-12-21
+last_modified_at: 2026-12-27
+content_updated_at: 2026-12-27
 search_intent: "When should an SAP integration use a direct connection, middleware or an event broker?"
 related:
   - /atlas/concepts/synchronous-vs-asynchronous-integration/
@@ -30,7 +30,9 @@ related:
   <div class="atlas-pill-row">{% include atlas/status-badge.html %}</div>
 </header>
 
-A direct connection, an integration flow and an event broker solve different parts of an integration problem. They are not mutually exclusive: a consumer can receive an event from a broker, pass it through middleware for mapping, and call a target API. Decide first what the business process needs, then choose which components have a useful job.
+In the example below, three applications need the same price update by morning. Direct interfaces cost the least to build. I would ask the team to price one bad morning before choosing them. Two consumers applied the update, the third missed it, and the shop opens in an hour. Who finds the gap, repairs it and proves the prices agree?
+
+The answer can involve more than one component. A consumer can receive an event from a broker, use middleware to map it and call a target API. Compare complete routes to a verified price in each application.
 
 ## Compare the responsibilities
 
@@ -72,9 +74,18 @@ Suppose a fictional organisation needs three consuming applications to receive u
 | Annual contract changes and consumer coordination | 12 | 8 | 5 |
 | **Three-year total** | **150** | **178** | **209** |
 
-The calculation is initial cost plus three years of the annual rows. Under these assumptions, the direct approach is cheapest, even though its annual support and coordination work is higher. If direct-interface coordination costs rise by an additional €20,000 each year, its three-year total becomes €210,000; the broker illustration remains €209,000 only if its costs and the requirement remain unchanged. A new consumer may change both designs, so this sensitivity is a question to test, not a forecast.
+**When does the choice change?** Direct delivery costs €45,000 up front and €35,000 per year. Over three years that leaves a €28,000 advantage over mediation. Spread across three years, about €9,333 of additional direct coordination work per year would erase it. Keep the other estimates fixed and try two cases.
 
-Before funding a choice:
+| Extra cost each year for direct delivery | Three years of direct delivery | Lowest three-year cost |
+|---|---:|---|
+| €8,000 | €174,000 | Direct by €4,000 |
+| €20,000 | €210,000 | Mediation at €178,000 |
+
+In the second case the broker beats direct delivery by €1,000. Choosing it on that comparison alone would overlook a €31,000 saving from mediation. If a fourth consumer joins, estimate the extra work for **all three** options again.
+
+[Try the missed price update](/decisions/#integration-cost). Ask each team to show how it would identify the missing consumer and replay only what is needed. Use those steps to check the support estimate.
+
+## What to verify with each team
 
 - **Check the shared costs.** Distinguish incremental platform charges from allocated costs that the organisation will pay anyway. Include integration development, consumer changes, observability, support and recovery on comparable terms.
 - **Price the scenario.** Estimate volumes, peak demand, retention, data transfer and the number and timing of consumer changes. Use actual contracts and service limits; the figures above are not vendor quotes.
