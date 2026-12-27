@@ -156,3 +156,27 @@ def test_recovery_preserves_actual_inspection_times_in_json_and_markdown():
     assert markdown.count("2026-11-15T09:00:00Z") == 2
     assert markdown.count("| unknown | unknown |") == 2
     assert "source report date is not the inspection date" in markdown
+
+
+def test_live_priority_links_preserve_crawl_and_inspection_uncertainty():
+    from dataclasses import replace
+    from scripts.indexation_recovery_queue import _PageParser, crawl_timing
+
+    parser = _PageParser()
+    parser.feed('<a href="/menu/">Menu</a><main><a href="/atlas/problem/">Read</a>'
+                '<a rel="nofollow" href="/other/">Other</a></main><a href="/footer/">Footer</a>')
+    assert parser.links == {"/atlas/problem/"}
+    source = "https://example.com/service/"
+    target = "https://example.com/atlas/problem/"
+    report = {"urls": [
+        {"url": source, "kind": "page", "status": "indexed", "stale": True,
+         "last_crawl_time": "2026-11-16T00:00:00Z", "lastmod": "2026-12-21T00:00:00+00:00"},
+        {"url": target, "kind": "page", "status": "unknown"},
+    ]}
+    recovery = build_recovery(report, config(), live_checker=lambda url: replace(good(url), links=(target,)))
+    links = recovery["recovery_candidates"][0]["indexed_inbound"]
+    assert len(links) == 1 and links[0]["source"] == source
+    assert links[0]["timing"] == "before update" and links[0]["stale"]
+    assert "Discovery from indexed priority pages" in build_markdown(recovery)
+    assert crawl_timing("invalid", "") == "unknown"
+    assert crawl_timing("2026-11-20T12:00:00Z", "2026-11-01T12:00:00Z") == "on or after update"

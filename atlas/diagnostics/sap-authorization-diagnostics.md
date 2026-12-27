@@ -13,6 +13,9 @@ status: reviewed
 verified: true
 level: 2
 last_reviewed: '2026-09-23'
+# Substantive revision e769d1ef. Preserve the original byline for this historical backfill.
+significant_lastmod: '2026-09-25'
+show_update_date: false
 author: Dzmitryi Kharlanau
 tags:
 - sap-ams

@@ -38,7 +38,7 @@ Rules:
   {% endif %}
 {% endif %}
 {% assign article_image = '' %}
-{% if explicit_article_image %}{% assign article_image = explicit_article_image | absolute_url %}{% endif %}
+{% if explicit_article_image and explicit_article_image != '/assets/og/diagnostic-signal-default.jpg' %}{% assign article_image = explicit_article_image | absolute_url %}{% endif %}
 {% assign default_description = 'Lead SAP Consultant for AMS improvement, SAP transformation planning, SD/MM and logistics processes, master data, integrations, AI readiness, and practical automation.' %}
 {% if page.home_locale %}
 {% assign default_description = localized_home.meta.description | default: default_description %}
@@ -62,7 +62,7 @@ Rules:
 {% assign allow_indexing = true %}
 {% if robots_directive contains 'noindex' %}{% assign allow_indexing = false %}{% endif %}
 
-{% assign article_published = page.date | default: page.published %}{% if page.collection == 'glossary' %}
+{% assign article_published = page.date | default: page.published | default: site.data.article_releases[page.url].published %}{% if page.collection == 'glossary' %}
   {% comment %}Undated glossary documents inherit the build time as page.date. Only emit an explicit publication date.{% endcomment %}
   {% assign article_published = page.published_at %}
 {% endif %}
@@ -306,9 +306,9 @@ Rules:
   },
   {% endif %}
   {% if page_type == 'ProfilePage' or page_type == 'CollectionPage' %}
-  "breadcrumb": {
+  {% unless page.url == '/decisions/' %}"breadcrumb": {
     "@id": "{{ canonical_url }}#breadcrumb"
-  },
+  },{% endunless %}
   {% endif %}
   {% if page_type == 'CollectionPage' and page.url contains '/atlas/' and page.url != '/atlas/' %}
   {% assign collection_items = site.pages | where: 'atlas_section', url_parts[2] | where: 'verified', true | where: 'status', 'reviewed' %}
@@ -467,14 +467,16 @@ Rules:
   "url": "{{ canonical_url }}"
   {% if page.ai_sidecar %},
   "subjectOf": {"@type":"DataDownload","contentUrl":"{{ page.ai_sidecar | absolute_url }}","encodingFormat":"application/json"}{% endif %}
-  {% assign primary_entity_key = page.primary_topic | default: page.primary_entity %}
+  {% assign article_topics = site.data.article_topics[page.url] %}
+  {% assign primary_entity_key = page.primary_topic | default: page.primary_entity | default: article_topics.primary %}
   {% assign primary_entity = knowledge_entities[primary_entity_key] %}
   {% if primary_entity %},
   "about": {"@id": "{{ primary_entity.id | absolute_url }}"}{% elsif page.domain or page.sap_area or page.business_process %},
   "about": {"@type":"Thing","name":{{ page.domain | default: page.sap_area | default: page.business_process | jsonify }}}{% endif %}
-  {% if page.entity_mentions and page.entity_mentions.size > 0 %},
+  {% assign mentioned_topics = page.entity_mentions | default: article_topics.mentions %}
+  {% if mentioned_topics and mentioned_topics.size > 0 %},
   "mentions": [
-    {% for entity_key in page.entity_mentions %}
+    {% for entity_key in mentioned_topics %}
     {% assign entity = knowledge_entities[entity_key] %}
     {% if entity %}{"@id":"{{ entity.id | absolute_url }}"}{% else %}{"@type":"Thing","name":{{ entity_key | replace: '-', ' ' | jsonify }}}{% endif %}{% unless forloop.last %},{% endunless %}
     {% endfor %}
@@ -659,7 +661,19 @@ Rules:
 {% endif %}
 
 {% comment %} BreadcrumbList (Google-supported rich result) for indexable pages with clear hierarchy. {% endcomment %}
-{% if allow_indexing and page.url == '/learn/podcasts/' %}
+{% if allow_indexing and page.url == '/entities/' %}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "@id": "{{ canonical_url }}#breadcrumb",
+  "itemListElement": [
+    {"@type": "ListItem", "position": 1, "name": "Home", "item": "{{ site_home }}"},
+    {"@type": "ListItem", "position": 2, "name": "Knowledge Entities", "item": {{ canonical_url | jsonify }}}
+  ]
+}
+</script>
+{% elsif allow_indexing and page.url == '/learn/podcasts/' %}
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -869,9 +883,8 @@ Rules:
   "@id": "{{ canonical_url }}#breadcrumb",
   "itemListElement": [
     {"@type": "ListItem", "position": 1, "name": "Home", "item": "{{ site_home }}"},
-    {"@type": "ListItem", "position": 2, "name": "Knowledge", "item": "{{ '/knowledge/' | absolute_url }}"},
-    {"@type": "ListItem", "position": 3, "name": "Scenarios", "item": "{{ '/scenarios/' | absolute_url }}"},
-    {"@type": "ListItem", "position": 4, "name": {{ page_title | jsonify }}, "item": "{{ canonical_url }}"}
+    {"@type": "ListItem", "position": 2, "name": "Scenarios", "item": "{{ '/scenarios/' | absolute_url }}"},
+    {"@type": "ListItem", "position": 3, "name": {{ page_title | jsonify }}, "item": "{{ canonical_url }}"}
   ]
 }
 </script>
@@ -964,6 +977,7 @@ Rules:
 }
 </script>
 {% elsif page.url contains '/services/' and page.url != '/services/' %}
+{% unless content contains '"@type": "BreadcrumbList"' %}
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -976,6 +990,7 @@ Rules:
   ]
 }
 </script>
+{% endunless %}
 {% elsif page.url == '/ai/' %}
 <script type="application/ld+json">
 {

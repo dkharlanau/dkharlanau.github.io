@@ -373,3 +373,25 @@ def test_run_reports_fresh_carried_forward_and_unavailable_monitor_results(monke
         "| [https://example.com/old/](https://example.com/old/) | unknown | 2026-11-15T12:30:00Z | Carried forward |",
         "| [https://example.com/new/](https://example.com/new/) | not_inspected | — | No dated inspection |",
     ]
+
+
+def test_sitemap_processing_distinguishes_pending_downloads_and_unlisted_children():
+    site = "https://example.com/"
+    sources = [site + f"sitemap{i}.xml" for i in range(4)]
+
+    def get(endpoint, timeout):
+        assert endpoint.endswith("/sites/https%3A%2F%2Fexample.com%2F/sitemaps")
+        return SimpleNamespace(status_code=200, json=lambda: {"sitemap": [
+            {"path": sources[0], "isPending": True, "lastSubmitted": "2026-12-21"},
+            {"path": sources[1], "lastDownloaded": "2026-12-22", "warnings": "1"},
+            {"path": sources[2], "errors": "2", "isPending": True},
+        ]})
+
+    result = pipeline.sitemap_processing(SimpleNamespace(get=get), site, sources)
+    assert [r["state"] for r in result["sources"]] == [
+        "pending", "downloaded", "errors", "not listed separately"]
+    assert result["sources"][1]["warnings"] == 1
+    assert result["sources"][0]["last_downloaded"] is None
+    assert result["sources"][3]["errors"] is None
+    failure = SimpleNamespace(get=lambda *a, **kw: SimpleNamespace(status_code=403))
+    assert pipeline.sitemap_processing(failure, site, sources)["status"] == "unavailable"

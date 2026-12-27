@@ -18,6 +18,8 @@ on:
       - 'assets/**'
       - 'ask/**'
       - 'decisions/**'
+      - 'scripts/build_search_metadata.py'
+      - 'scripts/check_structured_data.py'
       - 'scripts/build_decision_evidence.py'
       - 'scripts/decision-desk/**'
       - 'scripts/desk.mjs'
@@ -143,13 +145,15 @@ jobs:
           source: ./
           destination: ./_site
 
-      - name: Build cited passages for the Decision Desk
+      - name: Complete search metadata and build Decision Desk passages
         run: |
           # A container build can leave the output directories owned by root.
           if [[ ! -w _site/assets || ! -w _site/assets/downloads ]]; then
             mv _site _pages-container-output
             cp -R _pages-container-output _site
           fi
+          python3 scripts/build_search_metadata.py _site
+          python3 scripts/check_structured_data.py _site
           python3 scripts/build_decision_evidence.py _site
           python3 scripts/pack_agent_workspace.py --desk "$RUNNER_TEMP/decision-library.zip"
           cp "$RUNNER_TEMP/decision-library.zip" _site/assets/downloads/decision-library.zip

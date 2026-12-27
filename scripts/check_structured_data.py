@@ -292,6 +292,31 @@ ALLOWED_NOINDEX_TYPES = {
 }
 
 
+def validate_breadcrumb_links(blocks, canonical, label, errors):
+    """Allow distinct alternative paths. A local reference must resolve on this page."""
+    trails = set()
+    ids = set()
+    targets = set()
+    for item in iter_items(blocks):
+        ref = item.get("breadcrumb")
+        if isinstance(ref, dict) and isinstance(ref.get("@id"), str):
+            if ref["@id"].startswith((canonical + "#", "#")):
+                targets.add(ref["@id"])
+        if item.get("@type") != "BreadcrumbList":
+            continue
+        if isinstance(item.get("@id"), str):
+            ids.add(item["@id"])
+        entries = item.get("itemListElement")
+        if not isinstance(entries, list):
+            continue
+        path = tuple(str(e.get("item")) for e in entries if isinstance(e, dict))
+        if path in trails:
+            errors.append(f"{label}: duplicate BreadcrumbList path")
+        trails.add(path)
+    for ref in sorted(targets - ids):
+        errors.append(f"{label}: unresolved breadcrumb reference {ref}")
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description="Validate JSON-LD structured data in a built site.")
     parser.add_argument("root", nargs="?", default="_site", help="Built site root (default: _site)")
@@ -349,6 +374,8 @@ def main() -> int:
 
             for item in iter_items(data):
                 validate_item(item, errors, block_label, canonical_url)
+
+        validate_breadcrumb_links(parsed_blocks, canonical_url, rel, errors)
 
         seen = set()
         for item_id in page_ids:

@@ -80,8 +80,10 @@ jobs:
       - name: Build Jekyll site
         run: bundle exec jekyll build --trace
 
-      - name: Build cited passages for the Decision Desk
+      - name: Complete search metadata and build Decision Desk passages
         run: |
+          python3 scripts/build_search_metadata.py _site
+          python3 scripts/check_structured_data.py _site
           python3 scripts/build_decision_evidence.py _site
           python3 scripts/pack_agent_workspace.py --desk "$RUNNER_TEMP/decision-library.zip"
           cp "$RUNNER_TEMP/decision-library.zip" _site/assets/downloads/decision-library.zip

@@ -143,14 +143,16 @@ def normalize_structured(text: str) -> str:
     new_about = '''  "url": "{{ canonical_url }}"
   {% if page.ai_sidecar %},
   "subjectOf": {"@type":"DataDownload","contentUrl":"{{ page.ai_sidecar | absolute_url }}","encodingFormat":"application/json"}{% endif %}
-  {% assign primary_entity_key = page.primary_topic | default: page.primary_entity %}
+  {% assign article_topics = site.data.article_topics[page.url] %}
+  {% assign primary_entity_key = page.primary_topic | default: page.primary_entity | default: article_topics.primary %}
   {% assign primary_entity = knowledge_entities[primary_entity_key] %}
   {% if primary_entity %},
   "about": {"@id": "{{ primary_entity.id | absolute_url }}"}{% elsif page.domain or page.sap_area or page.business_process %},
   "about": {"@type":"Thing","name":{{ page.domain | default: page.sap_area | default: page.business_process | jsonify }}}{% endif %}
-  {% if page.entity_mentions and page.entity_mentions.size > 0 %},
+  {% assign mentioned_topics = page.entity_mentions | default: article_topics.mentions %}
+  {% if mentioned_topics and mentioned_topics.size > 0 %},
   "mentions": [
-    {% for entity_key in page.entity_mentions %}
+    {% for entity_key in mentioned_topics %}
     {% assign entity = knowledge_entities[entity_key] %}
     {% if entity %}{"@id":"{{ entity.id | absolute_url }}"}{% else %}{"@type":"Thing","name":{{ entity_key | replace: '-', ' ' | jsonify }}}{% endif %}{% unless forloop.last %},{% endunless %}
     {% endfor %}

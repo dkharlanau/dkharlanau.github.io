@@ -12,6 +12,7 @@ import argparse
 import json
 from collections import Counter
 from dataclasses import dataclass
+from datetime import datetime
 from html.parser import HTMLParser
 from pathlib import Path
 from typing import Any, Callable
@@ -32,6 +33,7 @@ class LiveCheck:
     canonical_self: bool | None
     indexable: bool
     error: str = ""
+    links: tuple[str, ...] = ()
 
     def as_dict(self) -> dict[str, Any]:
         return {
@@ -45,14 +47,24 @@ class LiveCheck:
         }
 
 
-class _HeadParser(HTMLParser):
+class _PageParser(HTMLParser):
     def __init__(self) -> None:
         super().__init__(convert_charrefs=True)
         self.robots_values: list[str] = []
         self.canonical = ""
+        self.in_main = False
+        self.links: set[str] = set()
+
+    def handle_endtag(self, tag: str) -> None:
+        if tag == "main":
+            self.in_main = False
 
     def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
         values = {str(key).lower(): (value or "") for key, value in attrs}
+        if tag == "main":
+            self.in_main = True
+        if tag == "a" and self.in_main and values.get("href") and "nofollow" not in values.get("rel", "").lower().split():
+            self.links.add(values["href"])
         if tag.lower() == "meta" and values.get("name", "").lower() in {"robots", "googlebot"}:
             if values.get("content"):
                 self.robots_values.append(values["content"])
@@ -110,7 +122,7 @@ def fetch_live_check(url: str, *, timeout: int = 20) -> LiveCheck:
             f"unexpected content type: {content_type or 'unknown'}",
         )
 
-    parser = _HeadParser()
+    parser = _PageParser()
     parser.feed(body)
     robots_values = [x_robots, *parser.robots_values]
     robots = ", ".join(value for value in robots_values if value).strip()
@@ -126,7 +138,9 @@ def fetch_live_check(url: str, *, timeout: int = 20) -> LiveCheck:
     elif not canonical_self:
         error = "rendered canonical is not self-referential"
 
-    return LiveCheck(url, status, robots, canonical, canonical_self, indexable, error)
+    links = {_normalize_url(urljoin(url, href)) for href in parser.links}
+    return LiveCheck(url, status, robots, canonical, canonical_self, indexable, error,
+                     tuple(sorted(link for link in links if urlparse(link).netloc == urlparse(url).netloc)))
 
 
 def load_json(path: str | Path) -> dict[str, Any]:
@@ -180,6 +194,20 @@ def _prefix_score(config: dict[str, Any], path: str) -> int:
     return score
 
 
+def crawl_timing(crawled: str | None, modified: str | None) -> str:
+    """A sitemap date describes the page. It cannot prove when a link appeared."""
+    if not crawled or not modified:
+        return "unknown"
+    try:
+        crawl = datetime.fromisoformat(crawled)
+        update = datetime.fromisoformat(modified)
+        if update.tzinfo is None or crawl.tzinfo is None:
+            return "unknown"
+        return "before update" if crawl < update else "on or after update"
+    except (TypeError, ValueError):
+        return "unknown"
+
+
 def build_recovery(
     report: dict[str, Any],
     config: dict[str, Any],
@@ -199,6 +227,7 @@ def build_recovery(
     missing: list[dict[str, Any]] = []
     candidates: list[dict[str, Any]] = []
 
+    inbound: dict[str, list[dict[str, Any]]] = {}
     for url, meta in priority_map.items():
         item = page_items.get(url)
         if item is None:
@@ -216,6 +245,17 @@ def build_recovery(
         status = str(item.get("status") or "needs_review")
         parsed_path = urlparse(url).path or "/"
         live = live_checker(url) if live_checker is not None else None
+        if live and live.indexable and status == "indexed":
+            for target in live.links:
+                if target in priority_map and target != url:
+                    inbound.setdefault(target, []).append({
+                        "source": url,
+                        "last_crawl_time": item.get("last_crawl_time"),
+                        "lastmod": item.get("lastmod"),
+                        "timing": crawl_timing(item.get("last_crawl_time"), item.get("lastmod")),
+                        "inspected_at": item.get("inspected_at"),
+                        "stale": bool(item.get("stale")),
+                    })
         action = recovery_action(status, live)
         tier = str(meta.get("tier") or "P2")
         score = (
@@ -247,6 +287,9 @@ def build_recovery(
         corpus.append(row)
         if status in candidate_statuses and action != "NO_ACTION":
             candidates.append(row)
+
+    for row in corpus:
+        row["indexed_inbound"] = inbound.get(row["url"], []) if live_checker is not None else None
 
     candidates.sort(key=lambda item: (-int(item["score"]), str(item["url"])))
     requestable = [row for row in candidates if row["action"] in REQUESTABLE_ACTIONS]
@@ -375,6 +418,20 @@ def build_markdown(recovery: dict[str, Any]) -> str:
             f"| {row['tier']} | {row.get('focus','')} | {row['status']} | {inspected_at} | "
             f"{row['action']} | {live_gate} | [{url}]({url}) |"
         )
+
+    checked = [row for row in recovery.get("recovery_candidates", []) if row.get("indexed_inbound") is not None]
+    if checked:
+        lines.extend([
+            "", "## Discovery from indexed priority pages", "",
+            "Live main-content links from the checked priority sample. Index status may be carried forward. "
+            "Timing compares the source crawl with its sitemap update. Google may not have seen the link.",
+            "", "| Target | Indexed sources | Source crawled before update | Unknown timing |",
+            "| --- | ---: | ---: | ---: |",
+        ])
+        for row in checked:
+            sources = row["indexed_inbound"]
+            timing = Counter(link["timing"] for link in sources)
+            lines.append(f"| {row['path']} | {len(sources)} | {timing['before update']} | {timing['unknown']} |")
 
     missing = recovery.get("missing_priority_routes") or []
     if missing:
