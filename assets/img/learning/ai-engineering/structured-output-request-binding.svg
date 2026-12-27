@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="540" viewBox="0 0 960 540" role="img" aria-labelledby="title desc">
+  <title id="title">A completed reply belongs to the request snapshot that produced it</title>
+  <desc id="desc">At dispatch, the application saves incident 1, revision 1, Alpha and individual impact. The LLM receives allowed inputs. The adapter associates its response with this saved request. The active form now contains Beta, revision 2. The application rejects the previous result before parsing for preview. A fresh reply bound to revision 2 proceeds to schema and business checks, not directly to a write.</desc>
+  <defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#345f8a"/></marker></defs>
+  <rect width="960" height="540" rx="20" fill="#f5f9ff"/>
+  <g font-family="Arial, Helvetica, sans-serif" fill="#163455">
+    <text x="38" y="45" font-size="29" font-weight="700">Bind the reply to the original request</text>
+    <text x="38" y="76" font-size="18" fill="#536b80">One incident · two edits · one active preview</text>
+    <g stroke="#8eafce" stroke-width="1.6">
+      <rect x="38" y="111" width="265" height="147" rx="14" fill="#fff"/>
+      <rect x="344" y="111" width="237" height="147" rx="14" fill="#fff"/>
+      <rect x="622" y="111" width="300" height="147" rx="14" fill="#fff"/>
+    </g>
+    <text x="56" y="139" font-size="15" font-weight="700" fill="#356692">1 · APPLICATION / DISPATCH</text>
+    <text x="56" y="169" font-size="22" font-weight="700">Save a snapshot</text>
+    <text x="56" y="201" font-size="18">Incident 1 · revision 1</text>
+    <text x="56" y="227" font-size="18">Alpha · individual impact</text>
+    <text x="363" y="139" font-size="15" font-weight="700" fill="#356692">2 · MODEL</text>
+    <text x="363" y="169" font-size="22" font-weight="700">LLM generates</text>
+    <text x="363" y="201" font-size="18">Draft or clarification</text>
+    <text x="363" y="227" font-size="17" fill="#536b80">No authority over scope</text>
+    <text x="640" y="139" font-size="15" font-weight="700" fill="#356692">3 · TRUSTED ADAPTER</text>
+    <text x="640" y="169" font-size="22" font-weight="700">Completed reply</text>
+    <text x="640" y="201" font-size="18">Bound to revision 1</text>
+    <text x="640" y="227" font-size="17" fill="#536b80">Not a model-generated ID</text>
+    <path d="M170 111V93H771V105" fill="none" stroke="#345f8a" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#arrow)"/>
+    <rect x="345" y="82" width="254" height="22" rx="5" fill="#f5f9ff"/>
+    <text x="472" y="98" text-anchor="middle" font-size="15" fill="#356692" font-weight="700">Server-held binding · outside LLM</text>
+    <path d="M303 184H335" fill="none" stroke="#345f8a" stroke-width="2.5" marker-end="url(#arrow)"/>
+    <path d="M581 184H613" fill="none" stroke="#345f8a" stroke-width="2.5" marker-end="url(#arrow)"/>
+    <rect x="38" y="308" width="265" height="120" rx="14" fill="#e5edf8" stroke="#8eafce" stroke-width="1.6"/>
+    <text x="56" y="337" font-size="15" font-weight="700" fill="#356692">ACTIVE FORM / EDIT</text>
+    <text x="56" y="368" font-size="22" font-weight="700">Incident 1 · revision 2</text>
+    <text x="56" y="398" font-size="18">Beta · current inputs</text>
+    <path d="M303 368H335" fill="none" stroke="#345f8a" stroke-width="2.5" marker-end="url(#arrow)"/>
+    <rect x="344" y="308" width="237" height="120" rx="14" fill="#fff" stroke="#8eafce" stroke-width="1.6"/>
+    <text x="363" y="337" font-size="15" font-weight="700" fill="#356692">4 · APPLICATION GATE</text>
+    <text x="363" y="368" font-size="21" font-weight="700">Same active inputs?</text>
+    <text x="363" y="398" font-size="18">Saved rev 1 ≠ active rev 2</text>
+    <path d="M771 258V293H462V300" fill="none" stroke="#345f8a" stroke-width="2.5" marker-end="url(#arrow)"/>
+    <path d="M581 368H612" fill="none" stroke="#345f8a" stroke-width="2.5" marker-end="url(#arrow)"/>
+    <rect x="622" y="308" width="300" height="120" rx="14" fill="#fde9e7" stroke="#cf8a85" stroke-width="1.6"/>
+    <text x="640" y="338" font-size="15" font-weight="700" fill="#a33336">MISMATCH · STOP PREVIEW</text>
+    <text x="640" y="368" font-size="23" font-weight="700" fill="#a33336">Do not relabel</text>
+    <text x="640" y="397" font-size="17">Ask or continue with revision 2</text>
+    <rect x="38" y="458" width="884" height="49" rx="10" fill="#def2e8"/>
+    <text x="56" y="488" font-size="18" fill="#206748" font-weight="700">Matching fresh reply → schema check → business check → preview only</text>
+  </g>
+</svg>

@@ -4915,7 +4915,7 @@
       "status": "reviewed",
       "verified": true,
       "last_reviewed": "2026-12-12",
-      "last_modified_at": "2026-12-12",
+      "last_modified_at": "2026-12-26",
       "author": "Dzmitryi Kharlanau",
       "tags": [
         "order-to-cash",
@@ -6261,7 +6261,7 @@
       "status": "reviewed",
       "verified": true,
       "last_reviewed": "2026-12-10",
-      "last_modified_at": "2026-12-10",
+      "last_modified_at": "2026-12-26",
       "author": "Dzmitryi Kharlanau",
       "tags": [
         "master-data",
@@ -9700,7 +9700,7 @@
       "status": "reviewed",
       "verified": true,
       "last_reviewed": "2026-12-17",
-      "last_modified_at": "2026-12-25",
+      "last_modified_at": "2026-12-27",
       "author": "Dzmitryi Kharlanau",
       "tags": [
         "ai",
@@ -9933,7 +9933,7 @@
       "status": "reviewed",
       "verified": true,
       "last_reviewed": "2026-12-12",
-      "last_modified_at": "2026-12-24",
+      "last_modified_at": "2026-12-27",
       "author": "Dzmitryi Kharlanau",
       "tags": [
         "ai",
@@ -10054,7 +10054,7 @@
       "status": "reviewed",
       "verified": true,
       "last_reviewed": "2026-12-12",
-      "last_modified_at": "2026-12-19",
+      "last_modified_at": "2026-12-27",
       "author": "Dzmitryi Kharlanau",
       "tags": [
         "ai",
@@ -10351,7 +10351,7 @@
       "status": "reviewed",
       "verified": true,
       "last_reviewed": "2026-12-12",
-      "last_modified_at": "2026-11-22",
+      "last_modified_at": "2026-12-26",
       "author": "Dzmitryi Kharlanau",
       "tags": [
         "ai",
@@ -10953,7 +10953,7 @@
       "status": "reviewed",
       "verified": true,
       "last_reviewed": "2026-09-03",
-      "last_modified_at": "2026-12-25",
+      "last_modified_at": "2026-12-27",
       "author": "Dzmitryi Kharlanau",
       "tags": [
         "sap",
@@ -11220,7 +11220,7 @@
       "status": "reviewed",
       "verified": true,
       "last_reviewed": "2026-12-18",
-      "last_modified_at": "2026-12-26",
+      "last_modified_at": "2026-12-27",
       "author": "Dzmitryi Kharlanau",
       "tags": [
         "electronics",
@@ -11346,7 +11346,7 @@
       "status": "reviewed",
       "verified": true,
       "last_reviewed": "2026-12-19",
-      "last_modified_at": "2026-12-26",
+      "last_modified_at": "2026-12-27",
       "author": "Dzmitryi Kharlanau",
       "tags": [
         "electronics",
@@ -12052,7 +12052,7 @@
       "status": "reviewed",
       "verified": true,
       "last_reviewed": "2026-12-16",
-      "last_modified_at": "2026-12-24",
+      "last_modified_at": "2026-12-27",
       "author": "Dzmitryi Kharlanau",
       "tags": [
         "enterprise-architecture",
@@ -12087,7 +12087,7 @@
       "status": "reviewed",
       "verified": true,
       "last_reviewed": "2026-12-16",
-      "last_modified_at": "2026-12-25",
+      "last_modified_at": "2026-12-26",
       "author": "Dzmitryi Kharlanau",
       "tags": [
         "enterprise-architecture",
@@ -12322,7 +12322,7 @@
       "status": "reviewed",
       "verified": true,
       "last_reviewed": "2026-12-16",
-      "last_modified_at": "2026-12-24",
+      "last_modified_at": "2026-12-27",
       "author": "Dzmitryi Kharlanau",
       "tags": [
         "enterprise-architecture",
@@ -12466,7 +12466,7 @@
       "status": "reviewed",
       "verified": true,
       "last_reviewed": "2026-12-16",
-      "last_modified_at": "2026-12-24",
+      "last_modified_at": "2026-12-26",
       "author": "Dzmitryi Kharlanau",
       "tags": [
         "enterprise-architecture",

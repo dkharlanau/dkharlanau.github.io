@@ -225,11 +225,11 @@
           "url": "/labs/ai-ready/video-lessons/agent-platform-beyond-model-harness/",
           "source": "labs/ai-ready/video-lessons/agent-platform-beyond-model-harness.md",
           "stop_before": "After listening",
-          "words": 1377,
-          "minutes_low": 9,
-          "minutes_high": 12,
+          "words": 2345,
+          "minutes_low": 16,
+          "minutes_high": 20,
           "number": 19,
-          "teaches": "Trace the application, model, worker and save hook through a recoverable task.",
+          "teaches": "Trace the application, model, worker and save hook through a recoverable task; use a lease, attempt number and conditional completion to reject an obsolete worker.",
           "educational_level": "Intermediate"
         },
         {
@@ -400,10 +400,10 @@
           "url": "/labs/ai-ready/engineering/structured-output/",
           "source": "labs/ai-ready/engineering/structured-output.md",
           "stop_before": "After listening",
-          "words": 2109,
-          "minutes_low": 14,
-          "minutes_high": 18,
-          "teaches": "Separate structural output validation from the correctness of the requested business object.",
+          "words": 2526,
+          "minutes_low": 17,
+          "minutes_high": 22,
+          "teaches": "Validate the model response envelope, form and business meaning; bind completed replies to the original request and active context revision before preview.",
           "educational_level": "Intermediate"
         },
         {
@@ -449,6 +449,28 @@
           "minutes_high": 18,
           "teaches": "Prevent related evaluation cases from leaking into separate development and test sets.",
           "educational_level": "Intermediate"
+        },
+        {
+          "title": "AI Tool Selection: Choose One Experiment, Not Ten Frameworks",
+          "url": "/labs/ai-ready/video-lessons/tool-selection-playbook/",
+          "source": "labs/ai-ready/video-lessons/tool-selection-playbook.md",
+          "stop_before": "After listening",
+          "teaches": "Select the next bounded engineering experiment from reviewed evidence of where an AI application failed.",
+          "educational_level": "Intermediate",
+          "words": 1995,
+          "minutes_low": 13,
+          "minutes_high": 17
+        },
+        {
+          "title": "Context Is Not Memory: Five Lifecycles an AI Agent Must Respect",
+          "url": "/labs/ai-ready/video-lessons/context-lifecycle-engineering/",
+          "source": "labs/ai-ready/video-lessons/context-lifecycle-engineering.md",
+          "stop_before": "After listening",
+          "teaches": "Separate policy, active task, source evidence, reviewed knowledge and user preference by owner, permitted purpose, version, scope and validity; track derived copies when withdrawing source context.",
+          "educational_level": "Intermediate",
+          "words": 1850,
+          "minutes_low": 12,
+          "minutes_high": 16
         }
       ]
     },
@@ -593,11 +615,11 @@
           "url": "/labs/solution-architecture-bytes/visual-inspection/",
           "source": "labs/solution-architecture-bytes/visual-inspection/index.md",
           "stop_before": "After listening",
-          "words": 1757,
-          "minutes_low": 12,
-          "minutes_high": 15,
+          "words": 2595,
+          "minutes_low": 17,
+          "minutes_high": 22,
           "number": 12,
-          "teaches": "Evaluate a visual anomaly detector without treating lighting changes as defects.",
+          "teaches": "Design an edge vision inspection with a physical observation contract, independent coverage, asynchronous capture identity and quality-owner review.",
           "educational_level": "Intermediate"
         },
         {
@@ -677,11 +699,11 @@
           "url": "/labs/solution-architecture-bytes/offline-mobile-operations/",
           "source": "labs/solution-architecture-bytes/offline-mobile-operations/index.md",
           "stop_before": "After listening",
-          "words": 2271,
-          "minutes_low": 15,
-          "minutes_high": 19,
+          "words": 2566,
+          "minutes_low": 17,
+          "minutes_high": 22,
           "number": 19,
-          "teaches": "Choose offline application responsibilities, synchronisation evidence and recovery rules.",
+          "teaches": "Distinguish device observations, individual request acceptance, posted business results and display freshness; design offline work, handover and recovery policies.",
           "educational_level": "Intermediate"
         },
         {
@@ -713,11 +735,11 @@
           "url": "/labs/solution-architecture-bytes/supplier-collaboration/",
           "source": "labs/solution-architecture-bytes/supplier-collaboration/index.md",
           "stop_before": "After listening",
-          "words": 2285,
+          "words": 2287,
           "minutes_low": 15,
           "minutes_high": 20,
           "number": 22,
-          "teaches": "Coordinate supplier confirmation revisions and shipment notices without losing history.",
+          "teaches": "Distinguish a supplier promise from message receipt, shipping and arrival dates, and accepted schedule revisions; design a comparable two-channel pilot.",
           "educational_level": "Intermediate"
         },
         {
@@ -773,11 +795,11 @@
           "url": "/labs/solution-architecture-bytes/partner-onboarding/",
           "source": "labs/solution-architecture-bytes/partner-onboarding/index.md",
           "stop_before": "After listening",
-          "words": 2196,
-          "minutes_low": 15,
-          "minutes_high": 19,
+          "words": 2707,
+          "minutes_low": 18,
+          "minutes_high": 23,
           "number": 27,
-          "teaches": "Determine whether a business partner should be created, extended or reviewed as a duplicate.",
+          "teaches": "Resolve legal identity, coordinate concurrent pending onboarding requests, preserve independently approved organisational scope and verify target readiness.",
           "educational_level": "Intermediate"
         },
         {
@@ -1030,10 +1052,10 @@
           "url": "/labs/enterprise-context/mdg/governance-engine/#listen-change-request-contract",
           "source": "labs/enterprise-context/mdg/governance-engine/index.md",
           "stop_before": "After listening",
-          "words": 2158,
-          "minutes_low": 14,
-          "minutes_high": 18,
-          "teaches": "Explain how change requests, decisions, validation and activation form an MDG control process.",
+          "words": 2495,
+          "minutes_low": 17,
+          "minutes_high": 21,
+          "teaches": "Distinguish validation, derivation, approval scope and activation; preserve keep/set/clear intent so an explicitly empty financial value cannot bypass the required approval.",
           "educational_level": "Intermediate"
         },
         {
@@ -1123,6 +1145,28 @@
           "minutes_high": 20,
           "teaches": "Recover a transformation by deciding ownership, evidence of completion and what to retire.",
           "educational_level": "Intermediate"
+        },
+        {
+          "title": "SAP Billing Block Analysis",
+          "url": "/atlas/diagnostics/sap-billing-block-analysis/#listen-find-the-missing-billing-boundary",
+          "source": "atlas/diagnostics/sap-billing-block-analysis.md",
+          "stop_before": "After listening",
+          "teaches": "Diagnose missing invoices by distinguishing the effective billing reference and quantity from selection, intentional hold, posting, and output.",
+          "educational_level": "Intermediate",
+          "words": 1827,
+          "minutes_low": 12,
+          "minutes_high": 16
+        },
+        {
+          "title": "SAP MDG to S/4HANA — why did DRF skip one receiver?",
+          "url": "/atlas/diagnostics/sap-mdg-to-s4-replication-diagnostics/#listen-follow-one-change-to-each-target",
+          "source": "atlas/diagnostics/sap-mdg-to-s4-replication-diagnostics.md",
+          "stop_before": "After listening",
+          "teaches": "Diagnose a missing master-data change by comparing the intended distribution, actual selection, correlated outbound evidence and verified target state for each receiver.",
+          "educational_level": "Intermediate",
+          "words": 1878,
+          "minutes_low": 13,
+          "minutes_high": 16
         }
       ]
     },
@@ -1264,10 +1308,10 @@
           "url": "/labs/from-electronics-to-product/a-sensor-is-making-a-measurement/",
           "source": "labs/from-electronics-to-product/a-sensor-is-making-a-measurement.md",
           "stop_before": "After listening",
-          "words": 3120,
-          "minutes_low": 21,
-          "minutes_high": 26,
-          "teaches": "Distinguish analog, digital and timed measurements; decode a signed sensor register without confusing zero with a missing reply.",
+          "words": 3938,
+          "minutes_low": 26,
+          "minutes_high": 33,
+          "teaches": "Distinguish what a sensor actually measures, compare analog, digital and timed interfaces, decode a register, reject missing observations and read datasheet supply and error bounds.",
           "educational_level": "Beginner"
         },
         {
@@ -1311,11 +1355,11 @@
           "url": "/labs/from-electronics-to-product/a-cue-someone-can-understand/",
           "source": "labs/from-electronics-to-product/a-cue-someone-can-understand.md",
           "stop_before": "After listening",
-          "words": 2741,
-          "minutes_low": 18,
-          "minutes_high": 23,
+          "words": 3604,
+          "minutes_low": 24,
+          "minutes_high": 31,
           "number": 6,
-          "teaches": "Design a cue that communicates a current state and remains understandable without color.",
+          "teaches": "Design an understandable status cue, distinguish live from historical information, and explain how PWM controls LED brightness without reducing its on-current.",
           "educational_level": "Beginner"
         },
         {
@@ -1323,11 +1367,11 @@
           "url": "/labs/from-electronics-to-product/shape-is-part-of-the-interface/",
           "source": "labs/from-electronics-to-product/shape-is-part-of-the-interface.md",
           "stop_before": "After listening",
-          "words": 2564,
-          "minutes_low": 17,
-          "minutes_high": 22,
+          "words": 3265,
+          "minutes_low": 22,
+          "minutes_high": 28,
           "number": 7,
-          "teaches": "Compare how enclosure form affects viewing, interaction and service access.",
+          "teaches": "Design a paper enclosure around viewing, reach and service paths; distinguish structural ribs from finish, estimate a developable rounded-wall strip and validate its material fit separately.",
           "educational_level": "Beginner"
         },
         {
@@ -1335,11 +1379,11 @@
           "url": "/labs/from-electronics-to-product/make-motion-earn-its-place/",
           "source": "labs/from-electronics-to-product/make-motion-earn-its-place.md",
           "stop_before": "After listening",
-          "words": 2693,
-          "minutes_low": 18,
-          "minutes_high": 23,
+          "words": 3705,
+          "minutes_low": 25,
+          "minutes_high": 31,
           "number": 8,
-          "teaches": "Choose purposeful physical motion and distinguish a command from observed position.",
+          "teaches": "Choose useful movement, separate GPIO control and load power, explain transistor switching, and independently verify the physical result and status cue.",
           "educational_level": "Beginner"
         },
         {

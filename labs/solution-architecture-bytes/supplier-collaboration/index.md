@@ -13,6 +13,8 @@ study_sections:
     exercise: true
   - id: pilot-with-two-supplier-types
     label: Partner test
+  - id: after-listening
+    label: Exercises after listening
   - id: study-title
     label: Practice questions
 title: Supplier collaboration across a procurement network
@@ -25,7 +27,7 @@ status: reviewed
 verified: true
 robots: index,follow
 sitemap: true
-last_modified_at: '2026-12-24'
+last_modified_at: '2026-12-27'
 last_reviewed: '2026-12-16'
 review_method: Agent editorial review of linked product scope and illustrative decisions. No customer deployment,
   delivery metrics or tenant tests are claimed.
@@ -71,12 +73,12 @@ semantic_links:
 
 {% include labs/solution-byline.html %}
 
-A supplier confirmation should tell the buyer what the supplier is promising against a particular purchase order, not simply tell us that a message arrived. I would build a procurement integration around that principle because the difference between receiving a document and receiving a usable promise can determine whether a production line has enough material.
+A supplier confirmation should tell the buyer what the supplier is promising against a particular purchase order, not simply tell us that a message arrived. That principle belongs at the centre of a procurement integration because the difference between receiving a document and receiving a usable promise can determine whether a production line has enough material.
 {: .journal-lead}
 
 Consider a plant that needs one hundred bearings on Friday. Its supplier can deliver sixty on Thursday and forty on Monday. The purchasing application receives a confirmation. On a simple dashboard the order turns green. At the planning meeting, everyone assumes that the full quantity will be there. On Friday morning, forty bearings are missing. The supplier never actually promised them for Friday. The problem is how the buyer interpreted the response.
 
-Before choosing an integration platform, I would ask the planner a very practical question. Which quantity can we include in Friday's production plan, and which quantity still requires a decision? That question gives us a much better starting point than a requirement to connect all suppliers to a new portal.
+Before choosing an integration platform, ask the planner one practical question. Which quantity can we include in Friday's production plan, and which quantity still requires a decision? That question gives us a much better starting point than a requirement to connect all suppliers to a new portal.
 
 ## What the buyer actually needs
 {: #what-the-buyer-actually-needs}
@@ -87,7 +89,7 @@ In our example, the purchase order has one item for one hundred bearings with de
 
 There are several details that often disappear when a team maps documents only by matching field names. A supplier might count boxes while we count pieces. A date might describe when a truck leaves the supplier or when it reaches our plant. Two items may have the same material number but different receiving sites. And a confirmation might refer to an earlier version of the order. Without enough business context, even perfectly valid numbers cannot safely inform the production plan.
 
-I would agree a small common contract with the first suppliers. It includes the buyer and supplier relationship, order and item, the buyer's order revision, quantity with its unit, the receiving location and the meaning of each date. The confirmation identity and its own version identify the supplier's proposal. The order revision identifies the request that the proposal answers. These are separate identifiers because either side can make a change.
+Start by agreeing a small common contract with the first suppliers. It includes the buyer and supplier relationship, order and item, the buyer's order revision, quantity with its unit, the receiving location and the meaning of each date. The confirmation identity and its own version identify the supplier's proposal. The order revision identifies the request that the proposal answers. These are separate identifiers because either side can make a change.
 
 The contract should also define the meaning of an absent field. If the supplier cannot provide an arrival date, we should see that uncertainty rather than silently using the shipping date. If it sends only the changed schedule line, the integration needs to know whether this is a partial update or a replacement of the whole schedule. A partial message must not erase a previously accepted line. A replacement must not be added on top of the old quantity.
 
@@ -96,26 +98,26 @@ S/4HANA owns the buyer's purchase order in this design. Purchasing owns acceptan
 ## Where the two supplier channels meet
 {: #architecture}
 
-The first choice I would make is where to translate incoming partner documents into those agreed concepts. Our large supplier may already use Electronic Data Interchange, or EDI, to exchange structured business documents. A smaller supplier may be able to answer an order with a browser. These are different ways to communicate, but the underlying purchase is the same.
+The next decision is where to translate incoming partner documents into those agreed concepts. Our large supplier may already use Electronic Data Interchange, or EDI, to exchange structured business documents. A smaller supplier may be able to answer an order with a browser. These are different ways to communicate, but the underlying purchase is the same.
 
 {% include labs/solution-architecture.html %}
 
-I would keep partner-specific mappings at the edge of the integration. The adapter checks the identity of the sender, the expected document structure and the supported units and date formats. It then sends a normalised proposal into one internal review and acceptance process. That process checks the order, item, version and relationship. It decides whether the proposal can proceed under the agreed rules or needs Purchasing to review it.
+Keep partner-specific mappings at the edge of the integration. The adapter checks the identity of the sender, the expected document structure and the supported units and date formats. It then sends a normalised proposal into one internal review and acceptance process. That process checks the order, item, version and relationship. It decides whether the proposal can proceed under the agreed rules or needs Purchasing to review it.
 
 Why not let each adapter update the ERP directly? Imagine a supplier responds online and its ERP sends the same confirmation later through EDI. The two transmissions have different message numbers. If both adapters independently add the sixty and forty pieces to the expected receipts, we have doubled the commitment. Storing one record for each message gives us a good transport history, but it does not give us a reliable business history.
 
-I would retain the raw messages with their transport identifiers and associate them with a stable supplier confirmation reference. Where the partner supports an explicit confirmation version or operation, use it as part of the business identity. If a repeated reference has exactly the same meaning, it can be acknowledged without adding another promise. If it has a different quantity or date but carries the same version, we need to investigate the conflict. Where we cannot reliably identify the same operation across channels, we should hold it for review rather than guess from matching totals.
+Retaining the raw messages matters here. Associate their transport identifiers with a stable supplier confirmation reference. Where the partner supports an explicit confirmation version or operation, use it as part of the business identity. If a repeated reference has exactly the same meaning, it can be acknowledged without adding another promise. If it has a different quantity or date but carries the same version, we need to investigate the conflict. Where we cannot reliably identify the same operation across channels, we should hold it for review rather than guess from matching totals.
 
 The database can enforce uniqueness for the agreed business identity, while a separate attempt identifier traces each delivery. The acceptance operation should check the current order revision and the authorised buyer at the place where the change becomes effective. A queue gives us useful buffering and retry options; it does not by itself enforce this rule.
 
 ## Compare the routes
 {: #compare-the-routes}
 
-With SAP Business Network, I would review the [confirmation and ship notice rules]({{ page.source_links[0].url }}) against the business process, including the actual buyer settings and supplier capabilities. SAP's [scope item 4A1]({{ page.source_links[1].url }}) describes the supplier-side order-to-invoice integration. It helps identify the corresponding supplier sales order, confirmation and shipment events. It is not proof that our buyer's procurement scenario is configured, and it is not a substitute for testing the relevant edition and process scope.
+With SAP Business Network, the first step is to review the [confirmation and ship notice rules]({{ page.source_links[0].url }}) against the business process, including the actual buyer settings and supplier capabilities. SAP's [scope item 4A1]({{ page.source_links[1].url }}) describes the supplier-side order-to-invoice integration. It helps identify the corresponding supplier sales order, confirmation and shipment events. It is not proof that our buyer's procurement scenario is configured, and it is not a substitute for testing the relevant edition and process scope.
 
 The advantage of a shared network for the buyer is that it can offer common document exchange and collaboration capabilities across partners. The supplier does not necessarily need to implement a separate browser application for every buyer. But using a network still requires agreement about message variants, onboarding identities, transaction rules and what constitutes an accepted deviation.
 
-I would retain an EDI route where it already reliably connects the supplier's order management system to purchasing. [SAP's EDI document-flow documentation](https://help.sap.com/docs/business-network-for-trading-partners/edi-configuration/about-edi-document-flow) describes the translation and routing involved. We would confirm the actual partner mappings rather than assuming that all confirmations carry identical schedule detail. It may be cheaper to improve the existing mapping for that partner than to migrate it to a different transport.
+An EDI route is worth keeping where it already reliably connects the supplier's order management system to purchasing. [SAP's EDI document-flow documentation](https://help.sap.com/docs/business-network-for-trading-partners/edi-configuration/about-edi-document-flow) describes the translation and routing involved. We would confirm the actual partner mappings rather than assuming that all confirmations carry identical schedule detail. It may be cheaper to improve the existing mapping for that partner than to migrate it to a different transport.
 
 A custom portal can be useful when a specific workflow is genuinely missing. For example, the buyer and supplier might need to compare two proposed delivery schedules while the supplier cannot provide that negotiation through the available route. Before commissioning a new application, test whether the existing network supports the interaction under the relevant configuration. A portal gives us control of the screen, but it also creates a responsibility for supplier access, revocation, audit history, accessibility and support. Those tend to become permanent costs.
 
@@ -155,12 +157,27 @@ Count a supplier promise against the plant's deadline only when it describes arr
 
 Take the Friday order for one hundred bearings. The buyer has accepted sixty for delivery on Thursday. The supplier's message says the remaining forty ship on Friday, but it does not give an arrival date. Both lines are for the current purchase order. Both have quantities, and the quantities add up. The planner still has only sixty promised by the deadline. The other forty are not known to be late. We simply do not know if they will arrive in time.
 
-I would show the three quantities separately: the pieces promised in time, the pieces promised too late, and the pieces with no usable arrival date. If the supplier later confirms Monday delivery and the buyer accepts it, the first number stays at sixty. The third drops from forty to zero, and the second rises to forty. We now understand the expected shortfall. Purchasing can search for an alternative or production can change its sequence without guessing from the word confirmed.
+For the planner, three numbers are more useful than one: the pieces promised in time, the pieces promised too late, and the pieces with no usable arrival date. If the supplier later confirms Monday delivery and the buyer accepts it, the first number stays at sixty. The third drops from forty to zero, and the second rises to forty. We now understand the expected shortfall. Purchasing can search for an alternative or production can change its sequence without guessing from the word confirmed.
 
-For a low-volume pilot, I would start by making the distinction visible in the buyer's existing review screen. Where both channels feed planning, map their values into separate named fields. [SAP's supplier guide distinguishes estimated shipping and delivery dates on confirmation schedule lines](https://help.sap.com/docs/business-network-for-trading-partners/supplier-business-network-supply-chain/editing-shipping-dates-delivery-dates-or-quantity-when-creating-order-confirmation). An estimated arrival is still a promise for planning, not a guarantee and not a goods receipt. That is why our planning view and the warehouse's inventory view have different responsibilities.
+A low-volume pilot can begin in the buyer's existing review screen. Make the three quantities visible there. Where both channels feed planning, map shipping and arrival dates into separate named fields. [SAP's supplier guide distinguishes estimated shipping and delivery dates on confirmation schedule lines](https://help.sap.com/docs/business-network-for-trading-partners/supplier-business-network-supply-chain/editing-shipping-dates-delivery-dates-or-quantity-when-creating-order-confirmation). An estimated arrival is still a promise for planning, not a guarantee and not a goods receipt. That is why our planning view and the warehouse's inventory view have different responsibilities.
 
+## Pilot with two supplier types
+{: #pilot-with-two-supplier-types}
 
-#### After listening: test the planning rule
+For the first pilot, I would choose a high-volume supplier with a stable EDI process and a lower-volume supplier who uses a browser. Give both the same business requirements and comparable, separate purchase orders. Ask each partner to confirm a split delivery, then send a correction and a shipment notice. Compare the planner's view, the purchasing history and the receiving expectations. Do not judge the pilot by the number of documents successfully transmitted.
+
+The more revealing part of the pilot is what happens when things go wrong. Repeat a confirmation after a lost acknowledgement. Delay a response to a changed item until the newer order revision has been issued. Send a response with an ambiguous unit or no arrival date. Check that one supplier cannot access another supplier's order using a direct request, regardless of what the browser displays. Finally, compare the quantity expected at the dock with what is really received. The warehouse may count fifty-nine pieces even when the shipping notice said sixty.
+
+Collect two kinds of measures. For the business, how many quantities remain unresolved at the planning cutoff, how early Purchasing learns about an expected shortage and how much time the team spends resolving it. For operations, where acknowledgements wait, which partners have stale or invalid responses, and whether a repeated message causes an extra change. Compare with the current process on similar orders before claiming a benefit. A staffed exception path may be worth keeping while low-volume suppliers learn the new process.
+
+The reason to introduce this architecture is that a buyer should be able to explain the current expectation from real evidence. My memory cue is request, promise, shipment, receipt. Each has an owner and a different purpose. Attach the right version and identity to each, and the plant has a defensible reason for deciding what it can make on Friday.
+
+## After listening
+{: #after-listening}
+
+Before trying the code, tell the story of the one hundred bearings in your own words. What did the buyer request, what did the supplier promise, what did the planner accept, and what did the warehouse observe? These four questions are deliberately different. The first exercise tests the date interpretation. The second tests whether the accepted promise remains correct when messages arrive through different channels or an order changes.
+
+### After listening: test the planning rule
 
 Use one current purchase-order item and its accepted, non-overlapping schedule lines. This check assumes whole pieces, one receiving site, and dates already expressed in the plant’s calendar. The plant has agreed that Friday is inclusive. For a shift-based deadline, use the actual local time and time zone instead. Keep unaccepted offers, stale revisions and warehouse receipts outside these inputs.
 
@@ -204,7 +221,7 @@ The script should print five passes. As a negative control, replace `arrives_on`
 
 Before moving on, explain the Friday decision in one sentence without using the word “confirmed.” Say what the plant can plan on and what the buyer still needs to ask.
 
-#### After listening: protect the accepted schedule
+### After listening: protect the accepted schedule
 
 This example tests the revision and business-identity boundary rather than the arrival calculation. The scope and buyer permission are trusted inputs to the exercise, not values that a supplier can grant. Assume whole pieces, one item, one confirmation reference per order revision and complete replacement schedules. Real partner routes may support partial updates and over- or under-delivery tolerances; those require explicit additional rules.
 
@@ -313,19 +330,9 @@ if __name__ == "__main__":
 
 The script checks twenty-four assertions. To challenge the identity check, include the route in the confirmation key: the replay from EDI will no longer be recognised. To challenge revision control, remove the revision check from receive: the old response is no longer classified correctly. These checks demonstrate selected behaviours in a sequential, in-memory model. They do not validate SAP transaction rules, security, concurrency, transport, a real supplier, partial updates or receipts. Actual acceptance must be guarded within the authoritative business operation, and historical shipments and receipts must be retained independently.
 
-
-## Pilot with two supplier types
-{: #pilot-with-two-supplier-types}
-
-For the first pilot, I would choose a high-volume supplier with a stable EDI process and a lower-volume supplier who uses a browser. Give both the same business requirements and comparable, separate purchase orders. Ask each partner to confirm a split delivery, then send a correction and a shipment notice. Compare the planner's view, the purchasing history and the receiving expectations. Do not judge the pilot by the number of documents successfully transmitted.
-
-There are a few deliberate failures I would include. Repeat a confirmation after a lost acknowledgement. Delay a response to a changed item until the newer order revision has been issued. Send a response with an ambiguous unit or no arrival date. Check that one supplier cannot access another supplier's order using a direct request, regardless of what the browser displays. Finally, compare the quantity expected at the dock with what is really received. The warehouse may count fifty-nine pieces even when the shipping notice said sixty.
-
-Collect two kinds of measures. For the business, how many quantities remain unresolved at the planning cutoff, how early Purchasing learns about an expected shortage and how much time the team spends resolving it. For operations, where acknowledgements wait, which partners have stale or invalid responses, and whether a repeated message causes an extra change. Compare with the current process on similar orders before claiming a benefit. A staffed exception path may be worth keeping while low-volume suppliers learn the new process.
-
-The reason to introduce this architecture is that a buyer should be able to explain the current expectation from real evidence. My memory cue is request, promise, shipment, receipt. Each has an owner and a different purpose. Attach the right version and identity to each, and the plant has a defensible reason for deciding what it can make on Friday.
-
 ## Update log
 
 - 20 December 2026: Added a runnable shortfall check that separates shipping dates, promised arrival dates and missing arrival evidence.
 - 24 December 2026: Expanded the spoken architecture explanation of supplier commitments, partner channels, revision handling, and acceptance; preserved the arrival-date exercise and added a 24-assertion confirmation boundary exercise.
+
+- 27 December 2026: Moved the complete pilot and closing reasoning before the recording boundary, with both runnable exercises grouped after listening. Retested the original examples; no supplier or SAP tenant tested.

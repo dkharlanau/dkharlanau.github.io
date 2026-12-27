@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="640" viewBox="0 0 960 640" role="img" aria-labelledby="title desc">
+<title id="title">Rounded wall: plan, exploded mock-up and flat strip</title>
+<desc id="desc">An 80 by 50 millimetre rounded reference outline with radius 10 has 180 millimetres of straight sections and 62.83 millimetres of curved length. The flat strip has an extra 8 millimetre seam overlap. Separate flat profiles support a curved wall. This is not a fabrication template.</desc>
+<defs><marker id="arrow" markerWidth="7" markerHeight="7" refX="3.5" refY="3.5" orient="auto-start-reverse"><path d="M0 0 L7 3.5 L0 7 Z" fill="#64748b"/></marker><pattern id="hatch" width="7" height="7" patternUnits="userSpaceOnUse"><path d="M0 7 L7 0" stroke="#d97706" stroke-width="1.5"/></pattern></defs>
+<rect width="960" height="640" rx="18" fill="#f8fafc"/>
+<g font-family="Inter,Arial,sans-serif" fill="#18344c" font-size="16">
+<text x="32" y="40" font-size="24" font-weight="700">One smooth wall from a flat strip</text>
+<text x="32" y="66" font-size="15" fill="#475569">Paper geometry · one reference surface · not a cutting template</text>
+<rect x="28" y="88" width="442" height="350" rx="14" fill="#fff" stroke="#cbd5e1"/>
+<text x="48" y="119" font-weight="700">1. Plan the reference outline</text>
+<rect x="90" y="178" width="320" height="200" rx="40" fill="#eff6ff" stroke="#2563eb" stroke-width="3"/>
+<path d="M130 178 H370 M410 218 V338 M370 378 H130 M90 338 V218" stroke="#1d4ed8" stroke-width="5" stroke-linecap="round"/>
+<path d="M370 178 A40 40 0 0 1 410 218 M410 338 A40 40 0 0 1 370 378 M130 378 A40 40 0 0 1 90 338 M90 218 A40 40 0 0 1 130 178" stroke="#d97706" stroke-width="5" fill="none"/>
+<g stroke="#64748b" stroke-width="1.5" fill="none">
+<path d="M90 175 V150 M410 175 V150 M90 155 H410" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
+<path d="M86 178 H65 M86 378 H65 M70 178 V378" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
+<path d="M370 218 L398 190" marker-end="url(#arrow)"/>
+</g>
+<text x="250" y="147" text-anchor="middle">80 mm</text><text x="60" y="282" transform="rotate(-90 60 282)" text-anchor="middle">50 mm</text>
+<text x="250" y="201" text-anchor="middle" font-weight="700" fill="#1d4ed8">60 mm straight</text>
+<text x="399" y="278" transform="rotate(-90 399 278)" text-anchor="middle" fill="#1d4ed8">30 mm</text>
+<circle cx="370" cy="218" r="3" fill="#64748b"/><text x="338" y="241" fill="#b45309">R10</text>
+<text x="250" y="275" text-anchor="middle" font-size="18" font-weight="700">4 straight sections = 180 mm</text>
+<text x="250" y="302" text-anchor="middle" font-size="16" fill="#b45309">4 quarter circles = 62.83 mm</text>
+<path d="M232 378 H264" stroke="#d97706" stroke-width="8"/><text x="248" y="405" text-anchor="middle" font-size="14" fill="#b45309">seam on flat side</text>
+<rect x="482" y="88" width="450" height="350" rx="14" fill="#fff" stroke="#cbd5e1"/>
+<text x="502" y="119" font-weight="700">2. Separate support from skin</text>
+<g transform="translate(106.4 83.48) scale(.86)"><path d="M 867.00,241.50 L 870.64,242.59 L 873.93,243.90 L 876.80,245.40 L 879.22,247.06 L 881.14,248.86 L 882.53,250.76 L 883.36,252.73 L 883.61,254.75 L 883.30,256.76 L 882.41,258.75 L 880.97,260.67 L 879.00,262.50 L 828.00,303.00 L 825.53,304.70 L 822.61,306.24 L 819.29,307.60 L 815.61,308.75 L 811.66,309.67 L 807.49,310.35 L 803.17,310.78 L 798.78,310.94 L 794.39,310.84 L 790.09,310.48 L 785.93,309.86 L 782.00,309.00 L 608.00,264.00 L 604.36,262.91 L 601.07,261.60 L 598.20,260.10 L 595.78,258.44 L 593.86,256.64 L 592.47,254.74 L 591.64,252.77 L 591.39,250.75 L 591.70,248.74 L 592.59,246.75 L 594.03,244.83 L 596.00,243.00 L 647.00,202.50 L 649.47,200.80 L 652.39,199.26 L 655.71,197.90 L 659.39,196.75 L 663.34,195.83 L 667.51,195.15 L 671.83,194.72 L 676.22,194.56 L 680.61,194.66 L 684.91,195.02 L 689.07,195.64 L 693.00,196.50 Z" fill="#b9cee2" stroke="#6188a8" stroke-width="2"/>
+<path d="M 828.00,243.00 L 825.53,244.70 L 822.61,246.24 L 819.29,247.60 L 815.61,248.75 L 811.66,249.67 L 807.49,250.35 L 803.17,250.78 L 798.78,250.94 L 794.39,250.84 L 790.09,250.48 L 785.93,249.86 L 782.00,249.00 L 608.00,204.00 L 604.36,202.91 L 601.07,201.60 L 598.20,200.10 L 595.78,198.44 L 593.86,196.64 L 592.47,194.74 L 591.64,192.77 L 591.39,190.75 L 591.70,188.74 L 592.59,186.75 L 594.03,184.83 L 596.00,183.00 L 596.00,228.00 L 594.03,229.83 L 592.59,231.75 L 591.70,233.74 L 591.39,235.75 L 591.64,237.77 L 592.47,239.74 L 593.86,241.64 L 595.78,243.44 L 598.20,245.10 L 601.07,246.60 L 604.36,247.91 L 608.00,249.00 L 782.00,294.00 L 785.93,294.86 L 790.09,295.48 L 794.39,295.84 L 798.78,295.94 L 803.17,295.78 L 807.49,295.35 L 811.66,294.67 L 815.61,293.75 L 819.29,292.60 L 822.61,291.24 L 825.53,289.70 L 828.00,288.00 Z" fill="#dbeafe" stroke="#2563eb" stroke-width="2.2"/>
+<path d="M 867.00,109.50 L 870.64,110.59 L 873.93,111.90 L 876.80,113.40 L 879.22,115.06 L 881.14,116.86 L 882.53,118.76 L 883.36,120.73 L 883.61,122.75 L 883.30,124.76 L 882.41,126.75 L 880.97,128.67 L 879.00,130.50 L 828.00,171.00 L 825.53,172.70 L 822.61,174.24 L 819.29,175.60 L 815.61,176.75 L 811.66,177.67 L 807.49,178.35 L 803.17,178.78 L 798.78,178.94 L 794.39,178.84 L 790.09,178.48 L 785.93,177.86 L 782.00,177.00 L 608.00,132.00 L 604.36,130.91 L 601.07,129.60 L 598.20,128.10 L 595.78,126.44 L 593.86,124.64 L 592.47,122.74 L 591.64,120.77 L 591.39,118.75 L 591.70,116.74 L 592.59,114.75 L 594.03,112.83 L 596.00,111.00 L 647.00,70.50 L 649.47,68.80 L 652.39,67.26 L 655.71,65.90 L 659.39,64.75 L 663.34,63.83 L 667.51,63.15 L 671.83,62.72 L 676.22,62.56 L 680.61,62.66 L 684.91,63.02 L 689.07,63.64 L 693.00,64.50 Z" fill="#e9d5b5" stroke="#9b7651" stroke-width="2"/>
+<g stroke="#94a3b8" stroke-dasharray="6 5" stroke-width="1.5"><path d="M664 66 V189"/><path d="M876 119 V245"/></g>
+<g stroke="#64748b" stroke-width="1.5" fill="none">
+<path d="M600 114 L629 114 L650 90"/>
+<path d="M603 214 H623 L671 193"/>
+<path d="M602 296 H632 L664 272"/>
+</g>
+</g><text x="502" y="151" font-size="14" font-weight="700">Flat upper rib</text><text x="502" y="170" font-size="13" fill="#475569">stiff plan outline</text>
+<text x="502" y="247" font-size="14" font-weight="700" fill="#1d4ed8">Curved skin</text><text x="502" y="265" font-size="13" fill="#475569">thin smooth card</text>
+<text x="502" y="330" font-size="14" font-weight="700">Flat lower rib</text><text x="502" y="349" font-size="13" fill="#475569">matching outline</text>
+<text x="708" y="402" text-anchor="middle" font-size="13" fill="#475569">Exploded view · dry fit before fixing</text>
+<rect x="28" y="450" width="904" height="162" rx="14" fill="#fff" stroke="#cbd5e1"/>
+<text x="48" y="482" font-weight="700">3. Unroll the path, then allow for the seam</text>
+<rect x="56" y="508" width="786" height="42" rx="3" fill="#dbeafe" stroke="#2563eb" stroke-width="1.8"/>
+<rect x="842" y="508" width="26" height="42" fill="url(#hatch)" stroke="#d97706" stroke-width="1.8"/>
+<path d="M842 502 V557" stroke="#b45309" stroke-width="2" stroke-dasharray="4 4"/>
+<text x="449" y="535" text-anchor="middle" font-size="16" font-weight="700" fill="#1d4ed8">242.83 mm ideal perimeter</text>
+<path d="M855 558 V572 H806" stroke="#b45309" stroke-width="1.5" fill="none"/><text x="800" y="578" text-anchor="end" font-size="14" fill="#b45309">8 mm overlap</text>
+<text x="56" y="584" font-size="17" font-weight="700">Trial length ≈ 250.83 mm</text>
+<text x="56" y="603" font-size="13" fill="#475569">Mark actual join on a dry-fit strip: thickness and bend behaviour can change the required length.</text>
+</g></svg>

@@ -72,6 +72,22 @@
     {
       "title": "Oriental Motor stepper motor basics",
       "url": "https://www.orientalmotor.com/stepper-motors/technology/stepper-motor-basics.html"
+    },
+    {
+      "title": "Arduino UNO R3 official pinout",
+      "url": "https://docs.arduino.cc/static/c57a658e0f7afad334f6f73e82dfd83d/A000066-full-pinout.pdf"
+    },
+    {
+      "title": "Arduino transistor motor control",
+      "url": "https://docs.arduino.cc/learn/electronics/transistor-motor-control/"
+    },
+    {
+      "title": "Microchip AN3343 low-side MOSFET gate drivers",
+      "url": "https://www.microchip.com/content/dam/mchp/documents/APID/ProductDocuments/ProductBrief/AN3343-Application-Note-DS90003343.pdf"
+    },
+    {
+      "title": "Texas Instruments: MOSFET selection and switching losses",
+      "url": "https://www.ti.com/lit/an/sdaa165b/sdaa165b.pdf"
     }
   ],
   "factual_review": {

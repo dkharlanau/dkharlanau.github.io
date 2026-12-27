@@ -8,7 +8,7 @@ verified: true
 robots: index,follow
 sitemap: true
 last_reviewed: 2026-12-19
-last_modified_at: 2026-12-26
+last_modified_at: 2026-12-27
 evidence_review_mode: selective_or_heuristic
 review_method: "Editorial and source review; drawing geometry and image layout checked offline. No physical mock-up or participant result claimed."
 search_intent: "how to test a product enclosure for sight lines and control access with a paper mock-up"
@@ -52,13 +52,13 @@ Think about the tabletop parking guide from the previous lessons. It has a dista
 
 ## The problem: a good signal behind a bad edge
 
-This is the difference between the space a product occupies and the space people use around it. We can draw the enclosure exactly from the front and measure it with a ruler. But the user does not always look at that front view. They may approach the guide from above, from the side, or from a chair. A control that seems conveniently placed when we hold the object in our hands may become difficult to reach when it is sitting at the far end of the desk. That is why I would begin with the place and the task before working on the enclosure.
+This is the difference between the space a product occupies and the space people use around it. We can draw the enclosure exactly from the front and measure it with a ruler. But the user does not always look at that front view. They may approach the guide from above, from the side, or from a chair. A control that seems conveniently placed when we hold the object in our hands may become difficult to reach when it is sitting at the far end of the desk. Start with the place and the task before working on the enclosure.
 
 For a first prototype, put a written message on a piece of cardboard. Place it at the intended position on the desk. Look at it from the places where you would normally use it, before adding any electronics. The context here is an unpowered paper mock-up of a small tabletop learning guide, not a certified enclosure or a safety device. Our aim is to understand visibility, access and maintenance in a harmless model. We are not using paper to prove that electrical or thermal protection is adequate.
 
 Introduce a simple idea called a sight line. Imagine a straight line between your eye and a point on the message. If the line crosses an opaque wall, you cannot see that point. If the line passes above the wall, the point may be visible. The height of the window's edge, the depth of the card behind it and the height of your eye determine the result. In a flat side drawing, we can understand the basic geometry without a complicated three-dimensional model.
 
-Say the bottom line of text is twenty millimetres above the desk, and the label sits sixty millimetres behind the front edge of the box. Imagine two illustrative viewpoints, both one hundred millimetres in front of that edge. The first eye position is one hundred and eighty millimetres above the desk; the second is seventy millimetres above it. At the front edge, the line from the higher eye to the lower text passes eighty millimetres above the desk. The line from the lower eye passes at about thirty-nine millimetres. A lip forty-five millimetres high leaves the first line clear, but blocks the second. Reducing the lip to twenty-five millimetres clears both in this simple drawing. These are not recommended dimensions or measured human eye positions. They are numbers for understanding a relationship.
+Say the bottom line of text is twenty millimetres above the desk, and the label sits sixty millimetres behind the front edge of the box. Compare two illustrative viewpoints, both one hundred millimetres in front of that edge. The first eye position is one hundred and eighty millimetres above the desk; the second is seventy millimetres above it. At the front edge, the line from the higher eye to the lower text passes eighty millimetres above the desk. The line from the lower eye passes at about thirty-nine millimetres. A lip forty-five millimetres high leaves the first line clear, but blocks the second. Reducing the lip to twenty-five millimetres clears both in this simple drawing. These are not recommended dimensions or measured human eye positions. They are numbers for understanding a relationship.
 
 To improve visibility we could remove part of the front wall, bring the label toward the front or change the angle of the label. None of those choices requires us to make the text brighter. We might choose a slightly larger opening instead of removing the lip completely, if we need that lip for support. But the opening has thickness, edges and different viewing angles. A real design should be tested with the complete text and the other walls in place. A clear line to one point does not prove that the whole message will be readable.
 
@@ -73,7 +73,7 @@ Aircraft displays and workstation screens are different from our cardboard guide
 
 The first job is to provide information. It includes the light, words, sensor opening, perhaps a symbol or a scale. If the information is on the outside, it should be visible from the normal position of the person using it. If the sensor is inside, it still needs a clear route to observe the thing it measures. A decorative grille is not automatically invisible to an ultrasonic sensor, a camera or a light sensor. Its effect depends on how the module works. Avoid covering a sensor simply because the front view looks better with a continuous surface; check the component's documentation and compare the actual reading with and without the intended cover later.
 
-The second job is interaction. Imagine a button beside the display. A person wants to acknowledge a reminder or choose a mode. Draw the button as a paper circle on the front, then use a finger to see whether reaching it covers the words. We can even use a paper outline of a hand to compare alternative positions without electronics. The button is not just a point. The finger arrives along a path, touches an area and then moves away. The surrounding space may need to accept that movement as well. A decorative recess can make a control harder to reach; a raised tab might make it easier to locate but also easier to press accidentally. We should decide which problem matters in the intended use.
+The second job is interaction. Put a paper button beside the display. A person wants to acknowledge a reminder or choose a mode. Draw the button as a paper circle on the front, then use a finger to see whether reaching it covers the words. We can even use a paper outline of a hand to compare alternative positions without electronics. The button is not just a point. The finger arrives along a path, touches an area and then moves away. The surrounding space may need to accept that movement as well. A decorative recess can make a control harder to reach; a raised tab might make it easier to locate but also easier to press accidentally. We should decide which problem matters in the intended use.
 
 One person may operate the guide with the right hand and another with the left. If the control is on a side wall, the direction of approach will be different. A control on the front might be easy to see, but the user may cover the display exactly when it is giving feedback. For a design with only one occasional button, I would keep its purpose and location obvious and leave clear space between it and the information area. The paper comparison does not tell us how much force the final switch needs or which shape is comfortable for everyone. It tells us which candidates are worth developing.
 
@@ -83,7 +83,7 @@ Picture the enclosure as a little room. People need a window to see into it, spa
 
 ## Give each layer a purpose
 
-Imagine an exploded drawing of the tabletop guide. At the bottom there is a base that supports the assembly. Above it, a board rests on its planned supports. A removable cover gives access to the board. At the front, the display or label has its own opening and support. The cable exits through a chosen side of the case, and there is room to remove the plug without forcing it against a wall. A paper model can represent those parts with different colors and thicknesses even though none of them is electrically active.
+Separate the parts of the tabletop guide in an exploded drawing. At the bottom there is a base that supports the assembly. Above it, a board rests on its planned supports. A removable cover gives access to the board. At the front, the display or label has its own opening and support. The cable exits through a chosen side of the case, and there is room to remove the plug without forcing it against a wall. A paper model can represent those parts with different colors and thicknesses even though none of them is electrically active.
 
 This view makes it easier to choose materials. The base may need to be stiff because it supports the object. The front surface may need to be smooth because it carries a label. A curved wall might only need to maintain an outline, while separate internal supports bear the load. If I try to make every part from one thick, difficult-to-bend material, I may make assembly harder for no useful reason. If I make every part from a thin decorative material, walls may flex and look uneven. We should choose the structure and finish for their jobs, not because a single material looks attractive in a photograph.
 
@@ -97,6 +97,29 @@ There is an equally important constraint once the electronics become real. Cardb
 <figcaption>Separate the structural parts from the surface and the access paths. The illustration is an unpowered paper concept, not a wiring or machining plan.</figcaption>
 </figure>
 
+## Make a rounded corner without fighting the material
+
+There is a small design choice that can save a surprising amount of work at the cutting table. A rounded edge and a rounded surface are not always the same thing. Take a desk object with a flat top and bottom, both shaped like the same rounded rectangle. Its vertical side wall can be made from a strip of thin card because it bends around the perimeter in only one direction. The top and bottom do not need to bend at all.
+
+Now try to cover a ball with that same strip. The surface curves across the strip as well as along it. A flat sheet cannot follow that shape without changing its dimensions somewhere, making folds or being divided into pieces. Geometry, not the quality of the adhesive, is part of the problem. Designers call surfaces that can be flattened without stretching or tearing *developable surfaces*. The [Rhino surface development guide](https://docs.mcneel.com/rhino/8/help/en-us/commands/unrollsrf.htm) explains why cylinders can be unrolled but doubly curved surfaces generally cannot.
+
+For a paper desk housing, I would start with two matching flat outlines and a continuous smooth side wall. The stiff card or corrugated board can establish the shape of the top and bottom. Small internal ribs can support the wall instead of asking the decorative skin to bridge a large empty space. Thin dense card is a candidate for the curved wall; it may take a more even curve than a thick sheet. Corrugated board consists of liners around a fluted core, as described by the [European Federation of Corrugated Board Manufacturers](https://www.fefco.org/node/1716). Its behaviour when bent depends on the material and the direction of the flutes. Test scraps in both directions before choosing a wall material.
+
+How much card do we need? We can calculate a first estimate from the shape. Use a teaching outline eighty millimetres wide and fifty millimetres deep, with a ten-millimetre corner radius. Each long straight section is sixty millimetres, and each short straight section is thirty. Together the four straight sections give one hundred and eighty millimetres.
+
+Each rounded corner is one quarter of a circle with a ten-millimetre radius. Put all four corners together and you get a full circle. Its length is about sixty-three millimetres. The complete perimeter is therefore about two hundred and forty-three millimetres. If we choose an eight-millimetre overlap along a straight back wall, the strip estimate becomes about two hundred and fifty-one millimetres. The [arc-length relationship](https://openstax.org/books/precalculus-2e/pages/5-1-angles) is the small bit of mathematics behind that calculation.
+
+<figure>
+  <img src="/assets/img/from-electronics-to-product/lesson-07-rounded-wall.svg" width="960" height="640" loading="lazy" decoding="async" alt="Rounded rectangle plan with 80 by 50 millimetre reference dimensions, 10 millimetre corner radius and straight sides 60 and 30. Four quarter circles combine into one circle. An exploded view shows two matching flat ribs, a separate smooth side strip and an overlap on a straight back edge. A flat strip has a nominal 242.83 millimetre path plus 8 millimetre overlap.">
+  <figcaption>The ideal side-wall reference develops into a rectangular strip. The same thickness reference must be used around the complete outline. The drawing is an unpowered design exercise, not a printable cutting template.</figcaption>
+</figure>
+
+The estimate is not the final cut length. We must decide which surface the eighty and fifty describe. A strip wrapped outside an inner cardboard rib travels farther than a line around the inside of the strip. If we specify the outer size of the product, the internal support must be smaller. The material can also compress or spring back as it bends. A radius measured on the inner face is not automatically the radius of the middle or outside face.
+
+A simple experiment is more useful than a guess about material thickness. Wrap a small scrap gently around a cylindrical object with the intended corner size. Release it and inspect the face for creases, cracking or separation. Use two unpowered paper outlines held at the intended spacing, and wrap a temporary strip around their edges. Mark where the ends meet while keeping the sides straight. Leave the seam on a flat side where it can be supported, rather than trying to join two pieces at a curved corner. Once the dry fit looks right, choose an adhesive suitable for that material from its instructions. Confirm on a scrap that it does not wrinkle the visible surface. A wet adhesive can change the shape of a thin paper wall.
+
+To solve a rough corner, correct the template, check whether the sheet can follow the curve, and establish a smooth support before applying a finish. A decorative covering cannot make an unsupported cavity rigid. Nor should it hide a service opening or connect surfaces that need to move independently. Keep this experiment on the unpowered mock-up. Nothing about a smooth cardboard surface proves that it is suitable around live electronics, a hot component or a moving mechanism.
+
 ## Treat the finish as an engineering choice
 
 Suppose we have found a shape that works from both intended viewing positions. We still need to choose how the surface looks and feels. Make two copies of the same label, one from plain matte paper and one covered with shiny transparent tape. In ordinary light they could both be readable. Under a lamp, the shiny sample might reflect a bright light exactly where the words are. The shape has not changed. The surface has changed the information reaching our eyes.
@@ -109,13 +132,13 @@ In product design people sometimes use the word affordance for the actions a thi
 
 ## What to keep in a first prototype
 
-I would test one small paper case before investing time in a beautiful full housing. Start with two alternatives of the front edge, keep the same label and compare the standing and seated positions. Mark a possible control and try reaching it from both sides. Put a paper rectangle representing the board on the proposed base, use another piece for the cover, and see if the plug and board copies can leave in the intended sequence. Then compare surface samples without moving the enclosure. Take a photo or make a sketch of each change and note which requirement it improved. There is no need to solve every question with a single mock-up.
+Test one small paper case before investing time in a beautiful full housing. Start with two alternatives of the front edge, keep the same label and compare the standing and seated positions. Mark a possible control and try reaching it from both sides. Put a paper rectangle representing the board on the proposed base, use another piece for the cover, and see if the plug and board copies can leave in the intended sequence. Then compare surface samples without moving the enclosure. Take a photo or make a sketch of each change and note which requirement it improved. There is no need to solve every question with a single mock-up.
 
 The order matters. If the label is blocked by the wall, selecting a new finish will not restore the missing line of sight. If the cable cannot be disconnected, a softer material on the handle will not make the service path clear. If the grip is fine but the surface catches a reflection, we can work on the label rather than changing the whole case. Separating these questions makes each design decision smaller and less expensive. It also prevents two changed variables from making us misunderstand why one version works better.
 
 We can even calculate a few geometric questions offline. A simple side-view calculation can tell us whether a straight sight line crosses the top of a rectangular lip. A drawing can show whether the projected hand area overlaps the label. A paper service path can compare available space against required clearance. These are checks of assumptions, not actual readings from a person or proof of physical fit. If the drawing passes, the next step is to check the actual paper model under intended conditions. If the drawing fails, we can often improve the plan before cutting anything.
 
-The three words I would remember are eye, hand and cable. The eye needs a clear view of the message. The hand needs enough space to perform an action without hiding the information. The cable and the components need a path for installation and removal. Then check the surface and the material separately. When a prototype fails, ask which of these responsibilities failed before changing the design. That is how an enclosure becomes part of a useful product instead of just a box around electronics.
+The three words to remember are eye, hand and cable. The eye needs a clear view of the message. The hand needs enough space to perform an action without hiding the information. The cable and the components need a path for installation and removal. Then check the surface and the material separately. When a prototype fails, ask which of these responsibilities failed before changing the design. That is how an enclosure becomes part of a useful product instead of just a box around electronics.
 
 ## After listening: compare two paper cases
 
@@ -132,7 +155,7 @@ You need paper or spare cardboard, tape, a pencil and the cue card from Lesson 0
 
 ### Check the drawn paths before cutting
 
-Save the Python example as `shape_checks.py` and run `python3 shape_checks.py`. It uses only standard-library arithmetic; it requires no hardware, CAD package or network. All numbers describe a illustrative side-view and front-view paper model, not an Arduino board, a SPINE part, or actual measurements of a person's hand or eye. The drawn front lip is five millimetres thick; we check both edges, and both text points, from both planned viewpoints. The two-millimetre reserve is an example geometry assumption, not a manufacturing or ergonomic standard. The hand rectangles are projected masks in one front view, not physical volumes. The three service clearances are independent straight-line paper paths for the plug, cover and tray; they are deliberately not a fit proof or a cutting template.
+Save the Python example as `shape_checks.py` and run `python3 shape_checks.py`. It uses only standard-library arithmetic; it requires no hardware, CAD package or network. All numbers describe an illustrative side-view and front-view paper model, not an Arduino board, a SPINE part, or actual measurements of a person's hand or eye. The drawn front lip is five millimetres thick; we check both edges, and both text points, from both planned viewpoints. The two-millimetre reserve is an example geometry assumption, not a manufacturing or ergonomic standard. The hand rectangles are projected masks in one front view, not physical volumes. The three service clearances are independent straight-line paper paths for the plug, cover and tray; they are deliberately not a fit proof or a cutting template.
 
 ~~~python
 from fractions import Fraction as F
@@ -253,9 +276,65 @@ Paper or card is the material in this mock-up. The finish is what the eye sees o
 For the glare principle, see [OSHA's guide to workstation lighting and glare](https://www.osha.gov/etools/computer-workstations/workstation-environment). It discusses displays and lighting, not this prototype. Reading a paper label in two conditions is a useful design check, not a product or accessibility certification.
 
 
+### Calculate a rounded-wall estimate
+
+Use Python 3 and no hardware. The plan dimensions belong to a single mathematical reference surface, not to the external and internal faces at once. The assumed overlap must fit a straight portion of the selected back side. This is an ideal geometric estimate, not a bend allowance for real card. In the last numerical cases, the reference outline is offset by one millimetre in all directions; this illustrates the difference between two geometric surfaces, not a material-specific correction.
+
+~~~python
+import math
+
+def wrap(w, d, r, overlap):
+    # All dimensions on ONE flat plan reference, in millimetres.
+    if not all(type(x) in (int, float) and math.isfinite(x)
+               for x in (w, d, r, overlap)):
+        raise ValueError("finite numeric dimensions required")
+    if w <= 0 or d <= 0 or not 0 <= r <= min(w, d)/2:
+        raise ValueError("impossible rounded outline")
+    if overlap < 0 or overlap > w - 2*r:
+        raise ValueError("overlap cannot fit the chosen straight side")
+    straight = 2*(w-2*r) + 2*(d-2*r)
+    curved = 2*math.pi*r
+    return straight, curved, straight+curved+overlap
+
+straight, arc, length = wrap(80, 50, 10, 8)
+checks = [
+    straight == 180,
+    math.isclose(arc, 20*math.pi),
+    math.isclose(length, 188+20*math.pi),
+    round(length, 2) == 250.83,
+    wrap(80, 50, 0, 8) == (260, 0, 268),
+    math.isclose(wrap(80, 50, 10, 0)[2], length-8),
+    math.isclose(wrap(80, 50, 10, 12)[2], length+4),
+    math.isclose(wrap(160, 100, 20, 16)[2], 2*length),
+    # Compare ideal parallel outlines 1 mm outward/inward.
+    math.isclose(wrap(82, 52, 11, 8)[2]-length, 2*math.pi),
+    math.isclose(length-wrap(78, 48, 9, 8)[2], 2*math.pi),
+    math.isclose(wrap(80, 50, 25, 0)[2], 60+50*math.pi),
+    wrap(80, 50, 10, 60)[2] > length,
+]
+for check in checks:
+    assert check
+bad = [
+    (80, 50, 26, 8), (80, 50, -1, 8), (0, 50, 0, 0),
+    (80, -50, 10, 8), (80, 50, 10, -1), (80, 50, 10, 61),
+    (80, 50, 10, float("nan")), (80, 50, True, 8),
+]
+for args in bad:
+    try:
+        wrap(*args)
+    except ValueError:
+        pass
+    else:
+        raise AssertionError(("accepted invalid outline", args))
+print(f"{len(checks)+len(bad)} paper geometry checks passed; strip {length:.2f} mm")
+~~~
+
+Expected: `20 paper geometry checks passed; strip 250.83 mm`. Start with a trial strip and mark the actual overlap during dry fitting. Compare two scraps at the same corner radius and record whether they crease or spring back. Do not cut the final material from the calculated value alone. No structural strength, physical fit, adhesive or safety result is claimed.
+
 ## Update log
 
 <ul class="ai-lesson-log" role="list" aria-labelledby="update-log">
+  <li><time datetime="2026-12-27">2026-12-27</time><span>Added the rounded-wall design principle, ideal strip length, three-dimensional paper illustration and 20 offline geometry checks. No real material bend, cut, adhesive or powered-enclosure test performed.</span></li>
   <li><time datetime="2026-12-26">2026-12-26</time><span>Expanded the spoken lesson with sight-line reasoning, interaction and service paths, material responsibilities, and finish comparison. Added an exploded paper illustration and 29 offline checks; 11 faulty variants rejected. No physical model, hardware fit or participant results claimed.</span></li>
   <li><time datetime="2026-12-19">2026-12-19</time><span>Added a surface comparison for reading in two lighting conditions and finding a grip by touch.</span></li>
   <li><time datetime="2026-12-19">2026-12-19</time><span>Added side views and a paper enclosure test for sight lines, reach and cable clearance.</span></li>

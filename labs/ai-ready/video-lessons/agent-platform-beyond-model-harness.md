@@ -12,7 +12,7 @@ last_reviewed: 2026-12-12
 evidence_review_mode: selective_or_heuristic
 review_method: "Agent page-level editorial review: Review harness versus runtime/control-plane responsibilities and four recovery cases; vendor experience remains attributed. Original talk and transcript were not independently rechecked in this pass; no live SAP or vendor experiment claimed."
 search_intent: "reliable enterprise agent platform sandbox state and recovery"
-last_modified_at: 2026-12-24
+last_modified_at: 2026-12-27
 hide_global_cta: true
 tags: [ai, video-learning, architecture, sap, evaluation]
 career_impact: mapped
@@ -45,6 +45,8 @@ semantic_links:
 ---
 # The Agent Was Fine. The Platform Failed.
 
+**A reliable agent platform must be able to recover a result without letting an obsolete worker change it.**
+
 ## The problem: a good answer can disappear
 
 A sales analyst asks an assistant to compare two monthly reports. The calculation is simple. April shows a hundred and twenty-eight units, May shows a hundred and seventeen. May is down by eleven.
@@ -53,7 +55,7 @@ The worker finishes the calculation, but its process stops before the answer rea
 
 Where would you start investigating? We could examine the prompt and the language model, but neither explains why a result that we already calculated has disappeared.
 
-To build an agent that people can depend on, we have to think about the software that receives the request, runs the work, saves the result and lets the user recover it after something goes wrong. Those responsibilities belong to the platform around the agent.
+To build an agent people can depend on, we have to look beyond the model. Which software accepts the request, runs the work and saves the result? How can the user recover it after something goes wrong? Those responsibilities belong to the platform around the agent.
 
 ## Where the LLM, agent and worker fit
 
@@ -99,7 +101,41 @@ Move the stop to just after the transaction. The browser might not have received
 
 This is a useful way to design a hook in real code. Define what event triggers it, which arguments it receives, what it needs to save, and what the application does if it fails. We can then test the component separately. A prompt that asks an agent to remember its answer would not provide the same guarantee when the process restarts.
 
-In our read-only local practice, there is a single simple job path. A shared platform with several concurrent workers needs an enforced ownership and version policy so a late attempt cannot replace a newer result. The small database exercise isn't designed to prove that larger policy.
+Our first local practice follows a single job path. It shows what another worker can recover after a stop, not how several workers should share responsibility.
+
+## When a second worker takes over
+
+So far our worker either finished its job or stopped. That is a convenient way to learn how the save hook works. But in a real platform the dispatcher cannot always distinguish a stopped worker from a slow one.
+
+Return to our report comparison. The first worker starts at nine. It opens the two agreed reports and begins its calculation. For this example, the platform gives that worker five minutes to finish or confirm that it is still doing useful work.
+
+At five past nine, it has heard nothing from the worker. Perhaps the machine stopped. Perhaps there is a broken network connection. The platform has a waiting analyst and has to make a reasonable recovery decision. It gives the work to a second worker.
+
+Now the first worker comes back at six past nine. It may still be perfectly capable of calling the save hook. The calculation may even be correct. But it no longer owns the job. If we allow both workers to save a result, which one should the analyst see?
+
+This is why a timeout cannot be our only control. It allows the platform to try again. It does not physically stop another process from running.
+
+We need two pieces of information in the job record. The first is a lease, which is a claim to work on the job for a limited time. The second is an attempt number. When the platform assigns the first worker, it saves attempt one and an expiry. If that claim expires and the platform assigns another worker, it creates attempt two. Reassigning the work changes the current attempt in the job record.
+
+When a worker finishes, the save hook needs more than the job identifier and the result. It also needs the attempt it received when it started. The application checks the job's current status, current attempt and whether the claim has expired. We can store the result and the completed state only while that claim is valid.
+
+Notice the timing here. A worker might read the job and see that attempt one is still active. Before it saves the report, a second worker acquires attempt two. A check at the beginning of the calculation did not prevent the late save. Even a separate check just before writing leaves a gap between those two actions.
+
+The useful control is at the place that accepts the result. The job service makes a conditional database update. It asks the database to store the report and mark the job complete only if this is still the active attempt and the lease is still valid. The condition and the update belong to one database operation. If no row changed, the worker has no successful completion to announce.
+
+You may hear this called fencing. The new attempt number acts as a fence between work that is current and work that used to be current. The number itself is not magic. It works because the receiving service checks it before accepting a write. Nor is the number a password. The application must also establish the caller's identity and bind the attempt to the correct job.
+
+The learner's experiment uses two connections to the same local SQLite file. First, one connection claims the report job. A second connection tries to claim it before expiry, and gets no new assignment. At the expiry boundary, the first claim is no longer valid. The second connection can acquire the job and receives attempt two. Now we can deliberately send the old worker's result, using a clearly different number to make an accidental overwrite visible.
+
+That old update should change nothing. The saved job should still belong to attempt two. Only the new worker can commit the result, minus eleven. Another late arrival after completion must also change nothing. In a normal read-only calculation a worker might compute the same number twice; the point of the deliberately wrong number in our rehearsal is to make the ownership rule easy to check.
+
+A database such as SQLite can keep these small state changes together in a transaction. For this local example, the claim operation acquires a write transaction, updates the attempt number and expiry, reads the new number, then commits. The calculation runs outside that transaction. Holding a database write lock while an LLM thinks or another service responds would block work that has nothing to do with this report. For a larger platform, choose a job store and conditional update mechanism appropriate to its concurrency and recovery requirements.
+
+Time is another design choice. Use the clock of the authority managing these claims, and establish what happens at the expiry boundary. Do not let a delayed worker extend its own authority by reporting an earlier time. The practice uses a controlled clock so we can reproduce the boundary. A real implementation needs a consistent time comparison at the claim and completion operations, plus a policy for renewing, cancelling and recovering claims.
+
+There is also an important limit. Our save hook protects the local report record. If a worker can send a purchase order to another application, that separate application does not automatically know which claim is current. A late worker could still send an order before its local save is refused. For that operation we need authority checks and a duplicate-protection or reconciliation contract at the external boundary too. A local database cannot undo an accepted order in another system.
+
+For a single process that runs a quick calculation, all this may be unnecessary. When several workers can recover the same outstanding job, however, we need a clear answer to a practical question: which attempt is still allowed to finish? Lease expiry makes recovery possible. A conditional write makes the old attempt's result unacceptable. Together, and within their actual scope, they give us a more reliable foundation for an agent platform.
 
 ## When the same rule is not enough
 
@@ -174,12 +210,177 @@ In the code, find `choose_comparison`, `compare_reports` and `after_compare` in 
 
 <h2 id="speak-it-through">Speak it through</h2>
 
-Close the article and take about a minute to explain the path aloud: request, worker, agent, model, tool and hook. Then say what a new worker should do if the hook already saved the result. What changes if the tool submitted an order instead?
+Close the article and take about a minute to explain the path aloud: request, worker, agent, model, tool and hook. Then say what a new worker should do if the hook already saved the result. Why should an obsolete attempt be refused even if its calculation is correct? What changes if the tool submitted an order instead?
 
 <details>
 <summary>What to listen for in your answer</summary>
-<p>The worker runs the agent; the LLM suggests a tool; Python compares the reports; the hook saves the result. Reopen the job record first. Reuse a complete result or rerun the read-only tool on the saved versions. For an order, verify the original reference with the receiving system or stop for review.</p>
+<p>The worker runs the agent; the LLM suggests a tool; Python compares the reports; the hook saves the result. Reopen the job record first. Reuse a complete result or rerun the read-only tool on the saved versions. The job service must reject an obsolete or expired attempt when saving the result. For an order, verify the original reference with the receiving system or stop for review.</p>
 </details>
+
+## Practice: give a recovered job only one current owner
+
+Save this independent example as `claim_result.py` and run `python3 claim_result.py` with Python 3.11 or newer. It uses an actual temporary SQLite database and two connections. The supplied integer times represent the job service's controlled clock; they are not measured wall-clock durations. Each claim receives a monotonically increasing attempt number scoped to a job, not to every job in the system. For this exercise, each caller is assumed to have been authenticated and its job and attempt bound by the service. No LLM, queue, real reports, external write or production authorization is involved.
+
+Predict the state after each call: a second claim before expiry must fail; at the boundary the first attempt can no longer finish and the next claim becomes attempt two. Both before and after the new attempt saves its result, an obsolete completion must change nothing. The conditional update protects the local state. The genuine SQLite write-lock test also demonstrates that the competing connection can receive a busy error while a write transaction is held. An operational database error is not a successful claim. In a real implementation handle contention and uncertain commits explicitly, and evaluate time at the authority's actual operation boundary.
+
+~~~python
+"""Two SQLite connections, a controlled service clock and a read-only job."""
+from contextlib import closing
+from pathlib import Path
+import sqlite3
+import tempfile
+
+JOB = "compare-april-may"
+
+def claim(db, job, now, lease):
+    if type(now) is not int or type(lease) is not int or now < 0 or lease <= 0:
+        raise ValueError("invalid service time or lease")
+    db.execute("BEGIN IMMEDIATE")
+    try:
+        changed = db.execute(
+            """UPDATE jobs SET attempt = attempt + 1, status = 'running',
+                      expires = ?
+               WHERE id = ? AND (status = 'waiting'
+                        OR (status = 'running' AND expires <= ?))""",
+            (now + lease, job, now),
+        ).rowcount
+        token = None
+        if changed == 1:
+            token = db.execute(
+                "SELECT attempt FROM jobs WHERE id = ?", (job,)
+            ).fetchone()[0]
+        db.commit()
+        return token
+    except BaseException:
+        db.rollback()
+        raise
+
+def finish(db, job, token, result, now):
+    if type(now) is not int or now < 0 or type(token) is not int or token <= 0:
+        raise ValueError("invalid service time or attempt")
+    # The job service supplies now; the worker does not choose the clock.
+    with db:
+        changed = db.execute(
+            """UPDATE jobs SET result = ?, status = 'complete'
+               WHERE id = ? AND status = 'running'
+                 AND attempt = ? AND expires > ?""",
+            (result, job, token, now),
+        ).rowcount
+    return changed == 1
+
+def read(db, job=JOB):
+    return db.execute(
+        "SELECT status, attempt, expires, result FROM jobs WHERE id = ?",
+        (job,),
+    ).fetchone()
+
+def verify():
+    count = 0
+    def check(actual, expected):
+        nonlocal count
+        assert actual == expected, (actual, expected)
+        count += 1
+
+    with tempfile.TemporaryDirectory() as directory:
+        path = Path(directory) / "reports.sqlite"
+        with closing(sqlite3.connect(path, timeout=0)) as a, closing(
+            sqlite3.connect(path, timeout=0)
+        ) as b:
+            with a:
+                a.execute("""CREATE TABLE jobs (
+                    id TEXT PRIMARY KEY, status TEXT NOT NULL,
+                    attempt INTEGER NOT NULL, expires INTEGER,
+                    result INTEGER)""")
+                a.executemany(
+                    "INSERT INTO jobs VALUES (?, 'waiting', 0, NULL, NULL)",
+                    ((JOB,), ("other-job",), ("expired-job",), ("fresh-job",),
+                     ("rolled-back-job",)),
+                )
+
+            check(read(b), ("waiting", 0, None, None))
+            # Only one connection can hold the database write transaction.
+            a.execute("BEGIN IMMEDIATE")
+            try:
+                claim(b, JOB, 0, 5)
+            except sqlite3.OperationalError as exc:
+                check(exc.sqlite_errorcode == sqlite3.SQLITE_BUSY, True)
+            else:
+                raise AssertionError("overlapping writer was accepted")
+            finally:
+                a.rollback()
+            check(read(b), ("waiting", 0, None, None))
+
+            first = claim(a, JOB, 0, 5)
+            check(first, 1)
+            check(read(b), ("running", 1, 5, None))
+            check(claim(b, JOB, 4, 5), None)
+            check(finish(a, JOB, first, -11, 5), False)
+            check(read(b), ("running", 1, 5, None))
+            second = claim(b, JOB, 5, 5)
+            check(second, 2)
+            check(read(a), ("running", 2, 10, None))
+            check(finish(a, JOB, first, 999, 6), False)
+            check(read(b), ("running", 2, 10, None))
+            check(finish(b, JOB, second, -11, 6), True)
+            check(read(a), ("complete", 2, 10, -11))
+            check(finish(a, JOB, first, 999, 7), False)
+            check(finish(b, JOB, second, 999, 7), False)
+            check(read(a), ("complete", 2, 10, -11))
+            check(claim(a, JOB, 11, 5), None)
+            check(read(b), ("complete", 2, 10, -11))
+
+            # A rollback must not allocate an enduring attempt.
+            a.execute("BEGIN IMMEDIATE")
+            a.execute("UPDATE jobs SET attempt=42 WHERE id='rolled-back-job'")
+            a.rollback()
+            check(claim(b, "rolled-back-job", 12, 5), 1)
+            check(read(a, "rolled-back-job"), ("running", 1, 17, None))
+
+            # The identity is the job plus its attempt, not a global attempt ID.
+            check(finish(a, "other-job", second, 999, 13), False)
+            check(read(b, "other-job"), ("waiting", 0, None, None))
+            check(claim(a, "other-job", 13, 5), 1)
+            check(finish(a, "other-job", 1, -11, 14), True)
+            check(read(b, "other-job"), ("complete", 1, 18, -11))
+            check(read(b), ("complete", 2, 10, -11))
+
+            check(claim(a, "expired-job", 20, 5), 1)
+            check(finish(b, "expired-job", 1, -11, 26), False)
+            check(read(a, "expired-job"), ("running", 1, 25, None))
+            check(claim(b, "expired-job", 26, 5), 2)
+            check(finish(b, "expired-job", 2, -11, 30), True)
+
+            check(claim(a, "fresh-job", 40, 5), 1)
+            check(finish(a, "fresh-job", 1, -11, 44), True)
+            check(read(b, "fresh-job"), ("complete", 1, 45, -11))
+            check(claim(a, "missing-job", 50, 5), None)
+            check(finish(b, "missing-job", 1, -11, 50), False)
+
+            for bad in ((-1, 5), (0, 0), (0, True)):
+                try:
+                    claim(a, JOB, *bad)
+                except ValueError:
+                    count += 1
+                else:
+                    raise AssertionError("invalid lease accepted")
+            try:
+                finish(b, JOB, True, 999, 5)
+            except ValueError:
+                count += 1
+            else:
+                raise AssertionError("invalid attempt accepted")
+
+    print(f"{count} claim and completion checks passed")
+
+if __name__ == "__main__":
+    verify()
+~~~
+
+Expected: `41 claim and completion checks passed`. The first worker receives attempt one. It cannot save at expiry, even before a second worker takes over. A new claim returns attempt two, which can save minus eleven before its own expiry. Two late completions and a second claim after completion are blocked. Ten deliberately wrong variants fail the local checks, including ignoring the attempt, accepting at expiry, overlooking the job identity, or overwriting a completed result.
+
+This is a sequential interleaving and real SQLite transaction exercise with two connections, not a load test, crash/power-loss test, distributed clock, renewal protocol or distributed lock implementation. The comparison result is a prepared value. The original single-worker exercise still demonstrates the actual report calculation and inspection of persisted state separately. In a multi-worker service, keep computation outside the claim transaction, then enforce an authenticated attempt and a consistent expiry comparison at the authoritative write. A busy database requires a bounded retry/recovery policy, not a forged success. A downstream system must separately enforce any required authorization or idempotency at its own action boundary.
+
+References: [SQLite transactions](https://www.sqlite.org/lang_transaction.html) and the [Python SQLite cursor and transaction reference](https://docs.python.org/3.11/library/sqlite3.html#sqlite3.Cursor.rowcount). The exercise demonstrates only the stated local model.
 
 **Recovery problem.** A worker can finish a side effect before it saves a completion status. A replacement worker needs the original request ID and an authoritative way to check that result before it retries.
 
@@ -352,6 +553,7 @@ Related: [Build and Operate](/labs/ai-ready/build-operate/) · [Safe Handoffs](/
 ## Update log
 
 <ul class="ai-lesson-log" role="list" aria-labelledby="update-log">
+  <li><time datetime="2026-12-27">2026-12-27</time><span>Expanded the read-aloud report case with lease expiry, attempt fencing and conditional completion. Added a two-connection SQLite practice with 41 checks and ten deliberately incorrect variants; retained the single-worker and status/version exercises. No production concurrency or model test.</span></li>
   <li><time datetime="2026-12-24">2026-12-24</time><span>Reworked the read-aloud narrative for the solo episode; retained the practical lesson and stable URL. <a href="https://github.com/dkharlanau/dkharlanau.github.io/pull/740">Publication record</a>.</span></li>
   <li><time datetime="2026-12-22">2026-12-22</time><span>Added a status replay for late, duplicate and conflicting report updates.</span></li>
   <li><time datetime="2026-12-21">2026-12-21</time><span>Added a workflow-version exercise for resuming a saved report job after an upgrade or rollback.</span></li>
