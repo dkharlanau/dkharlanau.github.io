@@ -46,7 +46,10 @@ export function workspace(data) {
     const linked = (caseSkills[review?.id] || []).map(id => data.skills[id]).filter(Boolean);
     const matched = rank(skills, query, s => [s.title + ' ' + s.tags.join(' '), s.outputs.join(' ')], limit);
     const routes = review?.id ? [workflow(caseWorkflows[review.id])].filter(Boolean) :
-      rank(data.workflows, query, w => [w.id + ' ' + w.task, w.skills.join(' ') + ' ' + w.input], Math.min(limit, 7));
+      rank(data.workflows, query, w => [
+        w.id + ' ' + w.task,
+        [w.input, ...w.skills, ...data.skills[w.skills[0]].tags].join(' ')
+      ], limit);
     return {
       review,
       skills: [...new Set([...linked, ...matched])].slice(0, limit),

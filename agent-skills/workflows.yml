@@ -44,3 +44,8 @@
   server: sap-assessment-mcp
   tools: [list_assessment_tracks, search_assessment_cases, build_practice_set]
   result: Explain one reasoning gap and repeat the exercise with a changed assumption.
+- id: prototype
+  task: Review electronics and industrial design for Arduino, ESP32 and Raspberry Pi prototypes
+  input: Intended use, actual inventory, exact revisions, signals, power path, enclosure and unresolved hazards
+  skills: [prototype-review, acceptance-criteria, failure-mode-resilience-review]
+  result: Trace the limiting interface, compare a simpler option and define an unpowered test. For connected designs also check replay and recovery. Keep safety and release decisions open.

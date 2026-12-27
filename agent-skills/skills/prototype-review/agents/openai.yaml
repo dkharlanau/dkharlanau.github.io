@@ -1,0 +1,4 @@
+interface:
+  display_name: "Prototype Review"
+  short_description: "Check boards, power, enclosures and failure cases"
+  default_prompt: "Use $prototype-review to compare my boards, find the first unsafe assumption and plan an unpowered test."

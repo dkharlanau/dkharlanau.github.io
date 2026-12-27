@@ -6,6 +6,11 @@ import subprocess
 import sys
 from zipfile import ZIP_DEFLATED, ZipFile
 
+if __package__:
+    from .pack_prototype_skill import FILES as PROTOTYPE_FILES, SKILL as PROTOTYPE
+else:
+    from pack_prototype_skill import FILES as PROTOTYPE_FILES, SKILL as PROTOTYPE
+
 ROOT = Path(__file__).resolve().parents[1]
 SITE = "https://dkharlanau.github.io/"
 RAW = "https://raw.githubusercontent.com/dkharlanau/dkharlanau.github.io/main/"
@@ -161,6 +166,8 @@ def pack(output, *, desk=False):
         files.add(entry["url"].lstrip("/"))
     mapping = json.loads((ROOT / "ai/skill-map.json").read_bytes())
     files.update(record["path"] for record in mapping["skills"].values())
+    # The hardware reviewer also needs its board data and local rule engine.
+    files.update((PROTOTYPE / name).as_posix() for name in PROTOTYPE_FILES)
     files.update(f"agent-skills/profiles/{key}.yml" for key in mapping["profiles"])
     for path in tracked:
         if path.startswith("agent-skills/skills/") and path.endswith((".md", ".csv", ".yaml", ".yml")):

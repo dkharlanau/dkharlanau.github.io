@@ -1,0 +1,64 @@
+/* Use the existing contract editor controls, study table and agent handoff. */
+.dc-workbench.prototype-review { max-width: var(--container-wide); }
+.prototype-review :is(p, li) { max-width: 68ch; }
+.prototype-review :is(section, details, form, .dc-field) { min-width: 0; }
+.prototype-review :is(section, form) { scroll-margin-top: calc(var(--header-height) + var(--space-5)); }
+.prototype-review .lab-intro { margin-bottom: var(--space-6); }
+.prototype-review .lab-intro h1 { margin-block: var(--space-3); }
+.prototype-start, .prototype-columns { display: grid; gap: var(--space-4); align-items: start; }
+.prototype-start {
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  max-width: var(--container-content);
+  align-items: center;
+}
+.prototype-start label { font-weight: 600; }
+.prototype-jump { display: none; }
+.prototype-review #review-mode { margin-top: var(--space-3); }
+.prototype-columns {
+  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+  gap: var(--space-7);
+  margin-top: var(--space-5);
+  border-top: 1px solid var(--color-border);
+  padding-block: var(--space-5);
+}
+.prototype-columns h2 { margin-top: 0; }
+.prototype-columns :is(h2, h3, p, li, label, summary, pre) { overflow-wrap: anywhere; }
+.prototype-columns .dc-field small { font-size: var(--text-sm); color: var(--color-text-muted); }
+.prototype-columns .dc-grid { gap: 0 var(--space-3); }
+.prototype-columns .dc-grid .dc-field { justify-content: end; }
+.prototype-columns fieldset { min-width: 0; margin: 0; padding: 0; border: 0; }
+.prototype-columns fieldset label {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-height: 44px;
+  cursor: pointer;
+}
+.prototype-columns fieldset input[type="checkbox"] {
+  width: var(--text-base);
+  height: var(--text-base);
+  min-height: 0;
+  margin: 0;
+  flex-shrink: 0;
+  accent-color: var(--color-accent);
+}
+.prototype-columns .dc-actions { gap: var(--space-3); }
+.prototype-answer .agent-connection__actions .btn--quiet { padding-inline: 0; border: 0; }
+.prototype-review :is(.prototype-answer, .agent-connection__prompt) pre { max-width: 100%; }
+.prototype-review #review-import { margin-top: var(--space-3); }
+.prototype-review :is(#review-status, #comparison-status, #import-status):empty { display: none; }
+@media (max-width: 920px) {
+  .prototype-jump { display: inline-flex; min-height: 44px; align-items: center; }
+  .prototype-columns { grid-template-columns: minmax(0, 1fr); gap: var(--space-5); }
+  .prototype-answer { border-top: 1px solid var(--color-border); padding-top: var(--space-5); }
+}
+@media (max-width: 430px), (min-width: 921px) and (max-width: 1080px) {
+  .dc-workbench.prototype-review select { font-size: 1rem; padding-inline: var(--space-3) var(--space-5); }
+}
+@media (max-width: 650px) {
+  .prototype-start { grid-template-columns: minmax(0, 1fr); gap: var(--space-2); }
+}
+@media print {
+  .prototype-start, .prototype-jump, #review-export, #review-form, #review-mode { display: none; }
+  .prototype-columns { display: block; }
+}

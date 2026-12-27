@@ -1,0 +1,8 @@
+skills:
+  - name: prototype-review
+    title: Prototype Review
+    category: physical-product
+    source_page: labs/from-electronics-to-product/agent.md
+    path: agent-skills/skills/prototype-review/SKILL.md
+    outputs: [Board comparison, Safety and interface checks, Unpowered test plan]
+    tags: [electronics, prototyping, Arduino, ESP32, Raspberry Pi, Pico, GPIO, I2C, ADC, sensors, motors, servos, firmware, industrial-design, enclosures, safety]

@@ -27,7 +27,7 @@
       "type": "discovery",
       "description": "Choose a task, reusable skills and optional local MCP tools.",
       "url": "https://dkharlanau.github.io/.well-known/agent-skills/skill-map.md",
-      "sha256": "2425df209e672ae5544bdcb47d172426b47b281eff56e82537a9e477fdec54ce"
+      "sha256": "92567059d09b0e1eff4de25ee2920d26d8f9fc0c676126481ee7354c7f6d9053"
     }
   ]
 }

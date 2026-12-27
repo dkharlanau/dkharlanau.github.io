@@ -413,6 +413,20 @@ outside the quotation. The optional assistant prompt reuses the agent-connection
 disclosure and copy control. Keep a single reading column in `assets/search-canvas.css`.
 If the index is unavailable or several decisions match, ordinary search still works.
 
+## prototype-review
+
+Candidate at [/labs/from-electronics-to-product/agent/](/labs/from-electronics-to-product/agent/).
+The brief and its current findings sit side by side on wide screens. On a phone
+the findings follow the form and the review action moves focus to the result.
+Use the existing documentation contract editor field layout, shared buttons and
+callouts, stacked study table and agent connection copy fallback. The route owns
+only the layout for comparison and kit selection.
+
+Keep unknowns distinct from zero, remove stale exports on invalid input and
+preserve a manual path if the script or board data is unavailable. Inputs and
+the optional comparison stay in the current tab until the reader exports a file
+or copies the review. The result never authorises wiring or product release.
+
 ## documentation-contract-editor
 
 Status: candidate.

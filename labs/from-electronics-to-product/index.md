@@ -10,7 +10,7 @@ verified: true
 robots: index,follow
 sitemap: true
 last_reviewed: 2026-12-16
-last_modified_at: 2026-12-26
+last_modified_at: 2026-12-27
 review_method: "Editorial review of the course sequence, starter exercises and linked technical references. No hardware construction or test results are claimed."
 search_intent: "How to turn an Arduino or ESP32 electronics prototype into a useful physical product"
 hide_global_cta: true
@@ -64,6 +64,8 @@ I work in SAP and enterprise systems, where I spend a lot of time asking what a 
 This is a course for solution architects, systems and business analysts, SAP consultants and developers who want to build something physical and understand the engineering behind it. It follows a decision I care about in process automation: when is there enough evidence to act, and where should the system stop and ask? You'll start with a circuit, give it behaviour, design how a person uses it, then decide how it fits into a wider process.
 
 **Start with what you have.** The first exercises can be planned or tried on paper. An Arduino-compatible starter board, a breadboard, an LED with a suitable resistor and a basic sensor are enough for early bench work. A multimeter helps you check your assumptions. CAD comes later; a printer, an ESP32, an AI account and an SAP system aren't prerequisites.
+
+**[Open the prototype review agent →](/labs/from-electronics-to-product/agent/)** Compare Arduino, ESP32 and Raspberry Pi boards, check power and pin conflicts, and take a test plan to ChatGPT or Codex.
 
 <section class="product-course-programmes" aria-labelledby="product-course-programmes-heading">
   <h2 id="product-course-programmes-heading">Course modules</h2>
@@ -324,6 +326,8 @@ The original run checks 44 assertions and four explicit rejection cases. These c
 The restart case creates a new in-memory station while keeping the receiver and a prepared confirmation in memory. It assumes unique run IDs and trusted local inputs. It does not prove that a real device can save and recover its pending event, that its clock and measurements remain current, or that another computer receives or commits a message over a network. Use the durable-record exercise in [Lesson 12](/labs/from-electronics-to-product/build-for-the-day-it-fails/) when you are ready to design those responsibilities. Do not add a motor or a powered mechanism to this capstone just to demonstrate the state machine.
 
 ### Decide what to build next from the evidence
+
+[Review the station with the prototype agent](/labs/from-electronics-to-product/agent/). Try the wireless counter, then switch the job to a local cue. Which pin conflict changes, and which measurement still needs a reference?
 
 If the paper path works but a person misses the cue, change the enclosure or the cue before adding more electronics. If an actual sensor later cannot distinguish the two marked positions reliably, check the placement and measurements from lessons two and three. If the measurement is reliable but it repeatedly starts an inspection for the same box, change the state logic. If a completed inspection disappears or counts twice on another screen, investigate the confirmation and receipt boundary rather than replacing the sensor.
 

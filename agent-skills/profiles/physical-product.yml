@@ -1,0 +1,7 @@
+---
+profile: physical-product
+description: Review a hardware prototype, specify acceptance checks and test recovery in a connected workflow.
+skills:
+  - prototype-review
+  - acceptance-criteria
+  - failure-mode-resilience-review

@@ -32,6 +32,7 @@ agent-skills/
     solution-architecture.yml
     integration-architecture.yml
     sap-ams.yml
+    physical-product.yml
     full-professional.yml
   skills/                   # Individual agent skill packages
     <skill-name>/
@@ -56,6 +57,9 @@ python3 agent-skills/exporters/export_codex_skills.py --profile sap-ams
 
 # Export another profile
 python3 agent-skills/exporters/export_codex_skills.py --profile integration-architecture
+
+# Review physical prototypes and test failure cases
+python3 agent-skills/exporters/export_codex_skills.py --profile physical-product
 
 # Export all skills
 python3 agent-skills/exporters/export_codex_skills.py --all
@@ -89,6 +93,7 @@ Profiles are role-based skill collections. They help you install only the skills
 | `solution-architecture` | architecture-decision-record | Architecture decisions |
 | `integration-architecture` | interface-ownership, integration-observability | Integration design and operations |
 | `sap-ams` | incident-triage, root-cause-analysis, change-impact-analysis, operational-knowledge-capture, recurring-ticket-pattern-analysis, interface-ownership, data-quality-root-cause | SAP AMS operations |
+| `physical-product` | prototype-review, acceptance-criteria, failure-mode-resilience-review | [From Electronics to Product](https://dkharlanau.github.io/labs/from-electronics-to-product/agent/) board, interface, enclosure and failure checks |
 | `full-professional` | All 12 skills | Complete professional set |
 
 ## How to validate skills

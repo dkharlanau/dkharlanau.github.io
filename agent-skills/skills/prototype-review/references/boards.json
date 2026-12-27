@@ -1,0 +1,226 @@
+{
+  "version": 1,
+  "checked": "2026-12-27",
+  "boards": {
+    "uno-r3": {
+      "name": "Arduino UNO R3",
+      "model": "ATmega328P · A000066",
+      "logic": 5,
+      "pinLimit": 20,
+      "fit": "A simple local cue with documented 5 V parts. The course LED example uses this revision.",
+      "watch": "Keep serial pins D0 and D1 free while debugging. Check port and supply limits separately from the 20 mA per-pin maximum.",
+      "refs": [
+        "uno",
+        "unoPins"
+      ]
+    },
+    "uno-r4": {
+      "name": "Arduino UNO R4 Minima",
+      "model": "RA4M1 · ABX00080",
+      "logic": 5,
+      "pinLimit": 8,
+      "fit": "A 5 V design that needs an analogue output. Check the library and pin functions again when moving from the R3.",
+      "watch": "The pinout lists 8 mA per pin and 60 mA overall. Recalculate every LED branch and the simultaneous load.",
+      "refs": [
+        "r4",
+        "r4Pins"
+      ]
+    },
+    "esp32": {
+      "name": "ESP32-DevKitC V4",
+      "model": "ESP32-WROOM-32E",
+      "logic": 3.3,
+      "wifi": true,
+      "fit": "A wireless counter with a local fallback. Test the sensor while the radio is busy.",
+      "watch": "Use a single documented power input. On this classic ESP32, check boot straps, input-only pins and ADC2 conflicts with Wi-Fi. WROVER uses GPIO16 and 17 internally.",
+      "refs": [
+        "devkit",
+        "espGpio",
+        "espLevels",
+        "espModule"
+      ]
+    },
+    "s3": {
+      "name": "ESP32-S3-DevKitC-1 v1.1",
+      "model": "ESP32-S3-WROOM-1-N8R8",
+      "logic": 3.3,
+      "wifi": true,
+      "fit": "A wireless device that needs native USB or extra memory. Budget pins for both.",
+      "watch": "Octal PSRAM takes GPIO35–37 on this module. The RGB LED is on GPIO38 on v1.1 and GPIO48 on the initial board. Check the USB pins too.",
+      "refs": [
+        "s3Kit",
+        "s3Module",
+        "s3Gpio",
+        "espLevels"
+      ]
+    },
+    "pico": {
+      "name": "Raspberry Pi Pico",
+      "model": "RP2040 · first generation",
+      "logic": 3.3,
+      "fit": "Repeatable sampling or pulse capture without a radio. Use a hardware peripheral or programmable I/O when timing matters.",
+      "watch": "Separate VSYS and VBUS from the 3.3 V logic rail. Only GP26–28 are external ADC inputs. Check header fit before making the case.",
+      "refs": [
+        "pico",
+        "series",
+        "rpFunctions"
+      ]
+    },
+    "pico-w": {
+      "name": "Raspberry Pi Pico W",
+      "model": "RP2040 · first generation",
+      "logic": 3.3,
+      "wifi": true,
+      "fit": "Pulse capture with Wi-Fi. Keep acquisition independent of network delays.",
+      "watch": "Check the wireless board pinout and antenna clearance. The status LED is controlled through the wireless chip. Recheck any plain Pico example.",
+      "refs": [
+        "picoW",
+        "series",
+        "rpFunctions"
+      ]
+    },
+    "pi5": {
+      "name": "Raspberry Pi 5",
+      "model": "Linux single-board computer · 40-pin header",
+      "logic": 3.3,
+      "wifi": true,
+      "linux": true,
+      "fit": "A Linux camera pipeline or a local file service. A small controller can own timing when the operating system is busy.",
+      "watch": "Use logical GPIO numbers. The header has digital GPIO and separate power pins. Analogue sensors need an external converter. Check cooling, USB loads and the recommended 5 V, 5 A supply.",
+      "refs": [
+        "pi5",
+        "piHeader"
+      ]
+    }
+  },
+  "sources": {
+    "uno": [
+      "Arduino UNO Rev3 specifications",
+      "https://store.arduino.cc/products/arduino-uno-rev3"
+    ],
+    "unoPins": [
+      "UNO R3 pinout, page 1",
+      "https://docs.arduino.cc/resources/pinouts/A000066-full-pinout.pdf"
+    ],
+    "r4": [
+      "UNO R4 Minima hardware",
+      "https://docs.arduino.cc/hardware/uno-r4-minima/"
+    ],
+    "r4Pins": [
+      "R4 Minima pinout, page 1",
+      "https://docs.arduino.cc/resources/pinouts/ABX00080-full-pinout.pdf"
+    ],
+    "devkit": [
+      "ESP32-DevKitC V4 power options and headers",
+      "https://docs.espressif.com/projects/esp-dev-kits/en/latest/esp32/esp32-devkitc/user_guide.html"
+    ],
+    "espGpio": [
+      "ESP-IDF GPIO restrictions for ESP32",
+      "https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-reference/peripherals/gpio.html"
+    ],
+    "espLevels": [
+      "Espressif GPIO voltage tolerance",
+      "https://docs.espressif.com/projects/esp-faq/en/latest/hardware-related/hardware-design.html"
+    ],
+    "s3Kit": [
+      "DevKitC-1 v1.1 board and revision notes",
+      "https://docs.espressif.com/projects/esp-dev-kits/en/latest/esp32s3/esp32-s3-devkitc-1/user_guide_v1.1.html"
+    ],
+    "s3Module": [
+      "ESP32-S3-WROOM-1 ordering information",
+      "https://documentation.espressif.com/esp32-s3-wroom-1_wroom-1u_datasheet_en.pdf"
+    ],
+    "s3Gpio": [
+      "ESP-IDF GPIO restrictions for ESP32-S3",
+      "https://docs.espressif.com/projects/esp-idf/en/stable/esp32s3/api-reference/peripherals/gpio.html"
+    ],
+    "series": [
+      "Raspberry Pi Pico families and headers",
+      "https://www.raspberrypi.com/documentation/microcontrollers/pico-series.html"
+    ],
+    "pico": [
+      "Pico datasheet, pinout and power chain",
+      "https://pip-assets.raspberrypi.com/categories/610-raspberry-pi-pico/documents/RP-008307-DS-3-pico-datasheet.pdf"
+    ],
+    "picoW": [
+      "Pico W datasheet, wireless interface and layout",
+      "https://pip-assets.raspberrypi.com/categories/686-raspberry-pi-pico-w/documents/RP-008312-DS-3-pico-w-datasheet.pdf"
+    ],
+    "piHeader": [
+      "Raspberry Pi GPIO, numbering and driver guidance",
+      "https://www.raspberrypi.com/documentation/computers/raspberry-pi.html#40-pin-gpio-header"
+    ],
+    "pi5": [
+      "Raspberry Pi 5 specifications and power FAQ",
+      "https://www.raspberrypi.com/products/raspberry-pi-5/"
+    ],
+    "i2c": [
+      "NXP UM10204, section 3.1, SDA and SCL",
+      "https://www.nxp.com/docs/en/user-guide/UM10204.pdf"
+    ],
+    "servo": [
+      "Arduino servo power and current",
+      "https://docs.arduino.cc/learn/electronics/servo-motors/"
+    ],
+    "guarding": [
+      "HSE machinery safeguards",
+      "https://www.hse.gov.uk/work-equipment-machinery/introduction.htm"
+    ],
+    "electrical": [
+      "HSE electrical competence and isolation",
+      "https://www.hse.gov.uk/electricity/faq.htm"
+    ],
+    "battery": [
+      "CPSC warning about loose lithium-ion cells",
+      "https://www.cpsc.gov/Newsroom/News-Releases/2021/CPSC-Issues-Consumer-Safety-Warning-Serious-Injury-or-Death-Can-Occur-if-Lithium-Ion-Battery-Cells-Are-Separated-from-Battery-Packs-and-Used-to-Power-Devices"
+    ],
+    "cells": [
+      "IEC 62133-2, portable sealed lithium systems",
+      "https://webstore.iec.ch/en/publication/70017"
+    ],
+    "av": [
+      "IEC 62368-1, audio, video and ICT equipment",
+      "https://webstore.iec.ch/en/publication/69308"
+    ],
+    "control": [
+      "IEC 61010-1, measurement, control and laboratory equipment",
+      "https://webstore.iec.ch/en/publication/59769"
+    ],
+    "machinery": [
+      "ISO 12100, machinery risk assessment and reduction",
+      "https://www.iso.org/standard/12100"
+    ],
+    "red": [
+      "EU Radio Equipment Directive 2014/53/EU",
+      "https://eur-lex.europa.eu/eli/dir/2014/53/oj/eng"
+    ],
+    "fcc": [
+      "US 47 CFR §15.1, 2025 scope text",
+      "https://www.govinfo.gov/content/pkg/CFR-2025-title47-vol1/xhtml/CFR-2025-title47-vol1-sec15-1.html"
+    ],
+    "network": [
+      "NISTIR 8259A, IoT device capabilities",
+      "https://csrc.nist.gov/pubs/ir/8259/a/final"
+    ],
+    "espModule": [
+      "ESP32-WROOM-32E module, boot configuration",
+      "https://documentation.espressif.com/esp32-wroom-32e_esp32-wroom-32ue_datasheet_en.pdf"
+    ],
+    "rpFunctions": [
+      "RP2040 datasheet, GPIO function selection",
+      "https://pip-assets.raspberrypi.com/categories/814-rp2040/documents/RP-008371-DS-3-rp2040-datasheet.pdf"
+    ],
+    "espRange": [
+      "Arduino-ESP32 ADC ranges by chip and attenuation",
+      "https://docs.espressif.com/projects/arduino-esp32/en/latest/api/adc.html"
+    ],
+    "s3Sample": [
+      "ESP32-S3 ADC one-shot driver and Wi-Fi",
+      "https://docs.espressif.com/projects/esp-idf/en/stable/esp32s3/api-reference/peripherals/adc/adc_oneshot.html"
+    ],
+    "s3Stream": [
+      "ESP32-S3 continuous ADC driver limitations",
+      "https://docs.espressif.com/projects/esp-idf/en/stable/esp32s3/api-reference/peripherals/adc/adc_continuous.html"
+    ]
+  }
+}

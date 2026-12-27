@@ -15,6 +15,16 @@ test('browse all workflows, then follow a specific skill without running it', ()
   assert.ok(result.articles.some(a => /idoc/i.test(a.title)));
 });
 
+test('the hardware skill and workflow can be found by board, interface or load', () => {
+  for (const query of ['Arduino', 'ESP32 GPIO', 'Pico W', 'I2C', 'servo', 'motor', 'enclosure', 'industrial design']) {
+    const result = find(query);
+    assert.equal(result.workflows[0]?.id, 'prototype', query);
+    assert.equal(result.skills[0]?.name, 'prototype-review', query);
+    assert.match(brief(query), /prototype-review\/SKILL\.md/);
+  }
+  assert.equal(find('', 2).workflows.length, 2);
+});
+
 test('each decision connects to skills and a transferable passage', () => {
   for (const row of data.corpus.decisions) {
     const result = find(row.question);

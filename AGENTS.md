@@ -86,6 +86,10 @@ python3 agent-skills/exporters/export_codex_skills.py --profile sap-ams
 python3 agent-skills/exporters/export_claude_skills.py --profile sap-ams
 ```
 
+For electronics, embedded hardware or physical prototype work, use
+`agent-skills/skills/prototype-review/SKILL.md` and the relevant references.
+Recheck exact revisions and keep physical testing and product compliance separate from simulations.
+
 For a task, start with the [workflow map](https://dkharlanau.github.io/.well-known/agent-skills/skill-map.md).
 For an update, use the [refresh commands](https://github.com/dkharlanau/dkharlanau.github.io/blob/main/agent-skills/README.md#workflow-map).
 Edit the skill source, profile or `agent-skills/workflows.yml` and regenerate

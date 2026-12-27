@@ -74,6 +74,14 @@ Optional local tools on [sap-assessment-mcp](https://dkharlanau.github.io/mcp/sa
 
 Explain one reasoning gap and repeat the exercise with a changed assumption.
 
+### Review electronics and industrial design for Arduino, ESP32 and Raspberry Pi prototypes
+
+**Input** · Intended use, actual inventory, exact revisions, signals, power path, enclosure and unresolved hazards
+
+[prototype-review](https://raw.githubusercontent.com/dkharlanau/dkharlanau.github.io/main/agent-skills/skills/prototype-review/SKILL.md) → [acceptance-criteria](https://raw.githubusercontent.com/dkharlanau/dkharlanau.github.io/main/agent-skills/skills/acceptance-criteria/SKILL.md) → [failure-mode-resilience-review](https://raw.githubusercontent.com/dkharlanau/dkharlanau.github.io/main/agent-skills/skills/failure-mode-resilience-review/SKILL.md)
+
+Trace the limiting interface, compare a simpler option and define an unpowered test. For connected designs also check replay and recovery. Keep safety and release decisions open.
+
 ## Installation profiles
 
 From the repository root, export one profile with `python3 agent-skills/exporters/export_codex_skills.py --profile sap-ams`.
@@ -85,6 +93,7 @@ From the repository root, export one profile with `python3 agent-skills/exporter
 - [integration-architecture](https://raw.githubusercontent.com/dkharlanau/dkharlanau.github.io/main/agent-skills/profiles/integration-architecture.yml) · 2 skills
 - [lead-architect](https://raw.githubusercontent.com/dkharlanau/dkharlanau.github.io/main/agent-skills/profiles/lead-architect.yml) · 23 skills
 - [learning-publication](https://raw.githubusercontent.com/dkharlanau/dkharlanau.github.io/main/agent-skills/profiles/learning-publication.yml) · 2 skills
+- [physical-product](https://raw.githubusercontent.com/dkharlanau/dkharlanau.github.io/main/agent-skills/profiles/physical-product.yml) · 3 skills
 - [sap-ams](https://raw.githubusercontent.com/dkharlanau/dkharlanau.github.io/main/agent-skills/profiles/sap-ams.yml) · 17 skills
 - [sap-mdg](https://raw.githubusercontent.com/dkharlanau/dkharlanau.github.io/main/agent-skills/profiles/sap-mdg.yml) · 15 skills
 - [solution-architecture](https://raw.githubusercontent.com/dkharlanau/dkharlanau.github.io/main/agent-skills/profiles/solution-architecture.yml) · 5 skills
@@ -171,6 +180,10 @@ From the repository root, export one profile with `python3 agent-skills/exporter
 
 - [Learning Resource Publication](https://raw.githubusercontent.com/dkharlanau/dkharlanau.github.io/main/agent-skills/skills/learning-resource-publication/SKILL.md) · Validated learning metadata, Publication receipt, Written-versus-audio contract
 - [Technical Podcast Editorial](https://raw.githubusercontent.com/dkharlanau/dkharlanau.github.io/main/agent-skills/skills/technical-podcast-editorial/SKILL.md) · Recording-ready manuscript, Ear-edit review, Teach-back
+
+### Physical product
+
+- [Prototype Review](https://raw.githubusercontent.com/dkharlanau/dkharlanau.github.io/main/agent-skills/skills/prototype-review/SKILL.md) · Board comparison, Safety and interface checks, Unpowered test plan
 
 ### Problem solving
 
