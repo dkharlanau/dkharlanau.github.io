@@ -50,6 +50,8 @@ Idempotency is a property of a defined operation and its implementation. A broke
 
 In this hypothetical example, a purchasing application asks a receiver to create an order using request key `req-042`. The receiver creates the order, but its response is lost. The sender retries with the **same** key and the same intended operation. An endpoint that implements the agreed idempotency contract can recognize the retry and return the existing result rather than create another order.
 
+Before retrying an actual incident, search the receiver by a supported business reference or request key, consider whether the original request may still finish, and follow the owner's recovery procedure. A missing response alone does not establish that no order exists.
+
 ### Would you resend req-042 tomorrow?
 
 Assume the receiver protects each key for 24 hours from the first submission and its search screen can lag behind the write. The clock and lookup behaviour are fictional. These are the questions I would take to the receiver team.
