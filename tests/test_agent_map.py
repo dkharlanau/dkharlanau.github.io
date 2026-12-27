@@ -11,6 +11,7 @@ import yaml
 
 from scripts.check_agent_discovery import check
 from scripts.pack_agent_workspace import pack
+from scripts.pack_prototype_skill import FILES, SKILL
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -79,6 +80,8 @@ def test_workspace_uses_only_its_bundled_files(tmp_path, monkeypatch):
             assert link in kit.namelist()
         for item in json.loads(kit.read('ai/skill-map.json'))['skills'].values():
             assert hashlib.sha256(kit.read(item['path'])).hexdigest() == item['sha256']
+        for name in FILES:
+            assert kit.read((SKILL / name).as_posix()) == (ROOT / SKILL / name).read_bytes()
         guide = kit.read('DECISION-REVIEW.md').decode()
         for entry in json.loads(kit.read('ai/rag/decisions.json'))['entries']:
             assert '> ' + entry['excerpt'] in guide

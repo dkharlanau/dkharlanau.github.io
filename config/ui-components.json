@@ -997,6 +997,31 @@
       "documentation_anchor": "search-passage"
     },
     {
+      "id": "prototype-review",
+      "title": "Prototype review",
+      "status": "candidate",
+      "scope": "From Electronics to Product course",
+      "intent": "Compare a prototype against board limits and recheck a changed assumption.",
+      "selectors": [".prototype-review", ".prototype-columns", ".prototype-answer"],
+      "source_files": [
+        "assets/css/prototype-review.css",
+        "assets/js/prototype-review.mjs",
+        "labs/from-electronics-to-product/agent.md"
+      ],
+      "content_signals": ["hardware constraints", "board comparison", "unpowered test"],
+      "use_when": ["Reviewing a structured brief against explicit interface and fit checks."],
+      "avoid_when": ["Authorising powered work or claiming safety or certification."],
+      "accessibility": ["Visible labels, keyboard-accessible results, status text and manual copy fallback."],
+      "responsive": ["The review follows the controls on small screens. Board rows stack with column labels."],
+      "documentation_anchor": "prototype-review",
+      "examples": [
+        {
+          "source_file": "labs/from-electronics-to-product/agent.md",
+          "route": "/labs/from-electronics-to-product/agent/"
+        }
+      ]
+    },
+    {
       "id": "documentation-contract-editor",
       "title": "Documentation contract editor",
       "status": "candidate",

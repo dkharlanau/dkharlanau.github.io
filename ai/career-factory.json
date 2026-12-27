@@ -7,11 +7,11 @@
   "summary": {
     "skills": 43,
     "tracks": 6,
-    "lab_pages": 428,
-    "mapped": 239,
+    "lab_pages": 429,
+    "mapped": 240,
     "excluded": 4,
     "needs_decision": 185,
-    "decision_coverage_percent": 56.8
+    "decision_coverage_percent": 56.9
   },
   "track_stats": {
     "sales": {
@@ -7617,6 +7617,18 @@
       "state": "mapped",
       "career_impact": "mapped",
       "skills": [
+        "delivery-testing"
+      ],
+      "reason": ""
+    },
+    {
+      "source_file": "labs/from-electronics-to-product/agent.md",
+      "route": "/labs/from-electronics-to-product/agent/",
+      "title": "Prototype review agent",
+      "state": "mapped",
+      "career_impact": "mapped",
+      "skills": [
+        "delivery-lifecycle",
         "delivery-testing"
       ],
       "reason": ""

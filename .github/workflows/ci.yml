@@ -87,6 +87,8 @@ jobs:
           python3 scripts/build_decision_evidence.py _site
           python3 scripts/pack_agent_workspace.py --desk "$RUNNER_TEMP/decision-library.zip"
           cp "$RUNNER_TEMP/decision-library.zip" _site/assets/downloads/decision-library.zip
+          python3 scripts/pack_prototype_skill.py _site/assets/downloads
+          node --test tests/prototype_review.test.mjs
           unzip -q "$RUNNER_TEMP/decision-library.zip" -d "$RUNNER_TEMP/decision-library"
           node "$RUNNER_TEMP/decision-library/desk.mjs" verify
           node --test tests/decision_desk.test.mjs tests/workspace.test.mjs
@@ -114,6 +116,9 @@ jobs:
 
       - name: Run Decision Canvas persistence regression
         run: node tests/decision_canvas_copy_persistence.browser.mjs --site-dir _site
+
+      - name: Exercise the prototype review and offline handoff
+        run: node tests/prototype_review.browser.mjs
 
       - name: Upload visual smoke diagnostics
         if: failure()

@@ -24,6 +24,8 @@ on:
       - 'scripts/decision-desk/**'
       - 'scripts/desk.mjs'
       - 'scripts/pack_agent_workspace.py'
+      - 'scripts/pack_prototype_skill.py'
+      - 'labs/from-electronics-to-product/**'
       - 'atlas/**'
       - 'datasets/incident-lab/**'
       - 'labs/ai-ready/**'
@@ -157,6 +159,7 @@ jobs:
           python3 scripts/build_decision_evidence.py _site
           python3 scripts/pack_agent_workspace.py --desk "$RUNNER_TEMP/decision-library.zip"
           cp "$RUNNER_TEMP/decision-library.zip" _site/assets/downloads/decision-library.zip
+          python3 scripts/pack_prototype_skill.py _site/assets/downloads
 
       - name: Check hidden files and agent discovery before packaging
         run: python3 scripts/check_agent_discovery.py _site

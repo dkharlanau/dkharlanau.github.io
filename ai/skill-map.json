@@ -105,6 +105,17 @@
         "build_practice_set"
       ],
       "result": "Explain one reasoning gap and repeat the exercise with a changed assumption."
+    },
+    {
+      "id": "prototype",
+      "task": "Review electronics and industrial design for Arduino, ESP32 and Raspberry Pi prototypes",
+      "input": "Intended use, actual inventory, exact revisions, signals, power path, enclosure and unresolved hazards",
+      "skills": [
+        "prototype-review",
+        "acceptance-criteria",
+        "failure-mode-resilience-review"
+      ],
+      "result": "Trace the limiting interface, compare a simpler option and define an unpowered test. For connected designs also check replay and recovery. Keep safety and release decisions open."
     }
   ],
   "profiles": {
@@ -239,6 +250,11 @@
     "learning-publication": [
       "technical-podcast-editorial",
       "learning-resource-publication"
+    ],
+    "physical-product": [
+      "prototype-review",
+      "acceptance-criteria",
+      "failure-mode-resilience-review"
     ],
     "sap-ams": [
       "incident-triage",
@@ -1494,6 +1510,38 @@
       ],
       "url": "https://raw.githubusercontent.com/dkharlanau/dkharlanau.github.io/main/agent-skills/skills/learning-resource-publication/SKILL.md",
       "sha256": "72b9061337ecb572da840242664875dfb1bf106e8ecddaa16ccbafa2c0130a97"
+    },
+    "prototype-review": {
+      "name": "prototype-review",
+      "title": "Prototype Review",
+      "category": "physical-product",
+      "source_page": "labs/from-electronics-to-product/agent.md",
+      "path": "agent-skills/skills/prototype-review/SKILL.md",
+      "outputs": [
+        "Board comparison",
+        "Safety and interface checks",
+        "Unpowered test plan"
+      ],
+      "tags": [
+        "electronics",
+        "prototyping",
+        "Arduino",
+        "ESP32",
+        "Raspberry Pi",
+        "Pico",
+        "GPIO",
+        "I2C",
+        "ADC",
+        "sensors",
+        "motors",
+        "servos",
+        "firmware",
+        "industrial-design",
+        "enclosures",
+        "safety"
+      ],
+      "url": "https://raw.githubusercontent.com/dkharlanau/dkharlanau.github.io/main/agent-skills/skills/prototype-review/SKILL.md",
+      "sha256": "0223b9677e30f789e8607ee4cd4ad3ee0e278899ab6c6fd144d35d6e06c07f4d"
     },
     "research-with-coverage": {
       "name": "research-with-coverage",
