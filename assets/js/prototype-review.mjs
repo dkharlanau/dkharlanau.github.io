@@ -319,3 +319,89 @@ try {
 } catch {
   byId('review-loading').prepend('The interactive guide could not load. ');
 }
+
+// The trace is a separate review. A missing example must not disable board checks.
+async function startTrace() {
+  const base = new URL('../../agent-skills/skills/prototype-review/', import.meta.url);
+  const [{ checkTrace, traceText }, response] = await Promise.all([
+    import(new URL('scripts/trace.mjs', base)), fetch(new URL('references/trace.json', base))
+  ]);
+  if (!response.ok) return;
+  const example = await response.json();
+  const rule = byId('trace-rule');
+  const picker = byId('trace-import');
+  const status = byId('trace-status');
+  const output = byId('trace-output');
+  const result = byId('trace-result');
+  let revision = 0;
+  let current = null;
+
+  function clear() {
+    revision++;
+    current = null;
+    result.hidden = true;
+    output.textContent = '';
+    status.textContent = '';
+  }
+
+  function show(data, isExample) {
+    const report = checkTrace(data);
+    const affected = report.runs.reduce((n, row) => n + new Set(row.issues.map(item => item.ms)).size, 0);
+    current = data;
+    if (isExample) {
+      status.textContent = report.runs[0].knownActual === 2
+        ? 'One box stays · 2 counted instead of 1. The second press counts the same box twice.'
+        : 'A second box arrives · 1 counted instead of 2. The second box goes uncounted.';
+    } else {
+      const pairs = report.ambiguous.length;
+      status.textContent = report.decision + ' · ' + report.source + '. ' +
+        affected + (affected === 1 ? ' step needs' : ' steps need') + ' review. ' +
+        (pairs ? pairs + (pairs === 1 ? ' pair has' : ' pairs have') +
+          ' matching inputs and different targets.' : 'Inspect the recorded steps and limits below.');
+    }
+    output.textContent = traceText(report);
+    byId('trace-details').open = !isExample;
+    result.hidden = false;
+  }
+
+  function choose() {
+    clear();
+    picker.value = '';
+    byId('trace-file').hidden = rule.value !== 'file';
+    if (rule.value === 'file') {
+      status.textContent = 'Choose the example trace or a file in the same format.';
+      return;
+    }
+    const data = structuredClone(example);
+    for (const run of data.runs) run.steps.at(-1).actual = Number(rule.value);
+    show(data, true);
+  }
+
+  rule.addEventListener('change', choose);
+  picker.addEventListener('change', async () => {
+    clear();
+    const file = picker.files[0];
+    const request = revision;
+    status.textContent = file ? 'Checking trace…' : 'Choose a trace file.';
+    if (!file) return;
+    try {
+      if (file.size > 4194304) throw Error('Choose a trace file up to 4 MB.');
+      const data = JSON.parse(await file.text());
+      if (request === revision) show(data, false);
+    } catch (error) {
+      if (request !== revision) return;
+      status.textContent = 'Trace unavailable. ' + (error instanceof SyntaxError ? 'Choose valid JSON.' : error.message);
+      picker.value = '';
+    }
+  });
+  byId('save-trace').addEventListener('click', () => {
+    if (current) download('trace.json', JSON.stringify(current, null, 2) + '\n', 'application/json');
+  });
+  byId('save-trace-report').addEventListener('click', () => {
+    if (current) download('trace.txt', output.textContent, 'text/plain');
+  });
+  choose();
+  byId('trace-workspace').hidden = false;
+}
+
+startTrace().catch(() => { byId('trace-workspace').hidden = true; });

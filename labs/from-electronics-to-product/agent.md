@@ -24,7 +24,7 @@ tags: [electronics, prototyping, industrial-design, embedded-systems]
     <a href="/labs/from-electronics-to-product/">From Electronics to Product</a>
     <h1>Prototype review agent</h1>
     <p>Why does a sensor stop reporting when Wi-Fi starts? Try the counter below or review your own board, power budget and enclosure.</p>
-    <p><a href="#board-guide">Board guide</a> · <a href="#bench-guide">Tools and safety</a> · <a href="#use-the-skill">Use in ChatGPT or Codex</a></p>
+    <p><a href="#event-check">Test a counter</a> · <a href="#board-guide">Board guide</a> · <a href="#bench-guide">Tools and safety</a> · <a href="#use-the-skill">Use in ChatGPT or Codex</a></p>
   </header>
   <div id="review-loading" role="status">The interactive review needs JavaScript. You can also use the <a href="#bench-guide">manual checks</a> and <a href="#use-the-skill">download the skill</a>.</div>
   <div id="review-workspace" hidden>
@@ -91,6 +91,39 @@ tags: [electronics, prototyping, industrial-design, embedded-systems]
       </section>
     </div>
   </div>
+  <section class="dc-section" id="event-check" aria-labelledby="event-title">
+    <h2 id="event-title">Did the same box get counted twice?</h2>
+    <p>Someone confirms a box. The sensor loses sight of it for one reading. When it returns, the person presses again. Should the counter add one?</p>
+    <p>In one run the box stayed put. In the other, a second box arrived during the gap. Both runs produced the same sensor and button readings. Try each rule on this invented example.</p>
+    <div id="trace-workspace" hidden>
+      <div class="dc-field">
+        <label for="trace-rule">What happens on the second press?</label>
+        <select id="trace-rule">
+          <option value="1">Count it</option>
+          <option value="0">Ignore it</option>
+          <option value="file">Check my trace</option>
+        </select>
+      </div>
+      <div class="dc-field" id="trace-file" hidden>
+        <label for="trace-import">Choose a trace JSON file</label>
+        <input type="file" id="trace-import" accept=".json,application/json" aria-describedby="trace-hint">
+        <p class="dc-note" id="trace-hint">Use anonymous labels. The file stays in this tab. The checker compares the supplied steps without running your firmware.</p>
+      </div>
+      <p class="dc-result" id="trace-status" role="status"></p>
+      <div id="trace-result" hidden>
+        <details id="trace-details">
+          <summary>Inspect the comparison</summary>
+          <pre id="trace-output" class="dc-output" tabindex="0"></pre>
+        </details>
+        <div class="dc-actions">
+          <button class="btn btn--secondary" type="button" id="save-trace">Save trace JSON</button>
+          <button class="btn btn--quiet" type="button" id="save-trace-report">Save findings</button>
+        </div>
+      </div>
+    </div>
+    <p>Counting again duplicates the first box. Ignoring the press misses the new one. Try a separate handoff mark or a manual tally. A longer timeout alone cannot tell those two stories apart.</p>
+    <p><a href="/agent-skills/skills/prototype-review/references/firmware/">How to test your firmware</a> · <a href="/agent-skills/skills/prototype-review/references/trace.json" download>Example trace (JSON)</a></p>
+  </section>
   <section class="dc-section" id="board-guide" aria-labelledby="guide-title">
     <h2 id="guide-title">Which board fits the job?</h2>
     <p>A box arrives at an inspection mark. A small controller can show a local cue. Wireless reporting adds a second question. What happens to the count if the message arrives twice? Choose a Linux computer when the work actually needs a camera application or an operating system.</p>
@@ -164,7 +197,8 @@ tags: [electronics, prototyping, industrial-design, embedded-systems]
       <p>After reviewing the files, place the extracted <code>prototype-review</code> folder under <code>.agents/skills/</code> in a project. Ask <code>$prototype-review</code> to check a design. See <a href="https://developers.openai.com/codex/skills/">Codex skills</a> for discovery and scope.</p>
       <p>From the extracted skill directory with Node.js 20 or later, run the example or use a saved project JSON file.</p>
       <pre><code>node scripts/run.mjs --case counter
-node scripts/run.mjs project.json --json</code></pre>
+node scripts/run.mjs project.json --json
+node scripts/run.mjs --trace references/trace.json</code></pre>
     </details>
     <p><a href="/agent-skills/skills/prototype-review/references/method/">Review method</a> · <a href="/agent-skills/skills/prototype-review/references/electronics/">Electrical checks</a> · <a href="/agent-skills/skills/prototype-review/references/product/">Product design</a> · <a href="/agent-skills/skills/prototype-review/references/safety/">Safety and standards</a> · <a href="/agent-skills/skills/prototype-review/references/examples/">Worked examples</a></p>
     <p><a href="/labs/from-electronics-to-product/#capstone">Return to the inspection station exercise</a></p>

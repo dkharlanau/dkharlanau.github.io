@@ -1,0 +1,31 @@
+{
+  "target": "Counter v2",
+  "tested": "Counter v2",
+  "source": "example",
+  "sampleMs": 100,
+  "reportMs": 500,
+  "runs": [
+    {
+      "name": "One box stays",
+      "steps": [
+        {"ms": 0,   "ref": "-", "sensor": "clear",   "down": false, "ready": false, "expect": 0, "actual": 0},
+        {"ms": 100, "ref": "A", "sensor": "present", "down": false, "ready": true,  "expect": 0, "actual": 0},
+        {"ms": 200, "ref": "A", "sensor": "present", "down": true,  "ready": true,  "expect": 1, "actual": 1},
+        {"ms": 300, "ref": "A", "sensor": "invalid", "down": false, "ready": false, "expect": 0, "actual": 0},
+        {"ms": 400, "ref": "A", "sensor": "present", "down": false, "ready": true,  "expect": 0, "actual": 0},
+        {"ms": 500, "ref": "A", "sensor": "present", "down": true,  "ready": true,  "expect": 0, "actual": 1}
+      ]
+    },
+    {
+      "name": "A second box arrives",
+      "steps": [
+        {"ms": 0,   "ref": "-", "sensor": "clear",   "down": false, "ready": false, "expect": 0, "actual": 0},
+        {"ms": 100, "ref": "A", "sensor": "present", "down": false, "ready": true,  "expect": 0, "actual": 0},
+        {"ms": 200, "ref": "A", "sensor": "present", "down": true,  "ready": true,  "expect": 1, "actual": 1},
+        {"ms": 300, "ref": "-", "sensor": "invalid", "down": false, "ready": false, "expect": 0, "actual": 0},
+        {"ms": 400, "ref": "B", "sensor": "present", "down": false, "ready": true,  "expect": 0, "actual": 0},
+        {"ms": 500, "ref": "B", "sensor": "present", "down": true,  "ready": true,  "expect": 1, "actual": 1}
+      ]
+    }
+  ]
+}

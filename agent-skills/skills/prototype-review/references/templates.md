@@ -32,6 +32,8 @@ The tool screens one board, one signal, one optional pin or I²C pair, one load 
 
 Use mA for `pinMa`, `sourceMa`, `pathMa`, `boardMa` and `extraMa`. The last two are simultaneous peaks at the same voltage. Enter a known zero for no additional load. Per-pin current is a separate ceiling check, so include its contribution in the appropriate power subtotal exactly once. Use mm for `openingMm` (smallest), `partMm` (largest) and `accessMm` (total extra space). The tool accepts up to three decimal places. Its entry limits are software bounds.
 
+For a claim of one acknowledgement per arrival, use the [trace contract](firmware.md) separately. It compares timestamped labels and observed events. A board brief alone contains no firmware or test evidence.
+
 ## Records to reuse when relevant
 
 - **Decision** — user, action, success criterion, unacceptable failure, simpler option, observation that reverses the choice.

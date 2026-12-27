@@ -41,6 +41,7 @@ try {
     return readFile(await (await ready).path(), 'utf8');
   };
   await el('#review-workspace').waitFor();
+  await el('#trace-workspace').waitFor();
   assert.equal(await el('#board-rows tr').count(), 7);
   const requests = [];
   page.on('request', req => {
@@ -99,9 +100,42 @@ try {
   await el('#project-supply').selectOption('mains');
   assert.match(await el('#review-text').textContent(), /Mains, high energy or exposed wiring/);
   assert.match(await el('#project-supply-hint').innerText(), /exposed wiring/);
+  const boardReport = await el('#review-text').textContent();
+  const traceReport = () => el('#trace-output').textContent();
+  assert.match(await traceReport(), /Repeated acknowledgement/);
+  const exported = JSON.parse(await save('#save-trace'));
+  assert.equal(exported.source, 'example');
+  assert.equal(exported.runs.length, 2);
+  await el('#trace-rule').selectOption('0');
+  assert.match(await traceReport(), /Fewer acknowledgements/);
+  assert.doesNotMatch(await traceReport(), /Repeated acknowledgement/);
+  assert.equal(await save('#save-trace-report'), await traceReport());
+  assert.ok(JSON.parse(await save('#save-trace')).runs.every(r => r.steps.at(-1).actual === 0));
+  await el('#trace-rule').selectOption('file');
+  assert.ok(await el('#trace-result').isHidden());
+  assert.equal(await traceReport(), '');
+  const importTrace = text => el('#trace-import').setInputFiles({
+    name: 'trace.json', mimeType: 'application/json', buffer: Buffer.from(text)
+  });
+  exported.source = 'simulation';
+  exported.tested = 'Other build';
+  await importTrace(JSON.stringify(exported));
+  await el('#trace-output').waitFor();
+  assert.match(await traceReport(), /Other build/);
+  assert.match(await el('#trace-status').innerText(), /1 step needs review.*1 pair has/);
+  assert.match(await traceReport(), /Repeated acknowledgement/);
+  assert.equal(JSON.parse(await save('#save-trace')).source, 'simulation');
+  for (const text of ['{', '{"target":"<img src=x>"}', ' '.repeat(4194305)]) {
+    await importTrace(text);
+    await page.waitForFunction(() => document.querySelector('#trace-status').textContent.includes('unavailable'));
+    assert.equal(await traceReport(), '');
+    assert.ok(await el('#save-trace').isHidden());
+    assert.equal(await el('#trace-workspace img').count(), 0);
+  }
+  assert.equal(await el('#review-text').textContent(), boardReport);
   assert.deepEqual(requests, []);
 
-  for (const width of [320, 390, 768, 921, 1280]) {
+  for (const width of [320, 375, 390, 430, 768, 921, 1024, 1280]) {
     await page.setViewportSize({ width, height: 850 });
     await page.evaluate(() => document.querySelectorAll('.prototype-review details').forEach(d => { d.open = true; }));
     assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), 'Overflow at ' + width);
@@ -109,7 +143,7 @@ try {
     const clipped = await page.evaluate(() => {
       const pen = document.createElement('canvas').getContext('2d');
       const items = [];
-      for (const select of document.querySelectorAll('#project-supply, #project-context, #project-load')) {
+      for (const select of document.querySelectorAll('#project-supply, #project-context, #project-load, #trace-rule')) {
         const style = getComputedStyle(select);
         pen.font = [style.fontWeight, style.fontSize, style.fontFamily].join(' ');
         const space = select.clientWidth - parseFloat(style.paddingLeft) - parseFloat(style.paddingRight) - 12;
@@ -121,12 +155,22 @@ try {
     });
     assert.deepEqual(clipped, [], 'Safety choices clipped at ' + width + ' px · ' + clipped.join(', '));
   }
+  await el('#trace-rule').selectOption('1');
+  await el('#trace-rule').focus();
+  await page.keyboard.press('Tab');
+  assert.ok(await el('#trace-details summary').evaluate(node => node === document.activeElement));
+  await page.keyboard.press('Space');
+  assert.ok(await el('#trace-output').isVisible());
+  assert.match(await traceReport(), /Repeated acknowledgement/);
   await page.setViewportSize({ width: 390, height: 844 });
   await el('#review-jump').click();
   assert.ok(page.url().endsWith('#review-output'));
   const fallback = await visit({ javaScriptEnabled: false });
   assert.ok(await fallback.locator('#review-loading').isVisible());
   assert.ok(await fallback.locator('#bench-guide').isVisible());
+  assert.ok(await fallback.locator('#event-check').isVisible());
+  assert.ok(await fallback.locator('#trace-workspace').isHidden());
+  assert.ok(await fallback.locator('#event-check a[download]').isVisible());
   assert.ok(await fallback.locator('#use-the-skill a[download]').isVisible());
   assert.deepEqual(errors, []);
   console.log('Prototype review passed all cases, comparison, local files, clipboard fallback, responsive and manual checks.');

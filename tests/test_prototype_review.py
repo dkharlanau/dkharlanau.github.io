@@ -37,3 +37,10 @@ def test_extracted_skill_works_outside_checkout(tmp_path):
     assert {row["id"] for row in report["checks"]} >= {"motion", "rail"}
     assert "-370 mA" in report["math"][0]
     assert "410 mA" in report["math"][1]
+
+    trace = subprocess.run(["node", run, "--trace", "prototype-review/references/trace.json", "--json"],
+                           capture_output=True, cwd=tmp_path, check=True, timeout=10)
+    audit = json.loads(trace.stdout)
+    assert audit["source"] == "example"
+    assert audit["ambiguous"][0]["expected"] == [0, 1]
+    assert "duplicate" in {row["id"] for row in audit["runs"][0]["issues"]}
