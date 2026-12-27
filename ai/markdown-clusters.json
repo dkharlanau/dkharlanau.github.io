@@ -7512,7 +7512,7 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 6958,
+        "body_characters": 7040,
         "heading_count": 10,
         "headings": [
           "Problem this pattern addresses",
@@ -7526,7 +7526,7 @@
           "Operational ownership",
           "Boundaries"
         ],
-        "internal_link_count": 10,
+        "internal_link_count": 11,
         "decision": "ready",
         "reason": "Markdown has the minimum title, description, permalink, heading, and substantive-content signals.",
         "indexable": true,
@@ -8852,7 +8852,7 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 5366,
+        "body_characters": 5466,
         "heading_count": 8,
         "headings": [
           "Where this fits",
@@ -8864,7 +8864,7 @@
           "What operational memory is not",
           "Teaching the practice"
         ],
-        "internal_link_count": 6,
+        "internal_link_count": 7,
         "decision": "ready",
         "reason": "Markdown has the minimum title, description, permalink, heading, and substantive-content signals.",
         "indexable": true,
@@ -9909,7 +9909,7 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 9620,
+        "body_characters": 9772,
         "heading_count": 11,
         "headings": [
           "Core idea",
@@ -9924,7 +9924,7 @@
           "Boundaries",
           "Related pages"
         ],
-        "internal_link_count": 15,
+        "internal_link_count": 17,
         "decision": "ready",
         "reason": "Markdown has the minimum title, description, permalink, heading, and substantive-content signals.",
         "indexable": true,
@@ -10714,7 +10714,7 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 7779,
+        "body_characters": 7863,
         "heading_count": 11,
         "headings": [
           "Core idea",
@@ -10729,7 +10729,7 @@
           "Expected decision outputs",
           "Related pages"
         ],
-        "internal_link_count": 7,
+        "internal_link_count": 8,
         "decision": "ready",
         "reason": "Markdown has the minimum title, description, permalink, heading, and substantive-content signals.",
         "indexable": true,
@@ -11013,7 +11013,7 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 29834,
+        "body_characters": 29925,
         "heading_count": 16,
         "headings": [
           "Listen: responsibility, placement and retirement",
@@ -11033,7 +11033,7 @@
           "Use evidence before proposing retirement",
           "Would you retire half an extension?"
         ],
-        "internal_link_count": 9,
+        "internal_link_count": 10,
         "decision": "ready",
         "reason": "Markdown has the minimum title, description, permalink, heading, and substantive-content signals.",
         "indexable": true,
@@ -53202,7 +53202,7 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 10888,
+        "body_characters": 10923,
         "heading_count": 16,
         "headings": [
           "What Skill Hub is",
@@ -53222,7 +53222,7 @@
           "Architecture",
           "Integration Architecture"
         ],
-        "internal_link_count": 108,
+        "internal_link_count": 110,
         "decision": "ready",
         "reason": "Markdown has the minimum title, description, permalink, heading, and substantive-content signals.",
         "indexable": true,

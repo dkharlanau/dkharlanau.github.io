@@ -178,7 +178,7 @@ sitemap: true
     <p>Real cost reduction usually comes from fewer moving parts, cleaner boundaries, and stronger run-state knowledge. That means AMS cost cannot be reviewed separately from extension strategy, integration architecture, master data governance, and release design. When those areas stay weak, AMS becomes the place where the bill arrives.</p>
 
     <h2>Where AI may create value, and where it usually does not</h2>
-    <p>AI helps when the main cost is retrieval, triage preparation, runbook search, or pattern comparison across repeated incidents. Deterministic automation is usually better when the action is repetitive, rules are explicit, and the result must be predictable: reprocessing rules, control checks, reconciliation steps, and release validation. If the support model has no usable knowledge layer, AI will mostly expose that weakness faster.</p>
+    <p>AI helps when the main cost is retrieval, triage preparation, runbook search, or pattern comparison across repeated incidents. Deterministic automation is usually better when the action is repetitive, rules are explicit, and the result must be predictable: reprocessing rules, control checks, reconciliation steps, and release validation. If the support model has no usable knowledge layer, AI will mostly expose that weakness faster. Compare <a href="/labs/business-ai/pilots/">enterprise AI pilot options and their controls</a> before selecting a use case.</p>
 
     <h2>Expected decision outputs</h2>
     <ul>

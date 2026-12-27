@@ -83,7 +83,7 @@ author: Dzmitryi Kharlanau
 
 <p>Do not authorize a response only because the integration can reach the data. Carry a verified requester or workload identity through the retrieval and tool boundary. Map it to the business scope required for the use case, such as system, client, company code, sales organization, purchasing organization, plant, data domain, or support assignment.</p>
 
-<p>Use separate technical credentials where the platform requires them, but apply policy using the requester, resource, action, and context. Re-evaluate authorization for each sensitive retrieval or action instead of treating the first chat login as permanent permission.</p>
+<p>Use separate technical credentials where the platform requires them, but apply policy using the requester, resource, action, and context. Re-evaluate authorization for each sensitive retrieval or action instead of treating the first chat login as permanent permission. The <a href="/labs/solution-architecture-bytes/joule-retail-launch/">retail Joule study</a> considers access boundaries across SAP and a store portal.</p>
 
 <h2>Filter before generation</h2>
 

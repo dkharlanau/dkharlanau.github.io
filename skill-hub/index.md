@@ -140,7 +140,7 @@ verified: true
     </div>
     <div class="topic-card">
       <h3><a href="/skill-hub/ai-assisted-development/">AI-Assisted Development</a></h3>
-      <p>Repository context packing with Repomix, coding agent task design, AI-generated code review, AI tool selection, and MCP development workflows.</p>
+      <p>Repository context packing with Repomix, <a href="/labs/ai-ready/video-lessons/agentic-sdlc-governance/">coding agent task design and release ownership</a>, <a href="/labs/ai-ready/video-lessons/evidence-backed-ai-prs/">evidence for AI-generated code review</a>, AI tool selection, and MCP development workflows.</p>
     </div>
     <div class="topic-card">
       <h3><a href="/skill-hub/architecture/">Architecture</a></h3>

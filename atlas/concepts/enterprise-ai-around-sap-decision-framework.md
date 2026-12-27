@@ -70,7 +70,7 @@ sitemap: true
 
     <h2>1. Define the business outcome before the AI use case</h2>
     <p>Start with an operational measure that already matters: mean time to diagnose, ticket rework, backlog age, manual evidence-collection time, first-contact resolution, exception leakage, or avoidable escalation. Record the present baseline, measurement window, process owner, and known seasonal effects. “Faster answers” is not a business outcome unless it improves a downstream service or cost measure.</p>
-    <p>In a <a href="https://doi.org/10.1093/qje/qjae044">study of 5,172 customer-support agents at one firm</a>, access to AI assistance increased the number of issues resolved per hour by 15% on average, with larger gains among less-experienced workers. This result concerns one tool and workflow. Teams need a local baseline and comparison design for an SAP pilot.</p>
+    <p>In a <a href="https://doi.org/10.1093/qje/qjae044">study of 5,172 customer-support agents at one firm</a>, access to AI assistance increased the number of issues resolved per hour by 15% on average, with larger gains among less-experienced workers. This result concerns one tool and workflow. Teams need a local baseline and comparison design for an SAP pilot. Explore <a href="/labs/business-ai/open-research/">open research on AI in ERP</a> for more evidence and evaluation questions.</p>
 
     <h2>2. Decompose the workflow into tasks</h2>
     <p>Do not assess “support” or “order management” as one use case. Separate retrieval, classification, recommendation, approval, execution, verification, and exception handling. Then choose a control task by task.</p>
@@ -105,7 +105,7 @@ sitemap: true
       <li><strong>Correct:</strong> benefit exists but retrieval quality, user adoption, latency, or review effort prevents dependable use.</li>
       <li><strong>Stop:</strong> the team cannot reproduce outputs, material errors escape review, access boundaries fail, or the pilot shifts cost without improving the target outcome.</li>
     </ul>
-    <p>The companion scenario, <a href="/scenarios/ai-pilots-for-sap-support-fail-before-value/">Why AI pilots in SAP support fail before they create value</a>, converts these gates into a readiness review.</p>
+    <p>The <a href="/labs/ai-ready/engineering/give-the-pilot-a-stop-rule/">pilot stop-rule exercise</a> applies these gates to a concrete decision. The companion scenario, <a href="/scenarios/ai-pilots-for-sap-support-fail-before-value/">Why AI pilots in SAP support fail before they create value</a>, converts these gates into a readiness review.</p>
 
     <h3>Which outage should stop the pilot?</h3>
     <p>Take a migration assistant that compares two authorized records and writes a support note. Turn off the model after the comparison. I still want the discrepancy in the worklist, with the two values and their timestamps. The explanation can wait.</p>
