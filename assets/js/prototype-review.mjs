@@ -57,9 +57,9 @@ function createFields({ boards }) {
   const options = Object.entries(boards).map(([id, board]) => [id, board.name]);
   const groups = {
     setup: ['goal', 'board', 'context', 'supply', 'signal', 'load'],
-    pin: ['pinUse', 'pin', 'clockPin', 'pinMa'],
+    pin: ['pinUse', 'pin', 'headerPin', 'clockPin', 'clockHeaderPin', 'pinMa'],
     rail: ['sourceMa', 'pathMa', 'boardMa', 'extraMa'],
-    fit: ['openingMm', 'partMm', 'accessMm']
+    fit: ['openingMm', 'partMm', 'accessMm', 'offsetMm']
   };
   const menu = { ...choices, board: { compare: 'Choose from my kit', unknown: 'Other or unidentified', ...Object.fromEntries(options) } };
   for (const [group, names] of Object.entries(groups)) {
@@ -76,7 +76,7 @@ function createFields({ boards }) {
         }
       } else {
         control.type = 'text';
-        control.inputMode = ['pin', 'clockPin'].includes(key) ? 'numeric' : 'decimal';
+        control.inputMode = ['pin', 'clockPin', 'headerPin', 'clockHeaderPin'].includes(key) ? 'numeric' : 'decimal';
         control.maxLength = 10;
         control.placeholder = 'Unknown';
       }
@@ -152,7 +152,9 @@ function showReview(result, changes) {
     const title = r.brief.board === 'compare' ? 'First option' : 'Alternative';
     body.append(node('p', node('strong', title + ' · ' + candidate.name + '. '), candidate.fit, ' ', candidate.caution));
   }
-  const holds = r.checks.filter(row => row.level === 'check').map(row => row.text);
+  const mappings = r.checks.filter(row => row.id === 'pin-map').map(row => row.text);
+  if (mappings.length) body.append(list(mappings));
+  const holds = r.checks.filter(row => row.level === 'check' && row.id !== 'pin-map').map(row => row.text);
   if (r.board) holds.unshift(r.board.watch);
   if (holds.length) body.append(disclosure('What still needs checking (' + holds.length + ')', list(holds)));
   if (r.alternatives.length) {
@@ -200,11 +202,25 @@ function start(catalog) {
   boardGuide(catalog);
 
   function update() {
-    const pairing = control('pinUse').value === 'bus';
-    control('clockPin').parentElement.hidden = !pairing;
-    if (!pairing) control('clockPin').value = '';
-    control('pin').labels[0].textContent = pairing ? 'SDA pin number' : measures.pin;
-    const board = catalog.boards[control('board').value];
+    const role = control('pinUse').value;
+    const pairing = role === 'bus' || role === 'spi';
+    const model = control('board').value;
+    const pico = model === 'pico' || model === 'pico-w';
+    const nano = model === 'nano-esp32';
+    control('pinUse').querySelector('[value="spi"]').disabled = !pico;
+    for (const [key, visible] of [['clockPin', pairing], ['headerPin', pico && role !== 'none'],
+      ['clockHeaderPin', pico && pairing]]) {
+      control(key).parentElement.hidden = !visible;
+      if (!visible) control(key).value = '';
+    }
+    const pin = control('pin');
+    const clock = control('clockPin');
+    pin.inputMode = clock.inputMode = nano ? 'text' : 'numeric';
+    const unit = nano ? 'label or GPIO' : pico ? 'GP number' : 'pin number';
+    pin.labels[0].textContent = pairing ? (role === 'spi' ? 'TX ' : 'SDA ') + unit :
+      nano ? 'Label or GPIO' : pico ? 'GP number' : measures.pin;
+    clock.labels[0].textContent = (role === 'spi' ? 'SCK ' : 'SCL ') + unit;
+    const board = catalog.boards[model];
     control('board').nextElementSibling.textContent = board ? board.model + ' · ' + board.logic + ' V logic' :
       control('board').value === 'compare' ? 'Limit the comparison below or leave the full guide available.' : 'Confirm markings before using pin numbers.';
     const fields = new FormData(form);
@@ -261,7 +277,7 @@ function start(catalog) {
     if (event.target === picker) return;
     let note = 'Review updates as you edit. Keep power disconnected.';
     if (event.target === control('board')) {
-      for (const key of ['pin', 'clockPin', 'pathMa', 'boardMa', 'partMm']) control(key).value = '';
+      for (const key of ['pin', 'clockPin', 'headerPin', 'clockHeaderPin', 'pathMa', 'boardMa', 'partMm', 'offsetMm']) control(key).value = '';
       control('pinUse').value = 'none';
       note = 'Board changed. Recheck pins, current limits and fit. Board-specific entries were cleared.';
     }
@@ -315,24 +331,21 @@ try {
   const url = new URL('../../agent-skills/skills/prototype-review/references/boards.json', import.meta.url);
   const response = await fetch(url);
   if (!response.ok) throw Error('Board guide unavailable.');
-  start(await response.json());
+  const catalog = await response.json();
+  start(catalog);
+  startHarness(catalog).catch(() => { byId('harness-workspace').hidden = true; });
 } catch {
   byId('review-loading').prepend('The interactive guide could not load. ');
 }
 
-// The trace is a separate review. A missing example must not disable board checks.
-async function startTrace() {
-  const base = new URL('../../agent-skills/skills/prototype-review/', import.meta.url);
-  const [{ checkTrace, traceText }, response] = await Promise.all([
-    import(new URL('scripts/trace.mjs', base)), fetch(new URL('references/trace.json', base))
-  ]);
-  if (!response.ok) return;
-  const example = await response.json();
-  const rule = byId('trace-rule');
-  const picker = byId('trace-import');
-  const status = byId('trace-status');
-  const output = byId('trace-output');
-  const result = byId('trace-result');
+// Exercises own separate inputs and results. Keep an older file read from replacing a newer choice.
+function exercise(key, example, render, maxBytes) {
+  const el = name => byId(key + '-' + name);
+  const rule = el('rule');
+  const picker = el('import');
+  const status = el('status');
+  const output = el('output');
+  const result = el('result');
   let revision = 0;
   let current = null;
 
@@ -344,37 +357,24 @@ async function startTrace() {
     status.textContent = '';
   }
 
-  function show(data, isExample) {
-    const report = checkTrace(data);
-    const affected = report.runs.reduce((n, row) => n + new Set(row.issues.map(item => item.ms)).size, 0);
+  function show(data, choice) {
+    const view = render(data, choice);
     current = data;
-    if (isExample) {
-      status.textContent = report.runs[0].knownActual === 2
-        ? 'One box stays · 2 counted instead of 1. The second press counts the same box twice.'
-        : 'A second box arrives · 1 counted instead of 2. The second box goes uncounted.';
-    } else {
-      const pairs = report.ambiguous.length;
-      status.textContent = report.decision + ' · ' + report.source + '. ' +
-        affected + (affected === 1 ? ' step needs' : ' steps need') + ' review. ' +
-        (pairs ? pairs + (pairs === 1 ? ' pair has' : ' pairs have') +
-          ' matching inputs and different targets.' : 'Inspect the recorded steps and limits below.');
-    }
-    output.textContent = traceText(report);
-    byId('trace-details').open = !isExample;
+    status.textContent = view.summary;
+    output.textContent = view.text;
+    el('details').open = choice === 'file';
     result.hidden = false;
   }
 
   function choose() {
     clear();
     picker.value = '';
-    byId('trace-file').hidden = rule.value !== 'file';
+    el('file').hidden = rule.value !== 'file';
     if (rule.value === 'file') {
-      status.textContent = 'Choose the example trace or a file in the same format.';
+      status.textContent = 'Choose the example or a file in the same format.';
       return;
     }
-    const data = structuredClone(example);
-    for (const run of data.runs) run.steps.at(-1).actual = Number(rule.value);
-    show(data, true);
+    show(structuredClone(example), rule.value);
   }
 
   rule.addEventListener('change', choose);
@@ -382,26 +382,81 @@ async function startTrace() {
     clear();
     const file = picker.files[0];
     const request = revision;
-    status.textContent = file ? 'Checking trace…' : 'Choose a trace file.';
+    status.textContent = file ? 'Checking file…' : 'Choose a file.';
     if (!file) return;
     try {
-      if (file.size > 4194304) throw Error('Choose a trace file up to 4 MB.');
+      if (file.size > maxBytes) throw Error(key === 'trace' ? 'Choose a trace file up to 4 MB.' : 'Choose a cable plan up to 32 KB.');
       const data = JSON.parse(await file.text());
-      if (request === revision) show(data, false);
+      if (request === revision) show(data, 'file');
     } catch (error) {
       if (request !== revision) return;
-      status.textContent = 'Trace unavailable. ' + (error instanceof SyntaxError ? 'Choose valid JSON.' : error.message);
+      status.textContent = (key === 'trace' ? 'Trace' : 'Cable plan') + ' unavailable. ' +
+        (error instanceof SyntaxError ? 'Choose valid JSON.' : error.message);
       picker.value = '';
     }
   });
-  byId('save-trace').addEventListener('click', () => {
-    if (current) download('trace.json', JSON.stringify(current, null, 2) + '\n', 'application/json');
+  byId('save-' + key).addEventListener('click', () => {
+    if (current) download(key + '.json', JSON.stringify(current, null, 2) + '\n', 'application/json');
   });
-  byId('save-trace-report').addEventListener('click', () => {
-    if (current) download('trace.txt', output.textContent, 'text/plain');
+  byId('save-' + key + '-report').addEventListener('click', () => {
+    if (current) download(key + '.txt', output.textContent, 'text/plain');
   });
   choose();
-  byId('trace-workspace').hidden = false;
+  el('workspace').hidden = false;
+}
+
+// A missing example must not disable the board review or the other exercise.
+async function startHarness(catalog) {
+  const base = new URL('../../agent-skills/skills/prototype-review/', import.meta.url);
+  const [{ checkHarness, harnessText }, response] = await Promise.all([
+    import(new URL('scripts/harness.mjs', base)), fetch(new URL('references/harness.json', base))
+  ]);
+  if (!response.ok) return;
+  exercise('harness', await response.json(), (data, choice) => {
+    if (choice === 'label' || choice === 'simplify') {
+      data.nets[0].headerPin = 25;
+      delete data.nets[0].tipMm; // The previous endpoint no longer describes the redrawn contact.
+    }
+    if (choice === 'simplify') data.nets = data.nets.filter(net => net.id !== 'button');
+    const report = checkHarness(data, catalog);
+    const issues = report.checks.filter(c => c.level === 'stop');
+    const routes = report.checks.filter(c => c.id === 'route-tip');
+    let summary = 'No conflict found in the listed signals. Keep power disconnected and verify the remaining interfaces.';
+    if (issues.length) {
+      summary = (issues.length === 1 ? '1 conflict. ' : issues.length + ' conflicts. ') + issues[0].text;
+    } else if (routes.length) {
+      summary = 'Review the drawing with power disconnected. ' + routes[0].text;
+    }
+    return { summary, text: harnessText(report) };
+  }, 32768);
+}
+
+async function startTrace() {
+  const base = new URL('../../agent-skills/skills/prototype-review/', import.meta.url);
+  const [{ checkTrace, traceText }, response] = await Promise.all([
+    import(new URL('scripts/trace.mjs', base)), fetch(new URL('references/trace.json', base))
+  ]);
+  if (!response.ok) return;
+  exercise('trace', await response.json(), (data, choice) => {
+    if (choice !== 'file') {
+      for (const run of data.runs) run.steps.at(-1).actual = Number(choice);
+    }
+    const report = checkTrace(data);
+    const text = traceText(report);
+    if (choice !== 'file') {
+      const summary = report.runs[0].knownActual === 2
+        ? 'One box stays · 2 counted instead of 1. The second press counts the same box twice.'
+        : 'A second box arrives · 1 counted instead of 2. The second box goes uncounted.';
+      return { text, summary };
+    }
+    const affected = report.runs.reduce((n, row) => n + new Set(row.issues.map(item => item.ms)).size, 0);
+    const pairs = report.ambiguous.length;
+    const summary = report.decision + ' · ' + report.source + '. ' +
+      affected + (affected === 1 ? ' step needs' : ' steps need') + ' review. ' +
+      (pairs ? pairs + (pairs === 1 ? ' pair has' : ' pairs have') +
+        ' matching inputs and different targets.' : 'Inspect the recorded steps and limits below.');
+    return { text, summary };
+  }, 4194304);
 }
 
 startTrace().catch(() => { byId('trace-workspace').hidden = true; });

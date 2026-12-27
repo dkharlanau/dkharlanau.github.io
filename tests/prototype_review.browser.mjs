@@ -30,19 +30,80 @@ async function visit(options = {}) {
   return page;
 }
 
+function downloadFrom(page) {
+  return async id => {
+    const ready = page.waitForEvent('download');
+    await page.locator(id).click();
+    return readFile(await (await ready).path(), 'utf8');
+  };
+}
+
+async function exerciseCablePlan() {
+  const page = await visit();
+  const el = selector => page.locator(selector);
+  const save = downloadFrom(page);
+  await el('#trace-workspace').waitFor();
+  await el('#harness-workspace').waitFor();
+  const originalBoard = await el('#review-text').textContent();
+  const originalTrace = await el('#trace-output').textContent();
+  const requests = [];
+  page.on('request', r => {
+    if (['fetch', 'xhr', 'document', 'ping'].includes(r.resourceType())) requests.push(r.url());
+  });
+  const planStatus = () => el('#harness-status').textContent();
+  assert.match(await planStatus(), /2 conflicts/);
+  const original = await save('#save-harness');
+  const select = value => el('#harness-rule').selectOption(value);
+  await select('label');
+  assert.match(await planStatus(), /1 conflict.*GP18/);
+  assert.ok(!('tipMm' in JSON.parse(await save('#save-harness')).nets[0]));
+  await select('simplify');
+  assert.match(await planStatus(), /Keep power disconnected/);
+  assert.equal(await save('#save-harness-report'), await el('#harness-output').textContent());
+  await select('file');
+  assert.ok(await el('#harness-result').isHidden());
+  const checkPlan = text => el('#harness-import').setInputFiles({
+    name: 'harness.json', mimeType: 'application/json', buffer: Buffer.from(text)
+  });
+  await checkPlan(original);
+  await page.waitForFunction(() => document.querySelector('#harness-status').textContent.includes('2 conflicts'));
+  assert.equal(await save('#save-harness'), original);
+  const moved = JSON.parse(original);
+  moved.nets.pop();
+  moved.nets[0].headerPin = 25;
+  await checkPlan(JSON.stringify(moved));
+  await page.waitForFunction(() => document.querySelector('#harness-status').textContent.includes('Review the drawing'));
+  assert.match(await planStatus(), /19.344 mm/);
+  for (const bad of ['{}', '{', original.replace('button', '<img>'), ' '.repeat(32769)]) {
+    await checkPlan(bad);
+    await page.waitForFunction(() => document.querySelector('#harness-status').textContent.includes('unavailable'));
+    assert.equal(await el('#harness-output').textContent(), '');
+    assert.ok(await el('#harness-result').isHidden());
+    assert.equal(await el('#harness-workspace img').count(), 0);
+  }
+  await select('original');
+  assert.deepEqual(requests, []);
+  assert.equal(await el('#review-text').textContent(), originalBoard);
+  assert.equal(await el('#trace-output').textContent(), originalTrace);
+  await el('#harness-rule').focus();
+  await page.keyboard.press('Tab');
+  assert.ok(await el('#harness-details summary').evaluate(node => node === document.activeElement));
+  await page.keyboard.press('Space');
+  assert.ok(await el('#harness-output').isVisible());
+  await page.close();
+}
+
 try {
+  await exerciseCablePlan();
   const page = await visit();
   const el = selector => page.locator(selector);
   const choose = id => el('#review-case').selectOption(id);
   const body = () => el('#review-body').textContent();
-  const save = async id => {
-    const ready = page.waitForEvent('download');
-    await el(id).click();
-    return readFile(await (await ready).path(), 'utf8');
-  };
+  const save = downloadFrom(page);
   await el('#review-workspace').waitFor();
   await el('#trace-workspace').waitFor();
-  assert.equal(await el('#board-rows tr').count(), 7);
+  await el('#harness-workspace').waitFor();
+  assert.equal(await el('#board-rows tr').count(), 8);
   const requests = [];
   page.on('request', req => {
     if (['fetch', 'xhr', 'document', 'ping'].includes(req.resourceType())) requests.push(req.url());
@@ -90,6 +151,39 @@ try {
   assert.match(await body(), /-0.9 mm/);
   await el('#project-openingMm').fill('15.101');
   assert.match(await body(), /0.001 mm/);
+  await choose('beacon');
+  assert.match(await body(), /D13 maps to GPIO48/);
+  assert.equal(await el('#project-pin').getAttribute('inputmode'), 'text');
+  assert.ok(await el('#project-headerPin').isHidden());
+  await el('#project-pin').fill('3');
+  assert.match(await el('#review-status').textContent(), /bare number/);
+  assert.ok(await el('#review-export').isHidden());
+  await el('#project-pin').fill('GPIO6');
+  assert.match(await body(), /D3 maps to GPIO6/);
+  assert.equal(JSON.parse(await save('#save-input')).pin, 'GPIO6');
+  await choose('screen');
+  assert.match(await body(), /GP19 is header position 25/);
+  assert.match(await body(), /Position 19 is GP14/);
+  assert.equal(await el('#project-pin').getAttribute('inputmode'), 'numeric');
+  await el('#project-headerPin').fill('25');
+  assert.doesNotMatch(await body(), /Position 19 is GP14/);
+  await el('#project-clockPin').fill('10');
+  assert.match(await body(), /same RP2040 SPI/);
+  await el('#project-board').selectOption('nano-esp32');
+  assert.ok(await el('#project-clockHeaderPin').isHidden());
+  for (const key of ['pin', 'clockPin', 'headerPin', 'clockHeaderPin']) assert.equal(await el('#project-' + key).inputValue(), '');
+  await choose('case');
+  await el('#project-openingMm').fill('16');
+  await el('#project-offsetMm').fill('0.5');
+  assert.match(await body(), /-0\.05 mm reserve/);
+  assert.match(await body(), /centre shift/);
+  const saved = await save('#save-input');
+  await choose('kit');
+  await reopen(saved);
+  await page.waitForFunction(() => document.querySelector('#project-offsetMm').value === '0.5');
+  assert.match(await body(), /-0\.05 mm reserve/);
+  await el('#project-board').selectOption('pico-w');
+  assert.equal(await el('#project-offsetMm').inputValue(), '');
   await choose('kit');
   assert.match(await el('#review-title').innerText(), /Raspberry Pi Pico/);
   await el('#new-brief').click();
@@ -143,7 +237,7 @@ try {
     const clipped = await page.evaluate(() => {
       const pen = document.createElement('canvas').getContext('2d');
       const items = [];
-      for (const select of document.querySelectorAll('#project-supply, #project-context, #project-load, #trace-rule')) {
+      for (const select of document.querySelectorAll('#project-supply, #project-context, #project-load, #project-pinUse, #project-goal, #harness-rule, #trace-rule')) {
         const style = getComputedStyle(select);
         pen.font = [style.fontWeight, style.fontSize, style.fontFamily].join(' ');
         const space = select.clientWidth - parseFloat(style.paddingLeft) - parseFloat(style.paddingRight) - 12;
@@ -168,6 +262,8 @@ try {
   const fallback = await visit({ javaScriptEnabled: false });
   assert.ok(await fallback.locator('#review-loading').isVisible());
   assert.ok(await fallback.locator('#bench-guide').isVisible());
+  assert.ok(await fallback.locator('#cable-check a[download]').isVisible());
+  assert.ok(await fallback.locator('#harness-workspace').isHidden());
   assert.ok(await fallback.locator('#event-check').isVisible());
   assert.ok(await fallback.locator('#trace-workspace').isHidden());
   assert.ok(await fallback.locator('#event-check a[download]').isVisible());

@@ -24,7 +24,7 @@ tags: [electronics, prototyping, industrial-design, embedded-systems]
     <a href="/labs/from-electronics-to-product/">From Electronics to Product</a>
     <h1>Prototype review agent</h1>
     <p>Why does a sensor stop reporting when Wi-Fi starts? Try the counter below or review your own board, power budget and enclosure.</p>
-    <p><a href="#event-check">Test a counter</a> · <a href="#board-guide">Board guide</a> · <a href="#bench-guide">Tools and safety</a> · <a href="#use-the-skill">Use in ChatGPT or Codex</a></p>
+    <p><a href="#cable-check">Check a cable</a> · <a href="#event-check">Test a counter</a> · <a href="#board-guide">Board guide</a> · <a href="#bench-guide">Tools and safety</a> · <a href="#use-the-skill">Use in ChatGPT or Codex</a></p>
   </header>
   <div id="review-loading" role="status">The interactive review needs JavaScript. You can also use the <a href="#bench-guide">manual checks</a> and <a href="#use-the-skill">download the skill</a>.</div>
   <div id="review-workspace" hidden>
@@ -46,7 +46,7 @@ tags: [electronics, prototyping, industrial-design, embedded-systems]
         </details>
         <details id="pin-details">
           <summary>Pin and current</summary>
-          <p class="dc-note">Use logical numbers. On UNO, enter the A number for an analogue input or I²C and the D number for a digital pin. Use GP numbers on Pico and GPIO numbers on ESP32 and Pi.</p>
+          <p class="dc-note">On UNO use the A number for analogue or I²C and D for digital. On Nano ESP32 use a label such as D3 or GPIO6. Use GP numbers on Pico and GPIO numbers on ESP DevKits and Pi. Enter a Pico header position only if the drawing specifies one.</p>
           <div id="pin-fields"></div>
           <p class="dc-note">The current entry is a separate check on one output. Include its contribution once in the power budget.</p>
         </details>
@@ -57,7 +57,7 @@ tags: [electronics, prototyping, industrial-design, embedded-systems]
         </details>
         <details id="fit-details">
           <summary>Enclosure clearance</summary>
-          <p class="dc-note">Use worst-case dimensions in millimetres on one axis. Include the space needed on both sides to insert and remove the part.</p>
+          <p class="dc-note">Use worst-case dimensions in millimetres on one axis. Include space on both sides for removal. If the allowances are equal, enter the largest centre offset to check the tighter side. Leave it blank for total clearance only.</p>
           <div id="fit-fields"></div>
         </details>
         <div class="dc-actions">
@@ -91,6 +91,39 @@ tags: [electronics, prototyping, industrial-design, embedded-systems]
       </section>
     </div>
   </div>
+  <section class="dc-section" id="cable-check" aria-labelledby="cable-title">
+    <h2 id="cable-title">Does GP19 mean pin 19?</h2>
+    <p>A display drawing puts the Pico’s GP19 signal at header position 19. A button also uses the display clock line. Change one assumption at a time and see which conflict remains.</p>
+    <div id="harness-workspace" hidden>
+      <div class="dc-field">
+        <label for="harness-rule">Which plan should we check?</label>
+        <select id="harness-rule">
+          <option value="original">Original drawing</option>
+          <option value="label">Correct the contact</option>
+          <option value="simplify">Also omit the button</option>
+          <option value="file">Check my cable plan</option>
+        </select>
+      </div>
+      <div id="harness-file" class="dc-field" hidden>
+        <label for="harness-import">Choose a cable plan JSON file</label>
+        <input type="file" id="harness-import" accept=".json,application/json" aria-describedby="harness-hint">
+        <p class="dc-note" id="harness-hint">Use anonymous signal names. The file stays in this tab. The check covers Nano ESP32 and first-generation Pico and Pico W boards.</p>
+      </div>
+      <p id="harness-status" class="dc-result" role="status"></p>
+      <div id="harness-result" hidden>
+        <details id="harness-details">
+          <summary>Inspect the signal list</summary>
+          <pre id="harness-output" class="dc-output" tabindex="0"></pre>
+        </details>
+        <div class="dc-actions">
+          <button class="btn btn--secondary" type="button" id="save-harness">Save cable plan JSON</button>
+          <button class="btn btn--quiet" type="button" id="save-harness-report">Save findings</button>
+        </div>
+      </div>
+    </div>
+    <p>On the <a href="https://pip-assets.raspberrypi.com/categories/610-raspberry-pi-pico/documents/RP-008307-DS-3-pico-datasheet.pdf">original Pico pinout</a>, GP19 is position 25. Correcting the drawing still leaves two uses for GP18. Even with the button omitted, check the mating face, signal levels, supply and return before making a cable.</p>
+    <p><a href="/agent-skills/skills/prototype-review/references/interfaces/">Read a connector drawing</a> · <a href="/agent-skills/skills/prototype-review/references/harness.json" download>Example cable plan (JSON)</a></p>
+  </section>
   <section class="dc-section" id="event-check" aria-labelledby="event-title">
     <h2 id="event-title">Did the same box get counted twice?</h2>
     <p>Someone confirms a box. The sensor loses sight of it for one reading. When it returns, the person presses again. Should the counter add one?</p>
@@ -144,6 +177,7 @@ tags: [electronics, prototyping, industrial-design, embedded-systems]
     <details>
       <summary>How to read the board labels</summary>
       <p>A GPIO is a general-purpose digital pin. An ADC converts an analogue voltage into a number. Some pins share a converter with other functions. On the <a href="https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-reference/peripherals/gpio.html">original ESP32</a>, Wi-Fi can prevent access to the second converter, ADC2. The example uses GPIO25. Try GPIO32 on the same board and check which warning disappears. You still need to verify the sensor range.</p>
+      <p>On an <a href="https://support.arduino.cc/hc/en-us/articles/10483225565980-Select-pin-numbering-for-Nano-ESP32-in-Arduino-IDE">Arduino Nano ESP32</a>, a bare 3 can mean D3 or A2. Check the numbering setting and the library API. The symbolic D3 selects GPIO6 with either Arduino setting.</p>
       <p>I²C lets several devices share a data line (SDA) and a clock line (SCL). Pull-up resistors set the resting voltage. A resistor hidden on a sensor module can pull both lines above the controller’s limit. Trace the whole bus on paper.</p>
     </details>
     <details>

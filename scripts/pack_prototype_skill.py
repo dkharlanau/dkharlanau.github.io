@@ -10,6 +10,7 @@ FILES = (
     "references/boards.json", "references/method.md", "references/electronics.md",
     "references/product.md", "references/safety.md", "references/templates.md",
     "references/examples.md", "references/firmware.md", "references/trace.json",
+    "references/interfaces.md", "references/harness.json", "scripts/harness.mjs",
     "scripts/brief.mjs", "scripts/pins.mjs", "scripts/trace.mjs",
     "scripts/review.mjs", "scripts/run.mjs",
 )

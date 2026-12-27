@@ -51,6 +51,23 @@
         "s3Kit",
         "s3Module",
         "s3Gpio",
+        "s3Boot",
+        "espLevels"
+      ]
+    },
+    "nano-esp32": {
+      "name": "Arduino Nano ESP32",
+      "model": "ABX00083 · NORA-W106 · ESP32-S3",
+      "logic": 3.3,
+      "wifi": true,
+      "fit": "A small wireless indicator with USB-C. Keep the antenna and connector clear when designing the carrier.",
+      "watch": "Match the labelled pin to the GPIO and the API in use. D13 shares the built-in LED and SPI clock. USB supplies VBUS. Keep 5 V away from the 3.3 V signals.",
+      "refs": [
+        "nano",
+        "nanoPins",
+        "nanoMode",
+        "s3Gpio",
+        "s3Boot",
         "espLevels"
       ]
     },
@@ -130,20 +147,36 @@
       "ESP32-S3-WROOM-1 ordering information",
       "https://documentation.espressif.com/esp32-s3-wroom-1_wroom-1u_datasheet_en.pdf"
     ],
+    "s3Boot": [
+      "Espressif ESP32-S3 schematic checklist, strapping pins",
+      "https://docs.espressif.com/projects/esp-hardware-design-guidelines/en/latest/esp32s3/schematic-checklist.html"
+    ],
     "s3Gpio": [
       "ESP-IDF GPIO restrictions for ESP32-S3",
       "https://docs.espressif.com/projects/esp-idf/en/stable/esp32s3/api-reference/peripherals/gpio.html"
+    ],
+    "nano": [
+      "Arduino Nano ESP32 ABX00083 datasheet, pinout and power",
+      "https://docs.arduino.cc/resources/datasheets/ABX00083-datasheet.pdf"
+    ],
+    "nanoPins": [
+      "ABX00083 header labels and built-in LED",
+      "https://docs.arduino.cc/resources/pinouts/ABX00083-full-pinout.pdf"
+    ],
+    "nanoMode": [
+      "Arduino and GPIO pin numbering on Nano ESP32, mapping table",
+      "https://support.arduino.cc/hc/en-us/articles/10483225565980-Select-pin-numbering-for-Nano-ESP32-in-Arduino-IDE"
     ],
     "series": [
       "Raspberry Pi Pico families and headers",
       "https://www.raspberrypi.com/documentation/microcontrollers/pico-series.html"
     ],
     "pico": [
-      "Pico datasheet, pinout and power chain",
+      "Pico datasheet, figures 2–4 and power chain",
       "https://pip-assets.raspberrypi.com/categories/610-raspberry-pi-pico/documents/RP-008307-DS-3-pico-datasheet.pdf"
     ],
     "picoW": [
-      "Pico W datasheet, wireless interface and layout",
+      "Pico W datasheet, figures 2–4 and wireless interface",
       "https://pip-assets.raspberrypi.com/categories/686-raspberry-pi-pico-w/documents/RP-008312-DS-3-pico-w-datasheet.pdf"
     ],
     "piHeader": [

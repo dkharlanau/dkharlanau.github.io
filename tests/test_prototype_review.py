@@ -44,3 +44,9 @@ def test_extracted_skill_works_outside_checkout(tmp_path):
     assert audit["source"] == "example"
     assert audit["ambiguous"][0]["expected"] == [0, 1]
     assert "duplicate" in {row["id"] for row in audit["runs"][0]["issues"]}
+
+    harness = subprocess.run(["node", run, "--harness", "prototype-review/references/harness.json", "--json"],
+                             capture_output=True, cwd=tmp_path, check=True, timeout=10)
+    cable = json.loads(harness.stdout)
+    assert cable["stops"] == 2
+    assert {row["id"] for row in cable["checks"] if row["level"] == "stop"} == {"pin-position", "pin-owner"}

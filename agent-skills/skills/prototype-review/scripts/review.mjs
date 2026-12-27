@@ -19,6 +19,7 @@ const labels = {
 
 const fixed = n => Math.round(n * 1000);
 const number = n => n / 1000;
+const wireless = b => ['network', 'remote'].includes(b.goal);
 const isAnalog = b => b.signal.startsWith('analog');
 const isBus = b => b.signal.startsWith('i2c');
 const high = b => b.signal.endsWith('5');
@@ -28,7 +29,7 @@ const low = b => b.signal.endsWith('33');
 // options visible. A different board invalidates the original pin and load calculations.
 function compareBoard(b, board) {
   const conflicts = [];
-  if (b.goal === 'network' && !board.wifi) conflicts.push('No onboard Wi-Fi. Add a gateway or keep a local log.');
+  if (wireless(b) && !board.wifi) conflicts.push('No onboard Wi-Fi. Add a gateway or keep a local log.');
   if (b.goal === 'vision' && !board.linux) conflicts.push('The requested Linux application needs a host.');
   if (isAnalog(b) && board.linux) conflicts.push('This header has no direct ADC input. Budget an external converter.');
   if (high(b) && board.logic === 3.3) conflicts.push('A 5 V ' + (isBus(b) ? 'pull-up' : 'signal') + ' conflicts with 3.3 V logic. Keep it disconnected.');
@@ -83,8 +84,16 @@ function checkFit(b, stop, hold, math) {
   const margin = fixed(opening) - fixed(part) - fixed(access);
   math.push('One axis · ' + opening + ' − ' + part + ' − ' + access + ' = ' + number(margin) + ' mm after access allowance.');
   math.push('Part plus access requires ' + number(fixed(part) + fixed(access)) + ' mm before reserve. Compare that with the ' + opening + ' mm opening.');
+  if (b.offsetMm != null) {
+    // Subtract in thousandths before halving, including an odd last digit.
+    const edge = (margin - 2 * fixed(b.offsetMm)) / 2;
+    math.push('Equal access on both sides · ' + number(margin) + ' ÷ 2 − ' + b.offsetMm + ' = ' + number(edge) + ' mm reserve on the tighter side.');
+    if (edge <= 0 && margin > 0) stop('fit-offset', 'The centre shift consumes the reserve on one side. Recheck the datum and both edges with a disconnected part.');
+  }
   if (margin <= 0) stop('fit', 'No positive clearance remains. Move the connector or change the opening, then remake just that section.');
-  else hold('fit-evidence', 'Verify the other axes, insertion sweep, cable bend, fastener access, ventilation and assembly variation with a disconnected mock-up.');
+  else if (b.offsetMm == null || margin > 2 * fixed(b.offsetMm)) {
+    hold('fit-evidence', 'Check each side from the actual centreline. Verify layers, other axes, insertion sweep, bend, fastener access and assembly variation with a disconnected mock-up.');
+  }
 }
 
 function firstCheck(b, checks, specialist, moving, plan, selected) {
@@ -98,12 +107,13 @@ function firstCheck(b, checks, specialist, moving, plan, selected) {
   if (has('board') && isBus(b)) return 'On the breakout schematic, circle the rail feeding each pull-up. Compare it with both endpoints, including the case where one is off.';
   if (selected?.pinLimit && b.pinMa >= selected.pinLimit) return 'Reconstruct the output current at its worst corner. Check that value against the individual pin and group ratings on both proposed boards.';
   if (has('adc2-radio')) return 'Find the ADC unit for GPIO' + b.pin + ' in the pin table, then compare it with a documented ADC1 input. Check the voltage range independently of the pin choice.';
+  if (has('pin-position')) return 'Mark the component side and pin 1. Overlay the cable drawing on the board pinout, then follow each conductor through the mating connector.';
   if (checks.some(row => row.level === 'stop' && /^(pin-|bus-)/.test(row.id))) {
     return 'Make a pin table for this exact module. Include power-up, memory, debugging and normal use. Check both ends of each proposed alternative.';
   }
   if (has('board') || has('no-match')) return 'Identify the first incompatible interface or missing capability. Sketch a second design that removes that requirement and compare both against the same input.';
   if (has('rail') || has('rail-partial')) return 'Mark the weakest element in the rail. Reconstruct each simultaneous peak and verify the time window for its rating.';
-  if (has('fit') || has('fit-interference')) return goals.fit.first;
+  if (has('fit') || has('fit-interference') || has('fit-offset')) return goals.fit.first;
   return plan.first;
 }
 
@@ -123,7 +133,7 @@ export function review(input, catalog) {
   const moving = ['servo', 'motor', 'direct'].includes(b.load);
   const electrical = b.goal !== 'fit' || b.signal !== 'none' || b.load !== 'logic' ||
     ['sourceMa', 'pathMa', 'boardMa', 'extraMa', 'pinMa', 'pin'].some(key => key in b);
-  const hasFit = b.goal === 'fit' || ['openingMm', 'partMm', 'accessMm'].some(key => key in b);
+  const hasFit = b.goal === 'fit' || ['openingMm', 'partMm', 'accessMm', 'offsetMm'].some(key => key in b);
 
   if (b.context === 'critical') stop('critical', 'A failure could put someone at risk. Restrict work to a simulation and take the intended use and failure analysis to a qualified specialist.');
   if (b.context === 'child') stop('child', 'Keep children away from the assembly, cells and small parts. Use a full-size drawing for review. Obtain a product-specific safety assessment.');
@@ -153,9 +163,12 @@ export function review(input, catalog) {
     cite('av', 'control');
   }
   if (b.context === 'unknown') hold('use', 'Define who can reach the device and what happens if the cue is wrong or the device restarts.');
-  if (b.goal === 'network' || (b.context === 'product' && selected?.wifi)) {
+  if (wireless(b) || (b.context === 'product' && selected?.wifi)) {
     cite('network', 'red', 'fcc');
     hold('radio', 'Check radio rules for the intended market and antenna. Define access, update recovery and what the receiver does with duplicate events.');
+  }
+  if (b.goal === 'remote') {
+    hold('freshness', 'Separate sender availability, reading age, time in flight and receiver expiry. A software timeout depends on the output loop running. Check silence, an explicit off message and reconnection separately.');
   }
   if (b.goal === 'vision') {
     hold('camera', 'Keep images synthetic until permissions, retention, field of view and a failure fallback are settled.');
@@ -184,7 +197,7 @@ export function review(input, catalog) {
     if (isAnalog(b)) {
       hold('range', 'Check the ADC range, reference, attenuation and source impedance separately from the logic voltage. Compare readings with an independent reference.');
     }
-    if (['esp32', 's3'].includes(b.board) && b.signal === 'analog33') {
+    if (['esp32', 's3', 'nano-esp32'].includes(b.board) && b.signal === 'analog33') {
       hold('span', 'A 3.3 V signal can clip. The Arduino-ESP32 tables show an upper measurable value of 3.1 V at the widest setting on these chips. Confirm the operating range and calibration for the exact driver.');
       cite('espRange');
     }
