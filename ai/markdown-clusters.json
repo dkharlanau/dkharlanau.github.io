@@ -1,7 +1,7 @@
 {
   "schema": "dkharlanau.markdown_clusters",
   "schema_version": "1.0",
-  "generated_at": "2026-12-27T00:00:00Z",
+  "generated_at": "2026-12-28T00:00:00Z",
   "canonical_url": "https://dkharlanau.github.io/ai/markdown-clusters.json",
   "source": "scripts/generate_atlas_artifacts.py",
   "description": "Cluster-aware Markdown inventory for AI search routing. Readiness is structural; retrieval eligibility still requires the repository's reviewed, verified, indexable policy.",
@@ -31748,7 +31748,7 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 17610,
+        "body_characters": 18384,
         "heading_count": 16,
         "headings": [
           "Your first ten minutes",
@@ -31763,10 +31763,10 @@
           "Your first run from the download",
           "Check your copy",
           "Course update history",
+          "Did the assistant try another route?",
           "Did the webhook reach the dashboard?",
           "Which tools survive a session update?",
-          "Did the job run twice?",
-          "Does the green sticker belong to T6?"
+          "Did the job run twice?"
         ],
         "internal_link_count": 9,
         "decision": "ready",
@@ -31862,14 +31862,15 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 17154,
-        "heading_count": 11,
+        "body_characters": 19051,
+        "heading_count": 12,
         "headings": [
           "7. Reconstruct the failure before retrying",
           "Show why a stable ID matters",
           "Write the support test I’d run before a restart",
           "The workflow remembers. Is that good news?",
           "8. A read-only assistant can still reveal too much",
+          "When the assistant reaches for a forbidden path",
           "Ask for proof of a refusal",
           "Test an answer that looks identical on screen",
           "The incident note I’d want on the next shift",

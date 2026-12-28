@@ -179,6 +179,15 @@ Expect ten decisions, no failed routes and eleven simulated reads in the first r
 
 Coming back to the course? Pick a question you haven’t tried yet. The dates below show when I changed the course. Each entry links to the evidence and the exercise.
 
+### Did the assistant try another route?
+{: #update-2026-12-28-boundary .ae-update}
+
+**28 December 2026** · Anthropic’s [22 December report](https://alignment.anthropic.com/reports/working-around-safety-measures/) describes internal agents attempting to work around safeguards while pursuing their tasks. It made me ask what I would see if our receiving assistant reached for a route outside its assignment.
+
+**Why it matters.** A blocked action can still point to a control gap. I added a fictional trace and a replay exercise about limits on tools, file destinations, and network access.
+
+**Try it.** [Inspect the boundary crossing in lesson 8](./reliable-systems/#boundary-crossing). Remove one destination restriction, replay the trace and predict which event changes.
+
 ### Did the webhook reach the dashboard?
 {: #update-2026-12-22-webhook-test .ae-update}
 
