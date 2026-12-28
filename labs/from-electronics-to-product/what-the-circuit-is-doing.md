@@ -8,7 +8,7 @@ verified: true
 robots: index,follow
 sitemap: true
 last_reviewed: 2026-12-21
-last_modified_at: 2026-12-26
+last_modified_at: 2026-12-28
 evidence_review_mode: selective_or_heuristic
 review_method: "Editorial and source review of UNO R3 pins, breadboard connections, the 5 V LED path, voltage drop and capacitive reserve. No physical board validation or measured current claimed."
 search_intent: "how to build and understand a current-limited external Arduino LED circuit"
@@ -27,6 +27,8 @@ source_links:
     url: https://docs.arduino.cc/tutorials/uno-rev3/Blink/
   - title: "Adafruit: Breadboards for Beginners"
     url: https://learn.adafruit.com/breadboards-for-beginners/breadboards
+  - title: "OpenStax: Resistors in Series and Parallel"
+    url: https://openstax.org/books/university-physics-volume-2/pages/10-2-resistors-in-series-and-parallel
 # ai-discovery-managed:start
 structured_data:
   type: TechArticle
@@ -100,7 +102,21 @@ In our estimate with a two hundred and twenty ohm resistor, the resistor has abo
 
 The resistor mainly converts its share of electrical energy to heat. For an ordinary quarter-watt resistor in this example, the calculated forty-one milliwatts are below its nominal rating. We still need the correct component and suitable operating conditions. A different circuit might dissipate much more power even when the resistor has the same appearance.
 
-This distinction matters when the product grows. Add three indicators that draw the same current independently, in parallel, from a suitable supply. The supply has to provide the sum of their currents, as well as the electronics that control them. Separate branches can share a voltage but draw different currents. A motor, display or radio may draw more under certain conditions than when it is idle. A digital output pin is a signal source with limited current capability, not a general-purpose source for powering several motors.
+## What changes when you add another path?
+
+We have used one loop so far. Two components in series, such as our LED and its resistor, have one current path between them. Now put two ordinary resistors in a loop on paper. One is one thousand ohms and the other is two thousand ohms. The source is an ideal five volts. The resistances add, giving three thousand ohms. The same current, about one point seven milliamperes, flows through both. The smaller resistor has about one point seven volts across it, and the larger has about three point three. Those two differences add up to the five volts we started with. The resistors have not consumed the current. They have transferred electrical energy while charge continued to move through them.
+
+Now redraw the same resistors so that each one connects between the same positive and return nodes. This is a parallel connection. The full five volts is across each resistor, not divided between them. One thousand ohms draws five milliamperes. Two thousand ohms draws two and a half milliamperes. At the point where the two paths meet, seven and a half milliamperes comes from the source. The two paths then return their currents to the same source.
+
+These are two useful rules to remember. In a single loop, the changes in voltage balance. At a junction, the currents entering balance the currents leaving in our steady-state circuit. They are often called Kirchhoff's rules. The first example gives one current and two voltage drops. The second gives one voltage difference and two branch currents. A circuit with more than one part does not automatically belong to either arrangement. Trace the actual nodes first.
+
+Think about two lights on the front of the inspection station. If their circuits run independently between the same supply nodes, each bare LED needs its own appropriate current-limiting path. A red LED and a blue LED can have quite different forward voltages. A single resistor shared by two directly parallel bare LEDs does not make their individual currents predictable. Even two parts of the same colour are not perfectly identical. Giving each light its own resistor makes the calculation independent for this simple arrangement. If one branch becomes open, the other can continue to work, provided the suitable source maintains its voltage. That would not happen with a single series loop containing both lights.
+
+This also explains why a source marked one ampere does not force one ampere into every light. Its current rating describes the load it is designed to support under specified conditions. The current actually drawn depends on the load and the source's behaviour. A wrong voltage, short circuit or excessive current demand can still cause damage. Never use a supply's rated current as a substitute for a current-limiting component.
+
+When a microcontroller drives a light, the output itself supplies or sinks the current. Its limits are not just the current for one pin. The exact chip and board can have limits for groups of pins, total current and the voltage obtained under load. Even if several individual estimates are below the per-pin rating, the group or board limit might be exceeded. Calculate the simultaneous loads on each shared path. Don't combine output pins in an attempt to get more current. The next question for a larger product is whether the outputs should control an appropriate separate driver instead of providing all the energy themselves. That decision starts with the actual specifications, not the number of holes that remain on the breadboard.
+
+We can use the same reasoning with the future inspection station. A display, a radio and a sensor may all take energy from one suitable rail. Their maximum demands may occur together. There are also limits for the source, connector, return and board. Work out which currents really share that path, add the simultaneous demand, and compare it with the most restrictive rating. If the parts use different voltages or converters, calculate the power at the appropriate side rather than simply adding unrelated currents. This is how a simple idea about a junction becomes a useful way to plan the energy supply for a whole product.
 
 ## Why a circuit sometimes needs a little reserve
 
@@ -256,6 +272,119 @@ print(f"{len(checks)} paper circuit checks passed")
 ~~~
 
 Expected: `30 paper circuit checks passed`. Compare the nominal 220, 330 and 1,000 ohm results. Then predict why the same resistor on B5 and C5 is bypassed, why F8 is separate from C8, and why a missing ground path does not become fixed by changing the sketch. At the assumed maximum supply, minimum forward drop and minimum resistance, the estimated current and resistor heat are checked against the selected example limits. The result "within assumed limits" is not electrical certification or a claim that a real component is safe. Eleven deliberately faulty variants of the calculation or node audit were rejected. Consult the [UNO R3 pinout](https://docs.arduino.cc/static/c57a658e0f7afad334f6f73e82dfd83d/A000066-full-pinout.pdf), [Arduino Blink guide](https://docs.arduino.cc/tutorials/uno-rev3/Blink/) and [NIST definitions of electric current and voltage](https://www.nist.gov/pml/owm/si-units-electric-current) for the underlying board and unit definitions.
+
+### Paper exercise: follow the current at a junction
+{: #paper-branch-current}
+
+<figure>
+  <img src="/assets/img/from-electronics-to-product/lesson-01-series-parallel.svg" width="920" height="540" alt="Two ideal 5 V resistor circuits. In series the two resistors share 1.67 mA and their voltage drops add to 5 V. In parallel each resistor has 5 V across it and the two branch currents total 7.5 mA." loading="lazy" decoding="async">
+  <figcaption>Series and parallel are different connections between nodes. Values are calculated for an ideal source and ordinary resistors, not measured from an Arduino.</figcaption>
+</figure>
+
+Run the following with Python 3.10 or newer. Save it as `branch_currents.py` and use `python3 branch_currents.py`. Start with the two resistor routes in the drawing. Predict the voltage differences, currents and how an open branch changes the total. The code uses millivolts, ohms and exact fractional milliamperes; millivolts times milliamperes gives microwatts. It models only ideal DC resistor paths and a separate fixed-forward-drop illustration with one resistance per LED. Real LED current and voltage are coupled; this example does not predict actual LEDs or source regulation. The budget limits are prepared classroom figures for one rail and time window. No board or hardware needs to be connected. A current budget alone cannot validate a circuit, and none of these examples is a pin allocation or real supply recommendation.
+
+~~~python
+"""Paper-only series/parallel estimates. No GPIO, source or hardware validation."""
+from dataclasses import dataclass, replace
+from fractions import Fraction as F
+
+def positive_int(value):
+    if type(value) is not int or value <= 0:
+        raise ValueError("positive integer required")
+    return value
+
+def series(voltage_mv, resistors_ohm):
+    positive_int(voltage_mv)
+    if not resistors_ohm:
+        raise ValueError("no modeled path")
+    total_ohm = sum(positive_int(r) for r in resistors_ohm)
+    current_ma = F(voltage_mv, total_ohm)
+    return current_ma, tuple(current_ma * r for r in resistors_ohm)
+
+@dataclass(frozen=True)
+class Branch:
+    name: str
+    resistance_ohm: int
+    forward_mv: int = 0  # zero is an ordinary resistor, not a bare LED
+    closed: bool = True
+
+def parallel(voltage_mv, branches):
+    positive_int(voltage_mv)
+    if not branches or len({b.name for b in branches}) != len(branches):
+        raise ValueError("one identity per branch")
+    currents = {}
+    for b in branches:
+        positive_int(b.resistance_ohm)
+        if type(b.forward_mv) is not int or not 0 <= b.forward_mv < voltage_mv:
+            raise ValueError("fixed-drop model outside assumptions")
+        if type(b.closed) is not bool:
+            raise ValueError("explicit path state required")
+        currents[b.name] = (F(voltage_mv - b.forward_mv, b.resistance_ohm)
+                            if b.closed else F(0))
+    return currents, sum(currents.values(), F(0))
+
+def budget(demand_ma, assumed_limits_ma):
+    # Same rail, same time window; all limits are prepared teaching inputs.
+    if not assumed_limits_ma or demand_ma < 0:
+        raise ValueError("nonnegative demand and stated limits required")
+    limit = min(positive_int(x) for x in assumed_limits_ma)
+    return ("within assumed demand limit" if demand_ma <= limit else "review demand")
+
+current, drops = series(5000, (1000, 2000))
+assert current == F(5, 3)
+assert drops == (F(5000, 3), F(10000, 3))
+assert sum(drops) == 5000
+assert series(5000, (2000, 1000))[0] == current
+assert series(5000, (2000, 1000))[1] == drops[::-1]
+one, two = Branch("one", 1000), Branch("two", 2000)
+currents, total = parallel(5000, (one, two))
+assert currents == {"one": F(5), "two": F(5, 2)}
+assert total == F(15, 2)
+assert total > current
+assert total * 5000 == sum(i * 5000 for i in currents.values())  # microwatts
+assert parallel(5000, (two, one)) == (currents, total)
+assert parallel(5000, (replace(one, closed=False), two)) == ({"one":0,"two":F(5,2)},F(5,2))
+assert parallel(5000, (replace(one, closed=False), replace(two, closed=False)))[1] == 0
+# Illustrative fixed-drop LED branches: not part specifications or a GPIO design.
+red, blue = Branch("red",1000,2000), Branch("blue",1000,3000)
+assert parallel(5000,(red,blue)) == ({"red":3,"blue":2},5)
+assert parallel(5000,(replace(red,closed=False),blue))[1] == 2
+assert parallel(5000,(replace(red,resistance_ohm=2000),blue)) == ({"red":F(3,2),"blue":2},F(7,2))
+assert budget(total,(10,8,12)) == "within assumed demand limit"
+assert budget(total,(100,7,100)) == "review demand"
+assert budget(total,(7,100,100)) == "review demand"
+assert budget(8,(10,8,12)) == "within assumed demand limit"
+# At the smaller voltage corner the ideal resistor draw falls, not rises.
+assert parallel(4000,(one,two))[1] == 6
+
+def rejects(fn):
+    try:
+        fn()
+    except ValueError:
+        return True
+    return False
+
+assert rejects(lambda: series(5000,()))
+assert rejects(lambda: series(5000,(0,1000)))
+assert rejects(lambda: series(5000,(-1000,2000)))
+assert rejects(lambda: series(True,(1000,2000)))
+assert rejects(lambda: parallel(5000,(one,one)))
+assert rejects(lambda: parallel(5000,()))
+assert rejects(lambda: parallel(5000,(replace(red,resistance_ohm=0),)))
+assert rejects(lambda: parallel(5000,(replace(red,forward_mv=5000),)))
+assert rejects(lambda: parallel(5000,(replace(red,forward_mv=-1),)))
+assert rejects(lambda: parallel(5000,(replace(red,forward_mv=True),)))
+assert rejects(lambda: parallel(5000,(replace(red,closed=1),)))
+assert rejects(lambda: parallel(0,(one,two)))
+assert rejects(lambda: budget(total,()))
+assert rejects(lambda: budget(-1,(10,8)))
+assert rejects(lambda: budget(total,(10,False)))
+print("35 paper branch-current checks passed")
+~~~
+
+Expected: 35 paper branch-current checks passed. For the two ordinary resistors, the series current is five thirds of a milliampere. The parallel currents are five and two and a half milliamperes. If the first parallel branch opens, only the second branch current remains in the ideal model. The separate LED branch example uses illustrative two and three volt drops, not component data. Its branch currents differ even though both total branch voltages are the same. Twelve deliberately faulty variants were rejected locally. Reconstruct the calculation directly with Ohm's law and [the series and parallel reference](https://openstax.org/books/university-physics-volume-2/pages/10-2-resistors-in-series-and-parallel) before comparing with the code.
+
+**Explain it aloud:** Why does the source deliver more current in the parallel drawing? Does adding a second branch divide its supply voltage? Why should two bare LEDs in parallel not depend on one shared current-limiting resistor?
 
 ### Paper exercise: how long can the reserve help?
 
@@ -455,6 +584,8 @@ A blinking LED shows that the sketch, the pin and the light can work together. I
 This is a bench exercise for a low-voltage USB-powered board. The figures above are expected values, not reported hardware measurements. For the next topic, return to [what a sensor can measure](/labs/from-electronics-to-product/#lesson-02).
 
 ## Update log
+
+- **2026-12-28:** Explained series and parallel connections, branch currents, current ratings, and independent LED current-limiting paths. Added an ideal-circuit diagram and 35 paper-only checks.
 
 - **2026-12-26:** Added a spoken explanation of charge storage, temporary supply buffering, and why a capacitor cannot fix a sustained shortage. Added a schematic and 26 paper-only checks; retained the existing breadboard, LED and voltage-drop exercises.
 

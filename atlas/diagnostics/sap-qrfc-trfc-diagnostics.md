@@ -7,10 +7,14 @@ source_links:
     url: https://help.sap.com/saphelp_snc70/helpdata/EN/76/e12041c877f623e10000000a155106/content.htm?no_cache=true
   - title: SAP ALE troubleshooting
     url: https://help.sap.com/docs/SUPPORT_CONTENT/techtsg/3362710617.html
+  - title: SAP inbound qRFC API documentation
+    url: https://help.sap.com/saphelp_em92/helpdata/en/48/9c44d02ab0062fe10000000a42189d/content.htm?no_cache=true
+  - title: SAP queue-status definitions
+    url: https://help.sap.com/saphelp_snc70/helpdata/en/ad/7b623c6374a865e10000000a11402f/content.htm?no_cache=true
 description: "Choose SMQ1, SMQ2 or SM58 for an SAP RFC delay. Check the first blocked unit, WAITUPDA, SYSFAIL and CPICERR before replaying work."
 permalink: /atlas/diagnostics/sap-qrfc-trfc-diagnostics/
-last_modified_at: 2026-12-12
-content_updated_at: 2026-12-12
+last_modified_at: 2026-12-28
+content_updated_at: 2026-12-28
 schema_updated_at: 2026-11-21
 primary_entity: sap-rfc-monitoring
 entity_mentions:
@@ -175,6 +179,202 @@ level: 2
     <h2>Safe recovery boundary</h2>
     <p>A restart is justified only when the failure cause is corrected, the original execution outcome is known, and the relevant application owner agrees with the replay path. Deletion requires an explicit recovery and reconciliation decision; it is not a diagnostic shortcut.</p>
 
+    <h2 id="listen-follow-the-wait">Listen: follow the wait before fixing the error</h2>
+    <p>When several parts of an integration stop making progress, start by finding the work they depend on. A queue that is waiting for another queue may have nothing wrong with its own message. That distinction determines whether we investigate one cause, ten symptoms, or ten genuinely different failures.</p>
+    <p>Consider a distribution centre with a separate application for processing deliveries. It receives work from an ERP system. One morning a delivery update gets stuck. Shortly afterwards, the support monitor shows three queues that are not progressing. A colleague suggests putting all three on a list for reprocessing. Before we agree, I want to know what each queue is waiting for.</p>
+    <p>We will follow one delivery through this situation and use the observations to design a useful read-only monitoring tool. The goal is to narrow the investigation while keeping the business decision with the team that owns the transaction. This is a practice case, not a description of a specific warehouse implementation.</p>
+    <h3>Why a queue can stop on purpose</h3>
+    <p>Start with the reason queues exist. In an ordinary conversation between systems, one program calls a function in another system. A synchronous remote function call waits for a reply before continuing. A transactional remote function call, or tRFC, records work for transactional delivery instead. SAP uses transaction identifiers to recognise this kind of work. The caller and receiver have their own evidence about what happened.</p>
+    <p>Queued RFC adds another concern. Sometimes we need related work to be carried out in a particular order. An update to a delivery may depend on the original delivery being established first. If those operations arrive in the wrong order, the second instruction might be impossible to apply or might create an incorrect result. A queue can preserve the required order for the work assigned to it. Different queues need not share one universal order.</p>
+    <p>SAP uses the term logical unit of work, often shortened to L U W, for a unit of processing that belongs together. For our investigation, think of this as a package of related function calls. We need to find which package is at the head of a particular queue. We also need to know whether its progress depends on another queue. Looking only at the total number of waiting packages misses both questions.</p>
+    <p>The monitor we open depends on where we are investigating. In a classic SAP system, SM58 is the familiar monitor for transactional RFC. For queued RFC, SMQ1 shows outbound queues and SMQ2 shows inbound queues. Outbound means work waiting to leave the sending system. Inbound means work received for processing in the receiving system. The same business request can have evidence on both sides, but those are different observations. We should not call a row in one monitor the same row in another just because its name looks familiar.</p>
+    <p>Today our example starts in SMQ2 on one receiving system, in one client. We already know that this particular interface uses inbound queued RFC. That removes one unknown from the exercise. On a real incident, establish the integration path first. If the caller is waiting for a synchronous response, it may be perfectly normal to find nothing in the queue monitors.</p>
+    <h3>Follow the chain of waiting work</h3>
+    <p>Our delivery update is in queue A. It shows a waiting status. The current dependency information says that its first unit must wait for queue B. Queue B is also waiting. Its first unit depends on queue C. Queue C shows a system failure on its first unit. We now have a more useful picture than three red rows.</p>
+    <p>Read the arrows as a sentence: A waits for B, and B waits for C. The arrow points towards the work that must progress. It does not point in the direction in which messages physically travelled. That distinction is important when we draw the dependency graph. A graph is simply a collection of things and the relationships between them. Here the things are observed queue heads, and the relationship is a reported wait.</p>
+    <p>SAP documents waiting states for queued RFC. The status called WAITING can describe a dependency on higher-priority work in another queue. WAITSTOP can describe a dependency on a queue that has been stopped. SAP also documents inbound queue status information that can include the name of the queue being waited for. Check the functions and monitor information available in the installed release. We are not inventing the relationship from two similar delivery numbers or two rows with close timestamps.</p>
+    <p>In queue C, the system failure tells us that the current unit encountered a serious error while processing. It does not tell us why. We need the actual message, the function being executed, the context of the receiving system, and the business reference. If there is a matching runtime error, the receiving developer can inspect it. If the application rejects a required value, the functional team can investigate that value and the governing rule.</p>
+    <p>Perhaps the original delivery cannot be established because a required piece of master data is absent. That is one explanation, not a diagnosis based on the status alone. We would confirm it using the error text and the application data. At this point we have a place to start: C. A and B remain part of the operational impact. They are not automatically two additional faulty messages.</p>
+    <p>Notice what changes if C is ready or running instead of showing an error. Now we have a chain leading to work that might simply be progressing. We can observe its age and compare that with the expected processing window. If we see a persistent stall, investigate the scheduler, resources or the next available evidence. The graph cannot manufacture a failure from an otherwise healthy status.</p>
+    <h3>Keep the queue state separate from its explanation</h3>
+    <p>A fourth queue, D, has a communication-related error status and there is no observed dependency connecting it to the first three. A quick dashboard might show four unhealthy queues and propose four restarts. Our evidence supports a different worklist. Inspect the execution error in C and separately inspect the error text in D. Keep the three affected queues visible under the first investigation. We still do not know whether C and D share an underlying infrastructure problem.</p>
+    <p>There is a reason not to turn the status in D into a network diagnosis. SAP’s general queue-status guidance describes cases in which CPICERR can also appear during application-triggered retry handling. The documented inbound status API gives a narrower description of this error. Verify the direction, monitor and release before interpreting it. Conversely, a destination test that succeeds now does not prove that a previous call executed successfully. Connectivity, application execution and business completion need their own evidence.</p>
+    <p>On the outbound side there is another useful distinction. WAITUPDA can indicate that the queue depends on an update belonging to the originating transaction. SAP points to the update request if such a wait persists. A useful question is whether the source transaction completed the update that the queued work depends on. Forcing a queue to progress without resolving that question can make the two systems disagree. The source-side update needs its own investigation rather than a generic network repair.</p>
+    <p>This gives us a principle that survives the particular SAP transaction names. A monitor gives us a state. The state suggests a question. The answer to that question requires evidence from the component or business process that owns it. We should not skip directly from a state to a corrective action.</p>
+    <h3>What belongs in a dependency observation?</h3>
+    <p>Now consider building the read-only service. Start with the smallest useful view of the queue. Keep the system, client, queue direction, queue name and reference to the current unit of work. Include the observed state, the relevant waiting relationship and when the information was obtained. Outbound routes can require additional destination context. Use whatever full identity the actual monitor needs rather than treating a queue name as a globally unique identifier.</p>
+    <p>Two SAP clients might each contain a queue called C. One has failed and the other is running. If the monitor joins the two records using the name alone, the graph can direct us towards a completely unrelated incident. The example will restrict the path to the same receiving system and client. A real cross-system investigation needs explicitly correlated evidence from both systems.</p>
+    <p>Time matters too. The monitor might read A at ten o'clock. When it reads C thirty seconds later, the failed unit has been processed and a different unit is at the head. We should not pretend that these records necessarily describe one consistent instant. In practice, take a bounded collection window, retain the timestamps and recheck a changing head or dependency before relying on the result. A collection number helps organise the reads; it does not make them atomic.</p>
+    <p>For the small practice exercise, each record belongs to a prepared observation sample. We remove records from older samples and hold contradictory views of the same queue for inspection. Exact repeated observations within the sample need not become new cases. If the dependency points to a queue we did not read, the path is incomplete. A loop in the reported relationships means we cannot identify a reliable endpoint using those observations. It does not establish a deadlock in SAP.</p>
+    <p>We also stop after a limited number of steps. There may be a very long dependency chain, or the service may have reached a boundary where another team must provide the evidence. A bounded investigation can return a partial result and explain what is missing. That is more useful than a confident summary based on the first few queue names.</p>
+    <h3>Design the agent's responsibility</h3>
+    <p>How much of this needs an LLM? The service that collects the data and follows a reported dependency is a good candidate for deterministic code. Its rules have clear inputs and outputs. We can run the same example in different input orders and expect the same result. It should not need a language model to decide whether a queue is missing from the sample.</p>
+    <p>An LLM can help later, once the evidence is structured. Give it the relevant error texts, linked observations and a small set of approved runbooks. Ask for a concise incident explanation and the next read-only check. The model can help the engineer understand an unfamiliar application message. The service must preserve the original error text and references independently of the model's summary. Any lookup remains scoped to the receiver and incident.</p>
+    <p>For example, a report could say that A and B depend on the failed unit currently observed in C. It could add that the error text suggests checking a missing field with the delivery team. That suggestion is a hypothesis until the owning team verifies it. For D, the report would preserve the separate error and ask for its exact context. It would not silently decide that D has the same cause as C.</p>
+    <p>If the same unit in C is still blocking the same queues on the next collection, we can update an existing investigation rather than sending three new alerts. The observed head is part of the grouping key. When the head changes, we need another check. A shared unit of work can also appear in multiple queues. A grouped worklist is not proof of how many unique transactions failed, much less how many deliveries were lost.</p>
+    <p>Do not give this monitoring service an activation or deletion capability. A responsible operator needs the corrected cause, the original business outcome and the appropriate recovery procedure. The failed work may concern a delivery already saved before an interruption. Repeating a business action incorrectly could create another result. We investigate the original reference and the current receiving document before the owner chooses recovery.</p>
+    <p>The last step is important. After an authorized correction, we expect the affected queues to progress. But the business acceptance condition is separate. Did the delivery reach the right state? Did any subsequent updates arrive? Can the warehouse continue without using inconsistent data? An empty queue is a good operational observation. It does not on its own answer those questions.</p>
+    <p>When reviewing the next stalled integration, begin with three questions. Which work is at the head? What does that work depend on? Which observation would establish that the intended business change actually happened? If you can answer them, you have made the support incident smaller without pretending it is already solved.</p>
+    <h2 id="after-listening-queue-path">After listening: follow the reported queue dependencies</h2>
+    <p>Explain aloud why the four observed queues do not justify four automatic recovery operations. Name the first two inspections and the business evidence needed before closure. What changes if C is running, unreadable, or waiting for A?</p>
+    <figure>
+      <img src="/assets/img/articles/qrfc-dependency-path.svg" alt="Scoped inbound queue heads A and B wait along a path ending at C with SYSFAIL; a separate queue D has CPICERR and needs its own error context. The graph does not establish a cause or authorization to replay." width="960" height="540" loading="lazy" decoding="async">
+      <figcaption>Reported dependencies in the prepared exercise, not a real SAP incident.</figcaption>
+    </figure>
+    <h3>Run the normalized observation exercise</h3>
+    <p>Save the code as <code>queue_path.py</code> and run <code>python3 queue_path.py</code>. The records represent already collected, normalized observations in one receiving SAP system and client. The same head can be observed in repeated rows; contradictory records in a sample require investigation. The iteration follows one documented waiting-queue reference per observation. It makes no SAP calls, reads no credentials, performs no activation and cannot establish that a live sample was coherent. Missing observations, cycles, out-of-scope dependencies and traversal limits remain visible. The model groups inspection endpoints by scoped queue, current head and type of investigation, not by guessed root cause or unique business transaction.</p>
+    <pre><code class="language-python">from dataclasses import dataclass, replace
+from itertools import permutations
+from collections import defaultdict
+
+@dataclass(frozen=True, order=True)
+class Queue:
+    system: str
+    client: str
+    name: str
+
+@dataclass(frozen=True)
+class Observation:
+    queue: Queue
+    head: str
+    state: str
+    sample: str
+    waiting_for: Queue | None = None
+
+def inspect(rows, starts, sample, limit=12):
+    # Each row is normalized, from an authorized inbound monitor.
+    # A sample label alone is not proof of a coherent live capture.
+    current = defaultdict(set)
+    for row in rows:
+        if row.sample == sample:
+            current[row.queue].add(row)
+
+    def follow(start):
+        seen = set()
+        queue = start
+        for _ in range(limit):
+            if queue in seen:
+                return ("cycle: inspect dependency evidence", queue, None)
+            seen.add(queue)
+            records = current.get(queue, set())
+            if not records:
+                return ("missing current observation", queue, None)
+            if len(records) != 1:
+                return ("conflicting observations", queue, None)
+            row = next(iter(records))
+            if not row.head:
+                return ("missing head reference", queue, None)
+            if row.state in {"WAITING", "WAITSTOP"}:
+                target = row.waiting_for
+                if not target:
+                    return ("missing dependency", queue, row.head)
+                if (target.system, target.client) != (
+                    queue.system, queue.client
+                ):
+                    return ("dependency outside sample scope", queue, row.head)
+                queue = target
+                continue
+            if row.waiting_for is not None:
+                return ("inconsistent dependency evidence", queue, row.head)
+            if row.state == "SYSFAIL":
+                return ("inspect execution error", queue, row.head)
+            if row.state == "CPICERR":
+                return ("inspect exact error text", queue, row.head)
+            if row.state == "STOP":
+                return ("establish stop ownership", queue, row.head)
+            if row.state in {"READY", "RUNNING"}:
+                return ("observe progress; no error established", queue, row.head)
+            return ("seek release-specific evidence", queue, row.head)
+        return ("dependency limit reached", queue, None)
+
+    return {start: follow(start) for start in sorted(set(starts))}
+
+def review_groups(results):
+    # Group observed endpoints, not inferred unique causes or replay authority.
+    groups = defaultdict(list)
+    for start, result in results.items():
+        label, queue, head = result
+        if label in {
+            "inspect execution error", "inspect exact error text",
+            "establish stop ownership"
+        }:
+            groups[(label, queue, head)].append(start)
+    return {k: tuple(sorted(v)) for k, v in groups.items()}
+
+a, b, c, d = (Queue("R", "100", n) for n in "ABCD")
+elsewhere = Queue("R", "200", "C")
+sample = "review-1"
+rows = [
+    Observation(a, "u1", "WAITING", sample, b),
+    Observation(b, "u2", "WAITING", sample, c),
+    Observation(c, "u3", "SYSFAIL", sample),
+    Observation(d, "u4", "CPICERR", sample),
+]
+def run(changes, starts=(a, b, c, d), mark=sample, limit=12):
+    return inspect(changes, starts, mark, limit)
+
+expected = {
+    a: ("inspect execution error", c, "u3"),
+    b: ("inspect execution error", c, "u3"),
+    c: ("inspect execution error", c, "u3"),
+    d: ("inspect exact error text", d, "u4"),
+}
+checks = 0
+def check(actual, wanted):
+    global checks
+    assert actual == wanted, (actual, wanted)
+    checks += 1
+
+for order in permutations(rows):
+    check(run(order), expected)
+check(review_groups(expected), {
+    ("inspect execution error", c, "u3"): (a,b,c),
+    ("inspect exact error text", d, "u4"): (d,),
+})
+check(run(rows + [rows[2]]), expected)
+check(run(rows + [replace(rows[2], sample="review-0", state="READY")]), expected)
+check(run(rows[:2]+rows[3:])[a], ("missing current observation",c,None))
+check(run(rows[:2]+[replace(rows[2], sample="review-0")]+rows[3:])[a],
+      ("missing current observation",c,None))
+check(run(rows+[replace(rows[2],head="u9")])[a], ("conflicting observations",c,None))
+check(run(rows+[replace(rows[2],state="READY")])[b], ("conflicting observations",c,None))
+check(run([replace(rows[0], waiting_for=None)]+rows[1:])[a],
+      ("missing dependency",a,"u1"))
+check(run([replace(rows[0], waiting_for=elsewhere)]+rows[1:]+[
+    Observation(elsewhere,"x","SYSFAIL",sample)])[a],
+      ("dependency outside sample scope",a,"u1"))
+check(run([rows[0],replace(rows[1], waiting_for=a),*rows[2:]])[a],
+      ("cycle: inspect dependency evidence",a,None))
+check(run([replace(rows[0], waiting_for=a),*rows[1:]])[a],
+      ("cycle: inspect dependency evidence",a,None))
+check(run(rows,limit=1)[a], ("dependency limit reached",b,None))
+check(run(rows,limit=2)[a], ("dependency limit reached",c,None))
+for state, label in [
+    ("STOP", "establish stop ownership"),
+    ("READY", "observe progress; no error established"),
+    ("RUNNING", "observe progress; no error established"),
+    ("OTHER", "seek release-specific evidence"),
+]:
+    check(run([*rows[:2],replace(rows[2],state=state),rows[3]])[a],
+          (label,c,"u3"))
+check(run([*rows[:2],replace(rows[2],head=""),rows[3]])[a],
+      ("missing head reference",c,None))
+check(run([*rows[:2],replace(rows[2],waiting_for=d),rows[3]])[a],
+      ("inconsistent dependency evidence",c,"u3"))
+check(run([replace(rows[0],state="WAITSTOP"), rows[1],
+           replace(rows[2],state="STOP"),rows[3]])[a],
+      ("establish stop ownership",c,"u3"))
+check(run([*rows[:2],replace(rows[2],head="u9"),rows[3]])[a],
+      ("inspect execution error",c,"u9"))
+check(run(rows,starts=(a,a,b)),{a:expected[a],b:expected[b]})
+check(review_groups(run(rows[:2],starts=(a,b))),{})
+check(review_groups(run([*rows[:2],replace(rows[2],state="READY"),rows[3]])),
+      {("inspect exact error text",d,"u4"):(d,)})
+check(run(rows,mark="review-2")[a],("missing current observation",a,None))
+print(f"{checks} queue path checks passed")</code></pre>
+    <p>Expected: <code>49 queue path checks passed</code>. All 24 input orders produce the same worklist. Two waiting queues and the failed head lead to one observed execution-error inspection. The separate CPICERR requires its own exact error text. Old-sample, missing and contradictory rows do not become healthy results; a changed head receives a distinct inspection reference. Twelve deliberately faulty local variants were rejected. This is a bounded exercise, not an implementation of qRFC, an SAP scheduler, an atomic observation collector, a production incident deduplicator or a replay tool.</p>
+    <p><strong>Technical references:</strong> SAP's <a href="{{ page.source_links[2].url }}">inbound qRFC API documentation</a> describes TRFC_QIN_STATE and its WQNAME waiting-queue reference for WAITSTOP or WAITING. The prepared monitor examples do not claim that every state is returned by that specific function. <a href="{{ page.source_links[3].url }}">SAP's queue-status guide</a> distinguishes waiting, communication-related and update-related states. Some status documentation concerns older releases; verify your deployed release, integration route, access rights and procedure. The function and status evidence here are used for analysis only, never to justify a state-changing call.</p>
+
     <h2>Official references</h2>
     <ul>
       <li><a href="https://help.sap.com/saphelp_snc70/helpdata/EN/76/e12041c877f623e10000000a155106/content.htm?no_cache=true">SAP: SMQ1 and SMQ2</a></li>
@@ -186,6 +386,9 @@ level: 2
     <p>This page is a diagnostic frame, not an RFC configuration guide. It does not cover RFC destination setup, SNC configuration, or load balancing. It does not replace SAP's RFC documentation.</p>
 
     <p class="disclaimer">This is not official SAP documentation and not a replacement for system-specific analysis.</p>
+
+    <h2>Update log</h2>
+    <ul><li>28 December 2026: Added a read-aloud queue-dependency lesson, one diagram and 49 local observation checks. The diagnostic reference and original human review record remain unchanged.</li></ul>
 
     <h2>Next diagnostic steps</h2>
     <ul>

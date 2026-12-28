@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="460" viewBox="0 0 960 460" role="img" aria-labelledby="title desc">
+  <title id="title">A pull does not always turn a pivot</title>
+  <desc id="desc">Three two-dimensional drawings share a pivot and a point 30 millimetres to its right. A two-newton upward pull produces positive 60 newton millimetres; a diagonal pull on a three-to-four-to-five triangle produces 48; a horizontal pull through the pivot line produces zero. This is an ideal paper calculation, not a motor or mechanism specification.</desc>
+  <defs>
+    <marker id="pull" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0 0L9 5L0 10Z" fill="#bf7424"/></marker>
+    <marker id="turn" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#175b91"/></marker>
+  </defs>
+  <rect width="960" height="460" rx="20" fill="#f5f9fd"/>
+  <g font-family="Arial,sans-serif" fill="#14314d">
+    <text x="32" y="48" font-size="30" font-weight="700">A pull does not always turn a pivot</text>
+    <text x="32" y="78" font-size="17" fill="#486681">Same attachment · same pull magnitude · different line of action</text>
+    <g fill="#fff" stroke="#a7c1d7" stroke-width="2">
+      <rect x="26" y="106" width="294" height="294" rx="13"/>
+      <rect x="333" y="106" width="294" height="294" rx="13"/>
+      <rect x="640" y="106" width="294" height="294" rx="13"/>
+    </g>
+    <g font-size="16" font-weight="700" fill="#41698f">
+      <text x="44" y="133">01 · PERPENDICULAR</text>
+      <text x="351" y="133">02 · DIAGONAL</text>
+      <text x="658" y="133">03 · THROUGH PIVOT LINE</text>
+    </g>
+    <!-- Geometry is drawn at 2 pixels/mm; orange arrows show force direction. -->
+    <g stroke="#175b91" stroke-width="14" stroke-linecap="round"><path d="M92 250H152"/><path d="M399 250H459"/><path d="M706 250H766"/></g>
+    <g fill="#f5f9fd" stroke="#175b91" stroke-width="3"><circle cx="92" cy="250" r="9"/><circle cx="399" cy="250" r="9"/><circle cx="706" cy="250" r="9"/><circle cx="152" cy="250" r="6"/><circle cx="459" cy="250" r="6"/><circle cx="766" cy="250" r="6"/></g>
+    <g stroke="#bf7424" stroke-width="3.5" fill="none" marker-end="url(#pull)">
+      <path d="M152 244V170"/><path d="M463 245L519 170"/><path d="M772 250H846"/>
+    </g>
+    <g font-size="16" font-weight="700" fill="#9a5921"><text x="163" y="176">2 N</text><text x="528" y="177">2 N</text><text x="808" y="238">2 N</text></g>
+    <g stroke="#9ebbd5" stroke-width="1.7" stroke-dasharray="6 5" fill="none"><path d="M459 250H519V170"/><path d="M654 250H706"/></g>
+    <path d="M152 235H167V250H152" fill="none" stroke="#7c91a4" stroke-width="1.5"/>
+    <g fill="none" stroke="#175b91" stroke-width="2.5" marker-end="url(#turn)"><path d="M122 224A40 40 0 0 0 62 216"/><path d="M429 224A40 40 0 0 0 369 216"/></g>
+    <g font-size="15" fill="#486681">
+      <text x="92" y="278" text-anchor="middle">Pivot</text><text x="152" y="278" text-anchor="middle">30 mm</text>
+      <text x="399" y="278" text-anchor="middle">Pivot</text><text x="459" y="278" text-anchor="middle">30 mm</text>
+      <text x="706" y="278" text-anchor="middle">Pivot</text><text x="766" y="278" text-anchor="middle">30 mm</text>
+      <text x="522" y="229">40</text><text x="483" y="268">30</text>
+    </g>
+    <g font-size="28" font-weight="700">
+      <text x="44" y="321">+60 N·mm</text><text x="351" y="321">+48 N·mm</text><text x="658" y="321">0 N·mm</text>
+    </g>
+    <g font-size="16" fill="#486681">
+      <text x="44" y="353">All the pull is across</text><text x="44" y="375">the arm.</text>
+      <text x="351" y="353">Only part of the pull</text><text x="351" y="375">turns the arm.</text>
+      <text x="658" y="353">Still pulling, but no turning</text><text x="658" y="375">moment around this pivot.</text>
+      <text x="32" y="433" font-weight="700">Illustrative flat geometry only. No actual load, motor, speed or safe limit established.</text>
+    </g>
+  </g>
+</svg>

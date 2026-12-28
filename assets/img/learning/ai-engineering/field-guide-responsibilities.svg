@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="620" height="660" viewBox="0 0 620 660" role="img" aria-labelledby="title desc">
+  <title id="title">Four jobs behind a warehouse answer</title>
+  <desc id="desc">A person's question reaches the application harness. The optional model interprets the words using supplied context. The harness validates access and selects a read tool, which gets a live reservation from the warehouse API. Application rules compare quantities or report unknown when evidence is absent. Tests and traces check the entire path. MCP is an optional tool interface.</desc>
+  <defs><marker id="arr" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#23679d"/></marker></defs>
+  <rect width="620" height="660" rx="20" fill="#f5f9fd"/>
+  <g font-family="Arial, sans-serif" fill="#173652">
+    <text x="24" y="36" font-size="25" font-weight="700">Four jobs behind one answer</text>
+    <text x="24" y="61" font-size="18">Can we pack order 42?</text>
+    <g fill="white" stroke="#83a9c8" stroke-width="1.5">
+      <rect x="22" y="84" width="354" height="110" rx="12"/>
+      <rect x="22" y="232" width="354" height="110" rx="12"/>
+      <rect x="22" y="380" width="354" height="110" rx="12"/>
+      <rect x="414" y="84" width="184" height="406" rx="12" fill="#e4f0fa"/>
+      <rect x="22" y="536" width="576" height="99" rx="12" fill="white"/>
+    </g>
+    <g font-size="19" font-weight="700" fill="#1764a0">
+      <text x="39" y="113">1. UNDERSTAND</text>
+      <text x="39" y="261">2. OBSERVE</text>
+      <text x="39" y="409">3. DECIDE</text>
+      <text x="430" y="113">HARNESS</text>
+      <text x="39" y="566">4. VERIFY</text>
+    </g>
+    <g font-size="18">
+      <text x="39" y="141">Form or optional LLM</text>
+      <text x="39" y="164">Prompt + working context</text>
+      <text x="39" y="185">Confirm order 42</text>
+      <text x="39" y="289">Read tool → warehouse API</text>
+      <text x="39" y="312">Current reservation: 8</text>
+      <text x="39" y="333">MCP only if useful</text>
+      <text x="39" y="437">Ordinary code: compare 10 with 8</text>
+      <text x="39" y="462">Shortage: 2</text>
+      <text x="430" y="147">Check identity</text>
+      <text x="430" y="173">and access.</text>
+      <text x="430" y="231">Allow only</text>
+      <text x="430" y="257">approved reads.</text>
+      <text x="430" y="315">Handle timeouts.</text>
+      <text x="430" y="347" font-weight="700" fill="#a04726">No evidence?</text>
+      <text x="430" y="373" font-weight="700" fill="#a04726">Report unknown.</text>
+      <text x="430" y="435">No authority</text>
+      <text x="430" y="461">to release stock.</text>
+      <text x="39" y="594">Trace each step. Test the correct order,</text>
+      <text x="39" y="616">the shortage and the missing reply.</text>
+    </g>
+    <g fill="none" stroke="#23679d" stroke-width="3" marker-end="url(#arr)">
+      <path d="M199 197V229"/><path d="M199 345V377"/>
+      <path d="M411 140H379"/><path d="M411 288H379"/><path d="M411 435H379"/>
+      <path d="M199 493V533"/><path d="M506 493V533"/>
+    </g>
+  </g>
+</svg>

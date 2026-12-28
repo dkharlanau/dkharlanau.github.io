@@ -14,14 +14,14 @@
     "status": "reviewed",
     "verified": true,
     "last_reviewed": "2026-12-26",
-    "last_modified_at": "2026-12-26",
+    "last_modified_at": "2026-12-28",
     "evidence_review_mode": "Editorial review of actuator concepts against manufacturer documentation, diagram inspection and offline software-model checks. Paper exercise not physically performed; no hardware or participant result claimed.",
     "publication_wave": null,
     "date_published": null,
-    "content_updated_at": "2026-12-26",
+    "content_updated_at": "2026-12-28",
     "last_reviewed_at": "2026-12-26",
     "schema_updated_at": null,
-    "significant_lastmod": "2026-12-26"
+    "significant_lastmod": "2026-12-28"
   },
   "search": {
     "intent": "how to decide whether a moving cue improves a product and test a jam with paper",
@@ -88,6 +88,14 @@
     {
       "title": "Texas Instruments: MOSFET selection and switching losses",
       "url": "https://www.ti.com/lit/an/sdaa165b/sdaa165b.pdf"
+    },
+    {
+      "title": "OpenStax University Physics — tension and flexible connectors",
+      "url": "https://openstax.org/books/university-physics-volume-1/pages/5-6-common-forces"
+    },
+    {
+      "title": "OpenStax University Physics — torque and moment arm",
+      "url": "https://openstax.org/books/university-physics-volume-1/pages/10-6-torque"
     }
   ],
   "factual_review": {

@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="570" viewBox="0 0 900 570" role="img" aria-labelledby="title desc">
+<title id="title">Read the envelope, the group and the effect</title>
+<desc id="desc">An OData V2 batch returns HTTP 202. An independent read succeeds, a two-operation change set is rejected as one group, and a separate preference change set completes. The authoritative read-back is still needed to verify the intended effect.</desc>
+<defs><style>text{font-family:system-ui,Arial,sans-serif;fill:#142940}.title{font-size:24px;font-weight:700}.sub{font-size:15px;fill:#47647b}.label{font-size:16px;font-weight:700}.body{font-size:13px;fill:#34546b}.tag{font-size:13px;font-weight:700}.wire{stroke:#708da4;stroke-width:2.3;fill:none;marker-end:url(#arrow)}</style><marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#708da4"/></marker></defs>
+<rect width="900" height="570" rx="20" fill="#f5f8fb"/>
+<text x="35" y="43" class="title">One batch is not one transaction</text><text x="35" y="69" class="sub">Worked OData V2 multipart case · independent groups</text>
+<rect x="35" y="95" width="830" height="76" rx="13" fill="#e2effc" stroke="#82b0dc"/>
+<text x="54" y="125" class="label">1 · Envelope: POST $batch</text><text x="54" y="150" class="body">HTTP 202 Accepted — inspect the enclosed response, not just the outer status.</text>
+<path d="M450 171V193H166V218 M450 193V218 M450 193H734V218" class="wire"/>
+<rect x="35" y="218" width="262" height="155" rx="13" fill="#ffffff" stroke="#9bb9cf"/>
+<text x="52" y="246" class="label">Independent query</text><text x="52" y="269" class="body">Read current order</text><rect x="52" y="285" width="228" height="34" rx="7" fill="#e6f4ee"/><text x="64" y="307" class="tag" fill="#165e46">200 · read result</text><text x="52" y="345" class="body">Not evidence of a later save</text>
+<rect x="319" y="218" width="262" height="155" rx="13" fill="#ffffff" stroke="#d39977"/>
+<text x="336" y="246" class="label">2 · Change set A</text><text x="336" y="269" class="body">Quantity + delivery note</text><rect x="336" y="285" width="228" height="34" rx="7" fill="#ffede2"/><text x="348" y="307" class="tag" fill="#96420c">400 · group rejected</text><text x="336" y="345" class="body">No partial commit expected</text>
+<rect x="603" y="218" width="262" height="155" rx="13" fill="#ffffff" stroke="#91bea6"/>
+<text x="620" y="246" class="label">2 · Change set B</text><text x="620" y="269" class="body">Account preference</text><rect x="620" y="285" width="228" height="34" rx="7" fill="#e6f4ee"/><text x="632" y="307" class="tag" fill="#165e46">204 · completed operation</text><text x="620" y="345" class="body">Separate business decision</text>
+<path d="M450 373V399H245V422 M734 373V399H654V422" class="wire"/>
+<rect x="35" y="422" width="410" height="111" rx="13" fill="#fff" stroke="#82b0dc"/><text x="52" y="452" class="label">3 · Effect: order</text><text x="52" y="477" class="body">Verify both business fields and the provider error.</text><text x="52" y="503" class="tag">Investigate the failed group.</text>
+<rect x="455" y="422" width="410" height="111" rx="13" fill="#fff" stroke="#82b0dc"/><text x="472" y="452" class="label">3 · Effect: preference</text><text x="472" y="477" class="body">Verify exact entity, current version and actual value.</text><text x="472" y="503" class="tag">Do not repeat the entire batch.</text>
+<text x="35" y="554" class="body">Missing or contradictory evidence remains unresolved; a diagram is not an actual service trace.</text>
+</svg>

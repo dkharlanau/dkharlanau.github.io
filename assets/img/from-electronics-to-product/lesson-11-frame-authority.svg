@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="390" viewBox="0 0 760 390" role="img" aria-labelledby="title desc">
+<title id="title">A camera result belongs to the visit that produced its frame</title>
+<desc id="desc">In a prepared example, visit 7 is observed at 40 milliseconds. A new visit 8 begins at 200 milliseconds. The old positive result arrives at 230 milliseconds and is ignored. Visit 8 has a negative observation captured at 215 milliseconds and received at 250 milliseconds. The indication expires at 465 milliseconds, even without another reply.</desc>
+<style>text{font-family:system-ui,Arial,sans-serif;fill:#17334d} .small{font-size:14px}.label{font-size:16px;font-weight:600}.title{font-size:24px;font-weight:700}.muted{fill:#53677c}.blue{fill:#145b95}.red{fill:#a34432}</style>
+<rect x="1" y="1" width="758" height="388" rx="15" fill="#fff" stroke="#c6d7e8" stroke-width="2"/>
+<text x="24" y="34" class="title">A result must still belong to the current visit</text>
+<text x="24" y="57" class="small muted">Prepared timeline · one host clock · milliseconds</text>
+<text x="24" y="94" class="label">Physical visit</text>
+<rect x="154" y="76" width="240" height="52" rx="8" fill="#d9eefa" stroke="#639bc4"/>
+<text x="170" y="97" class="label">Visit 7 · correct tray</text><text x="170" y="117" class="small">0–199 ms</text>
+<rect x="402" y="76" width="330" height="52" rx="8" fill="#edf2f7" stroke="#93acbf"/>
+<text x="418" y="97" class="label">Visit 8 · wrong tray</text><text x="418" y="117" class="small">Begins at 200 ms</text>
+<text x="24" y="164" class="label">Camera request</text>
+<rect x="154" y="143" width="240" height="65" rx="8" fill="#f3f9ff" stroke="#639bc4"/><text x="170" y="168" class="label">Frame A at 40 ms</text><text x="170" y="190" class="small">visit 7, positive</text>
+<rect x="402" y="143" width="330" height="65" rx="8" fill="#f7f9fb" stroke="#93acbf"/><text x="418" y="168" class="label">Frame B at 215 ms</text><text x="418" y="190" class="small">visit 8, negative</text>
+<path d="M274 208 v30 m290 -30 v30" stroke="#547b9f" stroke-width="2" fill="none"/><path d="M269 231 l5 7 5 -7 M559 231 l5 7 5 -7" fill="none" stroke="#547b9f" stroke-width="2"/>
+<text x="24" y="264" class="label">Result received</text>
+<rect x="154" y="239" width="240" height="64" rx="8" fill="#fff4eb" stroke="#c28059"/><text x="170" y="264" class="label red">230 ms · ignore A</text><text x="170" y="286" class="small">Visit 7 is no longer active</text>
+<rect x="402" y="239" width="330" height="64" rx="8" fill="#eef5fa" stroke="#6597b8"/><text x="418" y="264" class="label blue">250 ms · use B</text><text x="418" y="286" class="small">Show wrong tray, not inspect</text>
+<rect x="24" y="323" width="708" height="44" rx="8" fill="#e8f2fb"/><text x="40" y="350" class="label">At 465 ms: B expires. Show review even if no new result arrives.</text>
+</svg>

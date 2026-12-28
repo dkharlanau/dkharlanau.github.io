@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="470" viewBox="0 0 900 470" role="img" aria-labelledby="title desc">
+  <title id="title">Save, send, settle: a single-slot sender journal</title>
+  <desc id="desc">After an eligible arrival, atomically save next ID eight and pending arrival seven. Send arrival seven repeatedly using its original identity. When its matching committed receipt returns, atomically clear pending while keeping next ID eight. A restart with missing or corrupt journal requires review; a valid pending record can be retried.</desc>
+  <defs><marker id="arrow" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0 0L10 4L0 8Z" fill="#1764a0"/></marker></defs>
+  <rect width="900" height="470" rx="20" fill="#f5f9fd"/>
+  <g font-family="Arial, sans-serif" fill="#173652">
+    <text x="30" y="41" font-size="26" font-weight="700">Save → Send → Settle</text>
+    <text x="30" y="68" font-size="16">The sender's saved record is separate from the receiver's ledger.</text>
+    <g stroke="#83a9c8" stroke-width="1.5">
+      <rect x="26" y="98" width="252" height="205" rx="13" fill="white"/>
+      <rect x="324" y="98" width="252" height="205" rx="13" fill="white"/>
+      <rect x="622" y="98" width="252" height="205" rx="13" fill="white"/>
+    </g>
+    <g font-size="18" font-weight="700" fill="#1764a0">
+      <text x="43" y="130">1. SAVE</text>
+      <text x="341" y="130">2. SEND</text>
+      <text x="639" y="130">3. SETTLE</text>
+    </g>
+    <g fill="#e4f0fa">
+      <rect x="43" y="149" width="218" height="76" rx="8"/>
+      <rect x="341" y="149" width="218" height="76" rx="8"/>
+      <rect x="639" y="149" width="218" height="76" rx="8"/>
+    </g>
+    <g font-size="17">
+      <text x="56" y="177">Next ID: 8</text><text x="56" y="204">Pending: arrival 7</text>
+      <text x="354" y="177">Send arrival 7</text><text x="354" y="204">Retry same event</text>
+      <text x="652" y="177">Next ID: 8</text><text x="652" y="204">Pending: empty</text>
+      <text x="43" y="255">One durable update.</text><text x="43" y="279">Only then deliver.</text>
+      <text x="341" y="255">Receiver commits.</text><text x="341" y="279">Reply may be lost.</text>
+      <text x="639" y="255">Match exact receipt.</text><text x="639" y="279">Clear in one update.</text>
+    </g>
+    <g stroke="#1764a0" stroke-width="3" fill="none" marker-end="url(#arrow)"><path d="M281 191H321"/><path d="M579 191H619"/></g>
+    <rect x="26" y="325" width="848" height="115" rx="13" fill="#eaf2f9" stroke="#83a9c8"/>
+    <text x="44" y="354" font-size="19" font-weight="700">After restart: check the journal first</text>
+    <g font-size="17">
+      <text x="44" y="383">Valid pending → reuse arrival 7.</text>
+      <text x="44" y="411">Valid empty → separately verify the mark.</text>
+      <text x="480" y="383" font-weight="700" fill="#a04726">Missing or corrupt → HOLD</text>
+      <text x="480" y="411">Never assume the slot is empty.</text>
+    </g>
+  </g>
+</svg>
