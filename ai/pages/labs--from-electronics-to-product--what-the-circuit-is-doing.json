@@ -14,14 +14,14 @@
     "status": "reviewed",
     "verified": true,
     "last_reviewed": "2026-12-21",
-    "last_modified_at": "2026-12-26",
+    "last_modified_at": "2026-12-28",
     "evidence_review_mode": "Editorial and source review of UNO R3 pins, breadboard connections, the 5 V LED path, voltage drop and capacitive reserve. No physical board validation or measured current claimed.",
     "publication_wave": null,
     "date_published": null,
-    "content_updated_at": "2026-12-26",
+    "content_updated_at": "2026-12-28",
     "last_reviewed_at": "2026-12-21",
     "schema_updated_at": null,
-    "significant_lastmod": "2026-12-26"
+    "significant_lastmod": "2026-12-28"
   },
   "search": {
     "intent": "how to build and understand a current-limited external Arduino LED circuit",
@@ -72,6 +72,10 @@
     {
       "title": "Adafruit: Breadboards for Beginners",
       "url": "https://learn.adafruit.com/breadboards-for-beginners/breadboards"
+    },
+    {
+      "title": "OpenStax: Resistors in Series and Parallel",
+      "url": "https://openstax.org/books/university-physics-volume-2/pages/10-2-resistors-in-series-and-parallel"
     }
   ],
   "factual_review": {

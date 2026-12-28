@@ -20,7 +20,7 @@ status: reviewed
 verified: true
 robots: index,follow
 sitemap: true
-last_modified_at: '2026-12-27'
+last_modified_at: '2026-12-28'
 last_reviewed: '2026-12-16'
 review_method: Agent editorial review of an illustrative architecture and linked public product documentation. No
   customer deployment or target-system test is claimed.
@@ -194,6 +194,10 @@ The practical distinction is between a problem delivering the observation and a 
 
 This is also why I would keep the last confirmed result and the freshness of the device display as separate fields. If S17 was confirmed at eight twenty-six and the next download fails, that failure does not undo the historical receipt. It does mean that the phone cannot confirm whether a later change has occurred. Display the known result with its time and mark the refresh as incomplete. A network status icon cannot serve as a business status.
 
+What should the app do if two fields disagree? Assume the service reports a rejected posting for submission S17, but the same response also claims to contain its confirmed material document. That is not a normal rejection. One field says the receipt failed, while another suggests it happened. We must investigate which record is correct before offering a retry. A document number discovered during a search is only a candidate until we can connect it to the exact posting.
+
+For this small design I would define an explicit contract between the service and the app. A confirmed posting carries a document number and year; an uncertain or rejected posting carries no confirmed document. A reversal is a separate business operation, not a change from posted to rejected in the original record. If two fields contradict the contract, keep the evidence and show a warning instead of choosing whichever field happens to be checked first. This gives support a clear investigation task without undoing the operator's original count.
+
 A handover is a useful way to test this distinction. Look separately at the assignment on the device, the observation on the service and the material document in SAP.
 
 <details class="solution-study__detail">
@@ -236,10 +240,11 @@ Sketch three records: assignment R42 version 7, submission S17 for 36 cartons, a
 
 ### Practice: separate the receipt from its transport
 
-Test a small projection of the device display, using plain Python. The inputs stand for evidence already classified by the adapter for one exact submission. The model does not call MDK, CAP or SAP. A successful upload without per-submission evidence is deliberately treated as unconfirmed. Freshness refers to observing the latest service result; it is not a statement about the current inventory.
+Test a small projection of the device display, using plain Python. The inputs stand for evidence already classified by the adapter for one exact submission. The model does not call MDK, CAP or SAP. A successful upload without per-submission evidence is deliberately treated as unconfirmed. Freshness refers to observing the latest service result; it is not a statement about the current inventory. The document field means an already correlated, confirmed posting reference for the exact attempt. Candidate references and later reversal records belong elsewhere. The adapter must treat contradictory evidence as inconsistent rather than offering a retry. The exercise checks only the listed normalized values, not arbitrary protocol input or SAP identifier formats.
 
 ~~~python
 from dataclasses import dataclass, replace
+from itertools import product
 
 @dataclass(frozen=True)
 class Evidence:
@@ -256,8 +261,13 @@ def display(e):
         state = "inconsistent evidence"
     elif e.rejected_request:
         state = "request rejected"
-    elif e.outcome == "posted" and e.service_received and len(e.document) == 2 and all(e.document):
+    elif e.outcome == "posted" and e.service_received and (
+        len(e.document) == 2
+        and all(isinstance(part, str) and part.strip() for part in e.document)
+    ):
         state = "posted in SAP"
+    elif e.document:
+        state = "inconsistent evidence"
     elif e.outcome == "unknown" and e.service_received:
         state = "investigate posting"
     elif e.outcome == "rejected" and e.service_received:
@@ -304,12 +314,50 @@ for evidence, state in cases:
     check(evidence, state, "refresh incomplete")
     check(replace(evidence, refreshed=True), state, "refreshed")
 
+# Exhaust the small, deliberately bounded set of normalized snapshots.
+# A document here is evidence of a confirmed posting for this exact attempt,
+# not a candidate found during a search or a separate reversal receipt.
+valid_document = ("5000001234", "2026")
+documents = {
+    "none": (),
+    "complete": valid_document,
+    "partial": ("5000001234", ""),
+    "extra": (*valid_document, "unexpected"),
+    "blank": ("5000001234", " "),
+    "numeric": (5000001234, 2026),
+}
+# Explicit accepted combinations; every other shape is inconsistent.
+# Keys: request rejected, receipt recorded, outcome, document shape.
+allowed = {
+    (True, False, "", "none"): "request rejected",
+    (False, True, "", "none"): "received by service",
+    (False, True, "posted", "complete"): "posted in SAP",
+    (False, True, "unknown", "none"): "investigate posting",
+    (False, True, "rejected", "none"): "posting rejected",
+}
+for upload, error_flag, received, refreshed, outcome, shape in product(
+    (False, True), (False, True), (False, True), (False, True),
+    ("", "posted", "unknown", "rejected", "unexpected"), documents,
+):
+    evidence = Evidence(upload, error_flag, received, outcome,
+                        documents[shape], refreshed)
+    key = (error_flag, received, outcome, shape)
+    if key == (False, False, "", "none"):
+        expected = ("upload finished; awaiting evidence" if upload
+                    else "saved on device")
+    else:
+        expected = allowed.get(key, "inconsistent evidence")
+    check(evidence, expected,
+          "refreshed" if refreshed else "refresh incomplete")
+
 print(f"{count} display-evidence checks passed.")
 ~~~
 
-Expected: `24 display-evidence checks passed.` Try replacing per-submission evidence with the upload flag, or treating a failed refresh as a new posting failure. The tests should reject both shortcuts. The real adapter must authenticate, correlate and validate the returned result, handle inconsistent evidence and maintain correct per-request ErrorArchive state. This example does not establish device persistence, backend API idempotency, posting, permissions or real network behavior.
+Expected: `504 display-evidence checks passed.` The first 24 checks are retained from the earlier example; the other 480 cover all combinations of the listed input values. Try leaving the document reference in a rejected response, trusting the upload flag instead of individual request evidence, or treating a failed refresh as a new posting failure. The tests should reject each shortcut. The real adapter must authenticate, correlate and validate the returned result, handle inconsistent evidence and maintain correct per-request ErrorArchive state. This example does not establish device persistence, backend API idempotency, posting, permissions or real network behavior.
 
 ## Update log
+
+- **28 December 2026:** Clarified conflicting posting evidence and retained the earlier display checks; tested all 480 combinations of the bounded snapshot inputs, including incomplete and contradictory document references. No service or device was connected.
 
 - **27 December 2026:** Clarified successful upload versus individual request errors and separate download, strengthened the handover and freshness explanation, and added a local display-evidence exercise. Verified the cited MDK synchronisation and error-handling documentation; no SAP or device test performed.
 

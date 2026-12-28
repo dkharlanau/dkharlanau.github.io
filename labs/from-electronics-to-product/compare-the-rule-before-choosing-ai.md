@@ -8,7 +8,7 @@ verified: true
 robots: index,follow
 sitemap: true
 last_reviewed: 2026-12-26
-last_modified_at: 2026-12-26
+last_modified_at: 2026-12-27
 evidence_review_mode: selective_or_heuristic
 review_method: "Editorial and primary source review, original two-rule and extended three-design offline comparisons executed in Python, both diagrams inspected. No sensor, trained vision model, participant, memory or latency benchmark tested."
 search_intent: "how to compare a sensor threshold and a second signal before choosing edge AI"
@@ -28,6 +28,8 @@ source_links:
     url: https://docs.opencv.org/4.13.0/d5/dae/tutorial_aruco_detection.html
   - title: "LiteRT for Microcontrollers"
     url: https://developers.google.com/edge/litert/microcontrollers/overview
+  - title: "Python 3.12: monotonic time"
+    url: https://docs.python.org/3.12/library/time.html#time.monotonic
 # ai-discovery-managed:start
 structured_data:
   type: TechArticle
@@ -112,6 +114,34 @@ How do we know whether a model is worth that extra effort? Collect examples from
 In the final test, compare the distance rule, the physical tab rule and the model-based rule on the same independently labelled arrivals. Measure the entire interval from arrival at the mark to the visible cue. Preparing an image, waiting for a response and updating the output all take time in addition to inference. A model may recognise the tray correctly and still take too long to be useful. Record the working system's timing, not just the number reported by a model engine. The original six-card exercise teaches that distinction. The expanded example compares three designs with invented inputs and timings to test the decision logic, not to benchmark actual equipment.
 
 Keep the camera pointed at the necessary work area, rather than collecting everything in the room. Decide which images, if any, need to be retained, and how to handle consent and access when real people might appear. Local inference can reduce the need to transmit raw images; it does not by itself prove that no information leaves the product. A device may have another network or telemetry function. Check the whole design. Use low-voltage equipment with compatible interfaces and keep moving parts, powered wiring and heat away from the person during physical testing. The paper and Python examples here need no hardware at all.
+
+## A confident answer can describe the previous object
+
+There is a failure that an accuracy score alone will not reveal. The camera sees a correct tray. While its image is being processed, the operator removes that tray and places a piece of cardboard at the same mark. The classifier finishes and reports a strong positive result. It may be completely right about the picture it received, but it is wrong to show the inspection cue now.
+
+I would start with two questions. Which visit to the inspection point does this image belong to? And how old is the observation at the moment we use it? The first question is about identity. The second is about time. Neither question should be answered by asking the classifier to become more confident.
+
+Once the guide establishes a fresh arrival, its control program can assign that visit a new number. Each request for image processing carries the current visit number, a frame number and the time the image was captured. Use sequential frame numbers from a single capture stream. The result comes back with a reference to that request. When a tray leaves, the current visit ends. When a new tray arrives, the number changes. If the distance reading becomes unknown, the system cannot assume the visit is still valid. After a restart, use a new session identity as well.
+
+This gives us a useful engineering boundary. The camera worker produces an estimate. It does not decide which object the operator should inspect. The application receiving that estimate checks that the request still belongs to the current visit. This requires the guide to detect the change in occupancy reliably. If two objects can be exchanged without the presence sensor noticing, the visit number is not sufficient proof. The physical arrangement may need improvement, or the operator may have to identify the next tray explicitly.
+
+Next look at the timeline. In an illustrative design, an arrival is recorded at time zero. The camera captures an image after forty milliseconds. The classifier returns its result at one hundred and eighty milliseconds. At that moment, the image is already one hundred and forty milliseconds old. We have not measured a camera here; those numbers are just a useful way to follow the calculation. The full response time includes waiting for the image, any queue, preprocessing, inference, and updating the display.
+
+Use a clock intended to measure elapsed time rather than the calendar time on the screen. On a Python host, the [monotonic clock](https://docs.python.org/3.12/library/time.html#time.monotonic) is suitable for intervals on that host. Do not subtract timestamps from two different devices unless their time bases have been related and their uncertainty is understood. Also check what a camera timestamp represents. The moment a program receives a buffered frame may be later than the moment the image was exposed. An arrival time attached on receipt cannot prove the image was freshly captured.
+
+A second image can sometimes finish processing before the first. If the newer image is negative, we must not let the older positive result turn the cue back on. Keep the last accepted frame number for the active visit, even after the display expires. A negative or unknown result from a newer valid frame changes the current indication. An outdated result cannot replace it.
+
+Now consider what happens when the camera stops returning images. A correct cue may remain on the screen indefinitely if the code updates the display only when the model replies. The application should check the age of the last accepted observation even when no reply arrives. For our teaching guide, let a frame expire when it is two hundred and fifty milliseconds old. That is an assumed design limit, not a recommended physical setting. The visible status changes to review if no fresh result supports it. We still need a separate limit for the time from arrival to the first useful cue, which was three hundred milliseconds in the comparison exercise.
+
+This is why queue size matters. A long first-in, first-out queue can process every image in order and still show an operator a result from the past. For an inspection cue, it may be better to keep one running request and replace the waiting image with the newest one. That reduces waiting but does not guarantee timely results. It deliberately drops observations, so it is unsuitable if every frame must be retained for a different task, such as an auditable inspection record. Measure the time from capture to display under actual workload before choosing a queue policy.
+
+The principle I take away is that accuracy, relevance and freshness are separate properties. A model can identify the right shape in the wrong visit, or it can identify the right visit too late. Build the display around the evidence that is still useful now, not around the most recent message that happened to arrive. The cue describes the current observation; it is not a request to count the same visit again.
+
+
+<figure>
+  <img src="/assets/img/from-electronics-to-product/lesson-11-frame-authority.svg" width="760" height="390" loading="lazy" decoding="async" alt="A frame captured during visit 7 cannot authorize a cue during visit 8. A newer negative frame expires at 465 milliseconds even without another result.">
+  <figcaption>Prepared times: correlation rejects the result from the old visit; the display independently expires the current result.</figcaption>
+</figure>
 
 If you are building your first product, start with the visible behaviour on the desk. Can the operator distinguish the states? Can the simplest device observe what it needs? What happens when a sensor cannot give that observation? Then, and only then, compare a model with the simpler design. A camera can add information, and a model can interpret it, but neither can invent missing evidence. The most useful result may be discovering that a more carefully designed physical feature already solves the problem.
 
@@ -355,9 +385,143 @@ For a real first implementation, see [OpenCV marker detection](https://docs.open
 
 **Teach it back:** why might a mechanical tab outperform a small neural network for this job? Explain what information the camera adds and why the confidence score alone cannot drive the cue.
 
+### Test who owns the current observation
+
+Save this separate example as `frame_gate.py` and run `python3 frame_gate.py`. The times represent trusted request and capture metadata on one hypothetical host clock. The app owns a different visit number when it can confirm a new object, and a different session on restart. Nothing here captures images or operates a physical output. The frame sequence is assigned by the capture stream, not produced by the model. The example represents a passive cue, not a safety or motion controller.
+
+Predict the display at 289 and 290 milliseconds. Then predict whether a positive frame from visit seven can change a negative display during visit eight. The first useful cue must arrive by 300 milliseconds inclusive; the last accepted observation expires at an age of 250 milliseconds. A positive cue that was timely can be refreshed by newer valid evidence for the same visit. The example never counts visits, and a changed cue must not create a second business event. If the real user must inspect after a deadline or the same visit remains in place, design that requirement explicitly.
+
+~~~python
+"""Prepared single-clock observations for a passive tabletop cue; no camera or motor."""
+from dataclasses import dataclass, replace
+
+MAX_AGE = 250  # expires at this age, milliseconds
+FIRST_CUE_DEADLINE = 300  # latest acceptable first positive, inclusive
+
+
+@dataclass(frozen=True)
+class Visit:
+    session: str
+    number: int
+    arrival_ms: int
+    present: bool | None
+
+
+@dataclass(frozen=True)
+class Observation:
+    session: str
+    visit: int
+    frame: int
+    captured_ms: int | None
+    correct: bool | None
+
+
+@dataclass(frozen=True)
+class Memory:
+    last: Observation | None = None
+    positive_seen: bool = False
+
+
+def belongs(visit, observation):
+    return (visit.present is True and observation.session == visit.session
+            and observation.visit == visit.number)
+
+
+def fresh(visit, observation, now):
+    return (belongs(visit, observation)
+            and type(observation.frame) is int and observation.frame >= 0
+            and type(observation.captured_ms) is int
+            and visit.arrival_ms <= observation.captured_ms <= now
+            and now - observation.captured_ms < MAX_AGE
+            and (observation.correct is None or type(observation.correct) is bool))
+
+
+def accept(visit, memory, result, now):
+    """The application receives trusted request metadata, not a model's timestamp."""
+    # New visits use new memory. Do not transfer a previous frame watermark.
+    if memory.last is not None and not belongs(visit, memory.last):
+        memory = Memory()
+    if not fresh(visit, result, now):
+        return memory
+    if memory.last is not None and result.frame <= memory.last.frame:
+        return memory
+    if result.correct is True and not memory.positive_seen:
+        if now - visit.arrival_ms > FIRST_CUE_DEADLINE:
+            # Retain the sequence, but do not issue a first inspection cue late.
+            return Memory(replace(result, correct=None), False)
+    return Memory(result, memory.positive_seen or result.correct is True)
+
+
+def display(visit, memory, now):
+    # Call from the display loop even when the worker has not replied.
+    if visit.present is False:
+        return "CLEAR"
+    if memory.last is None or not fresh(visit, memory.last, now):
+        return "REVIEW"
+    if memory.last.correct is True:
+        return "INSPECT"
+    if memory.last.correct is False:
+        return "WRONG_TRAY"
+    return "REVIEW"
+
+
+if __name__ == "__main__":
+    a = Visit("run-1", 7, 0, True)
+    first = Observation("run-1", 7, 1, 40, True)
+    m = accept(a, Memory(), first, 180)
+    assert display(a, m, 180) == "INSPECT"
+    assert display(a, m, 289) == "INSPECT"
+    assert display(a, m, 290) == "REVIEW"  # expiry without another reply
+    assert display(a, m, 310) == "REVIEW"
+    assert display(replace(a, present=False), m, 180) == "CLEAR"
+    assert display(replace(a, present=None), m, 180) == "REVIEW"
+    b = Visit("run-1", 8, 200, True)
+    assert display(b, m, 230) == "REVIEW"
+    assert accept(b, m, first, 230) == Memory()
+    second = Observation("run-1", 8, 0, 215, False)
+    n = accept(b, Memory(), second, 250)
+    assert display(b, n, 250) == "WRONG_TRAY"
+    assert accept(b, n, first, 260) == n
+    c = replace(b, session="run-2")
+    assert accept(c, n, second, 260) == Memory()
+    assert display(c, n, 260) == "REVIEW"
+    unknown = replace(second, frame=2, captured_ms=235, correct=None)
+    newer = accept(b, n, unknown, 270)
+    assert display(b, newer, 270) == "REVIEW"
+    old_positive = replace(second, frame=1, captured_ms=220, correct=True)
+    assert accept(b, newer, old_positive, 280) == newer
+    assert accept(b, newer, old_positive, 490) == newer  # watermark survives expiry
+    valid_positive = replace(second, frame=3, captured_ms=280, correct=True)
+    p = accept(b, newer, valid_positive, 300)
+    assert display(b, p, 300) == "INSPECT"
+    fresh_negative = replace(valid_positive, frame=4, captured_ms=305, correct=False)
+    q = accept(b, p, fresh_negative, 320)
+    assert display(b, q, 320) == "WRONG_TRAY"
+    assert accept(b, q, valid_positive, 330) == q
+    assert accept(b, q, replace(fresh_negative, frame=5, captured_ms=None), 330) == q
+    assert accept(b, q, replace(fresh_negative, frame=5, captured_ms=331), 330) == q
+    assert accept(b, q, replace(fresh_negative, frame=5, captured_ms=199), 330) == q
+    assert accept(b, Memory(), replace(fresh_negative, frame=True), 330) == Memory()
+    assert accept(b, q, replace(fresh_negative, frame=5, correct=1), 330) == q
+    assert accept(b, Memory(), replace(second, correct=True), 465) == Memory()
+    near_deadline = replace(second, captured_ms=480, correct=True)
+    assert display(b, accept(b, Memory(), near_deadline, 500), 500) == "INSPECT"
+    late = accept(b, Memory(), near_deadline, 501)
+    assert display(b, late, 501) == "REVIEW"
+    assert not late.positive_seen and late.last.frame == near_deadline.frame
+    # A timely positive may be refreshed after the first-cue deadline, but not indefinitely.
+    updated = accept(b, p, replace(valid_positive, frame=4, captured_ms=510), 520)
+    assert display(b, updated, 520) == "INSPECT"
+    assert display(b, updated, 760) == "REVIEW"
+    print("29 prepared frame and display checks passed.")
+~~~
+
+**Expected result:** 29 prepared checks pass. The old positive cannot replace a new visit or a newer frame; a valid negative or unknown result changes the display; the cue expires even without another callback. Change `< MAX_AGE` to `<= MAX_AGE` and observe the assertion at 290 milliseconds fail. Remove the visit check and the prior arrival can contaminate the current one. These checks exercise application logic, not measured model accuracy, clock synchronization, camera buffering, physical presence detection, or hardware performance.
+
 ## Update log
 
 <ul class="ai-lesson-log" role="list" aria-labelledby="update-log">
+  <li><time datetime="2026-12-27">2026-12-27</time><span>Added a camera-result authority timeline and a passive display gate with visit identity, frame order and independent expiry. Executed prepared Python checks; no camera or hardware test.</span></li>
   <li><time datetime="2026-12-26">2026-12-26</time><span>Expanded the read-aloud foundations of local vision and Edge AI, added a conceptual path diagram and three-design comparison with explicit uncertainty and acceptance limits.</span></li>
   <li><time datetime="2026-12-19">2026-12-19</time><span>Added an illustrated distance-versus-tab comparison and an offline exercise for false, missed, late and manual-review outcomes.</span></li>
 </ul>

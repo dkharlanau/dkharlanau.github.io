@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="540" viewBox="0 0 960 540" role="img" aria-labelledby="title desc">
+<title id="title">Follow a reported queue dependency before proposing a repair</title>
+<desc id="desc">Three inbound queue heads in one receiving system and client: A waits for B, B waits for C, C has SYSFAIL. A separate queue D has CPICERR. Inspect C's execution error and D's exact error text independently. No root cause or replay authorization is established.</desc>
+<defs>
+  <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0 0L9 5L0 10z" fill="#365e91"/></marker>
+</defs>
+<rect x="1" y="1" width="958" height="538" rx="22" fill="#f8fafc" stroke="#c9d8e8" stroke-width="2"/>
+<g font-family="Arial, Helvetica, sans-serif">
+  <text x="44" y="48" font-size="25" font-weight="bold" fill="#142d4f">Follow the wait, not the number of red rows</text>
+  <text x="44" y="78" font-size="16" fill="#425c78">Prepared inbound observations · receiving system R · client 100</text>
+  <rect x="43" y="107" width="874" height="213" rx="16" fill="#eaf1f9" stroke="#cedbeb"/>
+  <g font-size="18" font-weight="bold" fill="#18385c">
+    <rect x="67" y="144" width="211" height="124" rx="12" fill="#ffffff" stroke="#7597bc" stroke-width="2"/>
+    <text x="86" y="173">A · head u1</text>
+    <text x="86" y="205" font-size="19" fill="#315f95">WAITING</text>
+    <text x="86" y="237" font-size="14" font-weight="normal">Affected queue</text>
+    <rect x="375" y="144" width="211" height="124" rx="12" fill="#ffffff" stroke="#7597bc" stroke-width="2"/>
+    <text x="394" y="173">B · head u2</text>
+    <text x="394" y="205" font-size="19" fill="#315f95">WAITING</text>
+    <text x="394" y="237" font-size="14" font-weight="normal">Affected queue</text>
+    <rect x="683" y="144" width="211" height="124" rx="12" fill="#fff0e8" stroke="#ba623a" stroke-width="2"/>
+    <text x="702" y="173">C · head u3</text>
+    <text x="702" y="205" font-size="19" fill="#9a3f21">SYSFAIL</text>
+    <text x="702" y="237" font-size="14" font-weight="normal">Inspect execution error</text>
+  </g>
+  <g font-size="14" fill="#315f95" text-anchor="middle">
+    <text x="326" y="184">waits for</text>
+    <path d="M280 205H368" stroke="#365e91" stroke-width="3" marker-end="url(#arrow)"/>
+    <text x="634" y="184">waits for</text>
+    <path d="M588 205H676" stroke="#365e91" stroke-width="3" marker-end="url(#arrow)"/>
+  </g>
+  <text x="67" y="302" font-size="16" fill="#234a77" font-weight="bold">One observed endpoint in C; keep A and B in the impact list.</text>
+  <rect x="43" y="342" width="874" height="103" rx="13" fill="#fff" stroke="#cedbeb" stroke-width="2"/>
+  <rect x="67" y="360" width="211" height="66" rx="10" fill="#fff8df" stroke="#b49336"/>
+  <text x="85" y="384" font-size="17" font-weight="bold" fill="#504217">D · head u4</text>
+  <text x="85" y="408" font-size="17" font-weight="bold" fill="#765a12">CPICERR</text>
+  <text x="307" y="383" font-size="19" font-weight="bold" fill="#142d4f">Inspect the exact error text separately.</text>
+  <text x="307" y="411" font-size="15" fill="#425c78">No reported wait connects D to the first three queues.</text>
+  <path d="M43 469H917" stroke="#c9d8e8"/>
+  <text x="43" y="498" font-size="17" font-weight="bold" fill="#142d4f">A reported wait is evidence of a dependency, not authorization to replay.</text>
+  <text x="43" y="521" font-size="14" fill="#425c78">Diagram of a local teaching fixture, not a live SAP monitor.</text>
+</g>
+</svg>

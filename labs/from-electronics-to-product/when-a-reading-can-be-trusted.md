@@ -8,7 +8,7 @@ verified: true
 robots: index,follow
 sitemap: true
 last_reviewed: 2026-12-21
-last_modified_at: 2026-12-26
+last_modified_at: 2026-12-28
 evidence_review_mode: selective_or_heuristic
 review_method: "Editorial and NIST reference review, with host-side checks of the illustrated decision rule. No physical measurements claimed."
 search_intent: "how to check sensor repeatability and set a distance threshold"
@@ -27,6 +27,12 @@ source_links:
     url: https://www.itl.nist.gov/div898/handbook/mpc/section3/mpc31.htm
   - title: "Arduino smoothing example"
     url: https://docs.arduino.cc/built-in-examples/analog/Smoothing/
+  - title: "OpenStax University Physics: RC circuits"
+    url: https://openstax.org/books/university-physics-volume-2/pages/10-5-rc-circuits
+  - title: "Analog Devices: sampled-data systems and input filtering"
+    url: https://www.analog.com/en/resources/faqs/faq_antialiasing_filter.html
+  - title: "Analog Devices: filter and ADC settling"
+    url: https://www.analog.com/en/resources/analog-dialogue/raqs/raq-issue-42.html
 # ai-discovery-managed:start
 structured_data:
   type: TechArticle
@@ -48,21 +54,21 @@ semantic_links:
 
 **From Electronics to Product · Module 01 · Lesson 03**
 
-**Principle: check a fixed reference before trusting a change.** A sensor can produce a steady stream of numbers without telling the truth about the physical world. Before we use a reading to make a decision, we need to know how it behaves when nothing changes, how it responds when something really changes, and whether it still measures the same thing when we return to a known position.
+**Principle: check a fixed reference before trusting a change.** A sensor can produce a steady stream of numbers without telling the truth about the physical world. Before using a reading, check how it behaves when nothing changes. Then see how it responds to a real change and what it reports when you return to the same position.
 
 In the previous lesson we converted an ultrasonic echo time into centimetres. We had a result with a unit, we knew what a missing pulse meant, and we could explain the calculation. But there is another difficulty. Imagine a small parking guide on your desk with a cardboard car and a red light that should appear when the car gets too close to the back wall. You measure ten centimetres with a ruler and put the car on a tape mark. The sensor reports 9.8, then 10.1, then 9.9 centimetres. When the program compares each number with ten, the light flickers. You could change the program to show fewer decimal places. You could buy a more expensive sensor. You could average the numbers. Before doing any of these things, ask what caused the difference and how much it matters.
 
 ## The difference between a ruler and a reading
 
-Suppose two friends measure the length of the same piece of cardboard. The first friend obtains measurements close to ten centimetres, but they vary a little each time. The second obtains almost exactly eleven centimetres every time. Which friend measures better? The answer depends on which property you are asking about. The second friend's readings are more consistent. The first friend's readings agree better with the reference length. If we choose the second method simply because the results look stable, we may select the method that is farther from the correct value.
+Two friends measure the length of the same piece of cardboard. The first friend obtains measurements close to ten centimetres, but they vary a little each time. The second obtains almost exactly eleven centimetres every time. Which friend measures better? The answer depends on which property you are asking about. The second friend's readings are more consistent. The first friend's readings agree better with the reference length. If we choose the second method simply because the results look stable, we may select the method that is farther from the correct value.
 
 Engineers use the word repeatability for the ability to obtain close results when repeating a measurement under the same conditions. Precision is a related idea, referring to the agreement between repeated measurements under stated conditions. Accuracy is about agreement with the quantity being measured, normally assessed against a suitable reference. A systematic difference from a reference is evidence of possible bias. The actual true value may be unknown, so we need to be careful not to treat a cheap ruler or a single measurement as absolute truth. This is why the measurement setup is part of the problem, not just the electronics.
 
-There is another word worth understanding: resolution. Suppose the display can show 10.13 centimetres rather than 10.1. We have more visible digits. Have we improved the sensor's accuracy? No. A tiny display step, a fine ADC code or a high timer resolution tells us how finely we can represent a value, not whether that value agrees with reality. We learned in the previous lesson that the conversion from echo duration to distance depends on the speed of sound and where the reflection comes from. Extra decimal places do not remove those effects. I would rather show a tenth of a centimetre with an honest description of its limits than two decimals that imply an accuracy we have not established.
+There is another word worth understanding: resolution. The display can show 10.13 centimetres rather than 10.1. We have more visible digits. Have we improved the sensor's accuracy? No. A tiny display step, a fine ADC code or a high timer resolution tells us how finely we can represent a value, not whether that value agrees with reality. We learned in the previous lesson that the conversion from echo duration to distance depends on the speed of sound and where the reflection comes from. Extra decimal places do not remove those effects. I would rather show a tenth of a centimetre with an honest description of its limits than two decimals that imply an accuracy we have not established.
 
 Now look at some illustrative readings. The same flat target at the ten-centimetre reference gives five results: 9.8, 10.1, 9.9, ten and 10.2. The smallest is 9.8, the largest 10.2, and the middle value after sorting is ten. The spread, the distance between the smallest and largest result, is 0.4 centimetres. Later, we bring the target back to the same mark. This time the readings are 10.8, 10.9 and 10.8, with one missing echo. The middle of the valid readings is 10.8. The spread is now only 0.1 centimetres. The second set is grouped more tightly, but the observed offset from the reference has grown to 0.8 centimetres. And we lost a reading. Those are three different observations that deserve separate places in the record.
 
-The point is not that a small spread is bad. It is that spread alone cannot tell you whether the sensor is measuring the right quantity. A stable but shifted result is particularly dangerous to trust because it looks so convincing. The original diagram in this lesson shows the two groups on one scale. Notice that the narrower group lies farther from the ruler mark. If we kept only the spread in our log, we would never see that problem.
+The point is not that a small spread is bad. It is that spread alone cannot tell you whether the sensor is measuring the right quantity. A stable but shifted result is particularly dangerous to trust because it looks so convincing. The narrower group lies farther from the ruler mark. If we kept only the spread in our log, we would never see that problem.
 
 ## Make a small reference station
 
@@ -70,13 +76,13 @@ The simplest measurement instrument for this course begins with a piece of cardb
 
 A check standard in a professional measurement process is a sufficiently stable reference that is measured repeatedly to expose changes in that process. The [NIST Engineering Statistics Handbook](https://www.itl.nist.gov/div898/handbook/mpc/section1/mpc12.htm) explains this approach. A cardboard target and a ruler can serve as a teaching reference for the same idea, but do not make a calibrated measurement station from them. For our learning device the test is enough to expose obvious problems, such as a loose mount, an unstable reflection or a large systematic difference.
 
-Start with the target at a known position, then keep all parts still. Record the readings in order, including missing ones. This is important because sorted numbers show spread, but their order can reveal a gradual shift. Move the target to a clearly nearer mark, then to a farther mark, and repeat the observations. Finally, return to the first mark. Suppose the first group at twenty centimetres agrees with the ruler, the group at forty centimetres also agrees, but after moving the target back to twenty you get twenty-two. Before changing a number in the program, check whether the sensor was bumped, the target rotated or the reference face changed. A new value at the old mark tells us the measurement process has changed or the setup does not reproduce the same position. It does not establish the cause.
+Start with the target at a known position, then keep all parts still. Record the readings in order, including missing ones. This is important because sorted numbers show spread, but their order can reveal a gradual shift. Move the target to a clearly nearer mark, then to a farther mark, and repeat the observations. Finally, return to the first mark. The first group at twenty centimetres might agree with the ruler, and the group at forty centimetres might also agree. But after moving the target back to twenty, you get twenty-two. Before changing a number in the program, check whether the sensor was bumped, the target rotated or the reference face changed. A new value at the old mark tells us the measurement process has changed or the setup does not reproduce the same position. It does not establish the cause.
 
 This is an enjoyable way to debug a product because it reduces the number of possible explanations. Change one thing at a time. If you change the angle, the distance, the enclosure and the program in one session, even a better result cannot tell you which change made the difference. Write down the board and sensor type, mounting, distance mark, raw value and converted estimate. A Serial Monitor or Serial Plotter is enough for a first Arduino build. If you need to compare runs later, save the readings with their timestamps and the setup identity in a CSV file. A spreadsheet can plot the raw samples by time and mark the reference line. You do not need to start with a machine learning tool just to learn whether a sensor stays close to a ruler mark.
 
 ## Calibration is not a cosmetic correction
 
-There is a tempting response to a shifted measurement. Subtract the observed offset in code and move on. Sometimes a correction is a reasonable part of a calibration procedure. But first ask whether the offset is constant over the intended range and over the conditions in which you use the product. If the ruler says ten centimetres and the measurement says eleven, subtracting one makes that point look good. Suppose the ruler says thirty centimetres and the measurement says thirty-three. After the same correction, the estimate remains thirty-two. You have improved one point and left a substantial error elsewhere. In this case a proportional effect, a nonlinear response or a difference in the setup may be involved. You need more evidence to decide.
+There is a tempting response to a shifted measurement. Subtract the observed offset in code and move on. Sometimes a correction is a reasonable part of a calibration procedure. But first ask whether the offset is constant over the intended range and over the conditions in which you use the product. If the ruler says ten centimetres and the measurement says eleven, subtracting one makes that point look good. At another mark, the ruler says thirty centimetres and the measurement says thirty-three. After the same correction, the estimate remains thirty-two. You have improved one point and left a substantial error elsewhere. In this case a proportional effect, a nonlinear response or a difference in the setup may be involved. You need more evidence to decide.
 
 Compare two or more reference positions across the part of the range the product actually uses. If the differences at ten and thirty centimetres both amount to one centimetre, a constant offset is a plausible candidate, not an established rule for every position. Apply the proposed correction to a separate reference position which did not determine it, and check the result. Return to a known mark later rather than relying forever on the original result. Keep the original values and the version of the correction so the effect can be traced. The [NIST introduction to calibration](https://www.itl.nist.gov/div898/handbook/mpc/section3/mpc31.htm) relates instrument response to reference standards. Our workshop exercise borrows that discipline but cannot claim a formal calibration or establish measurement uncertainty.
 
@@ -105,13 +111,38 @@ Try the second sequence: eighteen, eighteen, twelve, twelve, twelve. A three-sam
 
 Ask yourself two questions before choosing a filter. Can it reject the particular disturbance we want to remove? Can it still reveal a real change early enough for the particular product? Use both cases in a replay with known expected results. Interrupted data deserves attention as well. If an echo is missing, the next five values must not magically fill the gap with the old reading. In our original exercise, the window is cleared on a missing sample and waits for three new valid observations. That is a deliberately simple policy; another device might preserve recent data with an explicit age and quality indication. The policy needs to be visible to the next layer, rather than silently presenting an old filtered result as a new one.
 
+## What if the signal changes before we read it?
+
+The average and median work on numbers that have already reached the program. There is a more fundamental problem, though. Sometimes the information gets lost before the first number is produced. Let's return to our desk and use the light sensor from the previous lesson instead of the ultrasonic range sensor. The voltage coming from its divider can change continuously. The converter on the board does not keep a complete history of that voltage. It measures at particular moments.
+
+Think of a camera taking pictures of a rotating wheel. Between photographs the wheel may move a long way. If we see the same spoke in the same position in each picture, it may look as if the wheel has stopped. Something similar can happen with an electrical signal. A regular change that is too fast for our sampling schedule may appear as a slower change in the saved numbers.
+
+We can demonstrate this without a wheel or a sensor. Consider two voltages that rise and fall smoothly. One repeats four times per second and the other repeats six times per second. Give them the same middle voltage, the same amplitude and the same starting phase. Now read each ten times per second. Although the two signals follow different paths between readings, they give the same sequence at those particular moments. If we start with just that sequence, neither an averaging function nor an AI model has enough information to identify the original signal reliably.
+
+This effect is called aliasing. The frequency of a regular sampling schedule divided by two is its Nyquist frequency. For ten samples per second that boundary is five hertz. The six-hertz signal lies above it. With ideal sampling, a band-limited signal whose highest frequency is strictly below that boundary can be reconstructed from its samples. A real converter and a real analog circuit impose further limitations. More ADC bits give us finer steps in voltage; they do not give us more observations in time.
+
+How do we prevent an unwanted fast signal from masquerading as a slow one? There are two related choices. We can sample faster, with a suitable acquisition schedule and a converter that supports it. We can also reduce unwanted high-frequency content before sampling. Engineers call that second approach an analog anti-aliasing filter. It belongs on the signal side of the ADC, not only in the software after it.
+
+We have already met the two components that form a simple version. In an ideal circuit, the voltage source reaches a resistor, then a node where the capacitor is connected to the return. The voltage across the capacitor is the filtered signal. At a steady input voltage the capacitor approaches that voltage. When the input suddenly rises, current flows through the resistor and gradually changes the stored charge. When the input falls, current flows back through the resistor. This is a different job from the local supply buffering capacitor discussed in lesson one.
+
+The resistance and capacitance together determine the speed of that response. We call their product the time constant. If the effective resistance is ten thousand ohms and the capacitance is ten microfarads, the ideal time constant is one tenth of a second. After that interval the capacitor has covered roughly sixty-three percent of an input step. After five such intervals it has covered about ninety-nine percent. That is an important trade-off. The same circuit that reduces a brief fluctuation can delay a genuine change from the light sensor.
+
+The numbers here describe a teaching circuit with an ideal source and a high-impedance observer. They are not a recommendation to attach those components to an Arduino input. A real ADC may need to charge an internal sampling capacitor during a short acquisition period. The sensor's own output resistance, converter input design, permitted signal levels and settling time all affect the result. For a digital ultrasonic module, the signal is an echo pulse, not an analog voltage to average with this circuit. Use a timing method designed for the pulse instead.
+
+So I would first decide what timescale the device must see. A room-light indicator can respond more slowly than a detector counting brief interruptions of a light beam. For the latter, a slow analog filter might remove the very event we care about. A scope can help a suitably trained engineer inspect the signal before the converter, and a timestamped log can show what the firmware actually sampled. The practice below models the distinction without connecting a board. It compares the two identical sample sequences, then predicts how the ideal capacitor behaves. Reduce interference before information is lost, and verify that the remaining signal can still tell the story you need.
+
+<figure>
+  <img src="/assets/img/from-electronics-to-product/lesson-03-sampling-rc.svg" width="960" height="590" loading="lazy" decoding="async" alt="Four and six hertz cosine voltages produce identical samples at ten hertz. An ideal 100 ms RC time constant delays a two volt input step, reaching 1.26 V at 100 ms and 1.99 V at 500 ms.">
+  <figcaption>Sampling can conceal a physical difference; analog filtering trades fast response for reduced high-frequency content. The plots are ideal calculations, not measurements.</figcaption>
+</figure>
+
 ## Decide what the evidence actually supports
 
 Here is how I would organise a small implementation. At the input boundary keep the original reading, unit, timestamp and the result of the hardware acquisition. A measurement check can expose whether the reference setup has changed or whether the reading is outside the supported range. The conversion and optional filter work on that evidence. The decision layer then receives a value, its quality information and the conditions under which it is useful. If a scheduled reference check fails, the product should not continue issuing normal near or far messages just because its current readings look calm. For a tabletop indicator it can report that a check is needed. This does not mean the device knows why the check failed.
 
 The separate practice in this lesson models this idea with millimetres, which avoids confusing a value at the boundary with decimal rounding. It deliberately has two reference positions and checks every group for enough valid samples, a reasonable spread and agreement with the reference. If either reference fails, the new measurement is not classified as near or far. The chosen sample counts and tolerances are demonstration requirements only. The example expects reference observations supplied for the current check; it does not schedule a new check or detect expired observations by itself. What matters is the sequence of decisions: establish conditions, check the source, interpret the estimate, and then act on what it supports. A statistically validated measurement process would need much more evidence than the few values used here.
 
-Remember three words: **still, move, return.** Still lets you see the variation of the measurement without intentionally changing the target. Move tests whether the measurement responds to the change you care about. Return compares the measurement with the reference again. Once you can explain why a tightly grouped set of readings can be wrong, why adding precision to a display is not the same as improving accuracy and why a smoother signal can hide a short event, you are ready to move from measurements to states. The next lesson will show how to use the history of confirmed observations rather than ask the indicator to decide from scratch at every sample.
+Remember three words: **still, move, return.** Still lets you see the variation of the measurement without intentionally changing the target. Move tests whether the measurement responds to the change you care about. Return compares the measurement with the reference again. A tightly grouped set of readings can be wrong. Extra digits do not guarantee accuracy, and a smoother signal can hide a short event. Once you understand those three distinctions, you are ready to move from measurements to states. The next lesson will show how to use the history of confirmed observations rather than ask the indicator to decide from scratch at every sample.
 
 ## After listening
 
@@ -319,9 +350,90 @@ if __name__ == "__main__":
 
 Expected output: `34 illustrative checks passed`. Ask why the second reference can block classification even when the first agrees, and why an interval touching the decision boundary requires a check. The model uses exact integer boundaries; it does not establish the true physical error of an ultrasonic module.
 
+### Paper exercise: compare the voltage before and after sampling
+{: #paper-sampling-and-rc}
+
+Save the separate standard-library program below as `sampling_model.py`. Run `python3 sampling_model.py`. It calculates two ideal cosine voltages with a 1.5 V middle value and 0.5 V amplitude, at the same starting phase. The sample times run from zero to one second in 100 ms steps at 10 Hz. It also calculates the unit gain of a first-order low-pass network for a steady sinusoid and the response to an ideal 0-to-2 V step from an initially discharged capacitor. The circuit model assumes an ideal voltage source, effective series resistance and no load on the node.
+
+For that ideal network: `tau = R × C`; `V(t) = Vstep × (1 − exp(−t/tau))`; the corner frequency is `1/(2πtau)` and the amplitude ratio at frequency f is `1/sqrt(1 + (2πf tau)^2)`. The corner is about 1.59 Hz for a 100 ms time constant. The output is not an abrupt switch at this point. At 4 Hz the amplitude is about 37% of the input, and at 6 Hz about 26%. Neither signal is absent. This particular example attenuates both significantly; do not choose it if a 4 Hz signal must be preserved.
+
+~~~python
+"""Ideal signal examples: no board, ADC, filtering hardware or measured data."""
+from math import cos, exp, isclose, pi, sqrt
+
+def samples(hz, rate, count):
+    return tuple(1.5 + 0.5 * cos(2*pi*hz*n/rate) for n in range(count))
+
+def same(left, right):
+    return len(left) == len(right) and all(
+        isclose(a, b, rel_tol=0, abs_tol=1e-9) for a, b in zip(left, right)
+    )
+
+def step(voltage, seconds, resistance, capacitance):
+    tau = resistance * capacitance
+    return voltage * (1 - exp(-seconds/tau))
+
+def gain(hz, resistance, capacitance):
+    return 1 / sqrt(1 + (2*pi*hz*resistance*capacitance)**2)
+
+def checks():
+    count = 0
+    def check(condition):
+        nonlocal count
+        assert condition
+        count += 1
+
+    slow, fast = samples(4, 10, 11), samples(6, 10, 11)
+    check(same(slow, fast))
+    check(not same(samples(4,20,21), samples(6,20,21)))
+    check(same(samples(0,10,11), samples(10,10,11)))
+    check(same(samples(1,10,11), samples(11,10,11)))
+    check(not same(samples(4,10,11), samples(5,10,11)))
+    check(len(slow) == 11)
+    check(isclose(slow[0], 2.0))
+    check(isclose(slow[1], 1.0954915028125263))
+    check(isclose(slow[5], 2.0))
+    # Identical information remains identical after a deterministic mean.
+    check(same(tuple(sum(slow[n:n+3])/3 for n in range(9)),
+               tuple(sum(fast[n:n+3])/3 for n in range(9))))
+
+    resistance, capacitance = 10_000, 10e-6
+    tau = resistance * capacitance
+    check(isclose(tau, 0.1))
+    check(step(2, 0, resistance, capacitance) == 0)
+    check(isclose(step(2, .1, resistance, capacitance), 1.2642411176571153))
+    check(isclose(step(2, .2, resistance, capacitance), 1.7293294335267746))
+    check(isclose(step(2, .5, resistance, capacitance), 1.986524106001829))
+    check(step(2, .05, resistance, capacitance) < 1)
+    check(step(2, .1, resistance, capacitance) > 1)
+    check(step(2, .1, resistance, 2*capacitance) < 1)
+    check(step(2, .1, 2*resistance, capacitance) < 1)
+    check(isclose(1/(2*pi*tau), 1.5915494309189535))
+    check(gain(0, resistance, capacitance) == 1)
+    check(isclose(gain(1/(2*pi*tau), resistance, capacitance), 1/sqrt(2)))
+    check(isclose(gain(4, resistance, capacitance), 0.3696978475696188))
+    check(isclose(gain(6, resistance, capacitance), 0.2563914589565538))
+    check(0 < gain(6, resistance, capacitance) < gain(4, resistance, capacitance))
+    check(gain(6,resistance,2*capacitance) < gain(6,resistance,capacitance))
+    check(gain(.2,resistance,capacitance) > .99)
+    check(step(2,.5,resistance,capacitance) < 2)
+    print(f"{count} ideal sampling and RC checks passed")
+
+if __name__ == "__main__":
+    checks()
+~~~
+
+Expected: `28 ideal sampling and RC checks passed`. Change both sampling rates in the first comparison from 10 to 20 and observe that the sequences no longer match. That separates these two particular signals; it does not prove that all unwanted frequencies are gone. Change the assumed capacitance from 10 to 20 microfarads in the calculation. The step reaches about 0.79 V rather than 1.26 V after 100 ms; a real increase would be detected later by a 1 V threshold in this ideal model. In both questions, predict the result first.
+
+**Teach it back:** Why can't a median applied after the ADC tell the four-hertz signal from the six-hertz signal in the first example? What would you check before choosing a real filter for a device that needs to see a short light interruption?
+
+**Technical boundary.** This is not an ADC circuit specification or physical validation. Read [OpenStax's RC circuit derivation]({{ page.source_links[3].url }}), [Analog Devices' explanation of aliasing]({{ page.source_links[4].url }}) and [filter/ADC settling considerations]({{ page.source_links[5].url }}). Real input impedance, sample acquisition timing, signal bandwidth, amplitudes, component tolerances, permitted voltage range and necessary stopband attenuation determine the circuit. No one-pole RC network guarantees adequate alias rejection. Do not install a capacitor based on these paper values; follow the actual board and sensor documentation. No wiring, powered experiment, oscilloscope measurements or live converter test was performed.
+
 [Back to Module 01](/labs/from-electronics-to-product/#module-electronics) · [Previous: A Sensor Is Making a Measurement](/labs/from-electronics-to-product/a-sensor-is-making-a-measurement/)
 
 ## Update log
+
+- **2026-12-28:** Explained sampling loss and the ideal RC signal filter, with a calculated waveform diagram and 28 additional offline checks. Preserved the original measurement, median and reference exercises. No actual analog circuit, ADC or hardware measurements.
 
 - **2026-12-26:** Expanded the spoken lesson on repeatability, reference checks, offset, resolution, decision intervals and filter delay. Added an interval diagram and a 34-check offline reference model. Original exercises retained; no hardware measurements or formal calibration.
 

@@ -8,7 +8,7 @@ verified: true
 robots: index,follow
 sitemap: true
 last_reviewed: 2026-12-26
-last_modified_at: 2026-12-26
+last_modified_at: 2026-12-28
 evidence_review_mode: selective_or_heuristic
 review_method: "Editorial review of actuator concepts against manufacturer documentation, diagram inspection and offline software-model checks. Paper exercise not physically performed; no hardware or participant result claimed."
 search_intent: "how to decide whether a moving cue improves a product and test a jam with paper"
@@ -35,6 +35,10 @@ source_links:
     url: https://www.microchip.com/content/dam/mchp/documents/APID/ProductDocuments/ProductBrief/AN3343-Application-Note-DS90003343.pdf
   - title: "Texas Instruments: MOSFET selection and switching losses"
     url: https://www.ti.com/lit/an/sdaa165b/sdaa165b.pdf
+  - title: "OpenStax University Physics — tension and flexible connectors"
+    url: https://openstax.org/books/university-physics-volume-1/pages/5-6-common-forces
+  - title: "OpenStax University Physics — torque and moment arm"
+    url: https://openstax.org/books/university-physics-volume-1/pages/10-6-torque
 # ai-discovery-managed:start
 structured_data:
   type: TechArticle
@@ -79,9 +83,26 @@ We can learn a surprising amount about a kinetic object without electricity. A s
 
 There are several ways in which mechanical parts can change a motion. A pivot constrains movement around an axis. A sliding guide keeps movement along a path. A lever transfers a force across a distance from its pivot. A linkage connects moving parts so the movement of one creates a defined movement in another. A cam has a shaped surface that creates a motion as it turns, and a gear transmits rotation and changes the relationship between speed and torque. These are concepts we can see and explore with harmless paper models. A mechanism can transform motion and change the force required, but it does not create energy.
 
-Consider two ways to make a paper character nod. We can rotate its head directly around a pivot, or pull a paper tab attached to an arm below the face so that the arm rotates around that pivot. When the distance from the pivot changes, the amount of movement needed at the tab and the leverage change too. You may have a very small motion at one point and a larger visible motion at another. Where the pivot is placed can affect how the character moves even before we add a motor. This is why I would sketch or model the desired motion first. It is much easier to change a paper pivot location than to solve a poor mechanism by buying a stronger motor.
+Consider two ways to make a paper character nod. We could turn its head directly around a pivot, or pull a tab attached to an arm so that the head rotates around the pivot. Before we pick an actuator, let us work out what makes the second idea turn.
 
-The same idea applies to a kinetic desk sculpture. If five lightweight shapes appear to bend in a coordinated way, the visible effect comes from the geometry of their connections and movement, not just the electronics inside the base. A graceful movement might depend on reducing friction, keeping parts aligned and choosing a shape that does not catch another part. A motor can add energy to the motion, but it cannot guarantee that a mechanism is smooth. It may instead make a jam worse. In this lesson, keep any moving study unpowered, made from loose paper, and stop at the geometry and what it communicates. Actual powered joints, loads and protection need a separate mechanical and electrical design review.
+### A cord can pull, but it cannot push
+
+Think of opening a door. Press close to the hinge and you have little turning effect. Move your hand toward the handle and the same force becomes much more effective. Even at the handle, pushing along the door toward the hinge is different from pushing across the door. The place where you apply the force matters, and so does its direction.
+
+Engineers call the turning effect **torque**, or moment, and the distance that matters is called the moment arm. It is the shortest perpendicular distance from the pivot to the straight line along which the force acts. In the simple flat drawing, multiply that distance by the force to find the magnitude of the moment. A clockwise pull gives the opposite sign to a counterclockwise pull. The sign helps us see which way the force tends to turn the part; it does not tell us how far the part will travel.
+
+Here is a small comparison. Mark a point thirty millimetres to the right of a pivot. Draw a two-newton pull straight up from that point. It gives sixty newton-millimetres of turning moment. Keep the same point and pull diagonally instead, along a line with four parts up for three parts across. Only part of the force turns the arm, giving forty-eight newton-millimetres. Finally, draw the pull horizontally to the right. The force still acts on the part, but its line passes through the pivot. Its moment about that pivot is zero. All three drawings have the same length from the pivot to the attachment. A calculation based on that length alone would miss why the last arrangement cannot turn the arm at that position.
+
+<figure>
+  <img src="/assets/img/from-electronics-to-product/lesson-08-pull-geometry.svg" width="960" height="460" loading="lazy" decoding="async" alt="Three flat drawings compare the same two-newton pull on a thirty-millimetre arm: upward sixty newton-millimetres, diagonal forty-eight, horizontal zero.">
+  <figcaption>Changing the line of action changes the moment even though the attachment and pull magnitude stay the same. Illustrative values only.</figcaption>
+</figure>
+
+When the tab becomes a flexible cord, there is another distinction. A rigid link may transfer a push or a pull within its design limits. An ideal flexible cord transfers a pull, called tension. Let the cord go slack and that force disappears. Paying out the cord does not push the character back. The return movement would have to come from another action, gravity where the orientation allows it, a restoring element or another pull in an appropriate direction. A return element can store energy, so an actual design needs its own review.
+
+This also gives us a way to reason about a kinetic sculpture made of several lightweight sections. When a section changes its angle, the line of pull can change with it. The same length change need not produce the same change of angle. With more than one joint, movement at the cord does not establish the angle of every section. Friction, slack, flexibility and contact with neighbouring parts can make the result different again. A motor can supply energy, but it cannot make a jam into a successful movement.
+
+I would draw the desired positions and trace the direction of the pull at each before choosing a powered mechanism. Look for a line that moves toward the pivot, a reversal of the desired turning effect, or a region where nothing moves when the cord loses tension. Compare that idea with a simple paper linkage. For the course, only use a loose paper drawing and hand-moved pointer; the values are neither measured forces nor a design for an actual joint. A real powered mechanism needs its own load, travel, return, material, stored-energy and protection review. [OpenStax explains tension]({{ page.source_links[7].url }}) and [the moment arm]({{ page.source_links[8].url }}) as separate physical concepts. Once we understand what can make the part move, we can ask what the actuator does as well.
 
 ## What the motor actually does
 
@@ -357,9 +378,84 @@ Expect 48 arithmetic and input checks. Ten deliberately wrong implementations we
 
 References: [UNO R3 pinout](https://docs.arduino.cc/static/c57a658e0f7afad334f6f73e82dfd83d/A000066-full-pinout.pdf), [Arduino transistor motor control](https://docs.arduino.cc/learn/electronics/transistor-motor-control/), [Microchip AN3343 low-side MOSFET drivers](https://www.microchip.com/content/dam/mchp/documents/APID/ProductDocuments/ProductBrief/AN3343-Application-Note-DS90003343.pdf) and [Texas Instruments on switching losses and gate drive](https://www.ti.com/lit/an/sdaa165b/sdaa165b.pdf). The sources explain device behavior, but do not establish any combination of selected components as safe to build.
 
+### Paper exercise: follow the line of a pull
+
+Use a flat drawing, without a motor, spring, weight or tensioned cord. Coordinates in the program are positions on paper in millimetres, with positive horizontal to the right and positive vertical upward. The attachment is thirty millimetres to the right of the pivot. The second point only establishes a line of pull, not a mounting plan. The two-newton input is a hypothetical force, not a measured or recommended load. For each drawing, predict the direction and turning moment. No predicted angle, motion, motor selection, return force or equilibrium is computed.
+
+Save as `pull_moment.py` and run with Python 3.10 or newer. The formula uses the force components along the line of pull, then calculates their signed moment around the pivot.
+
+~~~python
+"""Illustrative flat drawing: signed moment from one known pulling force."""
+from math import hypot, isclose, isfinite
+
+
+def moment(pivot, attachment, toward, tension):
+    """Return N mm (positive counterclockwise), or None if not established."""
+    def valid_number(v):
+        return type(v) in (int, float) and isfinite(v)
+    if not valid_number(tension) or tension < 0:
+        return None
+    if any(len(p) != 2 or not all(valid_number(v) for v in p)
+           for p in (pivot, attachment, toward)):
+        return None
+    rx, ry = (attachment[i] - pivot[i] for i in range(2))
+    dx, dy = (toward[i] - attachment[i] for i in range(2))
+    length = hypot(dx, dy)
+    if length == 0:
+        return None
+    fx, fy = tension * dx / length, tension * dy / length
+    return rx * fy - ry * fx
+
+
+def checks(fn=moment):
+    # All lengths are drawing values, not dimensions for an actual product.
+    origin, p = (0, 0), (30, 0)
+    cases = (
+        (origin, p, (30, 40), 2, 60),
+        (origin, p, (60, 40), 2, 48),
+        (origin, p, (70, 0), 2, 0),
+        (origin, p, (-10, 0), 2, 0),
+        (origin, p, (30, -40), 2, -60),
+        (origin, p, (60, -40), 2, -48),
+        (origin, p, (30, 40), 0, 0),  # known slack
+        (origin, p, (30, 40), None, None),  # unknown is not slack
+        (origin, p, (30, 40), -2, None),  # cord cannot push
+        (origin, p, p, 2, None),  # undefined pull direction
+        ((10, 20), (40, 20), (40, 60), 2, 60),  # translate drawing
+        (origin, (0, 30), (-40, 30), 2, 60),  # rotate drawing
+        (origin, (15, 0), (15, 40), 2, 30),  # halve radius
+        (origin, p, (30, 80), 2, 60),  # same direction
+        (origin, p, (30, 40), 4, 120),
+        (origin, p, (30, 40), True, None),
+        (origin, p, (30, 40), float("inf"), None),
+        (origin, p, (30, float("nan")), 2, None),
+        (origin, origin, (30, 40), 2, 0),
+        (origin, (15, 20), (15, 60), 2, 30),
+    )
+    for pivot, attachment, toward, tension, expected in cases:
+        actual = fn(pivot, attachment, toward, tension)
+        if expected is None:
+            assert actual is None, (pivot, attachment, toward, tension, actual)
+        else:
+            assert actual is not None and isclose(actual, expected, abs_tol=1e-9), (
+                pivot, attachment, toward, tension, actual, expected)
+    return len(cases)
+
+
+if __name__ == "__main__":
+    print(f"{checks()} drawing checks passed")
+~~~
+
+Expect 20 drawing checks. The diagonally upward pull has an upward component of four fifths of two newtons. Its moment is forty-eight newton-millimetres. The mirrored pull has the opposite sign. Stretching the drawing along the same line does not change the moment for the same input tension. A known zero tension produces zero moment, while an unknown tension or missing direction cannot establish a result. Eight deliberately incorrect variants were rejected in this bounded model.
+
+Do not use these checks to select or power a motor. The simulation contains one known force on one part. It excludes gravity, real friction, deformation, other forces and all dynamics. In a real mechanism, even a nonzero moment from one cord does not establish the net moment or movement. For the underlying terms, read the two OpenStax sections above.
+
+**Explain it aloud:** why can a taut cord pull hard on a part while producing no turning effect about its pivot? What additional action would be required to return a joint when the cord goes slack?
+
 ## Update log
 
 <ul class="ai-lesson-log" role="list" aria-labelledby="update-log">
+  <li><time datetime="2026-12-28">2026-12-28</time><span>Explained moment arm, line of action, tension and slack with a new flat drawing and 20 offline geometry checks. No physical load or powered mechanism tested.</span></li>
   <li><time datetime="2026-12-26">2026-12-26</time><span>Explained control versus load current, BJT and MOSFET roles, gate voltage, default state and driver boundaries; added a conceptual signal/power diagram and 48 offline arithmetic checks.</span></li>
   <li><time datetime="2026-12-26">2026-12-26</time><span>Expanded the spoken lesson with mechanism selection, actuator responsibilities, requested-versus-observed position, independent status and failure evidence. Added an annotated paper-scale sketch and 29 offline checks; 11 deliberate faults rejected. No powered prototype or participant result claimed.</span></li>
   <li><time datetime="2026-12-19">2026-12-19</time><span>Added a paper comparison for fixed and moving cues, with separate tests for a jam and loss of the active cue.</span></li>

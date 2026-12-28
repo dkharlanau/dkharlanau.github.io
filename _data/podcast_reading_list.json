@@ -275,6 +275,17 @@
       "title": "AI Engineering and Business AI — deep dives",
       "items": [
         {
+          "title": "AI Engineering Terms: A Field Guide",
+          "url": "/labs/ai-ready/engineering/field-guide/",
+          "source": "labs/ai-ready/engineering/field-guide.md",
+          "stop_before": "After listening",
+          "words": 1849,
+          "minutes_low": 12,
+          "minutes_high": 16,
+          "teaches": "Explain model, runtime, context, tools, harness and MCP responsibilities; choose a minimal design and identify the component to improve.",
+          "educational_level": "Beginner"
+        },
+        {
           "title": "AI Elements: What Runs Behind One Answer",
           "url": "/labs/ai-ready/engineering/ai-elements/",
           "source": "labs/ai-ready/engineering/ai-elements.md",
@@ -567,11 +578,11 @@
           "url": "/labs/solution-architecture-bytes/subscription-access/",
           "source": "labs/solution-architecture-bytes/subscription-access/index.md",
           "stop_before": "After listening",
-          "words": 1636,
-          "minutes_low": 11,
-          "minutes_high": 14,
+          "words": 2543,
+          "minutes_low": 17,
+          "minutes_high": 22,
           "number": 8,
-          "teaches": "Recover subscription access consistently across delayed events and cancelled entitlements.",
+          "teaches": "Reconcile delayed subscription events and separately authorize each stage of a private asynchronous export.",
           "educational_level": "Intermediate"
         },
         {
@@ -699,11 +710,11 @@
           "url": "/labs/solution-architecture-bytes/offline-mobile-operations/",
           "source": "labs/solution-architecture-bytes/offline-mobile-operations/index.md",
           "stop_before": "After listening",
-          "words": 2566,
-          "minutes_low": 17,
-          "minutes_high": 22,
+          "words": 2733,
+          "minutes_low": 19,
+          "minutes_high": 23,
           "number": 19,
-          "teaches": "Distinguish device observations, individual request acceptance, posted business results and display freshness; design offline work, handover and recovery policies.",
+          "teaches": "Distinguish device observations, individual request acceptance, confirmed results and display freshness; hold contradictory receipts and design offline recovery policies.",
           "educational_level": "Intermediate"
         },
         {
@@ -819,11 +830,11 @@
           "url": "/labs/solution-architecture-bytes/transport-network/",
           "source": "labs/solution-architecture-bytes/transport-network/index.md",
           "stop_before": "After listening",
-          "words": 2358,
-          "minutes_low": 16,
-          "minutes_high": 20,
+          "words": 2978,
+          "minutes_low": 20,
+          "minutes_high": 25,
           "number": 29,
-          "teaches": "Design transport booking changes, milestone recovery and freight charge review.",
+          "teaches": "Design transport booking changes and milestone recovery; distinguish invoice line identity from the approved freight obligation and hold competing claims.",
           "educational_level": "Intermediate"
         },
         {
@@ -855,11 +866,11 @@
           "url": "/labs/solution-architecture-bytes/stock-analytics/",
           "source": "labs/solution-architecture-bytes/stock-analytics/index.md",
           "stop_before": "After listening",
-          "words": 2179,
-          "minutes_low": 15,
-          "minutes_high": 19,
+          "words": 2675,
+          "minutes_low": 18,
+          "minutes_high": 23,
           "number": 32,
-          "teaches": "Design inventory analytics that exposes mismatched refresh times and incomplete loads.",
+          "teaches": "Reconcile inventory at a shared cutoff, retain historical evidence and reject conflicting revisions independently of delivery order.",
           "educational_level": "Intermediate"
         },
         {
@@ -1167,6 +1178,28 @@
           "words": 1878,
           "minutes_low": 13,
           "minutes_high": 16
+        },
+        {
+          "title": "SAP Gateway OData errors — which log should you open?",
+          "url": "/atlas/diagnostics/sap-odata-service-diagnostics/#listen-follow-the-operation",
+          "source": "atlas/diagnostics/sap-odata-service-diagnostics.md",
+          "stop_before": "After listening",
+          "teaches": "Diagnose OData V2 batch writes by distinguishing the envelope, atomic change set, and independently verified business effect.",
+          "educational_level": "Intermediate",
+          "words": 1915,
+          "minutes_low": 13,
+          "minutes_high": 17
+        },
+        {
+          "title": "SAP qRFC and tRFC Troubleshooting: SMQ1, SMQ2 and SM58",
+          "url": "/atlas/diagnostics/sap-qrfc-trfc-diagnostics/#listen-follow-the-wait",
+          "source": "atlas/diagnostics/sap-qrfc-trfc-diagnostics.md",
+          "stop_before": "After listening",
+          "teaches": "Follow observed queue-head dependencies, distinguish symptoms from investigation endpoints, and design a bounded read-only support worklist.",
+          "educational_level": "Intermediate",
+          "words": 2037,
+          "minutes_low": 14,
+          "minutes_high": 17
         }
       ]
     },
@@ -1296,10 +1329,10 @@
           "url": "/labs/from-electronics-to-product/what-the-circuit-is-doing/",
           "source": "labs/from-electronics-to-product/what-the-circuit-is-doing.md",
           "stop_before": "After listening",
-          "words": 3027,
-          "minutes_low": 21,
-          "minutes_high": 26,
-          "teaches": "Explain voltage, current, resistance, connected LED circuit nodes and how a capacitor can buffer a brief supply disturbance.",
+          "words": 3626,
+          "minutes_low": 25,
+          "minutes_high": 31,
+          "teaches": "Explain voltage, current, resistance, series and parallel paths, branch current limits and the temporary energy reserve of a capacitor.",
           "educational_level": "Beginner"
         },
         {
@@ -1320,10 +1353,10 @@
           "url": "/labs/from-electronics-to-product/when-a-reading-can-be-trusted/",
           "source": "labs/from-electronics-to-product/when-a-reading-can-be-trusted.md",
           "stop_before": "After listening",
-          "words": 2658,
-          "minutes_low": 18,
-          "minutes_high": 23,
-          "teaches": "Compare measured readings with a reference and reject missing or unreliable observations.",
+          "words": 3415,
+          "minutes_low": 24,
+          "minutes_high": 28,
+          "teaches": "Compare readings with a reference, test decision intervals, and distinguish sampling loss from analog and digital filtering.",
           "educational_level": "Beginner"
         },
         {
@@ -1379,11 +1412,11 @@
           "url": "/labs/from-electronics-to-product/make-motion-earn-its-place/",
           "source": "labs/from-electronics-to-product/make-motion-earn-its-place.md",
           "stop_before": "After listening",
-          "words": 3705,
-          "minutes_low": 25,
-          "minutes_high": 31,
+          "words": 4091,
+          "minutes_low": 28,
+          "minutes_high": 34,
           "number": 8,
-          "teaches": "Choose useful movement, separate GPIO control and load power, explain transistor switching, and independently verify the physical result and status cue.",
+          "teaches": "Choose useful movement; explain a cord's line of pull, moment arm and return, separate control and load power, and verify the physical result and status cue.",
           "educational_level": "Beginner"
         },
         {
@@ -1415,11 +1448,11 @@
           "url": "/labs/from-electronics-to-product/compare-the-rule-before-choosing-ai/",
           "source": "labs/from-electronics-to-product/compare-the-rule-before-choosing-ai.md",
           "stop_before": "After listening",
-          "words": 2211,
-          "minutes_low": 15,
-          "minutes_high": 19,
+          "words": 3028,
+          "minutes_low": 20,
+          "minutes_high": 26,
           "number": 11,
-          "teaches": "Compare simple sensor rules and local model decisions using independent labels, uncertainty and end-to-end timing.",
+          "teaches": "Compare rules and local vision, then bind fresh and timely estimates to the active physical visit.",
           "educational_level": "Beginner"
         },
         {
@@ -1428,11 +1461,11 @@
           "source": "labs/from-electronics-to-product/build-for-the-day-it-fails.md",
           "stop_before": "After listening",
           "number": 12,
-          "teaches": "Separate fresh physical observations from durable event receipts and verify both before resuming counted work.",
+          "teaches": "Reconcile restart evidence and preserve the exact pending event and next identity before delivery; settle only a matching committed receipt.",
           "educational_level": "Beginner",
-          "words": 2210,
-          "minutes_low": 15,
-          "minutes_high": 19
+          "words": 2936,
+          "minutes_low": 20,
+          "minutes_high": 25
         }
       ]
     }
