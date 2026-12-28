@@ -10,7 +10,7 @@ process_family: "Order-to-Cash"
 process_step: "Price Sales Document"
 status: researching
 created_at: "2026-08-14"
-updated_at: "2026-09-29"
+updated_at: "2026-12-28"
 verified_at: null
 
 thesis: >-
@@ -250,6 +250,7 @@ pricing_pipeline:
     source_refs:
       - SRC-SAP-PRICING-CONDITION-TECHNIQUE
       - SRC-SAP-PRICING-ANALYSIS
+      - SRC-SAP-PRICING-SD-MASTER
 
   - id: PRC-STAGE-CALCULATION
     order: 6
@@ -396,10 +397,13 @@ copy_and_repricing_model:
       explanation: >-
         Tells pricing which existing elements to keep and which parts to redetermine. It is one
         control inside the document-copy or repricing context, not a condition-record copy rule.
+  pricing_type_scope: >-
+    These billing rules follow SAP S/4HANA on-premise 2025.002. SAP documents G for
+    standard F2 invoices. Check the actual item category in billing copying control.
   pricing_types:
     - code: "A"
       short: "Update scales"
-      behavior: "Keep the existing condition types; re-evaluate scale-dependent pricing for the changed quantity."
+      behavior: "Recalculate for the billed quantity using the scales valid at order entry."
     - code: "B"
       short: "New pricing"
       behavior: "Redetermine pricing from the current document context."
@@ -408,40 +412,23 @@ copy_and_repricing_model:
       behavior: "Carry manual pricing elements forward and redetermine the remaining pricing."
     - code: "D"
       short: "Copy elements"
-      behavior: "Keep pricing elements without finding condition types again; values can still be re-evaluated from the copied rate/base context."
+      behavior: "Copy the pricing elements unchanged. Use E to hold their values fixed."
     - code: "E"
       short: "Freeze elements and values"
       behavior: "Copy pricing elements and their values unchanged."
     - code: "F"
-      short: "Internal"
-      behavior: "Reserved for internal group-condition processing."
+      short: "Reverse sign and fix value"
+      behavior: "Reverse the sign of each copied condition value and fix the result."
     - code: "G"
-      short: "Keep most, refresh tax/internal"
-      behavior: "Treat most conditions like D, but redetermine taxes and selected internal, cost, cash-discount, intercompany, and related categories."
+      short: "Redetermine taxes and selected conditions"
+      behavior: "Redetermine taxes, intercompany, rebate, invoice list, cost, cash discount and category L conditions. Treat the rest as for D."
     - code: "H"
       short: "Refresh freight"
-      behavior: "Redetermine freight-related conditions; other conditions follow the A-style behavior."
-  automatic_field_triggers:
-    - field: "Pricing date"
-      pricing_type: "C"
-    - field: "Exchange rate"
-      pricing_type: "A"
-    - field: "Ship-to party"
-      pricing_type: "G"
-    - field: "Payer"
-      pricing_type: "G"
-    - field: "Terms of payment"
-      pricing_type: "A"
-    - field: "Incoterms"
-      pricing_type: "H"
-    - field: "Batch"
-      pricing_type: "G"
-    - field: "Plant"
-      pricing_type: "G"
-    - field: "Quantity"
-      pricing_type: "A"
-    - field: "Material"
-      pricing_type: "B"
+      behavior: "Redetermine freight in categories B and F, plus conditions in category L. Treat the rest as for D."
+  automatic_field_triggers: []
+  trigger_scope: >-
+    For an order edit, trace the event and pricing type in the target system.
+    The changed field alone does not establish which pricing type ran.
   condition_record_copy_rules:
     - "If source and target condition tables differ, they must have the same number of fields and only one field may differ."
     - "If source and target condition types differ, SAP requires compatible calculation rule, scale type, condition class, and plus/minus indicator."
@@ -457,6 +444,7 @@ copy_and_repricing_model:
   source_refs:
     - SRC-SAP-PRICING-COPY-CONDITION-RECORDS
     - SRC-SAP-PRICING-BILLING-PRICING-TYPES
+    - SRC-SAP-PRICING-BILLING-2025-002
     - SRC-SAP-PRICING-COPYING-CONTROL
     - SRC-SAP-PRICING-CONDITION-UPDATE
 

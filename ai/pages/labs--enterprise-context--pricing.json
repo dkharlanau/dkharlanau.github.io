@@ -3,7 +3,7 @@
   "id": "https://dkharlanau.github.io/labs/enterprise-context/pricing/#knowledge",
   "url": "https://dkharlanau.github.io/labs/enterprise-context/pricing/",
   "title": "How SAP determines a sales price",
-  "description": "Trace an SAP sales price from the document pricing procedure to condition access, records and calculation. Compare a working item with the disputed one.",
+  "description": "Trace SAP SD pricing from procedure determination to billing. See why the same 10% discount can produce different totals and how to prove which record SAP used.",
   "language": "en",
   "author": {
     "id": "https://dkharlanau.github.io/#dkharlanau",
@@ -13,18 +13,18 @@
   "publication": {
     "status": "reviewed",
     "verified": true,
-    "last_reviewed": "2026-09-29",
-    "last_modified_at": "2026-11-04",
+    "last_reviewed": "2026-12-28",
+    "last_modified_at": "2026-12-28",
     "evidence_review_mode": null,
     "publication_wave": "logistics-search-wave-01",
     "date_published": null,
-    "content_updated_at": "2026-11-04",
-    "last_reviewed_at": "2026-09-29",
+    "content_updated_at": "2026-12-28",
+    "last_reviewed_at": "2026-12-28",
     "schema_updated_at": null,
-    "significant_lastmod": "2026-11-04"
+    "significant_lastmod": "2026-12-28"
   },
   "search": {
-    "intent": "SAP SD pricing procedure, condition technique and pricing troubleshooting",
+    "intent": "SAP SD pricing procedure, condition technique, access sequence and order versus invoice pricing differences",
     "canonical": "https://dkharlanau.github.io/labs/enterprise-context/pricing/",
     "robots": "index,follow"
   },
