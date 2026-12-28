@@ -1,65 +1,29 @@
-# Stable publish trigger: maintained Labs and research routes; workflow-file updates request a full current-main publish
+# Every push to main can affect the published site, including shared layouts and generated inputs.
 name: Stable Pages Publish
 
 on:
   workflow_dispatch:
   push:
     branches: [main]
+  pull_request:
     paths:
       - '.github/workflows/publish-stable-pages.yml'
-      - '_config.yml'
-      - '_data/**'
-      - '_includes/**'
-      - '.well-known/agent-skills/**'
-      - 'agent-skills/**'
-      - 'mcp/**'
-      - 'agent-tools/**'
-      - 'ai/**'
-      - 'assets/**'
-      - 'ask/**'
-      - 'decisions/**'
-      - 'scripts/build_search_metadata.py'
-      - 'scripts/check_structured_data.py'
-      - 'scripts/build_decision_evidence.py'
-      - 'scripts/decision-desk/**'
-      - 'scripts/desk.mjs'
-      - 'scripts/pack_agent_workspace.py'
-      - 'scripts/pack_prototype_skill.py'
-      - 'labs/from-electronics-to-product/**'
-      - 'atlas/**'
-      - 'datasets/incident-lab/**'
-      - 'labs/ai-ready/**'
-      - 'labs/industrial-ai/**'
-      - 'labs/solution-architecture-bytes/**'
-      - 'skill-hub/sap-architecture-course/**'
-      - 'legal/**'
-      - 'llms-full.txt'
-      - 'labs/enterprise-context/organizational-structure/**'
-      - 'labs/assessment/leadership-toolkit/**'
-      - 'scripts/generate_leadership_print_pdf.py'
-      - 'research/executable-knowledge-architecture/**'
-      - 'lab/documentation-contracts/**'
-      - 'datasets/documentation-contracts/**'
-      - 'assets/js/documentation-contract-workbench.mjs'
-      - 'assets/css/documentation-contract-workbench.css'
-      - 'assets/img/research/documentation-context-tradeoff.svg'
-      - 'research/index.md'
-      - 'lab/index.html'
-      - '_data/enterprise_engineering_toolkit.yml'
-      - '_data/knowledge_entities.yml'
+      - 'tests/test_pages_authority.py'
 
 permissions:
   contents: read
 
 concurrency:
-  group: pages-stable-publish
-  cancel-in-progress: false
+  group: pages-stable-publish-${{ github.event_name == 'pull_request' && github.event.pull_request.number || 'production' }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
   build:
+    if: github.ref == 'refs/heads/main' || github.event_name == 'pull_request'
     runs-on: ubuntu-latest
     permissions:
-      contents: write
+      contents: read
+      pages: read
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -93,8 +57,14 @@ jobs:
         with:
           node-version: "22"
 
-      - name: Install the skill map reader
-        run: python3 -m pip install pyyaml
+      - name: Install deterministic build dependencies
+        run: python3 -m pip install pyyaml "pillow>=11,<12"
+
+      - name: Materialize deterministic repository state
+        run: python3 scripts/sync_repository_state.py
+
+      - name: Generate DAMA pages
+        run: node scripts/generate_dama_pages.js
 
       - name: Install PDF rendering dependencies
         if: steps.print.outputs.generate == 'true'
@@ -117,26 +87,11 @@ jobs:
           print(f"Print PDF ready: {p.stat().st_size} bytes")
           PY
 
-      - name: Persist generated leadership PDF
+      - name: Verify generated Leadership Toolkit PDF
         if: steps.print.outputs.generate == 'true'
         run: |
-          if ! git diff --quiet -- assets/downloads/sap-lead-leadership-toolkit-print.pdf; then
-            git config user.name "github-actions[bot]"
-            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-            git add assets/downloads/sap-lead-leadership-toolkit-print.pdf
-            git commit -m "Update generated Leadership Toolkit PDF [skip ci]"
-            # Another publish can move main while this build runs. Rebase before pushing.
-            success=0
-            for attempt in 1 2 3; do
-              git fetch origin main
-              git rebase origin/main
-              if git push origin HEAD:main; then
-                success=1
-                break
-              fi
-            done
-            test "$success" -eq 1
-          fi
+          test "$(head -c 5 assets/downloads/sap-lead-leadership-toolkit-print.pdf)" = '%PDF-'
+          test "$(wc -c < assets/downloads/sap-lead-leadership-toolkit-print.pdf)" -gt 25000
 
       - name: Configure Pages
         uses: actions/configure-pages@v5
@@ -164,13 +119,32 @@ jobs:
       - name: Check hidden files and agent discovery before packaging
         run: python3 scripts/check_agent_discovery.py _site
 
+      - name: Validate the actual release artifact
+        run: |
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          python3 scripts/check_links.py _site
+          python3 scripts/check_seo.py _site
+          python3 scripts/check_sitemap_policy.py --site-dir _site --repo-dir . --fail-on-critical
+          python3 scripts/check_indexing_policy.py --site-dir _site --fail-on-critical
+
+      - name: Preserve a small preview sitemap receipt
+        if: github.event_name == 'pull_request'
+        uses: actions/upload-artifact@v4
+        with:
+          name: pages-migration-sitemaps
+          path: _site/sitemap*.xml
+          retention-days: 1
+          if-no-files-found: error
+
       - name: Upload Pages artifact
+        if: github.event_name != 'pull_request'
         uses: actions/upload-pages-artifact@v5
         with:
           path: ./_site
           include-hidden-files: true
 
   deploy:
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
     runs-on: ubuntu-latest
     needs: build
     permissions:
