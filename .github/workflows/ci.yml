@@ -92,6 +92,18 @@ jobs:
           node --test tests/decision_desk.test.mjs tests/workspace.test.mjs
           python3 -m pytest -q tests/test_portable_desk.py
 
+      - name: Compact the artifact and check its structured data
+        run: |
+          python3 scripts/optimize_pages.py --report "$RUNNER_TEMP/site-size.json"
+          python3 scripts/check_structured_data.py _site
+
+      - name: Save size and unused asset report
+        uses: actions/upload-artifact@v4
+        with:
+          name: site-size
+          path: ${{ runner.temp }}/site-size.json
+          retention-days: 30
+
       - name: Run Python tests against the built site
         run: |
           test -s _site/index.html

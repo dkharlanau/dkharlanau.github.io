@@ -19,6 +19,7 @@ on:
       - 'ask/**'
       - 'decisions/**'
       - 'scripts/build_search_metadata.py'
+      - 'scripts/optimize_pages.py'
       - 'scripts/check_structured_data.py'
       - 'scripts/build_decision_evidence.py'
       - 'scripts/decision-desk/**'
@@ -160,6 +161,18 @@ jobs:
           python3 scripts/pack_agent_workspace.py --desk "$RUNNER_TEMP/decision-library.zip"
           cp "$RUNNER_TEMP/decision-library.zip" _site/assets/downloads/decision-library.zip
           python3 scripts/pack_prototype_skill.py _site/assets/downloads
+
+      - name: Compact the artifact and check its structured data
+        run: |
+          python3 scripts/optimize_pages.py --report "$RUNNER_TEMP/site-size.json"
+          python3 scripts/check_structured_data.py _site
+
+      - name: Save size and unused asset report
+        uses: actions/upload-artifact@v4
+        with:
+          name: site-size
+          path: ${{ runner.temp }}/site-size.json
+          retention-days: 30
 
       - name: Check hidden files and agent discovery before packaging
         run: python3 scripts/check_agent_discovery.py _site
