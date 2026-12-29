@@ -71,6 +71,7 @@ skills:
     sources:
       - {kind: lab, label: "Returns and repair depot", href: /labs/solution-architecture-bytes/returns-and-repair/}
       - {kind: lab, label: "B2B order portal", href: /labs/solution-architecture-bytes/b2b-order-portal/}
+      - {kind: lab, label: Sales order plant and confirmation, href: /labs/enterprise-context/sales-order/}
       - {kind: lab, label: Sales Processes, href: /labs/enterprise-context/sales-processes/}
       - {kind: lab, label: SAP Organizational Structure, href: /labs/enterprise-context/organizational-structure/}
       - {kind: lab, label: Sales Fiori App Index, href: /labs/enterprise-context/sales-fiori-apps/}

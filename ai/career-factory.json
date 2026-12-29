@@ -8,16 +8,16 @@
     "skills": 43,
     "tracks": 6,
     "lab_pages": 429,
-    "mapped": 240,
+    "mapped": 241,
     "excluded": 4,
-    "needs_decision": 185,
-    "decision_coverage_percent": 56.9
+    "needs_decision": 184,
+    "decision_coverage_percent": 57.1
   },
   "track_stats": {
     "sales": {
       "label": "Sales & O2C",
       "skills": 7,
-      "lab_routes": 20
+      "lab_routes": 21
     },
     "logistics": {
       "label": "Procurement & Logistics",
@@ -7168,19 +7168,12 @@
       "source_file": "labs/enterprise-context/sales-order/index.html",
       "route": "/labs/enterprise-context/sales-order/",
       "title": "Sales Order",
-      "state": "needs_decision",
+      "state": "mapped",
       "career_impact": "undeclared",
-      "skills": [],
-      "reason": "",
-      "suggested_skills": [
-        {
-          "skill_id": "sales-o2c",
-          "score": 1,
-          "matched_terms": [
-            "index"
-          ]
-        }
-      ]
+      "skills": [
+        "sales-o2c"
+      ],
+      "reason": ""
     },
     {
       "source_file": "labs/enterprise-context/sales-processes/control-plane/index.html",

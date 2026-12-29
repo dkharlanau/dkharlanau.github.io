@@ -18,6 +18,11 @@ function txt(s){
   return html+escape(s.slice(last));
 }
 function render(d){
+  if(/\{[%{]/.test(JSON.stringify(d)))throw Error('Liquid syntax is not accepted');
+  if(d.segment){
+    if(d.segment!=='sales-order'||d.id!==d.segment||d.interactive)throw Error('Unregistered segment');
+    return require('./order')(d,escape,safeURL);
+  }
   const prefix=d.id, used=new Set();
   const id=k=>{if(!/^[a-z][a-z0-9-]+$/.test(k)||used.has(k))throw Error('Bad or repeated id '+k);used.add(k);return k};
   if(!/^[a-z][a-z0-9-]*$/.test(prefix)||!d.sections?.length||!/^\/(?!\/)[a-z0-9/-]+\/$/.test(d.url))throw Error('Article needs id, route and sections');
@@ -29,7 +34,6 @@ function render(d){
     if(d.stages?.length!==expected.length||d.stages.some((x,i)=>x.order!==i+1||x.id!=='PRC-STAGE-'+expected[i]))throw Error('Check stage IDs against the pricing pipeline');
     used.add('pricing-trace');
   }
-  if(/\{[%{]/.test(JSON.stringify(d)))throw Error('Liquid syntax is not accepted');
   const list=(rows,tag='ul')=>'<'+tag+'>'+rows.map(x=>'<li>'+txt(x)+'</li>').join('')+'</'+tag+'>';
   const block=b=>{
     const [type,x,y,z]=b;

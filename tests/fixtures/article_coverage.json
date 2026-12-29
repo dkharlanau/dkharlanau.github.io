@@ -1,0 +1,7 @@
+{
+  "route": "/labs/example/",
+  "fm": {"title":"Example", "verified":true, "status":"reviewed", "semantic_links":[{"url":"/labs/interview-readiness/"}]},
+  "body": "{% assign sources = site.data.labs.enterprise_context.sources.sample %}<section id=\"origin\"><details><summary>Inspect</summary><a href=\"/labs/assessment/#trace\">Trace</a></details></section>",
+  "registry": {"sources":[{"id":"S1", "status":"source_verified", "verified_at":"2025-02-03", "release_scope":"Example R1", "url":"https://example.org/scope"}]},
+  "model": {"id":"G1", "status":"researching", "determinations":[{"id":"D1","source_refs":["S1","S2"],"inputs":["item"]}],"synthetic_case":{"id":"C1"}}
+}

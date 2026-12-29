@@ -130,8 +130,10 @@
   {% endif %}
   {% if page.url == '/learn/' or page.course_tiles %}<link rel="stylesheet" href="{{ '/assets/site-focus.css' | relative_url }}?v={{ site.time | date: '%s' }}" />{% endif %}
   {% if page.professional_record %}<link rel="stylesheet" href="{{ '/assets/professional-record.css' | relative_url }}?v={{ site.time | date: '%s' }}" />{% endif %}
-  {% if page.article_engine %}
+  {% if page.article_engine or page.article_segment %}
   <link rel="stylesheet" href="{{ '/assets/css/article-engine.css' | relative_url }}?v={{ site.time | date: '%s' }}" />
+  {% endif %}
+  {% if page.article_engine %}
   <script src="{{ '/assets/js/article-engine.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>
   {% endif %}
 </head>

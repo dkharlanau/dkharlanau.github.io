@@ -57,3 +57,22 @@ summary remains in normal flow. Other topics need not use this visual;
 select the representation that fits each local mechanism.
 
 Check editorial accuracy and release scope separately before merging. Keep the generated HTML and source changes in one pull request.
+
+## Add a bounded explanation inside a host article
+
+The [Sales Order segment](/labs/enterprise-context/sales-order/#dependency-engine) keeps its host layout, document layers, practice, FAQs, source assignments and anchors. Set `article_segment: true` alone. This loads reader CSS without loading the Pricing simulator. Edit explanatory cues in `sales-order.json`. Keep technical facts in the existing graph and register. The adapter reads the five English case statements conservatively and stops on missing or contradictory evidence. Review the projection, tests and copy together when the case changes. Never fill missing properties with zero.
+
+```sh
+python3 scripts/build_article.py sales-order
+python3 scripts/build_article.py sales-order --check
+python3 scripts/build_article.py pricing --check
+python3 scripts/audit_article_coverage.py /tmp/article-coverage.json
+python3 -m pytest -q tests/test_sales_order_article.py tests/test_pricing_article.py
+node --test tests/article-engine/*.test.mjs
+python3 scripts/sync_repository_state.py
+JEKYLL_ENV=production bundle exec jekyll build --trace
+node tests/sales_order.browser.mjs _site reports/sales-order after
+node scripts/visual_smoke_test.mjs --site-dir _site --routes /labs/enterprise-context/sales-order/
+```
+
+Use the project's existing Playwright Core 1.55.0 and installed Chrome for the last two commands. Run the same browser test with a baseline site directory and `before` to capture the earlier route. It enters through the Enterprise Context hub. The third argument selects the expected UI. Review generated diffs before committing. The audit itself only writes the specified output. See [architecture, coverage and decision record](ARCHITECTURE.md).

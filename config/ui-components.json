@@ -1346,12 +1346,14 @@
         ".dk-trace",
         ".dk-lanes",
         ".dk-panel",
-        ".dkv"
+        ".dkv",
+        ".dk-order"
       ],
       "source_files": [
         "assets/css/article-engine.css",
         "assets/js/article-engine.js",
         "scripts/article-engine/reader.js",
+        "scripts/article-engine/order.js",
         "scripts/build_article.py"
       ],
       "content_signals": [
@@ -1361,10 +1363,10 @@
         "decision path"
       ],
       "use_when": [
-        "The reader needs exact evidence for a difference or a single bounded sequence."
+        "The reader needs exact evidence for a difference, a bounded sequence or a reviewed pair of dependencies."
       ],
       "avoid_when": [
-        "Use the graph tools for joins and cycles. Use prose for uncertain causality."
+        "Keep unbounded joins and cycles in graph tools. Use prose for uncertain causality."
       ],
       "accessibility": [
         "Native controls and lists, live explanation, labelled study tables and a script-free case."
@@ -1376,6 +1378,10 @@
         {
           "route": "/labs/enterprise-context/pricing/#pricing-trace",
           "source_file": "labs/enterprise-context/pricing/index.html"
+        },
+        {
+          "route": "/labs/enterprise-context/sales-order/#dependency-engine",
+          "source_file": "labs/enterprise-context/sales-order/index.html"
         }
       ],
       "documentation_anchor": "article-engine"
