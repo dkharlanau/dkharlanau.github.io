@@ -136,3 +136,56 @@ def test_validator_rejects_conflicting_entity_type(tmp_path):
     report = validate(root)
 
     assert any(item.code == "conflicting_entity_type" for item in report.errors)
+
+
+def source_variant_fixture(tmp_path):
+    root = minimal_root(tmp_path)
+    first = yaml.safe_load((root / "sources" / "registry.yml").read_text())
+    first["sources"][0]["url"] = "https://example.com/source"
+    write_yaml(root / "sources" / "registry.yml", first)
+    second = dict(first["sources"][0], title="Scope-specific title")
+    write_yaml(root / "sources" / "other.yml", {"sources": [second]})
+    declaration = {
+        "variants": [{
+            "id": "SRC-ONE",
+            "url": "https://example.com/source",
+            "registries": ["registry.yml", "other.yml"],
+            "reason": "Different source contexts.",
+        }]
+    }
+    return root, declaration
+
+
+def test_declared_source_variants_preserve_distinct_records(tmp_path):
+    root, declaration = source_variant_fixture(tmp_path)
+    write_yaml(root / "source_variants.yml", declaration)
+    report = validate(root)
+    assert not report.errors
+    assert not report.warnings
+    assert report.source_count == 2
+
+
+def test_undeclared_source_variant_remains_a_warning(tmp_path):
+    root, _ = source_variant_fixture(tmp_path)
+    report = validate(root)
+    assert any(item.code == "repeated_source_id_same_url" for item in report.warnings)
+
+
+def test_source_variant_url_drift_is_an_error(tmp_path):
+    root, declaration = source_variant_fixture(tmp_path)
+    write_yaml(root / "source_variants.yml", declaration)
+    second = yaml.safe_load((root / "sources" / "other.yml").read_text())
+    second["sources"][0]["url"] = "https://example.com/another"
+    write_yaml(root / "sources" / "other.yml", second)
+    report = validate(root)
+    assert any(item.code == "source_variant_mismatch" for item in report.errors)
+    assert any(item.code == "duplicate_source_id" for item in report.errors)
+
+
+def test_stale_source_variant_declaration_is_an_error(tmp_path):
+    root, declaration = source_variant_fixture(tmp_path)
+    declaration["variants"][0]["registries"] = ["registry.yml", "missing.yml"]
+    write_yaml(root / "source_variants.yml", declaration)
+    report = validate(root)
+    assert any(item.code == "source_variant_mismatch" for item in report.errors)
+    assert any(item.code == "repeated_source_id_same_url" for item in report.warnings)

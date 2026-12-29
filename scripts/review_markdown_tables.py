@@ -1,115 +1,144 @@
 #!/usr/bin/env python3
-"""Match headers of flagged Markdown tables against a local Jekyll build.
+"""Verify mixed-Markdown tables against a local Jekyll build.
 
-This verifies that each source table has a rendered table with the same
-ordered column headings. It does not verify cell content, accessibility or
-the safety of future edits. Keep the general rendered Markdown gate enabled.
+Each source table is rendered with the repository's bundled Kramdown parser.
+Ordered cell types, text and links must match a table in the built page.
+Visual presentation and accessibility remain separate checks.
 """
 from __future__ import annotations
 
 import argparse
 from collections import Counter
 from html.parser import HTMLParser
+import json
 from pathlib import Path
 import re
+import subprocess
 import sys
 
 from check_rendered_markdown import TABLE_DELIMITER_RE, scan_fragile_sources
 
+ROOT = Path(__file__).resolve().parents[1]
+RUBY_RENDER = (
+    'require "json"; require "kramdown"; require "kramdown-parser-gfm"; '
+    'puts JSON.generate(JSON.parse(STDIN.read).map { |s| '
+    'Kramdown::Document.new(s, input: "GFM").to_html })'
+)
 
-class Headers(HTMLParser):
+
+class Tables(HTMLParser):
     def __init__(self):
         super().__init__(convert_charrefs=True)
-        self.in_table = False
-        self.in_row = False
-        self.in_th = False
-        self.text = []
-        self.row = []
-        self.headers = []
+        self.tables = []
+        self.table = None
+        self.row = None
+        self.cell = None
 
     def handle_starttag(self, tag, attrs):
-        if tag == 'table':
-            self.in_table = True
-        elif self.in_table and tag == 'tr':
-            self.in_row = True
+        if tag == "table":
+            self.table = []
+        elif tag == "tr" and self.table is not None:
             self.row = []
-        elif self.in_row and tag == 'th':
-            self.in_th = True
-            self.text = []
+        elif tag in ("th", "td") and self.row is not None:
+            self.cell = [tag, [], []]
+        elif tag == "a" and self.cell is not None:
+            self.cell[2].append(dict(attrs).get("href", ""))
 
     def handle_endtag(self, tag):
-        if tag == 'th' and self.in_th:
-            self.row.append(normalize(''.join(self.text)))
-            self.in_th = False
-        elif tag == 'tr' and self.in_row:
-            if self.row:
-                self.headers.append(tuple(self.row))
-            self.in_row = False
-        elif tag == 'table':
-            self.in_table = False
+        if tag in ("th", "td") and self.cell is not None:
+            self.row.append((self.cell[0], " ".join("".join(self.cell[1]).split()), tuple(self.cell[2])))
+            self.cell = None
+        elif tag == "tr" and self.row is not None:
+            self.table.append(tuple(self.row))
+            self.row = None
+        elif tag == "table" and self.table is not None:
+            self.tables.append(tuple(self.table))
+            self.table = None
 
     def handle_data(self, data):
-        if self.in_th:
-            self.text.append(data)
+        if self.cell is not None:
+            self.cell[1].append(data)
 
 
-def normalize(value):
-    value = re.sub(r'\[([^]]+)\]\([^)]+\)', r'\1', value)
-    return ''.join(ch for ch in value.casefold() if ch.isalnum())
-
-
-def source_headers(text):
+def source_tables(text):
     lines = text.splitlines()
     result = []
     for i, line in enumerate(lines):
         if i and TABLE_DELIMITER_RE.fullmatch(line):
-            header = lines[i - 1].strip().strip('|')
-            result.append(tuple(normalize(cell) for cell in header.split('|')))
+            end = i + 1
+            while end < len(lines) and lines[end].lstrip().startswith("|"):
+                end += 1
+            result.append("\n".join(lines[i - 1:end]) + "\n")
     return result
 
 
 def target_for(path, root, site):
-    text = path.read_text(encoding='utf-8')
+    text = path.read_text(encoding="utf-8")
     match = re.search(r'^permalink:\s*["\']?([^\s"\']+)', text, re.M)
     if match:
-        route = match.group(1).lstrip('/')
-        return site / route / 'index.html' if route.endswith('/') else site / route
+        route = match.group(1).lstrip("/")
+        return site / route / "index.html" if route.endswith("/") else site / route
     relative = path.relative_to(root)
-    candidates = [site / relative.with_suffix('.html'),
-                  site / relative.with_suffix('') / 'index.html']
+    candidates = [site / relative.with_suffix(".html"), site / relative.with_suffix("") / "index.html"]
     return next((candidate for candidate in candidates if candidate.is_file()), candidates[0])
 
 
 def review(root, site):
+    names = scan_fragile_sources(root)
+    items = []
     failures = []
-    count = 0
-    for name in scan_fragile_sources(root):
+    for name in names:
         path = root / name
-        wanted = Counter(source_headers(path.read_text(encoding='utf-8')))
-        target = target_for(path, root, site)
+        for source in source_tables(path.read_text(encoding="utf-8")):
+            if "{{" in source or "{%" in source:
+                failures.append(f"{name}: table contains Liquid and needs manual review")
+            else:
+                items.append((name, source))
+    if not items:
+        return len(names), 0, failures
+
+    try:
+        result = subprocess.run(
+            ["bundle", "exec", "ruby", "-e", RUBY_RENDER],
+            input=json.dumps([source for _, source in items]), text=True,
+            capture_output=True, check=True, cwd=ROOT,
+        )
+        rendered = json.loads(result.stdout)
+    except (OSError, subprocess.CalledProcessError, ValueError) as exc:
+        failures.append(f"Could not render source tables with bundled Kramdown: {exc}")
+        return len(names), len(items), failures
+
+    expected = {}
+    for (name, _), html in zip(items, rendered, strict=True):
+        parser = Tables()
+        parser.feed(html)
+        if len(parser.tables) != 1:
+            failures.append(f"{name}: source table did not render as one table")
+        else:
+            expected.setdefault(name, Counter())[parser.tables[0]] += 1
+    for name, wanted in expected.items():
+        target = target_for(root / name, root, site)
         if not target.is_file():
-            failures.append(f'{name}: missing built page {target}')
+            failures.append(f"{name}: missing built page {target}")
             continue
-        parser = Headers()
-        parser.feed(target.read_text(encoding='utf-8'))
-        missing = wanted - Counter(parser.headers)
-        if missing:
-            failures.append(f'{name}: missing table headers {dict(missing)}')
-        count += sum(wanted.values())
-    return count, failures
+        parser = Tables()
+        parser.feed(target.read_text(encoding="utf-8"))
+        if wanted - Counter(parser.tables):
+            failures.append(f"{name}: rendered table cells, order or links differ from source")
+    return len(names), len(items), failures
 
 
 def main():
     cli = argparse.ArgumentParser(description=__doc__)
-    cli.add_argument('--source-dir', type=Path, default=Path('.'))
-    cli.add_argument('--site-dir', type=Path, default=Path('_site'))
+    cli.add_argument("--source-dir", type=Path, default=Path("."))
+    cli.add_argument("--site-dir", type=Path, default=Path("_site"))
     args = cli.parse_args()
-    count, failures = review(args.source_dir, args.site_dir)
+    pages, count, failures = review(args.source_dir, args.site_dir)
     for issue in failures:
-        print(f'ERROR {issue}', file=sys.stderr)
-    print(f'{count} source table headers checked; {len(failures)} pages need review.')
+        print(f"ERROR {issue}", file=sys.stderr)
+    print(f"{count} complete source tables checked on {pages} pages; {len(failures)} issues.")
     return int(bool(failures))
 
 
-if __name__ == '__main__':
+if __name__ == "__main__":
     raise SystemExit(main())
