@@ -1,5 +1,5 @@
 {% assign study = page.study_example %}
-<h2 id="{{ study.anchor | escape }}">{{ study.name | escape }}</h2>
+<h2 class="study-comparison-heading" id="{{ study.anchor | escape }}">{{ study.name | escape }}</h2>
 <p data-study-compare="{{ study.mode | escape }}" data-question="{{ study.prompt | escape }}"
   {% if study.mode == 'trace' %}data-stages="{{ study.stages | escape }}"{% else %}data-max="{{ study.maximum | escape }}" data-unit="{{ study.unit | escape }}"{% endif %}>{{ study.description | escape }}</p>
 {% for option in study.cases %}

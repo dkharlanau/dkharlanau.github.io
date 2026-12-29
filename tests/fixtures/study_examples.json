@@ -51,7 +51,7 @@
   {
     "file": "atlas/concepts/cdc-change-data-capture.md",
     "anchor": "delta-handoff",
-    "question": "How can a green delta load miss a change?",
+    "question": "How did CDC miss a balance change between the snapshot and the first delta?",
     "answers": [
       "The replica reaches 55 when it applies change 101.",
       "Change 101 falls into the gap."
@@ -60,7 +60,7 @@
   {
     "file": "atlas/concepts/data-lineage.md",
     "anchor": "margin-lineage",
-    "question": "Which way should I trace margin lineage?",
+    "question": "Should I trace cost upstream or margin reports downstream in data lineage?",
     "answers": [
       "Trace the 80 back to the cost record.",
       "Find reports that depend on the cost field."
@@ -69,7 +69,7 @@
   {
     "file": "atlas/concepts/data-quality-controls.md",
     "anchor": "supplier-denominator",
-    "question": "Can three supplier exceptions mean a worse rate?",
+    "question": "Can I compare the supplier exception rate on 30 records with a run on 100?",
     "answers": [
       "Five fewer records fail across the original population.",
       "Three divided by 30 gives one failure in ten."
@@ -78,7 +78,7 @@
   {
     "file": "atlas/concepts/semantic-layer.md",
     "anchor": "open-order-measures",
-    "question": "How much order value is still open?",
+    "question": "How much open order value awaits billing for delivered goods?",
     "answers": [
       "Subtract delivered value from the order value.",
       "Subtract billed value from delivered value."
@@ -87,7 +87,7 @@
   {
     "file": "atlas/concepts/dead-letter-queue.md",
     "anchor": "replay-decision",
-    "question": "Should a failed message go back on the queue?",
+    "question": "Should I replay a dead-letter message with a unit mapping error?",
     "answers": [
       "The mapping still rejects this unit.",
       "An order already exists for the business key."
@@ -96,7 +96,7 @@
   {
     "file": "atlas/concepts/event-driven-architecture.md",
     "anchor": "outbox-crash",
-    "question": "What survives a crash before event publication?",
+    "question": "How does a transactional outbox survive a crash before publication?",
     "answers": [
       "The order survives without a pending event.",
       "The pending outbox entry survives the crash."
@@ -105,7 +105,7 @@
   {
     "file": "atlas/concepts/idempotency.md",
     "anchor": "request-intent",
-    "question": "When does req-042 stop being a retry?",
+    "question": "Can I reuse req-042 if the order quantity changes from ten to twelve?",
     "answers": [
       "The same intent matches the saved result.",
       "The quantity conflicts with the saved intent."
@@ -114,7 +114,7 @@
   {
     "file": "atlas/concepts/retry-and-error-handling.md",
     "anchor": "nested-retry-budget",
-    "question": "How can three retries become sixteen calls?",
+    "question": "How many downstream calls can caller and gateway retries cause?",
     "answers": [
       "One incoming request starts one set of four attempts.",
       "Four caller attempts each start a fresh set of four."
@@ -123,7 +123,7 @@
   {
     "file": "atlas/concepts/sap-event-driven-architecture.md",
     "anchor": "invoice-event-evidence",
-    "question": "How far did the supplier invoice event travel?",
+    "question": "Can an empty queue prove a supplier invoice notification was created?",
     "answers": [
       "The event reached the subscription.",
       "The consumer created the expected notice.",
@@ -133,7 +133,7 @@
   {
     "file": "atlas/concepts/synchronous-vs-asynchronous-integration.md",
     "anchor": "accepted-import",
-    "question": "What does HTTP 202 prove about an import?",
+    "question": "Does HTTP 202 Accepted mean both import lines posted?",
     "answers": [
       "The final line results are still unknown.",
       "One posted line needs protection from a second create."
@@ -142,7 +142,7 @@
   {
     "file": "atlas/diagnostics/sap-idoc-status-diagnostics.md",
     "anchor": "idoc-direction",
-    "question": "How can IDoc status 03 coexist with status 51?",
+    "question": "Why can an outbound IDoc have status 03 and the inbound IDoc show 51?",
     "answers": [
       "The sender handed the data to the port.",
       "The inbound record shows an application error.",
@@ -152,7 +152,7 @@
   {
     "file": "atlas/diagnostics/sap-workflow-diagnostics.md",
     "anchor": "approval-activation",
-    "question": "Where did the MDG change stop after approval?",
+    "question": "What if an approved MDG address change is active in the hub but missing in the target?",
     "answers": [
       "Approval is the last confirmed checkpoint.",
       "The hub already holds the requested change."
@@ -161,7 +161,7 @@
   {
     "file": "atlas/sap/development-patterns/adapter.md",
     "anchor": "adapter-failure",
-    "question": "Did the customer adapter find no record or get no answer?",
+    "question": "How should a customer adapter distinguish an empty lookup from a timeout?",
     "answers": [
       "The adapter can map a confirmed absence.",
       "The call started but absence remains unproven."
@@ -170,7 +170,7 @@
   {
     "file": "atlas/sap/development-patterns/decorator.md",
     "anchor": "decorator-trace",
-    "question": "Did the gateway fail or did its tracing decorator fail?",
+    "question": "Can a tracing decorator lose a successful gateway receipt?",
     "answers": [
       "The caller has no confirmed receipt.",
       "The receipt already exists when logging fails."
@@ -179,7 +179,7 @@
   {
     "file": "atlas/sap/development-patterns/specification.md",
     "anchor": "partner-eligibility",
-    "question": "Why can an active partner fail the eligibility specification?",
+    "question": "Why can a partner eligibility specification reject an active partner?",
     "answers": [
       "The status condition fails even with permission.",
       "An active partner can still be marked for deletion.",
@@ -189,7 +189,7 @@
   {
     "file": "atlas/sap/development-patterns/thin-rap-handler.md",
     "anchor": "rap-failed-key",
-    "question": "Which RAP instance failed validation?",
+    "question": "Which RAP key belongs in FAILED and REPORTED when only B violates the policy?",
     "answers": [
       "The rule detects the violation in B.",
       "The handler marks A even though B broke the rule.",
@@ -199,7 +199,7 @@
   {
     "file": "atlas/sap/development-patterns/unit-of-work.md",
     "anchor": "rollback-boundary",
-    "question": "What survives a unit of work rollback?",
+    "question": "What happens to an external notification if the approval transaction rolls back?",
     "answers": [
       "The audit failure prevents the commit and the send.",
       "The notification escaped before the rollback."
@@ -208,7 +208,7 @@
   {
     "file": "atlas/concepts/event-catalog.md",
     "anchor": "invoice-contract",
-    "question": "Can a catalog entry prove an invoice event is live?",
+    "question": "Does a catalog entry prove a supplier invoice event reaches the subscribed queue?",
     "answers": [
       "The event type is documented.",
       "The producer recorded a publication attempt.",
@@ -218,7 +218,7 @@
   {
     "file": "_blog/why-green-interfaces-still-produce-broken-business-processes.md",
     "anchor": "green-order-gap",
-    "question": "Where did the green order stop?",
+    "question": "Why is a green order waiting after the warehouse rejects a unit of measure?",
     "answers": [
       "The order exists in SAP.",
       "The broker accepted the event but picking remains unconfirmed.",
@@ -228,7 +228,7 @@
   {
     "file": "atlas/concepts/point-to-point-vs-middleware-vs-event-bus.md",
     "anchor": "price-recovery",
-    "question": "How many applications applied the new price?",
+    "question": "How can I prove three applications applied the same price version?",
     "answers": [
       "One application is still on the old version.",
       "All three now show the intended version."

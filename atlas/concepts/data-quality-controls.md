@@ -124,7 +124,7 @@ The last step is often missed. A monitoring rule can be a detective control, but
 
 ## A small measurement example
 
-Suppose eight of 100 suppliers fail a required-data rule. That gives a baseline of 8%. Keep the supplier IDs, rule version and run date. After correcting the records, the team reports just three failures. Before calling that an improvement, ask which records the team checked.
+Suppose the scope is 100 suppliers in one purchasing organisation. Eight fail a required-data rule, giving a baseline of 8%. Keep the supplier IDs, rule version and run date. After correcting the records, the team reports just three failures. Before calling that an improvement, ask which records the team checked.
 
 {% include study-comparison.html %}
 

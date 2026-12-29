@@ -37,9 +37,9 @@ study_example:
   comparison: true
   anchor: outbox-crash
   name: What survives a crash before event publication?
-  description: An order commits and the process stops before it publishes OrderCreated. A separate publish call leaves no
-    durable reminder. A transactional outbox stores the event alongside the order in the same local transaction. After restart
-    a relay can find the pending event and publish it.
+  description: Imagine a crash after an order commits but before publication of the OrderCreated event. A separate publish
+    call leaves no durable reminder. A transactional outbox stores the event alongside the order in the same local transaction.
+    Both records survive the crash. After restart a relay can find the pending event and publish it.
   citation: https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/transactional-outbox.html
   reference: Transactional outbox pattern
   prompt: What did the transaction save?

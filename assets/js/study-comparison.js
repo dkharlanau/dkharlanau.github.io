@@ -24,6 +24,7 @@
       labels.forEach((label,i) => label.classList.toggle('is-current', i === at));
       marker.hidden = c.at === '?';
       marker.style.left = percent((at || 0) / (stages.length - 1));
+      if (intro.previousElementSibling?.classList.contains('study-comparison-heading')) return c.finding;
       return (stages[at] ? stages[at] + '. ' : '') + c.finding;
     };
   }

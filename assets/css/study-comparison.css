@@ -1,3 +1,11 @@
+.study-comparison-heading[id] {
+  scroll-margin-top: calc(var(--header-height) + var(--space-5));
+}
+/* Flat Markdown pages gain a breadcrumb row during reader setup.
+   Allow for its height when the browser resolves a fragment first. */
+.page-content--knowledge > h2.study-comparison-heading[id] {
+  scroll-margin-top: calc(2 * var(--header-height) + var(--space-5));
+}
 .study-comparison {
   margin-block: var(--space-5);
   padding-block: var(--space-4);

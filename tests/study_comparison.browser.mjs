@@ -8,7 +8,37 @@ const [root='_site', out='reports/local-review/comparisons'] = process.argv.slic
 const remote = root === 'https://dkharlanau.github.io';
 const {server,baseUrl} = remote ? {baseUrl:root} : await startStaticServer(resolve(root));
 const browser = await launchBrowser();
+// Expected checkpoints or percentages of a common scale, independent of
+// the article's data attributes. A missing observation has no marker.
+const plots = {
+  'delta-handoff': ['Replica', 'Change'],
+  'margin-lineage': ['Cost', 'Report'],
+  'supplier-denominator': [30, 100],
+  'open-order-measures': [40, 20],
+  'replay-decision': ['Mapping', 'Order'],
+  'outbox-crash': ['Order', 'Outbox'],
+  'request-intent': ['Result', 'Intent'],
+  'nested-retry-budget': [25, 100],
+  'invoice-event-evidence': ['Queue', 'Notice', null],
+  'accepted-import': ['Accept', 'Result'],
+  'idoc-direction': ['Port', 'Inbound', 'Posting'],
+  'approval-activation': ['Approval', 'Hub'],
+  'adapter-failure': ['Mapping', 'Call'],
+  'decorator-trace': ['Send', 'Trace'],
+  'partner-eligibility': ['Status', 'Flag', 'Scope'],
+  'rap-failed-key': ['Rule', 'Key', 'Message'],
+  'rollback-boundary': ['Prepare', 'Send'],
+  'invoice-contract': ['Catalog', 'Publish', 'Queue'],
+  'green-order-gap': ['Order', 'Broker', 'Picking'],
+  'price-recovery': [67, 100]
+};
+const fixtures = JSON.parse(await readFile(new URL('fixtures/study_examples.json',import.meta.url)));
 const cases = [
+  ...Object.keys(plots).map(anchor => {
+    const {file,answers} = fixtures.find(item=>item.anchor===anchor);
+    assert.equal(answers.length,plots[anchor].length);
+    return [anchor,file,answers];
+  }),
   ['atp', 'labs/enterprise-context/atp/index.html', ['20 by day 5, 60 by day 10','20 by day 5, 20 by day 10','60 by day 5, 60 by day 10'], 'receipt of 50'],
   ['material', 'labs/enterprise-context/master-data/customer-material/index.html', ['cannot locate','Trace the interface','still unproven'], 'AX-4711'],
   ['split', 'labs/enterprise-context/sales-diagnostics/index.html', ['before transfer','Matching inputs'], 'payment terms'],
@@ -46,6 +76,7 @@ try {
       document.querySelector('.site-header').getBoundingClientRect().bottom-1),name+' anchor');
     const windows = remote ? [390,1440] : [1440,390,320,768];
     for (const width of windows) {
+      await page.emulateMedia({reducedMotion:width===390 ? 'no-preference' : 'reduce'});
       await page.setViewportSize({width,height:width===1440?980:844});
       await panel.evaluate(p=>p.scrollIntoView({block:'center',behavior:'instant'}));
       await page.waitForTimeout(200);
@@ -58,7 +89,7 @@ try {
         assert.equal(await button.getAttribute('aria-pressed'),'true');
         assert.equal(await panel.locator('[aria-pressed=true]').count(),1);
         assert.ok((await status.innerText()).includes(result),name+' '+result);
-        if (i===results.length-1 && width===390) {
+        if (i===results.length-1 && width===390 && plots[name]?.[i]!==null) {
           assert.ok(await panel.evaluate(p=>p.getAnimations({subtree:true}).length>0),name+' transition');
         }
         await panel.evaluate(async p=>{ await Promise.all(p.getAnimations({subtree:true}).map(a=>a.finished)); });
@@ -80,6 +111,11 @@ try {
           };
         });
         assert.ok(check.fit && check.aligned,JSON.stringify([name,width,i,check]));
+        if (plots[name]) {
+          const expected = plots[name][i];
+          if (typeof expected === 'number') assert.deepEqual(check.bars,[expected],name);
+          else assert.equal(check.current,expected,name);
+        }
         if (name==='atp') assert.deepEqual(check.bars,[[33,100],[33,33],[100,100]][i]);
         if (name==='freshness') {
           assert.deepEqual(check.limit,[i===0?100:17]);
@@ -106,13 +142,28 @@ try {
     await page.emulateMedia({reducedMotion:'no-preference'});
     await plain.goto(url);
     assert.equal(await plain.locator('.study-comparison').count(),0);
-    assert.ok((await plain.locator('main').innerText()).includes(fallback),name+' fallback');
+    if (fallback) assert.ok((await plain.locator('main').innerText()).includes(fallback),name+' fallback');
+    else {
+      const disclosures = plain.locator('details[data-case]');
+      assert.equal(await disclosures.count(),results.length);
+      for (const [i,result] of results.entries()) {
+        await disclosures.nth(i).locator('summary').click();
+        assert.ok((await disclosures.nth(i).innerText()).includes(result),name+' fallback');
+      }
+    }
     assert.ok(await plain.evaluate(id=>[...document.querySelectorAll('script[type="application/ld+json"]')]
       .some(s=>{const o=JSON.parse(s.textContent);return o['@type']==='LearningResource' &&
         o.url.endsWith('#'+id) && o.citation && document.body.textContent.includes(o.description);}),anchor),name+' metadata');
     console.log('PASS',url,windows,results.length,'cases, keyboard, reduced motion, JS off, schema');
   }
   if (!remote) {
+    await page.route('**/retry-and-error-handling/',async r=>{
+      const response = await r.fetch();
+      await r.fulfill({response,body:(await response.text()).replace('data-max="16"','data-max="3"')});
+    });
+    await page.goto(baseUrl+'/atlas/concepts/retry-and-error-handling/');
+    assert.equal(await page.locator('.study-comparison').count(),0);
+    assert.equal(await page.locator('[data-case]').count(),2);
     await page.route('**/atp/',async r=>{
       const response = await r.fetch();
       await r.fulfill({response,body:(await response.text()).replace('data-early="20"','data-early="70"')});
