@@ -62,7 +62,8 @@
     {% endfor %}
   </div>
   <p class="solution-library__empty" hidden><span></span> <button type="button">Clear filters</button></p>
-  {% assign research = site.pages | where: 'layout', 'solution-study' | where_exp: 'study', 'study.market_signal' | sort: 'market_signal.date' | reverse %}
+  {% comment %}Use route order as a deterministic tie-breaker when signals share a date.{% endcomment %}
+  {% assign research = site.pages | where: 'layout', 'solution-study' | where_exp: 'study', 'study.market_signal' | sort: 'url' | sort: 'market_signal.date' | reverse %}
   <section class="study-paths study-research" id="market-signals" aria-labelledby="research-title">
     <h3 id="research-title">What prompted these studies</h3>
     <p>I use tenders, project accounts, technical demonstrations and product announcements to find a decision worth testing. The questions and proposed designs are mine. <a href="{{ page.url | append: 'market-demand/' | relative_url }}">How I weigh the evidence</a></p>
