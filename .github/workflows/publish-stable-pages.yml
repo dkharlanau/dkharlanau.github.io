@@ -1,53 +1,10 @@
-# Stable publish trigger: maintained Labs and research routes; workflow-file updates request a full current-main publish
+# Run for every main push so IndexNow always has the final metadata-enriched deployment.
 name: Stable Pages Publish
 
 on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths:
-      - '.github/workflows/publish-stable-pages.yml'
-      - '_config.yml'
-      - '_data/**'
-      - '_includes/**'
-      - '.well-known/agent-skills/**'
-      - 'agent-skills/**'
-      - 'mcp/**'
-      - 'agent-tools/**'
-      - 'ai/**'
-      - 'assets/**'
-      - 'ask/**'
-      - 'decisions/**'
-      - 'scripts/build_search_metadata.py'
-      - 'scripts/optimize_pages.py'
-      - 'scripts/check_structured_data.py'
-      - 'scripts/build_decision_evidence.py'
-      - 'scripts/decision-desk/**'
-      - 'scripts/desk.mjs'
-      - 'scripts/pack_agent_workspace.py'
-      - 'scripts/pack_prototype_skill.py'
-      - 'labs/from-electronics-to-product/**'
-      - 'atlas/**'
-      - 'datasets/incident-lab/**'
-      - 'labs/ai-ready/**'
-      - 'labs/industrial-ai/**'
-      - 'labs/solution-architecture-bytes/**'
-      - 'skill-hub/sap-architecture-course/**'
-      - 'legal/**'
-      - 'llms-full.txt'
-      - 'labs/enterprise-context/organizational-structure/**'
-      - 'labs/assessment/leadership-toolkit/**'
-      - 'scripts/generate_leadership_print_pdf.py'
-      - 'research/executable-knowledge-architecture/**'
-      - 'lab/documentation-contracts/**'
-      - 'datasets/documentation-contracts/**'
-      - 'assets/js/documentation-contract-workbench.mjs'
-      - 'assets/css/documentation-contract-workbench.css'
-      - 'assets/img/research/documentation-context-tradeoff.svg'
-      - 'research/index.md'
-      - 'lab/index.html'
-      - '_data/enterprise_engineering_toolkit.yml'
-      - '_data/knowledge_entities.yml'
 
 permissions:
   contents: read

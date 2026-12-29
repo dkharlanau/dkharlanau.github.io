@@ -9,7 +9,8 @@ import shutil
 import subprocess
 import tarfile
 
-PAGES_WORKFLOWS = {"dynamic/pages/pages-build-deployment", ".github/workflows/publish-stable-pages.yml"}
+NATIVE_PAGES = "dynamic/pages/pages-build-deployment"
+PAGES_WORKFLOWS = {NATIVE_PAGES, ".github/workflows/publish-stable-pages.yml"}
 RELEASE_ARTIFACT = "indexnow-production-release"
 
 
@@ -21,7 +22,7 @@ def api(route):
     return json.loads(gh("api", route))
 
 
-def pages_artifact(repo, status, commit, destination):
+def pages_artifact(repo, status, commit, destination, *, stable_only=False):
     match = re.fullmatch(
         rf"https://github\.com/{re.escape(repo)}/actions/runs/(\d+)/job/\d+",
         status["log_url"],
@@ -32,6 +33,10 @@ def pages_artifact(repo, status, commit, destination):
     run = api(f"repos/{repo}/actions/runs/{run_id}")
     if run["path"] not in PAGES_WORKFLOWS or run["head_branch"] != "main" or run["head_sha"] != commit:
         raise ValueError("Pages artifact source does not match the deployment")
+    # Native Pages lacks the structured data added by the stable publisher.
+    # Submitting both builds would alternately remove and restore those signals.
+    if stable_only and run["path"] == NATIVE_PAGES:
+        return None
     artifacts = api(f"repos/{repo}/actions/runs/{run_id}/artifacts")["artifacts"]
     candidates = [a for a in artifacts if a["name"] == "github-pages" and not a["expired"]]
     if len(candidates) != 1:
@@ -79,7 +84,9 @@ def prepare(repo, event, root):
     deployment, status, _ = active
     if "deployment" in event and event["deployment"]["id"] != deployment["id"]:
         return {"state": "superseded", "deployment": event["deployment"]["id"]}
-    current = pages_artifact(repo, status, deployment["sha"], root / "current")
+    current = pages_artifact(repo, status, deployment["sha"], root / "current", stable_only=True)
+    if current is None:
+        return {"state": "native_pages", "deployment": deployment["id"], "commit": deployment["sha"]}
     result = {
         "state": "ready", "commit": deployment["sha"], "deployment": deployment["id"], "artifact": current,
         "baseline": None,

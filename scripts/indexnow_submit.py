@@ -471,6 +471,19 @@ def submit(urls: list[str], key: str, dry_run: bool) -> int | None:
         raise
 
 
+def check_release_limits(delta, baseline, max_urls, max_inventory_changes):
+    """Bound the whole POST and independently guard changes to sitemap membership."""
+    membership = len(delta["added"]) + len(delta["deleted"]) if delta else 0
+    total = membership + (len(delta["changed"]) if delta else 0)
+    if not 1 <= max_urls <= 10_000 or total > max_urls:
+        raise ValueError(f"Release contains {total} candidates outside the configured batch limit")
+    if max_inventory_changes is not None:
+        # Only a previously accepted manifest establishes known URLs.
+        guarded = membership if baseline == "accepted_manifest" else total
+        if not 1 <= max_inventory_changes <= 10_000 or guarded > max_inventory_changes:
+            raise ValueError(f"Release contains {guarded} candidates outside the inventory limit")
+
+
 def process_release(args, site_dir, report_path):
     """Replay a build or deliver an exact production delta, with a durable report."""
     dry_run = not args.submit
@@ -482,8 +495,8 @@ def process_release(args, site_dir, report_path):
             root = args.pages_release
             context = json.loads((root / "release.json").read_text(encoding="utf-8"))
             report["release"] = context
-            if context["state"] == "superseded":
-                report["status"] = "superseded"
+            if context["state"] in {"superseded", "native_pages"}:
+                report["status"] = context["state"]
                 return 0
             if context["state"] != "ready":
                 raise ValueError("Pages release is not ready")
@@ -521,8 +534,9 @@ def process_release(args, site_dir, report_path):
             report["status"] = "dry_run"
             return 0
 
-        if not 1 <= args.max_urls <= 10_000 or len(urls) > args.max_urls:
-            raise ValueError(f"Release contains {len(urls)} candidates outside the configured batch limit")
+        report["max_urls"] = args.max_urls
+        report["max_inventory_changes"] = args.max_inventory_changes
+        check_release_limits(delta, context["baseline"], args.max_urls, args.max_inventory_changes)
         if urls:
             key = load_key()
             if not key or (args.require_key_file and not (REPO_ROOT / f"{key}.txt").is_file()):
@@ -534,7 +548,11 @@ def process_release(args, site_dir, report_path):
         # A newer deployment can finish while this job is reading pages.
         verify_active_pages(context, current)
         if urls:
-            report["http_status"] = submit(urls, key, dry_run=False)
+            try:
+                report["http_status"] = submit(urls, key, dry_run=False)
+            except urllib.error.HTTPError as exc:
+                report["http_status"] = exc.code
+                raise
             if report["http_status"] not in {200, 202}:
                 raise ValueError(f"Unexpected IndexNow receipt: {report['http_status']}")
             report["submitted"] = urls
@@ -605,6 +623,10 @@ def main(argv=None) -> int:
         help="Maximum number of URLs to submit (default: 100)",
     )
     parser.add_argument(
+        "--max-inventory-changes", type=int,
+        help="Limit additions plus removals in a Pages release, or all candidates without an accepted manifest",
+    )
+    parser.add_argument(
         "--require-key-file",
         action="store_true",
         help="Require a {key}.txt file to exist in repo root for verification",
@@ -623,6 +645,9 @@ def main(argv=None) -> int:
 
     site_dir = REPO_ROOT / args.site_dir
     report_path = REPO_ROOT / args.report
+
+    if args.max_inventory_changes is not None and not args.pages_release:
+        parser.error("--max-inventory-changes requires --pages-release")
 
     if args.pages_release or args.replay_base:
         if args.urls is not None or args.all or args.from_git_diff:
