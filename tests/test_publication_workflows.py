@@ -141,3 +141,15 @@ def test_print_dependency_gate(tmp_path):
     renderer.write_text("new renderer")
     commit(source)
     assert decision() == "generate=true"
+
+
+def test_ci_runs_complete_python_suite_after_site_artifacts():
+    workflow = yaml.safe_load((ROOT / ".github/workflows/ci.yml").read_text())
+    steps = workflow["jobs"]["validate"]["steps"]
+    commands = [step.get("run", "") for step in steps]
+    build = next(i for i, cmd in enumerate(commands) if "bundle exec jekyll build" in cmd)
+    evidence = next(i for i, cmd in enumerate(commands) if "scripts/build_decision_evidence.py _site" in cmd)
+    suites = [i for i, cmd in enumerate(commands) if "python3 -m pytest -ra tests" in cmd]
+    assert len(suites) == 1
+    assert build < evidence < suites[0]
+    assert "test -s _site/index.html" in commands[suites[0]]

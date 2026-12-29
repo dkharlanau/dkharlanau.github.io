@@ -112,8 +112,9 @@ def test_focus_map_keeps_its_existing_machine_sitemap_contract():
 
 def test_rendered_routes_and_graph_match_the_machine_contract():
     site = Path(os.environ.get("ROUTING_SITE_DIR", ROOT / "_site"))
-    if not (site / "ai/index.html").is_file():
+    if not site.is_dir():
         pytest.skip("Build the site to check rendered route parity")
+    assert (site / "ai/index.html").is_file(), "AI hub missing from built site"
     data = json.loads((site / "ai/focus-map.json").read_text())
     assert data == json.loads(json.dumps(focus(), default=str))
     hub = (site / "ai/index.html").read_text()

@@ -98,8 +98,9 @@ def test_rendered_glossary_search_uses_the_documented_revision():
     from datetime import datetime
 
     path = ROOT / "_site/search/index.html"
-    if not path.is_file():
+    if not (ROOT / "_site").is_dir():
         pytest.skip("Requires the production search page")
+    assert path.is_file(), f"Production search page missing from built site: {path}"
     records = json.JSONDecoder().raw_decode(path.read_text().split("const SEARCH_INDEX = ")[1])[0]
     by_url = {entry["url"]: entry for entry in records}
     source = (ROOT / "_glossary/business-partner.md").read_text()
