@@ -3,133 +3,142 @@
     <img class="home-profile__portrait" src="{{ '/assets/img/dzmitryi-kharlanau-portrait.webp' | relative_url }}" alt="" width="460" height="400" />
     <div class="home-profile__heading">
       <h1 id="home-title">{{ site.data.identity.name | escape }}</h1>
-      <p class="home-profile__role">SAP Consultant &amp; Systems Analyst</p>
-      <p class="home-profile__bio">I work on SAP S/4HANA logistics, master data and integration. I build tools in ABAP and Python and test AI agents on SAP support cases.</p>
-      <div class="home-profile__actions">
-        <a class="btn btn--primary" href="{{ site.data.identity.profiles.linkedin }}" rel="me">Get in touch <span aria-hidden="true">↗</span></a>
-        <a href="{{ '/cv/' | relative_url }}">View CV <span aria-hidden="true">→</span></a>
-      </div>
+      <p class="home-profile__role">{{ site.data.identity.role.title | escape }} at <span>{{ site.data.identity.role.organization | escape }}</span></p>
     </div>
+    <div class="home-actions">
+      <a class="btn btn--primary" href="{{ '/cv/' | relative_url }}">View CV</a>
+      <a class="btn btn--secondary" href="{{ site.data.identity.profiles.linkedin }}" rel="me">LinkedIn <span aria-hidden="true">↗</span></a>
+    </div>
+    <p class="home-profile__bio">I’ve spent over a decade in SAP logistics, from retail deliveries to automotive supply. I write ABAP and Python, investigate S/4HANA issues and test AI agents for support teams.</p>
   </header>
 
-  <section class="home-programmes" aria-labelledby="programmes-title">
-    <div class="home-section-heading">
-      <h2 id="programmes-title">Programmes</h2>
-      <a href="{{ '/learn/' | relative_url }}">All learning <span aria-hidden="true">→</span></a>
-    </div>
-    <ul class="home-programmes__list">
-      <li>
-        <a href="{{ '/labs/ai-ready/video-lessons/' | relative_url }}" aria-labelledby="programme-ai-engineering">
-          <img src="{{ '/assets/img/learning/ai-engineering.svg' | relative_url }}" alt="A request divides into two evidence checks that meet at an evaluation gate." width="400" height="160" loading="lazy" decoding="async" />
-          <h3 id="programme-ai-engineering">AI Engineering <span aria-hidden="true">→</span></h3>
-        </a>
-        <p><a href="{{ '/labs/ai-ready/video-lessons/' | relative_url }}#practical-lab-run-the-synthetic-evaluator">Try the Python lab</a> to see how an agent handles five SAP support cases.</p>
-      </li>
-      <li>
-        <a href="{{ '/labs/industrial-ai/' | relative_url }}" aria-labelledby="programme-sensor-to-enterprise">
-          <img src="{{ '/assets/img/learning/sensor-to-enterprise.svg' | relative_url }}" alt="A sensor pulse becomes an event, then a checked production record." width="400" height="160" loading="lazy" decoding="async" />
-          <h3 id="programme-sensor-to-enterprise">From Sensor to Enterprise <span aria-hidden="true">→</span></h3>
-        </a>
-        <p>Trace a sensor reading to a production order and find where the counts diverge.</p>
-      </li>
-      <li>
-        <a href="{{ '/labs/from-electronics-to-product/' | relative_url }}" aria-labelledby="programme-electronics-to-product">
-          <img src="{{ '/assets/img/learning/electronics-to-product.svg' | relative_url }}" alt="An exploded device sketch shows a hinged shell, a pivot and a removable electronics tray." width="400" height="160" loading="lazy" decoding="async" />
-          <h3 id="programme-electronics-to-product">From Electronics to Product <span aria-hidden="true">→</span></h3>
-        </a>
-        <p>Build a cardboard prototype to check how a circuit fits inside its enclosure.</p>
-      </li>
-      <li>
-        <a href="{{ '/labs/solution-architecture-bytes/' | relative_url }}" aria-labelledby="programme-architecture-bytes">
-          <img src="{{ '/assets/img/learning/architecture-bytes.svg' | relative_url }}" alt="One decision splits into two options; both are checked against evidence before selecting a route." width="400" height="160" loading="lazy" decoding="async" />
-          <h3 id="programme-architecture-bytes">Solution Architecture Bytes <span aria-hidden="true">→</span></h3>
-        </a>
-        <p>Decide what to do when two orders compete for the same credit limit.</p>
-      </li>
-    </ul>
-  </section>
+  <div class="home-pair">
+    <section class="home-experience" aria-labelledby="experience-title">
+      <h2 id="experience-title">Recent experience</h2>
+      <ol class="pro-timeline" role="list">
+        <li>
+          <h3>{{ site.data.identity.role.organization | escape }}</h3>
+          <span>2025 – present</span>
+          <p>{{ site.data.identity.role.title | escape }}</p>
+        </li>
+        <li>
+          <h3>abat</h3>
+          <span>2019 – 2025</span>
+          <p>SAP Automotive Consultant &amp; ABAP Developer</p>
+        </li>
+        <li>
+          <h3>EPAM Systems</h3>
+          <span>2016 – 2019</span>
+          <p>Senior SAP SD Consultant</p>
+        </li>
+      </ol>
+    </section>
 
-  <section class="home-research" aria-labelledby="research-title">
-    <header class="home-section-heading">
-      <h2 id="research-title">Research</h2>
-      <a href="{{ '/research/' | relative_url }}" data-open-same-tab="true">All research <span aria-hidden="true">→</span></a>
-    </header>
-    <div class="home-research__items">
-      {% for item in page.featured_research %}
-      <article>
-        <p class="home-research__topic">{{ item.topic | escape }}</p>
-        <h3><a href="{{ item.url | relative_url }}" data-open-same-tab="true">{{ item.title | escape }}</a></h3>
-        <p>{{ item.summary | escape }}</p>
-      </article>
-      {% endfor %}
-    </div>
-  </section>
+    <section class="home-credentials" aria-labelledby="credentials-title">
+      <div class="home-section-heading">
+        <h2 id="credentials-title">Credentials</h2>
+        <a href="{{ '/certifications/' | relative_url }}">All credentials <span aria-hidden="true">→</span></a>
+      </div>
+      <ul class="home-credentials__list" role="list">
+        {% for choice in page.featured_credentials %}
+        {% assign credential = site.data.certifications.items | where: 'name', choice.name | first %}
+        {% if credential %}
+        <li>
+          <a href="{% if credential.url %}{{ credential.url | escape }}{% else %}{{ '/certifications/#certification-register' | relative_url }}{% endif %}" aria-label="{{ credential.name | escape }}">
+            <img src="{{ '/assets/img/logos/' | append: choice.logo | append: '.svg' | relative_url }}" alt="" width="28" height="28" />
+            <span>{% if choice.logo == 'sap' %}SAP {% endif %}{{ choice.label | escape }}</span>
+          </a>
+        </li>
+        {% endif %}
+        {% endfor %}
+      </ul>
+    </section>
+  </div>
 
-  {% include home-ai-reading.html %}
+  <div class="home-pair">
+    <section class="home-research" aria-labelledby="research-title">
+      <div class="home-section-heading">
+        <h2 id="research-title">Research &amp; cases</h2>
+        <a href="{{ '/research/' | relative_url }}" data-open-same-tab="true">All research <span aria-hidden="true">→</span></a>
+      </div>
+      <ul class="research-route-list research-route-list--directory" role="list">
+        {% for item in page.featured_research %}
+        <li>
+          <a href="{{ item.url | relative_url }}" data-open-same-tab="true">
+            <strong>{{ item.title | escape }}</strong>
+            <small>{{ item.summary | escape }}</small>
+          </a>
+        </li>
+        {% endfor %}
+        <li>
+          <a href="/decisions/">
+            <strong>When is it safe to retry an order?</strong>
+            <small>Choose a response in the Decision Library and see which facts would change your mind.</small>
+          </a>
+        </li>
+      </ul>
+    </section>
 
-  <div class="home-reading">
+    <section class="home-programmes" aria-labelledby="programmes-title">
+      <div class="home-section-heading">
+        <h2 id="programmes-title">Programmes</h2>
+        <a href="{{ '/learn/' | relative_url }}">All learning <span aria-hidden="true">→</span></a>
+      </div>
+      <ul class="home-programmes__list research-route-list research-route-list--directory" role="list">
+        <li id="programme-ai-engineering">
+          <a href="{{ '/labs/ai-ready/video-lessons/' | relative_url }}"><strong>AI Engineering</strong><small>Test an agent on five SAP support cases.</small></a>
+        </li>
+        <li id="programme-sensor-to-enterprise">
+          <a href="{{ '/labs/industrial-ai/' | relative_url }}"><strong>From Sensor to Enterprise</strong><small>Follow a sensor reading to a production order.</small></a>
+        </li>
+        <li id="programme-electronics-to-product">
+          <a href="{{ '/labs/from-electronics-to-product/' | relative_url }}"><strong>From Electronics to Product</strong><small>Test the fit of a circuit in a cardboard model.</small></a>
+        </li>
+        <li id="programme-architecture-bytes">
+          <a href="{{ '/labs/solution-architecture-bytes/' | relative_url }}"><strong>Solution Architecture Bytes</strong><small>Decide how two orders share one credit limit.</small></a>
+        </li>
+      </ul>
+    </section>
+  </div>
+
+  <div class="home-resources">
     {% assign articles = site.blog | where: 'verified', true | sort: 'date' | reverse %}
     {% if articles.size > 0 %}
-    <section class="home-updates" aria-labelledby="updates-title">
-      <h2 id="updates-title">Latest articles</h2>
+    <details class="home-updates">
+      <summary id="updates-title">Latest articles</summary>
       <ul class="home-updates__list">
         {% for article in articles limit: 3 %}
         <li><a href="{{ article.url | relative_url }}"><time datetime="{{ article.date | date: '%Y-%m-%d' }}">{{ article.date | date: '%d %b %Y' }}</time><span>{{ article.title | escape }}</span></a></li>
         {% endfor %}
       </ul>
-      <div class="home-updates__links">
+      <div class="home-actions">
         <a href="{{ '/blog/' | relative_url }}">All articles <span aria-hidden="true">→</span></a>
         <a href="{{ '/publications/' | relative_url }}">Publications <span aria-hidden="true">→</span></a>
       </div>
-    </section>
+    </details>
     {% endif %}
-    <section class="home-learning-links" aria-labelledby="home-learning-links-title">
-      <h2 id="home-learning-links-title">Practice &amp; tools</h2>
+    <details class="home-learning-links">
+      <summary id="home-learning-links-title">Practice &amp; tools</summary>
       <ul class="research-route-list research-route-list--directory" role="list">
+        <li><a href="{{ '/labs/ai-ready/video-lessons/' | relative_url }}#practical-lab-run-the-synthetic-evaluator"><strong>Python lab for AI Engineering</strong></a></li>
         <li id="course-title"><a href="{{ '/labs/business-ai/' | relative_url }}"><strong>Business AI</strong></a></li>
         <li><a href="{{ '/labs/business-ai/document-to-erp-ai/' | relative_url }}"><strong>Trace an invoice from PDF to ERP</strong></a></li>
         <li><a href="{{ '/labs/interview-readiness/' | relative_url }}"><strong>SAP interview practice</strong></a></li>
         <li><a href="{{ '/frameworks/' | relative_url }}"><strong>Frameworks</strong></a></li>
         <li><a href="{{ '/lab/' | relative_url }}"><strong>Engineering Toolkit</strong></a></li>
       </ul>
-    </section>
-  </div>
-
-  <section class="home-credentials" aria-labelledby="credentials-title">
-    <div class="home-section-heading">
-      <h2 id="credentials-title">Credentials</h2>
-      <a href="{{ '/certifications/' | relative_url }}">All credentials <span aria-hidden="true">→</span></a>
-    </div>
-    <ul class="home-credentials__list">
-      {% for choice in page.featured_credentials %}
-      {% assign credential = site.data.certifications.items | where: 'name', choice.name | first %}
-      {% if credential %}
-      <li>
-        <a href="{% if credential.url %}{{ credential.url | escape }}{% else %}{{ '/certifications/#certification-register' | relative_url }}{% endif %}" aria-label="{{ credential.name | escape }}">
-          <span class="home-credentials__mark{% unless choice.badge_image %} home-credentials__mark--logo{% endunless %}">
-            {% if choice.badge_image %}
-            <img src="{{ '/assets/img/credentials/' | append: choice.badge_image | relative_url }}" alt="" width="68" height="68" loading="lazy" />
-            {% else %}
-            <img src="{{ '/assets/img/logos/' | append: choice.logo | append: '.svg' | relative_url }}" alt="" width="40" height="40" loading="lazy" />
-            {% endif %}
-          </span>
-          <span><strong>{{ choice.label | escape }}</strong></span>
-        </a>
-      </li>
-      {% endif %}
+    </details>
+    <details class="home-expertise">
+      <summary id="expertise-title">Explore by topic</summary>
+      {% for group in page.expertise_groups %}
+      <div class="home-expertise__group">
+        <h2>{{ group.name | escape }}</h2>
+        <ul class="home-profile__tags">
+          {% for tag in group.tags %}<li><a href="{{ '/search/' | relative_url }}?q={{ tag | url_encode }}">{{ tag | escape }}</a></li>{% endfor %}
+        </ul>
+      </div>
       {% endfor %}
-    </ul>
-  </section>
-
-  <details class="home-expertise">
-    <summary id="expertise-title">Browse by area of expertise</summary>
-    {% for group in page.expertise_groups %}
-    <div class="home-expertise__group">
-      <h2>{{ group.name | escape }}</h2>
-      <ul class="home-profile__tags">
-        {% for tag in group.tags %}<li><a href="{{ '/search/' | relative_url }}?q={{ tag | url_encode }}">{{ tag | escape }}</a></li>{% endfor %}
-      </ul>
-    </div>
-    {% endfor %}
-  </details>
+    </details>
+    {% include home-ai-reading.html %}
+  </div>
 </div>

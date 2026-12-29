@@ -20,18 +20,26 @@ try {
     await page.waitForTimeout(300);
     await page.screenshot({fullPage: true, animations: 'disabled'});
 
+    const headings = await page.locator('.home-pair h2').evaluateAll(nodes => nodes.map(node => node.id));
+    assert.deepEqual(headings, ['experience-title', 'credentials-title', 'research-title', 'programmes-title']);
     const programmes = page.locator('.home-programmes__list > li');
     assert.equal(await programmes.count(), 4);
+    assert.equal(await page.locator('.home-programmes img').count(), 0);
     for (const item of await programmes.all()) {
-      const link = item.locator('a:has(img)');
+      const link = item.locator('a');
       assert.equal(await link.count(), 1);
-      assert.equal(await link.getAttribute('aria-labelledby'), await item.locator('h3').getAttribute('id'));
+      assert.ok(await link.locator('strong').innerText());
+      assert.ok(await link.locator('small').innerText());
+      assert.ok(await link.evaluate(el => el.offsetHeight >= 44 && getComputedStyle(el).textDecorationLine === 'none'));
     }
-    // Both disclosures must work from the keyboard even without the copy script.
-    for (const [summary, content] of [
-      ['#home-ai-title', '#home-ai-prompt'],
+    // The profile and all four directories work with or without scripts.
+    const disclosures = [
+      ['#updates-title', '.home-updates__list a'],
+      ['#home-learning-links-title', '.home-learning-links a'],
       ['#expertise-title', '.home-profile__tags a'],
-    ]) {
+      ['#home-ai-title', '#home-ai-prompt'],
+    ];
+    for (const [summary, content] of disclosures) {
       const control = page.locator(summary);
       const first = page.locator(content).first();
       assert.equal(await first.isVisible(), false);
@@ -58,7 +66,7 @@ try {
       assert.ok(geometry.left >= 12 && geometry.right >= 12, JSON.stringify({javascriptEnabled, width, geometry}));
       assert.ok(geometry.titleLeft >= 12 && geometry.titleRight >= 12, JSON.stringify({javascriptEnabled, width, geometry}));
     }
-    for (const summary of ['#expertise-title', '#home-ai-title']) {
+    for (const [summary] of disclosures) {
       await page.locator(summary).press('Space');
     }
     assert.equal(await page.locator('.focus-home details[open]').count(), 0);
