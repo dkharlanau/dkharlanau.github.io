@@ -44,19 +44,19 @@ study_example:
   maximum: 600
   unit: orders waiting
   cases:
-  - label: '40'
+  - label: '40/min'
     value: 600
     finding: New arrivals replace every completed order.
     summary: How can the queue stay the same size?
     detail: The receiver finishes 400 orders while another 400 arrive. Check the oldest waiting order and the completion log
       before declaring the receiver stuck.
-  - label: '70'
+  - label: '70/min'
     value: 300
     finding: The queue shrinks by 30 orders a minute.
     summary: When would the queue empty?
     detail: At 70 completions and 40 arrivals per minute, the original gap of 600 takes 20 minutes to close. Dispatch needs
       a list of the orders due in the first ten.
-  - label: '100'
+  - label: '100/min'
     value: 0
     finding: The receiver catches up exactly at the cut-off.
     summary: Is the truck ready to leave?
