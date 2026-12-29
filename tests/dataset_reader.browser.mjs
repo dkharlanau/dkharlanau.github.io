@@ -81,8 +81,14 @@ try {
   }
   for (const route of ['command', 'specification']) {
     await page.goto(baseUrl + '/atlas/sap/development-patterns/' + route + '/#short-technical-specification');
-    await page.setViewportSize({width: 1440, height: 916});
-    assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), route);
+    for (const width of [1440, 390, 320]) {
+      await page.setViewportSize({width, height: 916});
+      await page.locator(':target').evaluate(el => el.scrollIntoView({block: 'start', behavior: 'instant'}));
+      const target = await page.locator(':target').boundingBox();
+      const header = await page.locator('.site-header').boundingBox();
+      assert.ok(target.y >= header.y + header.height - 1 && target.y < 400, route + ' anchor');
+      assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), route);
+    }
     assert.ok(await page.locator('#short-technical-specification + ul li').count() >= 4, route);
   }
   assert.deepEqual(failures, []);
