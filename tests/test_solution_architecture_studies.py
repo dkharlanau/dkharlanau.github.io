@@ -277,3 +277,34 @@ def test_joule_readiness_example_separates_skill_service_and_sources():
     }
     assert {edge["to"] for edge in design["edges"] if edge["from"] == "cap"} == {"portal", "erp"}
     assert not any(n["owner"] == "Custom" for n in models["joule-time-off"]["flow"]["nodes"])
+
+
+def test_research_signal_order_is_independent_of_page_discovery_order():
+    import pytest
+
+    if not shutil.which("bundle"):
+        pytest.skip("Bundled Jekyll is unavailable")
+    probe = subprocess.run(
+        ["bundle", "exec", "ruby", "-r", "jekyll", "-e", "exit 0"],
+        cwd=ROOT, capture_output=True, check=False,
+    )
+    if probe.returncode:
+        pytest.skip("Bundled Jekyll is unavailable")
+    script = r'''
+require "jekyll"
+Liquid::Template.register_filter(Jekyll::Filters)
+source = File.read("_includes/labs/solution-library.html")
+start = source.index("{% assign research =")
+stop = source.index('<section class="study-paths study-research"', start)
+abort "research ordering not found" unless start && stop
+template = source[start...stop] + "{% for key in research_order %}{{ key }};{% endfor %}"
+pages = [
+  {"layout"=>"solution-study", "url"=>"/z/", "market_signal"=>{"date"=>"2026-12-16"}},
+  {"layout"=>"solution-study", "url"=>"/a/", "market_signal"=>{"date"=>"2026-12-16"}},
+  {"layout"=>"solution-study", "url"=>"/b/", "market_signal"=>{"date"=>"2026-12-17"}}
+]
+outputs = [pages, pages.reverse].map { |rows| Liquid::Template.parse(template).render!({"site"=>{"pages"=>rows}}).strip }
+expected = "2026-12-17|/b/;2026-12-16|/z/;2026-12-16|/a/;"
+abort "unexpected or unstable order: #{outputs.inspect}" unless outputs.all? { |value| value == expected }
+'''
+    subprocess.run(["bundle", "exec", "ruby", "-e", script], cwd=ROOT, check=True, timeout=30)

@@ -62,12 +62,17 @@
     {% endfor %}
   </div>
   <p class="solution-library__empty" hidden><span></span> <button type="button">Clear filters</button></p>
-  {% assign research = site.pages | where: 'layout', 'solution-study' | where_exp: 'study', 'study.market_signal' | sort: 'market_signal.date' | reverse %}
+  {% comment %}Sort unique date and route pairs so equal dates do not depend on filesystem order.{% endcomment %}
+  {% assign research = site.pages | where: 'layout', 'solution-study' | where_exp: 'study', 'study.market_signal' %}
+  {% capture research_keys %}{% for study in research %}{{ study.market_signal.date | date: '%Y-%m-%d' }}|{{ study.url }}~{% endfor %}{% endcapture %}
+  {% assign research_order = research_keys | split: '~' | sort | reverse %}
   <section class="study-paths study-research" id="market-signals" aria-labelledby="research-title">
     <h3 id="research-title">What prompted these studies</h3>
     <p>I use tenders, project accounts, technical demonstrations and product announcements to find a decision worth testing. The questions and proposed designs are mine. <a href="{{ page.url | append: 'market-demand/' | relative_url }}">How I weigh the evidence</a></p>
     <div class="study-paths__list">
-      {% for study in research %}
+      {% for research_key in research_order %}
+        {% assign research_url = research_key | split: '|' | last | strip %}
+        {% assign study = research | where: 'url', research_url | first %}
         {% assign signal = study.market_signal %}
         {% assign study_slug = study.url | split: '/' | last %}
         {% assign item = proposals | where: 'slug', study_slug | first %}

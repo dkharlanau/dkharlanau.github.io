@@ -88,11 +88,21 @@ jobs:
           python3 scripts/pack_agent_workspace.py --desk "$RUNNER_TEMP/decision-library.zip"
           cp "$RUNNER_TEMP/decision-library.zip" _site/assets/downloads/decision-library.zip
           python3 scripts/pack_prototype_skill.py _site/assets/downloads
+          python3 scripts/check_static_public_artifacts.py --site-dir _site
           node --test tests/prototype_review.test.mjs
           unzip -q "$RUNNER_TEMP/decision-library.zip" -d "$RUNNER_TEMP/decision-library"
           node "$RUNNER_TEMP/decision-library/desk.mjs" verify
           node --test tests/decision_desk.test.mjs tests/workspace.test.mjs
           python3 -m pytest -q tests/test_portable_desk.py
+
+      - name: Capture generated evidence when validation fails
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: decision-evidence-debug-${{ github.run_id }}
+          path: _site/assets/decision-evidence.json
+          if-no-files-found: ignore
+          retention-days: 1
 
       - name: Verify agent skills, MCP routing and published discovery
         run: |
@@ -116,6 +126,9 @@ jobs:
 
       - name: Check retained Pricing links and practice
         run: node tests/pricing_legacy.browser.mjs _site
+
+      - name: Check cited answers on the public Ask page
+        run: node tests/ask_library.browser.mjs _site
 
       - name: Run browser visual smoke test
         run: node scripts/visual_smoke_test.mjs --site-dir _site --output-dir reports/visual-smoke --changed-from "$VISUAL_SMOKE_BASE"
