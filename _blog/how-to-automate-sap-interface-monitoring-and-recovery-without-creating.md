@@ -34,10 +34,8 @@ reading_sections:
 study_example:
   comparison: true
   anchor: two-recovery-owners
-  name: How did one failed interface create two orders?
-  description: In the 02:10 incident, the original request is still running when a second recovery job starts. Both attempts
-    can reach the receiver. Search by the external order reference before retrying. In this example a receiver with no duplicate
-    protection can create a second order even after the connection recovers.
+  name: How can two recovery jobs create duplicate orders?
+  description: "After an interface failure at 02:10, two recovery jobs try to create the same order. One retries the message while the other restarts the flow. If both attempts reach a receiver without duplicate protection, the buyer can get two orders. Check the external order reference before authorising another attempt."
   citation: https://support.sap.com/en/alm/sap-cloud-alm/operations/expert-portal/integration-monitoring.html?anchorId=section
   reference: Integration and exception monitoring
   prompt: What did the receiver find?

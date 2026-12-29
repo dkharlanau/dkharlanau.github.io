@@ -103,16 +103,18 @@
         cases.some(c => !c.case) || new Set(cases.map(c => c.case)).size !== cases.length) continue;
     const panel = document.createElement('div');
     panel.className = 'study-comparison';
-    // Table hints above an example can reflow after a resize. Only recover
-    // a focused choice that is still on screen but obscured by the header.
-    function keepFocusVisible() {
+    // Long articles can shift a whole panel when tables reflow. Remember
+    // visibility before resize so scrolling away deliberately stays possible.
+    let panelVisible = false;
+    function keepFocusVisible(event) {
       const button = document.activeElement;
       if (!panel.contains(button)) return;
+      if (event.type === 'resize' && !panelVisible) return;
       requestAnimationFrame(() => requestAnimationFrame(() => {
         if (document.activeElement !== button) return;
         const rect = button.getBoundingClientRect();
         const edge = document.querySelector('.site-header')?.getBoundingClientRect().bottom || 0;
-        if (rect.top < edge && rect.bottom > 0) {
+        if (rect.top < edge || rect.bottom > innerHeight) {
           button.scrollIntoView({block:'center', behavior:'instant'});
         }
       }));
@@ -141,6 +143,11 @@
     select(0);
     intro.after(panel);
     panel.addEventListener('focusin', keepFocusVisible);
-    window.addEventListener('resize', keepFocusVisible);
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(entries => {
+        panelVisible = entries[entries.length - 1].isIntersecting;
+      }).observe(panel);
+      window.addEventListener('resize', keepFocusVisible);
+    }
   }
 })();

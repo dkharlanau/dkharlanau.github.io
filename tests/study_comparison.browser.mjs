@@ -92,6 +92,9 @@ try {
     }
     const buttons = panel.getByRole('button');
     assert.equal(await buttons.count(),results.length);
+    // Unquoted clock labels can be interpreted as sexagesimal numbers by Jekyll.
+    if (name==='missing-task-clock') assert.deepEqual(await buttons.allTextContents(),['09:15','09:50']);
+    if (name==='consolidation-window') assert.deepEqual(await buttons.allTextContents(),['15:00','15:30','15:45']);
     const status = panel.getByRole('status');
     const heading = page.locator('#'+anchor);
     await page.waitForTimeout(300);

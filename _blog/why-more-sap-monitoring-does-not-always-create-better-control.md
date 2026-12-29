@@ -32,10 +32,8 @@ reading_sections:
 study_example:
   comparison: true
   anchor: missing-task-clock
-  name: How early can monitoring catch a missing warehouse task?
-  description: An order arrives at 09:00. A warehouse task should exist by 09:15 and the carrier cut-off is 10:00. If no task
-    appears, a check at 09:15 leaves 45 minutes to recover. A dashboard reviewed at 09:50 leaves ten. Both can report the
-    same missing task with very different consequences.
+  name: How much recovery time is left for a missing warehouse task?
+  description: "An order arrives at 09:00. A warehouse task is due at 09:15 and the carrier cut-off is 10:00. A missing task detected at 09:15 leaves 45 minutes of recovery time. If the supervisor first checks the dashboard at 09:50, only ten minutes remain. The same alert can arrive too late to help."
   citation: https://help.sap.com/docs/cloud-alm/applicationhelp/business-process-monitoring
   reference: Business process monitoring in SAP Cloud ALM
   prompt: When does someone act on the missing task?
@@ -44,13 +42,13 @@ study_example:
   unit: minutes elapsed
   remainder: minutes left
   cases:
-  - label: 09:15
+  - label: "09:15"
     value: 15
     finding: The team has 45 minutes to recover.
     summary: What makes this alert actionable?
     detail: Show the order, the expected task, its due time and the warehouse owner. Check whether the order was cancelled
       or held before treating the missing task as an incident.
-  - label: 09:50
+  - label: "09:50"
     value: 50
     finding: Only ten minutes remain before the cut-off.
     summary: Which metric hides the delay?
