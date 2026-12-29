@@ -127,6 +127,9 @@ jobs:
       - name: Check retained Pricing links and practice
         run: node tests/pricing_legacy.browser.mjs _site
 
+      - name: Check cited answers on the public Ask page
+        run: node tests/ask_library.browser.mjs _site
+
       - name: Run browser visual smoke test
         run: node scripts/visual_smoke_test.mjs --site-dir _site --output-dir reports/visual-smoke --changed-from "$VISUAL_SMOKE_BASE"
 
