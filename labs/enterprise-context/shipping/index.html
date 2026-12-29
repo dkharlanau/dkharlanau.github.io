@@ -11,7 +11,7 @@ last_modified_at: 2026-12-29
 study_example:
   anchor: shipping-date-for-atp
   name: "Which date does shipping pass to ATP?"
-  description: "ATP checks stock for the material availability date. For a 16:00 delivery, picking must start at 11:30 in this example. Can the warehouse rely on a confirmation for that day?"
+  description: "Backward scheduling sets the material availability date used by ATP. For a 16:00 delivery here, picking must start at 11:30. A confirmation for that day alone cannot guarantee an 11:30 start."
   backward_clock: true
   registry: shipping
   source: SRC-SAP-LEARN-SCHEDULING
@@ -407,7 +407,7 @@ source_links:
         <li><strong><time>11:30</time> · Material availability</strong><span>Allow 90 minutes to pick and pack</span><small>The warehouse needs the goods at 11:30. ATP checks stock for that date.</small></li>
       </ol>
     </figure>
-    <p><strong>A receipt on the right day can still be late.</strong> Suppose the material becomes available to pick at noon. The team has 60 minutes before loading and needs 90. The date looks fine, but the warehouse is already 30 minutes short.</p>
+    <p><strong>Why is a noon receipt too late for a 16:00 delivery?</strong> If picking starts at noon, the team has 60 minutes before loading and needs 90. A receipt on the right day can still leave the warehouse 30 minutes short.</p>
     <p>To find the cause, I compare two intervals on the same order item.</p>
     <ul>
       <li><strong>Planned time.</strong> Count the working minutes from material availability to loading. If the gap differs from 90 minutes, check the pick and pack duration and the <a href="#scheduling-modes">working calendar</a>. Transportation planning has its own deadline, so keep its lead time out of this calculation.</li>
