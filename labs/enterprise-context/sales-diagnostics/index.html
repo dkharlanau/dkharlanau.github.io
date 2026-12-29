@@ -9,6 +9,7 @@ robots: index,follow
 sitemap: true
 last_modified_at: 2026-12-29
 study_example:
+  comparison: true
   anchor: invoice-split-evidence
   name: "Why did two deliveries produce separate invoices?"
   description: "For an unexpected invoice split, first confirm that both deliveries are eligible for the same billing run and target billing type. Use split analysis to identify the differing header or partner field. Compare its source and billing values before deciding who owns the difference."
@@ -112,11 +113,11 @@ semantic_links:
       <h2 id="{{ page.study_example.anchor | escape }}">{{ page.study_example.name | escape }}</h2>
       <p>{{ page.study_example.description | escape }}</p>
     </header>
-    <p>Yesterday two deliveries produced one invoice. Today a comparable pair produces two. Both pairs passed the eligibility check. What evidence would explain the split?</p>
+    <p data-study-compare="trace" data-question="Where did the terms first differ?" data-stages="Source|Transfer|Billing">Yesterday two deliveries produced one invoice. Today a comparable pair produces two. Both pairs were eligible. Split analysis shows different payment terms on today’s billing headers. Which terms did billing receive?</p>
     <details class="study-answer">
-      <summary>1. Which field differs?</summary>
+      <summary>1. How do I verify the field?</summary>
       <div class="study-answer__body">
-        <p>Split analysis points to payment terms. Yesterday they matched. Today the two billing headers differ.</p>
+        <p>Record the payment terms on each billing header, then trace each value back to its source. Keep the delivery references beside the values. Comparing one delivery with yesterday’s invoice can easily mix two unrelated changes.</p>
       </div>
     </details>
     <details class="study-answer">
@@ -133,12 +134,12 @@ semantic_links:
               </tr>
             </thead>
             <tbody role="rowgroup">
-              <tr role="row">
+              <tr role="row" data-case="Different at source" data-at="0" data-finding="The values differ before transfer. Check whether the business intended separate terms.">
                 <th role="rowheader" scope="row">Source terms differ</th>
                 <td role="cell" data-label="First difference">Before transfer</td>
                 <td role="cell" data-label="Next check">Ask the field owner whether both terms are intentional. Two invoices may be correct.</td>
               </tr>
-              <tr role="row">
+              <tr role="row" data-case="Same at source" data-at="1" data-finding="Matching inputs became different billing headers. Trace the transfer before changing master data.">
                 <th role="rowheader" scope="row">Source terms match</th>
                 <td role="cell" data-label="First difference">During transfer</td>
                 <td role="cell" data-label="Next check">Ask the copy-control owner to trace how each billing header received its value.</td>
@@ -151,7 +152,7 @@ semantic_links:
     <details class="study-answer">
       <summary>3. Would a single invoice prove the fix?</summary>
       <div class="study-answer__body">
-        <p>Repeat the pair that should combine. Then repeat a pair with an intentional split criterion. {{ split_case.diagnostic_path.last.decision | escape }}</p>
+        <p>Keep two test pairs. One has identical terms and should combine if every other criterion matches. The other has a deliberate, valid difference. {{ split_case.diagnostic_path.last.decision | escape }}</p>
       </div>
     </details>
     <p>See <a href="{{ split_help.url | escape }}">{{ split_help.title | escape }}</a> for {{ split_help.release_scope | escape }}. The two pairs illustrate the diagnostic method. Verify the actual split criterion in your system.</p>

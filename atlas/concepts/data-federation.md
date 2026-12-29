@@ -20,6 +20,7 @@ last_reviewed: 2026-12-13
 last_modified_at: 2026-12-29
 content_updated_at: 2026-12-29
 study_example:
+  comparison: true
   anchor: federation-and-replication-solve-different-constraints
   name: "Federation and replication solve different constraints"
   description: "A local replica can keep a report in SAP Datasphere available during a source outage. At 09:00, data current through 08:40 meets a 30-minute freshness limit and fails a 5-minute limit. Check the last included source change before using the report."
@@ -66,7 +67,7 @@ SAP's current Datasphere guidance reflects this difference. For SAP HANA sources
 
 ## Federation and replication solve different constraints
 
-At 09:00, who can still use this report? Planning accepts data up to 30 minutes old. Dispatch needs an update within the last 5 minutes.
+At 09:00 the report opens, but the source is offline. Planning accepts data up to 30 minutes old. Dispatch needs an update within the last 5 minutes. Can both teams use the same copy?
 
 <figure class="study-evidence" aria-labelledby="outage-clock">
   <figcaption id="outage-clock">Example with a local SAP Datasphere replica and no other live dependencies. All times are local on the same day.</figcaption>
@@ -74,17 +75,17 @@ At 09:00, who can still use this report? Planning accepts data up to 30 minutes 
     <div><dt>Replica current through</dt> <dd><strong>08:40</strong></dd></div>
     <div><dt>Source goes offline</dt> <dd><strong>08:50</strong></dd></div>
     <div><dt>Report requested</dt> <dd><strong>09:00</strong></dd></div>
-    <div><dt>Age of data</dt> <dd><strong>20 min</strong></dd></div>
+    <div><dt>Age of data</dt> <dd><strong><data value="20">20</data> min</strong></dd></div>
   </dl>
 </figure>
 
-Measure from the last change included in the copy. How much time does each team have left?
+<p data-study-compare="limit" data-question="Which team needs the report?">The outage began ten minutes ago, but the copy was already ten minutes behind. Measure from the last source change included in the replica. Starting the clock at the outage would hide half the delay.</p>
 
-<details class="study-answer">
+<details class="study-answer" data-case="Planning" data-limit="30">
   <summary>Planning · 30 minutes</summary>
   <div class="study-answer__body"><p>The replica meets that limit by ten minutes. Show the 08:40 cutoff to the team. An uncached federated read still needs the source to answer.</p></div>
 </details>
-<details class="study-answer">
+<details class="study-answer" data-case="Dispatch" data-limit="5">
   <summary>Dispatch · 5 minutes</summary>
   <div class="study-answer__body"><p>The same replica is 15 minutes too old. Opening the dashboard proves availability only. Hold the decision until a current read or a verified refresh meets the limit.</p></div>
 </details>

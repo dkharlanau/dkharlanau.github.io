@@ -7,7 +7,7 @@ status: reviewed
 verified: true
 robots: index,follow
 sitemap: true
-last_modified_at: 2026-12-03
+last_modified_at: 2026-12-29
 hide_global_cta: true
 enterprise_context_graph: true
 tags:
@@ -28,6 +28,7 @@ publication_wave: "logistics-search-wave-01"
 review_method: "SAP Help Portal 2025 FPS01 + source registry cross-check + page-level editorial review"
 search_intent: "SAP ATP vs aATP availability check product confirmation"
 study_example:
+  comparison: true
   anchor: atp-scope-comparison
   name: "Why can ATP confirm only 20 units when 100 are in stock?"
   description: "In this simplified ATP example, an earlier sales requirement takes 80 of 100 units. Of the 60 requested for day 5, only 20 are available then. A purchase order receipt of 50 on day 10 covers the remaining 40 only if the scope of check includes that receipt."
@@ -368,9 +369,10 @@ source_links:
       <p class="research-canvas__eyebrow">Worked example</p>
       <h2 id="{{ page.study_example.anchor | escape }}">{{ page.study_example.name | escape }}</h2>
       <p>{{ page.study_example.description | escape }}</p>
-      <p>Keep the plant and dates fixed. Assume partial confirmation is allowed, with no product allocation or supply protection. Change one part of the scope at a time.</p>
+      <p>Keep the plant, dates and stock fixed. Assume partial confirmation is allowed, with no product allocation or supply protection. Change only what the check counts.</p>
     </header>
 
+    <p data-study-compare="quantity" data-question="Which entries does ATP count?">Follow the same request for <data value="60">60</data> units across both dates. A later receipt can cover a shortage on day 10. It cannot put those units in the warehouse on day 5.</p>
     <details class="lab-reference">
       <summary>Which exclusion could make all 60 look available too soon?</summary>
       <p>Exclude the earlier sales requirement and ATP sees the full 100. Exclude the purchase order instead and the first 20 stay available, but the later 40 lose their supply. Check which demand and receipts the scope counts before investigating a stock discrepancy.</p>
@@ -387,19 +389,19 @@ source_links:
           </tr>
         </thead>
         <tbody role="rowgroup">
-          <tr role="row">
+          <tr role="row" data-case="Both" data-early="20" data-later="40" data-finding="The second delivery depends on the purchase order arriving in time.">
             <th role="rowheader" scope="row">Count both demand and receipts</th>
             <td role="cell" data-label="Day 5">100 − 80 = <strong>20 confirmed</strong>.</td>
             <td role="cell" data-label="Day 10">The receipt of 50 covers the <strong>remaining 40</strong>.</td>
             <td role="cell" data-label="What to check">Does the receipt arrive in time for the second confirmation?</td>
           </tr>
-          <tr role="row">
+          <tr role="row" data-case="No receipt" data-early="20" data-later="0" data-finding="The first 20 still stand. The other 40 have no supply in this check.">
             <th role="rowheader" scope="row">Exclude purchase orders</th>
             <td role="cell" data-label="Day 5">The same <strong>20 confirmed</strong>.</td>
             <td role="cell" data-label="Day 10">The check ignores the receipt. <strong>40 stay unconfirmed</strong>.</td>
             <td role="cell" data-label="What to check">Can the check count this purchase order as supply?</td>
           </tr>
-          <tr role="row">
+          <tr role="row" data-case="No prior demand" data-early="60" data-later="0" data-finding="All 60 appear available. Ignoring the earlier order risks promising the same stock twice.">
             <th role="rowheader" scope="row">Exclude existing sales requirements</th>
             <td role="cell" data-label="Day 5">All <strong>60 may appear available</strong> out of 100.</td>
             <td role="cell" data-label="Day 10">That apparent promise needs no receipt.</td>
@@ -409,6 +411,7 @@ source_links:
       </table>
     </div>
 
+    <p><strong>Why does the receipt add only 40 units?</strong> The order needs 60 and already has 20. The receipt supplies 50, so 10 fall outside this request. Before promising the balance, check whether the customer accepts a second delivery and <a href="/labs/enterprise-context/shipping/#shipping-date-for-atp">when picking must start</a>.</p>
     {% assign scope_source = evidence.sources | where: "id", page.study_example.source | first %}
     <p class="ecg-caption">For a real order, verify the requirement date, delivery options, scheduling, replenishment and check horizon, and any active aATP policy. The quantities are illustrative. See <a href="{{ scope_source.url | escape }}">{{ scope_source.title | escape }}</a> for {{ scope_source.release_scope | escape }}.</p>
   </section>

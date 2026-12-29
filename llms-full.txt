@@ -2615,7 +2615,7 @@ SAP's current Datasphere guidance reflects this difference. For SAP HANA sources
 
 ## Federation and replication solve different constraints
 
-At 09:00, who can still use this report? Planning accepts data up to 30 minutes old. Dispatch needs an update within the last 5 minutes.
+At 09:00 the report opens, but the source is offline. Planning accepts data up to 30 minutes old. Dispatch needs an update within the last 5 minutes. Can both teams use the same copy?
 
   Example with a local SAP Datasphere replica and no other live dependencies. All times are local on the same day.
 
@@ -2625,7 +2625,7 @@ At 09:00, who can still use this report? Planning accepts data up to 30 minutes 
     Age of data 20 min
 
 
-Measure from the last change included in the copy. How much time does each team have left?
+The outage began ten minutes ago, but the copy was already ten minutes behind. Measure from the last source change included in the replica. Starting the clock at the outage would hide half the delay.
 
   Planning · 30 minutes
   The replica meets that limit by ten minutes. Show the 08:40 cutoff to the team. An uncached federated read still needs the source to answer.

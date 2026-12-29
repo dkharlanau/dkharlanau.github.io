@@ -16,6 +16,7 @@ status: reviewed
 verified: true
 last_modified_at: 2026-12-29
 study_example:
+  comparison: true
   anchor: why-a-failed-job-may-have-completed-part-of-its-work
   name: "Why a failed job may have completed part of its work"
   description: "A cancelled SAP background job can leave committed documents behind. Before a restart, match the selected business keys to saved documents and check whether another run would process the same keys again."
@@ -136,34 +137,36 @@ The second requires process-specific rules.
 
 SAP Cloud ALM Job and Automation Monitoring currently supports continuous execution monitoring, anomaly detection, contextual alerts and execution-level information. SAP also states that thresholds can be defined for status, runtime and start delay, while historical execution data can support automatic discovery and smart defaults.
 
-These capabilities improve visibility.
-
-They do not prove that restarting a failed job is safe.
+The alert tells me which execution to inspect. The first thing I want from the application is the business key of the last order it saved.
 
 ## Why a failed job may have completed part of its work
 
 A cancelled SAP background job can leave committed documents behind. Before a restart, match the selected business keys to saved documents and check whether another run would process the same keys again.
 
+<p data-study-compare="trace" data-question="Where did the job stop?" data-stages="Validate|Commit|Output|Status">Both runs show “Cancelled”. Follow one order through a program that commits the order before sending an output message. Which part of the work survived the failure?</p>
+
 <figure class="atlas-process-map" aria-labelledby="job-commit-trace">
-  <figcaption id="job-commit-trace">Two runs show “Cancelled”. Follow one order through this example with a single commit.</figcaption>
+  <figcaption id="job-commit-trace">This example has one commit. For a job that commits in batches, repeat the check for each batch.</figcaption>
   <ol class="atlas-process-map__steps">
     <li><strong>Select and validate</strong><span>Run A stops here</span><small>Which input failed before the first write?</small></li>
     <li><strong>Write and commit</strong><span>Run B saves the order</span><small>Can you find the saved order by its business key?</small></li>
-    <li><strong>Send output</strong><span>Run B stops before the status update</span><small>Did the recipient get the message? Check the output history.</small></li>
+    <li><strong>Send output</strong><span>Run B stops here, before the status update</span><small>Check the output history and the recipient’s acknowledgement. Delivery is still uncertain.</small></li>
     <li><strong>Update status and log</strong><span>Expected final step</span><small>Would the next run select the same order again?</small></li>
   </ol>
 </figure>
 
 What could a retry repeat in each run?
 
-<details class="study-answer">
+<details class="study-answer" data-case="Run A" data-at="0" data-finding="Validation failed before this order was written. Check earlier batches separately.">
   <summary>Run A · Before the first write</summary>
   <div class="study-answer__body"><p>In this sequence, validation precedes the first write. Confirm that no earlier batch committed and no other execution is active. If the input failed a business rule, correct it before considering an approved retry.</p></div>
 </details>
-<details class="study-answer">
+<details class="study-answer" data-case="Run B" data-at="2" data-finding="The order survived the cancellation. Check whether the recipient also received the message.">
   <summary>Run B · After commit</summary>
   <div class="study-answer__body"><p>A full rerun could duplicate the document. The saved order can still look pending to the job. If only the output is missing, investigate how to recover that step separately.</p></div>
 </details>
+
+For Run B, ask two separate questions. Could another execution create a second order? Could sending the output again make the recipient act twice? A saved order answers neither question by itself. Match the document key to the outbound message and check how the receiver handles a repeat.
 
 [SAP Cloud ALM job monitoring](https://support.sap.com/en/alm/sap-cloud-alm/operations/expert-portal/job-monitoring.html?anchorId=section_952643890) provides the operational signal. The program's actual commit boundaries and recovery controls determine whether a restart is safe.
 

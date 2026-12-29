@@ -1,0 +1,106 @@
+// Enhance an existing worked example. Keep the article and its evidence intact.
+(() => {
+  const add = (parent, tag, name, text) => {
+    const el = document.createElement(tag);
+    el.className = 'study-comparison__' + name;
+    if (text) el.textContent = text;
+    parent.append(el);
+    return el;
+  };
+  const number = text => /^\d{1,5}$/.test(text) ? Number(text) : NaN;
+  const percent = fraction => (100 * fraction) + '%';
+
+  function trace(plot, intro, cases) {
+    const stages = intro.dataset.stages?.split('|') ?? [];
+    if (stages.length < 2 || stages.some(s => !s.trim()) ||
+        cases.some(c => !c.finding || (c.at !== '?' && !stages[number(c.at)]))) return;
+    const path = add(plot, 'div', 'path');
+    const rail = add(path, 'div', 'rail');
+    const labels = stages.map(s => add(path, 'span', 'stage', s));
+    const marker = add(rail, 'span', 'marker');
+    path.style.setProperty('--stages', stages.length);
+    return c => {
+      const at = number(c.at);
+      labels.forEach((label,i) => label.classList.toggle('is-current', i === at));
+      marker.hidden = c.at === '?';
+      marker.style.left = percent((at || 0) / (stages.length - 1));
+      return (stages[at] ? stages[at] + '. ' : '') + c.finding;
+    };
+  }
+
+  function quantity(plot, intro, cases) {
+    const total = number(intro.querySelector('data')?.value);
+    if (!total || cases.some(c => !c.finding || !(number(c.early) + number(c.later) <= total))) return;
+    const bars = ['Day 5', 'Day 10'].map(day => {
+      const row = add(plot, 'div', 'amount');
+      add(row, 'span', 'day', day);
+      const bar = add(row, 'div', 'bar');
+      return {fill:add(bar, 'div', 'fill'), value:add(row, 'b', 'value')};
+    });
+    return c => {
+      const amounts = [number(c.early), number(c.early) + number(c.later)];
+      bars.forEach(({fill,value}, i) => {
+        fill.style.transform = 'scaleX(' + amounts[i] / total + ')';
+        value.textContent = amounts[i] + ' / ' + total;
+      });
+      return amounts[0] + ' by day 5, ' + amounts[1] + ' by day 10. ' + c.finding;
+    };
+  }
+
+  function limit(plot, intro, cases) {
+    const age = number(intro.previousElementSibling?.querySelector('data')?.value);
+    const max = Math.max(age, ...cases.map(c => number(c.limit)));
+    if (!max || !cases.every(c => number(c.limit) > 0)) return;
+    const axis = add(plot, 'div', 'scale');
+    const text = add(axis, 'div', 'legend');
+    add(text, 'b', 'age', 'Data age · ' + age + ' min');
+    const bound = add(text, 'span', 'bound');
+    const bar = add(axis, 'div', 'bar');
+    add(bar, 'div', 'fill').style.width = percent(age / max);
+    const mark = add(bar, 'span', 'limit');
+    return c => {
+      const limit = number(c.limit);
+      bound.textContent = 'Limit · ' + limit + ' min';
+      mark.style.left = percent(limit / max);
+      const delta = limit - age;
+      return c.case + ' allows ' + limit + ' minutes. The data is ' + age + ' minutes old. ' +
+        (delta < 0 ? 'Too old by ' + -delta + ' minutes.' : delta + ' minutes left.');
+    };
+  }
+
+  for (const intro of document.querySelectorAll('[data-study-compare]')) {
+    const build = {trace, quantity, limit}[intro.dataset.studyCompare];
+    const cases = [];
+    for (let el = intro.nextElementSibling; el && !el.matches('h2,h3,[data-study-compare]'); el = el.nextElementSibling) {
+      if (el.hasAttribute('data-case')) cases.push(el.dataset);
+      for (const item of el.querySelectorAll('[data-case]')) cases.push(item.dataset);
+    }
+    if (!build || !intro.dataset.question || cases.length < 2 ||
+        cases.some(c => !c.case) || new Set(cases.map(c => c.case)).size !== cases.length) continue;
+    const panel = document.createElement('div');
+    panel.className = 'study-comparison';
+    add(panel, 'strong', 'title', intro.dataset.question);
+    const controls = add(panel, 'div', 'controls');
+    controls.setAttribute('role', 'group');
+    controls.setAttribute('aria-label', intro.dataset.question);
+    const plot = add(panel, 'div', 'plot');
+    plot.setAttribute('aria-hidden', 'true');
+    const show = build(plot, intro, cases);
+    if (!show) continue;
+    const answer = add(panel, 'div', 'answer');
+    answer.setAttribute('role', 'status');
+    answer.setAttribute('aria-atomic', 'true');
+    function select(choice) {
+      buttons.forEach((button,i) => button.setAttribute('aria-pressed', String(i === choice)));
+      answer.textContent = show(cases[choice]);
+    }
+    const buttons = cases.map((c, i) => {
+      const button = add(controls, 'button', 'choice', c.case);
+      button.type = 'button';
+      button.addEventListener('click', () => select(i));
+      return button;
+    });
+    select(0);
+    intro.after(panel);
+  }
+})();

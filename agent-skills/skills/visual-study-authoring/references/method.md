@@ -17,4 +17,6 @@ Reuse the Atlas process map and its optional backward clock for an uninterrupted
 
 Keep the step number next to the action. On phones, give the explanation the full line below it. Check the actual page for inherited list indentation and stacked section padding. Run `node tests/mobile_reading.browser.mjs _site` and include new worked examples in `tests/fixtures/study_examples.json` so the width check covers them automatically.
 
+For a comparison, write down the fixed facts and the one thing the reader changes. A marker can locate the first observable difference, a bar can track a cumulative quantity, and a moving limit can show when the same data becomes unusable. Use the study-comparison contract in the site's UI component catalog. State what the observation leaves open. Test a missing observation, each alternative and the return to the first case. Verify that the alternative is still understandable if only the article text is retrieved.
+
 For optional practice, put the question near its evidence. Keep a short answer in ordinary text for direct readers and search. A reveal can explain how to verify the result. Use independent native disclosures for comparisons so the reader can keep the first explanation in view.

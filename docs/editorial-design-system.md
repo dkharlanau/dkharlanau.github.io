@@ -158,6 +158,10 @@ diagrams).
   acceptable when each block is short; long explanations should resolve to two
   or one column. The sentence after a comparison group may be shown as a quiet
   memory rule when it summarizes the distinction.
+- **Worked example comparisons** use the article's own table, figure or
+  disclosures. The selected case moves a marker or changes a bar against a
+  stable scale. Keep the result in words, leave unknown positions unmarked
+  and suppress transitions when reduced motion is requested.
 - **Atlas process maps** use a single vertical reading order. The numbered
   rail connects the steps. At a figure width of 36rem or more, evidence aligns
   beside the object. Smaller containers stack the description below it. Keep the

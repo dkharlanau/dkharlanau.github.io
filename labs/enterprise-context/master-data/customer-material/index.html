@@ -10,6 +10,7 @@ review_method: agent_editorial_review
 last_reviewed: 2026-12-13
 last_modified_at: 2026-12-29
 study_example:
+  comparison: true
   anchor: customer-material-translation
   name: "Where did AX-4711 become FG-100045?"
   description: "A customer-material record can map AX-4711 to FG-100045 without proving which system translated the reference. Compare the original customer message with the value entering SAP and the saved sales order item before changing the mapping."
@@ -77,19 +78,20 @@ semantic_links:
       <h2 id="{{ page.study_example.anchor | escape }}">{{ page.study_example.name | escape }}</h2>
       <p>{{ page.study_example.description | escape }}</p>
     </header>
+    <p data-study-compare="trace" data-question="What reached SAP?" data-stages="Message|SAP input|Saved item">The customer sent AX-4711 and the order shows FG-100045. Both a mapping in the interface and a lookup inside SAP could leave exactly that trail. The missing evidence is the inbound line <em>after</em> mapping.</p>
     <figure class="atlas-process-map" aria-labelledby="translation-check">
-      <figcaption id="translation-check">Follow the same item through three checkpoints. The middle observation is missing.</figcaption>
+      <figcaption id="translation-check">Compare the same order line at all three checkpoints. Start with the evidence you have.</figcaption>
       <ol class="atlas-process-map__steps">
         <li><strong>Customer message</strong><span>AX-4711</span><small>Confirm the sender, order and line reference.</small></li>
-        <li><strong>SAP input</strong><span>Unknown</span><small>Compare the customer reference and internal material fields after interface mapping.</small></li>
+        <li data-case="Unknown" data-at="?" data-finding="The saved item alone cannot locate the translation."><strong>SAP input</strong><span>Unknown</span><small>Read both the customer reference and the internal material field. A message can contain both.</small></li>
         <li><strong>Saved item</strong><span>FG-100045</span><small>Check the plant, quantity and unit separately.</small></li>
       </ol>
     </figure>
-    <details class="study-answer">
+    <details class="study-answer" data-case="FG-100045" data-at="1" data-finding="The internal number was already present at SAP input. Trace the interface first.">
       <summary>FG-100045 reaches SAP</summary>
       <div class="study-answer__body"><p>Trace the first message that contains the internal material. Compare the original line with the interface mapping and the channel contract. SAP received an internal value, but the saved item alone cannot show whether SAP also evaluated a record.</p></div>
     </details>
-    <details class="study-answer">
+    <details class="study-answer" data-case="AX-4711 only" data-at="2" data-finding="The internal number first appears in the saved item. The lookup mechanism is still unproven.">
       <summary>Only AX-4711 reaches SAP</summary>
       <div class="study-answer__body"><p>Check the customer, sales organization, distribution channel and document type. Compare the matching customer-material record with material determination, extensions and manual changes. Until you find evidence of the actual lookup, leave the mechanism open.</p></div>
     </details>

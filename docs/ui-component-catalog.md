@@ -445,6 +445,29 @@ exceeds the byte budget returns an explicit insufficient-budget result. No model
 live source is connected, and matching declared fields does not establish runtime
 correctness. This is an authoring experiment, not a production policy editor.
 
+## study-comparison
+
+Status: candidate.
+
+Use a comparison to hold the outcome fixed while changing one observation,
+or to show how much of a request a different assumption covers. Set
+`study_example.comparison` to true. Mark an introductory paragraph with
+`data-study-compare` and a `data-question`. Its following siblings up to the
+next heading contain the named `data-case` rows or answer disclosures.
+
+* `trace` uses pipe-separated `data-stages`. A case has a zero-based
+  `data-at` and a short `data-finding`. Use `?` when the position is unknown.
+* `quantity` uses the request in the paragraph's `data` element. The ATP
+  example adds `data-later` to `data-early` for the cumulative day 10 result.
+  Keep the days and units consistent with the static table.
+* `limit` reads the age in minutes from the preceding evidence figure's
+  `data` element. Each case supplies its team's `data-limit` in minutes.
+
+The article owns the facts and the accessible fallback. Keep controls optional,
+use a distinct label for each choice and preserve simultaneous answer disclosures.
+Check the outputs against the static evidence with
+`node tests/study_comparison.browser.mjs _site` before publication.
+
 ## atlas-process-map
 
 Status: candidate.
