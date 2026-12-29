@@ -14,7 +14,7 @@ tags:
 canonical_url: https://dkharlanau.github.io/blog/how-to-design-event-driven-sap-integrations-without-losing-control/
 status: reviewed
 verified: true
-last_modified_at: 2026-12-03
+last_modified_at: 2026-12-29
 last_reviewed: 2026-12-03
 robots: index,follow
 sitemap: true
@@ -30,45 +30,40 @@ reading_sections:
   - {label: "Example: business partner distribution", id: "example-business-partner-distribution"}
   - {label: "Example: goods movement and downstream action", id: "example-goods-movement-and-downstream-action"}
   - {label: "Product documentation", id: "sources-and-further-reading"}
+study_example:
+  comparison: true
+  anchor: event-ordering
+  name: Can a late event undo an order change?
+  description: A warehouse receives order revision 8 for six units, then a delayed revision 7 for ten units. In this example
+    each event carries a complete order snapshot and a version assigned by one producer. Applying the last arrival would restore
+    four cancelled units. Compare revisions for the same order before replacing its state.
+  citation: https://help.sap.com/docs/integration-suite/sap-integration-suite/event-mesh?locale=en-US
+  reference: Event Mesh in SAP Integration Suite
+  prompt: How does the consumer choose a snapshot?
+  mode: measure
+  maximum: 10
+  unit: to pick
+  remainder: cancelled
+  cases:
+  - label: Last arrival
+    value: 10
+    finding: The older snapshot puts all ten units back on the pick list.
+    summary: How can every message succeed and the result be wrong?
+    detail: The messages arrived in a different order from the changes. Compare the stored revision with the producer history.
+      A delivery timestamp cannot establish which order version is newer.
+  - label: Latest revision
+    value: 6
+    finding: Revision 8 keeps six units on the pick list.
+    summary: Can I discard every older event?
+    detail: Only under this snapshot contract. If messages represent individual adjustments, skipping one can lose a real
+      change. Check for gaps and reconstruct the sequence before applying later adjustments.
+  related_example: /blog/where-should-mapping-logic-live-in-modern-sap-integrations/#mapping-meaning
+  related_label: Trace where the meaning of a field changes
 ---
 
-A sales order is created in SAP.
+A sales order reaches five consumers. The warehouse starts fulfilment, the portal shows the order, the data platform stores it, a notification service sends confirmation and a risk check starts. The customer then reduces the quantity.
 
-An event is published.
-
-Five systems receive it:
-
-- a warehouse platform;
-- a customer portal;
-- a data platform;
-- a notification service;
-- an AI agent.
-
-The warehouse creates a fulfilment request.
-
-The portal updates the order status.
-
-The data platform stores the transaction.
-
-The notification service sends a confirmation.
-
-The AI agent starts a customer-risk check.
-
-The architecture looks modern.
-
-Then the sales order is changed.
-
-The change event reaches the consumers in a different order. One system processes the change before the creation event. Another receives the original event twice. The warehouse is unavailable and processes its backlog six hours later. The customer portal shows the new quantity, while the warehouse still works with the old one.
-
-Every event was published.
-
-The business process is inconsistent.
-
-This is the main risk of event-driven integration.
-
-Publishing an event is easy.
-
-Designing a distributed business process that remains correct when events are delayed, duplicated, reordered, replayed or missed is much harder.
+The portal shows six units. The warehouse still plans to pick ten. Every message has a successful delivery record. Which consumer saw which revision, and what should happen to work already started?
 
 SAP currently positions Event Mesh as a way to distribute business events across SAP and third-party landscapes, trigger real-time processes and support reliable asynchronous communication without tight point-to-point coupling. SAP also positions advanced event mesh for distributed high-volume event streaming, resilient delivery and visibility into event flows.
 
@@ -210,6 +205,8 @@ Otherwise, teams may assume that somebody else acts on the event.
 The event is delivered successfully.
 
 The business action never happens.
+
+{% include study-comparison.html %}
 
 ## Technical events and business events are different
 

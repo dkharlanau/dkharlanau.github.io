@@ -15,7 +15,7 @@ tags:
 canonical_url: https://dkharlanau.github.io/blog/sap-ewm-explained-processes-integrations-deployment-choices-and-the/
 status: reviewed
 verified: true
-last_modified_at: 2026-12-03
+last_modified_at: 2026-12-29
 last_reviewed: 2026-12-03
 robots: index,follow
 sitemap: true
@@ -31,9 +31,44 @@ reading_sections:
   - {label: "Staging", id: "staging"}
   - {label: "Reconciling warehouse stock", id: "inventory-synchronization-and-reconciliation"}
   - {label: "Product documentation", id: "sources-and-further-reading"}
+study_example:
+  comparison: true
+  anchor: ewm-dock-proof
+  name: Has the picked delivery actually left the warehouse?
+  description: A picker confirms the last task for an outbound delivery in SAP EWM. The handling unit can still be waiting
+    at staging. Follow its identifier to the dock, then check the goods issue document. If the question is whether the truck
+    left, ask for a departure record as well.
+  citation: https://help.sap.com/docs/SAP_EXTENDED_WAREHOUSE_MANAGEMENT
+  reference: SAP Extended Warehouse Management
+  prompt: What is the last confirmed warehouse step?
+  mode: trace
+  stages: Pick|Stage|Issue
+  cases:
+  - label: Pick confirmed
+    at: 0
+    finding: The picking task is complete.
+    summary: What would I look for on the floor?
+    detail: Trace the handling unit from the pick confirmation to its next destination. Compare the expected staging area
+      with the last recorded location before sending someone to the dock.
+  - label: At staging
+    at: 1
+    finding: The handling unit reached staging.
+    summary: Which handoff is still open?
+    detail: Match the unit to the assigned door and load. A scan at staging cannot prove that this truck took the unit or
+      that goods issue was posted.
+  - label: Issue posted
+    at: 2
+    finding: The delivery has a goods issue record.
+    summary: Can I tell the customer the truck left?
+    detail: Check that the posting still stands and match the load to a gate departure or carrier record. The accounting and
+      physical timestamps can differ.
+  related_example: /blog/how-to-reduce-transportation-costs-without-destroying-delivery/#consolidation-window
+  related_label: Calculate the time left before the truck must leave
 ---
 
-Follow one outbound delivery from the pick face to the dock. Which warehouse tasks are complete? Is the handling unit at staging? Has goods issue been posted? Those are three separate observations. Asking for each one tells you more about a late shipment than the total number of open tasks.
+A customer asks whether a delivery has shipped. The picker has finished, the handling unit is at staging and the carrier is due in twenty minutes. Which part of that answer can SAP EWM substantiate?
+
+Follow the delivery from the pick face to the dock. At each move, pair a physical observation with the corresponding warehouse record. That gives the next shift a precise place to resume the search.
 
 ## What SAP EWM actually does
 
@@ -1219,6 +1254,8 @@ Sales or stock-transfer demand
 → loading
 → goods issue
 ```
+
+{% include study-comparison.html %}
 
 ## Sales order and scheduling
 

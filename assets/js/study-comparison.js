@@ -35,12 +35,24 @@
     if (!maximum || !unit || cases.some(c => !c.finding || !(number(c.value) <= maximum))) return;
     const legend = add(plot, 'div', 'legend');
     const value = add(legend, 'b', 'age');
-    add(legend, 'span', 'bound', 'Scale 0–' + maximum);
-    const fill = add(add(plot, 'div', 'bar'), 'div', 'fill');
+    const remainder = intro.dataset.remainder?.trim();
+    if (intro.hasAttribute('data-remainder') && (!remainder || remainder === unit)) return;
+    const bound = add(legend, 'span', 'bound', 'Scale 0–' + maximum);
+    const bar = add(plot, 'div', 'bar');
+    if (remainder) bar.classList.add('study-comparison__partition');
+    const fill = add(bar, 'div', 'fill');
     return c => {
       value.textContent = c.value + ' ' + unit;
       fill.style.transform = 'scaleX(' + number(c.value) / maximum + ')';
-      return value.textContent + '. ' + c.finding;
+      if (remainder) bound.textContent = (maximum - number(c.value)) + ' ' + remainder;
+      // The plot already displays both numbers and is hidden from assistive
+      // technology. Announce them once with the finding in the live region.
+      const result = document.createDocumentFragment();
+      const amounts = document.createElement('span');
+      amounts.className = 'visually-hidden';
+      amounts.textContent = value.textContent + (remainder ? ', ' + bound.textContent : '') + '. ';
+      result.append(amounts, c.finding);
+      return result;
     };
   }
 
@@ -95,16 +107,18 @@
         cases.some(c => !c.case) || new Set(cases.map(c => c.case)).size !== cases.length) continue;
     const panel = document.createElement('div');
     panel.className = 'study-comparison';
-    // Table hints above an example can reflow after a resize. Only recover
-    // a focused choice that is still on screen but obscured by the header.
-    function keepFocusVisible() {
+    // Long articles can shift a whole panel when tables reflow. Remember
+    // visibility before resize so scrolling away deliberately stays possible.
+    let panelVisible = false;
+    function keepFocusVisible(event) {
       const button = document.activeElement;
       if (!panel.contains(button)) return;
+      if (event.type === 'resize' && !panelVisible) return;
       requestAnimationFrame(() => requestAnimationFrame(() => {
         if (document.activeElement !== button) return;
         const rect = button.getBoundingClientRect();
         const edge = document.querySelector('.site-header')?.getBoundingClientRect().bottom || 0;
-        if (rect.top < edge && rect.bottom > 0) {
+        if (rect.top < edge || rect.bottom > innerHeight) {
           button.scrollIntoView({block:'center', behavior:'instant'});
         }
       }));
@@ -122,7 +136,7 @@
     answer.setAttribute('aria-atomic', 'true');
     function select(choice) {
       buttons.forEach((button,i) => button.setAttribute('aria-pressed', String(i === choice)));
-      answer.textContent = show(cases[choice]);
+      answer.replaceChildren(show(cases[choice]));
     }
     const buttons = cases.map((c, i) => {
       const button = add(controls, 'button', 'choice', c.case);
@@ -133,6 +147,11 @@
     select(0);
     intro.after(panel);
     panel.addEventListener('focusin', keepFocusVisible);
-    window.addEventListener('resize', keepFocusVisible);
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(entries => {
+        panelVisible = entries[entries.length - 1].isIntersecting;
+      }).observe(panel);
+      window.addEventListener('resize', keepFocusVisible);
+    }
   }
 })();

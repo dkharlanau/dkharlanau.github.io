@@ -2507,7 +2507,7 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 38024,
+        "body_characters": 37959,
         "heading_count": 16,
         "headings": [
           "What incident triage should achieve",
@@ -2563,7 +2563,7 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 32260,
+        "body_characters": 31668,
         "heading_count": 16,
         "headings": [
           "Integration automation is not one use case",
@@ -2673,7 +2673,7 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 32354,
+        "body_characters": 31575,
         "heading_count": 16,
         "headings": [
           "Automated execution is not automated assurance",
@@ -2727,7 +2727,7 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 37620,
+        "body_characters": 36805,
         "heading_count": 16,
         "headings": [
           "Release readiness is not one approval",
@@ -2893,7 +2893,7 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 29723,
+        "body_characters": 29612,
         "heading_count": 16,
         "headings": [
           "Standard sales processes assume a relatively stable product",
@@ -2949,7 +2949,7 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 45076,
+        "body_characters": 44704,
         "heading_count": 16,
         "headings": [
           "The transition state is usually more complex than the target state",
@@ -3004,7 +3004,7 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 45916,
+        "body_characters": 45252,
         "heading_count": 16,
         "headings": [
           "Event-driven architecture is not simply asynchronous integration",
@@ -3115,7 +3115,7 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 42132,
+        "body_characters": 42168,
         "heading_count": 16,
         "headings": [
           "Old protocol does not automatically mean bad architecture",
@@ -3225,7 +3225,7 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 36986,
+        "body_characters": 36298,
         "heading_count": 16,
         "headings": [
           "Freight cost is usually created before transportation planning begins",
@@ -3280,7 +3280,7 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 33906,
+        "body_characters": 33539,
         "heading_count": 16,
         "headings": [
           "Warehouse cost is produced by physical behaviour",
@@ -3503,7 +3503,7 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 67524,
+        "body_characters": 67631,
         "heading_count": 16,
         "headings": [
           "What SAP EWM actually does",
@@ -3616,7 +3616,7 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 56834,
+        "body_characters": 56638,
         "heading_count": 16,
         "headings": [
           "Pricing is a management system, not only a calculation",
@@ -3671,7 +3671,7 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 55496,
+        "body_characters": 55315,
         "heading_count": 16,
         "headings": [
           "What SAP QM actually is",
@@ -4050,7 +4050,7 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 32039,
+        "body_characters": 31396,
         "heading_count": 16,
         "headings": [
           "BRIM is not simply another SAP billing module",
@@ -4215,7 +4215,7 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 38332,
+        "body_characters": 38245,
         "heading_count": 16,
         "headings": [
           "Mapping is not only field transformation",
@@ -4384,7 +4384,7 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 33170,
+        "body_characters": 33281,
         "heading_count": 16,
         "headings": [
           "Which stock can you release?",
@@ -4442,7 +4442,7 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 41373,
+        "body_characters": 41481,
         "heading_count": 16,
         "headings": [
           "Who owns a particular field?",
@@ -4497,7 +4497,7 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 28305,
+        "body_characters": 27739,
         "heading_count": 16,
         "headings": [
           "Monitoring and control are not the same",
@@ -4554,7 +4554,7 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 50319,
+        "body_characters": 50072,
         "heading_count": 16,
         "headings": [
           "The first distinction: planning is not one process",
@@ -5056,7 +5056,7 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 46588,
+        "body_characters": 46484,
         "heading_count": 16,
         "headings": [
           "What ATP actually does",

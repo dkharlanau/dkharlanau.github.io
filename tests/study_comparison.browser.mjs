@@ -11,6 +11,26 @@ const browser = await launchBrowser();
 // Expected checkpoints or percentages of a common scale, independent of
 // the article's data attributes. A missing observation has no marker.
 const plots = {
+  'triage-timeline': ['History','Log','Request'],
+  'two-recovery-owners': ['In flight','Order',null],
+  'regression-coverage': [25,100],
+  'release-proof': ['Import','Send','Task'],
+  'allowance-cutover': [83,58],
+  'cutover-owner': ['ECC','Transfer','S/4'],
+  'event-ordering': [100,60],
+  'cutover-duplicate': ['Sender','Receiver','Receipt'],
+  'consolidation-window': [50,75,88],
+  'packing-queue': [80,95],
+  'ewm-dock-proof': ['Pick','Stage','Issue'],
+  'scale-break': [99,90,91],
+  'inspection-release': [0,80,100],
+  'usage-reconciliation': [71,100],
+  'mapping-meaning': ['Source','Code','Rule'],
+  'buffer-gap': [100,33],
+  'supplier-scope': ['Scope','Payload','Target'],
+  'missing-task-clock': [25,83],
+  'capacity-gap': [100,67],
+  'friday-promise': [100,60],
   'delta-handoff': ['Replica', 'Change'],
   'margin-lineage': ['Cost', 'Report'],
   'supplier-denominator': [30, 100],
@@ -67,8 +87,14 @@ try {
     await page.evaluate(()=>document.fonts.ready);
     const panel = page.locator('.study-comparison');
     await panel.waitFor();
+    if (file.startsWith('_blog/') && plots[name]) {
+      assert.equal(await page.locator('#on-this-page a[href="#'+anchor+'"]').count(),1);
+    }
     const buttons = panel.getByRole('button');
     assert.equal(await buttons.count(),results.length);
+    // Unquoted clock labels can be interpreted as sexagesimal numbers by Jekyll.
+    if (name==='missing-task-clock') assert.deepEqual(await buttons.allTextContents(),['09:15','09:50']);
+    if (name==='consolidation-window') assert.deepEqual(await buttons.allTextContents(),['15:00','15:30','15:45']);
     const status = panel.getByRole('status');
     const heading = page.locator('#'+anchor);
     await page.waitForTimeout(300);
@@ -89,6 +115,14 @@ try {
         assert.equal(await button.getAttribute('aria-pressed'),'true');
         assert.equal(await panel.locator('[aria-pressed=true]').count(),1);
         assert.ok((await status.innerText()).includes(result),name+' '+result);
+        if (name==='allowance-cutover') {
+          const pair = ['100 included, 20 chargeable','70 included, 50 chargeable'][i];
+          assert.equal(await status.textContent(),pair+'. '+result);
+          assert.equal(await status.locator('.visually-hidden').textContent(),pair+'. ');
+          const labels = panel.locator('.study-comparison__legend > *');
+          assert.deepEqual(await labels.allTextContents(),pair.split(', '));
+          assert.equal(await panel.locator('.study-comparison__partition').count(),1);
+        }
         if (i===results.length-1 && width===390 && plots[name]?.[i]!==null) {
           assert.ok(await panel.evaluate(p=>p.getAnimations({subtree:true}).length>0),name+' transition');
         }
@@ -160,6 +194,15 @@ try {
     console.log('PASS',url,windows,results.length,'cases, keyboard, reduced motion, JS off, schema');
   }
   if (!remote) {
+    const path = (await readFile(fixtures.find(f=>f.anchor==='capacity-gap').file,'utf8'))
+      .match(/^permalink: (\S+)/m)[1];
+    await page.route('**'+path,async r=>{
+      const response = await r.fetch();
+      await r.fulfill({response,body:(await response.text()).replace('data-remainder="still due"','data-remainder=""')});
+    });
+    await page.goto(baseUrl+path);
+    assert.equal(await page.locator('.study-comparison').count(),0);
+    assert.equal(await page.locator('[data-case]').count(),2);
     await page.route('**/retry-and-error-handling/',async r=>{
       const response = await r.fetch();
       await r.fulfill({response,body:(await response.text()).replace('data-max="16"','data-max="3"')});

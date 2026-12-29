@@ -233,5 +233,196 @@
       "One application is still on the old version.",
       "All three now show the intended version."
     ]
+  },
+  {
+    "file": "_blog/how-to-automate-sap-incident-triage-without-building-an-unreliable-ai.md",
+    "anchor": "triage-timeline",
+    "question": "How do I match a certificate error to a warehouse delivery attempt during incident triage?",
+    "answers": [
+      "The earlier incident suggests a question to ask.",
+      "The connection error is a candidate explanation.",
+      "The error belongs to this delivery attempt."
+    ]
+  },
+  {
+    "file": "_blog/how-to-automate-sap-interface-monitoring-and-recovery-without-creating.md",
+    "anchor": "two-recovery-owners",
+    "question": "Can two recovery jobs create duplicate orders after an interface failure at 02:10?",
+    "answers": [
+      "The first attempt can still finish.",
+      "The receiver has already created an order.",
+      "The receiver outcome is unknown."
+    ]
+  },
+  {
+    "file": "_blog/how-to-automate-sap-regression-testing-without-creating-false-confidence.md",
+    "anchor": "regression-coverage",
+    "question": "What can 1,500 passing regression tests miss across sales organisations?",
+    "answers": [
+      "Only one of four organisations has a checked delivery.",
+      "Each organisation has a checked delivery."
+    ]
+  },
+  {
+    "file": "_blog/how-to-automate-sap-release-readiness-and-post-deployment-validation.md",
+    "anchor": "release-proof",
+    "question": "Does a successful transport import prove that a warehouse task exists after release?",
+    "answers": [
+      "The transport arrived in the expected system.",
+      "The outbound step ran for this order.",
+      "The warehouse has work for the test order."
+    ]
+  },
+  {
+    "file": "_blog/how-to-design-a-sales-solution-for-subscription-and-usage-based-offers.md",
+    "anchor": "allowance-cutover",
+    "question": "How does a mid-month upgrade affect unused subscription allowance and chargeable units?",
+    "answers": [
+      "The first period contributes all 20 excess units.",
+      "The first period now contributes 50 excess units."
+    ]
+  },
+  {
+    "file": "_blog/how-to-design-a-transitional-sap-integration-architecture-during-an-s.md",
+    "anchor": "cutover-owner",
+    "question": "Which system owns a return when the original ECC invoice is migrated after cutover?",
+    "answers": [
+      "The original invoice remains with the ECC team.",
+      "A copied invoice has no confirmed handover yet.",
+      "The agreed handover makes S/4HANA the owner."
+    ]
+  },
+  {
+    "file": "_blog/how-to-design-event-driven-sap-integrations-without-losing-control.md",
+    "anchor": "event-ordering",
+    "question": "Could a delayed order revision undo a newer warehouse snapshot?",
+    "answers": [
+      "The older snapshot puts all ten units back on the pick list.",
+      "Revision 8 keeps six units on the pick list."
+    ]
+  },
+  {
+    "file": "_blog/how-to-modernize-sap-idoc-and-file-integrations-without-rewriting-the.md",
+    "anchor": "cutover-duplicate",
+    "question": "Should I resend PO-81 through an API if its IDoc acknowledgement is missing?",
+    "answers": [
+      "The sender has evidence of dispatch.",
+      "The receiver already holds PO-81.",
+      "The sender can link the receiver order to the original request."
+    ]
+  },
+  {
+    "file": "_blog/how-to-reduce-transportation-costs-without-destroying-delivery.md",
+    "anchor": "consolidation-window",
+    "question": "How long can a truck wait for consolidation if loading takes 30 minutes?",
+    "answers": [
+      "Loading can finish at 15:30, leaving 30 minutes of slack.",
+      "Loading uses all 30 remaining minutes.",
+      "Only 15 minutes remain for a 30-minute load."
+    ]
+  },
+  {
+    "file": "_blog/how-to-reduce-warehouse-costs-with-sap-ewm-without-slowing-order.md",
+    "anchor": "packing-queue",
+    "question": "Why do picked orders still wait in the packing queue at carrier cut-off?",
+    "answers": [
+      "Twenty picked orders still need packing.",
+      "Fifteen more orders can reach the dock."
+    ]
+  },
+  {
+    "file": "_blog/sap-ewm-explained-processes-integrations-deployment-choices-and-the.md",
+    "anchor": "ewm-dock-proof",
+    "question": "Does a confirmed picking task in SAP EWM prove goods issue or truck departure?",
+    "answers": [
+      "The picking task is complete.",
+      "The handling unit reached staging.",
+      "The delivery has a goods issue record."
+    ]
+  },
+  {
+    "file": "_blog/sap-pricing-explained-sales-procurement-rebates-cpq-contracts-and-the.md",
+    "anchor": "scale-break",
+    "question": "Why does the price scale make 100 units cheaper than 99?",
+    "answers": [
+      "The order is one unit below the break.",
+      "The new rate applies to all 100 units.",
+      "The next unit adds €9 to the total."
+    ]
+  },
+  {
+    "file": "_blog/sap-quality-management-explained-from-inspection-planning-to-supplier.md",
+    "anchor": "inspection-release",
+    "question": "Why is an accepted inspection lot still in inspection stock after the usage decision?",
+    "answers": [
+      "All 100 units are still in inspection in this example.",
+      "Twenty units remain in inspection.",
+      "All units reached unrestricted stock."
+    ]
+  },
+  {
+    "file": "_blog/when-standard-sap-billing-is-no-longer-enough-what-sap-brim-actually.md",
+    "anchor": "usage-reconciliation",
+    "question": "How does a repeated meter event change the billable usage quantity?",
+    "answers": [
+      "The second copy contributes no new consumption.",
+      "Both 20-unit readings represent real consumption."
+    ]
+  },
+  {
+    "file": "_blog/where-should-mapping-logic-live-in-modern-sap-integrations.md",
+    "anchor": "mapping-meaning",
+    "question": "Is a wholesale customer credit review flag a code translation or a business decision?",
+    "answers": [
+      "The source already calls the customer retail.",
+      "The mapping changes the spelling of the same classification.",
+      "The derived flag depends on a second fact."
+    ]
+  },
+  {
+    "file": "_blog/why-inventory-reduction-programmes-often-create-more-expedites.md",
+    "anchor": "buffer-gap",
+    "question": "How much safety stock covers a three-day receipt delay?",
+    "answers": [
+      "The buffer covers all three days.",
+      "The site runs short on the second day."
+    ]
+  },
+  {
+    "file": "_blog/why-master-data-distribution-fails-even-when-every-interface-is-green.md",
+    "anchor": "supplier-scope",
+    "question": "Why is a replicated supplier available for purchasing organisation P1 but missing in P2?",
+    "answers": [
+      "The request authorised the supplier for P1 only.",
+      "P2 was approved but the payload contains only P1.",
+      "The payload contains P2 but the active target record does not."
+    ]
+  },
+  {
+    "file": "_blog/why-more-sap-monitoring-does-not-always-create-better-control.md",
+    "anchor": "missing-task-clock",
+    "question": "How much recovery time remains when a missing warehouse task is detected at 09:50?",
+    "answers": [
+      "The team has 45 minutes to recover.",
+      "Only ten minutes remain before the cut-off."
+    ]
+  },
+  {
+    "file": "_blog/why-mrp-alone-cannot-run-your-supply-chain-the-complete-sap-landscape.md",
+    "anchor": "capacity-gap",
+    "question": "Why can a maintenance stop leave production short of the MRP plan?",
+    "answers": [
+      "The line can produce 120 units at the assumed rate.",
+      "The remaining 40 units need two more productive hours."
+    ]
+  },
+  {
+    "file": "_blog/your-atp-is-not-a-stock-check-how-sap-aatp-gatp-ibp-allocation-and.md",
+    "anchor": "friday-promise",
+    "question": "How does a delayed production receipt affect a Friday promise for 1,000 units?",
+    "answers": [
+      "The 600 free units and the receipt cover the request.",
+      "Four hundred units fall outside the required window."
+    ]
   }
 ]

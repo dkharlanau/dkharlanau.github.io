@@ -14,7 +14,7 @@ tags:
 canonical_url: https://dkharlanau.github.io/blog/how-to-reduce-warehouse-costs-with-sap-ewm-without-slowing-order/
 status: reviewed
 verified: true
-last_modified_at: 2026-12-03
+last_modified_at: 2026-12-29
 last_reviewed: 2026-12-03
 robots: index,follow
 sitemap: true
@@ -30,38 +30,40 @@ reading_sections:
   - {label: "Build a KPI system that cannot be gamed easily", id: "build-a-kpi-system-that-cannot-be-gamed-easily"}
   - {label: "Warehouse optimization checklist for managers", id: "warehouse-optimization-checklist-for-managers"}
   - {label: "Product documentation", id: "sources-and-further-reading"}
+study_example:
+  comparison: true
+  anchor: packing-queue
+  name: Why can faster picking leave more orders waiting?
+  description: Take 100 single-line orders due on one truck. At the carrier cut-off, 80 orders are packed. Raising the number
+    picked from 80 to 100 moves the remaining 20 orders into the packing queue. The number ready for dispatch stays at 80
+    until packing catches up.
+  citation: https://help.sap.com/docs/SAP_EXTENDED_WAREHOUSE_MANAGEMENT
+  reference: SAP Extended Warehouse Management
+  prompt: How many of the 100 picked orders are packed?
+  mode: measure
+  maximum: 100
+  unit: ready
+  remainder: waiting
+  cases:
+  - label: 80 packed
+    value: 80
+    finding: Twenty picked orders still need packing.
+    summary: How would I find the constraint?
+    detail: Compare the last pick confirmation and packing completion time for each order. A growing gap points to a queue.
+      Check material shortages and packing capacity before adding another picker.
+  - label: 95 packed
+    value: 95
+    finding: Fifteen more orders can reach the dock.
+    summary: What should I check before claiming a saving?
+    detail: Five orders still wait. Confirm the other 95 reached staging before collection and compare overtime across picking,
+      packing and staging on the same shift.
+  related_example: /blog/sap-ewm-explained-processes-integrations-deployment-choices-and-the/#ewm-dock-proof
+  related_label: Trace a picked delivery from staging to goods issue
 ---
 
-A warehouse reports a productivity improvement.
+A warehouse picks 12% more lines per hour. Yet more orders miss the carrier cut-off, overtime moves to packing and urgent deliveries split across trucks. Where did the saved minutes go?
 
-Lines picked per hour increased by 12%.
-
-Labour cost per order decreased.
-
-Management celebrates.
-
-At the same time:
-
-- more orders miss carrier cut-off;
-- packing queues become longer;
-- urgent orders wait behind large waves;
-- replenishment shortages stop picking;
-- customer deliveries are split;
-- overtime moves from picking to packing and staging.
-
-The warehouse has improved one productivity measure.
-
-The fulfilment process has become more expensive.
-
-This is the trap in warehouse optimization.
-
-Managers frequently ask:
-
-> How can we make warehouse workers faster?
-
-The better question is:
-
-> Why does the warehouse require so much movement, waiting, handling and correction to fulfil one customer order?
+Follow one group of orders released for the same departure. Compare the times they finished picking, packing and staging. That separates productive time from the time an order spends waiting for the next team.
 
 Warehouse cost is rarely caused only by individual worker productivity.
 
@@ -386,6 +388,8 @@ Order available
 This reveals queues.
 
 A faster picking operation may have limited value when orders wait six hours before picking begins.
+
+{% include study-comparison.html %}
 
 ## Warehouse optimization lever 1: control order release
 

@@ -14,7 +14,7 @@ tags:
 canonical_url: https://dkharlanau.github.io/blog/where-should-mapping-logic-live-in-modern-sap-integrations/
 status: reviewed
 verified: true
-last_modified_at: 2026-12-03
+last_modified_at: 2026-12-29
 last_reviewed: 2026-12-03
 robots: index,follow
 sitemap: true
@@ -30,11 +30,44 @@ reading_sections:
   - {label: "Example: where should unit conversion live?", id: "example-where-should-unit-conversion-live"}
   - {label: "Example: B2B order mapping", id: "example-b2b-order-mapping"}
   - {label: "Product documentation", id: "sources-and-further-reading"}
+study_example:
+  comparison: true
+  anchor: mapping-meaning
+  name: Where did a customer code become a credit decision?
+  description: A source marks a customer as wholesale. One integration maps WHOLESALE to W. Another sets a credit review flag
+    when the customer is wholesale and a payment is overdue. The code translation preserves the classification. The flag adds
+    a decision that needs its own business owner.
+  citation: https://help.sap.com/docs/integration-suite/isuite-integrations-and-apis/guidelines-to-design-enterprise-grade-integration-flows
+  reference: Design guidelines for SAP integration flows
+  prompt: Which output are you trying to explain?
+  mode: trace
+  stages: Source|Code|Rule
+  cases:
+  - label: Wrong class
+    at: 0
+    finding: The source already calls the customer retail.
+    summary: Why leave the mapping alone?
+    detail: Test another retail customer using the same translation. If both values arrive correctly, ask the classification
+      owner to correct the source and confirm its effective date.
+  - label: Local code
+    at: 1
+    finding: The mapping changes the spelling of the same classification.
+    summary: How do I prove equivalence?
+    detail: Compare both code lists and their definitions. A receiving code shared by retail and wholesale customers would
+      lose information even if the message is valid.
+  - label: Review flag
+    at: 2
+    finding: The derived flag depends on a second fact.
+    summary: Which test exposes the hidden policy?
+    detail: Keep wholesale status fixed and clear the overdue payment in a test case. If the flag changes, document who owns
+      that rule, which balance it reads and when it runs.
+  related_example: /blog/why-master-data-distribution-fails-even-when-every-interface-is-green/#supplier-scope
+  related_label: Find which supplier data actually reached purchasing
 ---
 
-A customer changes classification in the source system. SAP receives a local code, CRM keeps the old value, and the warehouse receives a value derived from two fields. Each interface completed successfully. Which value should a credit analyst use?
+A credit analyst sees three versions of a customer classification. SAP stores a local code, CRM still has the previous value and the warehouse receives a flag derived from two fields. Every integration completed successfully.
 
-Trace one example from the agreed business definition through each consuming application. A code conversion needs someone to maintain the equivalence. A rule that changes the meaning needs the approval of the person responsible for that classification. That distinction helps decide where each transformation belongs.
+Ask what the customer’s classification meant at the time of the transaction. Then identify which step translated a code, which step made a new decision and which system still holds an old value. Each answer sends the investigation to a different owner.
 
 ## Mapping is not only field transformation
 
@@ -462,6 +495,8 @@ For every nontechnical rule in middleware, the team should know:
 The integration team can implement the rule.
 
 It should not become the only group that understands why the rule exists.
+
+{% include study-comparison.html %}
 
 ## A decision framework for mapping placement
 

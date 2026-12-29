@@ -14,7 +14,7 @@ tags:
 canonical_url: https://dkharlanau.github.io/blog/how-to-automate-sap-release-readiness-and-post-deployment-validation/
 status: reviewed
 verified: true
-last_modified_at: 2026-12-03
+last_modified_at: 2026-12-29
 last_reviewed: 2026-12-03
 robots: index,follow
 sitemap: true
@@ -30,43 +30,44 @@ reading_sections:
   - {label: "Build post-deployment validation as a workflow", id: "build-post-deployment-validation-as-a-workflow"}
   - {label: "SAP release-readiness automation checklist", id: "sap-release-readiness-automation-checklist"}
   - {label: "Product documentation", id: "sources-and-further-reading"}
+study_example:
+  comparison: true
+  anchor: release-proof
+  name: Where does release evidence stop?
+  description: A transport import succeeds, yet an order never reaches the warehouse. In this release check, follow one agreed
+    test order from its SAP number through the outbound message to a warehouse task. Each matched record settles one question.
+    Only the last record demonstrates that the warehouse can start work on this order.
+  citation: https://support.sap.com/en/alm/sap-cloud-alm/implementation.html
+  reference: SAP Cloud ALM for Implementation
+  prompt: What did the release team verify?
+  mode: trace
+  stages: Import|Send|Task
+  cases:
+  - label: Import log
+    at: 0
+    finding: The transport arrived in the expected system.
+    summary: Which check belongs next?
+    detail: Create the agreed order in the affected sales organisation. Capture its number and look for the corresponding
+      outbound message. The import log cannot supply either reference.
+  - label: Message sent
+    at: 1
+    finding: The outbound step ran for this order.
+    summary: Can the warehouse pick it?
+    detail: Ask the receiving team for the matching warehouse request and task. If the agreed time has passed, investigate
+      the gap before widening the rollout.
+  - label: Task found
+    at: 2
+    finding: The warehouse has work for the test order.
+    summary: How far does that evidence travel?
+    detail: Compare the item and quantity. A task for the correct line supports this release check. It says nothing about
+      the next order type or whether the carrier has departed.
+  related_example: /blog/why-more-sap-monitoring-does-not-always-create-better-control/#missing-task-clock
+  related_label: Set the deadline for detecting a missing task
 ---
 
-The release dashboard is green.
+Two hours after a successful transport import, customer orders stop reaching the warehouse. The release dashboard is still green. Every task it tracks really did finish. The dashboard stops at deployment, one handoff before the failure.
 
-All required tasks are closed. Automated tests passed. The transport was imported successfully. No technical deployment errors were reported.
-
-Management approves the release.
-
-Two hours later, customer orders stop reaching the warehouse.
-
-The deployment worked.
-
-The business service did not.
-
-This is the main weakness of many SAP release processes. They automate the movement of software and the collection of project status, but they do not verify the complete business outcome.
-
-A successful transport proves that an object moved between systems.
-
-A successful pipeline proves that defined technical steps completed.
-
-A green test report proves that selected scenarios produced expected results.
-
-None of these signals alone proves that the production landscape is ready or that the release is safe.
-
-The objective should not be:
-
-> Automate the go-live decision.
-
-It should be:
-
-> Automate evidence collection, readiness checks, deployment coordination and post-release validation so that accountable people can make a better go-live decision.
-
-This distinction is important.
-
-Automation should reduce administrative effort and expose missing evidence.
-
-It should not hide uncertainty behind one green status.
+A release owner needs to know which business records should appear after the change, how long to wait for them and who can pause the rollout. Those questions give automation a concrete job to do.
 
 ## Release readiness is not one approval
 
@@ -171,6 +172,8 @@ This is especially important in distributed SAP landscapes where one business pr
 Each deployment mechanism may report success independently.
 
 The complete service may still be broken.
+
+{% include study-comparison.html %}
 
 ## SAP Cloud ALM can connect implementation evidence
 

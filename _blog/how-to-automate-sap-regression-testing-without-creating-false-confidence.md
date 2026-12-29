@@ -14,7 +14,7 @@ tags:
 canonical_url: https://dkharlanau.github.io/blog/how-to-automate-sap-regression-testing-without-creating-false-confidence/
 status: reviewed
 verified: true
-last_modified_at: 2026-12-03
+last_modified_at: 2026-12-29
 last_reviewed: 2026-12-03
 robots: index,follow
 sitemap: true
@@ -30,53 +30,40 @@ reading_sections:
   - {label: "Build a minimum critical-path suite", id: "build-a-minimum-critical-path-suite"}
   - {label: "SAP regression-test automation checklist", id: "sap-regression-test-automation-checklist"}
   - {label: "Product documentation", id: "sources-and-further-reading"}
+study_example:
+  comparison: true
+  anchor: regression-coverage
+  name: What did the green regression suite leave untested?
+  description: Imagine four sales organisations that must each create a delivery after an SAP release. All 1,500 automated
+    tests pass, but the delivery tests run in just one organisation. Counting distinct organisations with a verified delivery
+    exposes three gaps. Repeating a test in the same organisation leaves that gap unchanged.
+  citation: https://support.sap.com/en/alm/sap-cloud-alm/implementation.html
+  reference: SAP Cloud ALM for Implementation
+  prompt: Which delivery variants ran?
+  mode: measure
+  maximum: 4
+  unit: tested
+  remainder: untested
+  cases:
+  - label: One organisation
+    value: 1
+    finding: Only one of four organisations has a checked delivery.
+    summary: Why can another hundred green tests add nothing?
+    detail: If all hundred reuse the same organisation and order type, the other three local variants still lack evidence.
+      Group the results by the configuration that can change the outcome.
+  - label: All four
+    value: 4
+    finding: Each organisation has a checked delivery.
+    summary: What can still escape?
+    detail: This closes the coverage gap for that order type. Check the affected shipping conditions and partner combinations
+      before extending the conclusion to other orders.
+  related_example: /blog/how-to-automate-sap-release-readiness-and-post-deployment-validation/#release-proof
+  related_label: Follow the same delivery after deployment
 ---
 
-A company runs 1,500 automated tests before an SAP release.
+All 1,500 regression tests passed. The next morning one sales organisation could create orders but could no longer create deliveries. The tests had covered login, standard order entry, a delivery and several interfaces. None had exercised that local combination.
 
-The dashboard is green.
-
-The transport enters production.
-
-The next morning, users cannot create deliveries for one sales organization.
-
-The automated tests worked exactly as designed.
-
-They tested:
-
-- login;
-- application availability;
-- standard order creation;
-- a successful delivery scenario;
-- several technical interfaces.
-
-They did not test:
-
-- the affected organizational unit;
-- the local process variation;
-- the real master data condition;
-- the dependent warehouse flow;
-- the business rule changed by the transport.
-
-The problem was not that test automation failed.
-
-The problem was that the organization automated execution without proving that the tests represented the real business risk.
-
-This is the central challenge of SAP regression testing.
-
-Running tests automatically is relatively easy.
-
-Building a test portfolio that can support a production decision is much harder.
-
-The objective should not be:
-
-> Automate as many SAP test cases as possible.
-
-It should be:
-
-> Detect meaningful business-process regressions early enough to prevent unsafe changes from reaching production.
-
-That requires process knowledge, stable test data, realistic dependencies, clear release gates and continuous maintenance.
+I would start the release review with the failed delivery. Which organisational setting differed from the test data? Which downstream record would have exposed the difference? Use those answers to decide what the next automated test must prove.
 
 ## Automated execution is not automated assurance
 
@@ -175,6 +162,8 @@ A better question is:
 This is more difficult to calculate.
 
 It is also more meaningful.
+
+{% include study-comparison.html %}
 
 ## Start from business risk, not the test tool
 

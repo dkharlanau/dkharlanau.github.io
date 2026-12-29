@@ -14,7 +14,7 @@ tags:
 canonical_url: https://dkharlanau.github.io/blog/how-to-design-a-sales-solution-for-subscription-and-usage-based-offers/
 status: reviewed
 verified: true
-last_modified_at: 2026-12-03
+last_modified_at: 2026-12-29
 last_reviewed: 2026-12-03
 robots: index,follow
 sitemap: true
@@ -30,11 +30,40 @@ reading_sections:
   - {label: "Billing-readiness checks", id: "billing-readiness-checks"}
   - {label: "BRIM sales-solution design checklist", id: "brim-sales-solution-design-checklist"}
   - {label: "Product documentation", id: "sources-and-further-reading"}
+study_example:
+  comparison: true
+  anchor: allowance-cutover
+  name: Which allowance applies to a mid-month upgrade?
+  description: A customer uses 120 units in a month. An illustrative subscription contract includes 40 units before the upgrade
+    and 60 afterwards. Unused allowance expires at the end of each period. With 60 units used in each period, 20 are chargeable.
+    Moving 30 units into the first period raises the excess to 50 without changing total usage.
+  citation: https://learning.sap.com/courses/implementing-sap-subscription-order-management/customizing-the-subscription-order
+  reference: Configuring subscription orders
+  prompt: When did the customer use the 120 units?
+  mode: measure
+  maximum: 120
+  unit: included
+  remainder: chargeable
+  cases:
+  - label: 60 then 60
+    value: 100
+    finding: The first period contributes all 20 excess units.
+    summary: How do I reconstruct the allowance?
+    detail: The first 40 of 60 units are included. All 60 later units fit the new allowance. Keep the two calculations on
+      separate lines so a reviewer can reproduce them.
+  - label: 90 then 30
+    value: 70
+    finding: The first period now contributes 50 excess units.
+    summary: Why does the unused allowance not cancel the excess?
+    detail: Only 30 of the later 60 included units were used. This example forbids carrying those 30 back. Check the actual
+      contract for pooling, effective time and proration before applying this calculation.
+  related_example: /blog/when-standard-sap-billing-is-no-longer-enough-what-sap-brim-actually/#usage-reconciliation
+  related_label: Trace duplicate usage before calculating the bill
 ---
 
-Take a signed offer with a monthly fee, an included usage allowance and a higher rate for the excess. The customer upgrades halfway through the month. Could your billing team reproduce the first invoice from that quotation, the effective date and the usage records?
+A customer signs a monthly offer with an included allowance and an excess rate, then upgrades halfway through the first month. Can the billing team reproduce the first invoice from the signed quotation, the change date and the usage records?
 
-Follow one offer through quotation, subscription activation, fulfilment, rating and invoicing. At each handover, identify who owns the price and which version the receiver applies. The mid-month change makes a better design test than a quotation that never changes.
+Follow the offer through activation, fulfilment, rating and invoicing. At each handoff, ask which version the receiver uses. A contract change gives you a way to test the answer.
 
 ## Standard sales processes assume a relatively stable product
 
@@ -709,6 +738,8 @@ A scalable model usually has:
 - explicit non-standard deal review.
 
 The objective is configurable flexibility, not unrestricted creativity.
+
+{% include study-comparison.html %}
 
 ## Contract changes need their own sales process
 

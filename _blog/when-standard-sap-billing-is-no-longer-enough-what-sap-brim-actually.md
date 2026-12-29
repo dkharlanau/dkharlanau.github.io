@@ -14,7 +14,7 @@ tags:
 canonical_url: https://dkharlanau.github.io/blog/when-standard-sap-billing-is-no-longer-enough-what-sap-brim-actually/
 status: reviewed
 verified: true
-last_modified_at: 2026-12-03
+last_modified_at: 2026-12-29
 last_reviewed: 2026-12-03
 robots: index,follow
 sitemap: true
@@ -30,35 +30,40 @@ reading_sections:
   - {label: "Rerating and rebilling need strict control", id: "rerating-and-rebilling-need-strict-control"}
   - {label: "SAP BRIM suitability and design checklist", id: "sap-brim-suitability-and-design-checklist"}
   - {label: "Product documentation", id: "sources-and-further-reading"}
+study_example:
+  comparison: true
+  anchor: usage-reconciliation
+  name: Why did the invoice count the same usage twice?
+  description: A meter sends three records for 30, 20 and 20 units. The last record repeats the event ID and payload of the
+    second. Under this example contract an identical replay counts once, so the billable quantity is 50 units. If the two
+    readings have distinct valid IDs for separate events, it is 70.
+  citation: https://learning.sap.com/courses/implementing-sap-subscription-order-management/explaining-the-brim-invoicing-process
+  reference: The SAP BRIM invoicing process
+  prompt: What identifies the last reading?
+  mode: measure
+  maximum: 70
+  unit: units counted
+  remainder: units excluded
+  cases:
+  - label: Repeated event
+    value: 50
+    finding: The second copy contributes no new consumption.
+    summary: Where should I check the duplicate?
+    detail: Reconcile the meter export with the accepted usage records before inspecting rating. If only 50 units entered
+      rating but the bill shows 70, look further downstream.
+  - label: Separate event
+    value: 70
+    finding: Both 20-unit readings represent real consumption.
+    summary: Why is equal quantity a poor duplicate key?
+    detail: Two sessions can consume exactly the same amount. Match the provider, meter and event identity. A reused identifier
+      with different content needs investigation under the provider contract.
+  related_example: /blog/how-to-design-a-sales-solution-for-subscription-and-usage-based-offers/#allowance-cutover
+  related_label: Apply the allowance that was valid when usage occurred
 ---
 
-A company starts with a simple commercial model.
+A customer disputes twenty units on a monthly invoice. The meter export contains two identical readings. Did the customer use the service twice, or did an integration deliver the same reading twice? Changing the price would obscure the cause.
 
-It sells a product, creates a sales order, delivers it and sends an invoice.
-
-The process is clear:
-
-> One order → one delivery → one invoice.
-
-Then the business begins to change.
-
-Customers want subscriptions. Services are priced by consumption. Contracts include minimum fees, volume tiers, bundles, credits and partner revenue shares. One customer may use several services across several locations but still expect one clear invoice.
-
-The existing SAP billing process is extended.
-
-New pricing conditions are added. Usage is loaded through interfaces. Monthly charges are created through custom jobs. Discounts are calculated in spreadsheets. Several billing documents are combined manually.
-
-For a while, the process continues to work.
-
-Then every new offer requires another project.
-
-Billing becomes slower to change, harder to explain and more expensive to reconcile.
-
-This is the point where SAP BRIM becomes relevant.
-
-Not because the company wants a more advanced invoice screen.
-
-Because the commercial model has become too dynamic for a billing process designed mainly around orders, deliveries and periodic invoices.
+A team can often support its first subscription with periodic billing and a small usage import. The harder test comes when allowances, tiers, credits and partner shares change mid-cycle. Follow one disputed charge back to the event and contract version before deciding whether SAP BRIM fits.
 
 ## BRIM is not simply another SAP billing module
 
@@ -247,6 +252,8 @@ It must answer:
 SAP describes its subscription billing landscape as supporting collection of data from multiple systems, high-volume real-time processing, enrichment, aggregation, correlation, splitting and error-detection rules.
 
 These capabilities exist because raw consumption data is not automatically commercial truth.
+
+{% include study-comparison.html %}
 
 ## The third pain: rating is not the same as invoicing
 

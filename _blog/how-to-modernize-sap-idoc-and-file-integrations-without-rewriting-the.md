@@ -15,7 +15,7 @@ tags:
 canonical_url: https://dkharlanau.github.io/blog/how-to-modernize-sap-idoc-and-file-integrations-without-rewriting-the/
 status: reviewed
 verified: true
-last_modified_at: 2026-12-03
+last_modified_at: 2026-12-29
 last_reviewed: 2026-12-03
 robots: index,follow
 sitemap: true
@@ -31,9 +31,44 @@ reading_sections:
   - {label: "Reconciling the order on both sides", id: "reconcile-outputs-not-only-payloads"}
   - {label: "Messages in flight at cutover", id: "cutover-needs-an-in-flight-strategy"}
   - {label: "Product documentation", id: "sources-and-further-reading"}
+study_example:
+  comparison: true
+  anchor: cutover-duplicate
+  name: Was the missing IDoc acknowledgement a missing order?
+  description: A buyer sends order PO-81 through an IDoc just before an API cutover. No acknowledgement arrives. Sending PO-81
+    through the new API could create a duplicate. Match the buyer, purchase order reference and line items in the receiving
+    system before choosing which route should finish the work.
+  citation: https://help.sap.com/docs/integration-suite/isuite-integrations-and-apis/guidelines-to-design-enterprise-grade-integration-flows
+  reference: Design guidelines for SAP integration flows
+  prompt: What can the cutover team prove?
+  mode: trace
+  stages: Sender|Receiver|Receipt
+  cases:
+  - label: Sent only
+    at: 0
+    finding: The sender has evidence of dispatch.
+    summary: Why hold the new API request?
+    detail: An old message may still be in transit. Check outstanding work on the original route and reconcile it with the
+      receiver before sending another create.
+  - label: Matching order
+    at: 1
+    finding: The receiver already holds PO-81.
+    summary: What if the number matches but a line differs?
+    detail: Treat that as a discrepancy. Compare the buyer and order version as well as the items. A fresh create would leave
+      the first record unresolved.
+  - label: Receipt linked
+    at: 2
+    finding: The sender can link the receiver order to the original request.
+    summary: What belongs in the cutover test?
+    detail: Confirm that both routes recognise the same buyer reference. The test should end with one order, one set of lines
+      and one result visible to the buyer.
+  related_example: /blog/how-to-design-a-transitional-sap-integration-architecture-during-an-s/#cutover-owner
+  related_label: Find the owner of a return after cutover
 ---
 
-Take an order IDoc whose acknowledgement went missing. The sender can show that it sent the message. The receiver may already have created the sales order. Before replacing the IDoc with an API, trace the customer’s order reference into the receiving system. That reference is how you will distinguish a missing order from a duplicate during cutover.
+A buyer sends one order as an IDoc and gets no acknowledgement. The receiving system may already hold the order. Replacing the interface with an API will not tell you what happened to the original request.
+
+Carry the buyer’s order reference through the cutover plan. Use it to reconcile the old route, the new route and the receiving document before deciding what can safely be retired.
 
 ## Old protocol does not automatically mean bad architecture
 
@@ -145,6 +180,8 @@ The weaknesses appear when files are used for processes that require:
 The question is not whether files are old.
 
 It is whether batch behaviour fits the business requirement.
+
+{% include study-comparison.html %}
 
 ## Modernization begins with discovery
 

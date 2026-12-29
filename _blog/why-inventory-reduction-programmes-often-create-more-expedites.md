@@ -14,7 +14,7 @@ tags:
 canonical_url: https://dkharlanau.github.io/blog/why-inventory-reduction-programmes-often-create-more-expedites/
 status: reviewed
 verified: true
-last_modified_at: 2026-12-03
+last_modified_at: 2026-12-29
 last_reviewed: 2026-12-03
 robots: index,follow
 sitemap: true
@@ -30,9 +30,40 @@ reading_sections:
   - {label: "Build one inventory decision model", id: "build-one-inventory-decision-model"}
   - {label: "A strong first pilot", id: "a-strong-first-pilot"}
   - {label: "Product documentation", id: "sources-and-further-reading"}
+study_example:
+  comparison: true
+  anchor: buffer-gap
+  name: When does a smaller safety stock buffer cause an expedite?
+  description: A site consumes ten units a day. Its next receipt slips by three days, leaving 30 units of demand beyond the
+    original plan. A buffer of 30 covers the delay. A buffer of ten leaves 20 units to find elsewhere. The gap measures exposure
+    to this delay, not an optimal safety stock level.
+  citation: https://help.sap.com/docs/SAP_INTEGRATED_BUSINESS_PLANNING/252c83bbf8184915a56d4cdd0917ef06/cdbbdf46dc8d4212b97d0255f0af93a9.html
+  reference: Inventory optimization in SAP IBP
+  prompt: How much buffer was available when the delay began?
+  mode: measure
+  maximum: 30
+  unit: covered
+  remainder: short
+  cases:
+  - label: 30 units
+    value: 30
+    finding: The buffer covers all three days.
+    summary: Did the extra stock pay for itself?
+    detail: This delay used the full buffer. Compare the cost of holding it over several replenishment cycles with the disruptions
+      it prevented. A single incident cannot establish the best level.
+  - label: 10 units
+    value: 10
+    finding: The site runs short on the second day.
+    summary: Does the whole order need premium freight?
+    detail: Ten units cover day one. Check whether another site can release 20 units in time for days two and three. Price
+      the uncovered quantity before expediting the full replenishment.
+  related_example: /blog/how-to-reduce-transportation-costs-without-destroying-delivery/#consolidation-window
+  related_label: Check whether the replacement freight can meet the deadline
 ---
 
-A planner cuts safety stock and the inventory report improves. A week later a customer order needs premium freight. To judge the saving, take the same material and location through both reports. Compare the stock released with the extra transport cost and the delivery promise the planner had to protect.
+A planner releases inventory by lowering safety stock. A week later the same material needs premium freight. Did the business save money?
+
+Match the material, location and planning period in both reports. Reconstruct the receipt the planner expected, the demand that arrived before it and the quantity that actually needed faster transport. That is the starting point for comparing the saving with the service risk.
 
 ## Which stock can you release?
 {: #inventory-is-not-one-problem}
@@ -295,6 +326,8 @@ For each important lane or product, compare:
 Do not reduce the parameter merely because the average appears lower.
 
 A parameter should represent the planning purpose, not produce an attractive inventory calculation.
+
+{% include study-comparison.html %}
 
 ## Safety stock should not compensate for every operational defect
 

@@ -16,7 +16,7 @@ tags:
 canonical_url: https://dkharlanau.github.io/blog/why-master-data-distribution-fails-even-when-every-interface-is-green/
 status: reviewed
 verified: true
-last_modified_at: 2026-12-03
+last_modified_at: 2026-12-29
 last_reviewed: 2026-12-03
 robots: index,follow
 sitemap: true
@@ -34,9 +34,44 @@ reading_sections:
   - {label: "Reconcile key mappings", id: "reconcile-key-mappings"}
   - {label: "Ownership and distribution checklist", id: "master-data-ownership-and-distribution-checklist"}
   - {label: "Product documentation", id: "sources-and-further-reading"}
+study_example:
+  comparison: true
+  anchor: supplier-scope
+  name: Why is a replicated supplier missing from purchasing?
+  description: A supplier arrives in the target system, yet a buyer cannot use it in purchasing organisation P2. Compare P2
+    on the purchase order with the approved supplier scope, the outbound payload and the target record. A successful message
+    for P1 can coexist with a valid rejection in P2.
+  citation: https://help.sap.com/docs/SAP_MASTER_DATA_GOVERNANCE/db97296fe85d45f9b846e8cd2a580fbd/104bf4bff9c54d7796d266605a4111fd.html?locale=en-US
+  reference: Data replication in SAP Master Data Governance
+  prompt: Where does P2 first disappear?
+  mode: trace
+  stages: Scope|Payload|Target
+  cases:
+  - label: Approval
+    at: 0
+    finding: The request authorised the supplier for P1 only.
+    summary: Why would replay change nothing?
+    detail: The outbound message may have carried exactly what was approved. Ask the purchasing owner whether P2 should be
+      added before requesting a new distribution.
+  - label: Message
+    at: 1
+    finding: P2 was approved but the payload contains only P1.
+    summary: What should the integration team compare?
+    detail: Check the effective version of the approved record against the selection and mapping used for this destination.
+      Identify the first step that omitted P2.
+  - label: Receiver
+    at: 2
+    finding: The payload contains P2 but the active target record does not.
+    summary: Which result matters at the target?
+    detail: Match the supplier key and inspect the application response for that organisational segment. A transport receipt
+      alone cannot explain a rejected extension.
+  related_example: /blog/where-should-mapping-logic-live-in-modern-sap-integrations/#mapping-meaning
+  related_label: Distinguish an incorrect source value from a mapping rule
 ---
 
-A supplier exists in S/4HANA and the replication log shows success. A buyer still cannot use the supplier on a purchase order. Start with the purchasing organisation on that order. Check which system owns the required attributes, what was sent, and what the target actually stored for that organisation.
+A buyer cannot use a supplier on a purchase order, even though the supplier exists in S/4HANA and the replication log is green. Ask for the purchasing organisation on that order before opening the integration monitor.
+
+Follow that organisation through approval, distribution and the active target record. The first missing piece tells you who can correct the problem and whether another transmission would help.
 
 ## Who owns a particular field?
 {: #single-source-of-truth-is-usually-too-vague}
@@ -196,6 +231,8 @@ Ownership should include responsibility for:
 A steward may operate the daily process.
 
 The owner remains accountable for the standard.
+
+{% include study-comparison.html %}
 
 ## Central governance does not require central maintenance of every field
 
