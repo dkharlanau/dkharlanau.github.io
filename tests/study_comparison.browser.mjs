@@ -176,6 +176,26 @@ try {
     assert.deepEqual(motion,[]);
     await page.setViewportSize({width:320,height:640});
     assert.ok((await status.innerText()).includes(results.at(-1)));
+    if (name==='scale-break' || name==='ewm-dock-proof') {
+      // Widen the article without helping the component by scrolling it
+      // into view. A second layout pass used to move focus off screen.
+      const choice = buttons.last();
+      await choice.focus();
+      await page.waitForTimeout(350);
+      await page.setViewportSize({width:1440,height:980});
+      await page.waitForTimeout(150);
+      assert.ok(await choice.evaluate(button=>{
+        const box = button.getBoundingClientRect();
+        return button===document.activeElement && box.bottom<=innerHeight &&
+          box.top>=document.querySelector('.site-header').getBoundingClientRect().bottom;
+      }),name+' focus after widening');
+      // The focused control must not pull a reader back from another section.
+      await page.mouse.wheel(0,-1900);
+      await page.waitForTimeout(200);
+      await page.setViewportSize({width:390,height:844});
+      await page.waitForTimeout(200);
+      assert.ok(await choice.evaluate(b=>b.getBoundingClientRect().top>innerHeight),name+' scroll away');
+    }
     await page.emulateMedia({reducedMotion:'no-preference'});
     await plain.goto(url);
     assert.equal(await plain.locator('.study-comparison').count(),0);
