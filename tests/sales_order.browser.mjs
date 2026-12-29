@@ -12,7 +12,13 @@ const browser=await launchBrowser();
 const rows=[],failures=[];
 const verify=(ok,...args)=>{if(!ok)failures.push(args)};
 async function settle(page){
-  await page.evaluate(()=>document.fonts.ready.then(()=>true));
+  await page.evaluate(async()=>{
+    await document.fonts.ready;
+    await Promise.all([...document.images].filter(image=>{
+      const r=image.getBoundingClientRect();
+      return r.width&&r.height&&r.top<innerHeight&&r.bottom>0&&image.src.startsWith(location.origin+'/');
+    }).map(image=>image.decode()));
+  });
 }
 async function check(page,label,selector=anchor){
   await settle(page);
