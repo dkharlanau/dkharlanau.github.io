@@ -10,7 +10,7 @@ review_method: agent_source_review
 robots: index,follow
 sitemap: true
 search_intent: "How to structure and test a thin RAP validation handler"
-last_modified_at: 2026-12-13
+last_modified_at: 2026-12-29
 last_reviewed: 2026-12-13
 level: 2
 hide_global_cta: true
@@ -18,6 +18,39 @@ tags: [sap, abap, rap, design-patterns, software-architecture]
 related:
   - /atlas/sap/development-patterns/
   - /labs/enterprise-context/development/
+study_example:
+  comparison: true
+  anchor: rap-failed-key
+  name: Which RAP instance failed validation?
+  description: A thin RAP handler validates two instances, A and B. Only B violates the policy. The rule can correctly reject
+    B while the handler attaches the error to A. Test the policy decision and then check that FAILED and REPORTED both refer
+    to B in this validation example.
+  citation: https://help.sap.com/docs/abap-cloud/abap-rap/validations
+  reference: RAP Validations — SAP Help
+  prompt: Which test passed?
+  mode: trace
+  stages: Rule|Key|Message
+  cases:
+  - label: Policy only
+    at: 0
+    finding: The rule detects the violation in B.
+    summary: What is still untested?
+    detail: The rule received values without the framework response mapping. It cannot prove which instance key the handler
+      will use when processing two rows together.
+  - label: Wrong key
+    at: 1
+    finding: The handler marks A even though B broke the rule.
+    summary: How do I expose a row mix-up?
+    detail: Reverse the input order. Check the failed key against B in both runs and verify that A remains clear. A test with
+      one instance can hide an index error.
+  - label: Matched key
+    at: 2
+    finding: Both the failure and the message identify B.
+    summary: What should the user be able to correct?
+    detail: Check that the message identifies the offending value on B. A message count of one would also pass if the error
+      appeared on the wrong row.
+  related_example: /atlas/sap/development-patterns/specification/#partner-eligibility
+  related_label: Isolate one condition in the partner eligibility rule
 ---
 
 <nav class="breadcrumbs" aria-label="Breadcrumb">
@@ -33,6 +66,8 @@ related:
 ## The situation
 
 A RAP validation method reads data, calculates policy, performs remote calls, modifies another BO and commits. Most of these activities should not be in the validation, and some are prohibited.
+
+{% include study-comparison.html %}
 
 ## Classes and responsibilities
 

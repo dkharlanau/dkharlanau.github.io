@@ -47,5 +47,191 @@
       "ten minutes",
       "15 minutes too old"
     ]
+  },
+  {
+    "file": "atlas/concepts/cdc-change-data-capture.md",
+    "anchor": "delta-handoff",
+    "question": "How can a green delta load miss a change?",
+    "answers": [
+      "The replica reaches 55 when it applies change 101.",
+      "Change 101 falls into the gap."
+    ]
+  },
+  {
+    "file": "atlas/concepts/data-lineage.md",
+    "anchor": "margin-lineage",
+    "question": "Which way should I trace margin lineage?",
+    "answers": [
+      "Trace the 80 back to the cost record.",
+      "Find reports that depend on the cost field."
+    ]
+  },
+  {
+    "file": "atlas/concepts/data-quality-controls.md",
+    "anchor": "supplier-denominator",
+    "question": "Can three supplier exceptions mean a worse rate?",
+    "answers": [
+      "Five fewer records fail across the original population.",
+      "Three divided by 30 gives one failure in ten."
+    ]
+  },
+  {
+    "file": "atlas/concepts/semantic-layer.md",
+    "anchor": "open-order-measures",
+    "question": "How much order value is still open?",
+    "answers": [
+      "Subtract delivered value from the order value.",
+      "Subtract billed value from delivered value."
+    ]
+  },
+  {
+    "file": "atlas/concepts/dead-letter-queue.md",
+    "anchor": "replay-decision",
+    "question": "Should a failed message go back on the queue?",
+    "answers": [
+      "The mapping still rejects this unit.",
+      "An order already exists for the business key."
+    ]
+  },
+  {
+    "file": "atlas/concepts/event-driven-architecture.md",
+    "anchor": "outbox-crash",
+    "question": "What survives a crash before event publication?",
+    "answers": [
+      "The order survives without a pending event.",
+      "The pending outbox entry survives the crash."
+    ]
+  },
+  {
+    "file": "atlas/concepts/idempotency.md",
+    "anchor": "request-intent",
+    "question": "When does req-042 stop being a retry?",
+    "answers": [
+      "The same intent matches the saved result.",
+      "The quantity conflicts with the saved intent."
+    ]
+  },
+  {
+    "file": "atlas/concepts/retry-and-error-handling.md",
+    "anchor": "nested-retry-budget",
+    "question": "How can three retries become sixteen calls?",
+    "answers": [
+      "One incoming request starts one set of four attempts.",
+      "Four caller attempts each start a fresh set of four."
+    ]
+  },
+  {
+    "file": "atlas/concepts/sap-event-driven-architecture.md",
+    "anchor": "invoice-event-evidence",
+    "question": "How far did the supplier invoice event travel?",
+    "answers": [
+      "The event reached the subscription.",
+      "The consumer created the expected notice.",
+      "There is no matched record to place on the path."
+    ]
+  },
+  {
+    "file": "atlas/concepts/synchronous-vs-asynchronous-integration.md",
+    "anchor": "accepted-import",
+    "question": "What does HTTP 202 prove about an import?",
+    "answers": [
+      "The final line results are still unknown.",
+      "One posted line needs protection from a second create."
+    ]
+  },
+  {
+    "file": "atlas/diagnostics/sap-idoc-status-diagnostics.md",
+    "anchor": "idoc-direction",
+    "question": "How can IDoc status 03 coexist with status 51?",
+    "answers": [
+      "The sender handed the data to the port.",
+      "The inbound record shows an application error.",
+      "The receiving application reports a posted document."
+    ]
+  },
+  {
+    "file": "atlas/diagnostics/sap-workflow-diagnostics.md",
+    "anchor": "approval-activation",
+    "question": "Where did the MDG change stop after approval?",
+    "answers": [
+      "Approval is the last confirmed checkpoint.",
+      "The hub already holds the requested change."
+    ]
+  },
+  {
+    "file": "atlas/sap/development-patterns/adapter.md",
+    "anchor": "adapter-failure",
+    "question": "Did the customer adapter find no record or get no answer?",
+    "answers": [
+      "The adapter can map a confirmed absence.",
+      "The call started but absence remains unproven."
+    ]
+  },
+  {
+    "file": "atlas/sap/development-patterns/decorator.md",
+    "anchor": "decorator-trace",
+    "question": "Did the gateway fail or did its tracing decorator fail?",
+    "answers": [
+      "The caller has no confirmed receipt.",
+      "The receipt already exists when logging fails."
+    ]
+  },
+  {
+    "file": "atlas/sap/development-patterns/specification.md",
+    "anchor": "partner-eligibility",
+    "question": "Why can an active partner fail the eligibility specification?",
+    "answers": [
+      "The status condition fails even with permission.",
+      "An active partner can still be marked for deletion.",
+      "Permission for one organisation does not cover another."
+    ]
+  },
+  {
+    "file": "atlas/sap/development-patterns/thin-rap-handler.md",
+    "anchor": "rap-failed-key",
+    "question": "Which RAP instance failed validation?",
+    "answers": [
+      "The rule detects the violation in B.",
+      "The handler marks A even though B broke the rule.",
+      "Both the failure and the message identify B."
+    ]
+  },
+  {
+    "file": "atlas/sap/development-patterns/unit-of-work.md",
+    "anchor": "rollback-boundary",
+    "question": "What survives a unit of work rollback?",
+    "answers": [
+      "The audit failure prevents the commit and the send.",
+      "The notification escaped before the rollback."
+    ]
+  },
+  {
+    "file": "atlas/concepts/event-catalog.md",
+    "anchor": "invoice-contract",
+    "question": "Can a catalog entry prove an invoice event is live?",
+    "answers": [
+      "The event type is documented.",
+      "The producer recorded a publication attempt.",
+      "The test invoice reached the subscribed queue."
+    ]
+  },
+  {
+    "file": "_blog/why-green-interfaces-still-produce-broken-business-processes.md",
+    "anchor": "green-order-gap",
+    "question": "Where did the green order stop?",
+    "answers": [
+      "The order exists in SAP.",
+      "The broker accepted the event but picking remains unconfirmed.",
+      "After repair the warehouse released both lines for picking."
+    ]
+  },
+  {
+    "file": "atlas/concepts/point-to-point-vs-middleware-vs-event-bus.md",
+    "anchor": "price-recovery",
+    "question": "How many applications applied the new price?",
+    "answers": [
+      "One application is still on the old version.",
+      "All three now show the intended version."
+    ]
   }
 ]

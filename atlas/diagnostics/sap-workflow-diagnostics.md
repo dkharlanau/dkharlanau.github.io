@@ -2,7 +2,7 @@
 layout: default
 title: "SAP Workflow Diagnostics"
 description: "Troubleshoot SAP Business Workflow work items in ERROR, STARTED, or In Process: SWIA, SWPC, SWPR, runtime checks, and safe MDG change request recovery."
-last_modified_at: 2026-12-12
+last_modified_at: 2026-12-29
 permalink: /atlas/diagnostics/sap-workflow-diagnostics/
 atlas_section: diagnostics
 domain: SAP AMS
@@ -26,6 +26,33 @@ related:
   - /atlas/diagnostics/sap-application-log-diagnostics/
 robots: index,follow
 sitemap: true
+study_example:
+  comparison: true
+  anchor: approval-activation
+  name: Where did the MDG change stop after approval?
+  description: Imagine an approved supplier address change in SAP MDG. The receiving system still shows the old street. Check
+    the active supplier in the hub first. If the new street is active there, investigate replication. If the hub still shows
+    the old street, inspect the activation step before touching outbound processing.
+  citation: https://help.sap.com/docs/SAP_MASTER_DATA_GOVERNANCE/db97296fe85d45f9b846e8cd2a580fbd/c39fd020cc704b3f85d142804ae9f792.html
+  reference: 'SAP Help: MDG Workflow Log'
+  prompt: What does the active supplier show?
+  mode: trace
+  stages: Approval|Hub|Target
+  cases:
+  - label: Old street
+    at: 0
+    finding: Approval is the last confirmed checkpoint.
+    summary: Which background step needs attention?
+    detail: Open the change request log with background steps visible. Match the request to its activation work item and application
+      log. Confirm that the change was due to take effect by the time of the check.
+  - label: New street
+    at: 1
+    finding: The hub already holds the requested change.
+    summary: How do I isolate the missing target update?
+    detail: Check whether this supplier belongs in the target scope. Then follow the outbound record to the receiving application
+      using the same supplier and change reference.
+  related_example: /atlas/diagnostics/sap-idoc-status-diagnostics/#idoc-direction
+  related_label: Read the receiving status when replication uses IDocs
 ---
 <nav class="breadcrumbs" aria-label="Breadcrumb">
   <ol>
@@ -143,6 +170,8 @@ sitemap: true
       <summary>Practice decision: what if SWPC returns no workflow?</summary>
       <p>Do not conclude that SWPC is broken or that manual completion is safe. Confirm whether the top-level workflow meets SWPC's selection/age criteria; revisit the In Process background item in SWIA and the runtime evidence. SAP KBA 3227538 documents a scenario with no matching SWPC entry after a system copy. Escalate to the workflow/Basis owner with the technical work item, CR status, and supporting logs rather than creating a new approval or activation step by guesswork.</p>
     </details>
+
+{% include study-comparison.html %}
 
     <h2>Safe actions and common traps</h2>
     <ul>

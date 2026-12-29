@@ -9,7 +9,7 @@ verified: true
 review_method: agent_source_review
 robots: index,follow
 sitemap: true
-last_modified_at: 2026-12-13
+last_modified_at: 2026-12-29
 last_reviewed: 2026-12-13
 level: 2
 search_intent: "How to use a decorator for ABAP service tracing"
@@ -18,6 +18,33 @@ tags: [sap, abap, rap, cap, design-patterns, software-architecture]
 related:
   - /atlas/sap/development-patterns/
   - /labs/enterprise-context/development/
+study_example:
+  comparison: true
+  anchor: decorator-trace
+  name: Did the gateway fail or did its tracing decorator fail?
+  description: A tracing decorator wraps an outbound gateway. The gateway sends an order and returns a receipt. The trace
+    writer then fails. If that failure replaces the receipt, the caller may resend an order that already exists. Here tracing
+    is optional and the gateway result must reach the caller.
+  citation: https://refactoring.guru/design-patterns/decorator
+  reference: Decorator — Refactoring.Guru
+  prompt: Which operation failed?
+  mode: trace
+  stages: Send|Receipt|Trace
+  cases:
+  - label: Gateway call
+    at: 0
+    finding: The caller has no confirmed receipt.
+    summary: What must the wrapper preserve?
+    detail: Propagate the original gateway failure according to its contract. A timeout can leave the remote result unknown,
+      so check the order reference before authorising a retry.
+  - label: Trace write
+    at: 2
+    finding: The receipt already exists when logging fails.
+    summary: How would I test the decorator?
+    detail: Return a known receipt from a fake gateway and make the trace writer fail. Assert one send and the original receipt.
+      Report the tracing failure separately.
+  related_example: /atlas/concepts/idempotency/#request-intent
+  related_label: Check the intent before retrying a create
 ---
 
 <nav class="breadcrumbs" aria-label="Breadcrumb">
@@ -33,6 +60,8 @@ related:
 ## The situation
 
 A working outbound gateway needs correlation tracing and duration measurement. Adding tracing code to every business method risks changing the result contract.
+
+{% include study-comparison.html %}
 
 ## Classes and responsibilities
 

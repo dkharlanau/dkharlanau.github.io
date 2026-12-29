@@ -28,6 +28,21 @@
     };
   }
 
+  function measure(plot, intro, cases) {
+    const maximum = number(intro.dataset.max);
+    const unit = intro.dataset.unit?.trim();
+    if (!maximum || !unit || cases.some(c => !c.finding || !(number(c.value) <= maximum))) return;
+    const legend = add(plot, 'div', 'legend');
+    const value = add(legend, 'b', 'age');
+    add(legend, 'span', 'bound', 'Scale 0–' + maximum);
+    const fill = add(add(plot, 'div', 'bar'), 'div', 'fill');
+    return c => {
+      value.textContent = c.value + ' ' + unit;
+      fill.style.transform = 'scaleX(' + number(c.value) / maximum + ')';
+      return value.textContent + '. ' + c.finding;
+    };
+  }
+
   function quantity(plot, intro, cases) {
     const total = number(intro.querySelector('data')?.value);
     if (!total || cases.some(c => !c.finding || !(number(c.early) + number(c.later) <= total))) return;
@@ -69,7 +84,7 @@
   }
 
   for (const intro of document.querySelectorAll('[data-study-compare]')) {
-    const build = {trace, quantity, limit}[intro.dataset.studyCompare];
+    const build = {trace, quantity, limit, measure}[intro.dataset.studyCompare];
     const cases = [];
     for (let el = intro.nextElementSibling; el && !el.matches('h2,h3,[data-study-compare]'); el = el.nextElementSibling) {
       if (el.hasAttribute('data-case')) cases.push(el.dataset);

@@ -20,8 +20,8 @@ status: reviewed
 verified: true
 review_method: agent_source_review
 last_reviewed: 2026-12-13
-last_modified_at: 2026-12-13
-content_updated_at: 2026-12-13
+last_modified_at: 2026-12-29
+content_updated_at: 2026-12-29
 search_intent: "What is event-driven architecture and how do delivery, consistency and recovery work?"
 related:
   - /atlas/maps/event-driven-architecture-map/
@@ -33,6 +33,33 @@ related:
   - /atlas/concepts/dead-letter-queue/
   - /atlas/sap/business-events/
   - /atlas/sap/sap-integration-suite/
+study_example:
+  comparison: true
+  anchor: outbox-crash
+  name: What survives a crash before event publication?
+  description: An order commits and the process stops before it publishes OrderCreated. A separate publish call leaves no
+    durable reminder. A transactional outbox stores the event alongside the order in the same local transaction. After restart
+    a relay can find the pending event and publish it.
+  citation: https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/transactional-outbox.html
+  reference: Transactional outbox pattern
+  prompt: What did the transaction save?
+  mode: trace
+  stages: Order|Outbox|Broker
+  cases:
+  - label: Order only
+    at: 0
+    finding: The order survives without a pending event.
+    summary: How would I find the missing event?
+    detail: Compare committed order IDs with publication records for the affected interval. A quiet broker cannot distinguish
+      a missing publication from a morning with no orders.
+  - label: Order and event
+    at: 1
+    finding: The pending outbox entry survives the crash.
+    summary: Could the consumer see the event twice?
+    detail: Yes. The relay might publish and then stop before recording success. Retain the event ID across attempts so the
+      consumer can recognise the repeated delivery.
+  related_example: /atlas/concepts/idempotency/#request-intent
+  related_label: Follow a repeated delivery into the receiver
 ---
 
 # Event-Driven Architecture
@@ -66,6 +93,8 @@ A useful event flow is more than producer → broker → consumer:
 Each boundary can succeed while a later one fails. A producer can publish successfully while a consumer is offline. A broker can deliver a message while the consumer rejects the payload. The consumer can finish technically while its business update is rejected by the target system.
 
 This is why “the event was sent” is weak evidence. For an important flow, we need to know what state was committed at each boundary.
+
+{% include study-comparison.html %}
 
 ## One flow contains several contracts
 

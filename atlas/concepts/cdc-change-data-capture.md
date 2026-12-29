@@ -18,7 +18,7 @@ status: reviewed
 verified: true
 review_method: agent_source_review
 last_reviewed: 2026-12-13
-last_modified_at: 2026-12-13
+last_modified_at: 2026-12-29
 author: Dzmitryi Kharlanau
 search_intent: "How does SAP CDC keep an initial load and subsequent changes consistent?"
 robots: index,follow
@@ -39,6 +39,33 @@ related:
   - /atlas/sap/business-events/
   - /atlas/sap/sap-s4hana/
   - /atlas/sap/sap-datasphere/
+study_example:
+  comparison: true
+  anchor: delta-handoff
+  name: How can a green delta load miss a change?
+  description: A change data capture (CDC) example starts with a snapshot at position 100. A balance of 40 becomes 55 at position
+    101 while the copy runs. If the first delta starts at 102, the replica still shows 40. The job can process every change
+    it received and still miss the one that mattered.
+  citation: https://help.sap.com/docs/data-intelligence-cloud/sap-data-intelligence-abap-integration-guide/55b2a17f987744cba62903e97dd99aae.html
+  reference: Loading and Replicating Data from ABAP CDS Views in SAP S/4HANA
+  prompt: Where does the delta reader start?
+  mode: trace
+  stages: Copy|Change|Replica
+  cases:
+  - label: Start at 101
+    at: 2
+    finding: The replica reaches 55 when it applies change 101.
+    summary: How do I prove the copy caught up?
+    detail: Compare the same account at a common cutoff. Keep both the snapshot boundary and the first applied change so you
+      can explain how the value arrived.
+  - label: Start at 102
+    at: 1
+    finding: Change 101 falls into the gap.
+    summary: Why will a successful rerun still show 40?
+    detail: Reading from 102 again skips the same update. Check how the connector defines its starting position before planning
+      a repair. The positions here are illustrative.
+  related_example: /atlas/concepts/data-lineage/#margin-lineage
+  related_label: Trace the stale balance back from a report
 ---
 
 # Change Data Capture (CDC)
@@ -56,6 +83,8 @@ That distinction matters in SAP landscapes because several technologies can part
 A CDC process normally starts with an initial load. That gives the target its baseline. After that point, delta processing applies only records that changed. The difficult part is the boundary between the two: changes can continue in the source while the initial copy is being built, so the capture mechanism must make sure those changes are not lost during the handover.
 
 The target also needs enough information to reproduce the source state. An insert must create a record, an update must identify the record that changed, and a delete must remove or invalidate the corresponding target record. Keys, change order, delete handling, and restart behavior therefore matter as much as replication speed. A pipeline that is only “fast” can still be wrong if it misses deletes or resumes from the wrong position.
+
+{% include study-comparison.html %}
 
 ## Separate change capture, delivery and business events
 

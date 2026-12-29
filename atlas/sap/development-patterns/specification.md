@@ -11,13 +11,46 @@ level: 2
 robots: index,follow
 sitemap: true
 search_intent: "How to model a reusable eligibility rule with the specification pattern in ABAP"
-last_modified_at: 2026-12-13
+last_modified_at: 2026-12-29
 last_reviewed: 2026-12-13
 hide_global_cta: true
 tags: [sap, abap, rap, cap, design-patterns, software-architecture]
 related:
   - /atlas/sap/development-patterns/
   - /labs/enterprise-context/development/
+study_example:
+  comparison: true
+  anchor: partner-eligibility
+  name: Why can an active partner fail the eligibility specification?
+  description: For this handoff a partner must be active, clear of a deletion flag and permitted for the target organisation.
+    Start with a partner that meets all three conditions. Change one fact at a time to see which rule blocks the handoff.
+    The markers identify conditions. The checks can run in any order.
+  citation: https://martinfowler.com/apsupp/spec.pdf
+  reference: Specifications — Eric Evans and Martin Fowler
+  prompt: Which fact changes for this partner?
+  mode: trace
+  stages: Status|Flag|Scope
+  cases:
+  - label: Inactive
+    at: 0
+    finding: The status condition fails even with permission.
+    summary: Which fixture isolates the status rule?
+    detail: Keep the deletion flag clear and retain permission for the target. Changing just the active state back should
+      restore eligibility.
+  - label: Deletion flag
+    at: 1
+    finding: An active partner can still be marked for deletion.
+    summary: Why test this separately?
+    detail: A check of active status alone would pass this partner. A test with both flags failing could miss the omission
+      of the deletion rule.
+  - label: Other target
+    at: 2
+    finding: Permission for one organisation does not cover another.
+    summary: What belongs in the test input?
+    detail: Evaluate the same partner for two named organisations with different permissions. A result cached by partner alone
+      could return the first answer twice.
+  related_example: /atlas/sap/development-patterns/thin-rap-handler/#rap-failed-key
+  related_label: Connect a failed rule to the right RAP instance
 ---
 
 <nav class="breadcrumbs" aria-label="Breadcrumb">
@@ -33,6 +66,8 @@ related:
 ## The situation
 
 In this hypothetical contract, a team considers a partner eligible for a particular handoff only when it is active, not marked for deletion and permitted for the target organization. The team wants to reuse that project-specific rule in more than one workflow. These flags and criteria are illustrative, not a general SAP replication rule.
+
+{% include study-comparison.html %}
 
 ## Classes and responsibilities
 

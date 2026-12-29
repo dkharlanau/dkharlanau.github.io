@@ -1564,7 +1564,7 @@
       "status": "reviewed",
       "verified": true,
       "last_reviewed": "2026-12-03",
-      "last_modified_at": "2026-12-12",
+      "last_modified_at": "2026-12-29",
       "author": "Dzmitryi Kharlanau",
       "tags": [
         "sap-integration-architecture",
@@ -3317,7 +3317,7 @@
       "status": "reviewed",
       "verified": true,
       "last_reviewed": "2026-12-13",
-      "last_modified_at": "2026-12-13",
+      "last_modified_at": "2026-12-29",
       "author": "Dzmitryi Kharlanau",
       "tags": [
         "concept",
@@ -3410,7 +3410,7 @@
       "status": "reviewed",
       "verified": true,
       "last_reviewed": "2026-12-13",
-      "last_modified_at": "2026-12-13",
+      "last_modified_at": "2026-12-29",
       "author": "Dzmitryi Kharlanau",
       "tags": [
         "concept",
@@ -3502,7 +3502,7 @@
       "status": "reviewed",
       "verified": true,
       "last_reviewed": "2026-12-10",
-      "last_modified_at": "2026-12-10",
+      "last_modified_at": "2026-12-29",
       "author": "Dzmitryi Kharlanau",
       "tags": [
         "concept",
@@ -3523,7 +3523,7 @@
       "status": "reviewed",
       "verified": true,
       "last_reviewed": "2026-12-13",
-      "last_modified_at": "2026-12-13",
+      "last_modified_at": "2026-12-29",
       "author": "Dzmitryi Kharlanau",
       "tags": [
         "concept",
@@ -3614,7 +3614,7 @@
       "status": "reviewed",
       "verified": true,
       "last_reviewed": "2026-12-13",
-      "last_modified_at": "2026-12-13",
+      "last_modified_at": "2026-12-29",
       "author": "Dzmitryi Kharlanau",
       "tags": [
         "concept",
@@ -3676,7 +3676,7 @@
       "status": "reviewed",
       "verified": true,
       "last_reviewed": "2026-12-13",
-      "last_modified_at": "2026-12-13",
+      "last_modified_at": "2026-12-29",
       "author": "Dzmitryi Kharlanau",
       "tags": [
         "concept",
@@ -3723,7 +3723,7 @@
       "status": "reviewed",
       "verified": true,
       "last_reviewed": "2026-12-10",
-      "last_modified_at": "2026-12-27",
+      "last_modified_at": "2026-12-29",
       "author": "Dzmitryi Kharlanau",
       "tags": [
         "concept",
@@ -3828,7 +3828,7 @@
       "status": "reviewed",
       "verified": true,
       "last_reviewed": "2026-12-13",
-      "last_modified_at": "2026-12-27",
+      "last_modified_at": "2026-12-29",
       "author": "Dzmitryi Kharlanau",
       "tags": [
         "concept",
@@ -3894,7 +3894,7 @@
       "status": "reviewed",
       "verified": true,
       "last_reviewed": "2026-12-13",
-      "last_modified_at": "2026-12-13",
+      "last_modified_at": "2026-12-29",
       "author": "Dzmitryi Kharlanau",
       "tags": [
         "concept",
@@ -3999,7 +3999,7 @@
       "status": "reviewed",
       "verified": true,
       "last_reviewed": "2026-12-13",
-      "last_modified_at": "2026-12-13",
+      "last_modified_at": "2026-12-29",
       "author": "Dzmitryi Kharlanau",
       "tags": [
         "concept",
@@ -4353,7 +4353,7 @@
       "status": "reviewed",
       "verified": true,
       "last_reviewed": "2026-12-13",
-      "last_modified_at": "2026-12-13",
+      "last_modified_at": "2026-12-29",
       "author": "Dzmitryi Kharlanau",
       "tags": [
         "concept",
@@ -4441,7 +4441,7 @@
       "status": "reviewed",
       "verified": true,
       "last_reviewed": "2026-12-10",
-      "last_modified_at": "2026-12-10",
+      "last_modified_at": "2026-12-29",
       "author": "Dzmitryi Kharlanau",
       "tags": [
         "concept",
@@ -5623,7 +5623,7 @@
       "status": "reviewed",
       "verified": true,
       "last_reviewed": "2026-06-13",
-      "last_modified_at": "2026-12-12",
+      "last_modified_at": "2026-12-29",
       "author": "Dzmitryi Kharlanau",
       "tags": [
         "integration",
@@ -7777,7 +7777,7 @@
       "status": "reviewed",
       "verified": true,
       "last_reviewed": "2026-12-12",
-      "last_modified_at": "2026-12-12",
+      "last_modified_at": "2026-12-29",
       "author": "Dzmitryi Kharlanau",
       "tags": [
         "diagnostics",
@@ -8105,7 +8105,7 @@
       "status": "reviewed",
       "verified": true,
       "last_reviewed": "2026-12-13",
-      "last_modified_at": "2026-12-13",
+      "last_modified_at": "2026-12-29",
       "author": "Dzmitryi Kharlanau",
       "tags": [
         "sap",
@@ -8327,7 +8327,7 @@
       "status": "reviewed",
       "verified": true,
       "last_reviewed": "2026-12-13",
-      "last_modified_at": "2026-12-13",
+      "last_modified_at": "2026-12-29",
       "author": "Dzmitryi Kharlanau",
       "tags": [
         "sap",
@@ -8727,7 +8727,7 @@
       "status": "reviewed",
       "verified": true,
       "last_reviewed": "2026-12-13",
-      "last_modified_at": "2026-12-13",
+      "last_modified_at": "2026-12-29",
       "author": "Dzmitryi Kharlanau",
       "tags": [
         "sap",
@@ -8907,7 +8907,7 @@
       "status": "reviewed",
       "verified": true,
       "last_reviewed": "2026-12-13",
-      "last_modified_at": "2026-12-13",
+      "last_modified_at": "2026-12-29",
       "author": "Dzmitryi Kharlanau",
       "tags": [
         "sap",
@@ -8996,7 +8996,7 @@
       "status": "reviewed",
       "verified": true,
       "last_reviewed": "2026-12-13",
-      "last_modified_at": "2026-12-13",
+      "last_modified_at": "2026-12-29",
       "author": "Dzmitryi Kharlanau",
       "tags": [
         "sap",

@@ -30,8 +30,8 @@ review_method: agent_source_review
 expert_context:
   enabled: false
 last_reviewed: '2026-12-10'
-last_modified_at: '2026-12-10'
-content_updated_at: '2026-12-10'
+last_modified_at: 2026-12-29
+content_updated_at: 2026-12-29
 source_links:
 - title: HTTP 202 Accepted
   url: https://datatracker.ietf.org/doc/html/rfc9110#section-15.3.3
@@ -41,6 +41,33 @@ source_links:
   url: https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/standard-queues.html
 - title: SAP Cloud Integration retry pattern
   url: https://help.sap.com/docs/cloud-integration/sap-cloud-integration/apply-retry-pattern
+study_example:
+  comparison: true
+  anchor: accepted-import
+  name: What does HTTP 202 prove about an import?
+  description: A client submits two lines and receives HTTP 202 Accepted. The service has accepted the request for processing.
+    In this example the later result shows that line one posted and line two failed. A single successful submission can therefore
+    leave a partially completed import.
+  citation: https://datatracker.ietf.org/doc/html/rfc9110#section-15.3.3
+  reference: HTTP 202 Accepted
+  prompt: What can the client see?
+  mode: trace
+  stages: Submit|Accept|Result
+  cases:
+  - label: 202 only
+    at: 1
+    finding: The final line results are still unknown.
+    summary: What should the client keep?
+    detail: Save the request reference and use the status mechanism agreed with the service. An HTTP response code cannot
+      tell you which line will fail later.
+  - label: Line results
+    at: 2
+    finding: One posted line needs protection from a second create.
+    summary: Can I submit both lines again?
+    detail: First match the posted item to its reference. Correct the rejected line and check whether the contract supports
+      a line-level retry or requires reconciliation of the whole import.
+  related_example: /blog/why-green-interfaces-still-produce-broken-business-processes/#green-order-gap
+  related_label: Trace an accepted order to its warehouse outcome
 ---
 
 # Synchronous vs asynchronous integration
@@ -61,6 +88,8 @@ If the user can submit an import and return later for the outcome, the service c
 - **What does success mean?** Interpret a synchronous response using its interface contract. With deferred work, verify the submission and the eventual business outcome separately.
 
 A queue can absorb a temporary difference between arrival and processing rates, but it has limits. Consumers, retention, dead-letter handling and recovery need an owner. Duplicate delivery and out-of-order processing are possible in some queue implementations. For example, Amazon SQS standard queues document at-least-once delivery and possible reordering. Another broker or configuration can have different guarantees. Test the actual route and consumer behavior.
+
+{% include study-comparison.html %}
 
 ## A synthetic order example
 

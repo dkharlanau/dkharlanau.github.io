@@ -9,7 +9,7 @@ verified: true
 review_method: agent_source_review
 robots: index,follow
 sitemap: true
-last_modified_at: 2026-12-13
+last_modified_at: 2026-12-29
 last_reviewed: 2026-12-13
 level: 2
 search_intent: "How to define SAP transaction boundaries and unit of work"
@@ -18,6 +18,33 @@ tags: [sap, abap, rap, cap, design-patterns, software-architecture]
 related:
   - /atlas/sap/development-patterns/
   - /labs/enterprise-context/development/
+study_example:
+  comparison: true
+  anchor: rollback-boundary
+  name: What survives a unit of work rollback?
+  description: An approval and its audit entry should succeed together. In this example the audit write fails. A rollback
+    undoes the approval in the same local transaction. An external notification sent before that failure can still tell someone
+    the approval succeeded. Draw the boundary around the writes the transaction owner actually controls.
+  citation: https://martinfowler.com/eaaCatalog/unitOfWork.html
+  reference: Unit of Work — Martin Fowler, Patterns of Enterprise Application Architecture
+  prompt: When does the notification leave?
+  mode: trace
+  stages: Prepare|Send|Commit
+  cases:
+  - label: After commit
+    at: 0
+    finding: The audit failure prevents the commit and the send.
+    summary: How do I verify the rollback?
+    detail: Force the audit write to fail. Read the approval in a fresh transaction and check that the original state remains.
+      The notification test double should record zero sends.
+  - label: Before commit
+    at: 1
+    finding: The notification escaped before the rollback.
+    summary: Can another rollback recall the message?
+    detail: The recipient may already have acted on it. Check the delivery reference and agree on a correction. For the next
+      design, record the intent locally and dispatch it after a successful commit.
+  related_example: /atlas/concepts/event-driven-architecture/#outbox-crash
+  related_label: Store the notification intent with the business change
 ---
 
 <nav class="breadcrumbs" aria-label="Breadcrumb">
@@ -63,6 +90,8 @@ Never put COMMIT WORK or COMMIT ENTITIES inside RAP handlers.
 ```
 
 `Z*` objects and data types are illustrative placeholders; this is a pattern sketch, not a copy-paste production implementation. Confirm syntax, available released APIs and runtime contracts in your target system.
+
+{% include study-comparison.html %}
 
 ## A boundary to test
 

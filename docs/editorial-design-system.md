@@ -158,6 +158,12 @@ diagrams).
   acceptable when each block is short; long explanations should resolve to two
   or one column. The sentence after a comparison group may be shown as a quiet
   memory rule when it summarizes the distinction.
+- **Reusable article examples** use `{% include study-comparison.html %}` at
+  the point where the reader has enough information to choose between cases.
+  Use the retry article for a fixed scale and the lineage article for a trace.
+  Keep the answer in the visible description and give each disclosure a
+  diagnostic follow-up. Cite the underlying mechanism separately from
+  fictional numbers. Link the next question to the relevant example anchor.
 - **Worked example comparisons** use the article's own table, figure or
   disclosures. The selected case moves a marker or changes a bar against a
   stable scale. Keep the result in words, leave unknown positions unmarked

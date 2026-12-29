@@ -20,8 +20,8 @@ status: reviewed
 verified: true
 review_method: agent_source_review
 last_reviewed: 2026-12-13
-last_modified_at: 2026-12-13
-content_updated_at: 2026-12-13
+last_modified_at: 2026-12-29
+content_updated_at: 2026-12-29
 search_intent: "How can SAP data lineage support root-cause and change-impact analysis?"
 related:
   - /atlas/maps/data-mesh-architecture-map/
@@ -30,6 +30,33 @@ related:
   - /atlas/concepts/data-product/
   - /atlas/sap/sap-datasphere/
   - /atlas/sap/sap-s4hana/
+study_example:
+  comparison: true
+  anchor: margin-lineage
+  name: Which way should I trace margin lineage?
+  description: Suppose a report shows a margin of 20 on sales of 100. Its view subtracts a cost of 80. To explain the result,
+    follow the cost field upstream to the source. To assess a proposed change to that field, follow its consumers downstream.
+    The same dependency answers two different questions.
+  citation: https://help.sap.com/docs/SAP_DATASPHERE/aca3ccb4b2f84eb8b6154e8fd2812c0e/5772386034824e2ba7146fe7b3109d21.html
+  reference: 'Catalog Concepts: Impact and Lineage'
+  prompt: What prompted the investigation?
+  mode: trace
+  stages: Cost|View|Report
+  cases:
+  - label: Unexpected margin
+    at: 0
+    finding: Trace the 80 back to the cost record.
+    summary: What if the source says 70?
+    detail: Match the item, currency and reporting date first. If they agree, inspect the view for an adjustment or a join
+      that changes the cost. A difference alone cannot tell you which.
+  - label: Planned change
+    at: 2
+    finding: Find reports that depend on the cost field.
+    summary: Which reports need a test?
+    detail: Follow the view into the margin measure. With sales fixed at 100, a cost of 70 should give 30 under this formula.
+      Check exported copies separately if the catalog stops at the report.
+  related_example: /atlas/concepts/semantic-layer/#open-order-measures
+  related_label: Check which business definition the report uses
 ---
 
 # Data Lineage
@@ -59,6 +86,8 @@ SAP Datasphere provides **Impact and Lineage Analysis** for supported catalog an
 This does not mean that every relationship in a landscape is automatically visible. The current Datasphere documentation notes, for example, that associations are not shown in the impact and lineage diagram. Coverage also depends on which systems and assets are represented in the catalog. We should treat the diagram as evidence of known dependencies, not as proof that no other dependency exists.
 
 In a hypothetical example, a sales analytic model shows an unexpected net-value figure. Start at the asset and use its lineage to identify candidate views and source objects. Then inspect the relevant model definitions and reconcile a sample against source records to determine where a filter, join or transformation changed the value. If a source field is to be removed, use the impact graph to find known dependent objects, then check the actual field usage and consult their owners. An object-level edge alone does not establish which field is used or prove the cause of an incorrect value.
+
+{% include study-comparison.html %}
 
 ## Granularity changes the answer
 

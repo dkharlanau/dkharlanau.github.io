@@ -2965,7 +2965,7 @@ The last step is often missed. A monitoring rule can be a detective control, but
 
 ## A small measurement example
 
-In a hypothetical review of 100 supplier records in an agreed scope, 8 fail a required-data rule. The exception rate is 8 / 100 = 8%. After correction, rerun the same rule on the same population: if 3 still fail, the rate is 3%. Record the rule version, scope and date; a changed population or rule can make the two rates incomparable. The rate measures that rule, not every aspect of supplier quality.
+Suppose eight of 100 suppliers fail a required-data rule. That gives a baseline of 8%. Keep the supplier IDs, rule version and run date. After correcting the records, the team reports just three failures. Before calling that an improvement, ask which records the team checked.
 
 ## What we would check when quality drops
 
@@ -4395,7 +4395,7 @@ The harder case is an uncertain outcome. A timeout means the caller did not rece
 
 ## Put the retry in one deliberate place
 
-An integration can retry at the application, middleware, adapter, queue, or receiver. Decide which layer owns automatic retries for each failure boundary. If several nested layers retry independently, attempts multiply: two layers allowing three retries each can produce up to 16 calls to the final receiver (four attempts at each layer), depending on where failures occur. This makes load, timing, and support records harder to reason about. Keep a single retry owner where the design allows it, and document any additional layer that performs retries for a different failure boundary.
+Start with one failed request and mark every place that can send it again. Check the application, middleware, adapter, queue and receiver. Assign one owner to each failure boundary. If a second layer also retries, document which failure it handles and how it counts attempts.
 
 SAP Integration Suite has several distinct mechanisms; there is no single Cloud Integration retry setting that describes them all:
 
