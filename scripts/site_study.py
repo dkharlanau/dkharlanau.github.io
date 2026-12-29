@@ -155,12 +155,16 @@ def scan(root, mapping, coverage, route=None):
         example = fm.get("study_example")
         source = None
         if example:
-            matches = [s["url"] for s in coverage["registers"].get(example["registry"], [])
-                       if s["id"] == example["source"] and s["status"] == "source_verified"
-                       and s["release"] and s["verified_at"]]
-            if len(matches) != 1 or verified.get(path, {}).get("study_anchor") != example["anchor"]:
+            if owner.endswith(".html") and verified.get(path, {}).get("study_anchor") != example["anchor"]:
                 raise ValueError(f"Check study source and verified inventory for {path}")
-            source = matches[0]
+            source = example.get("citation")
+            if example.get("registry"):
+                matches = [s["url"] for s in coverage["registers"].get(example["registry"], [])
+                           if s["id"] == example["source"] and s["status"] == "source_verified"
+                           and s["release"] and s["verified_at"]]
+                if len(matches) != 1 or source:
+                    raise ValueError(f"Expected one scoped source for {path}")
+                source = matches[0]
         rows = inspect(src.read_text(), url, evidence.get(url, {}), example, source, lab.get("review", []))
         if rows is None:
             skipped["other_schema"] += 1

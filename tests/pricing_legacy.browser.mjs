@@ -7,7 +7,7 @@ const {server, baseUrl} = await startStaticServer(resolve(process.argv[2] || '_s
 const browser = await launchBrowser();
 try {
   for (const javascriptEnabled of [true, false]) {
-    const context = await browser.newContext({viewport: {width: 390, height: 844}, javascriptEnabled});
+    const context = await browser.newContext({viewport: {width: 390, height: 844}, javaScriptEnabled: javascriptEnabled});
     await context.route('**/*', request => new URL(request.request().url()).origin === baseUrl
       ? request.continue() : request.abort());
     const page = await context.newPage();
@@ -23,6 +23,7 @@ try {
     await page.getByRole('heading', {name: 'Earlier reference links'}).waitFor({state: 'visible'});
     assert.ok(await panel.locator('a[href="https://help.sap.com/docs/PRODUCT_ID/19d48293097f4a2589433856b034dfa5/27072c300bcb425586e8da6f133f7a6f.html"]').count());
     assert.ok(await panel.locator('a[href="https://stoolkit.blogspot.com/2020/03/pricing-explained.html"]').count());
+    assert.equal(await page.evaluate(() => matchMedia('(scripting: enabled)').matches), javascriptEnabled);
     await context.close();
   }
   console.log('Pricing legacy anchors and reference links passed with and without JavaScript.');

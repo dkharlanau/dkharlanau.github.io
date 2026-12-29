@@ -7,7 +7,13 @@ status: reviewed
 verified: true
 robots: index,follow
 sitemap: true
-last_modified_at: 2026-10-01
+last_modified_at: 2026-12-29
+study_example:
+  anchor: invoice-split-evidence
+  name: "Why did two deliveries produce separate invoices?"
+  description: "For an unexpected invoice split, first confirm that both deliveries are eligible for the same billing run and target billing type. Use split analysis to identify the differing header or partner field. Compare its source and billing values before deciding who owns the difference."
+  registry: billing
+  source: SRC-SAP-BIL-SPLIT-ANALYSIS
 hide_global_cta: true
 enterprise_context_graph: true
 tags: [sap-s4hana, sap-sd, sales, diagnostics, lead-consulting, jit, returns, billing, eto]
@@ -96,6 +102,37 @@ semantic_links:
       <div><h3>5. Proof</h3><p>After the change, repeat the same path and prove that the corrected state produces the expected downstream result.</p></div>
     </div>
     <p class="ecg-caption"><strong>Rule:</strong> the first visible symptom and the root cause can live in different modules. Move backward only until you find the first wrong state; do not keep expanding the search after ownership is proven.</p>
+  </section>
+
+  {% assign split_case = graph.diagnostic_cases | where: "id", "SDC.BILL.02" | first %}
+  {% assign split_help = site.data.labs.enterprise_context.sources[page.study_example.registry].sources | where: "id", page.study_example.source | first %}
+  <section class="research-canvas__inventory" data-reveal>
+    <header>
+      <p class="research-canvas__eyebrow">Case {{ split_case.id | escape }}</p>
+      <h2 id="{{ page.study_example.anchor | escape }}">{{ page.study_example.name | escape }}</h2>
+      <p>{{ page.study_example.description | escape }}</p>
+    </header>
+    <p>Suppose a pair of deliveries combined yesterday. A comparable pair splits today. Both pairs passed the eligibility check. What would make you change the source data instead of the copy rule?</p>
+    <details class="study-answer">
+      <summary>1. Compare the two pairs</summary>
+      <div class="study-answer__body">
+        <p>In this example, split analysis identifies payment terms. The earlier pair had matching terms. The new billing headers differ. You have a field to trace, but you still need to know where its values first differed.</p>
+      </div>
+    </details>
+    <details class="study-answer">
+      <summary>2. The source items agree. Who investigates next?</summary>
+      <div class="study-answer__body">
+        <p>Compare the values supplied to billing with those on the resulting headers. If the difference first appears during transfer, ask the copy-control owner to trace how each header value was populated.</p>
+        <p>If the source values already differ, ask the field owner whether the difference is intentional. A legitimate difference may justify two invoices.</p>
+      </div>
+    </details>
+    <details class="study-answer">
+      <summary>3. Would a single invoice prove the fix?</summary>
+      <div class="study-answer__body">
+        <p>Repeat the pair that should combine. Then repeat a pair with an intentional split criterion. {{ split_case.diagnostic_path.last.decision | escape }}</p>
+      </div>
+    </details>
+    <p>See <a href="{{ split_help.url | escape }}">{{ split_help.title | escape }}</a> for {{ split_help.release_scope | escape }}. The two pairs illustrate the diagnostic method. Verify the actual split criterion in your system.</p>
   </section>
 
   <section class="research-canvas__inventory" data-reveal>

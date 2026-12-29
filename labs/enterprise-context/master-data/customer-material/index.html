@@ -8,7 +8,12 @@ status: reviewed
 verified: true
 review_method: agent_editorial_review
 last_reviewed: 2026-12-13
-last_modified_at: 2026-12-13
+last_modified_at: 2026-12-29
+study_example:
+  anchor: customer-material-translation
+  name: "Where did AX-4711 become FG-100045?"
+  description: "A customer-material record can map AX-4711 to FG-100045 without proving which system translated the reference. Compare the original customer message with the value entering SAP and the saved sales order item before changing the mapping."
+  citation: "https://help.sap.com/docs/SAP_S4HANA_ON-PREMISE/7b24a64d9d0941bda1afa753263d9e39/0f988925a9f446f8aa27e04eda4105d2.html"
 robots: index,follow
 sitemap: true
 hide_global_cta: true
@@ -67,10 +72,28 @@ semantic_links:
   </section>
 
   <section class="research-canvas__inventory" id="runtime" data-reveal>
-    <header><p class="research-canvas__eyebrow">Example</p><h2>Trace a customer reference into one sales item.</h2></header>
-    <p>Suppose a customer sends <code>AX-4711</code> for internal material <code>FG-100045</code>. This is a hypothetical case. First capture the customer, sales organization, distribution channel, entered reference and sales document type. Find the relevant relationship and compare its customer reference with the inbound value. Then inspect the saved item: which internal material, plant, quantity and unit actually appear?</p>
-    <p>Do not assume every channel resolves the reference in the same place. An interface may translate it before the order reaches SAP, and SAP material determination can also replace an entered customer material with an internal material. Check the channel contract, determination records and item evidence before changing a shared mapping.</p>
-    <div class="research-canvas__boundary"><span class="material-symbols-outlined" aria-hidden="true">fact_check</span><p><strong>Evidence boundary:</strong> a correct record is a candidate source, not proof of the value used on a particular order. Document type, configuration, extensions and manual changes can affect the result.</p></div>
+    <header>
+      <p class="research-canvas__eyebrow">Illustrative order item</p>
+      <h2 id="{{ page.study_example.anchor | escape }}">{{ page.study_example.name | escape }}</h2>
+      <p>{{ page.study_example.description | escape }}</p>
+    </header>
+    <figure class="atlas-process-map" aria-labelledby="translation-check">
+      <figcaption id="translation-check">Follow the same item through three checkpoints. The middle observation is missing.</figcaption>
+      <ol class="atlas-process-map__steps">
+        <li><strong>Customer message</strong><span>AX-4711</span><small>Confirm the sender, order and line reference.</small></li>
+        <li><strong>SAP input</strong><span>Unknown</span><small>Compare the customer reference and internal material fields after interface mapping.</small></li>
+        <li><strong>Saved item</strong><span>FG-100045</span><small>Check the plant, quantity and unit separately.</small></li>
+      </ol>
+    </figure>
+    <details class="study-answer" name="material-input">
+      <summary>The internal material already arrives as FG-100045</summary>
+      <div class="study-answer__body"><p>Trace the first message that contains the internal material. Compare the original line with the interface mapping and the channel contract. SAP received an internal value, but the saved item alone cannot show whether SAP also evaluated a record.</p></div>
+    </details>
+    <details class="study-answer" name="material-input">
+      <summary>Only the customer reference AX-4711 arrives</summary>
+      <div class="study-answer__body"><p>Check the customer, sales organization, distribution channel and document type. Compare the matching customer-material record with material determination, extensions and manual changes. Until you find evidence of the actual lookup, leave the mechanism open.</p></div>
+    </details>
+    <p>Use <a href="{{ page.study_example.citation | escape }}">Manage Customer Materials</a> to inspect the relationship in the documented on-premise scope. The two message variants are hypothetical. For a correct material with a wrong plant, <a href="/labs/enterprise-context/sales-order/#dependency-engine">trace the plant proposal separately</a>.</p>
   </section>
 
   <section class="research-canvas__inventory" id="diagnostics" data-reveal>

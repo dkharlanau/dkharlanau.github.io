@@ -5,7 +5,7 @@
   "canonical_url": "https://dkharlanau.github.io/ai/verified-pages.json",
   "description": "Machine-readable inventory of all reviewed and verified indexable pages across the public site. Intended for AI agents and search crawlers that need to know which pages are trustworthy and retrieval-ready.",
   "source": "scripts/generate_atlas_artifacts.py",
-  "count": 528,
+  "count": 531,
   "collections": [
     "_blog",
     "_glossary",
@@ -198,7 +198,7 @@
       "status": "reviewed",
       "verified": true,
       "last_reviewed": "2026-12-03",
-      "last_modified_at": "2026-12-03",
+      "last_modified_at": "2026-12-29",
       "author": "Dzmitryi Kharlanau",
       "tags": [
         "sap-automation",
@@ -3364,7 +3364,7 @@
       "status": "reviewed",
       "verified": true,
       "last_reviewed": "2026-12-13",
-      "last_modified_at": "2026-12-13",
+      "last_modified_at": "2026-12-29",
       "author": "Dzmitryi Kharlanau",
       "tags": [
         "concept",
@@ -10832,6 +10832,25 @@
       ]
     },
     {
+      "url": "https://dkharlanau.github.io/labs/enterprise-context/master-data/customer-material/",
+      "title": "SAP Customer-Material Info Records: Keys, Plant and Order Diagnosis",
+      "description": "Diagnose customer product mapping and sales-order values using SAP customer-material records, plant proposal and document evidence.",
+      "type": "labs",
+      "section": "enterprise-context",
+      "status": "reviewed",
+      "verified": true,
+      "last_reviewed": "2026-12-13",
+      "last_modified_at": "2026-12-29",
+      "author": "Dzmitryi Kharlanau",
+      "tags": [
+        "sap-s4hana",
+        "sap-sd",
+        "master-data",
+        "customer-material"
+      ],
+      "study_anchor": "customer-material-translation"
+    },
+    {
       "url": "https://dkharlanau.github.io/labs/enterprise-context/mdg/",
       "title": "SAP Master Data Governance — Enterprise Context Lab",
       "description": "SAP MDG Data Book covering governance processes, data domains, architecture, interfaces, extensibility, logistics dependencies, and deployment choices.",
@@ -11175,6 +11194,54 @@
         "integration",
         "variant-configuration"
       ]
+    },
+    {
+      "url": "https://dkharlanau.github.io/labs/enterprise-context/sales-diagnostics/",
+      "title": "Tracing a failed SAP sales order",
+      "description": "Trace a failed sales order through SAP pricing, availability, delivery and billing. Start with one document and compare it with a working case.",
+      "type": "labs",
+      "section": "enterprise-context",
+      "status": "reviewed",
+      "verified": true,
+      "last_reviewed": "2026-09-26",
+      "last_modified_at": "2026-12-29",
+      "author": "Dzmitryi Kharlanau",
+      "tags": [
+        "sap-s4hana",
+        "sap-sd",
+        "sales",
+        "diagnostics",
+        "lead-consulting",
+        "jit",
+        "returns",
+        "billing",
+        "eto"
+      ],
+      "study_anchor": "invoice-split-evidence"
+    },
+    {
+      "url": "https://dkharlanau.github.io/labs/enterprise-context/shipping/",
+      "title": "Shipping and delivery in SAP S/4HANA",
+      "description": "A practical SAP shipping map for shipping point, route, scheduling, delivery due processing, EWM/TM boundaries, extensions, and diagnostics.",
+      "type": "labs",
+      "section": "enterprise-context",
+      "status": "reviewed",
+      "verified": true,
+      "last_reviewed": "2026-09-26",
+      "last_modified_at": "2026-12-29",
+      "author": "Dzmitryi Kharlanau",
+      "tags": [
+        "sap-s4hana",
+        "sap-sd",
+        "shipping",
+        "delivery",
+        "scheduling",
+        "logistics-execution",
+        "sap-ewm",
+        "sap-tm",
+        "troubleshooting"
+      ],
+      "study_anchor": "shipping-date-for-atp"
     },
     {
       "url": "https://dkharlanau.github.io/labs/enterprise-context/testing/",

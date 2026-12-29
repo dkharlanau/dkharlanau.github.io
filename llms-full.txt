@@ -2587,6 +2587,8 @@ BUSINESS PROCESS:
 TAGS: concept, sap-s4hana, sap-datasphere, ai-operations, integration, data-architecture
 REVIEWED: 2026-12-13
 ----------------------------------------
+Home Knowledge Atlas Concepts Data Federation
+
 # Data Federation
 
 > **Scope**: Remote data access and federation decisions in SAP analytics landscapes.
@@ -2615,13 +2617,62 @@ SAP's current Datasphere guidance reflects this difference. For SAP HANA sources
 
 There is no reliable rule such as “federate small data, replicate big data.” Volume matters, but workload shape matters more.
 
-| Requirement | Federation usually fits better when… | Replication usually fits better when… |
-|---|---|---|
-| Freshness | access to source state is needed and the source can serve it within the required latency | a local copy must stay close to the source through supported scheduled or real-time updates |
-| Workload | queries are selective and the source can execute them efficiently | consumers repeatedly scan, join, or transform large datasets |
-| Availability | the source and network can be available at query time | analytics should continue from a local copy when the source is unavailable |
-| Data movement | avoiding another persisted copy is important | local processing, history, or transformation justifies the copy |
-| Change capture | no local replica is required | change data capture is available and a continuously updated replica is useful |
+A local replica can keep a report in SAP Datasphere available during a source outage. At 09:00, data current through 08:40 meets a 30-minute freshness limit and fails a 5-minute limit. Check the last included source change before using the report.
+
+  Suppose the source is offline and the report has no other live dependencies. All times are local on the same day.
+
+    Replica current through 08:40
+    Source goes offline 08:50
+    Report requested 09:00
+    Age of data 20 min
+
+
+Which decision can use the same copy? Change only the permitted delay.
+
+  The planning team accepts a 30-minute delay
+  The replica meets that limit by ten minutes. Show the 08:40 cutoff to the team. An uncached federated read still needs the source to answer.
+
+  The dispatch team accepts a 5-minute delay
+  The same replica is 15 minutes too old. Opening the dashboard proves availability only. Hold the decision until a current read or a verified refresh meets the limit.
+
+Check the replication state in [Monitoring Remote Tables](https://help.sap.com/docs/SAP_DATASPHERE/be5967d099974c69b77f4549425ca4c0/4dd95d7bff1f48b399c8b55dbdd34b9e.html). Reconcile the last included source change with the report cutoff. A refresh completion time alone may tell you very little about missing changes.
+
+
+
+
+        Requirement
+        Federation usually fits better when…
+        Replication usually fits better when…
+
+
+
+
+        Freshness
+        access to source state is needed and the source can serve it within the required latency
+        a local copy must stay close to the source through supported scheduled or real-time updates
+
+
+        Workload
+        queries are selective and the source can execute them efficiently
+        consumers repeatedly scan, join, or transform large datasets
+
+
+        Availability
+        the source and network can be available at query time
+        analytics should continue from a local copy when the source is unavailable
+
+
+        Data movement
+        avoiding another persisted copy is important
+        local processing, history, or transformation justifies the copy
+
+
+        Change capture
+        no local replica is required
+        change data capture is available and a continuously updated replica is useful
+
+
+
 
 The decision can also change over time. A remote table can start as federated access during exploration, then move to replication when repeated workloads begin to stress the source. The consumer-facing model does not necessarily have to change just because the physical access pattern changes.
 

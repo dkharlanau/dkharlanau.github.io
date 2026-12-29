@@ -79,3 +79,32 @@ def test_published_example_uses_only_the_reviewed_anchor():
     rows = study.inspect(body, URL, {section["anchor"]: section["paragraphs"]}, example, ref["url"])
     block, = [r for r in rows if r["anchor"] == example["anchor"]]
     assert block["signals"] == ["details", "table"]
+
+
+def test_worked_examples_match_ask_and_visible_sources():
+    site = ROOT / "_site"
+    if not (site / "index.html").is_file():
+        pytest.skip("Requires a production build")
+    examples = json.loads((ROOT / "tests/fixtures/study_examples.json").read_text())
+    coverage = study.site_review.inventory()
+    pages = {}
+    for case in examples:
+        fm, _, _ = study.parse_frontmatter(ROOT / case["file"])
+        path = fm["permalink"]
+        assert fm["study_example"]["anchor"] == case["anchor"]
+        pages[path] = {"source": case["file"]}
+    result = study.scan(ROOT, {"pages": pages}, coverage)
+    assert len(result["articles"]) == len(examples)
+    for page in result["articles"]:
+        case, = [c for c in examples if c["file"] == page["file"]]
+        block, = [b for b in page["blocks"] if b["anchor"] == case["anchor"]]
+        assert "details" in block["signals"] and block["desk_passage"]
+        assert page["in_inventory"] and page["in_desk"]
+        parsed = study.StudyPage()
+        parsed.feed((site / page["route"].strip("/") / "index.html").read_text())
+        assert parsed.ids[case.get("original", case["anchor"])] == 1
+        if case["file"].endswith(".md"):
+            # A new example must not narrow an existing article to a single Ask passage.
+            inventory = json.loads((site / "ai/verified-pages.json").read_text())
+            row, = [r for r in inventory["entries"] if r["url"] == study.desk.ORIGIN + page["route"]]
+            assert "study_anchor" not in row

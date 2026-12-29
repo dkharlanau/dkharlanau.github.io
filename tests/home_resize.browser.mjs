@@ -9,13 +9,13 @@ try {
   for (const javascriptEnabled of [true, false]) {
     const context = await browser.newContext({
       viewport: {width: 390, height: 844}, isMobile: true,
-      hasTouch: true, javascriptEnabled, reducedMotion: 'reduce',
+      hasTouch: true, javaScriptEnabled: javascriptEnabled, reducedMotion: 'reduce',
     });
     await context.route('**/*', request => new URL(request.request().url()).origin === baseUrl
       ? request.continue() : request.abort());
     const page = await context.newPage();
     await page.goto(baseUrl + '/', {waitUntil: 'domcontentloaded'});
-    await page.addStyleTag({content: '*,*::before,*::after{animation-duration:.001s!important;animation-delay:0s!important;transition-duration:.001s!important;scroll-behavior:auto!important}'});
+    if (javascriptEnabled) await page.addStyleTag({content: '*,*::before,*::after{animation-duration:.001s!important;animation-delay:0s!important;transition-duration:.001s!important;scroll-behavior:auto!important}'});
     await page.evaluate(async () => { if (document.fonts?.ready) await document.fonts.ready; });
     await page.waitForTimeout(300);
     await page.screenshot({fullPage: true, animations: 'disabled'});
@@ -37,6 +37,7 @@ try {
       assert.ok(geometry.left >= 12 && geometry.right >= 12, JSON.stringify({javascriptEnabled, width, geometry}));
       assert.ok(geometry.titleLeft >= 12 && geometry.titleRight >= 12, JSON.stringify({javascriptEnabled, width, geometry}));
     }
+    assert.equal(await page.evaluate(() => matchMedia('(scripting: enabled)').matches), javascriptEnabled);
     await context.close();
   }
   console.log('Homepage resize passed in JavaScript and no-JavaScript modes.');

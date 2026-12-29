@@ -512,8 +512,17 @@ Rules:
 {% if page.study_example and page.verified == true and page.status == 'reviewed' %}
   {% assign example = page.study_example %}
   {% assign example_url = canonical_url | append: '#' | append: example.anchor %}
-  {% assign example_source = site.data.labs.enterprise_context.sources[example.registry].sources | where: 'id', example.source | first %}
-  {% if example_source.status == 'source_verified' and example_source.release_scope and example_source.verified_at %}
+  {% assign example_citation = nil %}
+  {% if example.registry %}
+    {% assign example_source = site.data.labs.enterprise_context.sources[example.registry].sources | where: 'id', example.source | first %}
+    {% if example_source.status == 'source_verified' and example_source.release_scope and example_source.verified_at %}
+      {% assign example_citation = example_source.url %}
+    {% endif %}
+  {% elsif example.citation %}
+    {% assign scheme = example.citation | slice: 0, 8 %}
+    {% if scheme == 'https://' %}{% assign example_citation = example.citation %}{% endif %}
+  {% endif %}
+  {% if example_citation %}
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -524,7 +533,7 @@ Rules:
   "description": {{ example.description | jsonify | replace: '<', '\u003c' }},
   "learningResourceType": "Worked example",
   "isPartOf": {"@id": {{ canonical_url | append: '#article' | jsonify }}},
-  "citation": {{ example_source.url | jsonify | replace: '<', '\u003c' }}
+  "citation": {{ example_citation | jsonify | replace: '<', '\u003c' }}
 }
 </script>
   {% endif %}

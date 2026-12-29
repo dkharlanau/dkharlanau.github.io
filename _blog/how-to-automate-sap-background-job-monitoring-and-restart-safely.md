@@ -14,7 +14,12 @@ tags:
 canonical_url: https://dkharlanau.github.io/blog/how-to-automate-sap-background-job-monitoring-and-restart-safely/
 status: reviewed
 verified: true
-last_modified_at: 2026-12-03
+last_modified_at: 2026-12-29
+study_example:
+  anchor: why-a-failed-job-may-have-completed-part-of-its-work
+  name: "Why a failed job may have completed part of its work"
+  description: "A cancelled SAP background job can leave committed documents behind. Before a restart, match the selected business keys to saved documents and check whether another run would process the same keys again."
+  citation: "https://support.sap.com/en/alm/sap-cloud-alm/operations/expert-portal/job-monitoring.html?anchorId=section_952643890"
 last_reviewed: 2026-12-03
 robots: index,follow
 sitemap: true
@@ -25,6 +30,7 @@ related_articles:
   - /blog/where-automation-actually-makes-sense-in-sap-ams/
   - /blog/the-safest-sap-support-tasks-to-automate-first/
 reading_sections:
+  - {label: "Where the run stopped", id: "why-a-failed-job-may-have-completed-part-of-its-work"}
   - {label: "6. Uncertain partial processing", id: "6-uncertain-partial-processing"}
   - {label: "Safe restart requires explicit preconditions", id: "safe-restart-requires-explicit-preconditions"}
   - {label: "A recovery decision table", id: "a-recovery-decision-table"}
@@ -136,27 +142,33 @@ They do not prove that restarting a failed job is safe.
 
 ## Why a failed job may have completed part of its work
 
-Jobs can fail at different points.
+A cancelled SAP background job can leave committed documents behind. Before a restart, match the selected business keys to saved documents and check whether another run would process the same keys again.
 
-A simplified job may:
+<figure class="atlas-process-map" aria-labelledby="job-commit-trace">
+  <figcaption id="job-commit-trace">One illustrative run with a single commit. Follow one business key through the job.</figcaption>
+  <ol class="atlas-process-map__steps">
+    <li><strong>Select</strong><span>Input records</span><small>Which keys did the run select?</small></li>
+    <li><strong>Validate</strong><span>Accepted records</span><small>Which keys passed the checks?</small></li>
+    <li><strong>Write</strong><span>New or changed documents</span><small>Which updates did the program attempt?</small></li>
+    <li><strong>Commit</strong><span>Saved changes</span><small>Can you find the saved document by its business key?</small></li>
+    <li><strong>Send</strong><span>Output</span><small>Did the recipient already receive it?</small></li>
+    <li><strong>Update</strong><span>Processing status</span><small>Will the next run skip the completed key?</small></li>
+    <li><strong>Log</strong><span>Final job result</span><small>Does the log agree with the saved documents?</small></li>
+  </ol>
+</figure>
 
-1. select business records;
-2. validate them;
-3. create or update documents;
-4. commit the changes;
-5. generate output;
-6. update a status table;
-7. write the final log.
+Both runs below show the same cancelled status. Where would you look before restarting each one?
 
-A failure can happen during any step.
+<details class="study-answer" name="job-stop">
+  <summary>Run A stopped during validation</summary>
+  <div class="study-answer__body"><p>In this sequence, validation precedes the first write. Confirm that no earlier batch committed and no other execution is active. If the input failed a business rule, correct it before considering an approved retry.</p></div>
+</details>
+<details class="study-answer" name="job-stop">
+  <summary>Run B stopped after commit, before the status update</summary>
+  <div class="study-answer__body"><p>The document may exist even though its input still looks pending. Check the saved document and output history separately. If only the output is missing, investigate recovery of that step. A full rerun could duplicate the document.</p></div>
+</details>
 
-If the failure occurs before step three, a restart may repeat no business action.
-
-If it occurs after step four, documents may already exist.
-
-The technical status may still be “cancelled” because the final steps did not finish.
-
-This means restart safety depends on transaction design.
+[SAP Cloud ALM job monitoring](https://support.sap.com/en/alm/sap-cloud-alm/operations/expert-portal/job-monitoring.html?anchorId=section_952643890) provides the operational signal. The program's actual commit boundaries and recovery controls determine whether a restart is safe.
 
 Before restarting, the organization should know:
 

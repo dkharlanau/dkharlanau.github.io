@@ -2450,7 +2450,7 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 28933,
+        "body_characters": 30043,
         "heading_count": 16,
         "headings": [
           "A background job is part of a business process",
@@ -9507,7 +9507,7 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 8889,
+        "body_characters": 10409,
         "heading_count": 9,
         "headings": [
           "A remote table can be federated or replicated",
@@ -9520,7 +9520,7 @@
           "Verification limitations",
           "Related Atlas pages"
         ],
-        "internal_link_count": 4,
+        "internal_link_count": 6,
         "decision": "ready",
         "reason": "Markdown has the minimum title, description, permalink, heading, and substantive-content signals.",
         "indexable": true,

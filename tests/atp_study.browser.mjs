@@ -13,7 +13,7 @@ const browser = await launchBrowser();
 await mkdir(out, {recursive:true});
 try {
   for (const javascriptEnabled of [true, false]) {
-    const page = await browser.newPage({javascriptEnabled, reducedMotion:'reduce', viewport:{width:390,height:844}});
+    const page = await browser.newPage({javaScriptEnabled: javascriptEnabled, reducedMotion:'reduce', viewport:{width:390,height:844}});
     await page.route('**/*', r => {
       if (r.request().url().startsWith(baseUrl)) return r.continue();
       console.log('External resource excluded from offline test', new URL(r.request().url()).host);
@@ -27,6 +27,7 @@ try {
       assert.equal(await link.getAttribute('href'), 'https://dkharlanau.github.io'+route+target);
     }
     await page.goto(baseUrl+route+target);
+    assert.equal(await page.evaluate(() => matchMedia('(scripting: enabled)').matches),javascriptEnabled);
     await page.evaluate(() => document.fonts.ready);
     const block = page.locator(section);
     const pos = await page.locator(target).evaluate(el => ({

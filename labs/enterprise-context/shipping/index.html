@@ -7,7 +7,13 @@ status: reviewed
 verified: true
 robots: index,follow
 sitemap: true
-last_modified_at: 2026-10-01
+last_modified_at: 2026-12-29
+study_example:
+  anchor: shipping-date-for-atp
+  name: "Which date does shipping pass to ATP?"
+  description: "In backward scheduling, start with the requested delivery date. Subtract transit time to find goods issue, loading time to find the loading date, then pick and pack time to find the material availability date used by ATP. Check the working calendar at each step."
+  registry: shipping
+  source: SRC-SAP-SHP-SCHEDULING
 hide_global_cta: true
 enterprise_context_graph: true
 tags:
@@ -387,28 +393,37 @@ source_links:
 
   <section class="research-canvas__inventory" data-reveal>
     <header>
-      <p class="research-canvas__eyebrow">Times vs dates</p>
-      <h2>A duration says how long. A calendar says when.</h2>
-      <p>This distinction is basic, but it explains many “SAP added too many days” incidents. A weekend or closed working window can move a calculated date without changing the stored duration.</p>
+      <p class="research-canvas__eyebrow">Backward scheduling</p>
+      <h2 id="{{ page.study_example.anchor | escape }}">{{ page.study_example.name | escape }}</h2>
+      <p>{{ page.study_example.description | escape }}</p>
     </header>
-    <div class="ecg-input-grid">
-      {% for item in graph.scheduling_dates %}
-      <article>
-        <span>DATE</span>
-        <h3>{{ item.title }}</h3>
-        <p>{{ item.business_meaning }}</p>
-      </article>
-      {% endfor %}
-    </div>
-    <div class="ecg-rail" aria-label="Backward scheduling path">
-      <div class="ecg-rail__branch">
-        <span class="ecg-node ecg-node--input">Requested Delivery</span><span class="ecg-arrow" aria-hidden="true">− Transit</span>
-        <span class="ecg-node ecg-node--decision">Goods Issue</span><span class="ecg-arrow" aria-hidden="true">− Loading</span>
-        <span class="ecg-node ecg-node--decision">Loading Date</span><span class="ecg-arrow" aria-hidden="true">− Pick/Pack</span>
-        <span class="ecg-node ecg-node--output">Material Availability</span>
+    <figure class="atlas-process-map" aria-labelledby="backward-path">
+      <figcaption id="backward-path">Work back from the customer’s date. Each step gives the starting point for the next calculation.</figcaption>
+      <ol class="atlas-process-map__steps">
+        <li><strong>Requested delivery</strong><span>Start here</span><small>When does the customer need the goods?</small></li>
+        <li><strong>Goods issue</strong><span>Subtract transit time</span><small>When must the goods leave?</small></li>
+        <li><strong>Loading date</strong><span>Subtract loading time</span><small>When must loading start?</small></li>
+        <li><strong>Material availability</strong><span>Subtract pick and pack time</span><small>When does ATP need the material?</small></li>
+      </ol>
+    </figure>
+    <p class="ecg-caption">Transportation planning runs on a separate branch. Do not subtract its lead time a second time from the loading date to calculate material readiness.</p>
+    <details class="study-answer">
+      <summary>The loading window closes. Which date should you recheck first?</summary>
+      <div class="study-answer__body">
+        <p>Keep the requested delivery date, transit time and loading duration fixed. Check whether the planned loading activity still fits the working calendar. If it moves, trace pick and pack back from the revised loading date. Compare the resulting material availability date with the date ATP actually checked.</p>
+        <p>If the required start is already in the past, check forward scheduling from the earliest feasible start. A closed window alone cannot tell you the new delivery date.</p>
       </div>
-    </div>
-    <p class="ecg-caption">Transportation planning lead time is calculated in the transportation-scheduling branch. Calendars and working times adjust the activities while the system calculates the dates.</p>
+    </details>
+    <details class="study-answer">
+      <summary>What does each shipping date represent?</summary>
+      <div class="study-answer__body">
+        {% for item in graph.scheduling_dates %}
+        <p><strong>{{ item.title | escape }}</strong> — {{ item.business_meaning | escape }}</p>
+        {% endfor %}
+      </div>
+    </details>
+    {% assign scheduling = evidence.sources | where: "id", page.study_example.source | first %}
+    <p>See <a href="{{ scheduling.url | escape }}">{{ scheduling.title | escape }}</a> for {{ scheduling.release_scope | escape }}. Once the date is right, <a href="/labs/enterprise-context/atp/#atp-scope-comparison">check which demand and receipts ATP counts</a>.</p>
   </section>
 
   <section class="ecg-anatomy" data-reveal>
