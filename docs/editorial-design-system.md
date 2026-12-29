@@ -233,7 +233,8 @@ Keep touch targets at least 44px. Never reduce type to fit a fixed line length.
 
 Run `node tests/mobile_reading.browser.mjs _site` on the built site. Check
 the actual text edges inside the component after resizing with an answer open.
-Review 200% text size separately and check that the first line remains visible
+The test doubles the root font size at 320px and 390px to catch fixed columns.
+Stack stage labels above decision questions on phones. Check that the first line remains visible
 when moving between answers. Use `node tests/study_examples.browser.mjs _site`
 for keyboard, direct links and JavaScript-disabled checks.
 

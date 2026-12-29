@@ -63,6 +63,21 @@ try {
       if (measures.viewport !== width || measures.errors.length) failures.push({route,width,...measures});
       if (width===320) console.log(route, measures);
     }
+    // Stress rem-based text and spacing independently of pinch zoom.
+    await page.addStyleTag({content:'html { font-size: 200% !important; }'});
+    for (const width of [390,320]) {
+      await page.setViewportSize({width,height:844});
+      await page.waitForTimeout(120);
+      const enlarged = await page.evaluate(() => {
+        const root = document.documentElement;
+        const clipped = [...document.querySelectorAll('main :is(h1,h2,h3,p,summary,.atlas-process-map__steps > li)')]
+          .filter(el => el.clientWidth && el.scrollWidth > el.clientWidth+2 && !el.closest('.table-scroll, .study-table'))
+          .map(el => el.innerText.slice(0,50));
+        return {size:parseFloat(getComputedStyle(root).fontSize), overflow:root.scrollWidth-innerWidth, clipped};
+      });
+      if (enlarged.size < 32 || enlarged.overflow>1 || enlarged.clipped.length) failures.push({route,width,enlarged});
+    }
+    await page.setViewportSize({width:390,height:844});
   }
   assert.deepEqual(failures,[]);
 } finally {
