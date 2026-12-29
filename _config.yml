@@ -243,6 +243,13 @@ exclude:
   - docs/classification-rules.md
   - Kimi_Agent_SAP Atlas Expansion
   - Kimi_Agent_SAP Atlas Expansion/
+  # Build scripts, QA policies and maintenance records have no reader-facing routes.
+  - Gemfile
+  - Gemfile.lock
+  - bin
+  - config
+  - data/content-maintenance
+  - data/seo
   - scripts
   - tests
   - professional-radar
