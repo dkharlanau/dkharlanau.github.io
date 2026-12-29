@@ -2,6 +2,17 @@
   "version": 1,
   "workflows": [
     {
+      "id": "article",
+      "task": "Turn a technical article into a visual worked example",
+      "input": "Reader question, article section, verified evidence and one change to explain",
+      "skills": [
+        "article-evidence-review",
+        "visual-study-authoring",
+        "site-layout-regression"
+      ],
+      "result": "Connect the decision to its source, test the alternative and inspect the open answers on a narrow screen."
+    },
+    {
       "id": "idoc",
       "task": "Trace an IDoc that reached a port but has no matching business document",
       "input": "Direction, last observed status, expected document and sanitized timestamps",
@@ -294,6 +305,7 @@
     ],
     "site-maintenance": [
       "article-evidence-review",
+      "visual-study-authoring",
       "site-layout-regression"
     ],
     "solution-architecture": [
@@ -1640,7 +1652,30 @@
         "review"
       ],
       "url": "https://raw.githubusercontent.com/dkharlanau/dkharlanau.github.io/main/agent-skills/skills/article-evidence-review/SKILL.md",
-      "sha256": "2afe82eb9e30973a29703c9b0b3406ee8647e98fe46df30b7096d2db635e9f64"
+      "sha256": "438ff505839b7067e0ff84f955e3ab20be2d96220a3fa7a0557bd3a1788f4f6a"
+    },
+    "visual-study-authoring": {
+      "name": "visual-study-authoring",
+      "title": "Visual Study Authoring",
+      "category": "site-maintenance",
+      "source_page": "labs/enterprise-context/shipping/index.html",
+      "path": "agent-skills/skills/visual-study-authoring/SKILL.md",
+      "outputs": [
+        "Worked example",
+        "Comparison table",
+        "Reader question"
+      ],
+      "tags": [
+        "article",
+        "worked-example",
+        "diagram",
+        "timeline",
+        "study",
+        "authoring",
+        "learning"
+      ],
+      "url": "https://raw.githubusercontent.com/dkharlanau/dkharlanau.github.io/main/agent-skills/skills/visual-study-authoring/SKILL.md",
+      "sha256": "69514cb29c51a4443068062b8327e2aca1382e49995a4f9a6ff6aada0d9e5d6a"
     },
     "site-layout-regression": {
       "name": "site-layout-regression",
@@ -1661,7 +1696,7 @@
         "offline"
       ],
       "url": "https://raw.githubusercontent.com/dkharlanau/dkharlanau.github.io/main/agent-skills/skills/site-layout-regression/SKILL.md",
-      "sha256": "605aa0c1c31694ca648b5c1052f27570e377e00f69ca9d2d17ca05567e6c57f6"
+      "sha256": "787ee921c828d65b35648f33e679a1f1e9825402208a74d95c1ff794c5578255"
     }
   }
 }

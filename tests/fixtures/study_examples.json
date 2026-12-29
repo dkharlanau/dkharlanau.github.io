@@ -1,0 +1,51 @@
+[
+  {
+    "file": "_blog/how-to-automate-sap-background-job-monitoring-and-restart-safely.md",
+    "anchor": "why-a-failed-job-may-have-completed-part-of-its-work",
+    "question": "Can I restart a cancelled SAP background job after a commit?",
+    "answers": [
+      "no earlier batch committed",
+      "duplicate the document"
+    ]
+  },
+  {
+    "file": "labs/enterprise-context/shipping/index.html",
+    "anchor": "shipping-date-for-atp",
+    "question": "How does backward scheduling calculate the material availability date used by ATP?",
+    "answers": [
+      "loading activity",
+      "Material Availability Date"
+    ],
+    "original": "scheduling-modes"
+  },
+  {
+    "file": "labs/enterprise-context/sales-diagnostics/index.html",
+    "anchor": "invoice-split-evidence",
+    "question": "Which field caused an unexpected invoice split for two deliveries?",
+    "answers": [
+      "payment terms",
+      "copy-control owner",
+      "valid differences still split"
+    ],
+    "original": "first-wrong-state"
+  },
+  {
+    "file": "labs/enterprise-context/master-data/customer-material/index.html",
+    "anchor": "customer-material-translation",
+    "question": "Where did customer material AX-4711 become FG-100045?",
+    "answers": [
+      "channel contract",
+      "document type"
+    ],
+    "original": "runtime"
+  },
+  {
+    "file": "atlas/concepts/data-federation.md",
+    "anchor": "federation-and-replication-solve-different-constraints",
+    "question": "Can a SAP Datasphere replica serve a report during a source outage?",
+    "answers": [
+      "ten minutes",
+      "15 minutes too old"
+    ]
+  }
+]

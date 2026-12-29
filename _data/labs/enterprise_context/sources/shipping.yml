@@ -181,10 +181,10 @@ sources:
     publisher: SAP
     source_type: official_learning
     title: "Adjusting Delivery and Transportation Scheduling"
-    url: "https://learning.sap.com/courses/configuring-delivery-processing-in-sap-s-4hana-sales/adjusting-delivery-and-transportation-scheduling"
-    accessed_at: "2026-09-24"
-    verified_at: "2026-09-24"
-    release_scope: "Current SAP Learning course accessed 2026-09-24"
+    url: "https://learning.sap.com/courses/configuring-delivery-processing-in-sap-s-4hana-sales/adjusting-delivery-and-transportation-scheduling_cc3e1ab5-f7ec-4d54-82ea-82d354094a73"
+    accessed_at: "2026-12-29"
+    verified_at: "2026-12-29"
+    release_scope: "SAP Learning course on SAP S/4HANA Sales accessed 2026-12-29"
     product_scope: "SAP S/4HANA Sales / Delivery and Transportation Scheduling"
     status: source_verified
 

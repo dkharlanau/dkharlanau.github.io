@@ -8,6 +8,14 @@ These procedures describe agent tasks. They do not certify a person or authorize
 
 ## Workflows
 
+### Turn a technical article into a visual worked example
+
+**Input** · Reader question, article section, verified evidence and one change to explain
+
+[article-evidence-review](https://raw.githubusercontent.com/dkharlanau/dkharlanau.github.io/main/agent-skills/skills/article-evidence-review/SKILL.md) → [visual-study-authoring](https://raw.githubusercontent.com/dkharlanau/dkharlanau.github.io/main/agent-skills/skills/visual-study-authoring/SKILL.md) → [site-layout-regression](https://raw.githubusercontent.com/dkharlanau/dkharlanau.github.io/main/agent-skills/skills/site-layout-regression/SKILL.md)
+
+Connect the decision to its source, test the alternative and inspect the open answers on a narrow screen.
+
 ### Trace an IDoc that reached a port but has no matching business document
 
 **Input** · Direction, last observed status, expected document and sanitized timestamps
@@ -96,7 +104,7 @@ From the repository root, export one profile with `python3 agent-skills/exporter
 - [physical-product](https://raw.githubusercontent.com/dkharlanau/dkharlanau.github.io/main/agent-skills/profiles/physical-product.yml) · 3 skills
 - [sap-ams](https://raw.githubusercontent.com/dkharlanau/dkharlanau.github.io/main/agent-skills/profiles/sap-ams.yml) · 17 skills
 - [sap-mdg](https://raw.githubusercontent.com/dkharlanau/dkharlanau.github.io/main/agent-skills/profiles/sap-mdg.yml) · 15 skills
-- [site-maintenance](https://raw.githubusercontent.com/dkharlanau/dkharlanau.github.io/main/agent-skills/profiles/site-maintenance.yml) · 2 skills
+- [site-maintenance](https://raw.githubusercontent.com/dkharlanau/dkharlanau.github.io/main/agent-skills/profiles/site-maintenance.yml) · 3 skills
 - [solution-architecture](https://raw.githubusercontent.com/dkharlanau/dkharlanau.github.io/main/agent-skills/profiles/solution-architecture.yml) · 5 skills
 
 ## Skills by task area
@@ -220,6 +228,7 @@ From the repository root, export one profile with `python3 agent-skills/exporter
 
 - [Article Evidence Review](https://raw.githubusercontent.com/dkharlanau/dkharlanau.github.io/main/agent-skills/skills/article-evidence-review/SKILL.md) · Mechanism brief, Evidence gaps, Focused test result
 - [Site Layout Regression](https://raw.githubusercontent.com/dkharlanau/dkharlanau.github.io/main/agent-skills/skills/site-layout-regression/SKILL.md) · Rendered comparison, Layout findings, Verification limits
+- [Visual Study Authoring](https://raw.githubusercontent.com/dkharlanau/dkharlanau.github.io/main/agent-skills/skills/visual-study-authoring/SKILL.md) · Worked example, Comparison table, Reader question
 
 ### Solution architecture
 

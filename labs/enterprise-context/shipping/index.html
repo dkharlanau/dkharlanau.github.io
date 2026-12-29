@@ -7,7 +7,14 @@ status: reviewed
 verified: true
 robots: index,follow
 sitemap: true
-last_modified_at: 2026-10-01
+last_modified_at: 2026-12-29
+study_example:
+  anchor: shipping-date-for-atp
+  name: "Which date does shipping pass to ATP?"
+  description: "Backward scheduling sets the material availability date used by ATP. For a 16:00 delivery here, picking must start at 11:30. A confirmation for that day alone cannot guarantee an 11:30 start."
+  backward_clock: true
+  registry: shipping
+  source: SRC-SAP-LEARN-SCHEDULING
 hide_global_cta: true
 enterprise_context_graph: true
 tags:
@@ -387,28 +394,44 @@ source_links:
 
   <section class="research-canvas__inventory" data-reveal>
     <header>
-      <p class="research-canvas__eyebrow">Times vs dates</p>
-      <h2>A duration says how long. A calendar says when.</h2>
-      <p>This distinction is basic, but it explains many “SAP added too many days” incidents. A weekend or closed working window can move a calculated date without changing the stored duration.</p>
+      <p class="research-canvas__eyebrow">Backward scheduling</p>
+      <h2 id="{{ page.study_example.anchor | escape }}">{{ page.study_example.name | escape }}</h2>
+      <p>{{ page.study_example.description | escape }}</p>
     </header>
-    <div class="ecg-input-grid">
-      {% for item in graph.scheduling_dates %}
-      <article>
-        <span>DATE</span>
-        <h3>{{ item.title }}</h3>
-        <p>{{ item.business_meaning }}</p>
-      </article>
-      {% endfor %}
-    </div>
-    <div class="ecg-rail" aria-label="Backward scheduling path">
-      <div class="ecg-rail__branch">
-        <span class="ecg-node ecg-node--input">Requested Delivery</span><span class="ecg-arrow" aria-hidden="true">− Transit</span>
-        <span class="ecg-node ecg-node--decision">Goods Issue</span><span class="ecg-arrow" aria-hidden="true">− Loading</span>
-        <span class="ecg-node ecg-node--decision">Loading Date</span><span class="ecg-arrow" aria-hidden="true">− Pick/Pack</span>
-        <span class="ecg-node ecg-node--output">Material Availability</span>
+    <figure class="atlas-process-map" data-backward-clock aria-labelledby="backward-path">
+      <figcaption id="backward-path">Count back from delivery on one working day, in one time zone, with no breaks.</figcaption>
+      <ol class="atlas-process-map__steps">
+        <li><strong><time>16:00</time> · Delivery</strong><span>Requested arrival</span><small>Start with the time the customer expects the goods at the receiving dock.</small></li>
+        <li><strong><time>14:00</time> · Goods issue</strong><span>Allow 2 hours for transit</span><small>The truck must leave by 14:00 to reach the customer by 16:00.</small></li>
+        <li><strong><time>13:00</time> · Loading</strong><span>Allow 1 hour for loading</span><small>The warehouse needs the packed goods at the loading bay by 13:00.</small></li>
+        <li><strong><time>11:30</time> · Material availability</strong><span>Allow 90 minutes to pick and pack</span><small>The warehouse needs the goods at 11:30. ATP checks stock for that date.</small></li>
+      </ol>
+    </figure>
+    <p><strong>Why is a noon receipt too late for a 16:00 delivery?</strong> If picking starts at noon, the team has 60 minutes before loading and needs 90. A receipt on the right day can still leave the warehouse 30 minutes short.</p>
+    <p>To find the cause, I compare two intervals on the same order item.</p>
+    <ul>
+      <li><strong>Planned time.</strong> Count the working minutes from material availability to loading. If the gap differs from 90 minutes, check the pick and pack duration and the <a href="#scheduling-modes">working calendar</a>. Transportation planning has its own deadline, so keep its lead time out of this calculation.</li>
+      <li><strong>Time left to pick and pack.</strong> Ask when the goods will actually be ready to pick. Count from that time to loading. A date-level stock confirmation alone cannot tell you whether the truck can leave on time.</li>
+    </ul>
+    <details class="study-answer">
+      <summary>What if loading cannot start at 13:00?</summary>
+      <div class="study-answer__body">
+        <p>Find a working window for the full loading activity. Count back 90 working minutes from its start. Compare the resulting date with the date ATP checked, then verify that the warehouse can start picking at the required time.</p>
+        <p>If the required start is already in the past, check forward scheduling from the earliest feasible start. A closed window alone cannot tell you the new delivery date.</p>
       </div>
-    </div>
-    <p class="ecg-caption">Transportation planning lead time is calculated in the transportation-scheduling branch. Calendars and working times adjust the activities while the system calculates the dates.</p>
+    </details>
+    <details class="study-answer">
+      <summary>What does each shipping date represent?</summary>
+      <div class="study-answer__body">
+        {% for item in graph.scheduling_dates %}
+        <p><strong>{{ item.title | escape }}</strong> — {{ item.business_meaning | escape }}</p>
+        {% endfor %}
+      </div>
+    </details>
+    {% assign scheduling = evidence.sources | where: "id", page.study_example.source | first %}
+    {% assign delivery = evidence.sources | where: "id", "SRC-SAP-SHP-SCHEDULING" | first %}
+    <p>If the date is right but the confirmed quantity is low, follow the demand and receipts in a separate ATP example. <a href="/labs/enterprise-context/atp/#atp-scope-comparison">Why can ATP confirm only 20 of 60 units when 100 are in stock?</a></p>
+    <p class="ecg-caption">See <a href="{{ delivery.url | escape }}">{{ delivery.title | escape }}</a> for {{ delivery.release_scope | escape }} and <a href="{{ scheduling.url | escape }}">SAP Learning on precise scheduling and date-level stock checks</a>. The times here are illustrative.</p>
   </section>
 
   <section class="ecg-anatomy" data-reveal>

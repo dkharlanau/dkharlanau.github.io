@@ -136,6 +136,14 @@
   {% if page.article_engine %}
   <script src="{{ '/assets/js/article-engine.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>
   {% endif %}
+  {% if page.study_example.backward_clock %}
+  <link rel="stylesheet" href="{{ '/assets/css/backward-clock.css' | relative_url }}?v={{ site.time | date: '%s' }}" />
+  <script src="{{ '/assets/js/backward-clock.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>
+  {% endif %}
+  {% if page.study_example.comparison %}
+  <link rel="stylesheet" href="{{ '/assets/css/study-comparison.css' | relative_url }}?v={{ site.time | date: '%s' }}" />
+  <script src="{{ '/assets/js/study-comparison.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>
+  {% endif %}
 </head>
 
 {% assign is_home = false %}

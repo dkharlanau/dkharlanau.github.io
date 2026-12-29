@@ -1,5 +1,6 @@
 profile: site-maintenance
-description: Find article evidence, test a bounded change and inspect rendered layouts in a local knowledge site checkout.
+description: Find article evidence, author a worked example and test the rendered reading experience in a local knowledge site checkout.
 skills:
   - article-evidence-review
+  - visual-study-authoring
   - site-layout-regression

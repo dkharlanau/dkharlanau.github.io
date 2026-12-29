@@ -7,6 +7,13 @@
   margin-inline: auto;
 }
 
+/* Reading shells own the gutter. Full-width canvases set it on their children. */
+@media (max-width: 40rem) {
+  main.wrapper.page-content--knowledge:is(:has(> .note-detail), :has(> h1):has(> h2):has(> p)):not(:has(.research-canvas, .course-topics)) {
+    width: calc(100% - 2 * var(--reading-gutter));
+  }
+}
+
 .page-content {
   min-height: 60vh;
   padding-top: var(--space-7);
@@ -1187,6 +1194,9 @@ main.page-content--knowledge:has(> h1):has(> h2):has(> p):not(:has(> .course-top
 .semantic-related .library-link-list > li { margin: 0; padding: 0; border: 0; }
 .library-link-list > li > a { display: block; width: fit-content; max-width: 100%; padding: .4rem 0; line-height: 1.45; text-underline-offset: .18em; }
 body.site .semantic-related { max-width: var(--container-content); margin: var(--space-6) auto; padding: var(--space-5) 0 0; border-top: 1px solid var(--color-border); }
+.page-content:has(.research-canvas) > .semantic-related {
+  width: calc(100% - 2 * var(--reading-gutter));
+}
 body.site .semantic-related h2 { margin: 0 0 var(--space-2); font: 600 1.3rem/1.3 var(--font-serif); }
 
 .semantic-related .library-link-list > li + li { border-top: 1px solid var(--color-border); }
@@ -1372,6 +1382,10 @@ body.site .semantic-related h2 { margin: 0 0 var(--space-2); font: 600 1.3rem/1.
 
 .journal-article .note-body :is(ol, ul) {
   padding-inline-start: 1.4em;
+}
+
+@media (max-width: 40rem) {
+  .journal-article .note-body .atlas-process-map__steps { padding-inline-start: 0; }
 }
 
 .journal-article .note-body li + li {

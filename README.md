@@ -182,7 +182,9 @@ python3 scripts/site_review.py brief sales-order --step DET-SD-PLANT
 python3 scripts/site_review.py check sales-order
 ```
 
-The [local map](PROJECT_MAP.md#local-change-review) supplies a short impact report and optional checks. The [site maintenance profile](agent-skills/profiles/site-maintenance.yml) installs just two skills. Use `python3 agent-skills/exporters/export_codex_skills.py --profile site-maintenance` or the Claude exporter in the same folder. Exporting replaces copies of those named skills in this checkout. Edit their canonical files in `agent-skills/skills/`.
+The [local map](PROJECT_MAP.md#local-change-review) supplies a short impact report and optional checks. The [site maintenance profile](agent-skills/profiles/site-maintenance.yml) covers evidence review, [visual study authoring](agent-skills/skills/visual-study-authoring/SKILL.md) and layout regression. Use `python3 agent-skills/exporters/export_codex_skills.py --profile site-maintenance` or the Claude exporter in the same folder. Exporting replaces copies of those named skills in this checkout. Edit their canonical files in `agent-skills/skills/`.
+
+Run `node scripts/desk.mjs workflow article` for the three steps or `node desk.mjs workflow article` inside the extracted library. For a new page, start with the reader's decision and the [worked examples](agent-skills/skills/visual-study-authoring/references/examples.md). For an existing site build, `scripts/site study --action VISUALIZE --limit 5` suggests candidates. Follow the [article engine guide](scripts/article-engine/README.md) to check the rendered passage, citation and interaction.
 
 ## Work on the site
 

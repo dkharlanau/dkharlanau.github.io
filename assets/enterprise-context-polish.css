@@ -22,7 +22,7 @@ body[data-page^="/labs/enterprise-context/"] .context-graph {
   --ecg-soft: var(--ec-soft);
   --ecg-accent: var(--ec-blue);
   --rc-signal: var(--ec-blue);
-  --rc-width: min(calc(100% - 2 * var(--space-5)), 74rem);
+  --rc-width: min(calc(100% - 2 * var(--reading-gutter)), 74rem);
   background: transparent;
 }
 
@@ -1234,6 +1234,40 @@ body[data-page^="/labs/enterprise-context/"] .context-graph .ecg-memory-card p {
     min-width: 100%;
     padding: 1.05rem 1.1rem 1.15rem;
     border: 1px solid var(--ec-border);
+  }
+}
+
+/* Stack stage metadata above the decision, including with enlarged text. */
+@media (max-width: 40rem) {
+  body[data-page^="/labs/enterprise-context/"] .context-graph {
+    & .ecg-determination-detail {
+      min-width: 0;
+      padding-inline: 0;
+      border-inline: 0;
+      border-radius: 0;
+      box-shadow: none;
+      overflow-wrap: anywhere;
+    }
+    & .ecg-determination-detail > header {
+      display: flex;
+      flex-direction: column;
+      align-items: stretch;
+      gap: var(--space-2);
+    }
+    & .ecg-determination-detail > header > div {
+      flex-flow: row wrap;
+      align-items: baseline;
+      column-gap: var(--space-2);
+    }
+    & .ecg-determination-detail > header > p { font-size: var(--text-md); }
+    & .ecg-decision-columns > div,
+    & .ecg-decision-columns > div + div { padding-inline: var(--space-3); }
+    & .ecg-machine__actions,
+    & .ecg-machine__actions > a {
+      max-width: 100%;
+      white-space: normal;
+      overflow-wrap: anywhere;
+    }
   }
 }
 

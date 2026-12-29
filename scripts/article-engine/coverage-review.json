@@ -15,10 +15,10 @@
     ["sales-order", "dependency-engine", "VISUALIZE", "One rail hid the plant's direct influence on ATP. Show the separate date path and the join."],
     ["sales-order", "dependency-engine", "INTERACT", "Change only the provenance assumption. An accepted item value invalidates the earlier confirmation."],
     ["sales-order", "dependency-engine", "CONNECT", "Follow the shipping guide for timing and ATP for confirmation. Keep the assessment answer path in the core study contract."],
-    ["shipping", "scheduling-modes", "VISUALIZE", "Use a backward timeline to separate transit, loading and material readiness. Check calendars and scheduling mode before assigning dates."],
-    ["atp", "classic-atp-worked-example", "VISUALIZE", "Show a waterfall only for reconciled receipts and requirements in the existing worked example. Keep scope and location fixed. Contrast the diagnostic lab's zero confirmation separately."],
-    ["master-data/customer-material", "runtime", "VERIFY", "Prove the lookup keys and deployment-specific record coverage before illustrating a fallback. Missing ship-to evidence leaves the winner open."],
+    ["shipping", "scheduling-modes", "CONNECT", "Compare the calendar assumptions with the backward path above. Recheck the material availability date before diagnosing the ATP quantity."],
+    ["atp", "classic-atp-worked-example", "KEEP", "Compare the three documented scopes on days 5 and 10. Ask which exclusion changes today's promise and which removes later supply. Keep the diagnostic lab's zero confirmation separate."],
+    ["master-data/customer-material", "runtime", "KEEP", "Trace the inbound item before choosing a mapping owner. A matching record alone cannot establish which lookup ran."],
     ["sales-processes/control-plane", "process-traces", "CONNECT", "Trace item and schedule-line relevance into availability. Link the existing determination backbone and test the boundary where checking never starts."],
-    ["sales-diagnostics", "first-wrong-state", "INTERACT", "Reveal one discriminating document at a time in an existing case. Ask which observation would overturn the first explanation."]
+    ["sales-diagnostics", "first-wrong-state", "CONNECT", "Use the invoice split case below to distinguish a source difference from one introduced during transfer."]
   ]
 }

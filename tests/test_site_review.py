@@ -80,7 +80,10 @@ def test_local_check_preserves_failure_and_stops(tmp_path, monkeypatch):
 
 def test_local_profile_matches_portable_map():
     catalog = json.loads((site_map.ROOT/"ai/skill-map.json").read_text())
-    assert catalog["profiles"]["site-maintenance"] == ["article-evidence-review", "site-layout-regression"]
+    chain = ["article-evidence-review", "visual-study-authoring", "site-layout-regression"]
+    assert catalog["profiles"]["site-maintenance"] == chain
+    workflow, = [item for item in catalog["workflows"] if item["id"] == "article"]
+    assert workflow["skills"] == chain
     for skill in catalog["profiles"]["site-maintenance"]:
         owner = site_map.ROOT / catalog["skills"][skill]["path"]
         assert owner.is_file()

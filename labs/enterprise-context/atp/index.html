@@ -7,7 +7,7 @@ status: reviewed
 verified: true
 robots: index,follow
 sitemap: true
-last_modified_at: 2026-12-03
+last_modified_at: 2026-12-29
 hide_global_cta: true
 enterprise_context_graph: true
 tags:
@@ -27,6 +27,13 @@ last_reviewed: 2026-09-23
 publication_wave: "logistics-search-wave-01"
 review_method: "SAP Help Portal 2025 FPS01 + source registry cross-check + page-level editorial review"
 search_intent: "SAP ATP vs aATP availability check product confirmation"
+study_example:
+  comparison: true
+  anchor: atp-scope-comparison
+  name: "Why can ATP confirm only 20 units when 100 are in stock?"
+  description: "In this simplified ATP example, an earlier sales requirement takes 80 of 100 units. Of the 60 requested for day 5, only 20 are available then. A purchase order receipt of 50 on day 10 covers the remaining 40 only if the scope of check includes that receipt."
+  registry: atp
+  source: SRC-SAP-AATP-SCOPE
 # ai-discovery-managed:start
 structured_data:
   type: TechArticle
@@ -360,44 +367,53 @@ source_links:
   <section class="research-canvas__inventory" id="classic-atp-worked-example" data-reveal>
     <header>
       <p class="research-canvas__eyebrow">Worked example</p>
-      <h2>The same physical stock can produce three different promises.</h2>
-      <p>This simplified example isolates the scope of check. Assume one plant, no allocation or protection, normal partial confirmation, 100 units of usable stock, an earlier sales requirement for 80 units, a new order for 60 units on day 5, and a purchase-order receipt of 50 units on day 10.</p>
+      <h2 id="{{ page.study_example.anchor | escape }}">{{ page.study_example.name | escape }}</h2>
+      <p>{{ page.study_example.description | escape }}</p>
+      <p>Keep the plant, dates and stock fixed. Assume partial confirmation is allowed, with no product allocation or supply protection. Change only what the check counts.</p>
     </header>
 
-    <div class="table-scroll study-table" tabindex="0" role="region" aria-label="ATP scope worked example">
-      <table class="study-table__table">
-        <thead>
-          <tr>
-            <th scope="col">Scope assumption</th>
-            <th scope="col">ATP logic</th>
-            <th scope="col">Confirmation result</th>
-            <th scope="col">Lead interpretation</th>
+    <p data-study-compare="quantity" data-question="Which entries does ATP count?">Follow the same request for <data value="60">60</data> units across both dates. A later receipt can cover a shortage on day 10. It cannot put those units in the warehouse on day 5.</p>
+    <details class="lab-reference">
+      <summary>Which exclusion could make all 60 look available too soon?</summary>
+      <p>Exclude the earlier sales requirement and ATP sees the full 100. Exclude the purchase order instead and the first 20 stay available, but the later 40 lose their supply. Check which demand and receipts the scope counts before investigating a stock discrepancy.</p>
+    </details>
+
+    <div class="table-scroll study-table study-table--stacked" tabindex="0" role="region" aria-label="ATP scope worked example">
+      <table class="study-table__table" role="table">
+        <thead role="rowgroup">
+          <tr role="row">
+            <th role="columnheader" scope="col">Scope of check</th>
+            <th role="columnheader" scope="col">Day 5</th>
+            <th role="columnheader" scope="col">Day 10</th>
+            <th role="columnheader" scope="col">What to check</th>
           </tr>
         </thead>
-        <tbody>
-          <tr>
-            <th scope="row">Sales requirements + purchase orders included</th>
-            <td>100 − 80 = 20 available on day 5. The +50 receipt becomes available on day 10.</td>
-            <td>20 on day 5, then 40 on day 10.</td>
-            <td>The promise follows the time-phased supply-and-demand picture.</td>
+        <tbody role="rowgroup">
+          <tr role="row" data-case="Both" data-early="20" data-later="40" data-finding="The second delivery depends on the purchase order arriving in time.">
+            <th role="rowheader" scope="row">Count both demand and receipts</th>
+            <td role="cell" data-label="Day 5">100 − 80 = <strong>20 confirmed</strong>.</td>
+            <td role="cell" data-label="Day 10">The receipt of 50 covers the <strong>remaining 40</strong>.</td>
+            <td role="cell" data-label="What to check">Does the receipt arrive in time for the second confirmation?</td>
           </tr>
-          <tr>
-            <th scope="row">Purchase orders excluded</th>
-            <td>The earlier demand still leaves only 20. The future +50 receipt is invisible to this check.</td>
-            <td>20 on day 5; the remaining 40 stays unconfirmed until another valid supply source or recheck exists.</td>
-            <td>A real purchase order does not help if the configured scope does not count it.</td>
+          <tr role="row" data-case="No receipt" data-early="20" data-later="0" data-finding="The first 20 still stand. The other 40 have no supply in this check.">
+            <th role="rowheader" scope="row">Exclude purchase orders</th>
+            <td role="cell" data-label="Day 5">The same <strong>20 confirmed</strong>.</td>
+            <td role="cell" data-label="Day 10">The check ignores the receipt. <strong>40 stay unconfirmed</strong>.</td>
+            <td role="cell" data-label="What to check">Can the check count this purchase order as supply?</td>
           </tr>
-          <tr>
-            <th scope="row">Existing sales requirements excluded</th>
-            <td>The check sees the 100 physical units without subtracting the earlier 80-unit sales demand.</td>
-            <td>The new 60 can appear confirmable immediately.</td>
-            <td>This can create an over-confirmation risk because committed demand is missing from the ATP picture.</td>
+          <tr role="row" data-case="No prior demand" data-early="60" data-later="0" data-finding="All 60 appear available. Ignoring the earlier order risks promising the same stock twice.">
+            <th role="rowheader" scope="row">Exclude existing sales requirements</th>
+            <td role="cell" data-label="Day 5">All <strong>60 may appear available</strong> out of 100.</td>
+            <td role="cell" data-label="Day 10">That apparent promise needs no receipt.</td>
+            <td role="cell" data-label="What to check">Did the check miss 80 already committed units and risk promising them twice?</td>
           </tr>
         </tbody>
       </table>
     </div>
 
-    <p class="ecg-caption"><strong>Use the example correctly:</strong> it explains scope behavior, not every delivery-option or scheduling variant. In a real case, also prove the requirement date, partial-delivery behavior, replenishment/check-horizon settings, and any active aATP policy.</p>
+    <p><strong>Why does the receipt add only 40 units?</strong> The order needs 60 and already has 20. The receipt supplies 50, so 10 fall outside this request. Before promising the balance, check whether the customer accepts a second delivery and <a href="/labs/enterprise-context/shipping/#shipping-date-for-atp">when picking must start</a>.</p>
+    {% assign scope_source = evidence.sources | where: "id", page.study_example.source | first %}
+    <p class="ecg-caption">For a real order, verify the requirement date, delivery options, scheduling, replenishment and check horizon, and any active aATP policy. The quantities are illustrative. See <a href="{{ scope_source.url | escape }}">{{ scope_source.title | escape }}</a> for {{ scope_source.release_scope | escape }}.</p>
   </section>
 
   <section class="research-canvas__inventory" id="atp-check-level" data-reveal>
@@ -417,8 +433,8 @@ source_links:
   <section class="research-canvas__inventory" id="atp-requirement-date" data-reveal>
     <header>
       <p class="research-canvas__eyebrow">Requirement date</p>
-      <h2>ATP does not normally check the customer's requested delivery date directly.</h2>
-      <p>Scheduling first translates the customer request into the date on which the material must be ready for shipping. That material availability date is the requirement date used by ATP.</p>
+      <h2>When does the warehouse need the material?</h2>
+      <p>Scheduling turns the requested delivery date into the material availability date used by ATP. To see why a receipt on the right day can still be too late for picking, <a href="/labs/enterprise-context/shipping/#shipping-date-for-atp">work back from a 16:00 delivery to an 11:30 picking start</a>. If the date is right, <a href="#atp-scope-comparison">check which quantities ATP counted</a>.</p>
     </header>
     <div class="ecg-decision-columns">
       <div><h3>Backward scheduling works</h3><p>{{ graph.scheduling_confirmation_model.backward.logic }}</p><p><strong>Confirmation:</strong> {{ graph.scheduling_confirmation_model.backward.result }}</p></div>

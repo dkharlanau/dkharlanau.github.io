@@ -28,7 +28,7 @@ html body.site #study-title {
 }
 
 .page-content:has(.research-canvas) > :is(.study-workbench, .study-case) {
-  width: min(calc(100% - 2 * var(--space-5)), 48rem);
+  width: min(calc(100% - 2 * var(--reading-gutter)), 48rem);
 }
 
 body.site :is(.study-workbench, .study-case) h2 {
@@ -72,6 +72,11 @@ body.site .page-content :is(.study-skill, .study-answer, .study-review) {
   list-style: revert;
   padding-block: .75rem;
   cursor: pointer;
+}
+
+/* Leave room for the sticky header and the first answer line when tabbing. */
+.study-answer > summary {
+  scroll-margin-block: 6rem;
 }
 
 .study-skill > summary::marker,
@@ -134,6 +139,12 @@ body.site .study-question h4 {
   border-inline-start: 2px solid var(--color-border);
 }
 
+@media (max-width: 40rem) {
+  .study-answer__body, .study-review[open] > section, .study-case__transfer {
+    padding-inline-start: var(--space-2);
+  }
+}
+
 .study-answer__label {
   color: var(--color-text);
   font-weight: 650;
@@ -179,6 +190,16 @@ body.site .study-answer__body p {
   border-block-start: 1px solid var(--color-border);
 }
 
+/* Share the label row so a wrapped label cannot stagger adjacent values. */
+@supports (grid-template-rows: subgrid) {
+  .study-evidence__stages > div {
+    display: grid;
+    grid-row: span 2;
+    grid-template-rows: subgrid;
+    row-gap: 0;
+  }
+}
+
 .study-evidence__stages dt,
 .study-evidence__stages small,
 .study-evidence figcaption {
@@ -199,7 +220,7 @@ body.site .study-answer__body p {
 }
 
 .study-evidence figcaption {
-  margin-top: .7rem;
+  margin-block: .7rem;
 }
 
 .study-case__gap {

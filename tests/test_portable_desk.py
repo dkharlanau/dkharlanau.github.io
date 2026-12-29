@@ -29,6 +29,9 @@ def test_portable_edition(tmp_path, monkeypatch):
                               capture_output=True, text=True, check=check, timeout=30)
 
     stats = json.loads(run("verify", "--json").stdout)
+    assert "visual-study-authoring" in run("workflow", "article").stdout
+    assert "## Decision rules" in run("skill", "visual-study-authoring").stdout
+    assert (dest / "agent-skills/skills/visual-study-authoring/references/examples.md").is_file()
     if (dest / "SNAPSHOT.json").exists():
         assert stats["full"] and stats["passages"] > stats["decisions"]
         assert "## Quoted evidence" in run("brief", "IDoc status 03", "--workflow", "idoc").stdout

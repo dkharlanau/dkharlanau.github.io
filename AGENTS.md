@@ -304,6 +304,8 @@ Before writing or editing any **article-like content**, agents must read, in ord
 
 **Article-like content** includes Atlas pages, Skill Hub pages, scenarios, diagnostics pages, blog/articles, glossary expansions with explanatory prose, public-facing guides, content clusters, and SEO/AI-readable educational pages.
 
+For a worked example on a new or existing page, follow the `article` workflow in `agent-skills/workflows.yml`. Use [visual study authoring](agent-skills/skills/visual-study-authoring/SKILL.md) between source review and layout verification. Add the reader question to `tests/fixtures/study_examples.json` for a searchable comparison. Test switching directly between alternatives on a narrow screen.
+
 These editorial contracts are **mandatory input**, not optional style advice. Apply it as a decision system for practical expert framing, clear problem → diagnostic → action structure, sober non-hype language, optional author perspective, and avoiding generic AI-written prose.
 
 Rules:

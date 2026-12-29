@@ -8,6 +8,13 @@
  width:100%;max-width:1120px;margin:0 auto;min-width:0;color:var(--dk-ink);
  container:dkread/inline-size;background:var(--dk-paper);overflow-wrap:anywhere;
 }
+/* A legacy reference canvas makes the outer page full width. Account for scrollbars. */
+.page-content:has(> .research-canvas) > [data-dk-reader],
+.page-content > [data-dk-reader] ~ details.research-canvas {
+ width:calc(100% - 2 * var(--reading-gutter));
+ max-width:1120px;
+ margin-inline:auto;
+}
 [data-dk-reader] *{box-sizing:border-box}
 [data-dk-reader] [hidden]{display:none!important}
 [data-dk-reader] :is(h1,h2,h3,p,nav,header,section,details,table,summary){text-align:left}
@@ -120,6 +127,10 @@
  .dk-spec b{display:block;margin-bottom:3px}
  .dk-lanes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
  .dk-lane{grid-template-columns:minmax(0,1fr);align-content:start}
+ @supports (grid-template-rows: subgrid) {
+   .dk-lane{grid-row:span 4;grid-template-rows:subgrid;row-gap:0}
+   .dk-lane>div{display:flex;flex-direction:column;justify-content:space-between}
+ }
  .dk-lane:first-child{border:0}
  .dk-lane>div,.dk-lane>div:first-child{padding:10px 5px}
  .dk-lane>div+div:before{content:none}
@@ -510,6 +521,10 @@ figure.dkv{
 .dk-order .dk-direct{position:absolute;left:0;top:16px;bottom:16px;width:32px;border:1.5px solid var(--dk-accent);border-right:0;border-radius:8px 0 0 8px;display:grid;align-items:center}
 .dk-order .dk-route::after{content:"";position:absolute;bottom:13px;left:23px;width:8px;height:8px;box-sizing:border-box;border:solid var(--dk-accent);border-width:0 1.5px 1.5px 0;transform:rotate(-45deg)}
 .dk-order .dk-direct span{writing-mode:vertical-rl;transform:rotate(180deg);margin-left:-12px;width:max-content;background:var(--dk-paper);padding:10px 0;color:var(--dk-accent);font:600 14px/1.5 var(--dk-body)}
+/* Center the vertical caption on the line without borrowing the page gutter. */
+@container dkread (width < 680px) {
+ .dk-order .dk-direct{left:12px;width:20px}
+}
 .dk-order .dk-route ol{display:grid;list-style:none;margin:0;padding:0;gap:30px}
 .dk-order .dk-route li{display:flex;align-items:center;gap:14px;padding:0;position:relative;margin:0;min-width:0}
 .dk-order .dk-route svg{color:var(--dk-accent);flex:none}

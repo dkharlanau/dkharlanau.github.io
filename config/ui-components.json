@@ -14,6 +14,12 @@
     "metadata_text_min_px": 14,
     "touch_target_min_px": 44,
     "reading_measure_ch": 68,
+    "mobile_reading": {
+      "gutter_token": "--reading-gutter",
+      "gutter_rem_through_22_5rem": 0.75,
+      "gutter_rem_through_40rem": 1,
+      "test": "node tests/mobile_reading.browser.mjs _site"
+    },
     "mobile_table_behavior": "horizontal-scroll",
     "visual_language": "editorial"
   },
@@ -531,7 +537,8 @@
       ],
       "responsive": [
         "The row may become a vertical list on small screens.",
-        "Do not shrink link text to keep one line."
+        "Do not shrink link text to keep one line.",
+        "On a full-width canvas, align related reading to the article gutter."
       ],
       "examples": [
         {
@@ -1062,17 +1069,38 @@
       ]
     },
     {
+      "id": "study-comparison",
+      "title": "Worked example comparison",
+      "status": "candidate",
+      "scope": "Reviewed worked examples with a single variable",
+      "intent": "Trace a change to its first observation or compare a quantity against a fixed reference.",
+      "selectors": [".study-comparison", ".study-comparison__choice"],
+      "source_files": ["assets/css/study-comparison.css", "assets/js/study-comparison.js"],
+      "use_when": ["Two or more supported cases share one ordered path, request or freshness cutoff."],
+      "avoid_when": ["The order, amount or causal interpretation would have to be inferred."],
+      "accessibility": ["Native buttons report selection. A live text result and the static example explain the visual without motion."],
+      "responsive": ["Wrap the controls. Keep stage labels aligned with their markers after resize."],
+      "examples": [
+        {"route": "/labs/enterprise-context/atp/", "source_file": "labs/enterprise-context/atp/index.html"},
+        {"route": "/atlas/concepts/data-federation/", "source_file": "atlas/concepts/data-federation.md"}
+      ],
+      "documentation_anchor": "study-comparison"
+    },
+    {
       "id": "atlas-process-map",
       "title": "Atlas process map",
       "status": "candidate",
-      "scope": "Atlas process and evidence flows",
+      "scope": "Atlas and Labs process and evidence flows",
       "intent": "Trace an ordered sequence of checkpoints and compare the evidence for each step.",
       "selectors": [
         ".atlas-process-map",
-        ".atlas-process-map__steps"
+        ".atlas-process-map__steps",
+        ".backward-clock"
       ],
       "source_files": [
-        "assets/css/components.css"
+        "assets/css/components.css",
+        "assets/css/backward-clock.css",
+        "assets/js/backward-clock.js"
       ],
       "use_when": [
         "Each step has an object and a description of its evidence."
@@ -1081,15 +1109,20 @@
         "Branches or concurrent events make a linear sequence misleading."
       ],
       "accessibility": [
-        "Keep the figure caption and native ordered list. Connectors are decorative."
+        "Keep the figure caption and native ordered list. Connectors are decorative.",
+        "The optional same-day clock starts on request. Keep manual steps for reduced motion and all calculations in the list without scripts."
       ],
       "responsive": [
-        "Use the available figure width. On narrow screens put evidence below its step."
+        "Through 30rem of figure width keep the number beside the title. Give the object and evidence the full width below, without a connector or a list indent."
       ],
       "examples": [
         {
           "route": "/atlas/maps/procure-to-pay-map/",
           "source_file": "atlas/maps/procure-to-pay-map.md"
+        },
+        {
+          "route": "/labs/enterprise-context/shipping/",
+          "source_file": "labs/enterprise-context/shipping/index.html"
         }
       ],
       "documentation_anchor": "atlas-process-map"
@@ -1372,7 +1405,8 @@
         "Native controls and lists, live explanation, labelled study tables and a script-free case."
       ],
       "responsive": [
-        "Stack the inspector and switch document rows to two columns on narrow screens."
+        "Stack the inspector and switch document rows to two columns on narrow screens.",
+        "Keep the reader and its practice panel inside the available page width at phone and tablet sizes, including when a scrollbar consumes space."
       ],
       "examples": [
         {

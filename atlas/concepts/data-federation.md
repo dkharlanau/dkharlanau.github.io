@@ -17,8 +17,14 @@ status: reviewed
 verified: true
 review_method: agent_source_review
 last_reviewed: 2026-12-13
-last_modified_at: 2026-12-13
-content_updated_at: 2026-12-13
+last_modified_at: 2026-12-29
+content_updated_at: 2026-12-29
+study_example:
+  comparison: true
+  anchor: federation-and-replication-solve-different-constraints
+  name: "Federation and replication solve different constraints"
+  description: "A local replica can keep a report in SAP Datasphere available during a source outage. At 09:00, data current through 08:40 meets a 30-minute freshness limit and fails a 5-minute limit. Check the last included source change before using the report."
+  citation: "https://help.sap.com/docs/SAP_DATASPHERE/be5967d099974c69b77f4549425ca4c0/4dd95d7bff1f48b399c8b55dbdd34b9e.html"
 search_intent: "When should SAP Datasphere use federated remote access instead of replication?"
 author: Dzmitryi Kharlanau
 robots: index,follow
@@ -32,6 +38,8 @@ related:
   - /atlas/sap/sap-analytics-cloud/
   - /atlas/sap/sap-s4hana/
 ---
+
+<nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li> <li><a href="/atlas/">Knowledge Atlas</a></li> <li><a href="/atlas/concepts/">Concepts</a></li> <li aria-current="page">Data Federation</li></ol></nav>
 
 # Data Federation
 
@@ -59,15 +67,73 @@ SAP's current Datasphere guidance reflects this difference. For SAP HANA sources
 
 ## Federation and replication solve different constraints
 
+At 09:00 the report opens, but the source is offline. Planning accepts data up to 30 minutes old. Dispatch needs an update within the last 5 minutes. Can both teams use the same copy?
+
+<figure class="study-evidence" aria-labelledby="outage-clock">
+  <figcaption id="outage-clock">Example with a local SAP Datasphere replica and no other live dependencies. All times are local on the same day.</figcaption>
+  <dl class="study-evidence__stages">
+    <div><dt>Replica current through</dt> <dd><strong>08:40</strong></dd></div>
+    <div><dt>Source goes offline</dt> <dd><strong>08:50</strong></dd></div>
+    <div><dt>Report requested</dt> <dd><strong>09:00</strong></dd></div>
+    <div><dt>Age of data</dt> <dd><strong><data value="20">20</data> min</strong></dd></div>
+  </dl>
+</figure>
+
+<p data-study-compare="limit" data-question="Which team needs the report?">The outage began ten minutes ago, but the copy was already ten minutes behind. Measure from the last source change included in the replica. Starting the clock at the outage would hide half the delay.</p>
+
+<details class="study-answer" data-case="Planning" data-limit="30">
+  <summary>Planning · 30 minutes</summary>
+  <div class="study-answer__body"><p>The replica meets that limit by ten minutes. Show the 08:40 cutoff to the team. An uncached federated read still needs the source to answer.</p></div>
+</details>
+<details class="study-answer" data-case="Dispatch" data-limit="5">
+  <summary>Dispatch · 5 minutes</summary>
+  <div class="study-answer__body"><p>The same replica is 15 minutes too old. Opening the dashboard proves availability only. Hold the decision until a current read or a verified refresh meets the limit.</p></div>
+</details>
+
+A local replica can keep a report in SAP Datasphere available during a source outage. At 09:00, data current through 08:40 meets a 30-minute freshness limit and fails a 5-minute limit. Check the last included source change before using the report.
+
+Check the replication state in [Monitoring Remote Tables](https://help.sap.com/docs/SAP_DATASPHERE/be5967d099974c69b77f4549425ca4c0/4dd95d7bff1f48b399c8b55dbdd34b9e.html). Reconcile the last included source change with the report cutoff. A refresh completion time alone may tell you very little about missing changes.
+
 There is no reliable rule such as “federate small data, replicate big data.” Volume matters, but workload shape matters more.
 
-| Requirement | Federation usually fits better when… | Replication usually fits better when… |
-|---|---|---|
-| Freshness | access to source state is needed and the source can serve it within the required latency | a local copy must stay close to the source through supported scheduled or real-time updates |
-| Workload | queries are selective and the source can execute them efficiently | consumers repeatedly scan, join, or transform large datasets |
-| Availability | the source and network can be available at query time | analytics should continue from a local copy when the source is unavailable |
-| Data movement | avoiding another persisted copy is important | local processing, history, or transformation justifies the copy |
-| Change capture | no local replica is required | change data capture is available and a continuously updated replica is useful |
+<div class="table-scroll study-table study-table--stacked" tabindex="0" role="region" aria-label="Federation and replication by requirement">
+  <table class="study-table__table" role="table">
+    <thead role="rowgroup">
+      <tr role="row">
+        <th role="columnheader" scope="col">Requirement</th>
+        <th role="columnheader" scope="col">Federation usually fits better when…</th>
+        <th role="columnheader" scope="col">Replication usually fits better when…</th>
+      </tr>
+    </thead>
+    <tbody role="rowgroup">
+      <tr role="row">
+        <th role="rowheader" scope="row">Freshness</th>
+        <td role="cell" data-label="Federation">access to source state is needed and the source can serve it within the required latency</td>
+        <td role="cell" data-label="Replication">a local copy must stay close to the source through supported scheduled or real-time updates</td>
+      </tr>
+      <tr role="row">
+        <th role="rowheader" scope="row">Workload</th>
+        <td role="cell" data-label="Federation">queries are selective and the source can execute them efficiently</td>
+        <td role="cell" data-label="Replication">consumers repeatedly scan, join, or transform large datasets</td>
+      </tr>
+      <tr role="row">
+        <th role="rowheader" scope="row">Availability</th>
+        <td role="cell" data-label="Federation">the source and network can be available at query time</td>
+        <td role="cell" data-label="Replication">analytics should continue from a local copy when the source is unavailable</td>
+      </tr>
+      <tr role="row">
+        <th role="rowheader" scope="row">Data movement</th>
+        <td role="cell" data-label="Federation">avoiding another persisted copy is important</td>
+        <td role="cell" data-label="Replication">local processing, history, or transformation justifies the copy</td>
+      </tr>
+      <tr role="row">
+        <th role="rowheader" scope="row">Change capture</th>
+        <td role="cell" data-label="Federation">no local replica is required</td>
+        <td role="cell" data-label="Replication">change data capture is available and a continuously updated replica is useful</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
 
 The decision can also change over time. A remote table can start as federated access during exploration, then move to replication when repeated workloads begin to stress the source. The consumer-facing model does not necessarily have to change just because the physical access pattern changes.
 
