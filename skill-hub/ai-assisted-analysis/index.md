@@ -2,7 +2,7 @@
 author: "Dzmitryi Kharlanau"
 layout: default
 title: "AI-Assisted Analysis — Skill Group Index"
-description: "Practical skills for using AI safely and effectively in professional analysis work: validating AI output, converting notes to requirements, turning problems into backlogs, and defining accountability."
+description: "Review AI-assisted requirements, test cases, meeting notes and status reports against the original material before sharing them."
 permalink: /skill-hub/ai-assisted-analysis/
 last_modified_at: 2026-11-22
 status: reviewed

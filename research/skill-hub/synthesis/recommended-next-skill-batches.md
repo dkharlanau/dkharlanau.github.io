@@ -1,10 +1,15 @@
 ---
+topics: ["skill-hub", "recommended-next-skill-batches"]
 title: "Synthesis: Recommended Next Skill Batches"
 robots: noindex
 sitemap: false
 ---
 
 # Recommended Next Skill Batches
+
+**Review question** · Which batch can reuse material that already has a source? A missing source for a proposed rule is a signal to narrow the batch.
+
+**Next action** · Verify that rule before estimating publication effort.
 
 ## Scope and limitations
 

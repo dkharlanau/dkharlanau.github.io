@@ -1,7 +1,7 @@
 ---
 layout: default
 content_model: policy
-title: "Terms of use"
+title: "Terms of Use for Site Content and Code"
 description: "How to reference Dzmitryi Kharlanau’s professional profile, cite articles and reuse materials under the site’s published licences."
 permalink: /legal/terms-of-engagement/
 last_modified_at: 2026-12-03
@@ -32,3 +32,5 @@ I publish this site in a personal capacity. I work at EPAM Systems. The articles
 For permissions, include the page or asset and describe how you want to use it. [Get in touch on LinkedIn](https://www.linkedin.com/in/dkharlanau/)
 
 [Privacy](/legal/privacy/) · [Research attribution](/legal/research-attribution/) · [AI crawler policy](/legal/ai-crawler-policy/) · [Code of conduct](/legal/code-of-conduct/)
+
+For help reading a resource or requesting another format, see the [accessibility statement](/legal/accessibility/).

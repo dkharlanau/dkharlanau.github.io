@@ -1,4 +1,5 @@
 ---
+topics: ["business-analysis", "use-case-analysis"]
 layout: default
 title: "Use Case Analysis Working Skill"
 description: "Identify actors, goals, and system interactions to produce structured use cases that reveal missing requirements and boundary conditions."

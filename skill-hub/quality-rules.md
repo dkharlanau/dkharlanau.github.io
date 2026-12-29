@@ -1,7 +1,8 @@
 ---
+topics: ["skill-hub", "quality-rules"]
 layout: default
 title: "Quality Rules — What Makes a Skill Hub Page Good or Bad"
-description: "Quality criteria for Skill Hub pages. Good page criteria, weak page warning signs, anti-generic writing rules, public-safety rules, agent-readiness rules, artifact-readiness rules, and link quality rules."
+description: "Review a Skill Hub page for a clear task, usable inputs, decisions, a worked example and a result that a person or agent can check."
 permalink: /skill-hub/quality-rules/
 last_modified_at: 2026-06-09
 status: reviewed

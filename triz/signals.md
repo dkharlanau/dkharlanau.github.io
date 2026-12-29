@@ -1,7 +1,7 @@
 ---
 layout: default
 title: "TRIZ Digital Signals — 2026"
-description: "Dated architecture and AI signals that may change how digital contradictions are solved, kept separate from the durable TRIZ method."
+description: "Review dated AI and architecture signals against a specific design problem before changing the way you resolve a contradiction."
 permalink: /triz/signals/
 status: draft
 verified: false

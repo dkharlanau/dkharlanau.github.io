@@ -1,4 +1,5 @@
 ---
+topics: ["work-documentation-handover", "process-documentation"]
 layout: default
 title: "Process Documentation Working Skill"
 description: "Document how a business process actually works, who owns each step, what systems are involved, and where it breaks."

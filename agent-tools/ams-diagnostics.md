@@ -1,7 +1,7 @@
 ---
 layout: default
 title: MCP for SAP AMS and Diagnostics
-description: A static-first diagnostic workflow for SAP AMS teams.
+description: "Run an evidence check on a sanitized SAP incident. Use MCP to retrieve diagnostic guidance before deciding which system evidence to request."
 permalink: /agent-tools/ams-diagnostics/
 robots: noindex,follow
 sitemap: false

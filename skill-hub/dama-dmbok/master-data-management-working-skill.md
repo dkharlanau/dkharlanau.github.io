@@ -1,7 +1,8 @@
 ---
+topics: ["dama-dmbok", "master-data-management"]
 layout: default
 title: "Master Data Management Working Skill"
-description: "Map master data domains, identify duplication and fragmentation, define golden record logic, and design replication governance."
+description: "Trace a master data problem to the domain, owner, lifecycle stage and system responsible for correcting the record."
 permalink: /skill-hub/dama-dmbok/master-data-management-working-skill/
 last_modified_at: 2026-06-09
 status: reviewed

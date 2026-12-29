@@ -1,7 +1,8 @@
 ---
+topics: ["ai-assisted-development", "ai-coding-agent-task-design"]
 layout: default
 title: "AI Coding Agent Task Design"
-description: "Turn vague work into narrow, testable coding-agent tasks with one objective, relevant files, constraints, validation commands, done criteria, and stop conditions."
+description: "Give a coding agent one objective, a small set of relevant files and an acceptance test that makes unintended changes visible."
 permalink: /skill-hub/ai-assisted-development/ai-coding-agent-task-design/
 last_modified_at: 2026-06-13
 status: reviewed

@@ -1,7 +1,7 @@
 ---
 layout: default
 title: "How delivery and billing block delays stall order-to-cash"
-description: "Delivery blocks and billing blocks in SAP SD create revenue recognition delays, manual escalations, and cash flow gaps that inflate support cost and erode customer satisfaction."
+description: "Investigate an order-to-cash delay by distinguishing delivery and billing blocks and tracing the first document that could not progress."
 permalink: /scenarios/delivery-billing-block-order-to-cash-delays/
 scenario_cluster: Process Execution Pain
 domain: SAP AMS

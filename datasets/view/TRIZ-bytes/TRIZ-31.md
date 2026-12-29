@@ -1,6 +1,6 @@
 ---
 layout: default
-title: "Porous Materials"
+title: "TRIZ principle 31 — Porous Materials"
 description: "Increase adaptability and resilience by allowing controlled permeability instead of enforcing total isolation."
 permalink: /datasets/view/TRIZ-bytes/TRIZ-31/
 sitemap: true
@@ -22,7 +22,7 @@ dataset_detail_page: true
   </div>
 </div>
 
-<div class="neub-card dataset-entry-lead"><strong>Purpose</strong> · <span data-record-field="intent">Increase adaptability and resilience by allowing controlled permeability instead of enforcing total isolation.</span></div>
+<div class="neub-card dataset-entry-lead"><strong>Purpose</strong> · <span data-record-field="intent">Increase adaptability and resilience by allowing controlled permeability instead of enforcing total isolation.</span><p><strong>Risk to check</strong> · leaky boundaries with no control</p></div>
 
 <div class="dataset-grid dataset-grid--wide">
   <div class="neub-card">

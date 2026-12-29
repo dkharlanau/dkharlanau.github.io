@@ -1,6 +1,6 @@
 ---
 layout: default
-title: "Homogeneity"
+title: "TRIZ principle 33 — Homogeneity"
 description: "Reduce friction and complexity by making interacting elements similar in nature, structure, or rules."
 permalink: /datasets/view/TRIZ-bytes/TRIZ-33/
 sitemap: true
@@ -22,7 +22,7 @@ dataset_detail_page: true
   </div>
 </div>
 
-<div class="neub-card dataset-entry-lead"><strong>Purpose</strong> · <span data-record-field="intent">Reduce friction and complexity by making interacting elements similar in nature, structure, or rules.</span></div>
+<div class="neub-card dataset-entry-lead"><strong>Purpose</strong> · <span data-record-field="intent">Reduce friction and complexity by making interacting elements similar in nature, structure, or rules.</span><p><strong>Risk to check</strong> · forcing full internal uniformity</p></div>
 
 <div class="dataset-grid dataset-grid--wide">
   <div class="neub-card">

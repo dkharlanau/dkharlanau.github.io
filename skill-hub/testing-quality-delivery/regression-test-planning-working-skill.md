@@ -1,7 +1,8 @@
 ---
+topics: ["testing-quality-delivery", "regression-test-planning"]
 layout: default
 title: "Regression Test Planning Working Skill"
-description: "Select what to retest based on change risk, impact area, and historical defect density so regression effort is focused and defensible."
+description: "Trace a change to affected processes and choose regression tests that cover the most costly failure modes within the release goal."
 permalink: /skill-hub/testing-quality-delivery/regression-test-planning-working-skill/
 last_modified_at: 2026-06-12
 status: reviewed

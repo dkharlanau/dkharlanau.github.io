@@ -19,6 +19,7 @@ import argparse
 import html
 import json
 import os
+import re
 from collections import defaultdict
 from pathlib import Path
 from typing import Any, Dict, List
@@ -62,7 +63,7 @@ def esc(s: Any) -> str:
     return html.escape("" if s is None else str(s), quote=True)
 
 
-def entry_lead(dataset: str, entry_id: str, summary: str, raw_json: str) -> str:
+def entry_lead(dataset: str, entry_id: str, summary: str, raw_json: str, check: str = "") -> str:
     """Expose the record's own intent or decision before the interactive reader."""
     try:
         record = json.loads(raw_json)
@@ -95,6 +96,12 @@ def entry_lead(dataset: str, entry_id: str, summary: str, raw_json: str) -> str:
         }.get((dataset, entry_id))
         if purpose:
             lead = esc(purpose)
+    if dataset == "TRIZ-bytes" and record.get("anti_patterns"):
+        patterns = record["anti_patterns"]
+        if isinstance(patterns, list) and isinstance(patterns[0], str):
+            lead += f'<p><strong>Risk to check</strong> · {esc(patterns[0])}</p>'
+    if check:
+        lead += f'<p><strong>Try it</strong> · {esc(check)}</p>'
     return f'<div class="neub-card dataset-entry-lead">{lead}</div>\n\n' if lead else ""
 
 
@@ -237,7 +244,7 @@ def filter_script(*, total: int) -> str:
         "    var shown = 0;\n"
         "    items.forEach(function(el){\n"
         "      var hay = (el.getAttribute('data-id')||'') + ' ' + (el.getAttribute('data-title')||'') + ' ' + (el.getAttribute('data-tags')||'');\n"
-        "      var okQ = !q || hay.indexOf(q) !== -1;\n"
+        "      var okQ = !q || hay.toLowerCase().indexOf(q) !== -1;\n"
         "      var okT = !t || (el.getAttribute('data-type')||'').indexOf(t) !== -1;\n"
         "      var ok = okQ && okT;\n"
         "      el.style.display = ok ? '' : 'none';\n"
@@ -264,6 +271,8 @@ def main(*, preserve_landing: bool = False) -> int:
 
     site_url = read_site_url()
     manifest = load_manifest()
+    reading = json.loads((ROOT / "scripts" / "dataset_reading.json").read_text(encoding="utf-8"))
+    directories = reading["directories"]
     entries: List[Dict[str, Any]] = manifest.get("entries", [])
     manifest_lastmod = str(manifest.get("generated_at_utc") or "")
 
@@ -274,6 +283,14 @@ def main(*, preserve_landing: bool = False) -> int:
         by_dataset[ds].append(e)
         et = str(e.get("entity_type") or ds or "unknown")
         by_type[et].append(e)
+
+    # Keep page copy separate from record identities, citations and raw downloads.
+    known = {f"{e['dataset']}/{e['id']}" for e in entries}
+    if set(reading["entries"]) - known:
+        raise ValueError("Unknown dataset reading entry. Check the manifest before generating pages.")
+    expected = set(by_dataset) | set(by_type)
+    if set(directories) != expected:
+        raise ValueError(f"Review dataset directory labels for {sorted(set(directories) ^ expected)}")
 
     # /datasets/ landing
     cards = []
@@ -297,8 +314,8 @@ def main(*, preserve_landing: bool = False) -> int:
     landing = (
         "---\n"
         "layout: default\n"
-        "title: \"Datasets\"\n"
-        "description: \"Reusable dataset bytes by Dzmitryi Kharlanau (SAP Lead).\"\n"
+        "title: \"SAP and AI datasets for reuse\"\n"
+        "description: \"Download structured SAP and AI examples, browse the collections by type and check how to cite each JSON record.\"\n"
         "permalink: /datasets/\n"
         "sitemap: true\n"
         + (f"last_modified_at: {manifest_lastmod}\n" if manifest_lastmod else "")
@@ -340,8 +357,8 @@ def main(*, preserve_landing: bool = False) -> int:
     search_page = (
         "---\n"
         "layout: default\n"
-        "title: \"Dataset Search\"\n"
-        "description: \"Search all dataset bytes by Dzmitryi Kharlanau (SAP Lead).\"\n"
+        "title: \"Search SAP and AI datasets\"\n"
+        "description: \"Search examples by name, ID or tag across SAP operations, data governance and AI agent design, then open the original JSON.\"\n"
         "permalink: /datasets/search/\n"
         "sitemap: true\n"
         + (f"last_modified_at: {manifest_lastmod}\n" if manifest_lastmod else "")
@@ -350,7 +367,7 @@ def main(*, preserve_landing: bool = False) -> int:
         "<div class=\"dataset-hero\">\n"
         "  <p class=\"eyebrow\">Datasets</p>\n"
         "  <h1 class=\"dataset-hero__title\">Search all bytes</h1>\n"
-        "  <p class=\"lead\">Use this search to find a record by ID, title or tag. Filter by collection and entity type.</p>\n"
+        "  <p class=\"lead\">Use this search to find a record by ID, title or tag. A match is not a version check. Open the JSON before reusing an example.</p>\n"
         "  <div class=\"dataset-actions\">\n"
         "    <a class=\"button\" href=\"/datasets/\">All datasets</a>\n"
         "    <a class=\"button button--secondary\" href=\"/datasets/types/\">Browse by type</a>\n"
@@ -362,7 +379,7 @@ def main(*, preserve_landing: bool = False) -> int:
         "      <div class=\"dataset-filter__row\">\n"
         "        <div>\n"
         "          <label for=\"globalSearch\"><strong>Search</strong></label>\n"
-        "          <input id=\"globalSearch\" type=\"search\" placeholder=\"Search by title, ID, tag, summary…\" autocomplete=\"off\" />\n"
+        "          <input id=\"globalSearch\" type=\"search\" placeholder=\"Title, ID, tag or summary\" autocomplete=\"off\" />\n"
         "        </div>\n"
         "        <div>\n"
         "          <label for=\"globalDataset\"><strong>Dataset</strong></label>\n"
@@ -477,8 +494,8 @@ def main(*, preserve_landing: bool = False) -> int:
     types_index = (
         "---\n"
         "layout: default\n"
-        "title: \"Dataset Types\"\n"
-        "description: \"Browse dataset bytes by entity type.\"\n"
+        "title: \"Browse SAP and AI dataset types\"\n"
+        "description: \"Compare the types of JSON records available for SAP, data governance, AI agents and TRIZ and open the examples for each type.\"\n"
         "permalink: /datasets/types/\n"
         "sitemap: true\n"
         + (f"last_modified_at: {manifest_lastmod}\n" if manifest_lastmod else "")
@@ -487,7 +504,7 @@ def main(*, preserve_landing: bool = False) -> int:
         "<div class=\"dataset-hero\">\n"
         "  <p class=\"eyebrow\">Datasets</p>\n"
         "  <h1 class=\"dataset-hero__title\">Browse by type</h1>\n"
-        "  <p class=\"lead\">Use this directory to find records with the same structure across collections.</p>\n"
+        "  <p class=\"lead\">Use this directory to find comparable examples. A shared type is not a guarantee that every field is present. Check the schema version in the JSON.</p>\n"
         "  <div class=\"dataset-actions\">\n"
         "    <a class=\"button\" href=\"/datasets/\">All datasets</a>\n"
         "    <a class=\"button button--secondary\" href=\"/datasets/search/\">Search all</a>\n"
@@ -523,8 +540,8 @@ def main(*, preserve_landing: bool = False) -> int:
         type_page = (
             "---\n"
             "layout: default\n"
-            f"title: \"{esc(t_name)}\"\n"
-            f"description: \"Dataset bytes of type {esc(t_name)} by Dzmitryi Kharlanau (SAP Lead).\"\n"
+            f"title: \"{esc(directories[t_name][0])}\"\n"
+            f"description: \"{esc(directories[t_name][1])}\"\n"
             f"permalink: /datasets/types/{slug(t_name)}/\n"
             "sitemap: true\n"
             + (f"last_modified_at: {manifest_lastmod}\n" if manifest_lastmod else "")
@@ -532,8 +549,8 @@ def main(*, preserve_landing: bool = False) -> int:
             "---\n\n"
             "<div class=\"dataset-hero\">\n"
             "  <p class=\"eyebrow\">Type</p>\n"
-            f"  <h1 class=\"dataset-hero__title\">{esc(t_name)}</h1>\n"
-            f"  <p class=\"lead\">Use this list to compare {len(t_sorted)} records of the same type. Open a record to inspect its JSON.</p>\n"
+            f"  <h1 class=\"dataset-hero__title\">{esc(directories[t_name][0])}</h1>\n"
+            f"  <p class=\"lead\">Use this list to compare {len(t_sorted)} records of the same type. Open an example to inspect its JSON.</p>\n"
             "  <div class=\"dataset-actions\">\n"
             "    <a class=\"button\" href=\"/datasets/types/\">All types</a>\n"
             "    <a class=\"button button--secondary\" href=\"/datasets/search/\">Search all</a>\n"
@@ -545,7 +562,7 @@ def main(*, preserve_landing: bool = False) -> int:
             "      <div class=\"dataset-filter__row\">\n"
             "        <div>\n"
             "          <label for=\"datasetSearch\"><strong>Search</strong></label>\n"
-            "          <input id=\"datasetSearch\" type=\"search\" placeholder=\"Search by ID, title, tag, summary…\" autocomplete=\"off\" />\n"
+            "          <input id=\"datasetSearch\" type=\"search\" placeholder=\"ID, title or tag\" autocomplete=\"off\" />\n"
             "        </div>\n"
             "        <div>\n"
             "          <label for=\"datasetType\"><strong>Subtype</strong></label>\n"
@@ -565,7 +582,7 @@ def main(*, preserve_landing: bool = False) -> int:
             "      <h2>License &amp; citation</h2>\n"
             "      <p>Creator: <strong>Dzmitryi Kharlanau</strong> (SAP Lead).</p>\n"
             f"      <p>License: <a href=\"{DATA_LICENSE_URL}\" target=\"_blank\" rel=\"noopener noreferrer\">{DATA_LICENSE_NAME}</a> (non-commercial only, attribution with source link required).</p>\n"
-            "      <p>Browse the <a href=\"/datasets/\">current Dataset Bytes catalog</a>. For an individual record, use its own entry citation.</p>\n"
+            "      <p>The <a href=\"/datasets/\">live catalog</a> is not a fixed release. Cite the record you used and include the version or commit when available.</p>\n"
             f"      <p>Details: <a href=\"{DATA_LEGAL_URL}\">{DATA_LEGAL_URL}</a></p>\n"
             "      <p><a class=\"link-arrow\" href=\"https://www.linkedin.com/in/dkharlanau\" target=\"_blank\" rel=\"noopener noreferrer\">LinkedIn</a></p>\n"
             "    </div>\n"
@@ -602,8 +619,8 @@ def main(*, preserve_landing: bool = False) -> int:
         dataset_index = (
             "---\n"
             "layout: default\n"
-            f"title: \"{esc(dataset_name)} Datasets\"\n"
-            f"description: \"{esc(dataset_name)} dataset bytes by Dzmitryi Kharlanau (SAP Lead).\"\n"
+            f"title: \"{esc(directories[dataset_name][0])}\"\n"
+            f"description: \"{esc(directories[dataset_name][1])}\"\n"
             f"permalink: /datasets/{esc(dataset_name)}/\n"
             "sitemap: true\n"
             + (f"last_modified_at: {manifest_lastmod}\n" if manifest_lastmod else "")
@@ -611,8 +628,8 @@ def main(*, preserve_landing: bool = False) -> int:
             "---\n\n"
             "<div class=\"dataset-hero\">\n"
             "  <p class=\"eyebrow\">Dataset</p>\n"
-            f"  <h1 class=\"dataset-hero__title\">{esc(dataset_name)}</h1>\n"
-            f"  <p class=\"lead\">{len(items_sorted)} entries. Filter by search and type. Each entry has a clean page + raw JSON.</p>\n"
+            f"  <h1 class=\"dataset-hero__title\">{esc(directories[dataset_name][0])}</h1>\n"
+            f"  <p class=\"lead\">{len(items_sorted)} entries. Filter by title or type, then open an example to read the record or copy its JSON.</p>\n"
             "  <div class=\"dataset-actions\">\n"
             "    <a class=\"button\" href=\"/datasets/\">All datasets</a>\n"
             "    <a class=\"button button--secondary\" href=\"/datasets/search/\">Search all</a>\n"
@@ -625,7 +642,7 @@ def main(*, preserve_landing: bool = False) -> int:
             "      <div class=\"dataset-filter__row\">\n"
             "        <div>\n"
             "          <label for=\"datasetSearch\"><strong>Search</strong></label>\n"
-            "          <input id=\"datasetSearch\" type=\"search\" placeholder=\"Search by ID, title, tag, summary…\" autocomplete=\"off\" />\n"
+            "          <input id=\"datasetSearch\" type=\"search\" placeholder=\"ID, title or tag\" autocomplete=\"off\" />\n"
             "        </div>\n"
             "        <div>\n"
             "          <label for=\"datasetType\"><strong>Type</strong></label>\n"
@@ -645,7 +662,7 @@ def main(*, preserve_landing: bool = False) -> int:
             "      <h2>License &amp; citation</h2>\n"
             "      <p>Creator: <strong>Dzmitryi Kharlanau</strong> (SAP Lead).</p>\n"
             f"      <p>License: <a href=\"{DATA_LICENSE_URL}\" target=\"_blank\" rel=\"noopener noreferrer\">{DATA_LICENSE_NAME}</a> (non-commercial only, attribution with source link required).</p>\n"
-            "      <p>Browse the <a href=\"/datasets/\">current Dataset Bytes catalog</a>. For an individual record, use its own entry citation.</p>\n"
+            "      <p>The <a href=\"/datasets/\">live catalog</a> is not a fixed release. Cite the record you used and include the version or commit when available.</p>\n"
             f"      <p>Details: <a href=\"{DATA_LEGAL_URL}\">{DATA_LEGAL_URL}</a></p>\n"
             "      <p><a class=\"link-arrow\" href=\"https://www.linkedin.com/in/dkharlanau\" target=\"_blank\" rel=\"noopener noreferrer\">LinkedIn</a></p>\n"
             "    </div>\n"
@@ -672,22 +689,26 @@ def main(*, preserve_landing: bool = False) -> int:
             entity_type = str(e.get("entity_type") or "")
             description = summary or f"{dataset_name} dataset byte by Dzmitryi Kharlanau (SAP Lead). ID: {entry_id}."
 
+            copy = reading["entries"].get(f"{dataset_name}/{entry_id}", {})
+            page_title = copy.get("title", title)
+            if dataset_name == "TRIZ-bytes" and re.fullmatch(r"TRIZ-\d+", entry_id):
+                page_title = f"TRIZ principle {int(entry_id[5:])} — {title}"
+            description = copy.get("description", description)
             json_file = DATASETS_DIR / dataset_name / f"{entry_id}.json"
-            try:
-                raw_json_text = json_file.read_text(encoding="utf-8")
-            except Exception:
-                raw_json_text = ""
+            raw_json_text = json_file.read_text(encoding="utf-8")
+            record = json.loads(raw_json_text)
+            entry_modified = record.get("meta", {}).get("updated_at_utc") or manifest_lastmod
 
             tag_pills = " ".join([f"<span class=\"pill\">{esc(t)}</span>" for t in tags])
 
             content = (
                 "---\n"
                 "layout: default\n"
-                f"title: \"{esc(title)}\"\n"
+                f"title: \"{esc(page_title)}\"\n"
                 f"description: \"{esc(description)}\"\n"
                 f"permalink: /datasets/view/{esc(dataset_name)}/{esc(entry_id)}/\n"
                 "sitemap: true\n"
-                + (f"last_modified_at: {manifest_lastmod}\n" if manifest_lastmod else "")
+                + (f"last_modified_at: {entry_modified}\n" if entry_modified else "")
                 + "dataset_detail_page: true\n"
                 "---\n\n"
                 "<div class=\"dataset-hero\">\n"
@@ -704,7 +725,7 @@ def main(*, preserve_landing: bool = False) -> int:
                 f"    <a class=\"button button--secondary\" href=\"/datasets/{esc(dataset_name)}/\">Back to list</a>\n"
                 "  </div>\n"
                 "</div>\n\n"
-                + entry_lead(dataset_name, entry_id, summary, raw_json_text)
+                + entry_lead(dataset_name, entry_id, summary, raw_json_text, copy.get("check", ""))
                 + "<div class=\"dataset-grid dataset-grid--wide\">\n"
                 "  <div class=\"neub-card\">\n"
                 "    <h2>License &amp; citation</h2>\n"

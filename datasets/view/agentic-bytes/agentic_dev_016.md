@@ -23,7 +23,7 @@ dataset_detail_page: true
   </div>
 </div>
 
-<div class="neub-card dataset-entry-lead"><strong>Purpose</strong> · <span data-record-field="intent">Learn how to change agents, prompts, and knowledge without breaking existing behavior or trust.</span></div>
+<div class="neub-card dataset-entry-lead"><strong>Purpose</strong> · <span data-record-field="intent">Learn how to change agents, prompts, and knowledge without breaking existing behavior or trust.</span><p><strong>Try it</strong> · A version number is not a rollback plan. Verify which prompts, tools and source records produced the earlier answer.</p></div>
 
 <div class="dataset-grid dataset-grid--wide">
   <div class="neub-card">

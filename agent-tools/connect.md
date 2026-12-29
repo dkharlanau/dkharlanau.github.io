@@ -1,7 +1,7 @@
 ---
 layout: default
 title: How to Connect an SAP MCP Server
-description: A conservative connection checklist for SAP-related MCP servers.
+description: "Check an SAP MCP connection before first use. Run a read-only tool within a narrow permission boundary and confirm the identity behind the result."
 permalink: /agent-tools/connect/
 robots: noindex,follow
 sitemap: false

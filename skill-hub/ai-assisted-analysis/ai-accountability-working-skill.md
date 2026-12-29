@@ -1,4 +1,5 @@
 ---
+topics: ["ai-assisted-analysis", "ai-accountability"]
 layout: default
 title: "AI Accountability Working Skill"
 description: "Define who owns AI-generated output, how it is reviewed, and what happens when it is wrong so that AI assistance does not become blame avoidance."

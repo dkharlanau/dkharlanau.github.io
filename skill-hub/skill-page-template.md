@@ -1,7 +1,8 @@
 ---
+topics: ["skill-hub", "skill-page-template"]
 layout: default
 title: "Skill Page Template — Standard Structure for Skill Hub Pages"
-description: "The standard template for all Skill Hub pages. Defines the required sections, their purpose, and quality criteria. Use this when creating or reviewing skill pages."
+description: "Use a consistent structure for a skill page and check that the inputs, procedure, decision rules and expected result fit the task."
 permalink: /skill-hub/skill-page-template/
 last_modified_at: 2026-06-09
 status: reviewed

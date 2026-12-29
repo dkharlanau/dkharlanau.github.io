@@ -1,7 +1,8 @@
 ---
+topics: ["ai-assisted-analysis", "ai-assisted-test-case-generation"]
 layout: default
 title: "AI-Assisted Test Case Generation Working Skill"
-description: "Generate structured test cases with AI assistance, then validate coverage, edge cases, and traceability before adding them to a test plan."
+description: "Generate tests from a requirement. Check the normal path, boundary values and a failure case against the original business goal."
 permalink: /skill-hub/ai-assisted-analysis/ai-assisted-test-case-generation-working-skill/
 last_modified_at: 2026-06-12
 status: reviewed

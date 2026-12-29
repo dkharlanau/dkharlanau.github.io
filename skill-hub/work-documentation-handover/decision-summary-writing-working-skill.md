@@ -1,4 +1,5 @@
 ---
+topics: ["work-documentation-handover", "decision-summary-writing"]
 layout: default
 title: "Decision Summary Writing Working Skill"
 description: "Document what was decided, what alternatives were rejected, why, and what the consequences are so future teams do not re-open closed decisions."

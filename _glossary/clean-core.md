@@ -1,7 +1,8 @@
 ---
+topics: ["glossary", "clean-core"]
 layout: default
-title: "Clean Core"
-description: "Definition of Clean Core in the SAP strategy context."
+title: "Clean Core in SAP Systems"
+description: "Understand SAP Clean Core in the context of extension design. See where custom development can sit outside standard processes."
 permalink: /atlas/glossary/clean-core/
 last_modified_at: 2026-06-13
 defined_term: "Clean Core"

@@ -1,7 +1,7 @@
 ---
 layout: default
 title: "Enterprise Processes for Business AI — Business AI Lab"
-description: "A process map for Business AI showing end-to-end stages, AI jobs, reusable patterns, technology families, and control points."
+description: "Map a business process from start to finish. Use the context of each step to choose an AI task, a pattern and a responsible owner."
 permalink: /labs/business-ai/processes/
 status: draft
 verified: false

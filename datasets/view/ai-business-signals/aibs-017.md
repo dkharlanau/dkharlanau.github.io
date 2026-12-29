@@ -1,6 +1,6 @@
 ---
 layout: default
-title: "SAP Is Publicly Endorsing Framework Choice for Pro-Code Agent Development"
+title: "SAP on framework choice for professional agent development"
 description: "Capture the enterprise shift toward agent ecosystems that allow framework choice rather than a single mandated builder."
 permalink: /datasets/view/ai-business-signals/aibs-017/
 sitemap: true
@@ -23,7 +23,7 @@ dataset_detail_page: true
   </div>
 </div>
 
-<div class="neub-card dataset-entry-lead"><strong>Purpose</strong> · <span data-record-field="intent">Capture the enterprise shift toward agent ecosystems that allow framework choice rather than a single mandated builder.</span></div>
+<div class="neub-card dataset-entry-lead"><strong>Purpose</strong> · <span data-record-field="intent">Capture the enterprise shift toward agent ecosystems that allow framework choice rather than a single mandated builder.</span><p><strong>Try it</strong> · For example, check the announced framework against the runtime and release available to your project.</p></div>
 
 <div class="dataset-grid dataset-grid--wide">
   <div class="neub-card">

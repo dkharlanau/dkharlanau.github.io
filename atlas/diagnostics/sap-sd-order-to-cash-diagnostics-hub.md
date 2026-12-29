@@ -1,7 +1,7 @@
 ---
 layout: default
 title: "SAP SD Order-to-Cash Diagnostics Hub"
-description: "A review-candidate hub mapping order-to-cash blockers to SAP SD diagnostics, from sales order to billing."
+description: "Find the first failing step in SAP order to cash. Check the boundary between the order, delivery and billing before choosing a diagnostic path."
 permalink: /atlas/diagnostics/sap-sd-order-to-cash-diagnostics-hub/
 last_modified_at: 2026-06-13
 atlas_section: diagnostics

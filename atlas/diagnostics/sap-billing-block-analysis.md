@@ -1,7 +1,7 @@
 ---
 layout: default
 title: "SAP Billing Block Analysis"
-description: "A conservative diagnostic frame for billing blocks in SAP sales documents."
+description: "Check why an SAP sales document is blocked for billing and trace the relevant status before asking its owner to release the block."
 permalink: /atlas/diagnostics/sap-billing-block-analysis/
 atlas_section: diagnostics
 domain: SAP AMS

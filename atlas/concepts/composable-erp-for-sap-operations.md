@@ -2,7 +2,7 @@
 
 layout: default
 title: "Composable ERP for SAP Operations"
-description: "An architectural concept for keeping S/4HANA as a clean core while running portable, replaceable services at the edges through versioned APIs and events."
+description: "Decide which changes belong inside the scope of the S/4HANA core and which can move to a separate service with a stable interface."
 permalink: /atlas/concepts/composable-erp-for-sap-operations/
 atlas_section: concepts
 domain: Business operations

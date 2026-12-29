@@ -1,6 +1,6 @@
 ---
 layout: default
-title: "Partial or Excessive Actions"
+title: "TRIZ principle 16 — Partial or Excessive Actions"
 description: "Achieve better results by deliberately doing less or more than the nominal requirement instead of aiming for exactness."
 permalink: /datasets/view/TRIZ-bytes/TRIZ-16/
 sitemap: true
@@ -22,7 +22,7 @@ dataset_detail_page: true
   </div>
 </div>
 
-<div class="neub-card dataset-entry-lead"><strong>Purpose</strong> · <span data-record-field="intent">Achieve better results by deliberately doing less or more than the nominal requirement instead of aiming for exactness.</span></div>
+<div class="neub-card dataset-entry-lead"><strong>Purpose</strong> · <span data-record-field="intent">Achieve better results by deliberately doing less or more than the nominal requirement instead of aiming for exactness.</span><p><strong>Risk to check</strong> · approximations without clear limits</p></div>
 
 <div class="dataset-grid dataset-grid--wide">
   <div class="neub-card">

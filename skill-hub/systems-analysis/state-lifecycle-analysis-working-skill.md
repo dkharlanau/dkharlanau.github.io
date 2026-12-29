@@ -1,7 +1,8 @@
 ---
+topics: ["systems-analysis", "state-lifecycle-analysis"]
 layout: default
 title: "State and Lifecycle Analysis Working Skill"
-description: "Map the states an entity passes through, the events that trigger transitions, and the conditions that must hold at each stage so that no invalid state reaches production."
+description: "Map the states of a business object, identify events that move it between states and check which transitions are allowed."
 permalink: /skill-hub/systems-analysis/state-lifecycle-analysis-working-skill/
 last_modified_at: 2026-06-12
 status: reviewed

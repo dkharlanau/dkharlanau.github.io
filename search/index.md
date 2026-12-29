@@ -134,7 +134,12 @@ agent_connection: true
             "url": {{ doc.url | relative_url | jsonify }},
             "description": {{ doc.description | default: doc.summary | default: doc.excerpt | strip_html | normalize_whitespace | truncate: 200 | jsonify }},
             "type": "{{ collection.label }}",
-            "date": "{{ doc.date | default: doc.published | date_to_xmlschema }}"
+            {% assign search_date = doc.date | default: doc.published %}
+            {% if collection.label == 'glossary' and doc.last_modified_at %}
+              {% comment %}An undated glossary document inherits the build time in Jekyll. Use its recorded revision for search.{% endcomment %}
+              {% assign search_date = doc.last_modified_at %}
+            {% endif %}
+            "date": "{{ search_date | date_to_xmlschema }}"
           }
         {% endif %}
       {% endfor %}

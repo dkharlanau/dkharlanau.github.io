@@ -1,4 +1,5 @@
 ---
+topics: ["productivity-execution-control", "daily-execution-review"]
 layout: default
 title: "Daily Execution Review Working Skill"
 description: "Run a 10-minute structured daily review that tracks progress, surfaces blockers, and resets priorities so the team starts each day with clarity and alignment."

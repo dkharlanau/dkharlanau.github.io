@@ -1,7 +1,8 @@
 ---
+topics: ["glossary", "application-management-services"]
 layout: default
 title: "Application Management Services (AMS)"
-description: "Definition of Application Management Services (AMS) for SAP and enterprise applications."
+description: "Explore the scope of application management services in SAP, including incident handling, daily operations and recurring improvements."
 permalink: /atlas/glossary/application-management-services/
 last_modified_at: 2026-06-13
 defined_term: "Application Management Services"

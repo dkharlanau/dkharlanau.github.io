@@ -1,6 +1,6 @@
 ---
 layout: default
-title: "Mechanics Substitution"
+title: "TRIZ principle 28 — Mechanics Substitution"
 description: "Replace rigid, manual, or mechanical approaches with more flexible, informational, or automated ones."
 permalink: /datasets/view/TRIZ-bytes/TRIZ-28/
 sitemap: true
@@ -22,7 +22,7 @@ dataset_detail_page: true
   </div>
 </div>
 
-<div class="neub-card dataset-entry-lead"><strong>Purpose</strong> · <span data-record-field="intent">Replace rigid, manual, or mechanical approaches with more flexible, informational, or automated ones.</span></div>
+<div class="neub-card dataset-entry-lead"><strong>Purpose</strong> · <span data-record-field="intent">Replace rigid, manual, or mechanical approaches with more flexible, informational, or automated ones.</span><p><strong>Risk to check</strong> · automating poorly understood processes</p></div>
 
 <div class="dataset-grid dataset-grid--wide">
   <div class="neub-card">

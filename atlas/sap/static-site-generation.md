@@ -1,7 +1,7 @@
 ---
 layout: default
 title: "Static Site Generation"
-description: "Analytical overview of Static Site Generation: what it is, where it sits, and how it breaks."
+description: "Trace a page from source to static HTML. Check which changes fall within the scope of the build and which require browser support."
 permalink: /atlas/sap/static-site-generation/
 atlas_section: sap
 domain: SAP operations

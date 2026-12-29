@@ -2,7 +2,7 @@
 author: "Dzmitryi Kharlanau"
 layout: default
 title: "AI-Assisted Development — Skill Group Index"
-description: "Practical skills for using AI safely and effectively in development work: repository context packing, coding-agent task design, code review, tool selection, and MCP workflows."
+description: "Prepare repository context, define a coding agent task, choose MCP tools and check generated changes against the original request."
 permalink: /skill-hub/ai-assisted-development/
 last_modified_at: 2026-07-10
 status: reviewed

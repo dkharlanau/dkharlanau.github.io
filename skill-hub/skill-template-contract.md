@@ -1,4 +1,5 @@
 ---
+topics: ["skill-hub", "skill-template-contract"]
 layout: default
 title: "Skill → Template Contract"
 description: "A practical model for turning repeatable consulting and operational work into executable skills and reusable evidence templates."

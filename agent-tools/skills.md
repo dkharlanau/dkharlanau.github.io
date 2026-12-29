@@ -1,7 +1,7 @@
 ---
 layout: default
 title: SAP AI Skills Directory
-description: Portable, evidence-first skills for recurring SAP support and diagnostic work.
+description: "Choose a portable SAP support skill and run it against a synthetic case. Check its evidence requirements and the boundary for manual decisions."
 permalink: /agent-tools/skills/
 robots: noindex,follow
 sitemap: false

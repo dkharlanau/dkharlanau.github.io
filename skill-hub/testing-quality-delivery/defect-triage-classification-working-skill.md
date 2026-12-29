@@ -1,4 +1,5 @@
 ---
+topics: ["testing-quality-delivery", "defect-triage-classification"]
 layout: default
 title: "Defect Triage and Classification Working Skill"
 description: "Classify incoming defects by severity, priority, root cause area, and owner so the right team fixes the right defects in the right order."

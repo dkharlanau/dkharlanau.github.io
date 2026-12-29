@@ -1,4 +1,5 @@
 ---
+topics: ["testing-quality-delivery", "test-case-design"]
 layout: default
 title: "Test Case Design Working Skill"
 description: "Write step-by-step executable test cases that verify requirements, cover edge cases, and can be executed by testers who do not know the system internals."

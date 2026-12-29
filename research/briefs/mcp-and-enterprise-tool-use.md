@@ -47,6 +47,8 @@ next_actions:
 
 Is the Model Context Protocol (MCP) mature enough to standardize how enterprise AI agents connect to tools, databases, and APIs?
 
+Trace one proposed tool call from discovery to execution. The scope includes the caller, allowed operation and evidence of authorization.
+
 ## Short answer
 
 MCP is the most promising emerging standard for agent-tool integration. Released by Anthropic in November 2024 and now supported by OpenAI, Google, and a growing ecosystem, MCP provides a client-server architecture where agents discover and call tools through a standardized protocol. For enterprise use, MCP is ready for pilot projects but requires careful security review: it exposes tools to LLMs, which creates new attack surfaces (prompt injection, unauthorized tool calls). The protocol itself is sound; the risk lies in implementation.

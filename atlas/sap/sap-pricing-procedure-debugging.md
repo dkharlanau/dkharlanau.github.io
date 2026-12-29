@@ -2,7 +2,7 @@
 
 layout: default
 title: "SAP Pricing Procedure Debugging"
-description: "A practical way to trace SAP sales pricing from procedure determination to condition records, calculation, copying, and manual changes."
+description: "Diagnose SAP pricing by checking the scope of the procedure, matching condition records, calculation and copying between documents."
 permalink: /atlas/sap/sap-pricing-procedure-debugging/
 atlas_section: sap
 domain: SAP operations

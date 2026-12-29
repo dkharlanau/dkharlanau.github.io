@@ -1,4 +1,5 @@
 ---
+topics: ["skill-hub", "weak-vs-strong-output-patterns"]
 title: "Weak vs. Strong Output Patterns: Synthetic Templates"
 robots: noindex
 sitemap: false
@@ -7,6 +8,8 @@ review_method: agent_source_review
 ---
 
 # Weak vs. Strong Output Patterns
+
+A practical takeaway is to remove the suggested answer and ask a second reader whether the remaining evidence still supports the same decision.
 
 > Internal examples, not a public guide. Every stronger example below is a synthetic template. Bracketed fields must be filled with verified project evidence and approved local policy. No example describes a real person, incident, system, decision, metric, or threshold.
 

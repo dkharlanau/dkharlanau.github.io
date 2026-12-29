@@ -1,7 +1,7 @@
 ---
 layout: default
 title: Recommended Agent Setup for SAP Consultants
-description: A static-first, least-privilege agent setup for SAP consulting work.
+description: "Start with local SAP references and read-only tools. Assess the risk of each additional permission before connecting an agent to a system."
 permalink: /agent-tools/recommended-setup/
 robots: noindex,follow
 sitemap: false

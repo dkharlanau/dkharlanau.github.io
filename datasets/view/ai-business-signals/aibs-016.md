@@ -23,7 +23,7 @@ dataset_detail_page: true
   </div>
 </div>
 
-<div class="neub-card dataset-entry-lead"><strong>Purpose</strong> · <span data-record-field="intent">Ground side-by-side modernization and AMS cost reduction in SAP’s own clean-core position.</span></div>
+<div class="neub-card dataset-entry-lead"><strong>Purpose</strong> · <span data-record-field="intent">Ground side-by-side modernization and AMS cost reduction in SAP’s own clean-core position.</span><p><strong>Try it</strong> · A design principle is not an upgrade guarantee. Check which interface a proposed extension depends on.</p></div>
 
 <div class="dataset-grid dataset-grid--wide">
   <div class="neub-card">

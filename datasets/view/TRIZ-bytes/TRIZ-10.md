@@ -1,6 +1,6 @@
 ---
 layout: default
-title: "Preliminary Action"
+title: "TRIZ principle 10 — Preliminary Action"
 description: "Accelerate execution by preparing critical elements in advance so the main action becomes simple and fast."
 permalink: /datasets/view/TRIZ-bytes/TRIZ-10/
 sitemap: true
@@ -22,7 +22,7 @@ dataset_detail_page: true
   </div>
 </div>
 
-<div class="neub-card dataset-entry-lead"><strong>Purpose</strong> · <span data-record-field="intent">Accelerate execution by preparing critical elements in advance so the main action becomes simple and fast.</span></div>
+<div class="neub-card dataset-entry-lead"><strong>Purpose</strong> · <span data-record-field="intent">Accelerate execution by preparing critical elements in advance so the main action becomes simple and fast.</span><p><strong>Risk to check</strong> · preparing things that will never be used</p></div>
 
 <div class="dataset-grid dataset-grid--wide">
   <div class="neub-card">

@@ -1,7 +1,7 @@
 ---
 layout: default
-title: "MEDDPICC Qualification — From Technical Interest to a Real Business Opportunity"
-description: "A practical MEDDPICC guide for SAP, enterprise AI, integration, and transformation opportunities, with discovery questions, an SAP AI example, and a reusable qualification template."
+title: "MEDDPICC Qualification for Technical Opportunities"
+description: "Qualify an SAP integration or enterprise AI opportunity with MEDDPICC by checking decision criteria, authority and the buying process."
 permalink: /frameworks/meddpicc/
 status: needs_verification
 verified: false

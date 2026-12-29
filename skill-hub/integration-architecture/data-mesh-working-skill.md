@@ -1,7 +1,8 @@
 ---
+topics: ["integration-architecture", "data-mesh"]
 layout: default
 title: "Data Mesh Working Skill"
-description: "Apply data mesh principles to SAP and enterprise landscapes by identifying domains, defining data products, assigning ownership, and choosing integration patterns."
+description: "Map a data product to its domain, owner and consumers. Check which responsibilities stay local and which controls span the organization."
 permalink: /skill-hub/integration-architecture/data-mesh-working-skill/
 last_modified_at: 2026-09-26
 status: reviewed

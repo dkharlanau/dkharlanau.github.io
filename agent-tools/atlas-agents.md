@@ -1,7 +1,7 @@
 ---
 layout: default
 title: Using SAP Atlas from AI Agents
-description: Retrieval contract for using reviewed SAP Atlas material from agents.
+description: "Use a retrieval example to check an SAP Atlas record, preserve its source URL and review status, and identify what the answer cannot establish."
 permalink: /agent-tools/atlas-agents/
 robots: noindex,follow
 sitemap: false

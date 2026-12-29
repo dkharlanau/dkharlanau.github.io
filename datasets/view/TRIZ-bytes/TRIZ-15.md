@@ -1,6 +1,6 @@
 ---
 layout: default
-title: "Dynamics"
+title: "TRIZ principle 15 — Dynamics"
 description: "Allow a system to change its structure, behavior, or parameters over time instead of remaining static."
 permalink: /datasets/view/TRIZ-bytes/TRIZ-15/
 sitemap: true
@@ -22,7 +22,7 @@ dataset_detail_page: true
   </div>
 </div>
 
-<div class="neub-card dataset-entry-lead"><strong>Purpose</strong> · <span data-record-field="intent">Allow a system to change its structure, behavior, or parameters over time instead of remaining static.</span></div>
+<div class="neub-card dataset-entry-lead"><strong>Purpose</strong> · <span data-record-field="intent">Allow a system to change its structure, behavior, or parameters over time instead of remaining static.</span><p><strong>Risk to check</strong> · dynamic behavior without observability or control</p></div>
 
 <div class="dataset-grid dataset-grid--wide">
   <div class="neub-card">

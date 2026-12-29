@@ -1,10 +1,15 @@
 ---
+topics: ["skill-hub", "change-impact-analysis"]
 title: "Domain Research: Change Impact Analysis"
 robots: noindex
 sitemap: false
 ---
 
 # Change Impact Analysis
+
+A release near an incident narrows the search scope.
+
+**Next action** · Compare the affected path with an unaffected one before attributing the incident to the change.
 
 ## Research question
 

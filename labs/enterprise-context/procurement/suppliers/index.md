@@ -1,7 +1,7 @@
 ---
 layout: default
 title: "Supplier Payments & AP — SAP S/4HANA Lead Lab"
-description: "A practical SAP S/4HANA supplier cluster connecting supplier master data, invoice readiness, automatic payments, payment media, bank clearing, EBS, and payment recovery."
+description: "Trace supplier payment problems in SAP S/4HANA through master data, invoice readiness, automatic payments and recovery after rejection."
 permalink: /labs/enterprise-context/procurement/suppliers/
 status: needs_verification
 verified: false

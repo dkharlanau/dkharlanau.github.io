@@ -1,4 +1,5 @@
 ---
+topics: ["productivity-execution-control", "work-breakdown-planning"]
 layout: default
 title: "Work Breakdown Planning Working Skill"
 description: "Break down a project deliverable into work packages with owners, dependencies and acceptance criteria. Use the planning template on one actual change."

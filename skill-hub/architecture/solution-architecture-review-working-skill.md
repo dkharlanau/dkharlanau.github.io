@@ -1,4 +1,5 @@
 ---
+topics: ["architecture", "solution-architecture-review"]
 layout: default
 title: "Solution Architecture Review"
 description: "Review a proposed solution design against requirements, constraints, risks, and non-functional needs before commitment."

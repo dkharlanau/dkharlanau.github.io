@@ -1,6 +1,6 @@
 ---
 layout: default
-title: "SAP SuccessFactors"
+title: "SAP SuccessFactors and Employee Central"
 description: "SAP SuccessFactors explained: Employee Central, talent and payroll processes, integration with SAP S/4HANA, and the current release model."
 permalink: /atlas/sap/sap-successfactors/
 atlas_section: sap

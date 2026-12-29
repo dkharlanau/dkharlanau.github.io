@@ -1,4 +1,5 @@
 ---
+topics: ["architecture", "non-functional-requirements"]
 layout: default
 title: "Non-Functional Requirements"
 description: "Define measurable quality attributes — performance, availability, security, maintainability — that constrain the solution."

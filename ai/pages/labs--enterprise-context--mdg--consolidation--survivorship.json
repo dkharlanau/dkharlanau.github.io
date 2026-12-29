@@ -3,7 +3,7 @@
   "id": "https://dkharlanau.github.io/labs/enterprise-context/mdg/consolidation/survivorship/#knowledge",
   "url": "https://dkharlanau.github.io/labs/enterprise-context/mdg/consolidation/survivorship/",
   "title": "SAP MDG Matching & Survivorship — Enterprise Context Lab",
-  "description": "How to design matching thresholds, review bands, best-record rules, manual overrides and duplicate strategies in SAP MDG consolidation.",
+  "description": "Separate the problem of matching two records from the choice of which value survives. Test thresholds, review bands and manual overrides in SAP MDG.",
   "language": "en",
   "author": {
     "id": "https://dkharlanau.github.io/#dkharlanau",

@@ -1,6 +1,6 @@
 ---
 layout: default
-title: "MCP Is Becoming a Cross-Platform Standard Rather Than a Single-Vendor Connector"
+title: "Anthropic on MCP and connections across AI tools"
 description: "Anchor agent integration strategy in an open standard that reduces connector rework and vendor dependency."
 permalink: /datasets/view/ai-business-signals/aibs-014/
 sitemap: true
@@ -23,7 +23,7 @@ dataset_detail_page: true
   </div>
 </div>
 
-<div class="neub-card dataset-entry-lead"><strong>Purpose</strong> · <span data-record-field="intent">Anchor agent integration strategy in an open standard that reduces connector rework and vendor dependency.</span></div>
+<div class="neub-card dataset-entry-lead"><strong>Purpose</strong> · <span data-record-field="intent">Anchor agent integration strategy in an open standard that reduces connector rework and vendor dependency.</span><p><strong>Try it</strong> · A protocol announcement is not a guarantee that a particular host supports the operation your tool needs.</p></div>
 
 <div class="dataset-grid dataset-grid--wide">
   <div class="neub-card">

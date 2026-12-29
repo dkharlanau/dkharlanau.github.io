@@ -56,7 +56,9 @@ def group(report, baseline, before=None, historical=False):
         ],
     }
     if before is not None:
-        old, previous, _, _ = snapshot(before, baseline)
+        old, previous, previous_all, _ = snapshot(before, baseline)
+        previous_history = [r for r in previous_all if r["fingerprint"] in baseline]
+        current_history = [r for r in warnings if r["fingerprint"] in baseline]
         if report["provenance"]["config_sha256"] != before["provenance"]["config_sha256"]:
             raise ValueError("Audit configuration changed. Compare runs under one policy.")
         changed = {}
@@ -76,6 +78,8 @@ def group(report, baseline, before=None, historical=False):
             return result
         summary["comparison"] = {
             "previous": before["provenance"],
+            "historical_resolved": difference(previous_history, current_history),
+            "historical_returned": difference(current_history, previous_history),
             "resolved": difference(previous, current), "introduced": difference(current, previous),
             "removed_pages": sorted(old.keys() - pages.keys()), "changed_publication": changed,
             "added_pages": sorted(pages.keys() - old.keys()),
@@ -92,6 +96,7 @@ def main(argv=None):
     parser.add_argument("--before", type=Path, help="Compare with a saved content-quality.json")
     parser.add_argument("--historical", action="store_true", help="List baseline groups without changing the gate")
     parser.add_argument("--limit", type=int, default=8)
+    parser.add_argument("--strict", action="store_true", help="Fail on any historical warning, even if baselined")
     args = parser.parse_args(argv)
     if args.limit < 1:
         parser.error("--limit must be positive")
@@ -114,11 +119,12 @@ def main(argv=None):
         parser.error(f"Cannot compare audits ({exc}). Run scripts/site warnings --refresh after building.")
     print(f"Audit {result['generated_at']} · {len(result['errors'])} blockers · "
           f"{result['outstanding']} outstanding · {result['historical']} historical")
-    failed = bool(result["errors"] or result["outstanding"])
+    failed = bool(result["errors"] or result["outstanding"] or (args.strict and result["historical"]))
     if "comparison" in result:
         diff = result["comparison"]
         print(" · ".join(f"{len(diff[k])} {k.replace('_', ' ')}" for k in
-                        ("resolved", "introduced", "removed_pages", "changed_publication", "added_pages", "changed_models")))
+                        ("resolved", "introduced", "historical_resolved", "historical_returned",
+                         "removed_pages", "changed_publication", "added_pages", "changed_models")))
         failed |= bool(diff["removed_pages"] or diff["changed_publication"])
     print(f"{result['selected']} · {result['affected_files']} files · {len(result['groups'])} groups")
     for row in result["groups"][:args.limit]:

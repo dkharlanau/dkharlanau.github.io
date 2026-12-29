@@ -1,10 +1,13 @@
 ---
+topics: ["skill-hub", "source-quality-rules"]
 title: Source Quality Rules
 robots: noindex
 sitemap: false
 ---
 
 # Source Quality Rules
+
+**Review question** · Which claim can this source support? Limit the scope of any finding to the product, population or setting the source examines. An official source is not a guarantee that a local recommendation applies.
 
 ## Acceptance Criteria
 

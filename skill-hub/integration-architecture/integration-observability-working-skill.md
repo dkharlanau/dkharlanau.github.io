@@ -1,4 +1,5 @@
 ---
+topics: ["integration-architecture", "integration-observability"]
 layout: default
 title: "Integration Observability Working Skill"
 description: "Design monitoring and alerting for integrations so failures are detected before business users report them, and diagnostics are fast and repeatable."

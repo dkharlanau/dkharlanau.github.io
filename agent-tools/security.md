@@ -1,7 +1,7 @@
 ---
 layout: default
 title: MCP Security and Production Risks for SAP
-description: A least-privilege security model for SAP-related MCP tools.
+description: "Review the permissions behind an SAP MCP tool. Trace an example request through authentication, untrusted input and production approval controls."
 permalink: /agent-tools/security/
 robots: noindex,follow
 sitemap: false

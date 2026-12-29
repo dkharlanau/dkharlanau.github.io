@@ -1,7 +1,8 @@
 ---
+topics: ["sap-ams", "fiori-app-troubleshooting"]
 layout: default
 title: "Fiori App Troubleshooting — Working Skill"
-description: "A structured method to isolate SAP Fiori application problems across launchpad, browser, UI resources, OData, Gateway, authorization, backend logic, and cache layers."
+description: "Trace a Fiori application problem across launchpad configuration, browser requests, authorization and the underlying SAP service."
 permalink: /skill-hub/sap-ams/fiori-app-troubleshooting-working-skill/
 last_modified_at: 2026-08-16
 status: needs_verification

@@ -10,6 +10,7 @@ topics:
   - sap_s4hana_cloud
   - sap_compatibility_packs
   - sap_clean_core
+description: "Before planning a migration, identify the affected compatibility pack and check whether its release-specific scope creates a transition problem."
 ---
 
 SAP is completing the transition away from compatibility packs in S/4HANA Cloud.

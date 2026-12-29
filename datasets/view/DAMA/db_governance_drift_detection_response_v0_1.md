@@ -1,6 +1,6 @@
 ---
 layout: default
-title: "Governance Drift: How to detect degradation early and respond without panic fixes"
+title: "Detecting and responding to data governance drift"
 description: "Governance Drift: How to detect degradation early and respond without panic fixes"
 permalink: /datasets/view/DAMA/db_governance_drift_detection_response_v0_1/
 sitemap: true

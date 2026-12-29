@@ -1,7 +1,8 @@
 ---
+topics: ["glossary", "procure-to-pay"]
 layout: default
 title: "Procure to Pay (P2P)"
-description: "Definition of Procure to Pay (P2P) in SAP and enterprise operations."
+description: "Follow the scope of procure to pay in SAP, from a purchase request and order through goods receipt, invoice verification and payment."
 permalink: /atlas/glossary/procure-to-pay/
 last_modified_at: 2026-06-13
 defined_term: "Procure to Pay"

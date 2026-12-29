@@ -1,10 +1,13 @@
 ---
+topics: ["skill-hub", "business-analysis"]
 title: "Domain Research: Business Analysis"
 robots: noindex
 sitemap: false
 ---
 
 # Business Analysis
+
+A practical takeaway is to ask the person doing the work to correct one step in the proposed process map before turning it into a requirement.
 
 ## Research question
 

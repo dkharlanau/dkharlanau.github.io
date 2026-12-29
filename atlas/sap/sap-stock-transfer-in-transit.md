@@ -1,7 +1,7 @@
 ---
 layout: default
 title: "SAP Stock Transfer and In-Transit Inventory"
-description: "How one-step transfers, two-step transfers, and stock transport orders represent stock moving between SAP organizational units."
+description: "Compare one-step and two-step transfers with stock transport orders. Check the scope of stock in transit between the issuing and receiving locations."
 permalink: /atlas/sap/sap-stock-transfer-in-transit/
 atlas_section: sap
 domain: SAP operations

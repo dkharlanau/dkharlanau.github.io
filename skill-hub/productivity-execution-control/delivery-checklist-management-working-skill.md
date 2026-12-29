@@ -1,4 +1,5 @@
 ---
+topics: ["productivity-execution-control", "delivery-checklist-management"]
 layout: default
 title: "Delivery Checklist Management Working Skill"
 description: "Build a delivery checklist around a real handover. Record evidence for each check, who performs it and what happens if a condition is missing."

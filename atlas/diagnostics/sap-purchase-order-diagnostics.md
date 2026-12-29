@@ -5,6 +5,8 @@ permalink: /atlas/diagnostics/sap-purchase-order-diagnostics/
 robots: noindex,follow
 sitemap: false
 redirect: true
+content_model: "landing_page"
+description: "Continue to SAP purchase order creation diagnostics for checks on suppliers, purchasing data and document creation."
 ---
 
 {::nomarkdown}

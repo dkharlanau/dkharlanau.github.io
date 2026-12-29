@@ -1,4 +1,5 @@
 ---
+topics: ["productivity-execution-control", "blocker-escalation"]
 layout: default
 title: "Blocker Escalation Working Skill"
 description: "Escalate a blocked task to the right person with the right context so the blocker is removed quickly, without blame, and without repeating information."

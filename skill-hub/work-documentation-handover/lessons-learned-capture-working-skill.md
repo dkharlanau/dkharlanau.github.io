@@ -1,4 +1,5 @@
 ---
+topics: ["work-documentation-handover", "lessons-learned-capture"]
 layout: default
 title: "Lessons Learned Capture Working Skill"
 description: "Capture what worked, what failed, and what to change after a project phase or incident so the organization learns instead of repeating."

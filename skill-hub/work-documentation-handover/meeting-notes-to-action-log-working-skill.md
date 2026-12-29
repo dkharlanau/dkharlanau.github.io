@@ -1,7 +1,8 @@
 ---
+topics: ["work-documentation-handover", "meeting-notes-to-action-log"]
 layout: default
 title: "Meeting Notes to Action Log Working Skill"
-description: "Convert raw meeting notes into a structured action log with owners, deadlines, and dependencies so decisions become executable tasks."
+description: "Extract decisions, tasks and unresolved problems from meeting notes. Preserve uncertainty when no owner or deadline was agreed."
 permalink: /skill-hub/work-documentation-handover/meeting-notes-to-action-log-working-skill/
 last_modified_at: 2026-06-12
 status: reviewed
@@ -230,7 +231,7 @@ status: distributed
       <li><strong>Always define done.</strong> The definition of done must be verifiable: a document published, a test passed, an email sent.</li>
       <li><strong>Separate decisions from actions.</strong> Decisions go in the decision log. Actions go in the action log. Do not mix them.</li>
       <li><strong>Carry forward incomplete actions.</strong> Compare with the previous action log. Update status and revised dates.</li>
-      <li><strong>Do not invent owners or deadlines.</strong> If uncertain, use "TBD" and flag the action for clarification.</li>
+      <li><strong>Do not invent owners or deadlines.</strong> If the notes leave a commitment open, mark it unassigned and ask the meeting lead to confirm it.</li>
     </ul>
   </section>
 

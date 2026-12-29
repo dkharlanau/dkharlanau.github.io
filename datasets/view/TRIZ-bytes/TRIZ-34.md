@@ -1,6 +1,6 @@
 ---
 layout: default
-title: "Discarding and Recovering"
+title: "TRIZ principle 34 — Discarding and Recovering"
 description: "Improve flow and resilience by intentionally removing elements when they are no longer useful, while keeping the ability to restore them if needed."
 permalink: /datasets/view/TRIZ-bytes/TRIZ-34/
 sitemap: true
@@ -22,7 +22,7 @@ dataset_detail_page: true
   </div>
 </div>
 
-<div class="neub-card dataset-entry-lead"><strong>Purpose</strong> · <span data-record-field="intent">Improve flow and resilience by intentionally removing elements when they are no longer useful, while keeping the ability to restore them if needed.</span></div>
+<div class="neub-card dataset-entry-lead"><strong>Purpose</strong> · <span data-record-field="intent">Improve flow and resilience by intentionally removing elements when they are no longer useful, while keeping the ability to restore them if needed.</span><p><strong>Risk to check</strong> · deleting without recovery strategy</p></div>
 
 <div class="dataset-grid dataset-grid--wide">
   <div class="neub-card">

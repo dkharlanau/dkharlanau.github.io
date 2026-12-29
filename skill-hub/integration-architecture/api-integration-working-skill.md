@@ -1,4 +1,5 @@
 ---
+topics: ["integration-architecture", "api-integration"]
 layout: default
 title: "API Integration Working Skill"
 description: "Choose protocols, define contracts, and design resilient synchronous integrations for REST, OData, SOAP, and SAP services."

@@ -1,7 +1,8 @@
 ---
+topics: ["productivity-execution-control", "priority-triage"]
 layout: default
 title: "Priority Triage Working Skill"
-description: "Compare tasks by impact, urgency, and effort to decide what to do now, what to do next, and what to decline or defer so capacity is allocated to the highest-value work."
+description: "When several tasks are urgent, compare the cost of delay, effort and impact. The goal is to choose what starts now and what can wait."
 permalink: /skill-hub/productivity-execution-control/priority-triage-working-skill/
 last_modified_at: 2026-06-12
 status: reviewed

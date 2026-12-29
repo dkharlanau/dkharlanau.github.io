@@ -1,10 +1,15 @@
 ---
-title: Research Method
+topics: ["skill-hub", "research-method"]
+title: "Skill Hub Research Method"
 robots: noindex
 sitemap: false
 ---
 
 # Research Method
+
+The result of a research pass should be a claim with a source, a scope and an unresolved question.
+
+**Next action** · Check whether a second reader can recover the supporting passage.
 
 ## Overview
 

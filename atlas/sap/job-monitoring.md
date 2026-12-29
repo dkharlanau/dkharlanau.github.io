@@ -1,7 +1,7 @@
 ---
 layout: default
-title: "Job Monitoring"
-description: "SAP job monitoring explained across classic ABAP background jobs, application jobs, SAP Cloud ALM, and SAP BTP Job Scheduling service."
+title: "Job Monitoring Across SAP Systems"
+description: "Compare the scope of classic ABAP job monitoring, application jobs, SAP Cloud ALM and BTP scheduling before looking for a missing run."
 permalink: /atlas/sap/job-monitoring/
 atlas_section: sap
 domain: SAP operations

@@ -1,4 +1,5 @@
 ---
+topics: ["ai-assisted-analysis", "convert-notes-to-requirements"]
 layout: default
 title: "Convert Notes to Requirements Working Skill"
 description: "Turn raw meeting notes, interview transcripts, and ticket comments into structured requirements without losing the nuance that matters."

@@ -25,6 +25,8 @@ hide_global_cta: true
       <li><a href="/services/sap-ai-ml-enablement/" data-open-same-tab="true"><strong>AI around SAP</strong><small>Test one bounded AI task with evidence and human review.</small></a></li>
       <li><a href="/services/enterprise-ai-pilot-design/" data-open-same-tab="true"><strong>Enterprise AI experiment</strong><small>Design a controlled ERP, document, or agent experiment.</small></a></li>
       <li><a href="/services/compose-target-enterprise-architecture/" data-open-same-tab="true"><strong>Target enterprise architecture</strong><small>Compare architecture options against operating constraints and record the reasons for your choice.</small></a></li>
+      <li><a href="/services/ams-cost-center-catalyst/" data-open-same-tab="true"><strong>AMS cost and service quality</strong><small>Check what ticket volumes and service levels miss about recurring work.</small></a></li>
+      <li><a href="/services/sap-mini-apps/" data-open-same-tab="true"><strong>Small SAP tools</strong><small>Choose one manual check to prototype and decide who can act on the result.</small></a></li>
     </ul>
   </section>
   <p class="library-directory__end">Use the <a href="/lab/" data-open-same-tab="true">engineering toolkit</a> to try an exercise, or look up supporting material in the <a href="/knowledge/" data-open-same-tab="true">library</a>.</p>

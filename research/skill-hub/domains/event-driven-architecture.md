@@ -1,10 +1,15 @@
 ---
+topics: ["skill-hub", "event-driven-architecture"]
 title: "Domain Research: Event-Driven Architecture"
 robots: noindex
 sitemap: false
 ---
 
 # Event-Driven Architecture
+
+For one producer and consumer, define the scope of delivery separately from processing. A broker receipt is not a business result.
+
+**Next action** · Trace a repeated event at the consumer.
 
 ## Research question
 

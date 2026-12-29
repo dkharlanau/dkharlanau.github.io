@@ -1,6 +1,6 @@
 ---
 layout: default
-title: "SAP Business AI"
+title: "SAP Business AI and Embedded Capabilities"
 description: "SAP Business AI covers SAP's embedded AI capabilities, Joule, agents, and the platform services used to build and govern AI in SAP landscapes."
 permalink: /atlas/sap/sap-business-ai/
 atlas_section: sap

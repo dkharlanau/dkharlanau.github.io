@@ -1,6 +1,6 @@
 ---
 layout: default
-title: "Cheap Short-Living Objects"
+title: "TRIZ principle 27 — Cheap Short-Living Objects"
 description: "Reduce risk and cost by using temporary, disposable, or easily replaceable elements instead of durable ones."
 permalink: /datasets/view/TRIZ-bytes/TRIZ-27/
 sitemap: true
@@ -22,7 +22,7 @@ dataset_detail_page: true
   </div>
 </div>
 
-<div class="neub-card dataset-entry-lead"><strong>Purpose</strong> · <span data-record-field="intent">Reduce risk and cost by using temporary, disposable, or easily replaceable elements instead of durable ones.</span></div>
+<div class="neub-card dataset-entry-lead"><strong>Purpose</strong> · <span data-record-field="intent">Reduce risk and cost by using temporary, disposable, or easily replaceable elements instead of durable ones.</span><p><strong>Risk to check</strong> · temporary solutions without clear expiration</p></div>
 
 <div class="dataset-grid dataset-grid--wide">
   <div class="neub-card">

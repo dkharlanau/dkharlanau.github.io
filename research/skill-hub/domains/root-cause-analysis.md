@@ -1,10 +1,15 @@
 ---
+topics: ["skill-hub", "root-cause-analysis"]
 title: "Domain Research: Root Cause Analysis"
 robots: noindex
 sitemap: false
 ---
 
 # Root Cause Analysis
+
+A timeline can reveal the first observed deviation without establishing its cause.
+
+**Next action** · Name an alternative explanation and the evidence that would distinguish it.
 
 ## Research question
 

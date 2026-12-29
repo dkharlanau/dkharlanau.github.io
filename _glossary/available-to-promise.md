@@ -1,7 +1,8 @@
 ---
+topics: ["glossary", "available-to-promise"]
 layout: default
 title: "Available to Promise (ATP)"
-description: "Definition of Available to Promise (ATP) in SAP and enterprise operations."
+description: "Understand what an available-to-promise check tells a sales team about the quantity and date it can confirm to a customer."
 permalink: /atlas/glossary/available-to-promise/
 last_modified_at: 2026-06-13
 defined_term: "Available to Promise"

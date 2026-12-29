@@ -1,4 +1,5 @@
 ---
+topics: ["work-documentation-handover", "handover-note-writing"]
 layout: default
 title: "Handover Note Writing Working Skill"
 description: "Produce a handover package that transfers context, decisions, risks, and open items so the receiving team can continue without starting from scratch."

@@ -1,10 +1,15 @@
 ---
+topics: ["skill-hub", "metadata-management"]
 title: "Domain Research: Metadata Management"
 robots: noindex
 sitemap: false
 ---
 
 # Metadata Management
+
+Limit the scope to one catalog entry and the asset it describes. A stale timestamp is a signal to check the collection path, not a reason to replace the platform.
+
+**Next action** · Compare the last two updates.
 
 ## Research question
 

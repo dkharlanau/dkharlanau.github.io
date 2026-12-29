@@ -1,8 +1,9 @@
 ---
+topics: ["problem-solving-operations", "service-dependency-mapping"]
 author: "Dzmitryi Kharlanau"
 layout: default
 title: "Service Dependency Mapping — Working Skill"
-description: "A cross-domain method for mapping the runtime dependencies behind a business capability, including APIs, queues, data, identity, jobs, platforms, owners, and failure impact."
+description: "Map a business outcome to its services, APIs and queues. Check how a delay or failure in each dependency would affect delivery."
 permalink: /skill-hub/problem-solving-operations/service-dependency-mapping-working-skill/
 last_modified_at: 2026-12-13
 last_reviewed: 2026-12-13
@@ -17,7 +18,7 @@ sitemap: true
 
 <article class="section note-detail atlas-page">
 <p class="eyebrow">Working skill / Architecture and operations</p>
-<h1>Map what must be healthy for the business outcome to work.</h1>
+<h1>Service Dependency Mapping</h1>
 <p class="lead">A system diagram shows components. A dependency map explains which runtime dependency is required for a business capability, how failure propagates, who owns the boundary, and what evidence proves health.</p>
 
 <h2>Use when</h2>

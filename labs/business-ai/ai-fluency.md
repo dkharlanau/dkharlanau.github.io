@@ -1,7 +1,7 @@
 ---
 layout: default
 title: "Evaluating a business AI proposal"
-description: "A practical Business AI guide for early technical judgment: four discovery layers, recommendation confidence, tradeoffs, implementation gaps, evals and guardrails."
+description: "Assess a purchase order proposal in four layers. Identify the evidence behind an AI recommendation and the questions that still need an owner."
 permalink: /labs/ai-fluency/
 status: reviewed
 verified: true

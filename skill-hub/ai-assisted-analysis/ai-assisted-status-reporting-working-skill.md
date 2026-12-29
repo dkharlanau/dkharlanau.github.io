@@ -1,7 +1,8 @@
 ---
+topics: ["ai-assisted-analysis", "ai-assisted-status-reporting"]
 layout: default
 title: "AI-Assisted Status Reporting Working Skill"
-description: "Draft a structured project status update using AI to synthesize inputs, then review and correct it before sending it to stakeholders."
+description: "Build a status update from source notes. Flag delivery problems, unconfirmed dates and decisions that still need an owner."
 permalink: /skill-hub/ai-assisted-analysis/ai-assisted-status-reporting-working-skill/
 last_modified_at: 2026-06-12
 status: reviewed

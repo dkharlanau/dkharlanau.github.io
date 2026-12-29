@@ -1,4 +1,5 @@
 ---
+topics: ["business-analysis", "assumption-constraint-mapping"]
 layout: default
 title: "Assumption and Constraint Mapping Working Skill"
 description: "Surface hidden assumptions, separate them from known constraints, and map the risk of each assumption being wrong before it breaks the project."

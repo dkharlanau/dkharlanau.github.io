@@ -1,4 +1,5 @@
 ---
+topics: ["decision-validation", "traceability-matrix"]
 layout: default
 title: "Traceability Matrix Drafting Working Skill"
 description: "Map requirements to source, design, test, and release so that every requirement can be traced from origin to verification and no requirement is orphaned."

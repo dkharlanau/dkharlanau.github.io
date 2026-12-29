@@ -1,7 +1,7 @@
 ---
 layout: default
 title: What MCP Means for SAP Work
-description: A practical boundary for Model Context Protocol use in SAP delivery and support.
+description: "Follow an example from an AI client to an SAP tool to see how MCP discovery, tool calls and authorization decisions fit together."
 permalink: /agent-tools/mcp-for-sap-work/
 robots: noindex,follow
 sitemap: false

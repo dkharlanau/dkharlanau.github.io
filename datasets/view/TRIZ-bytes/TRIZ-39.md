@@ -1,6 +1,6 @@
 ---
 layout: default
-title: "Inert Atmosphere"
+title: "TRIZ principle 39 — Inert Atmosphere"
 description: "Stabilize sensitive operations by isolating them from disruptive external influences."
 permalink: /datasets/view/TRIZ-bytes/TRIZ-39/
 sitemap: true
@@ -22,7 +22,7 @@ dataset_detail_page: true
   </div>
 </div>
 
-<div class="neub-card dataset-entry-lead"><strong>Purpose</strong> · <span data-record-field="intent">Stabilize sensitive operations by isolating them from disruptive external influences.</span></div>
+<div class="neub-card dataset-entry-lead"><strong>Purpose</strong> · <span data-record-field="intent">Stabilize sensitive operations by isolating them from disruptive external influences.</span><p><strong>Risk to check</strong> · isolating everything and losing realism</p></div>
 
 <div class="dataset-grid dataset-grid--wide">
   <div class="neub-card">

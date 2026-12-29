@@ -1,7 +1,7 @@
 ---
 layout: default
 title: "SAP MDG Lineage & Provenance — Enterprise Context Lab"
-description: "Trace one governed master-data value from origin through change request, rules, workflow, activation, replication, key mapping and downstream business consumption."
+description: "Trace a master data problem from a receiving system back through replication, activation, workflow rules and the original MDG change request."
 permalink: /labs/enterprise-context/mdg/lineage/
 status: draft
 verified: false

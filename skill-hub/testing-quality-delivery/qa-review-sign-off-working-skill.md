@@ -1,7 +1,8 @@
 ---
+topics: ["testing-quality-delivery", "qa-review-sign-off"]
 layout: default
 title: "QA Review and Sign-Off Working Skill"
-description: "Run a structured quality gate review before release: verify test coverage, defect status, documentation completeness, and risk acceptance."
+description: "Review test results, unresolved problems and known gaps before recording who can sign off and what the approval covers."
 permalink: /skill-hub/testing-quality-delivery/qa-review-sign-off-working-skill/
 last_modified_at: 2026-06-12
 status: reviewed

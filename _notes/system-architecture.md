@@ -1,6 +1,6 @@
 ---
 title: "Operating a Neubrutalist design system"
-description: "Neubrutalist SAP site playbook: declarative data, reusable sections, and machine-readable feeds that keep AI copilots aligned with event-driven integrations."
+description: "A practitioner’s view of the design system, from shared data and integration examples to the risk of publishing inconsistent feeds."
 eyebrow: "Practitioner note"
 subtitle: "How the CV AI site stays modular, observable, and ready for AI copilots."
 permalink: /notes/system-architecture/

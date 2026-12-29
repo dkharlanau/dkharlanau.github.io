@@ -1,7 +1,7 @@
 ---
 layout: default
-title: SAP Diagnostics MCP
-description: A local-first, read-only MCP server that retrieves public SAP Atlas knowledge.
+title: "SAP Diagnostics MCP for Local Search"
+description: "Search reviewed SAP Atlas material through a local read-only MCP server and follow each citation back to the original diagnostic page."
 permalink: /agent-tools/sap-diagnostics-mcp/
 robots: noindex,follow
 sitemap: false

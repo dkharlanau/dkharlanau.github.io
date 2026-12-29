@@ -1,6 +1,6 @@
 ---
 layout: default
-title: "Phase Transitions"
+title: "TRIZ principle 36 — Phase Transitions"
 description: "Achieve step-change improvements by moving the system into a different operating state instead of incremental optimization."
 permalink: /datasets/view/TRIZ-bytes/TRIZ-36/
 sitemap: true
@@ -22,7 +22,7 @@ dataset_detail_page: true
   </div>
 </div>
 
-<div class="neub-card dataset-entry-lead"><strong>Purpose</strong> · <span data-record-field="intent">Achieve step-change improvements by moving the system into a different operating state instead of incremental optimization.</span></div>
+<div class="neub-card dataset-entry-lead"><strong>Purpose</strong> · <span data-record-field="intent">Achieve step-change improvements by moving the system into a different operating state instead of incremental optimization.</span><p><strong>Risk to check</strong> · triggering phase change too early</p></div>
 
 <div class="dataset-grid dataset-grid--wide">
   <div class="neub-card">

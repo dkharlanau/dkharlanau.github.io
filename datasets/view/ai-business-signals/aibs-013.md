@@ -1,6 +1,6 @@
 ---
 layout: default
-title: "Modular Enterprise AI Stacks Are Being Positioned Against Single-Stack Dependence"
+title: "Modular enterprise AI stacks in the Linux Foundation report"
 description: "Show that modular AI architecture is emerging as an explicit enterprise design principle, not just an engineering preference."
 permalink: /datasets/view/ai-business-signals/aibs-013/
 sitemap: true
@@ -23,7 +23,7 @@ dataset_detail_page: true
   </div>
 </div>
 
-<div class="neub-card dataset-entry-lead"><strong>Purpose</strong> · <span data-record-field="intent">Show that modular AI architecture is emerging as an explicit enterprise design principle, not just an engineering preference.</span></div>
+<div class="neub-card dataset-entry-lead"><strong>Purpose</strong> · <span data-record-field="intent">Show that modular AI architecture is emerging as an explicit enterprise design principle, not just an engineering preference.</span><p><strong>Try it</strong> · Ask which component you could replace in a concrete example. An ecosystem report is not a compatibility test.</p></div>
 
 <div class="dataset-grid dataset-grid--wide">
   <div class="neub-card">

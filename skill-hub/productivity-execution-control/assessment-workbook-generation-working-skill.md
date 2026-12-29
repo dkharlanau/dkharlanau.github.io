@@ -1,7 +1,8 @@
 ---
+topics: ["productivity-execution-control", "assessment-workbook-generation"]
 layout: default
 title: "Assessment Workbook Generation Working Skill"
-description: "Generate an assessment workbook from a required-topic syllabus, a career capability model, and a live knowledge-base inventory."
+description: "Set the scope of an assessment workbook from its syllabus. Map each learning goal to a career skill and available study material."
 permalink: /skill-hub/productivity-execution-control/assessment-workbook-generation-working-skill/
 last_modified_at: 2026-09-10
 status: needs_verification

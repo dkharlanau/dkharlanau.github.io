@@ -23,7 +23,7 @@ dataset_detail_page: true
   </div>
 </div>
 
-<div class="neub-card dataset-entry-lead"><strong>Purpose</strong> · <span data-record-field="intent">Learn why agents must separate planning from execution to stay controllable, debuggable, and safe.</span></div>
+<div class="neub-card dataset-entry-lead"><strong>Purpose</strong> · <span data-record-field="intent">Learn why agents must separate planning from execution to stay controllable, debuggable, and safe.</span><p><strong>Try it</strong> · An approved plan is not a blanket permission to act. Recheck authority at the step that changes a record.</p></div>
 
 <div class="dataset-grid dataset-grid--wide">
   <div class="neub-card">

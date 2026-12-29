@@ -2,7 +2,7 @@
 
 layout: default
 title: "Practical AI and ML for SAP Support"
-description: "A practical evaluation frame for AI and ML use cases in SAP support work, focusing on incident triage, root-cause patterns, and safe hand-off to deterministic systems."
+description: "Evaluate AI and machine learning in SAP support by comparing incident triage, evidence retrieval and root cause proposals against a known case."
 permalink: /atlas/ai-operations/practical-ai-ml-for-sap-support/
 atlas_section: ai-operations
 domain: AI-assisted operations

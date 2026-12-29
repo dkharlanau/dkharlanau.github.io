@@ -1,10 +1,15 @@
 ---
+topics: ["skill-hub", "non-functional-requirements"]
 title: "Domain Research: Non-Functional Requirements"
 robots: noindex
 sitemap: false
 ---
 
 # Non-Functional Requirements
+
+A performance objective becomes testable when the load, duration and expected result are explicit.
+
+**Next action** · Agree which measurement would rule out the design.
 
 ## Research question
 

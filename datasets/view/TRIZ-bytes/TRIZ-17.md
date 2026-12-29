@@ -1,6 +1,6 @@
 ---
 layout: default
-title: "Another Dimension"
+title: "TRIZ principle 17 — Another Dimension"
 description: "Unlock new solution space by moving the problem into an additional dimension instead of optimizing within the same plane."
 permalink: /datasets/view/TRIZ-bytes/TRIZ-17/
 sitemap: true
@@ -22,7 +22,7 @@ dataset_detail_page: true
   </div>
 </div>
 
-<div class="neub-card dataset-entry-lead"><strong>Purpose</strong> · <span data-record-field="intent">Unlock new solution space by moving the problem into an additional dimension instead of optimizing within the same plane.</span></div>
+<div class="neub-card dataset-entry-lead"><strong>Purpose</strong> · <span data-record-field="intent">Unlock new solution space by moving the problem into an additional dimension instead of optimizing within the same plane.</span><p><strong>Risk to check</strong> · adding dimensions without clear ownership</p></div>
 
 <div class="dataset-grid dataset-grid--wide">
   <div class="neub-card">

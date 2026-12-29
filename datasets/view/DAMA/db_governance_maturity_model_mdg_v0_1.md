@@ -1,6 +1,6 @@
 ---
 layout: default
-title: "MDG Governance Maturity Model: assess current level and choose the next upgrade (Level 1–5)"
+title: "SAP MDG governance maturity levels and next steps"
 description: "MDG Governance Maturity Model: assess current level and choose the next upgrade (Level 1–5)"
 permalink: /datasets/view/DAMA/db_governance_maturity_model_mdg_v0_1/
 sitemap: true

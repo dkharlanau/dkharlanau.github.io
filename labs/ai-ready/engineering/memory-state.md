@@ -1,7 +1,7 @@
 ---
 layout: default
 title: "AI Ready — Memory and State"
-description: "A practical guide to request context, conversation history, user preferences, application state, caches, summaries, and durable memory design."
+description: "When an assistant forgets an approval or repeats a request, trace the problem to conversation history, stored preferences, application state or cache."
 permalink: /labs/ai-ready/engineering/memory-state/
 status: draft
 verified: false

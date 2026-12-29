@@ -1,6 +1,6 @@
 ---
 layout: default
-title: "SAP EWM"
+title: "SAP EWM Warehouse Requests and Tasks"
 description: "SAP Extended Warehouse Management explained through warehouse requests, tasks, orders, stock, handling units, and deployment choices."
 permalink: /atlas/sap/sap-ewm/
 atlas_section: sap

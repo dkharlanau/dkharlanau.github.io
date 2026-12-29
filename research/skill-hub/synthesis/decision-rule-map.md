@@ -1,10 +1,15 @@
 ---
+topics: ["skill-hub", "decision-rule-map"]
 title: "Synthesis: Decision Rule Map"
 robots: noindex
 sitemap: false
 ---
 
 # Decision Rule Map
+
+Which condition changes the decision? Treat each proposed rule as a hypothesis.
+
+**Next action** · Test the expected result against a counterexample and inspect the cited source.
 
 | Decision rule | Domain | Supported by source IDs | Used by skill | Notes |
 |---|---|---|---|---|

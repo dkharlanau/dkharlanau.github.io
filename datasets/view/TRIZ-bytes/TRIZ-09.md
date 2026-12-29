@@ -1,6 +1,6 @@
 ---
 layout: default
-title: "Preliminary Anti-Action"
+title: "TRIZ principle 9 — Preliminary Anti-Action"
 description: "Reduce risk and cost by performing preventive actions before a problem fully manifests."
 permalink: /datasets/view/TRIZ-bytes/TRIZ-09/
 sitemap: true
@@ -22,7 +22,7 @@ dataset_detail_page: true
   </div>
 </div>
 
-<div class="neub-card dataset-entry-lead"><strong>Purpose</strong> · <span data-record-field="intent">Reduce risk and cost by performing preventive actions before a problem fully manifests.</span></div>
+<div class="neub-card dataset-entry-lead"><strong>Purpose</strong> · <span data-record-field="intent">Reduce risk and cost by performing preventive actions before a problem fully manifests.</span><p><strong>Risk to check</strong> · trying to prevent every imaginable risk</p></div>
 
 <div class="dataset-grid dataset-grid--wide">
   <div class="neub-card">

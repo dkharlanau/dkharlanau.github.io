@@ -112,11 +112,15 @@ def closure(initial, shared):
 
 
 def dataset_owners(path):
+    """Track the generator, its editorial input and the downloaded record."""
     # The curated /datasets/ landing page is excluded by --preserve-landing.
     match = re.fullmatch(r"datasets/view/([\w-]+)/([\w.-]+)\.md", path)
-    if not match and not re.fullmatch(r"datasets/(?:search|types/(?:[\w-]+/)?index)\.md", path):
+    directory = re.fullmatch(r"datasets/([\w-]+)/index\.md", path)
+    collection = (directory and (ROOT / path).is_file()
+                  and parse_frontmatter(ROOT / path)[0].get("data_catalog_page") is True)
+    if not match and not collection and not re.fullmatch(r"datasets/(?:search|types/(?:[\w-]+/)?index)\.md", path):
         return ()
-    owners = ("bin/generate_dataset_pages.py", "datasets/manifest.json")
+    owners = ("bin/generate_dataset_pages.py", "datasets/manifest.json", "scripts/dataset_reading.json")
     if match:
         owners += (f"datasets/{match[1]}/{match[2]}.json",)
     return owners
@@ -229,7 +233,8 @@ def checks(paths, routes):
     if any(p.startswith("labs/assessment/data/") for p in paths):
         commands["readiness"] = [sys.executable, "scripts/audit_assessment_promotion_readiness.py", "--check"]
         commands["evidence"] = [sys.executable, "scripts/generate_assessment_evidence_coverage.py", "--check"]
-    if any(p.startswith(("datasets/", "bin/generate_dataset_pages.py", "scripts/site_warnings.py")) for p in paths):
+    if any(p.startswith(("datasets/", "bin/generate_dataset_pages.py", "scripts/dataset_reading.json",
+                         "scripts/site_warnings.py", "scripts/site_topics.py", "scripts/site_preserve.py")) for p in paths):
         commands["content-tests"] = [sys.executable, "-m", "pytest", "-q", "tests/test_site_warnings.py",
                                      "tests/test_dataset_research_references.py"]
     if routes:

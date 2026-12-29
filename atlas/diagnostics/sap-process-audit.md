@@ -1,7 +1,7 @@
 ---
 
 layout: default
-title: "SAP Process Audit"
+title: "SAP Process Audit for Enterprise Operations"
 description: "A structured diagnostic frame for auditing SAP order-to-cash, procure-to-pay, and integration breakpoints before they become repeat incidents."
 permalink: /atlas/diagnostics/sap-process-audit/
 atlas_section: diagnostics

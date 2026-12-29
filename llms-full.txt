@@ -1,6 +1,6 @@
 Atlas Full-Text Manifest
 ==================================================
-Generated: 2026-12-28T00:00:00Z
+Generated: 2026-12-29T00:00:00Z
 Canonical: https://dkharlanau.github.io/llms-full.txt
 Source: https://dkharlanau.github.io/atlas/manifest.json
 
@@ -2343,7 +2343,7 @@ Related evidence:
 
 ==================================================
 
-PAGE: SAP Planning Exception Automation — Recommendations, Controls, and Human Commitment
+PAGE: SAP planning exception automation and commitment controls
 URL: https://dkharlanau.github.io/atlas/automation/sap-planning-exception-automation/
 SECTION: automation
 DOMAIN: Automation
@@ -2361,7 +2361,7 @@ Home
 
 
     Atlas automation pattern
-    SAP planning exception automation: automate recommendations, not commitments
+    SAP planning exception automation and commitment controls
     A conservative operating model for turning planning signals into useful review work without letting a sidecar tool silently change supply, allocation, or customer promises.
 
 
@@ -2577,7 +2577,7 @@ Related evidence:
 
 ==================================================
 
-PAGE: Data Federation
+PAGE: Data Federation in SAP Datasphere
 URL: https://dkharlanau.github.io/atlas/concepts/data-federation/
 SECTION: concepts
 DOMAIN:
@@ -2686,7 +2686,7 @@ Related evidence:
 
 ==================================================
 
-PAGE: Data Lineage
+PAGE: Data Lineage and Change Impact in SAP
 URL: https://dkharlanau.github.io/atlas/concepts/data-lineage/
 SECTION: concepts
 DOMAIN:
@@ -2938,7 +2938,7 @@ Exact validation, matching, and monitoring options depend on the master-data dom
 
 ==================================================
 
-PAGE: Dead Letter Queue
+PAGE: Dead Letter Queue Handling in SAP Messaging
 URL: https://dkharlanau.github.io/atlas/concepts/dead-letter-queue/
 SECTION: concepts
 DOMAIN:
@@ -11974,7 +11974,7 @@ Related evidence:
 
 ==================================================
 
-PAGE: SAP Process Audit
+PAGE: SAP Process Audit for Enterprise Operations
 URL: https://dkharlanau.github.io/atlas/diagnostics/sap-process-audit/
 SECTION: diagnostics
 DOMAIN: SAP operations
@@ -15002,6 +15002,8 @@ SAP's [integration methodology](https://help.sap.com/docs/integration-suite/sap-
 
 Check product edition, release, service plan, available interface and security prerequisites for the actual landscape. For a SOAP-specific contract and fault path, see [SOAP in SAP integrations (working draft)](/atlas/sap/soap/); for an event source, see [SAP business events](/atlas/sap/business-events/). The [Integration Suite guide](/atlas/sap/sap-integration-suite/) provides platform context.
 
+For a related decision, use the [integration pattern matrix](/atlas/concepts/integration-pattern-decision-matrix/) to compare delivery expectations.
+
 ## Sources and review limits
 
 - SAP Help — [Integration Solution Advisory Methodology](https://help.sap.com/docs/integration-suite/sap-integration-suite/sap-integration-solution-advisory-methodology).
@@ -15076,6 +15078,8 @@ For a hypothetical order timeout, find the source reference and processing run, 
 - [Event-driven architecture map](/atlas/maps/event-driven-architecture-map/) — trace publication, delivery and consumption.
 
 After recovery, verify the intended business state and record the correlation evidence. Assign any permanent fix to the team that can change the relevant contract, mapping, receiver or platform setting; the team receiving the alert need not own every part.
+
+Before a replay, continue with [idempotency](/atlas/concepts/idempotency/) to decide how the receiver can recognize a repeated request.
 
 ## Sources and review limits
 
@@ -15771,7 +15775,7 @@ Home
 
 ==================================================
 
-PAGE: SAP Fieldglass
+PAGE: SAP Fieldglass and External Workforce Management
 URL: https://dkharlanau.github.io/atlas/sap/sap-fieldglass/
 SECTION: sap
 DOMAIN: SAP operations

@@ -23,7 +23,7 @@ dataset_detail_page: true
   </div>
 </div>
 
-<div class="neub-card dataset-entry-lead"><strong>Purpose</strong> · <span data-record-field="intent">Understand how agents should communicate with other agents and systems using strict contracts instead of free text.</span></div>
+<div class="neub-card dataset-entry-lead"><strong>Purpose</strong> · <span data-record-field="intent">Understand how agents should communicate with other agents and systems using strict contracts instead of free text.</span><p><strong>Try it</strong> · Matching field names are not a compatibility test. Check how the receiver interprets a missing value.</p></div>
 
 <div class="dataset-grid dataset-grid--wide">
   <div class="neub-card">

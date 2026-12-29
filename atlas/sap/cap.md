@@ -1,6 +1,6 @@
 ---
 layout: default
-title: "CAP"
+title: "CAP and the SAP Cloud Application Programming Model"
 description: "SAP Cloud Application Programming Model explained: CDS models, services, runtime logic, and its role in cloud extensions."
 permalink: /atlas/sap/cap/
 atlas_section: sap

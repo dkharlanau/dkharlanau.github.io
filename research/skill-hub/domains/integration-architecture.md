@@ -1,10 +1,15 @@
 ---
+topics: ["skill-hub", "integration-architecture"]
 title: "Domain Research: Integration Architecture"
 robots: noindex
 sitemap: false
 ---
 
 # Integration Architecture
+
+An accepted request and a completed business operation can leave different evidence.
+
+**Next action** · Identify where the consumer can verify the final result.
 
 ## Research question
 

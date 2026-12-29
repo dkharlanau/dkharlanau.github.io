@@ -1,4 +1,5 @@
 ---
+topics: ["problem-solving-operations", "control-design"]
 author: "Dzmitryi Kharlanau"
 layout: default
 title: "Control Design — Working Skill"

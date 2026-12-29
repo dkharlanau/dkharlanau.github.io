@@ -1,6 +1,6 @@
 ---
 layout: default
-title: "SAP Joule"
+title: "SAP Joule and Conversational Assistance"
 description: "SAP Joule is SAP's AI user experience for conversational assistance, task execution, skills, and agent-based work across supported SAP products."
 permalink: /atlas/sap/sap-joule/
 atlas_section: sap

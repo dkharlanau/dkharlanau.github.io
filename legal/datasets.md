@@ -1,10 +1,11 @@
 ---
 layout: default
 title: "Datasets License & Citation"
-description: "License and citation guidance for the published dataset bytes."
+description: "Check the dataset licence, attribution requirements and citation format for a live record or a specific archived release."
 permalink: /legal/datasets/
 sitemap: true
 last_modified_at: 2026-04-19
+content_model: "policy"
 ---
 
 # Datasets license & citation
@@ -39,7 +40,7 @@ For example, if you used one record from a collection, check its individual page
 
 ## Commercial licensing
 
-Commercial licensing inquiries:
+Contact for commercial licensing inquiries:
 - https://www.linkedin.com/in/dkharlanau
 
 ## Related sources

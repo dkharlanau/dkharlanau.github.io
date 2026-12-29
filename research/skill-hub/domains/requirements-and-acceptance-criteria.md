@@ -1,10 +1,15 @@
 ---
+topics: ["skill-hub", "requirements-and-acceptance-criteria"]
 title: "Domain Research: Requirements and Acceptance Criteria"
 robots: noindex
 sitemap: false
 ---
 
 # Requirements and Acceptance Criteria
+
+The expected result should be visible to the person accepting the work.
+
+**Next action** · Write one case that should fail and specify what the user should see.
 
 ## Research question
 

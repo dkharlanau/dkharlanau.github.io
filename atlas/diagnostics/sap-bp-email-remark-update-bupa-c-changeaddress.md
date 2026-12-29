@@ -54,6 +54,8 @@ sitemap: false
     <h2>Problem</h2>
     <p>The requirement was not only to change the Business Partner email address. The email remark had to be maintained in the same update.</p>
 
+    <p>If the remark is missing, the next step is to compare the communication segments and their change indicators with the tested payload. A difference is a possible cause to investigate.</p>
+
     <h2>Working pattern</h2>
     <table>
       <thead>

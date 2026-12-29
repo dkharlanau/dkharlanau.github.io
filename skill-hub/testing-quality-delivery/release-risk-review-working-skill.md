@@ -1,4 +1,5 @@
 ---
+topics: ["testing-quality-delivery", "release-risk-review"]
 layout: default
 title: "Release Risk Review Working Skill"
 description: "Assess release risk by weighing open defects, untested areas, dependency changes, and business impact so the go/no-go decision is evidence-based."

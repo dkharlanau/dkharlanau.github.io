@@ -1,7 +1,7 @@
 ---
 layout: default
 title: MCP for CAP, Fiori and UI5
-description: A controlled local-project workflow for CAP and UI5 MCP tools.
+description: "Review a local CAP, Fiori or UI5 project with MCP tools. Check the project scope, allowed files and human review step before editing."
 permalink: /agent-tools/cap-fiori-ui5/
 robots: noindex,follow
 sitemap: false

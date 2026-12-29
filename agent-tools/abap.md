@@ -1,7 +1,7 @@
 ---
 layout: default
 title: MCP for ABAP Development
-description: Use ABAP MCP tooling with ADT authorization and transport controls.
+description: "Inspect an ABAP object with MCP and compare the result with ADT. This read-only example keeps activation and transport outside the task boundary."
 permalink: /agent-tools/abap/
 robots: noindex,follow
 sitemap: false

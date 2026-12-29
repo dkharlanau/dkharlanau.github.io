@@ -1,7 +1,7 @@
 ---
 layout: default
-title: "Dataset Types"
-description: "Browse dataset bytes by entity type."
+title: "Browse SAP and AI dataset types"
+description: "Compare the types of JSON records available for SAP, data governance, AI agents and TRIZ and open the examples for each type."
 permalink: /datasets/types/
 sitemap: true
 last_modified_at: 2026-04-13T08:37:04+00:00
@@ -11,7 +11,7 @@ data_catalog_page: true
 <div class="dataset-hero">
   <p class="eyebrow">Datasets</p>
   <h1 class="dataset-hero__title">Browse by type</h1>
-  <p class="lead">Use this directory to find records with the same structure across collections.</p>
+  <p class="lead">Use this directory to find comparable examples. A shared type is not a guarantee that every field is present. Check the schema version in the JSON.</p>
   <div class="dataset-actions">
     <a class="button" href="/datasets/">All datasets</a>
     <a class="button button--secondary" href="/datasets/search/">Search all</a>

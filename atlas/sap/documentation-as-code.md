@@ -1,7 +1,7 @@
 ---
 layout: default
 title: "Documentation as Code"
-description: "Analytical overview of Documentation as Code: what it is, where it sits, and how it breaks."
+description: "Keep the scope of a documentation change aligned with the code it describes. Trace the edit through version control, review and publication."
 permalink: /atlas/sap/documentation-as-code/
 atlas_section: sap
 domain: SAP operations

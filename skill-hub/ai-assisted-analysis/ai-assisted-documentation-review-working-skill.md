@@ -1,7 +1,8 @@
 ---
+topics: ["ai-assisted-analysis", "ai-assisted-documentation-review"]
 layout: default
 title: "AI-Assisted Documentation Review Working Skill"
-description: "Use AI to accelerate documentation review while keeping human judgment in control of every finding, producing a structured review report."
+description: "Review a draft for unsupported claims and missing steps. Match each problem to a passage so a human reviewer can verify the proposed change."
 permalink: /skill-hub/ai-assisted-analysis/ai-assisted-documentation-review-working-skill/
 last_modified_at: 2026-06-12
 status: reviewed
@@ -71,7 +72,7 @@ evidence_urls: ["/atlas/ai-operations/ai-ready-process-documentation/"]
       <li>Are all referenced documents, policies, and versions current and accurate?</li>
       <li>Does the document contradict any related document or known system behavior?</li>
       <li>Are the owners, contacts, and approvers named and still correct?</li>
-      <li>Does the document contain placeholders, TODOs, or draft markers that should have been removed?</li>
+      <li>Does the document contain placeholders, unfinished tasks, or draft markers that should have been removed?</li>
       <li>Is the level of detail appropriate for the intended audience and use case?</li>
     </ul>
   </section>
@@ -217,7 +218,7 @@ Tasks:
 2. Check for inconsistent terminology. Flag any term that is used with multiple meanings or conflicting definitions.
 3. Check for stale or incorrect references to documents, versions, policies, or APIs.
 4. Check for contradictions between sections or between this document and the reference documents I provide.
-5. Check for placeholders, TODOs, draft markers, or incomplete sentences.
+5. Check for placeholders, unfinished tasks, draft markers, or incomplete sentences.
 6. Assign a severity to each finding: Major (blocks approval), Minor (should be fixed), or Info (nice to have).
 Constraints: Do not review tone, style, or grammar unless I ask for it. Do not invent findings. If a section is unclear, flag it as unclear rather than guessing what it means. Output findings in a structured table with section references.</code></pre>
     <h3>Agent dos</h3>

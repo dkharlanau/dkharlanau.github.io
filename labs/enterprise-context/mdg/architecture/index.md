@@ -1,7 +1,7 @@
 ---
 layout: default
 title: "SAP MDG Solution Architecture — Enterprise Context Lab"
-description: "How an SAP MDG solution is built: application layers, data-model engineering, runtime governance, lineage, interfaces, extensibility, security, monitoring, and practical design decisions."
+description: "Trace an SAP MDG change across the data model, governance workflow, active area and interfaces to locate the layer responsible for each decision."
 permalink: /labs/enterprise-context/mdg/architecture/
 status: draft
 verified: false

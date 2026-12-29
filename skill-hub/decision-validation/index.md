@@ -2,7 +2,7 @@
 author: "Dzmitryi Kharlanau"
 layout: default
 title: "Decision & Validation — Skill Group Index"
-description: "Practical working skills for making evidence-based decisions and validating requirements: trade-off analysis, option comparison, risk dependency mapping, evidence-based recommendations, requirements review, traceability matrix drafting, and test scenario derivation."
+description: "Compare options, challenge a recommendation, trace requirements to tests and identify risks that could change a decision."
 permalink: /skill-hub/decision-validation/
 last_modified_at: 2026-06-12
 status: reviewed

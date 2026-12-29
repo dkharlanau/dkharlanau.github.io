@@ -1,6 +1,6 @@
 ---
 layout: default
-title: "Mdg Tool Pack V0 1"
+title: "SAP MDG governance tools and decision schemas"
 description: "A minimal practical toolkit to operationalize the MDG Governance Reasoning Framework (Decision Blocks + Metrics + Playbooks) for real projects and AI/RAG usage."
 permalink: /datasets/view/DAMA/mdg_tool_pack_v0_1/
 sitemap: true

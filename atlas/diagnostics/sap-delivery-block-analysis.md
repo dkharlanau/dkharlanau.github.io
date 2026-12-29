@@ -1,7 +1,7 @@
 ---
 layout: default
 title: "SAP Delivery Block Analysis"
-description: "A conservative diagnostic frame for delivery blocks in SAP sales documents."
+description: "Locate a delivery block in SAP Sales and check its effect on the order and subsequent delivery before changing the document."
 permalink: /atlas/diagnostics/sap-delivery-block-analysis/
 atlas_section: diagnostics
 domain: SAP AMS

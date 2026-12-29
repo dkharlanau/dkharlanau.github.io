@@ -1,7 +1,8 @@
 ---
+topics: ["glossary", "operational-memory"]
 layout: default
-title: "Operational Memory"
-description: "Definition of Operational Memory in SAP AMS and AI-assisted support."
+title: "Operational Memory in SAP Support"
+description: "See how SAP AMS teams connect past incidents, decisions and verified fixes so that the next investigation starts with evidence."
 permalink: /atlas/glossary/operational-memory/
 last_modified_at: 2026-06-13
 defined_term: "Operational Memory"

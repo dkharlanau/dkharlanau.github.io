@@ -35,6 +35,18 @@ Two disposable indexes live under `reports/local-review/`. `site-map.json` store
 4. After a dataset change run `python3 bin/generate_dataset_pages.py --preserve-landing` and inspect the diff. After rebuilding, run `node tests/dataset_reader.browser.mjs _site` for the narrow header, structured fields, keyboard navigation and raw JSON fallback.
 5. Run `scripts/site warnings --refresh --before reports/local-review/before.json`. Review `reports/local-review/warnings.json` for resolved and introduced findings, missing pages, model changes and publication drift. The comparison uses the current baseline for both reports. Use the same baseline and quality configuration throughout. A changed model still needs a reader-task review. Compare the actual rendered output and run the normal publication gates separately.
 
+### Local maintenance commands
+
+| Task | Command | Review |
+| --- | --- | --- |
+| Suggest taxonomy | `scripts/site topics` | Reads the native missing-topic findings and proposes collection and page slugs for Skill Hub, its research notes and glossary entries. No network calls or source writes. |
+| Apply a reviewed subset | `scripts/site topics --apply reports/local-review/approved.json` | Copy selected objects from `reports/local-review/topics.json` into a separate JSON array without editing their values. Inspect the diff. Existing tags and topics are left alone. A changed hash, duplicate or unexpected path stops preflight. Writes are per file. Check Git after any interruption. |
+| Maintain the dataset reader | `python3 bin/generate_dataset_pages.py --preserve-landing` | The manifest identifies the records. Curate directory titles and descriptions plus optional page titles, descriptions and checks in `scripts/dataset_reading.json`. Use `collection/id` keys. Keep record names, data and citations in their original sources. Test regeneration with `python3 -m pytest -q tests/test_dataset_research_references.py`. |
+| Check a content-only batch | `scripts/site preserve --base <local-ref>` | After regeneration, compare the working tree with an exact local commit. Review `reports/local-review/preservation.json`. The command flags additions as well as losses. Inspect deliberate inventory changes separately. |
+| Require an empty queue | `scripts/site warnings --strict --refresh --before reports/local-review/before.json` | After rebuilding, fail on every warning, including a previously resolved baseline finding. The default publication gate stays unchanged. The JSON comparison separates `historical_resolved` and `historical_returned` from new regressions. |
+
+The preservation check compares Atlas and verified page identities, review state, expert context, retrieval edges, dataset paths and actual Career Factory decisions. It separately compares the homepage and profile sources, podcast queue and index, expert links, audit policy and baseline byte for byte. It ignores revised prose and timestamps on generated exports. It reports heuristic skill suggestions and derived workbook priorities separately for review. Those two counts are advisory. Check changed downloads, rendered links, layout and actual reader interaction separately. Neither a clean audit nor intact mappings certify the claims in an article.
+
 ## Product Architecture
 
 The public repository has many physical directories, but the site is organised around six product areas. The sixth area is a non-commercial practice layer kept on legacy URLs. Do not mirror every directory in the global navigation.

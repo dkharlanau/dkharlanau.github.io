@@ -1,10 +1,13 @@
 ---
+topics: ["skill-hub", "architecture-decisions"]
 title: "Domain Research: Architecture Decisions"
 robots: noindex
 sitemap: false
 ---
 
 # Architecture Decisions
+
+The scope of a decision record should follow the decision itself. A change in the preferred option is a signal to revisit the assumptions and link any superseding record.
 
 ## Research question
 

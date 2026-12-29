@@ -1,7 +1,7 @@
 ---
 layout: default
 title: "SAP Lead Assessment Master Workbook"
-description: "Download a complete SAP Lead Excel preparation workbook generated from assessment requirements, the Career Roadmap, and every Lab page in Career Factory."
+description: "Use the SAP Lead assessment workbook to connect each practice problem to a skill, record evidence and plan the next study session."
 permalink: /labs/templates/sap-lead-assessment-prep/
 status: needs_verification
 verified: false

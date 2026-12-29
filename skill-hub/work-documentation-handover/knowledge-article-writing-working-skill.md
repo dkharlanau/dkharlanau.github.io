@@ -1,4 +1,5 @@
 ---
+topics: ["work-documentation-handover", "knowledge-article-writing"]
 layout: default
 title: "Knowledge Article Writing Working Skill"
 description: "Turn a known fix, workaround, or procedure into a self-service knowledge article that reduces repeat tickets and onboarding time."

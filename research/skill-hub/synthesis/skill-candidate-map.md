@@ -1,10 +1,15 @@
 ---
+topics: ["skill-hub", "skill-candidate-map"]
 title: "Synthesis: Skill Candidate Map"
 robots: noindex
 sitemap: false
 ---
 
 # Skill Candidate Map
+
+**Review question** · Which candidate adds a decision outside the scope of an existing skill? An overlapping output is a signal to compare the two procedures.
+
+**Next action** · Check the linked page before proposing a second one.
 
 | Candidate skill | Domain | Evidence strength | Source IDs | Existing page? | Existing agent skill? | Recommendation |
 |---|---|---:|---|---|---|---|

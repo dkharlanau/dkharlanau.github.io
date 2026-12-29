@@ -1,6 +1,6 @@
 ---
 layout: default
-title: "SAP Build"
+title: "SAP Build for Applications and Automation"
 description: "SAP Build explained as SAP's application-development and automation portfolio across low-code, pro-code, AI-assisted development, and digital workspaces."
 permalink: /atlas/sap/sap-build/
 atlas_section: sap

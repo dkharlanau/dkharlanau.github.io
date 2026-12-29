@@ -1,4 +1,5 @@
 ---
+topics: ["glossary", "business-partner"]
 layout: default
 title: 'SAP Business Partner: Category, Role and Relationship'
 description: Understand SAP Business Partner categories, roles, relationships and customer/supplier synchronization,

@@ -2,8 +2,8 @@
 layout: default
 reader_directory: true
 content_model: landing_page
-title: "Datasets"
-description: "Reusable dataset bytes by Dzmitryi Kharlanau (SAP Lead)."
+title: "SAP and AI datasets for reuse"
+description: "Download structured SAP and AI examples, browse the collections by type and check how to cite each JSON record."
 permalink: /datasets/
 sitemap: true
 last_modified_at: 2026-12-03

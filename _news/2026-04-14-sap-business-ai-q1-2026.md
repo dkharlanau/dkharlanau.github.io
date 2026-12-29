@@ -10,6 +10,7 @@ topics:
   - sap_business_ai
   - sap_joule
   - sap_s4hana_cloud
+description: "Review Q1 2026 SAP Business AI in the context of an ERP task. Check whether Joule can address the specific problem in your release."
 ---
 
 SAP Business AI updates for Q1 2026 focus on tighter integration between Joule and core ERP processes.

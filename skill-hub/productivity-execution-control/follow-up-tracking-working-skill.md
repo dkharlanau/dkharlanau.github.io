@@ -1,7 +1,8 @@
 ---
+topics: ["productivity-execution-control", "follow-up-tracking"]
 layout: default
 title: "Follow-Up Tracking Working Skill"
-description: "Track commitments made in meetings and messages so nothing is forgotten, every promise has an owner and a deadline, and accountability is visible."
+description: "Track a commitment from the original meeting to closure. Agree on the goal, owner and due date and check the evidence of completion."
 permalink: /skill-hub/productivity-execution-control/follow-up-tracking-working-skill/
 last_modified_at: 2026-06-12
 status: reviewed

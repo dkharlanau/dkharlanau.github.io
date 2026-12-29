@@ -1,6 +1,6 @@
 ---
 layout: default
-title: "Parameter Changes"
+title: "TRIZ principle 35 — Parameter Changes"
 description: "Improve outcomes by changing key parameters instead of redesigning the entire system."
 permalink: /datasets/view/TRIZ-bytes/TRIZ-35/
 sitemap: true
@@ -22,7 +22,7 @@ dataset_detail_page: true
   </div>
 </div>
 
-<div class="neub-card dataset-entry-lead"><strong>Purpose</strong> · <span data-record-field="intent">Improve outcomes by changing key parameters instead of redesigning the entire system.</span></div>
+<div class="neub-card dataset-entry-lead"><strong>Purpose</strong> · <span data-record-field="intent">Improve outcomes by changing key parameters instead of redesigning the entire system.</span><p><strong>Risk to check</strong> · random tuning without measurement</p></div>
 
 <div class="dataset-grid dataset-grid--wide">
   <div class="neub-card">

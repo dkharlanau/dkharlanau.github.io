@@ -1,4 +1,5 @@
 ---
+topics: ["integration-architecture", "event-driven-architecture"]
 layout: default
 title: "Event-Driven Architecture Working Skill"
 description: "Decide whether an event should exist, who owns it, what its contract is, and how failures are monitored and handled."

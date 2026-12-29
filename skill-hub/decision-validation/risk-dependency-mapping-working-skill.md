@@ -1,4 +1,5 @@
 ---
+topics: ["decision-validation", "risk-dependency-mapping"]
 layout: default
 title: "Risk and Dependency Mapping Working Skill"
 description: "Identify what could go wrong, what depends on what, and which risks are connected so that mitigation plans address root causes instead of symptoms."

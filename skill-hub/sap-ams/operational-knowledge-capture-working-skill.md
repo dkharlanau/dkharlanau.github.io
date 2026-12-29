@@ -1,4 +1,5 @@
 ---
+topics: ["sap-ams", "operational-knowledge-capture"]
 layout: default
 title: "Operational Knowledge Capture — Working Skill"
 description: "Turn firefighting into reusable knowledge: capture what was done, why it worked, and when it applies."

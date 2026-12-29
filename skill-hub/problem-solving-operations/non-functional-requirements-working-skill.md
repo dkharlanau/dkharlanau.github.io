@@ -1,8 +1,9 @@
 ---
+topics: ["problem-solving-operations", "non-functional-requirements"]
 author: "Dzmitryi Kharlanau"
 layout: default
 title: "Non-Functional Requirements — Working Skill"
-description: "Turn vague quality expectations into measurable, testable, owned requirements that shape architecture and operations."
+description: "Translate a performance or availability goal into a scenario with a measurable threshold, expected response and accountable owner."
 permalink: /skill-hub/problem-solving-operations/non-functional-requirements-working-skill/
 last_modified_at: 2026-08-16
 status: needs_verification

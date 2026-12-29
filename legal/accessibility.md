@@ -2,8 +2,9 @@
 layout: default
 content_model: policy
 title: "Accessibility Statement"
-description: "Accessibility statement for dkharlanau.github.io and my consulting deliverables — keyboard-friendly layouts, WCAG-minded contrast, semantic HTML, and an ongoing improvement loop."
+description: "Learn about keyboard navigation, responsive layouts and accessibility work on this site, including how to report barriers or request another format."
 permalink: /legal/accessibility/
+last_modified_at: "2026-12-03"
 ---
 
 # Accessibility Statement

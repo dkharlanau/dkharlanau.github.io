@@ -1,6 +1,6 @@
 ---
 layout: default
-title: "Data Lineage"
+title: "Data Lineage and Change Impact in SAP"
 description: "Data lineage shows where data comes from, how it changes, and which downstream objects depend on it across an SAP data landscape."
 tags:
   - concept

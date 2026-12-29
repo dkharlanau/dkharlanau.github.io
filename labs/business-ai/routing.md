@@ -1,7 +1,7 @@
 ---
 layout: default
 title: "Business AI Solution Routing — From Customer Label to OpenAI Path"
-description: "A practical routing method for separating solution fit, customer readiness, tradeoffs, controls, and the next action before recommending an OpenAI solution path."
+description: "Separate the fit of a proposed AI solution from the readiness of the team. Choose the smallest test that could change the recommendation."
 permalink: /labs/business-ai/routing/
 status: needs_verification
 verified: false

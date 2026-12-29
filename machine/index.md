@@ -39,6 +39,7 @@ tags:
       <li><a href="/machine/assessment/" data-open-same-tab="true"><strong>SAP Lead Assessment Access</strong><small>Case manifest, schemas, practice contracts, JSONL case sets, and the local read-only assessment MCP route.</small></a></li>
       <li><a href="/mcp/sap-diagnostics-mcp/" data-open-same-tab="true"><strong>SAP Diagnostics MCP</strong><small>A local, read-only package that consumes committed public artifacts. GitHub Pages publishes it but does not execute it.</small></a></li>
       <li><a href="/ai/public-portfolio.json" data-open-same-tab="true"><strong>Public Portfolio Endpoint</strong><small>Download the project list with repository links and a description of each project.</small></a></li>
+      <li><a href="/entities/" data-open-same-tab="true"><strong>Knowledge Entity Registry</strong><small>Match a topic to its canonical name before combining records from different collections.</small></a></li>
     </ul>
   </section>
 <section class="agent-setup" id="agent-setup" aria-label="Agent connection guide">

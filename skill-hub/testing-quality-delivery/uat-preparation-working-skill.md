@@ -1,4 +1,5 @@
 ---
+topics: ["testing-quality-delivery", "uat-preparation"]
 layout: default
 title: "UAT Preparation Working Skill"
 description: "Prepare business testers with clear scenarios, test data, environment access, and defect reporting rules so UAT produces valid sign-off."

@@ -1,4 +1,5 @@
 ---
+topics: ["problem-solving-operations", "data-discovery-mapping"]
 author: "Dzmitryi Kharlanau"
 layout: default
 title: "Data Discovery & Mapping — Working Skill"
@@ -17,7 +18,7 @@ sitemap: true
 
 <article class="section note-detail atlas-page">
 <p class="eyebrow">Working skill / Data operations</p>
-<h1>Understand the data before writing the mapping.</h1>
+<h1>Data Discovery &amp; Mapping</h1>
 <p class="lead">Use this skill when files or extracts arrive with weak documentation. Profile permitted data, investigate candidate keys and relationships, propose field mappings, and test them before saving reusable logic. Observed patterns are evidence for the sampled scope, not a substitute for an agreed business definition.</p>
 
 <h2>Use when</h2>

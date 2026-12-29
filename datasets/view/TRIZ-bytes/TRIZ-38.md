@@ -1,6 +1,6 @@
 ---
 layout: default
-title: "Strong Oxidants"
+title: "TRIZ principle 38 — Strong Oxidants"
 description: "Achieve radical improvement by introducing a more powerful, transformative mechanism instead of incremental enhancement."
 permalink: /datasets/view/TRIZ-bytes/TRIZ-38/
 sitemap: true
@@ -22,7 +22,7 @@ dataset_detail_page: true
   </div>
 </div>
 
-<div class="neub-card dataset-entry-lead"><strong>Purpose</strong> · <span data-record-field="intent">Achieve radical improvement by introducing a more powerful, transformative mechanism instead of incremental enhancement.</span></div>
+<div class="neub-card dataset-entry-lead"><strong>Purpose</strong> · <span data-record-field="intent">Achieve radical improvement by introducing a more powerful, transformative mechanism instead of incremental enhancement.</span><p><strong>Risk to check</strong> · using powerful tools everywhere without focus</p></div>
 
 <div class="dataset-grid dataset-grid--wide">
   <div class="neub-card">

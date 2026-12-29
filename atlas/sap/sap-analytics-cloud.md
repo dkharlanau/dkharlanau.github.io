@@ -1,6 +1,6 @@
 ---
 layout: default
-title: "SAP Analytics Cloud"
+title: "SAP Analytics Cloud Models and Stories"
 description: "SAP Analytics Cloud explained: stories, models, live and imported data, planning, and its role in an SAP analytics landscape."
 permalink: /atlas/sap/sap-analytics-cloud/
 atlas_section: sap

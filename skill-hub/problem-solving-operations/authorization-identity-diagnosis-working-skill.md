@@ -1,4 +1,5 @@
 ---
+topics: ["problem-solving-operations", "authorization-identity-diagnosis"]
 author: "Dzmitryi Kharlanau"
 layout: default
 title: "Authorization & Identity Diagnosis — Working Skill"
@@ -17,7 +18,7 @@ sitemap: true
 
 <article class="section note-detail atlas-page">
 <p class="eyebrow">Working skill / Security diagnostics</p>
-<h1>First prove who the system thinks you are.</h1>
+<h1>Authorization &amp; Identity Diagnosis</h1>
 <p class="lead">Access problems are often discussed as one vague topic called permissions. Split the path into authentication, identity propagation, role or policy evaluation, resource scope, and business authorization before changing access.</p>
 
 <h2>Use when</h2>

@@ -1,6 +1,6 @@
 ---
 layout: default
-title: "Merging"
+title: "TRIZ principle 5 — Merging"
 description: "Reduce overhead and latency by combining related elements, activities, or responsibilities when separation creates friction."
 permalink: /datasets/view/TRIZ-bytes/TRIZ-05/
 sitemap: true
@@ -22,7 +22,7 @@ dataset_detail_page: true
   </div>
 </div>
 
-<div class="neub-card dataset-entry-lead"><strong>Purpose</strong> · <span data-record-field="intent">Reduce overhead and latency by combining related elements, activities, or responsibilities when separation creates friction.</span></div>
+<div class="neub-card dataset-entry-lead"><strong>Purpose</strong> · <span data-record-field="intent">Reduce overhead and latency by combining related elements, activities, or responsibilities when separation creates friction.</span><p><strong>Risk to check</strong> · merging unrelated responsibilities</p></div>
 
 <div class="dataset-grid dataset-grid--wide">
   <div class="neub-card">

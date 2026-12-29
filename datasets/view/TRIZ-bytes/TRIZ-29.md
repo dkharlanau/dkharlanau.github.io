@@ -1,6 +1,6 @@
 ---
 layout: default
-title: "Pneumatics and Hydraulics"
+title: "TRIZ principle 29 — Pneumatics and Hydraulics"
 description: "Transmit force, control, or influence indirectly through flexible, buffered media instead of rigid connections."
 permalink: /datasets/view/TRIZ-bytes/TRIZ-29/
 sitemap: true
@@ -22,7 +22,7 @@ dataset_detail_page: true
   </div>
 </div>
 
-<div class="neub-card dataset-entry-lead"><strong>Purpose</strong> · <span data-record-field="intent">Transmit force, control, or influence indirectly through flexible, buffered media instead of rigid connections.</span></div>
+<div class="neub-card dataset-entry-lead"><strong>Purpose</strong> · <span data-record-field="intent">Transmit force, control, or influence indirectly through flexible, buffered media instead of rigid connections.</span><p><strong>Risk to check</strong> · buffers without limits</p></div>
 
 <div class="dataset-grid dataset-grid--wide">
   <div class="neub-card">

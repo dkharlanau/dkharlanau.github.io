@@ -1,6 +1,6 @@
 ---
 layout: default
-title: "Self-Service"
+title: "TRIZ principle 25 — Self-Service"
 description: "Reduce coordination cost and delays by letting a system or user perform needed actions independently."
 permalink: /datasets/view/TRIZ-bytes/TRIZ-25/
 sitemap: true
@@ -22,7 +22,7 @@ dataset_detail_page: true
   </div>
 </div>
 
-<div class="neub-card dataset-entry-lead"><strong>Purpose</strong> · <span data-record-field="intent">Reduce coordination cost and delays by letting a system or user perform needed actions independently.</span></div>
+<div class="neub-card dataset-entry-lead"><strong>Purpose</strong> · <span data-record-field="intent">Reduce coordination cost and delays by letting a system or user perform needed actions independently.</span><p><strong>Risk to check</strong> · self-service without guardrails</p></div>
 
 <div class="dataset-grid dataset-grid--wide">
   <div class="neub-card">

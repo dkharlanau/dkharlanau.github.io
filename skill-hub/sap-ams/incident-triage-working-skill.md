@@ -1,4 +1,5 @@
 ---
+topics: ["sap-ams", "incident-triage"]
 layout: default
 title: "Incident Triage — Working Skill"
 description: "Classify SAP incidents fast, contain business impact, and route to the right owner without wasting time on premature diagnosis."

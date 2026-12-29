@@ -1,4 +1,5 @@
 ---
+topics: ["business-analysis", "process-analysis"]
 layout: default
 title: "Process Analysis Working Skill"
 description: "Document how work actually happens, where it breaks, what systems touch it, and who owns each step — not how it is supposed to happen."

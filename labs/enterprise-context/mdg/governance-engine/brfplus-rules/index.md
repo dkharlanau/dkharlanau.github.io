@@ -1,7 +1,7 @@
 ---
 layout: default
 title: "SAP MDG BRFplus Rule Catalog — Enterprise Context Lab"
-description: "A practical MDG rule catalog that separates workflow routing, validation, derivation, authorization and duplicate decisions."
+description: "Isolate a rule problem in SAP MDG. Decide whether BRFplus should route the request, validate a value or derive data, and check where authority sits."
 permalink: /labs/enterprise-context/mdg/governance-engine/brfplus-rules/
 status: needs_verification
 verified: false

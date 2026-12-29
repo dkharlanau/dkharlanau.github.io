@@ -1,6 +1,6 @@
 ---
 layout: default
-title: "Data Federation"
+title: "Data Federation in SAP Datasphere"
 description: "Compare federated remote access and replication in SAP Datasphere, including pushdown, freshness, security and workload trade-offs."
 tags:
   - concept

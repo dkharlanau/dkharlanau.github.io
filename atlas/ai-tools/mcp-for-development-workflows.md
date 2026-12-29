@@ -1,7 +1,7 @@
 ---
 layout: default
 title: "MCP Permissions for Development Workflows"
-description: "Design and review MCP tool permissions for repository investigation and proposed changes, with concrete approval and verification boundaries."
+description: "Decide which MCP tools a development task needs. Check the goal and required permissions before granting access to a repository or runtime."
 permalink: /atlas/ai-tools/mcp-for-development-workflows/
 atlas_section: ai-tools
 domain: AI-assisted development

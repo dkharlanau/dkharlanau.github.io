@@ -1,6 +1,6 @@
 ---
 layout: default
-title: "API Contracts"
+title: "API Contracts and Compatibility in SAP"
 description: "Define the structure, meaning, errors and security expectations of an API so consumers can plan for compatible changes."
 tags:
   - concept

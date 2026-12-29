@@ -23,7 +23,7 @@ dataset_detail_page: true
   </div>
 </div>
 
-<div class="neub-card dataset-entry-lead"><strong>Purpose</strong> · <span data-record-field="intent">Understand how to trace, inspect, and explain what an agent did, step by step, in production.</span></div>
+<div class="neub-card dataset-entry-lead"><strong>Purpose</strong> · <span data-record-field="intent">Understand how to trace, inspect, and explain what an agent did, step by step, in production.</span><p><strong>Try it</strong> · A trace is not a reason to retain sensitive input. Check that the decision can be reconstructed from safe references.</p></div>
 
 <div class="dataset-grid dataset-grid--wide">
   <div class="neub-card">

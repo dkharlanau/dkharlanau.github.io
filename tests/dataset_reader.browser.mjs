@@ -32,6 +32,25 @@ async function openPage(js, blockJSON = false) {
 
 try {
   const page = await openPage(true);
+  for (const route of ['TRIZ-bytes', 'types/triz-byte', 'search']) {
+    await page.goto(baseUrl + '/datasets/' + route + '/');
+    const global = route === 'search';
+    const filter = page.locator(global ? '#globalSearch' : '#datasetSearch');
+    if (global) await page.selectOption('#globalDataset', 'TRIZ-bytes');
+    for (const term of ['triz-07', 'TRIZ-07', 'Nested Doll']) {
+      await filter.fill(term);
+      const hits = await page.locator('.dataset-item:visible h2 a').evaluateAll(
+        links => links.map(link => link.getAttribute('href')));
+      assert.deepEqual(hits, ['/datasets/view/TRIZ-bytes/TRIZ-07/'], route + ' / ' + term);
+    }
+    await page.setViewportSize({width: 390, height: 916});
+    const link = page.locator('.dataset-item:visible h2 a');
+    await link.focus();
+    await page.keyboard.press('Enter');
+    await page.waitForURL(baseUrl + '/datasets/view/TRIZ-bytes/TRIZ-07/');
+    assert.equal(await page.locator('.dataset-hero h1').innerText(), 'Nested Doll');
+    await page.setViewportSize({width: 320, height: 916});
+  }
   for (const [key, expected] of cases) {
     const route = '/datasets/view/' + key + '/';
     await page.goto(baseUrl + route);

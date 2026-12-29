@@ -1,7 +1,7 @@
 ---
 layout: default
 title: "AI Ready Practice — Context Experiment"
-description: "Measure what changes when an AI system selects useful evidence instead of sending every available document."
+description: "Test a context selection problem locally. Compare the evidence an AI system uses when given a small selection and when given every document."
 permalink: /labs/ai-ready/practice/context-experiment/
 status: draft
 verified: false

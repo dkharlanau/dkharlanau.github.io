@@ -48,6 +48,8 @@ next_actions:
 
 How does SAP's Joule and Business AI stack compare to general enterprise agent platforms like Microsoft Copilot Studio, Salesforce Agentforce, and Google Vertex AI Agent Builder?
 
+Compare the assistants within the scope of one business task. Check which application owns its data and which identity can carry out the requested action.
+
 ## Short answer
 
 Joule is deeply embedded in SAP's application layer, with native access to SAP data models, authorization, and business logic. It is the best choice for SAP-centric users who need to query, navigate, and transact within SAP systems. General enterprise agents (Microsoft Copilot, Salesforce Agentforce) excel at cross-application workflows, CRM integration, and Microsoft 365 ecosystem automation. For organizations running both SAP and Microsoft/Salesforce, the likely pattern is Joule for SAP-specific tasks, Copilot/Agentforce for cross-application tasks, with emerging bidirectional integration between the two ecosystems.

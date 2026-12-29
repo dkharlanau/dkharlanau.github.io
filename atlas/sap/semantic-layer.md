@@ -1,7 +1,7 @@
 ---
 layout: default
-title: "Semantic Layer"
-description: "Analytical overview of the Semantic Layer in SAP: what it is, where it sits, and how it breaks."
+title: "Semantic Layer for SAP Analytics"
+description: "Define the scope of a business measure in an SAP semantic layer. Compare the dimensions and calculation used by different reports."
 permalink: /atlas/sap/semantic-layer/
 atlas_section: sap
 domain: SAP operations

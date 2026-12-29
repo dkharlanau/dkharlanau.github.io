@@ -1,7 +1,7 @@
 ---
 layout: default
 title: "SAP Procurement Diagnostics Hub"
-description: "A review-candidate hub mapping procure-to-pay symptoms to SAP MM checks, evidence, and related diagnostics."
+description: "Choose a diagnostic path for a procurement failure in SAP MM. Find the first document that differs from the expected flow before assigning a cause."
 permalink: /atlas/diagnostics/sap-procurement-diagnostics-hub/
 last_modified_at: 2026-06-13
 atlas_section: diagnostics

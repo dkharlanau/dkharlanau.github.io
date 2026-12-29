@@ -1,4 +1,5 @@
 ---
+topics: ["business-analysis", "scope-boundary-definition"]
 layout: default
 title: "Scope Boundary Definition Working Skill"
 description: "Define what is in scope, what is out of scope, and what sits at the boundary so that projects do not drift into adjacent problems."
@@ -193,7 +194,7 @@ status: draft | reviewed | approved
     <blockquote>
       <p><strong>Project scope:</strong> The project will improve the order-to-cash process by automating credit checks and streamlining order entry. The system will be faster, more user-friendly, and better integrated. Some custom code may be updated. Out of scope: anything not related to order-to-cash.</p>
       <p><strong>Boundaries:</strong> To be determined.</p>
-      <p><strong>Owner:</strong> TBD.</p>
+      <p><strong>Owner:</strong> Unassigned. Confirm who can accept the change before scheduling work.</p>
     </blockquote>
     <p><strong>Why this is weak:</strong> No named items are in or out of scope. "Better integrated" is not a boundary. "Anything not related" is not explicit. No owner. No scope creep signals. No next action. A project manager cannot use this to reject a change request, and a stakeholder cannot verify whether their expectation is included.</p>
 

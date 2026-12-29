@@ -1,4 +1,5 @@
 ---
+topics: ["ai-assisted-development", "repository-context-packing-with-repomix"]
 layout: default
 title: "Repository Context Packing with Repomix"
 description: "Package selected repo context with Repomix, analyze architecture, discover weak spots, and generate a safe implementation plan."

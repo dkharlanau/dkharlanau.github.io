@@ -1,4 +1,5 @@
 ---
+topics: ["business-analysis", "gap-analysis"]
 layout: default
 title: "Gap Analysis Working Skill"
 description: "Compare what exists today against what is required, classify the difference, and produce a closure plan with effort and ownership."

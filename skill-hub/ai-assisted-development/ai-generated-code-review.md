@@ -1,7 +1,8 @@
 ---
+topics: ["ai-assisted-development", "ai-generated-code-review"]
 layout: default
 title: "AI-Generated Code Review"
-description: "Review AI-authored changes before merge: diff inspection, tests, security checks, public/private boundaries, architecture drift, and final merge checklist."
+description: "Review generated code for changes outside the requested scope, missing tests and security problems before accepting the patch."
 permalink: /skill-hub/ai-assisted-development/ai-generated-code-review/
 last_modified_at: 2026-06-13
 status: reviewed

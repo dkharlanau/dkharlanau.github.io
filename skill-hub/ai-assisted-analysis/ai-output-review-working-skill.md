@@ -1,7 +1,8 @@
 ---
+topics: ["ai-assisted-analysis", "ai-output-review"]
 layout: default
 title: "AI Output Review Working Skill"
-description: "Review any AI-generated output for hallucinations, inconsistency, and hidden assumptions before using it for work decisions."
+description: "Identify unsupported claims, missing evidence and privacy problems in AI output before deciding what to accept, revise or discard."
 permalink: /skill-hub/ai-assisted-analysis/ai-output-review-working-skill/
 last_modified_at: 2026-06-12
 status: reviewed

@@ -1,4 +1,5 @@
 ---
+topics: ["productivity-execution-control", "scope-creep-detection"]
 layout: default
 title: "Scope Creep Detection Working Skill"
 description: "Detect, document, and challenge scope expansion before it consumes budget and schedule without changing the project charter or approval chain."

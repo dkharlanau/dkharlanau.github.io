@@ -1,4 +1,5 @@
 ---
+topics: ["sap-ams", "root-cause-analysis"]
 layout: default
 title: "Root Cause Analysis — Working Skill"
 description: "Separate symptoms from causes, trace defects to their entry point, and produce a correction and prevention plan for SAP incidents."

@@ -92,3 +92,18 @@ def test_topic_and_release_fallbacks_have_public_sources():
         if route.startswith(("/atlas/glossary/", "/notes/")):
             candidates.append(ROOT / ("_" + path.parent.name) / (path.name + ".md"))
         assert any(p.is_file() for p in candidates), route
+
+
+def test_rendered_glossary_search_uses_the_documented_revision():
+    from datetime import datetime
+
+    path = ROOT / "_site/search/index.html"
+    if not path.is_file():
+        pytest.skip("Requires the production search page")
+    records = json.JSONDecoder().raw_decode(path.read_text().split("const SEARCH_INDEX = ")[1])[0]
+    by_url = {entry["url"]: entry for entry in records}
+    source = (ROOT / "_glossary/business-partner.md").read_text()
+    meta = yaml.safe_load(source.split("---", 2)[1])
+    record = by_url[meta["permalink"]]
+    assert record["type"] == "glossary"
+    assert datetime.fromisoformat(record["date"]) == datetime.fromisoformat(str(meta["last_modified_at"]))

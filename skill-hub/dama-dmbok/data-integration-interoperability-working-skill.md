@@ -1,4 +1,5 @@
 ---
+topics: ["dama-dmbok", "data-integration-interoperability"]
 layout: default
 title: "Data Integration & Interoperability Working Skill"
 description: "Diagnose integration failures caused by data mismatch, schema drift, or mapping errors. Define data contracts and validation rules at interface boundaries."

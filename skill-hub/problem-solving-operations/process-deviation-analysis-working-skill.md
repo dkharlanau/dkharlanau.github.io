@@ -1,8 +1,9 @@
 ---
+topics: ["problem-solving-operations", "process-deviation-analysis"]
 author: "Dzmitryi Kharlanau"
 layout: default
 title: "Process Deviation Analysis — Working Skill"
-description: "A cross-domain method for finding where an actual process diverged from expected behavior and identifying the control, data, timing, configuration, or ownership reason."
+description: "Find where an actual process diverged from its intended path and check whether the difference was an exception or a control failure."
 permalink: /skill-hub/problem-solving-operations/process-deviation-analysis-working-skill/
 last_modified_at: 2026-08-16
 status: needs_verification

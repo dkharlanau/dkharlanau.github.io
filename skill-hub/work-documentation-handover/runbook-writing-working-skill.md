@@ -1,4 +1,5 @@
 ---
+topics: ["work-documentation-handover", "runbook-writing"]
 layout: default
 title: "Runbook Writing Working Skill"
 description: "Write a step-by-step operational runbook that an on-call engineer can follow safely without knowing the system history."

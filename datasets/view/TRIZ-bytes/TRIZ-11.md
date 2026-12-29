@@ -1,6 +1,6 @@
 ---
 layout: default
-title: "Beforehand Cushioning"
+title: "TRIZ principle 11 — Beforehand Cushioning"
 description: "Absorb shocks and uncertainty by building safety buffers into the system before failures occur."
 permalink: /datasets/view/TRIZ-bytes/TRIZ-11/
 sitemap: true
@@ -22,7 +22,7 @@ dataset_detail_page: true
   </div>
 </div>
 
-<div class="neub-card dataset-entry-lead"><strong>Purpose</strong> · <span data-record-field="intent">Absorb shocks and uncertainty by building safety buffers into the system before failures occur.</span></div>
+<div class="neub-card dataset-entry-lead"><strong>Purpose</strong> · <span data-record-field="intent">Absorb shocks and uncertainty by building safety buffers into the system before failures occur.</span><p><strong>Risk to check</strong> · adding buffers everywhere without prioritization</p></div>
 
 <div class="dataset-grid dataset-grid--wide">
   <div class="neub-card">

@@ -1,7 +1,8 @@
 ---
+topics: ["testing-quality-delivery", "deployment-readiness-checklist"]
 layout: default
 title: "Deployment Readiness Checklist Working Skill"
-description: "Confirm that every prerequisite for safe deployment is complete: tests passed, rollback plan ready, stakeholders informed, monitoring active."
+description: "Check whether a deployment can proceed by reviewing prerequisites, unresolved problems, validation steps and the rollback decision."
 permalink: /skill-hub/testing-quality-delivery/deployment-readiness-checklist-working-skill/
 last_modified_at: 2026-06-12
 status: reviewed

@@ -48,6 +48,8 @@ next_actions:
 
 How mature are data mesh and event-driven architecture for SAP-centric enterprises, and which standards should integration teams adopt?
 
+Keep product announcements outside the scope of a contract decision until a producer, a consumer and a change owner can be identified.
+
 ## Short answer
 
 Data mesh—decentralized domain-oriented data ownership with data-as-a-product thinking—is conceptually mature but organizationally difficult. The foundational book by Zhamak Dehghani (O'Reilly, 2022) and the four principles (domain ownership, data as product, self-serve platform, federated governance) are widely accepted. Event-driven architecture is production-ready: CloudEvents is a graduated CNCF specification, AsyncAPI 3.0 is stable, and major cloud providers support both. For SAP landscapes, the practical entry point is event-driven integration (S/4HANA business events → Event Mesh → consumers) rather than full data mesh, because SAP's data model is tightly coupled to transactional domains.

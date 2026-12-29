@@ -1,7 +1,7 @@
 ---
 layout: default
 title: "Consolidation and the golden record in SAP MDG"
-description: "Matching, match review, best-record calculation, validation, duplicate strategy, activation and provenance."
+description: "Trace a duplicate problem through matching, review, best-record selection, validation and activation. Check where each surviving value came from."
 permalink: /labs/enterprise-context/mdg/consolidation/
 status: reviewed
 verified: true

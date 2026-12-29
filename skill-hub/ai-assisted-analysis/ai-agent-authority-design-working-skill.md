@@ -1,8 +1,9 @@
 ---
+topics: ["ai-assisted-analysis", "ai-agent-authority-design"]
 author: "Dzmitryi Kharlanau"
 layout: default
 title: "AI Agent Authority Design — Working Skill"
-description: "A practical method for deciding what an AI agent may read, propose, validate, approve, and execute, with explicit risk tiers, controls, and human accountability."
+description: "Set a clear goal for an AI agent. Decide which records it may read, which actions it can suggest and where a person must approve execution."
 permalink: /skill-hub/ai-assisted-analysis/ai-agent-authority-design-working-skill/
 last_modified_at: 2026-08-16
 status: needs_verification

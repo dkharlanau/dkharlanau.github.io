@@ -83,6 +83,8 @@ This map applies data mesh principles to SAP-centric enterprise landscapes. It c
 
 - [Data mesh readiness checklist](/atlas/concepts/data-mesh-for-sap-landscapes/)
 
+For a related design decision, check [who owns the data product](/atlas/concepts/data-product/) when a consuming team reports stale data.
+
 ## Source references
 
 - [Data Mesh Principles — Martin Fowler](https://martinfowler.com/articles/data-monolith-to-mesh.html)

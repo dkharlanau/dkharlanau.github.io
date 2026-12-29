@@ -1,7 +1,7 @@
 ---
 layout: default
 title: "SAP MDG Material Entity Map — Enterprise Context Lab"
-description: "A practical bridge from MDG-M technical entity names to Material business grains, ownership, rules and downstream process proof."
+description: "Map a material data problem to the SAP MDG entity that owns the value, its organizational level and the logistics process that reads it."
 permalink: /labs/enterprise-context/mdg/domains/material/entity-map/
 status: needs_verification
 verified: false

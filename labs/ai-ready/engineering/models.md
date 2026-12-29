@@ -1,6 +1,6 @@
 ---
 layout: default
-title: "AI Ready — Models"
+title: "AI Ready models for different tasks and budgets"
 description: "A practical guide to selecting model profiles by task, reasoning depth, latency, cost, modality, privacy, and evaluation evidence."
 permalink: /labs/ai-ready/engineering/models/
 status: draft

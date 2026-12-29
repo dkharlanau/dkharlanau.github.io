@@ -11,6 +11,7 @@ sections:
   - education-credentials
   - education-cta
 content_model: "profile"
+last_modified_at: "2026-12-04"
 ---
 
 <main class="education-canvas">

@@ -1,4 +1,5 @@
 ---
+topics: ["problem-solving-operations", "integration-contract-change-review"]
 author: "Dzmitryi Kharlanau"
 layout: default
 title: "Integration Contract Change Review — Working Skill"
@@ -17,7 +18,7 @@ sitemap: true
 
 <section class="section atlas-hero">
   <p class="eyebrow">Working Skill / Integration Change</p>
-  <h1>A field change is rarely only a field change.</h1>
+  <h1>Integration Contract Change Review</h1>
   <p class="lead">Integration contracts include schema, meaning, identity, ordering, errors, retries, timing, and ownership. A change is safe only when producers and consumers can move through it without silently changing the business outcome.</p>
 </section>
 

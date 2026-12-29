@@ -1,7 +1,8 @@
 ---
+topics: ["systems-analysis", "interface-requirement-analysis"]
 layout: default
 title: "Interface Requirement Analysis Working Skill"
-description: "Define what data crosses a system boundary, in which direction, under what conditions, and with what quality and error-handling requirements."
+description: "Define an interface by its business goal, source and target responsibilities, field meanings and behavior when a request fails."
 permalink: /skill-hub/systems-analysis/interface-requirement-analysis-working-skill/
 last_modified_at: 2026-06-12
 status: reviewed

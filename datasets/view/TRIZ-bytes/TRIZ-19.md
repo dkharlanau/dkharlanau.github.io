@@ -1,6 +1,6 @@
 ---
 layout: default
-title: "Periodic Action"
+title: "TRIZ principle 19 — Periodic Action"
 description: "Replace continuous or one-time actions with periodic ones to reduce load, cost, and risk while maintaining effectiveness."
 permalink: /datasets/view/TRIZ-bytes/TRIZ-19/
 sitemap: true
@@ -22,7 +22,7 @@ dataset_detail_page: true
   </div>
 </div>
 
-<div class="neub-card dataset-entry-lead"><strong>Purpose</strong> · <span data-record-field="intent">Replace continuous or one-time actions with periodic ones to reduce load, cost, and risk while maintaining effectiveness.</span></div>
+<div class="neub-card dataset-entry-lead"><strong>Purpose</strong> · <span data-record-field="intent">Replace continuous or one-time actions with periodic ones to reduce load, cost, and risk while maintaining effectiveness.</span><p><strong>Risk to check</strong> · periodic actions without clear triggers</p></div>
 
 <div class="dataset-grid dataset-grid--wide">
   <div class="neub-card">

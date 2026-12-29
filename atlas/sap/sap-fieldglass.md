@@ -1,6 +1,6 @@
 ---
 layout: default
-title: "SAP Fieldglass"
+title: "SAP Fieldglass and External Workforce Management"
 description: "SAP Fieldglass explained: contingent workforce, statements of work, worker profiles, and the integration boundary with procurement and ERP."
 permalink: /atlas/sap/sap-fieldglass/
 atlas_section: sap

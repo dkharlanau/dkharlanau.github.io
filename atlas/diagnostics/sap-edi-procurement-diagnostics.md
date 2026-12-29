@@ -1,7 +1,7 @@
 ---
 layout: default
 title: "SAP EDI Procurement Diagnostics"
-description: "A diagnostic frame for EDI message failures in SAP procurement: orders, confirmations, shipping notices, and invoices."
+description: "Check the boundary between EDI transmission and processing in SAP MM. Trace an incoming purchasing message to the resulting business document."
 permalink: /atlas/diagnostics/sap-edi-procurement-diagnostics/
 atlas_section: diagnostics
 domain: SAP AMS

@@ -1,7 +1,8 @@
 ---
+topics: ["dama-dmbok", "reference-data-management"]
 layout: default
 title: "Reference Data Management Working Skill"
-description: "Manage code lists, status values, and classification schemes. Prevent drift between systems. Design distribution and change control for reference data."
+description: "Investigate a reference data problem by comparing code lists, owners, allowed values and the mappings used by downstream systems."
 permalink: /skill-hub/dama-dmbok/reference-data-management-working-skill/
 last_modified_at: 2026-06-09
 status: reviewed

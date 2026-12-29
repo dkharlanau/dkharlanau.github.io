@@ -1,7 +1,7 @@
 ---
 layout: default
 title: MCP for SAP Data and Analytics
-description: Safe evaluation boundaries for data and analytics MCP tools.
+description: "Explore SAP analytics metadata with MCP. Use a schema example to check the access boundary before requesting business records or live data."
 permalink: /agent-tools/data-analytics/
 robots: noindex,follow
 sitemap: false

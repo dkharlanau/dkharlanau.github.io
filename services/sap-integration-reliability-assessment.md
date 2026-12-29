@@ -1,7 +1,7 @@
 ---
 layout: default
-title: "SAP Integration Reliability Assessment — Ownership, Recovery, and Observability"
-description: "A problem-led SAP integration assessment for recurring IDoc, API, middleware, and replication failures that are costly to investigate and slow to recover."
+title: "SAP Integration Reliability Assessment"
+description: "Investigate recurring IDoc, API and replication problems. Establish the scope of a failure, its recovery owner and the evidence needed to retry."
 permalink: /services/sap-integration-reliability-assessment/
 last_modified_at: 2026-10-05
 status: needs_verification

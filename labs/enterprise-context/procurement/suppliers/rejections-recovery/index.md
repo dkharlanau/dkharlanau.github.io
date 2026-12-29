@@ -1,7 +1,7 @@
 ---
 layout: default
 title: "Supplier Payment Rejections & Recovery — SAP S/4HANA Lead Lab"
-description: "A practical SAP S/4HANA recovery guide for supplier payment proposal exceptions, bank-file rejection, unmatched bank statements, reversals, duplicate-payment risk, and operational ownership."
+description: "Distinguish a payment proposal exception from a rejected bank file or an unmatched payment. Find the last successful step before retrying."
 permalink: /labs/enterprise-context/procurement/suppliers/rejections-recovery/
 status: needs_verification
 verified: false

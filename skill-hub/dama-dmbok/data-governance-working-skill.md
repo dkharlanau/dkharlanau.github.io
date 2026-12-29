@@ -1,4 +1,5 @@
 ---
+topics: ["dama-dmbok", "data-governance"]
 layout: default
 title: "Data Governance Working Skill"
 description: "Define ownership for a data field, agree a quality rule and plan how exceptions will be resolved. Use the working template to record the decision."

@@ -1,7 +1,8 @@
 ---
+topics: ["business-analysis", "acceptance-criteria"]
 layout: default
 title: "Acceptance Criteria Working Skill"
-description: "Define how to verify that a requirement is met, before work starts, so that delivery has an unambiguous pass/fail standard."
+description: "Turn a business goal into acceptance criteria with observable outcomes, edge cases and a shared definition of success."
 permalink: /skill-hub/business-analysis/acceptance-criteria-working-skill/
 last_modified_at: 2026-06-09
 status: reviewed

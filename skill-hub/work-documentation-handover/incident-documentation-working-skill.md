@@ -1,4 +1,5 @@
 ---
+topics: ["work-documentation-handover", "incident-documentation"]
 layout: default
 title: "Incident Documentation Working Skill"
 description: "Write an incident record that captures symptom, diagnosis, resolution, and prevention so the next incident is handled faster and patterns are visible."

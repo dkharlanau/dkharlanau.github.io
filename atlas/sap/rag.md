@@ -1,6 +1,6 @@
 ---
 layout: default
-title: "RAG"
+title: "RAG for Enterprise Knowledge Retrieval"
 description: "Analytical overview of Retrieval-Augmented Generation for enterprise knowledge in SAP contexts."
 permalink: /atlas/sap/rag/
 atlas_section: sap

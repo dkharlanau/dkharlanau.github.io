@@ -1,7 +1,7 @@
 ---
 layout: default
 title: "AI Value Comes From Workflow Redesign and Governance, Not Tools Alone"
-description: "Capture the shift from AI experimentation to operating-model rewiring."
+description: "Examine survey evidence about redesigning workflows, assigning responsibility and assessing the business value of enterprise AI."
 permalink: /datasets/view/ai-business-signals/aibs-008/
 sitemap: true
 last_modified_at: 2026-04-13T08:37:04+00:00
@@ -23,7 +23,7 @@ dataset_detail_page: true
   </div>
 </div>
 
-<div class="neub-card dataset-entry-lead"><strong>Purpose</strong> · <span data-record-field="intent">Capture the shift from AI experimentation to operating-model rewiring.</span></div>
+<div class="neub-card dataset-entry-lead"><strong>Purpose</strong> · <span data-record-field="intent">Capture the shift from AI experimentation to operating-model rewiring.</span><p><strong>Try it</strong> · Take one workflow as an example. An association in survey responses is not a guarantee that changing this workflow will improve margins.</p></div>
 
 <div class="dataset-grid dataset-grid--wide">
   <div class="neub-card">
@@ -44,7 +44,7 @@ dataset_detail_page: true
   "@context": "https://schema.org",
   "@type": "Dataset",
   "name": "AI Value Comes From Workflow Redesign and Governance, Not Tools Alone",
-  "description": "Capture the shift from AI experimentation to operating-model rewiring.",
+  "description": "Examine survey evidence about redesigning workflows, assigning responsibility and assessing the business value of enterprise AI.",
   "url": "https://dkharlanau.github.io/datasets/view/ai-business-signals/aibs-008/",
   "isAccessibleForFree": true,
   "license": "https://creativecommons.org/licenses/by-nc/4.0/",

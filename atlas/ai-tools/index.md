@@ -1,8 +1,8 @@
 ---
 author: "Dzmitryi Kharlanau"
 layout: default
-title: "Atlas AI Tools — AI-Assisted Development, Repository Context, and Agent Workflows"
-description: "Curated Atlas pages for repository context packaging, coding agents, MCP tool integration, AI code review, testing, and security for software and SAP support work."
+title: "Practical AI tools and workflows for development and analysis"
+description: "Choose coding agents, prepare repository context, check MCP integration and review the changes an agent proposes."
 permalink: /atlas/ai-tools/
 last_modified_at: 2026-07-10
 status: reviewed

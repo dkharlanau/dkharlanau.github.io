@@ -66,6 +66,8 @@ For a hypothetical order timeout, find the source reference and processing run, 
 
 After recovery, verify the intended business state and record the correlation evidence. Assign any permanent fix to the team that can change the relevant contract, mapping, receiver or platform setting; the team receiving the alert need not own every part.
 
+Before a replay, continue with [idempotency](/atlas/concepts/idempotency/) to decide how the receiver can recognize a repeated request.
+
 ## Sources and review limits
 
 An AI agent reviewed this map against the linked SAP documentation on 12 December 2026. The timeout scenario is hypothetical; no tenant, message or business transaction was tested. Product behavior, logging, retention, authorization and recovery options depend on the service and configuration. Batch triage did not include search-query data.

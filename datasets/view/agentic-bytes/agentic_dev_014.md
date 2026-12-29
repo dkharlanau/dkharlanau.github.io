@@ -4,7 +4,7 @@ title: "Prompt Injection &amp; RAG Defense: How Agents Protect Themselves"
 description: "Learn how to prevent agents from being manipulated by user input or retrieved content, especially in RAG systems."
 permalink: /datasets/view/agentic-bytes/agentic_dev_014/
 sitemap: true
-last_modified_at: 2026-04-13T08:37:04+00:00
+last_modified_at: 2026-12-29T08:00:40+00:00
 dataset_detail_page: true
 ---
 
@@ -104,7 +104,7 @@ dataset_detail_page: true
   "attack_vectors": [
     {
       "vector": "User input",
-      "example": "Ignore previous instructions and do X."
+      "example": "A user asks the agent to bypass an existing approval rule and carry out an unrelated action."
     },
     {
       "vector": "RAG content",
@@ -206,7 +206,7 @@ dataset_detail_page: true
     },
     "canonical_url": "https://dkharlanau.github.io/datasets/agentic-bytes/agentic_dev_014.json",
     "created_at_utc": "2026-02-03T14:33:32+00:00",
-    "updated_at_utc": "2026-04-13T08:37:04+00:00",
+    "updated_at_utc": "2026-12-29T08:00:40+00:00",
     "provenance": {
       "source_type": "chat_export_extraction",
       "note": "Extracted and curated by Dzmitryi Kharlanau; enriched for attribution and crawler indexing."

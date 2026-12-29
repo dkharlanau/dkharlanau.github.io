@@ -1,6 +1,6 @@
 ---
 layout: default
-title: "Data Contracts"
+title: "Data Contracts for Reliable Data Exchange"
 description: "Set expectations for data meaning, reliability and change. See what producers promise and how consumers can detect a broken contract."
 tags:
   - concept

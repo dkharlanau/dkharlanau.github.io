@@ -1,7 +1,8 @@
 ---
+topics: ["glossary", "side-by-side-extensibility"]
 layout: default
 title: "Side-by-Side Extensibility"
-description: "Definition of Side-by-Side Extensibility in SAP."
+description: "Understand side-by-side extensibility in the context of SAP Clean Core and see where a separate application connects to the ERP system."
 permalink: /atlas/glossary/side-by-side-extensibility/
 last_modified_at: 2026-06-13
 defined_term: "Side-by-Side Extensibility"

@@ -1,10 +1,13 @@
 ---
+topics: ["skill-hub"]
 title: Skill Hub Research Base
 robots: noindex
 sitemap: false
 ---
 
 # Skill Hub Research Base
+
+A source entry shows what to inspect. It is not a validation of every rule derived from it. The next action for an editor is to match one proposed rule to a passage and record its limits.
 
 A structured, public-safe research base for professional enterprise skills that power the Skill Hub and installable agent skills.
 

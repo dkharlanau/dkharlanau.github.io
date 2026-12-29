@@ -1,7 +1,7 @@
 ---
 layout: default
 title: "TRIZ Digital Failure Modes"
-description: "Common false resolutions that move a digital contradiction instead of solving it."
+description: "Check whether a proposed TRIZ solution removes the original problem or moves its cost to a different team, process or system."
 permalink: /triz/failure-modes/
 status: draft
 verified: false

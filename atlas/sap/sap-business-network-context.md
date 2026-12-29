@@ -1,7 +1,7 @@
 ---
 layout: default
 title: "SAP Business Network Context"
-description: "SAP Business Network as the supplier collaboration layer: what it enables, how it differs from Ariba, and where support tickets originate."
+description: "Compare the scope of SAP Business Network and SAP Ariba by tracing a supplier document across the collaboration and procurement systems."
 permalink: /atlas/sap/sap-business-network-context/
 atlas_section: sap
 domain: SAP operations

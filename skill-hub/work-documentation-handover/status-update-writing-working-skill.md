@@ -1,4 +1,5 @@
 ---
+topics: ["work-documentation-handover", "status-update-writing"]
 layout: default
 title: "Status Update Writing Working Skill"
 description: "Write a project status update that tells the truth about progress, risks, blockers, and next steps without hiding bad news."

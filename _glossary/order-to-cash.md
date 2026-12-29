@@ -1,7 +1,8 @@
 ---
+topics: ["glossary", "order-to-cash"]
 layout: default
-title: "Order to Cash (O2C)"
-description: "Definition of Order to Cash (O2C) in SAP and enterprise operations."
+title: "Order to Cash (O2C) in SAP"
+description: "Follow the scope of order to cash in SAP, from a sales order and delivery through billing and customer payment."
 permalink: /atlas/glossary/order-to-cash/
 last_modified_at: 2026-06-13
 defined_term: "Order to Cash"

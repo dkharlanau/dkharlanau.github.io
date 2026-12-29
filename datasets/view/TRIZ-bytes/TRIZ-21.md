@@ -1,6 +1,6 @@
 ---
 layout: default
-title: "Skipping (Rushing Through)"
+title: "TRIZ principle 21 — Skipping (Rushing Through)"
 description: "Reduce negative effects or inefficiencies by executing certain steps very quickly or bypassing them when their duration adds no value."
 permalink: /datasets/view/TRIZ-bytes/TRIZ-21/
 sitemap: true
@@ -22,7 +22,7 @@ dataset_detail_page: true
   </div>
 </div>
 
-<div class="neub-card dataset-entry-lead"><strong>Purpose</strong> · <span data-record-field="intent">Reduce negative effects or inefficiencies by executing certain steps very quickly or bypassing them when their duration adds no value.</span></div>
+<div class="neub-card dataset-entry-lead"><strong>Purpose</strong> · <span data-record-field="intent">Reduce negative effects or inefficiencies by executing certain steps very quickly or bypassing them when their duration adds no value.</span><p><strong>Risk to check</strong> · skipping without risk assessment</p></div>
 
 <div class="dataset-grid dataset-grid--wide">
   <div class="neub-card">

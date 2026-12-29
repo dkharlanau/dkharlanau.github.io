@@ -1,7 +1,7 @@
 ---
 layout: default
 title: "AI Ready — Embeddings and Vector Search"
-description: "A practical guide to embeddings, similarity search, vector databases, metadata filters, hybrid retrieval, and when exact search is better."
+description: "Diagnose a retrieval problem by comparing the question with the returned passages, metadata filters and results from lexical and vector search."
 permalink: /labs/ai-ready/engineering/embeddings-vector-search/
 status: draft
 verified: false

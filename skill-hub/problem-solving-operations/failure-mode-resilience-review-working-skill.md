@@ -1,4 +1,5 @@
 ---
+topics: ["problem-solving-operations", "failure-mode-resilience-review"]
 author: "Dzmitryi Kharlanau"
 layout: default
 title: "Failure Mode / Resilience Review — Working Skill"
@@ -17,7 +18,7 @@ sitemap: true
 
 <section class="section atlas-hero">
   <p class="eyebrow">Working Skill / Resilience</p>
-  <h1>Ask how it fails before production answers for you.</h1>
+  <h1>Failure Mode / Resilience Review</h1>
   <p class="lead">A resilient design is not a design that never fails. It is a design where important failures are understood, detected, contained, recoverable, and tested. The useful question is not only “can it work?” but also “what happens when one part does not?”</p>
 </section>
 

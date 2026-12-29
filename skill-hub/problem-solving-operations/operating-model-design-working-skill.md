@@ -1,4 +1,5 @@
 ---
+topics: ["problem-solving-operations", "operating-model-design"]
 author: "Dzmitryi Kharlanau"
 layout: default
 title: "Operating Model Design — Working Skill"

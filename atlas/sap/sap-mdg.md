@@ -1,6 +1,6 @@
 ---
 layout: default
-title: "SAP MDG"
+title: "SAP MDG Change Requests and Governance"
 description: "SAP Master Data Governance explained: change requests, staging, validation, activation, data models, and governed distribution."
 permalink: /atlas/sap/sap-mdg/
 atlas_section: sap

@@ -1,4 +1,5 @@
 ---
+topics: ["dama-dmbok", "data-lineage"]
 layout: default
 title: "Data Lineage Working Skill"
 description: "Trace data from source to consumer. Document transformations, hops, and ownership at each stage. Identify lineage gaps that create audit or trust risk."

@@ -1,7 +1,7 @@
 ---
 layout: default
 title: SAP MCP Server Directory
-description: Reviewed static directory of selected SAP-related MCP tools and their risk profiles.
+description: "Compare SAP MCP servers by task and risk. For example, check which credentials a source inspection needs before selecting an ABAP tool."
 permalink: /agent-tools/directory/
 robots: noindex,follow
 sitemap: false

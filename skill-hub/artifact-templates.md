@@ -1,7 +1,8 @@
 ---
+topics: ["skill-hub", "artifact-templates"]
 layout: default
 title: "Artifact Templates — Reusable Templates for Skill Hub Skills"
-description: "Reusable Markdown templates for enterprise consulting and operations work. Data quality rules, root cause analysis notes, stakeholder briefs, architecture decision records, and more."
+description: "Reuse Markdown templates for data quality rules, incident investigations, stakeholder briefs and architecture decisions."
 permalink: /skill-hub/artifact-templates/
 last_modified_at: 2026-06-09
 status: reviewed

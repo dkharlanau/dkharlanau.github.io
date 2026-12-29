@@ -1,7 +1,7 @@
 ---
 layout: default
 title: "Mdg Migration Data Architecture V0 1"
-description: "Mdg Migration Data Architecture V0 1"
+description: "Trace an SAP MDG migration from raw data through staging, quality controls, reconciliation and promotion to the target."
 permalink: /datasets/view/DAMA/mdg_migration_data_architecture_v0_1/
 sitemap: true
 last_modified_at: 2026-04-13T08:37:04+00:00
@@ -43,7 +43,7 @@ dataset_detail_page: true
   "@context": "https://schema.org",
   "@type": "Dataset",
   "name": "Mdg Migration Data Architecture V0 1",
-  "description": "Mdg Migration Data Architecture V0 1",
+  "description": "Trace an SAP MDG migration from raw data through staging, quality controls, reconciliation and promotion to the target.",
   "url": "https://dkharlanau.github.io/datasets/view/DAMA/mdg_migration_data_architecture_v0_1/",
   "isAccessibleForFree": true,
   "license": "https://creativecommons.org/licenses/by-nc/4.0/",

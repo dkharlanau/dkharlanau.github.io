@@ -1,7 +1,8 @@
 ---
+topics: ["decision-validation", "option-comparison-matrix"]
 layout: default
 title: "Option Comparison Matrix Working Skill"
-description: "Produce a structured comparison of options against weighted criteria so that stakeholders can see why one option is better without relying on narrative bias."
+description: "Compare options against the same goal and constraints. Record the evidence behind each rating and test whether the decision changes with the weights."
 permalink: /skill-hub/decision-validation/option-comparison-matrix-working-skill/
 last_modified_at: 2026-06-12
 status: reviewed

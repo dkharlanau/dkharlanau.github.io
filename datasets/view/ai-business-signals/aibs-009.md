@@ -1,6 +1,6 @@
 ---
 layout: default
-title: "Agentic AI Will Be Mainstream in Software, but Many Projects Will Still Fail"
+title: "Gartner forecasts for agentic software and project risks"
 description: "Separate durable agentic AI signals from hype and show where enterprise teams should be selective."
 permalink: /datasets/view/ai-business-signals/aibs-009/
 sitemap: true
@@ -23,7 +23,7 @@ dataset_detail_page: true
   </div>
 </div>
 
-<div class="neub-card dataset-entry-lead"><strong>Purpose</strong> · <span data-record-field="intent">Separate durable agentic AI signals from hype and show where enterprise teams should be selective.</span></div>
+<div class="neub-card dataset-entry-lead"><strong>Purpose</strong> · <span data-record-field="intent">Separate durable agentic AI signals from hype and show where enterprise teams should be selective.</span><p><strong>Try it</strong> · For example, compare the forecast horizon with the date of the poll before using either figure in a plan.</p></div>
 
 <div class="dataset-grid dataset-grid--wide">
   <div class="neub-card">

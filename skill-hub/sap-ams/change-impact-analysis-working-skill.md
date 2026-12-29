@@ -1,4 +1,5 @@
 ---
+topics: ["sap-ams", "change-impact-analysis"]
 layout: default
 title: "Change Impact Analysis — Working Skill"
 description: "Before applying a transport, configuration change, or master data update, know which processes, interfaces, and stakeholders are affected."

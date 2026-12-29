@@ -1,7 +1,8 @@
 ---
+topics: ["ai-assisted-analysis", "ai-prompt-briefing-work-artifacts"]
 layout: default
 title: "AI Prompt Briefing for Work Artifacts Working Skill"
-description: "Write prompts that produce concrete, professional work artifacts rather than generic explanations, by structuring context, constraints, and output format."
+description: "Write an AI brief that specifies the goal, audience, allowed sources, expected artifact and checks for a usable result."
 permalink: /skill-hub/ai-assisted-analysis/ai-prompt-briefing-work-artifacts-working-skill/
 last_modified_at: 2026-06-12
 status: reviewed

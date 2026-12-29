@@ -1,6 +1,6 @@
 ---
 layout: default
-title: "Data Product"
+title: "Data Product Ownership and Access"
 description: "Define who owns a reusable data product, how consumers access it, what the fields mean and how to handle quality and lifecycle changes."
 tags:
   - concept

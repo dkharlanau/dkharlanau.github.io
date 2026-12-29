@@ -81,6 +81,8 @@ This map catalogs common SAP data products, their source systems, consumers, qua
 | Financial Posting | SAP S/4HANA | Consolidation, Tax, Analytics | Cost object, profit center | IDoc, OData, Batch |
 | Business Partner | SAP S/4HANA, SAP MDG | All domains | CVI sync, role assignment | IDoc, OData, Replication |
 
+Continue with the [SAP data product definition](/atlas/concepts/sap-data-product/) to check what consumers can discover and access.
+
 ## Source references
 
 - [SAP Datasphere documentation](https://help.sap.com/docs/datasphere)

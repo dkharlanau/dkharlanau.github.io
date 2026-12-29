@@ -1,7 +1,7 @@
 ---
 layout: default
 title: "Data Quality and Lineage"
-description: "Analytical overview of Data Quality and Lineage in SAP: what it is, where it sits, and how it breaks."
+description: "Investigate a data quality issue by tracing the affected value to its source and checking the scope of downstream reports and interfaces."
 permalink: /atlas/sap/data-quality-lineage/
 atlas_section: sap
 domain: SAP operations

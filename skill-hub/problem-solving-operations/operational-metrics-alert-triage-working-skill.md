@@ -1,8 +1,9 @@
 ---
+topics: ["problem-solving-operations", "operational-metrics-alert-triage"]
 author: "Dzmitryi Kharlanau"
 layout: default
 title: "Operational Metrics & Alert Triage — Working Skill"
-description: "A practical method to turn technical alerts into business-impact triage, identify useful signals, reduce noise, assign ownership, and improve monitoring after each incident."
+description: "Trace an alert to the affected process, estimate the impact and decide whether the signal calls for escalation or closer observation."
 permalink: /skill-hub/problem-solving-operations/operational-metrics-alert-triage-working-skill/
 last_modified_at: 2026-12-13
 last_reviewed: 2026-12-13
@@ -17,7 +18,7 @@ sitemap: true
 
 <section class="section atlas-hero">
   <p class="eyebrow">Working Skill / Operations</p>
-  <h1>An alert is a signal, not a diagnosis.</h1>
+  <h1>Operational Metrics &amp; Alert Triage</h1>
   <p class="lead">Good monitoring helps a team decide what is affected, how urgent it is, where to investigate, and whether the signal is useful. A dashboard full of red boxes without business context is mostly expensive decoration.</p>
 </section>
 

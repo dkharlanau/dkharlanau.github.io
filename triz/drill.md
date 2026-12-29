@@ -1,6 +1,6 @@
 ---
 layout: default
-title: "TRIZ SAP Lead Drill"
+title: "TRIZ SAP Lead Drill for Process Decisions"
 description: "A 90-second assessment drill for SAP Sales, Procurement, Logistics, Integration, Master Data, and AI using contradiction-driven reasoning."
 permalink: /triz/drill/
 status: draft

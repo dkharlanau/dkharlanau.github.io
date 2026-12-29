@@ -1,4 +1,5 @@
 ---
+topics: ["decision-validation", "test-scenario-derivation"]
 layout: default
 title: "Test Scenario Derivation Working Skill"
 description: "Derive concrete test scenarios from requirements and acceptance criteria so that testers know exactly what to verify before development begins."

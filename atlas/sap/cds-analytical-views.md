@@ -1,7 +1,7 @@
 ---
 layout: default
 title: "CDS Analytical Views"
-description: "ABAP CDS analytics explained: dimensions, cubes, measures, analytical queries, and how embedded analytics runs on transactional data."
+description: "Follow an ABAP CDS measure through a cube and analytical query. Check how dimensions and aggregation affect the scope of the result."
 permalink: /atlas/sap/cds-analytical-views/
 atlas_section: sap
 domain: SAP operations

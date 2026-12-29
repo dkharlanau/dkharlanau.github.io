@@ -1,7 +1,8 @@
 ---
+topics: ["dama-dmbok", "metadata-management"]
 layout: default
 title: "Metadata Management Working Skill"
-description: "Catalog business, technical, and operational metadata. Identify gaps that block reporting, integration, or AI readiness. Produce a metadata inventory with ownership."
+description: "Catalog business, technical and operational metadata and identify gaps that make a report or interface difficult to interpret."
 permalink: /skill-hub/dama-dmbok/metadata-management-working-skill/
 last_modified_at: 2026-06-09
 status: reviewed

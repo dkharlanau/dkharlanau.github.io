@@ -1,7 +1,7 @@
 ---
 layout: default
 title: "AI Ready Practice — Retrieval Benchmark"
-description: "Compare lexical, semantic-style vector, and hybrid retrieval on the same small query set."
+description: "Compare lexical, vector and hybrid search on a fixed set of queries. Diagnose retrieval problems in the context of the expected passages."
 permalink: /labs/ai-ready/practice/retrieval-benchmark/
 status: draft
 verified: false

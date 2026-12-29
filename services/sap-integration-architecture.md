@@ -1,7 +1,7 @@
 ---
 layout: default
-title: "SAP Integration Architecture Practice — APIs, Events, and Clean-Core Boundaries"
-description: "Personal SAP integration architecture practice for APIs, events, IDoc, OData, Integration Suite, and clean-core boundaries."
+title: "SAP Integration Architecture Practice"
+description: "Set the scope of an SAP integration by tracing API, event and IDoc responsibilities across S/4HANA, Integration Suite and connected applications."
 permalink: /services/sap-integration-architecture/
 last_modified_at: 2026-10-05
 ---

@@ -1,7 +1,7 @@
 ---
 layout: default
 title: "AI Ready Practice — Local Operations Assistant"
-description: "Build a local read-first assistant with retrieval, typed tools, traces, prepared changes, approval, idempotency, and stale-state protection."
+description: "Build a local assistant whose scope starts with reading. The goal is to trace a proposed change through typed tools, approval and duplicate protection."
 permalink: /labs/ai-ready/practice/local-assistant/
 status: draft
 verified: false

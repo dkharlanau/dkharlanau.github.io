@@ -1,4 +1,5 @@
 ---
+topics: ["decision-validation", "trade-off-analysis"]
 layout: default
 title: "Trade-Off Analysis Working Skill"
 description: "Compare competing objectives across multiple dimensions so that decisions are made on evidence rather than on the loudest voice in the room."

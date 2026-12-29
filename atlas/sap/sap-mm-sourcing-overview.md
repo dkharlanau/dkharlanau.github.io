@@ -1,7 +1,7 @@
 ---
 layout: default
 title: "SAP MM Sourcing Overview"
-description: "How source determination works in SAP MM, including purchasing info records, source lists, quota arrangements, contracts, and scheduling agreements."
+description: "Compare the scope of purchasing info records, source lists, quota arrangements and contracts when investigating source selection in SAP MM."
 permalink: /atlas/sap/sap-mm-sourcing-overview/
 atlas_section: sap
 domain: SAP operations

@@ -1,7 +1,7 @@
 ---
 layout: default
-title: "SAP Commerce Cloud"
-description: "SAP Commerce Cloud explained: commerce catalogs, carts and orders, composable storefronts, and the boundary with SAP S/4HANA pricing and fulfillment."
+title: "SAP Commerce Cloud Orders and Pricing"
+description: "Compare the scope of SAP Commerce Cloud and S/4HANA for catalogs, shopping carts, orders, pricing and fulfillment."
 permalink: /atlas/sap/sap-commerce-cloud/
 atlas_section: sap
 domain: SAP operations

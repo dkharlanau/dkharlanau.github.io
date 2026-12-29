@@ -1,6 +1,6 @@
 ---
 layout: default
-title: "SAP Datasphere"
+title: "SAP Datasphere Spaces and Semantic Models"
 description: "SAP Datasphere explained: spaces, data acquisition, semantic modeling, analytic models, and how it fits into an SAP analytics landscape."
 permalink: /atlas/sap/sap-datasphere/
 atlas_section: sap

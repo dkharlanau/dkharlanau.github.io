@@ -1,9 +1,10 @@
 ---
 layout: default
-title: "AI Crawler Policy"
+title: "AI Crawler Policy for Search and Training"
 description: "How this site handles AI crawlers, search/retrieval bots, and training bots. We welcome search and user-facing retrieval, but block model-training crawlers."
 permalink: /legal/ai-crawler-policy/
 last_modified_at: 2026-06-13
+content_model: "policy"
 ---
 
 # AI Crawler Policy
@@ -78,3 +79,5 @@ Atlas pages and scenarios marked as `needs_verification` are set to `robots: noi
 ## Scope and limitations
 
 This policy applies to automated crawlers and agents. Human visitors, RSS readers, and browser-based tools are not affected. The policy may be updated as crawler standards evolve.
+
+For questions about personal data or reuse, see [privacy and contact details](/legal/privacy/) and the [terms of use](/legal/terms-of-engagement/).

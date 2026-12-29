@@ -1,7 +1,7 @@
 ---
 layout: default
 title: "SAP MDG Logistics End-to-End Cases — Enterprise Context Lab"
-description: "Assessment-ready MDG traces into Sales, Procurement, MRP, Quality and EWM."
+description: "Follow SAP MDG changes into Sales, Procurement, MRP, Quality and EWM and identify the first logistics decision affected by each value."
 permalink: /labs/enterprise-context/mdg/logistics/cases/
 status: needs_verification
 verified: false

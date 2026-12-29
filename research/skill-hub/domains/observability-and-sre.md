@@ -1,10 +1,13 @@
 ---
+topics: ["skill-hub", "observability-and-sre"]
 title: "Domain Research: Observability and SRE"
 robots: noindex
 sitemap: false
 ---
 
 # Observability and SRE
+
+A trace can help locate a delay. The operational implication depends on the observed impact, so compare the trace with the service objective before escalating.
 
 ## Research question
 

@@ -1,8 +1,7 @@
 ---
 layout: default
 title: 'SAP Cloud Connector: Routing, Access and High Availability'
-description: SAP Cloud Connector explained through BTP destinations, virtual-to-internal mappings, access
-  control, identity propagation, and high availability.
+description: "Check the scope of SAP Cloud Connector access by tracing a BTP destination through a virtual mapping to the permitted internal resource."
 permalink: /atlas/sap/cloud-connector/
 atlas_section: sap
 domain: SAP operations

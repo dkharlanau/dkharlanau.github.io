@@ -1,6 +1,6 @@
 ---
 layout: default
-title: "The Other Way Around (Inversion)"
+title: "TRIZ principle 13 — The Other Way Around (Inversion)"
 description: "Solve a problem by reversing actions, relationships, or assumptions instead of optimizing the existing direction."
 permalink: /datasets/view/TRIZ-bytes/TRIZ-13/
 sitemap: true
@@ -22,7 +22,7 @@ dataset_detail_page: true
   </div>
 </div>
 
-<div class="neub-card dataset-entry-lead"><strong>Purpose</strong> · <span data-record-field="intent">Solve a problem by reversing actions, relationships, or assumptions instead of optimizing the existing direction.</span></div>
+<div class="neub-card dataset-entry-lead"><strong>Purpose</strong> · <span data-record-field="intent">Solve a problem by reversing actions, relationships, or assumptions instead of optimizing the existing direction.</span><p><strong>Risk to check</strong> · inverting without understanding the original goal</p></div>
 
 <div class="dataset-grid dataset-grid--wide">
   <div class="neub-card">

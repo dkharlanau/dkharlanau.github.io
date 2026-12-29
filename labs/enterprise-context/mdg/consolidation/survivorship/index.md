@@ -1,7 +1,7 @@
 ---
 layout: default
 title: "SAP MDG Matching & Survivorship — Enterprise Context Lab"
-description: "How to design matching thresholds, review bands, best-record rules, manual overrides and duplicate strategies in SAP MDG consolidation."
+description: "Separate the problem of matching two records from the choice of which value survives. Test thresholds, review bands and manual overrides in SAP MDG."
 permalink: /labs/enterprise-context/mdg/consolidation/survivorship/
 status: reviewed
 verified: true

@@ -1,7 +1,8 @@
 ---
+topics: ["ai-assisted-development", "mcp-development-workflow"]
 layout: default
 title: "MCP Development Workflow"
-description: "Design and test an MCP development workflow. Define tools and their inputs, choose permissions and verify the result with a small reproducible task."
+description: "Define the goal and permissions for an MCP development task. Check tool inputs, side effects and the evidence returned to the developer."
 permalink: /skill-hub/ai-assisted-development/mcp-development-workflow/
 last_modified_at: 2026-12-03
 status: reviewed

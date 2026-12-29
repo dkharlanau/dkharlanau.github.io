@@ -3,7 +3,7 @@
   "id": "https://dkharlanau.github.io/labs/enterprise-context/performance/#knowledge",
   "url": "https://dkharlanau.github.io/labs/enterprise-context/performance/",
   "title": "Diagnosing performance in SAP S/4HANA",
-  "description": "A practical SAP S/4HANA performance guide for locating response time across work processes, locks and updates, remote calls, ABAP runtime, SQL/HANA, and cloud monitoring.",
+  "description": "Locate slow SAP S/4HANA transactions by separating work process waits, locks, updates, database time and application processing.",
   "language": "en",
   "author": {
     "id": "https://dkharlanau.github.io/#dkharlanau",

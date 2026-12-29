@@ -1,7 +1,7 @@
 ---
 layout: default
 title: "SAP Lead Assessment — Start Here"
-description: "A practical route through SAP Lead preparation: study the process, practice the decision, test under pressure, and review weak areas."
+description: "Set the scope of your SAP Lead assessment preparation. Follow one process, explain the decision under pressure and check the evidence behind it."
 permalink: /labs/assessment/start-here/
 status: draft
 verified: false

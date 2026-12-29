@@ -1,4 +1,5 @@
 ---
+topics: ["ai-assisted-analysis", "ai-assisted-meeting-synthesis"]
 layout: default
 title: "AI-Assisted Meeting Synthesis Working Skill"
 description: "Turn raw meeting transcripts or notes into a structured synthesis of decisions, actions, and risks with AI assistance and human review."

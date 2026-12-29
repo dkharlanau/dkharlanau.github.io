@@ -1,7 +1,7 @@
 ---
 layout: default
-title: "SAP Mini Apps and Automation Tools — Fast Prototypes for O2C and Integration"
-description: "SAP mini apps and automation tools for IDoc retries, BP validation, cutover simulation, reconciliation, and operational dashboards."
+title: "SAP Mini Apps and Automation Tools"
+description: "Limit the scope of an O2C automation prototype to one task. Inspect the output of an IDoc retry assistant or reconciliation tool before acting."
 permalink: /services/sap-mini-apps/
 last_modified_at: 2026-10-05
 ---

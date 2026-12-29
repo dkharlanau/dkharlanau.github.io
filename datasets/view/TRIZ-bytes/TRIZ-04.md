@@ -1,6 +1,6 @@
 ---
 layout: default
-title: "Asymmetry"
+title: "TRIZ principle 4 — Asymmetry"
 description: "Break false symmetry to reduce complexity, cost, or risk by assigning different roles or properties to similar-looking parts."
 permalink: /datasets/view/TRIZ-bytes/TRIZ-04/
 sitemap: true
@@ -22,7 +22,7 @@ dataset_detail_page: true
   </div>
 </div>
 
-<div class="neub-card dataset-entry-lead"><strong>Purpose</strong> · <span data-record-field="intent">Break false symmetry to reduce complexity, cost, or risk by assigning different roles or properties to similar-looking parts.</span></div>
+<div class="neub-card dataset-entry-lead"><strong>Purpose</strong> · <span data-record-field="intent">Break false symmetry to reduce complexity, cost, or risk by assigning different roles or properties to similar-looking parts.</span><p><strong>Risk to check</strong> · pretending symmetry while hiding power elsewhere</p></div>
 
 <div class="dataset-grid dataset-grid--wide">
   <div class="neub-card">

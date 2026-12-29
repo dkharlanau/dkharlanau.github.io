@@ -1,4 +1,5 @@
 ---
+topics: ["business-analysis", "stakeholder-analysis"]
 layout: default
 title: "Stakeholder Analysis Working Skill"
 description: "Identify who affects or is affected by a change, what they control, what they need, and how to get reliable information from them."

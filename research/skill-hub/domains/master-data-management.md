@@ -1,10 +1,13 @@
 ---
+topics: ["skill-hub", "master-data-management"]
 title: "Domain Research: Master Data Management"
 robots: noindex
 sitemap: false
 ---
 
 # Master Data Management
+
+Two records with similar names are not a confirmed match. A practical takeaway is to document the conflicting identifiers and who can decide which values survive in the result.
 
 ## Research question
 

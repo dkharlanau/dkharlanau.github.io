@@ -1,7 +1,7 @@
 ---
 layout: default
 title: "SAP MDG Extension Matrix — Enterprise Context Lab"
-description: "A practical SAP MDG extension matrix for fields, validations, workflow, nodes, UI, and side-by-side applications across classic, cloud-ready, and cloud edition."
+description: "Choose an SAP MDG extension by locating the problem in a field, validation, workflow, data model, screen or external application."
 permalink: /labs/enterprise-context/mdg/extensions/
 status: draft
 verified: false

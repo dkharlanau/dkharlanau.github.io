@@ -1,7 +1,8 @@
 ---
+topics: ["productivity-execution-control", "task-clarification"]
 layout: default
 title: "Task Clarification Working Skill"
-description: "Turn a vague or ambiguous task into a clear, actionable work item with defined inputs, outputs, success criteria, and ownership so the assignee can start immediately."
+description: "Clarify a vague request by agreeing on its goal, inputs and expected output. Confirm the owner and the evidence needed to meet the commitment."
 permalink: /skill-hub/productivity-execution-control/task-clarification-working-skill/
 last_modified_at: 2026-06-12
 status: reviewed

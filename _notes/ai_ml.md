@@ -1,5 +1,5 @@
 ---
-title: "AI & ML Around SAP"
+title: "AI and ML Around SAP Transactions"
 description: "Blueprint for SAP AI sidecars: keep S/4 deterministic while AI/ML services predict demand, flag O2C risks, and automate actions without breaking clean core."
 subtitle: "Deterministic core. Probabilistic edge."
 tags:

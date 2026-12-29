@@ -1,4 +1,5 @@
 ---
+topics: ["sap-ams", "recurring-ticket-pattern-analysis"]
 layout: default
 title: "Recurring Ticket Pattern Analysis — Working Skill"
 description: "Find the patterns behind repeated tickets, quantify the cost, and design a permanent fix instead of handling the same symptom forever."

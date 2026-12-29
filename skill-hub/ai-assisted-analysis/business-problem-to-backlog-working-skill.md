@@ -1,4 +1,5 @@
 ---
+topics: ["ai-assisted-analysis", "business-problem-to-backlog"]
 layout: default
 title: "Business Problem to Backlog Working Skill"
 description: "Transform a vague business complaint into a structured analysis backlog with priorities, owners, and dependencies that a team can execute."

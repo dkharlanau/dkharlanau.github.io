@@ -4,7 +4,7 @@ btp_reader: true
 hide_global_cta: true
 hide_site_share: true
 title: "SAP BTP — Decisions, Services and Working Architectures"
-description: "16 decision trees for SAP BTP: Cloud Foundry vs Kyma, CAP/RAP, mobile SDKs and offline, 94 service-map entries, minimum solution stacks, contract gates and eight practical pilots."
+description: "Use SAP BTP decision trees to compare runtimes, CAP and RAP, integration routes and mobile options, then check the service map."
 permalink: /atlas/sap/sap-btp/
 atlas_section: sap
 domain: SAP operations

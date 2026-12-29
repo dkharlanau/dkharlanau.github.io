@@ -1,4 +1,5 @@
 ---
+topics: ["business-analysis", "requirements-elicitation"]
 layout: default
 title: "Requirements Elicitation Working Skill"
 description: "Turn vague stakeholder complaints into structured requirements with assumptions, constraints, risks, and acceptance criteria."

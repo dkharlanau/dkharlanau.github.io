@@ -1,4 +1,5 @@
 ---
+topics: ["business-analysis", "user-story-refinement"]
 layout: default
 title: "User Story Refinement Working Skill"
 description: "Turn vague user stories into structured, implementable backlog items with acceptance criteria, boundaries, and dependencies."
@@ -210,7 +211,7 @@ Then &lt;expected outcome&gt;
         <li>The system should be user-friendly.</li>
       </ul>
       <p><strong>Dependencies:</strong> None identified.</p>
-      <p><strong>Owner:</strong> TBD.</p>
+      <p><strong>Owner:</strong> Unassigned. Confirm who can accept the change before scheduling work.</p>
     </blockquote>
     <p><strong>Why this is weak:</strong> No metric for "fast." No boundary for which order types or systems. No owner. No testable criteria. No next action. A developer cannot build against this, and a tester cannot verify it.</p>
 

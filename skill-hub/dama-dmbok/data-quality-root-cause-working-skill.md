@@ -1,4 +1,5 @@
 ---
+topics: ["dama-dmbok", "data-quality-root-cause"]
 layout: default
 title: "Data Quality Root Cause Working Skill"
 description: "Trace a data defect from symptom to entry point. Classify the root cause type. Produce a correction plan and a prevention control."

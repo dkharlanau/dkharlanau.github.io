@@ -1,7 +1,7 @@
 ---
 layout: default
 title: How to Evaluate a Community MCP Server
-description: A practical evaluation checklist for community SAP MCP servers.
+description: "Evaluate a community SAP MCP server by checking its source, permissions, authentication, supported operations and maintenance history."
 permalink: /agent-tools/evaluate/
 robots: noindex,follow
 sitemap: false

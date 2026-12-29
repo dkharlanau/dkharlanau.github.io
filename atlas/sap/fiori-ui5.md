@@ -1,6 +1,6 @@
 ---
 layout: default
-title: "Fiori / UI5"
+title: "SAP Fiori / UI5 Application Architecture"
 description: "SAP Fiori and SAPUI5 explained: the UX design system, UI framework, Fiori elements, OData consumption, and launchpad context."
 permalink: /atlas/sap/fiori-ui5/
 atlas_section: sap

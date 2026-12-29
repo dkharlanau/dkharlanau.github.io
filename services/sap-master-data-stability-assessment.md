@@ -1,6 +1,6 @@
 ---
 layout: default
-title: "SAP Master Data Stability Assessment — Ownership, Replication, and Controls"
+title: "SAP Master Data Stability Assessment"
 description: "A problem-led SAP master data assessment for duplicate records, failed business partner replication, unclear ownership, and repeated manual correction."
 permalink: /services/sap-master-data-stability-assessment/
 last_modified_at: 2026-10-05

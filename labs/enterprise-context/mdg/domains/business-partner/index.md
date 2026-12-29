@@ -1,7 +1,7 @@
 ---
 layout: default
 title: "Governing customers and suppliers in SAP MDG"
-description: "Deep domain engineering for shared Business Partner identity and customer/supplier organizational extensions."
+description: "Trace SAP MDG customer and supplier problems to shared Business Partner identity, role data or a missing organizational extension."
 permalink: /labs/enterprise-context/mdg/domains/business-partner/
 status: reviewed
 verified: true

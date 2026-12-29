@@ -39,7 +39,7 @@
       "indexable": false,
       "verified": false,
       "status": "needs_verification",
-      "title": "SAP Agent Tools",
+      "title": "SAP Agent Tools and Skills",
       "expert_domain": "",
       "decision": "deferred",
       "reason": "Not promoted until human verification and indexability requirements are met."
@@ -147,7 +147,7 @@
       "indexable": false,
       "verified": false,
       "status": "needs_verification",
-      "title": "SAP Incident Lab",
+      "title": "SAP Incident Lab for Diagnostic Practice",
       "expert_domain": "",
       "decision": "deferred",
       "reason": "Not promoted until human verification and indexability requirements are met."
@@ -195,7 +195,7 @@
       "indexable": false,
       "verified": false,
       "status": "needs_verification",
-      "title": "SAP Diagnostics MCP",
+      "title": "SAP Diagnostics MCP for Local Search",
       "expert_domain": "",
       "decision": "deferred",
       "reason": "Not promoted until human verification and indexability requirements are met."
@@ -351,7 +351,7 @@
       "indexable": true,
       "verified": true,
       "status": "reviewed",
-      "title": "Knowledge Atlas — SAP, Operations, Data, Automation, and AI Support Concepts",
+      "title": "SAP Knowledge Atlas for Operations, Data and AI",
       "expert_domain": "ai-sap-operations",
       "decision": "excluded",
       "reason": "Reviewed and indexable, but treated as navigation, template, thin, or non-article content."
@@ -555,7 +555,7 @@
       "indexable": true,
       "verified": true,
       "status": "reviewed",
-      "title": "Atlas AI Tools — AI-Assisted Development, Repository Context, and Agent Workflows",
+      "title": "Practical AI tools and workflows for development and analysis",
       "expert_domain": "sap-integration",
       "decision": "excluded",
       "reason": "Reviewed and indexable, but treated as navigation, template, thin, or non-article content."
@@ -723,7 +723,7 @@
       "indexable": true,
       "verified": true,
       "status": "reviewed",
-      "title": "SAP Planning Exception Automation — Recommendations, Controls, and Human Commitment",
+      "title": "SAP planning exception automation and commitment controls",
       "expert_domain": "ai-sap-operations",
       "decision": "enabled",
       "reason": "Reviewed, verified, indexable, public-safe, and substantial enough to serve as professional evidence."
@@ -747,7 +747,7 @@
       "indexable": false,
       "verified": false,
       "status": "",
-      "title": "AI-Ready Data Layer",
+      "title": "AI-Ready Data Layer for SAP",
       "expert_domain": "",
       "decision": "deferred",
       "reason": "Not promoted until human verification and indexability requirements are met."
@@ -759,7 +759,7 @@
       "indexable": false,
       "verified": false,
       "status": "",
-      "title": "API Contracts",
+      "title": "API Contracts and Compatibility in SAP",
       "expert_domain": "",
       "decision": "deferred",
       "reason": "Not promoted until human verification and indexability requirements are met."
@@ -819,7 +819,7 @@
       "indexable": false,
       "verified": false,
       "status": "needs_verification",
-      "title": "Data Contracts",
+      "title": "Data Contracts for Reliable Data Exchange",
       "expert_domain": "",
       "decision": "deferred",
       "reason": "Not promoted until human verification and indexability requirements are met."
@@ -831,7 +831,7 @@
       "indexable": true,
       "verified": true,
       "status": "reviewed",
-      "title": "Data Federation",
+      "title": "Data Federation in SAP Datasphere",
       "expert_domain": "sap-integration",
       "decision": "enabled",
       "reason": "Reviewed, verified, indexable, public-safe, and substantial enough to serve as professional evidence."
@@ -855,7 +855,7 @@
       "indexable": true,
       "verified": true,
       "status": "reviewed",
-      "title": "Data Lineage",
+      "title": "Data Lineage and Change Impact in SAP",
       "expert_domain": "sap-integration",
       "decision": "enabled",
       "reason": "Reviewed, verified, indexable, public-safe, and substantial enough to serve as professional evidence."
@@ -879,7 +879,7 @@
       "indexable": false,
       "verified": false,
       "status": "needs_verification",
-      "title": "Data Product",
+      "title": "Data Product Ownership and Access",
       "expert_domain": "",
       "decision": "deferred",
       "reason": "Not promoted until human verification and indexability requirements are met."
@@ -903,7 +903,7 @@
       "indexable": true,
       "verified": true,
       "status": "reviewed",
-      "title": "Dead Letter Queue",
+      "title": "Dead Letter Queue Handling in SAP Messaging",
       "expert_domain": "sap-integration",
       "decision": "enabled",
       "reason": "Reviewed, verified, indexable, public-safe, and substantial enough to serve as professional evidence."
@@ -1107,7 +1107,7 @@
       "indexable": false,
       "verified": false,
       "status": "needs_verification",
-      "title": "SAP Data Product",
+      "title": "SAP Data Product Discovery and Access",
       "expert_domain": "",
       "decision": "deferred",
       "reason": "Not promoted until human verification and indexability requirements are met."
@@ -2079,7 +2079,7 @@
       "indexable": true,
       "verified": true,
       "status": "reviewed",
-      "title": "SAP Process Audit",
+      "title": "SAP Process Audit for Enterprise Operations",
       "expert_domain": "sap-integration",
       "decision": "enabled",
       "reason": "Reviewed, verified, indexable, public-safe, and substantial enough to serve as professional evidence."
@@ -2547,7 +2547,7 @@
       "indexable": false,
       "verified": false,
       "status": "needs_verification",
-      "title": "Clean Core",
+      "title": "Clean Core in SAP Systems",
       "expert_domain": "",
       "decision": "deferred",
       "reason": "Not promoted until human verification and indexability requirements are met."
@@ -2559,7 +2559,7 @@
       "indexable": false,
       "verified": false,
       "status": "needs_verification",
-      "title": "Operational Memory",
+      "title": "Operational Memory in SAP Support",
       "expert_domain": "",
       "decision": "deferred",
       "reason": "Not promoted until human verification and indexability requirements are met."
@@ -2571,7 +2571,7 @@
       "indexable": false,
       "verified": false,
       "status": "needs_verification",
-      "title": "Order to Cash (O2C)",
+      "title": "Order to Cash (O2C) in SAP",
       "expert_domain": "",
       "decision": "deferred",
       "reason": "Not promoted until human verification and indexability requirements are met."
@@ -2835,7 +2835,7 @@
       "indexable": false,
       "verified": false,
       "status": "needs_verification",
-      "title": "ABAP Cloud",
+      "title": "ABAP Cloud Development Model",
       "expert_domain": "",
       "decision": "deferred",
       "reason": "Not promoted until human verification and indexability requirements are met."
@@ -2847,7 +2847,7 @@
       "indexable": false,
       "verified": false,
       "status": "needs_verification",
-      "title": "ABAP Platform",
+      "title": "ABAP Platform Runtime and Development",
       "expert_domain": "",
       "decision": "deferred",
       "reason": "Not promoted until human verification and indexability requirements are met."
@@ -2859,7 +2859,7 @@
       "indexable": false,
       "verified": false,
       "status": "needs_verification",
-      "title": "Agent Workflows",
+      "title": "Agent Workflows with Tools and Controls",
       "expert_domain": "",
       "decision": "deferred",
       "reason": "Not promoted until human verification and indexability requirements are met."
@@ -2871,7 +2871,7 @@
       "indexable": false,
       "verified": false,
       "status": "needs_verification",
-      "title": "AI Agents",
+      "title": "AI Agents, Tools and State",
       "expert_domain": "",
       "decision": "deferred",
       "reason": "Not promoted until human verification and indexability requirements are met."
@@ -2895,7 +2895,7 @@
       "indexable": false,
       "verified": false,
       "status": "needs_verification",
-      "title": "API Gateways",
+      "title": "API Gateways in SAP Landscapes",
       "expert_domain": "",
       "decision": "deferred",
       "reason": "Not promoted until human verification and indexability requirements are met."
@@ -2907,7 +2907,7 @@
       "indexable": false,
       "verified": false,
       "status": "needs_verification",
-      "title": "Audit Trails",
+      "title": "Audit Trails and Change Records in SAP",
       "expert_domain": "",
       "decision": "deferred",
       "reason": "Not promoted until human verification and indexability requirements are met."
@@ -2931,7 +2931,7 @@
       "indexable": false,
       "verified": false,
       "status": "needs_verification",
-      "title": "CAP",
+      "title": "CAP and the SAP Cloud Application Programming Model",
       "expert_domain": "",
       "decision": "deferred",
       "reason": "Not promoted until human verification and indexability requirements are met."
@@ -2955,7 +2955,7 @@
       "indexable": false,
       "verified": false,
       "status": "needs_verification",
-      "title": "CDS Views",
+      "title": "CDS Views for ABAP Data Modeling",
       "expert_domain": "",
       "decision": "deferred",
       "reason": "Not promoted until human verification and indexability requirements are met."
@@ -2967,7 +2967,7 @@
       "indexable": false,
       "verified": false,
       "status": "needs_verification",
-      "title": "CI/CD",
+      "title": "CI/CD for SAP Development and Transports",
       "expert_domain": "",
       "decision": "deferred",
       "reason": "Not promoted until human verification and indexability requirements are met."
@@ -3363,7 +3363,7 @@
       "indexable": false,
       "verified": false,
       "status": "needs_verification",
-      "title": "EDI",
+      "title": "EDI Document Exchange in SAP",
       "expert_domain": "",
       "decision": "deferred",
       "reason": "Not promoted until human verification and indexability requirements are met."
@@ -3375,7 +3375,7 @@
       "indexable": false,
       "verified": false,
       "status": "needs_verification",
-      "title": "Embedded Analytics",
+      "title": "Embedded Analytics in SAP S/4HANA",
       "expert_domain": "",
       "decision": "deferred",
       "reason": "Not promoted until human verification and indexability requirements are met."
@@ -3411,7 +3411,7 @@
       "indexable": false,
       "verified": false,
       "status": "needs_verification",
-      "title": "Fiori / UI5",
+      "title": "SAP Fiori / UI5 Application Architecture",
       "expert_domain": "",
       "decision": "deferred",
       "reason": "Not promoted until human verification and indexability requirements are met."
@@ -3447,7 +3447,7 @@
       "indexable": false,
       "verified": false,
       "status": "needs_verification",
-      "title": "Identity and Access",
+      "title": "Identity and Access in SAP Landscapes",
       "expert_domain": "",
       "decision": "deferred",
       "reason": "Not promoted until human verification and indexability requirements are met."
@@ -3471,7 +3471,7 @@
       "indexable": false,
       "verified": false,
       "status": "needs_verification",
-      "title": "Incident Triage",
+      "title": "Incident Triage in SAP Operations",
       "expert_domain": "",
       "decision": "deferred",
       "reason": "Not promoted until human verification and indexability requirements are met."
@@ -3495,7 +3495,7 @@
       "indexable": false,
       "verified": false,
       "status": "needs_verification",
-      "title": "Job Monitoring",
+      "title": "Job Monitoring Across SAP Systems",
       "expert_domain": "",
       "decision": "deferred",
       "reason": "Not promoted until human verification and indexability requirements are met."
@@ -3519,7 +3519,7 @@
       "indexable": false,
       "verified": false,
       "status": "needs_verification",
-      "title": "OData",
+      "title": "OData Services in SAP",
       "expert_domain": "",
       "decision": "deferred",
       "reason": "Not promoted until human verification and indexability requirements are met."
@@ -3543,7 +3543,7 @@
       "indexable": false,
       "verified": false,
       "status": "needs_verification",
-      "title": "Python Automation",
+      "title": "Python Automation for SAP Operations",
       "expert_domain": "",
       "decision": "deferred",
       "reason": "Not promoted until human verification and indexability requirements are met."
@@ -3555,7 +3555,7 @@
       "indexable": false,
       "verified": false,
       "status": "needs_verification",
-      "title": "RAG",
+      "title": "RAG for Enterprise Knowledge Retrieval",
       "expert_domain": "",
       "decision": "deferred",
       "reason": "Not promoted until human verification and indexability requirements are met."
@@ -3567,7 +3567,7 @@
       "indexable": false,
       "verified": false,
       "status": "needs_verification",
-      "title": "RAP",
+      "title": "RAP and the ABAP RESTful Application Programming Model",
       "expert_domain": "",
       "decision": "deferred",
       "reason": "Not promoted until human verification and indexability requirements are met."
@@ -3579,7 +3579,7 @@
       "indexable": false,
       "verified": false,
       "status": "needs_verification",
-      "title": "REST APIs",
+      "title": "REST APIs for SAP Integration",
       "expert_domain": "",
       "decision": "deferred",
       "reason": "Not promoted until human verification and indexability requirements are met."
@@ -3615,7 +3615,7 @@
       "indexable": false,
       "verified": false,
       "status": "needs_verification",
-      "title": "SAP Analytics Cloud",
+      "title": "SAP Analytics Cloud Models and Stories",
       "expert_domain": "",
       "decision": "deferred",
       "reason": "Not promoted until human verification and indexability requirements are met."
@@ -3639,7 +3639,7 @@
       "indexable": false,
       "verified": false,
       "status": "needs_verification",
-      "title": "SAP Ariba",
+      "title": "SAP Ariba Sourcing and Procurement",
       "expert_domain": "",
       "decision": "deferred",
       "reason": "Not promoted until human verification and indexability requirements are met."
@@ -3663,7 +3663,7 @@
       "indexable": false,
       "verified": false,
       "status": "needs_verification",
-      "title": "SAP Build",
+      "title": "SAP Build for Applications and Automation",
       "expert_domain": "",
       "decision": "deferred",
       "reason": "Not promoted until human verification and indexability requirements are met."
@@ -3675,7 +3675,7 @@
       "indexable": false,
       "verified": false,
       "status": "needs_verification",
-      "title": "SAP Business AI",
+      "title": "SAP Business AI and Embedded Capabilities",
       "expert_domain": "",
       "decision": "deferred",
       "reason": "Not promoted until human verification and indexability requirements are met."
@@ -3711,7 +3711,7 @@
       "indexable": false,
       "verified": false,
       "status": "needs_verification",
-      "title": "SAP Business One",
+      "title": "SAP Business One for Small Businesses",
       "expert_domain": "",
       "decision": "deferred",
       "reason": "Not promoted until human verification and indexability requirements are met."
@@ -3723,7 +3723,7 @@
       "indexable": false,
       "verified": false,
       "status": "needs_verification",
-      "title": "SAP Commerce Cloud",
+      "title": "SAP Commerce Cloud Orders and Pricing",
       "expert_domain": "",
       "decision": "deferred",
       "reason": "Not promoted until human verification and indexability requirements are met."
@@ -3735,7 +3735,7 @@
       "indexable": false,
       "verified": false,
       "status": "needs_verification",
-      "title": "SAP Concur",
+      "title": "SAP Concur Travel and Expense Integration",
       "expert_domain": "",
       "decision": "deferred",
       "reason": "Not promoted until human verification and indexability requirements are met."
@@ -3747,7 +3747,7 @@
       "indexable": false,
       "verified": false,
       "status": "needs_verification",
-      "title": "SAP Datasphere",
+      "title": "SAP Datasphere Spaces and Semantic Models",
       "expert_domain": "",
       "decision": "deferred",
       "reason": "Not promoted until human verification and indexability requirements are met."
@@ -3771,7 +3771,7 @@
       "indexable": false,
       "verified": false,
       "status": "needs_verification",
-      "title": "SAP EWM",
+      "title": "SAP EWM Warehouse Requests and Tasks",
       "expert_domain": "",
       "decision": "deferred",
       "reason": "Not promoted until human verification and indexability requirements are met."
@@ -3783,7 +3783,7 @@
       "indexable": true,
       "verified": true,
       "status": "reviewed",
-      "title": "SAP Fieldglass",
+      "title": "SAP Fieldglass and External Workforce Management",
       "expert_domain": "sap-integration",
       "decision": "enabled",
       "reason": "Reviewed, verified, indexable, public-safe, and substantial enough to serve as professional evidence."
@@ -3819,7 +3819,7 @@
       "indexable": false,
       "verified": false,
       "status": "needs_verification",
-      "title": "SAP IBP",
+      "title": "SAP IBP Planning Areas and Key Figures",
       "expert_domain": "",
       "decision": "deferred",
       "reason": "Not promoted until human verification and indexability requirements are met."
@@ -3867,7 +3867,7 @@
       "indexable": false,
       "verified": false,
       "status": "needs_verification",
-      "title": "SAP Joule",
+      "title": "SAP Joule and Conversational Assistance",
       "expert_domain": "",
       "decision": "deferred",
       "reason": "Not promoted until human verification and indexability requirements are met."
@@ -3879,7 +3879,7 @@
       "indexable": false,
       "verified": false,
       "status": "needs_verification",
-      "title": "SAP MDG",
+      "title": "SAP MDG Change Requests and Governance",
       "expert_domain": "",
       "decision": "deferred",
       "reason": "Not promoted until human verification and indexability requirements are met."
@@ -3987,7 +3987,7 @@
       "indexable": false,
       "verified": false,
       "status": "needs_verification",
-      "title": "SAP S/4HANA",
+      "title": "SAP S/4HANA Core Processes and Architecture",
       "expert_domain": "",
       "decision": "deferred",
       "reason": "Not promoted until human verification and indexability requirements are met."
@@ -4023,7 +4023,7 @@
       "indexable": false,
       "verified": false,
       "status": "needs_verification",
-      "title": "SAP SuccessFactors",
+      "title": "SAP SuccessFactors and Employee Central",
       "expert_domain": "",
       "decision": "deferred",
       "reason": "Not promoted until human verification and indexability requirements are met."
@@ -4059,7 +4059,7 @@
       "indexable": false,
       "verified": false,
       "status": "needs_verification",
-      "title": "Semantic Layer",
+      "title": "Semantic Layer for SAP Analytics",
       "expert_domain": "",
       "decision": "deferred",
       "reason": "Not promoted until human verification and indexability requirements are met."
@@ -4083,7 +4083,7 @@
       "indexable": false,
       "verified": false,
       "status": "needs_verification",
-      "title": "SOAP",
+      "title": "SOAP Services in SAP Integration",
       "expert_domain": "",
       "decision": "deferred",
       "reason": "Not promoted until human verification and indexability requirements are met."
@@ -4131,7 +4131,7 @@
       "indexable": false,
       "verified": false,
       "status": "needs_verification",
-      "title": "Vector Search",
+      "title": "Vector Search in SAP Landscapes",
       "expert_domain": "",
       "decision": "deferred",
       "reason": "Not promoted until human verification and indexability requirements are met."
@@ -4863,7 +4863,7 @@
       "indexable": true,
       "verified": false,
       "status": "",
-      "title": "Datasets",
+      "title": "SAP and AI datasets for reuse",
       "expert_domain": "",
       "decision": "deferred",
       "reason": "Not promoted until human verification and indexability requirements are met."
@@ -4875,7 +4875,7 @@
       "indexable": true,
       "verified": false,
       "status": "",
-      "title": "DAMA Datasets",
+      "title": "DAMA data governance and SAP MDG examples",
       "expert_domain": "",
       "decision": "deferred",
       "reason": "Not promoted until human verification and indexability requirements are met."
@@ -4887,7 +4887,7 @@
       "indexable": true,
       "verified": false,
       "status": "",
-      "title": "LLM-prompts Datasets",
+      "title": "Context engineering for language models",
       "expert_domain": "",
       "decision": "deferred",
       "reason": "Not promoted until human verification and indexability requirements are met."
@@ -4899,7 +4899,7 @@
       "indexable": true,
       "verified": false,
       "status": "",
-      "title": "TRIZ-bytes Datasets",
+      "title": "TRIZ principles and design examples",
       "expert_domain": "",
       "decision": "deferred",
       "reason": "Not promoted until human verification and indexability requirements are met."
@@ -4911,7 +4911,7 @@
       "indexable": true,
       "verified": false,
       "status": "",
-      "title": "agentic-bytes Datasets",
+      "title": "AI agent design examples",
       "expert_domain": "",
       "decision": "deferred",
       "reason": "Not promoted until human verification and indexability requirements are met."
@@ -4923,7 +4923,7 @@
       "indexable": true,
       "verified": false,
       "status": "",
-      "title": "ai-business-signals Datasets",
+      "title": "Enterprise AI adoption and research signals",
       "expert_domain": "",
       "decision": "deferred",
       "reason": "Not promoted until human verification and indexability requirements are met."
@@ -4935,7 +4935,7 @@
       "indexable": true,
       "verified": false,
       "status": "",
-      "title": "ams Datasets",
+      "title": "SAP AMS support playbooks",
       "expert_domain": "",
       "decision": "deferred",
       "reason": "Not promoted until human verification and indexability requirements are met."
@@ -4959,7 +4959,7 @@
       "indexable": true,
       "verified": false,
       "status": "",
-      "title": "Dataset Search",
+      "title": "Search SAP and AI datasets",
       "expert_domain": "",
       "decision": "deferred",
       "reason": "Not promoted until human verification and indexability requirements are met."
@@ -4971,7 +4971,7 @@
       "indexable": true,
       "verified": false,
       "status": "",
-      "title": "Dataset Types",
+      "title": "Browse SAP and AI dataset types",
       "expert_domain": "",
       "decision": "deferred",
       "reason": "Not promoted until human verification and indexability requirements are met."
@@ -4983,7 +4983,7 @@
       "indexable": true,
       "verified": false,
       "status": "",
-      "title": "agentic_byte",
+      "title": "AI agent design records",
       "expert_domain": "",
       "decision": "deferred",
       "reason": "Not promoted until human verification and indexability requirements are met."
@@ -4995,7 +4995,7 @@
       "indexable": true,
       "verified": false,
       "status": "",
-      "title": "ai_business_signal",
+      "title": "Business AI research records",
       "expert_domain": "",
       "decision": "deferred",
       "reason": "Not promoted until human verification and indexability requirements are met."
@@ -5007,7 +5007,7 @@
       "indexable": true,
       "verified": false,
       "status": "",
-      "title": "ams_byte",
+      "title": "SAP support operations records",
       "expert_domain": "",
       "decision": "deferred",
       "reason": "Not promoted until human verification and indexability requirements are met."
@@ -5019,7 +5019,7 @@
       "indexable": true,
       "verified": false,
       "status": "",
-      "title": "data_governance_byte",
+      "title": "Data governance decision records",
       "expert_domain": "",
       "decision": "deferred",
       "reason": "Not promoted until human verification and indexability requirements are met."
@@ -5031,7 +5031,7 @@
       "indexable": true,
       "verified": false,
       "status": "",
-      "title": "llm_prompt_byte",
+      "title": "Language model prompt records",
       "expert_domain": "",
       "decision": "deferred",
       "reason": "Not promoted until human verification and indexability requirements are met."
@@ -5043,7 +5043,7 @@
       "indexable": true,
       "verified": false,
       "status": "",
-      "title": "mdg_byte",
+      "title": "SAP MDG implementation records",
       "expert_domain": "",
       "decision": "deferred",
       "reason": "Not promoted until human verification and indexability requirements are met."
@@ -5055,7 +5055,7 @@
       "indexable": true,
       "verified": false,
       "status": "",
-      "title": "triz_byte",
+      "title": "TRIZ design principle records",
       "expert_domain": "",
       "decision": "deferred",
       "reason": "Not promoted until human verification and indexability requirements are met."
@@ -5067,7 +5067,7 @@
       "indexable": true,
       "verified": false,
       "status": "",
-      "title": "triz_technique",
+      "title": "TRIZ problem solving techniques",
       "expert_domain": "",
       "decision": "deferred",
       "reason": "Not promoted until human verification and indexability requirements are met."
@@ -5091,7 +5091,7 @@
       "indexable": true,
       "verified": false,
       "status": "",
-      "title": "Governance Drift: How to detect degradation early and respond without panic fixes",
+      "title": "Detecting and responding to data governance drift",
       "expert_domain": "",
       "decision": "deferred",
       "reason": "Not promoted until human verification and indexability requirements are met."
@@ -5103,7 +5103,7 @@
       "indexable": true,
       "verified": false,
       "status": "",
-      "title": "MDG Governance Maturity Model: assess current level and choose the next upgrade (Level 1–5)",
+      "title": "SAP MDG governance maturity levels and next steps",
       "expert_domain": "",
       "decision": "deferred",
       "reason": "Not promoted until human verification and indexability requirements are met."
@@ -5187,7 +5187,7 @@
       "indexable": true,
       "verified": false,
       "status": "",
-      "title": "Mdg Tool Pack V0 1",
+      "title": "SAP MDG governance tools and decision schemas",
       "expert_domain": "",
       "decision": "deferred",
       "reason": "Not promoted until human verification and indexability requirements are met."
@@ -5211,7 +5211,7 @@
       "indexable": true,
       "verified": false,
       "status": "",
-      "title": "Positional Strategy: Engineering Around &#x27;Lost in the Middle&#x27; in Long Context + RAG",
+      "title": "Positioning evidence in long contexts and RAG",
       "expert_domain": "",
       "decision": "deferred",
       "reason": "Not promoted until human verification and indexability requirements are met."
@@ -5223,7 +5223,7 @@
       "indexable": true,
       "verified": false,
       "status": "",
-      "title": "Retrieval as a Product: RAG Refinement, Compression, and Long-Context Noise Control",
+      "title": "Refining retrieval and reducing noise in RAG",
       "expert_domain": "",
       "decision": "deferred",
       "reason": "Not promoted until human verification and indexability requirements are met."
@@ -5235,7 +5235,7 @@
       "indexable": true,
       "verified": false,
       "status": "",
-      "title": "Prompt Optimization as Engineering: From Handcrafted Prompts to Optimized Systems",
+      "title": "Testing and optimizing language model prompts",
       "expert_domain": "",
       "decision": "deferred",
       "reason": "Not promoted until human verification and indexability requirements are met."
@@ -5247,7 +5247,7 @@
       "indexable": true,
       "verified": false,
       "status": "",
-      "title": "Segmentation",
+      "title": "TRIZ principle 1 — Segmentation",
       "expert_domain": "",
       "decision": "deferred",
       "reason": "Not promoted until human verification and indexability requirements are met."
@@ -5259,7 +5259,7 @@
       "indexable": true,
       "verified": false,
       "status": "",
-      "title": "Taking Out (Separation)",
+      "title": "TRIZ principle 2 — Taking Out (Separation)",
       "expert_domain": "",
       "decision": "deferred",
       "reason": "Not promoted until human verification and indexability requirements are met."
@@ -5271,7 +5271,7 @@
       "indexable": true,
       "verified": false,
       "status": "",
-      "title": "Local Quality",
+      "title": "TRIZ principle 3 — Local Quality",
       "expert_domain": "",
       "decision": "deferred",
       "reason": "Not promoted until human verification and indexability requirements are met."
@@ -5283,7 +5283,7 @@
       "indexable": true,
       "verified": false,
       "status": "",
-      "title": "Asymmetry",
+      "title": "TRIZ principle 4 — Asymmetry",
       "expert_domain": "",
       "decision": "deferred",
       "reason": "Not promoted until human verification and indexability requirements are met."
@@ -5295,7 +5295,7 @@
       "indexable": true,
       "verified": false,
       "status": "",
-      "title": "Merging",
+      "title": "TRIZ principle 5 — Merging",
       "expert_domain": "",
       "decision": "deferred",
       "reason": "Not promoted until human verification and indexability requirements are met."
@@ -5307,7 +5307,7 @@
       "indexable": true,
       "verified": false,
       "status": "",
-      "title": "Universality",
+      "title": "TRIZ principle 6 — Universality",
       "expert_domain": "",
       "decision": "deferred",
       "reason": "Not promoted until human verification and indexability requirements are met."
@@ -5319,7 +5319,7 @@
       "indexable": true,
       "verified": false,
       "status": "",
-      "title": "Nested Doll",
+      "title": "TRIZ principle 7 — Nested Doll",
       "expert_domain": "",
       "decision": "deferred",
       "reason": "Not promoted until human verification and indexability requirements are met."
@@ -5331,7 +5331,7 @@
       "indexable": true,
       "verified": false,
       "status": "",
-      "title": "Anti-Weight (Counterbalance)",
+      "title": "TRIZ principle 8 — Anti-Weight (Counterbalance)",
       "expert_domain": "",
       "decision": "deferred",
       "reason": "Not promoted until human verification and indexability requirements are met."
@@ -5343,7 +5343,7 @@
       "indexable": true,
       "verified": false,
       "status": "",
-      "title": "Preliminary Anti-Action",
+      "title": "TRIZ principle 9 — Preliminary Anti-Action",
       "expert_domain": "",
       "decision": "deferred",
       "reason": "Not promoted until human verification and indexability requirements are met."
@@ -5355,7 +5355,7 @@
       "indexable": true,
       "verified": false,
       "status": "",
-      "title": "Preliminary Action",
+      "title": "TRIZ principle 10 — Preliminary Action",
       "expert_domain": "",
       "decision": "deferred",
       "reason": "Not promoted until human verification and indexability requirements are met."
@@ -5367,7 +5367,7 @@
       "indexable": true,
       "verified": false,
       "status": "",
-      "title": "Beforehand Cushioning",
+      "title": "TRIZ principle 11 — Beforehand Cushioning",
       "expert_domain": "",
       "decision": "deferred",
       "reason": "Not promoted until human verification and indexability requirements are met."
@@ -5379,7 +5379,7 @@
       "indexable": true,
       "verified": false,
       "status": "",
-      "title": "Equipotentiality",
+      "title": "TRIZ principle 12 — Equipotentiality",
       "expert_domain": "",
       "decision": "deferred",
       "reason": "Not promoted until human verification and indexability requirements are met."
@@ -5391,7 +5391,7 @@
       "indexable": true,
       "verified": false,
       "status": "",
-      "title": "The Other Way Around (Inversion)",
+      "title": "TRIZ principle 13 — The Other Way Around (Inversion)",
       "expert_domain": "",
       "decision": "deferred",
       "reason": "Not promoted until human verification and indexability requirements are met."
@@ -5403,7 +5403,7 @@
       "indexable": true,
       "verified": false,
       "status": "",
-      "title": "Spheroidality / Curvature",
+      "title": "TRIZ principle 14 — Spheroidality / Curvature",
       "expert_domain": "",
       "decision": "deferred",
       "reason": "Not promoted until human verification and indexability requirements are met."
@@ -5415,7 +5415,7 @@
       "indexable": true,
       "verified": false,
       "status": "",
-      "title": "Dynamics",
+      "title": "TRIZ principle 15 — Dynamics",
       "expert_domain": "",
       "decision": "deferred",
       "reason": "Not promoted until human verification and indexability requirements are met."
@@ -5427,7 +5427,7 @@
       "indexable": true,
       "verified": false,
       "status": "",
-      "title": "Partial or Excessive Actions",
+      "title": "TRIZ principle 16 — Partial or Excessive Actions",
       "expert_domain": "",
       "decision": "deferred",
       "reason": "Not promoted until human verification and indexability requirements are met."
@@ -5439,7 +5439,7 @@
       "indexable": true,
       "verified": false,
       "status": "",
-      "title": "Another Dimension",
+      "title": "TRIZ principle 17 — Another Dimension",
       "expert_domain": "",
       "decision": "deferred",
       "reason": "Not promoted until human verification and indexability requirements are met."
@@ -5451,7 +5451,7 @@
       "indexable": true,
       "verified": false,
       "status": "",
-      "title": "Mechanical Vibration",
+      "title": "TRIZ principle 18 — Mechanical Vibration",
       "expert_domain": "",
       "decision": "deferred",
       "reason": "Not promoted until human verification and indexability requirements are met."
@@ -5463,7 +5463,7 @@
       "indexable": true,
       "verified": false,
       "status": "",
-      "title": "Periodic Action",
+      "title": "TRIZ principle 19 — Periodic Action",
       "expert_domain": "",
       "decision": "deferred",
       "reason": "Not promoted until human verification and indexability requirements are met."
@@ -5475,7 +5475,7 @@
       "indexable": true,
       "verified": false,
       "status": "",
-      "title": "Continuity of Useful Action",
+      "title": "TRIZ principle 20 — Continuity of Useful Action",
       "expert_domain": "",
       "decision": "deferred",
       "reason": "Not promoted until human verification and indexability requirements are met."
@@ -5487,7 +5487,7 @@
       "indexable": true,
       "verified": false,
       "status": "",
-      "title": "Skipping (Rushing Through)",
+      "title": "TRIZ principle 21 — Skipping (Rushing Through)",
       "expert_domain": "",
       "decision": "deferred",
       "reason": "Not promoted until human verification and indexability requirements are met."
@@ -5499,7 +5499,7 @@
       "indexable": true,
       "verified": false,
       "status": "",
-      "title": "Blessing in Disguise",
+      "title": "TRIZ principle 22 — Blessing in Disguise",
       "expert_domain": "",
       "decision": "deferred",
       "reason": "Not promoted until human verification and indexability requirements are met."
@@ -5511,7 +5511,7 @@
       "indexable": true,
       "verified": false,
       "status": "",
-      "title": "Feedback",
+      "title": "TRIZ principle 23 — Feedback",
       "expert_domain": "",
       "decision": "deferred",
       "reason": "Not promoted until human verification and indexability requirements are met."
@@ -5523,7 +5523,7 @@
       "indexable": true,
       "verified": false,
       "status": "",
-      "title": "Intermediary",
+      "title": "TRIZ principle 24 — Intermediary",
       "expert_domain": "",
       "decision": "deferred",
       "reason": "Not promoted until human verification and indexability requirements are met."
@@ -5535,7 +5535,7 @@
       "indexable": true,
       "verified": false,
       "status": "",
-      "title": "Self-Service",
+      "title": "TRIZ principle 25 — Self-Service",
       "expert_domain": "",
       "decision": "deferred",
       "reason": "Not promoted until human verification and indexability requirements are met."
@@ -5547,7 +5547,7 @@
       "indexable": true,
       "verified": false,
       "status": "",
-      "title": "Copying",
+      "title": "TRIZ principle 26 — Copying",
       "expert_domain": "",
       "decision": "deferred",
       "reason": "Not promoted until human verification and indexability requirements are met."
@@ -5559,7 +5559,7 @@
       "indexable": true,
       "verified": false,
       "status": "",
-      "title": "Cheap Short-Living Objects",
+      "title": "TRIZ principle 27 — Cheap Short-Living Objects",
       "expert_domain": "",
       "decision": "deferred",
       "reason": "Not promoted until human verification and indexability requirements are met."
@@ -5571,7 +5571,7 @@
       "indexable": true,
       "verified": false,
       "status": "",
-      "title": "Mechanics Substitution",
+      "title": "TRIZ principle 28 — Mechanics Substitution",
       "expert_domain": "",
       "decision": "deferred",
       "reason": "Not promoted until human verification and indexability requirements are met."
@@ -5583,7 +5583,7 @@
       "indexable": true,
       "verified": false,
       "status": "",
-      "title": "Pneumatics and Hydraulics",
+      "title": "TRIZ principle 29 — Pneumatics and Hydraulics",
       "expert_domain": "",
       "decision": "deferred",
       "reason": "Not promoted until human verification and indexability requirements are met."
@@ -5595,7 +5595,7 @@
       "indexable": true,
       "verified": false,
       "status": "",
-      "title": "Flexible Shells and Thin Films",
+      "title": "TRIZ principle 30 — Flexible Shells and Thin Films",
       "expert_domain": "",
       "decision": "deferred",
       "reason": "Not promoted until human verification and indexability requirements are met."
@@ -5607,7 +5607,7 @@
       "indexable": true,
       "verified": false,
       "status": "",
-      "title": "Porous Materials",
+      "title": "TRIZ principle 31 — Porous Materials",
       "expert_domain": "",
       "decision": "deferred",
       "reason": "Not promoted until human verification and indexability requirements are met."
@@ -5619,7 +5619,7 @@
       "indexable": true,
       "verified": false,
       "status": "",
-      "title": "Color Changes",
+      "title": "TRIZ principle 32 — Color Changes",
       "expert_domain": "",
       "decision": "deferred",
       "reason": "Not promoted until human verification and indexability requirements are met."
@@ -5631,7 +5631,7 @@
       "indexable": true,
       "verified": false,
       "status": "",
-      "title": "Homogeneity",
+      "title": "TRIZ principle 33 — Homogeneity",
       "expert_domain": "",
       "decision": "deferred",
       "reason": "Not promoted until human verification and indexability requirements are met."
@@ -5643,7 +5643,7 @@
       "indexable": true,
       "verified": false,
       "status": "",
-      "title": "Discarding and Recovering",
+      "title": "TRIZ principle 34 — Discarding and Recovering",
       "expert_domain": "",
       "decision": "deferred",
       "reason": "Not promoted until human verification and indexability requirements are met."
@@ -5655,7 +5655,7 @@
       "indexable": true,
       "verified": false,
       "status": "",
-      "title": "Parameter Changes",
+      "title": "TRIZ principle 35 — Parameter Changes",
       "expert_domain": "",
       "decision": "deferred",
       "reason": "Not promoted until human verification and indexability requirements are met."
@@ -5667,7 +5667,7 @@
       "indexable": true,
       "verified": false,
       "status": "",
-      "title": "Phase Transitions",
+      "title": "TRIZ principle 36 — Phase Transitions",
       "expert_domain": "",
       "decision": "deferred",
       "reason": "Not promoted until human verification and indexability requirements are met."
@@ -5679,7 +5679,7 @@
       "indexable": true,
       "verified": false,
       "status": "",
-      "title": "Thermal Expansion",
+      "title": "TRIZ principle 37 — Thermal Expansion",
       "expert_domain": "",
       "decision": "deferred",
       "reason": "Not promoted until human verification and indexability requirements are met."
@@ -5691,7 +5691,7 @@
       "indexable": true,
       "verified": false,
       "status": "",
-      "title": "Strong Oxidants",
+      "title": "TRIZ principle 38 — Strong Oxidants",
       "expert_domain": "",
       "decision": "deferred",
       "reason": "Not promoted until human verification and indexability requirements are met."
@@ -5703,7 +5703,7 @@
       "indexable": true,
       "verified": false,
       "status": "",
-      "title": "Inert Atmosphere",
+      "title": "TRIZ principle 39 — Inert Atmosphere",
       "expert_domain": "",
       "decision": "deferred",
       "reason": "Not promoted until human verification and indexability requirements are met."
@@ -5715,7 +5715,7 @@
       "indexable": true,
       "verified": false,
       "status": "",
-      "title": "Composite Materials",
+      "title": "TRIZ principle 40 — Composite Materials",
       "expert_domain": "",
       "decision": "deferred",
       "reason": "Not promoted until human verification and indexability requirements are met."
@@ -5775,7 +5775,7 @@
       "indexable": true,
       "verified": false,
       "status": "",
-      "title": "TRIZ Byte Template",
+      "title": "TRIZ design principle template",
       "expert_domain": "",
       "decision": "deferred",
       "reason": "Not promoted until human verification and indexability requirements are met."
@@ -6063,7 +6063,7 @@
       "indexable": true,
       "verified": false,
       "status": "",
-      "title": "Enterprise AI Deployment Is Real, but Data Complexity Still Blocks Scale",
+      "title": "Enterprise AI adoption and data complexity in the IBM survey",
       "expert_domain": "",
       "decision": "deferred",
       "reason": "Not promoted until human verification and indexability requirements are met."
@@ -6159,7 +6159,7 @@
       "indexable": true,
       "verified": false,
       "status": "",
-      "title": "Agentic AI Will Be Mainstream in Software, but Many Projects Will Still Fail",
+      "title": "Gartner forecasts for agentic software and project risks",
       "expert_domain": "",
       "decision": "deferred",
       "reason": "Not promoted until human verification and indexability requirements are met."
@@ -6183,7 +6183,7 @@
       "indexable": true,
       "verified": false,
       "status": "",
-      "title": "Open Source AI Is Being Valued for Productivity, Flexibility, and Lower Lock-In",
+      "title": "Open source AI, productivity and vendor dependence in Europe",
       "expert_domain": "",
       "decision": "deferred",
       "reason": "Not promoted until human verification and indexability requirements are met."
@@ -6195,7 +6195,7 @@
       "indexable": true,
       "verified": false,
       "status": "",
-      "title": "SAP Is Publicly Framing Cross-Vendor Agent Collaboration as a Business Requirement",
+      "title": "SAP on collaboration between AI agents from different vendors",
       "expert_domain": "",
       "decision": "deferred",
       "reason": "Not promoted until human verification and indexability requirements are met."
@@ -6207,7 +6207,7 @@
       "indexable": true,
       "verified": false,
       "status": "",
-      "title": "Modular Enterprise AI Stacks Are Being Positioned Against Single-Stack Dependence",
+      "title": "Modular enterprise AI stacks in the Linux Foundation report",
       "expert_domain": "",
       "decision": "deferred",
       "reason": "Not promoted until human verification and indexability requirements are met."
@@ -6219,7 +6219,7 @@
       "indexable": true,
       "verified": false,
       "status": "",
-      "title": "MCP Is Becoming a Cross-Platform Standard Rather Than a Single-Vendor Connector",
+      "title": "Anthropic on MCP and connections across AI tools",
       "expert_domain": "",
       "decision": "deferred",
       "reason": "Not promoted until human verification and indexability requirements are met."
@@ -6231,7 +6231,7 @@
       "indexable": true,
       "verified": false,
       "status": "",
-      "title": "Open Enterprise AI Is Explicitly Being Framed as Multi-Provider and Composable",
+      "title": "Open enterprise AI and the OPEA project",
       "expert_domain": "",
       "decision": "deferred",
       "reason": "Not promoted until human verification and indexability requirements are met."
@@ -6255,7 +6255,7 @@
       "indexable": true,
       "verified": false,
       "status": "",
-      "title": "SAP Is Publicly Endorsing Framework Choice for Pro-Code Agent Development",
+      "title": "SAP on framework choice for professional agent development",
       "expert_domain": "",
       "decision": "deferred",
       "reason": "Not promoted until human verification and indexability requirements are met."
@@ -6711,7 +6711,7 @@
       "indexable": true,
       "verified": false,
       "status": "",
-      "title": "Verification &amp; Acceptance: Prove the Change Worked (or Don’t Close It)",
+      "title": "Verifying an SAP change before closing the ticket",
       "expert_domain": "",
       "decision": "deferred",
       "reason": "Not promoted until human verification and indexability requirements are met."
@@ -6783,7 +6783,7 @@
       "indexable": true,
       "verified": false,
       "status": "",
-      "title": "From Support to Trusted Advisor: Introducing New Capabilities Without Noise",
+      "title": "Introducing new capabilities through SAP support",
       "expert_domain": "",
       "decision": "deferred",
       "reason": "Not promoted until human verification and indexability requirements are met."
@@ -6795,7 +6795,7 @@
       "indexable": true,
       "verified": false,
       "status": "",
-      "title": "Vendor Segmentation &amp; Operating Boundaries: How to Run Multi-Vendor AMS Cleanly",
+      "title": "SAP AMS ownership across multiple vendors",
       "expert_domain": "",
       "decision": "deferred",
       "reason": "Not promoted until human verification and indexability requirements are met."
@@ -6807,7 +6807,7 @@
       "indexable": true,
       "verified": false,
       "status": "",
-      "title": "Decision Support Factory: Making Reliable Estimates for Business Choices",
+      "title": "Estimating effort for an SAP support decision",
       "expert_domain": "",
       "decision": "deferred",
       "reason": "Not promoted until human verification and indexability requirements are met."
@@ -6843,7 +6843,7 @@
       "indexable": true,
       "verified": false,
       "status": "",
-      "title": "AMS as Risk Buffer: Absorbing Business Uncertainty Without Breaking SAP",
+      "title": "Managing business risk in SAP application support",
       "expert_domain": "",
       "decision": "deferred",
       "reason": "Not promoted until human verification and indexability requirements are met."
@@ -6939,7 +6939,7 @@
       "indexable": false,
       "verified": false,
       "status": "needs_verification",
-      "title": "MEDDPICC Qualification — From Technical Interest to a Real Business Opportunity",
+      "title": "MEDDPICC Qualification for Technical Opportunities",
       "expert_domain": "",
       "decision": "deferred",
       "reason": "Not promoted until human verification and indexability requirements are met."
@@ -7251,7 +7251,7 @@
       "indexable": false,
       "verified": false,
       "status": "draft",
-      "title": "AI Ready — Models",
+      "title": "AI Ready models for different tasks and budgets",
       "expert_domain": "",
       "decision": "deferred",
       "reason": "Not promoted until human verification and indexability requirements are met."
@@ -8259,7 +8259,7 @@
       "indexable": false,
       "verified": false,
       "status": "needs_verification",
-      "title": "Business AI Vertical Context — Adapt the Route to the Operating Reality",
+      "title": "Business AI vertical context and operating constraints",
       "expert_domain": "",
       "decision": "deferred",
       "reason": "Not promoted until human verification and indexability requirements are met."
@@ -8283,7 +8283,7 @@
       "indexable": false,
       "verified": false,
       "status": "draft",
-      "title": "Enterprise Certification Catalog — What Each Certificate Actually Proves",
+      "title": "Enterprise certification catalog and audit evidence",
       "expert_domain": "",
       "decision": "deferred",
       "reason": "Not promoted until human verification and indexability requirements are met."
@@ -8547,7 +8547,7 @@
       "indexable": false,
       "verified": false,
       "status": "needs_verification",
-      "title": "SAP Business Partner API — Data Model, Segments, CVI and Integration Design",
+      "title": "SAP Business Partner API, roles and integration design",
       "expert_domain": "",
       "decision": "deferred",
       "reason": "Not promoted until human verification and indexability requirements are met."
@@ -10395,7 +10395,7 @@
       "indexable": true,
       "verified": false,
       "status": "",
-      "title": "AI Crawler Policy",
+      "title": "AI Crawler Policy for Search and Training",
       "expert_domain": "",
       "decision": "deferred",
       "reason": "Not promoted until human verification and indexability requirements are met."
@@ -10431,7 +10431,7 @@
       "indexable": true,
       "verified": false,
       "status": "",
-      "title": "Privacy",
+      "title": "Privacy and Data on This Site",
       "expert_domain": "",
       "decision": "deferred",
       "reason": "Not promoted until human verification and indexability requirements are met."
@@ -10479,7 +10479,7 @@
       "indexable": true,
       "verified": false,
       "status": "",
-      "title": "Terms of use",
+      "title": "Terms of Use for Site Content and Code",
       "expert_domain": "",
       "decision": "deferred",
       "reason": "Not promoted until human verification and indexability requirements are met."
@@ -10623,7 +10623,7 @@
       "indexable": true,
       "verified": false,
       "status": "",
-      "title": "AI & ML Around SAP",
+      "title": "AI and ML Around SAP Transactions",
       "expert_domain": "",
       "decision": "deferred",
       "reason": "Not promoted until human verification and indexability requirements are met."
@@ -10635,7 +10635,7 @@
       "indexable": true,
       "verified": false,
       "status": "",
-      "title": "AMS Next Gen",
+      "title": "AMS Next Gen for SAP Operations",
       "expert_domain": "",
       "decision": "deferred",
       "reason": "Not promoted until human verification and indexability requirements are met."
@@ -11307,7 +11307,7 @@
       "indexable": true,
       "verified": false,
       "status": "",
-      "title": "SAP Integration Architecture Practice — APIs, Events, and Clean-Core Boundaries",
+      "title": "SAP Integration Architecture Practice",
       "expert_domain": "",
       "decision": "deferred",
       "reason": "Not promoted until human verification and indexability requirements are met."
@@ -11319,7 +11319,7 @@
       "indexable": false,
       "verified": false,
       "status": "needs_verification",
-      "title": "SAP Integration Reliability Assessment — Ownership, Recovery, and Observability",
+      "title": "SAP Integration Reliability Assessment",
       "expert_domain": "",
       "decision": "deferred",
       "reason": "Not promoted until human verification and indexability requirements are met."
@@ -11331,7 +11331,7 @@
       "indexable": false,
       "verified": false,
       "status": "needs_verification",
-      "title": "SAP Master Data Stability Assessment — Ownership, Replication, and Controls",
+      "title": "SAP Master Data Stability Assessment",
       "expert_domain": "",
       "decision": "deferred",
       "reason": "Not promoted until human verification and indexability requirements are met."
@@ -11343,7 +11343,7 @@
       "indexable": true,
       "verified": false,
       "status": "",
-      "title": "SAP Mini Apps and Automation Tools — Fast Prototypes for O2C and Integration",
+      "title": "SAP Mini Apps and Automation Tools",
       "expert_domain": "",
       "decision": "deferred",
       "reason": "Not promoted until human verification and indexability requirements are met."
@@ -11355,7 +11355,7 @@
       "indexable": true,
       "verified": false,
       "status": "",
-      "title": "SAP O2C Diagnostic Practice — Delivery, Billing, and Control Breakpoints",
+      "title": "SAP O2C Diagnostic Practice for Delivery and Billing",
       "expert_domain": "",
       "decision": "deferred",
       "reason": "Not promoted until human verification and indexability requirements are met."
@@ -11367,7 +11367,7 @@
       "indexable": false,
       "verified": false,
       "status": "needs_verification",
-      "title": "SAP Planning and Replenishment Assessment — Exceptions, Commitments, and Control",
+      "title": "SAP Planning and Replenishment Assessment",
       "expert_domain": "",
       "decision": "deferred",
       "reason": "Not promoted until human verification and indexability requirements are met."
@@ -11379,7 +11379,7 @@
       "indexable": true,
       "verified": true,
       "status": "reviewed",
-      "title": "Skill Hub — Practical Working Skills for Enterprise Consultants and AI Agents",
+      "title": "Skill Hub for Enterprise Analysis and Delivery",
       "expert_domain": "sap-integration",
       "decision": "excluded",
       "reason": "Reviewed and indexable, but treated as navigation, template, thin, or non-article content."
@@ -11643,7 +11643,7 @@
       "indexable": true,
       "verified": true,
       "status": "reviewed",
-      "title": "Architecture Skills",
+      "title": "Architecture Skills for Solution Design",
       "expert_domain": "sap-architecture",
       "decision": "excluded",
       "reason": "Reviewed and indexable, but treated as navigation, template, thin, or non-article content."
@@ -11667,7 +11667,7 @@
       "indexable": true,
       "verified": true,
       "status": "reviewed",
-      "title": "Capability Mapping",
+      "title": "Capability Mapping for Business Systems",
       "expert_domain": "sap-architecture",
       "decision": "enabled",
       "reason": "Reviewed, verified, indexable, public-safe, and substantial enough to serve as professional evidence."
@@ -13059,7 +13059,7 @@
       "indexable": false,
       "verified": false,
       "status": "draft",
-      "title": "TRIZ for AI Systems",
+      "title": "TRIZ for AI Systems and Agent Design",
       "expert_domain": "",
       "decision": "deferred",
       "reason": "Not promoted until human verification and indexability requirements are met."
@@ -13083,7 +13083,7 @@
       "indexable": false,
       "verified": false,
       "status": "draft",
-      "title": "TRIZ Digital Cases",
+      "title": "TRIZ Digital Cases in Enterprise Systems",
       "expert_domain": "",
       "decision": "deferred",
       "reason": "Not promoted until human verification and indexability requirements are met."
@@ -13095,7 +13095,7 @@
       "indexable": false,
       "verified": false,
       "status": "draft",
-      "title": "TRIZ SAP Lead Drill",
+      "title": "TRIZ SAP Lead Drill for Process Decisions",
       "expert_domain": "",
       "decision": "deferred",
       "reason": "Not promoted until human verification and indexability requirements are met."

@@ -2,8 +2,9 @@
 layout: default
 content_model: policy
 title: "Professional Code of Conduct"
-description: "Professional code of conduct I follow on SAP programmes: confidentiality, realistic delivery commitments, ethical decision-making, and transparent collaboration with clients and partners."
+description: "Read the professional code of conduct for SAP work, including confidentiality, collaboration, delivery commitments and how to raise concerns."
 permalink: /legal/code-of-conduct/
+last_modified_at: "2026-12-03"
 ---
 
 # Professional Code of Conduct

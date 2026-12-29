@@ -2,7 +2,7 @@
 layout: default
 content_updated_at: 2026-12-10
 title: "SAP AMS Cost Reduction Framework"
-description: "Compare one- and three-year SAP support automation costs, including setup, support and exception handling. Estimate cost per request and break-even volume."
+description: "Set the scope of an SAP support cost comparison. Include implementation, exception handling and maintenance in one-year and three-year estimates."
 permalink: /atlas/concepts/sap-ams-cost-reduction-framework/
 atlas_section: concepts
 domain: Business operations

@@ -1,7 +1,7 @@
 {
   "schema": "dkharlanau.atlas.manifest",
   "schema_version": "2.0",
-  "generated_at": "2026-12-28T00:00:00Z",
+  "generated_at": "2026-12-29T00:00:00Z",
   "canonical_url": "https://dkharlanau.github.io/atlas/manifest.json",
   "description": "Canonical manifest of reviewed, verified, indexable Atlas articles and their eligible public relationships.",
   "count": 141,
@@ -237,7 +237,7 @@
     },
     {
       "title": "Practical AI and ML for SAP Support",
-      "description": "A practical evaluation frame for AI and ML use cases in SAP support work, focusing on incident triage, root-cause patterns, and safe hand-off to deterministic systems.",
+      "description": "Evaluate AI and machine learning in SAP support by comparing incident triage, evidence retrieval and root cause proposals against a known case.",
       "url": "https://dkharlanau.github.io/atlas/ai-operations/practical-ai-ml-for-sap-support/",
       "atlas_section": "ai-operations",
       "domain": "AI-assisted operations",
@@ -791,7 +791,7 @@
     },
     {
       "title": "MCP Permissions for Development Workflows",
-      "description": "Design and review MCP tool permissions for repository investigation and proposed changes, with concrete approval and verification boundaries.",
+      "description": "Decide which MCP tools a development task needs. Check the goal and required permissions before granting access to a repository or runtime.",
       "url": "https://dkharlanau.github.io/atlas/ai-tools/mcp-for-development-workflows/",
       "atlas_section": "ai-tools",
       "domain": "AI-assisted development",
@@ -1214,7 +1214,7 @@
       }
     },
     {
-      "title": "SAP Planning Exception Automation — Recommendations, Controls, and Human Commitment",
+      "title": "SAP planning exception automation and commitment controls",
       "description": "A controlled-automation pattern for SAP planning exceptions: automate evidence and recommendations, not supply, allocation, or customer commitments.",
       "url": "https://dkharlanau.github.io/atlas/automation/sap-planning-exception-automation/",
       "atlas_section": "automation",
@@ -1323,7 +1323,7 @@
       }
     },
     {
-      "title": "Data Federation",
+      "title": "Data Federation in SAP Datasphere",
       "description": "Compare federated remote access and replication in SAP Datasphere, including pushdown, freshness, security and workload trade-offs.",
       "url": "https://dkharlanau.github.io/atlas/concepts/data-federation/",
       "atlas_section": "concepts",
@@ -1376,7 +1376,7 @@
       }
     },
     {
-      "title": "Data Lineage",
+      "title": "Data Lineage and Change Impact in SAP",
       "description": "Data lineage shows where data comes from, how it changes, and which downstream objects depend on it across an SAP data landscape.",
       "url": "https://dkharlanau.github.io/atlas/concepts/data-lineage/",
       "atlas_section": "concepts",
@@ -1511,7 +1511,7 @@
       ]
     },
     {
-      "title": "Dead Letter Queue",
+      "title": "Dead Letter Queue Handling in SAP Messaging",
       "description": "Compare SAP Event Mesh dead-message queues with Cloud Integration JMS dead-letter handling, including retry limits and safe recovery.",
       "url": "https://dkharlanau.github.io/atlas/concepts/dead-letter-queue/",
       "atlas_section": "concepts",
@@ -2007,7 +2007,7 @@
     },
     {
       "title": "SAP AMS Cost Reduction Framework",
-      "description": "Compare one- and three-year SAP support automation costs, including setup, support and exception handling. Estimate cost per request and break-even volume.",
+      "description": "Set the scope of an SAP support cost comparison. Include implementation, exception handling and maintenance in one-year and three-year estimates.",
       "url": "https://dkharlanau.github.io/atlas/concepts/sap-ams-cost-reduction-framework/",
       "atlas_section": "concepts",
       "domain": "Business operations",
@@ -2431,7 +2431,7 @@
     },
     {
       "title": "Store Receiving in SAP Retail",
-      "description": "A practical explanation of store receiving as the point where retail logistics becomes sellable inventory.",
+      "description": "What is the scope of store receiving in SAP Retail? A posted receipt is not a guarantee that the stock is ready to sell.",
       "url": "https://dkharlanau.github.io/atlas/concepts/store-receiving-sap-retail/",
       "atlas_section": "concepts",
       "domain": "Retail operations",
@@ -3008,7 +3008,7 @@
     },
     {
       "title": "SAP Billing Block Analysis",
-      "description": "A conservative diagnostic frame for billing blocks in SAP sales documents.",
+      "description": "Check why an SAP sales document is blocked for billing and trace the relevant status before asking its owner to release the block.",
       "url": "https://dkharlanau.github.io/atlas/diagnostics/sap-billing-block-analysis/",
       "atlas_section": "diagnostics",
       "domain": "SAP AMS",
@@ -3274,7 +3274,7 @@
     },
     {
       "title": "SAP Consignment Procurement Diagnostics",
-      "description": "A conservative diagnostic frame for consignment procurement issues in SAP MM.",
+      "description": "Trace consignment issues in SAP MM through special stock, withdrawals and settlement to identify the first inconsistent document.",
       "url": "https://dkharlanau.github.io/atlas/diagnostics/sap-consignment-procurement-diagnostics/",
       "atlas_section": "diagnostics",
       "domain": "SAP AMS",
@@ -3590,7 +3590,7 @@
     },
     {
       "title": "SAP Delivery Block Analysis",
-      "description": "A conservative diagnostic frame for delivery blocks in SAP sales documents.",
+      "description": "Locate a delivery block in SAP Sales and check its effect on the order and subsequent delivery before changing the document.",
       "url": "https://dkharlanau.github.io/atlas/diagnostics/sap-delivery-block-analysis/",
       "atlas_section": "diagnostics",
       "domain": "SAP AMS",
@@ -4070,7 +4070,7 @@
     },
     {
       "title": "Which SAP monitor should I open for a missing message?",
-      "description": "Choose a first check for an IDoc, queued RFC, SOAP request, OData call or SAP Cloud Integration flow. Trace the missing handoff with one business reference.",
+      "description": "Choose a monitor for a missing SAP message. Trace the last confirmed handoff to distinguish a routing failure from a receiver-side cause.",
       "url": "https://dkharlanau.github.io/atlas/diagnostics/sap-integration-diagnostics-hub/",
       "atlas_section": "diagnostics",
       "domain": "SAP AMS",
@@ -5185,7 +5185,7 @@
       }
     },
     {
-      "title": "SAP Process Audit",
+      "title": "SAP Process Audit for Enterprise Operations",
       "description": "A structured diagnostic frame for auditing SAP order-to-cash, procure-to-pay, and integration breakpoints before they become repeat incidents.",
       "url": "https://dkharlanau.github.io/atlas/diagnostics/sap-process-audit/",
       "atlas_section": "diagnostics",
@@ -6764,7 +6764,7 @@
     },
     {
       "title": "SAP Cloud Connector: Routing, Access and High Availability",
-      "description": "SAP Cloud Connector explained through BTP destinations, virtual-to-internal mappings, access control, identity propagation, and high availability.",
+      "description": "Check the scope of SAP Cloud Connector access by tracing a BTP destination through a virtual mapping to the permitted internal resource.",
       "url": "https://dkharlanau.github.io/atlas/sap/cloud-connector/",
       "atlas_section": "sap",
       "domain": "SAP operations",
@@ -6890,7 +6890,7 @@
       ]
     },
     {
-      "title": "SAP Fieldglass",
+      "title": "SAP Fieldglass and External Workforce Management",
       "description": "SAP Fieldglass explained: contingent workforce, statements of work, worker profiles, and the integration boundary with procurement and ERP.",
       "url": "https://dkharlanau.github.io/atlas/sap/sap-fieldglass/",
       "atlas_section": "sap",

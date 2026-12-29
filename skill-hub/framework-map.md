@@ -1,4 +1,5 @@
 ---
+topics: ["skill-hub", "framework-map"]
 layout: default
 title: "Framework Map — How Enterprise Frameworks Map to Practical Work"
 description: "A practical map connecting DAMA-DMBOK, BABOK, TOGAF-style architecture, integration architecture, and SAP AMS to usable work skills. Not a framework summary."
