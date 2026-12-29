@@ -537,7 +537,8 @@
       ],
       "responsive": [
         "The row may become a vertical list on small screens.",
-        "Do not shrink link text to keep one line."
+        "Do not shrink link text to keep one line.",
+        "On a full-width canvas, align related reading to the article gutter."
       ],
       "examples": [
         {
@@ -1378,7 +1379,8 @@
         "Native controls and lists, live explanation, labelled study tables and a script-free case."
       ],
       "responsive": [
-        "Stack the inspector and switch document rows to two columns on narrow screens."
+        "Stack the inspector and switch document rows to two columns on narrow screens.",
+        "Keep the reader and its practice panel inside the available page width at phone and tablet sizes, including when a scrollbar consumes space."
       ],
       "examples": [
         {

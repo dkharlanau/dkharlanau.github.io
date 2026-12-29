@@ -190,6 +190,16 @@ body.site .study-answer__body p {
   border-block-start: 1px solid var(--color-border);
 }
 
+/* Share the label row so a wrapped label cannot stagger adjacent values. */
+@supports (grid-template-rows: subgrid) {
+  .study-evidence__stages > div {
+    display: grid;
+    grid-row: span 2;
+    grid-template-rows: subgrid;
+    row-gap: 0;
+  }
+}
+
 .study-evidence__stages dt,
 .study-evidence__stages small,
 .study-evidence figcaption {
@@ -210,7 +220,7 @@ body.site .study-answer__body p {
 }
 
 .study-evidence figcaption {
-  margin-top: .7rem;
+  margin-block: .7rem;
 }
 
 .study-case__gap {

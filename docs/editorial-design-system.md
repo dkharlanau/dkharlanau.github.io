@@ -238,6 +238,14 @@ Stack stage labels above decision questions on phones. Check that the first line
 when moving between answers. Use `node tests/study_examples.browser.mjs _site`
 for keyboard, direct links and JavaScript-disabled checks.
 
+Check related reading at the bottom, nested practice panels and the first size
+above the phone breakpoint. Subtract gutters from the available parent width,
+since the viewport can include a scrollbar. On phones, let process steps stack
+in source order. Separate case labels from their values and align time values
+across a row even when one label wraps. Supply an optional output directory
+to `node tests/mobile_reading.browser.mjs _site reports/local-review/reading`
+to capture the component checks at 320, 390, 768 and 1440px.
+
 ## What is deliberately gone
 
 Score rings, readiness percentages, metric cards, calibration gaps, tile

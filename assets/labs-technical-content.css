@@ -280,3 +280,47 @@ body[data-page^="/labs/enterprise-context/mdg/"] #content:has(> .lab-contents) >
     gap: var(--space-1);
   }
 }
+
+/* Evidence rows pair a label with its value. Only genuine destinations are links. */
+.research-canvas__inventory:has(> .case-evidence-list) {
+  max-width: var(--container-content);
+  scroll-margin-top: calc(var(--header-height) + var(--space-3));
+}
+.case-evidence-list > :is(a, .case-evidence-row) {
+  display: grid;
+  grid-template-columns: 4rem minmax(0, 1fr);
+  gap: var(--space-1) var(--space-3);
+  padding-block: var(--space-4);
+  border-block-start: 1px solid var(--color-border);
+  overflow-wrap: anywhere;
+  line-height: 1.55;
+}
+.case-evidence-list > * > span {
+  font: 600 var(--text-sm)/1.6 var(--font-mono);
+  color: var(--color-text-muted);
+}
+.case-evidence-list > * > small {
+  grid-column: 2;
+  font-size: var(--text-md);
+}
+.case-evidence-list > * > i[aria-hidden="true"] { display: none; }
+
+@media (max-width: 40rem) {
+  #content .research-canvas__inventory:has(> .case-evidence-list) {
+    width: calc(100% - 2 * var(--reading-gutter));
+    padding-inline: 0;
+  }
+  #content .research-canvas__inventory:has(> .case-evidence-list) > header {
+    gap: var(--space-2);
+    margin-bottom: var(--space-4);
+  }
+  #content .research-canvas__inventory:has(> .case-evidence-list) > header > :is(h2, p) {
+    margin-block: 0;
+  }
+  #content .research-canvas__inventory:has(> .case-evidence-list) > header p:last-child {
+    font-size: var(--text-md);
+    line-height: 1.55;
+  }
+  .case-evidence-list > :is(a, .case-evidence-row) { grid-template-columns: auto minmax(0, 1fr); }
+  .case-evidence-list > * > small { grid-column: 1 / -1; }
+}

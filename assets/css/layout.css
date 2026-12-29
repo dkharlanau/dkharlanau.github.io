@@ -1194,6 +1194,9 @@ main.page-content--knowledge:has(> h1):has(> h2):has(> p):not(:has(> .course-top
 .semantic-related .library-link-list > li { margin: 0; padding: 0; border: 0; }
 .library-link-list > li > a { display: block; width: fit-content; max-width: 100%; padding: .4rem 0; line-height: 1.45; text-underline-offset: .18em; }
 body.site .semantic-related { max-width: var(--container-content); margin: var(--space-6) auto; padding: var(--space-5) 0 0; border-top: 1px solid var(--color-border); }
+.page-content:has(.research-canvas) > .semantic-related {
+  width: calc(100% - 2 * var(--reading-gutter));
+}
 body.site .semantic-related h2 { margin: 0 0 var(--space-2); font: 600 1.3rem/1.3 var(--font-serif); }
 
 .semantic-related .library-link-list > li + li { border-top: 1px solid var(--color-border); }

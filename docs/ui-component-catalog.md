@@ -212,6 +212,8 @@ Reference implementation:
 The shared related reading list pairs each topic with a plain-language label from
 `_data/relation_labels.yml`. Keep the linked title as the primary text. The label
 moves above its title on narrow screens. Preserve link order from the source.
+On a full-width canvas, inset this list by the reading gutter. Check the last
+link above the share panel as well as the beginning of the article.
 
 Purpose: secondary internal deep dives.
 
@@ -585,6 +587,10 @@ Use two columns when there is room and one below 42rem; do not shrink the text.
 This domain component is owned by `assets/site-focus.css`.
 
 ## article-engine
+
+Size a full article and its practice panel against the available parent width.
+Keep the gutter through tablet widths. An embedded segment inherits its host
+column. Check the transition from 640 to 641px and a browser with scrollbars.
 
 **Candidate for Enterprise Context.** Use a document comparison when the reader needs to follow one item across a change of context. The [Pricing example](/labs/enterprise-context/pricing/#pricing-trace) traces an order into billing. It marks the selected price and separates the net difference from the tax difference. Changing a setting replays only this synthetic item. The explanation and reference figures below remain at the initial values.
 
