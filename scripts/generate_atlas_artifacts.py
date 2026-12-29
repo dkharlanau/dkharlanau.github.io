@@ -1173,6 +1173,16 @@ def generate_llms_full(all_pages, atlas_files, check_mode=False):
                 lines.extend(f"PASSAGE SOURCE: {source}" for source in passage["sources"])
         lines.append("-" * 40)
 
+        # Jekyll expands this include in HTML. Preserve the same explanation
+        # for text readers before removing the remaining template directives.
+        include = "{% include study-comparison.html %}"
+        if include in body and fm.get("status") == "reviewed" and fm.get("verified") is True:
+            example = fm["study_example"]
+            parts = [f"## {example['name']}", f"{url}#{example['anchor']}", example["description"]]
+            for case in example["cases"]:
+                parts.append(f"- {case['label']} — {case['finding']} {case['detail']}")
+            parts.append(f"Background reading — {example['citation']}")
+            body = body.replace(include, "\n\n".join(parts))
         clean_body = strip_jekyll_and_html(body)
         lines.append("\n".join(line.rstrip() for line in clean_body.splitlines()))
         expert_block = expert_context_markdown(fm, rel_path, all_pages, body)
