@@ -1,8 +1,9 @@
 ---
+topics: ["problem-solving-operations", "decision-facilitation"]
 author: "Dzmitryi Kharlanau"
 layout: default
 title: "Decision Facilitation — Working Skill"
-description: "A cross-domain method for turning an ambiguous enterprise discussion into a clear decision with options, evidence, trade-offs, assumptions, owners, and follow-up actions."
+description: "Turn an open discussion into a decision by naming the owner, evaluating options and recording conditions that would reopen the choice."
 permalink: /skill-hub/problem-solving-operations/decision-facilitation-working-skill/
 last_modified_at: 2026-12-13
 last_reviewed: 2026-12-13
@@ -17,7 +18,7 @@ sitemap: true
 
 <article class="section note-detail atlas-page">
 <p class="eyebrow">Working skill / Lead decision work</p>
-<h1>Make the decision visible before debating the solution.</h1>
+<h1>Decision Facilitation</h1>
 <p class="lead">Use this skill when several stakeholders are discussing options but the actual decision, criteria, evidence, and ownership are unclear. The goal is not to win the meeting. The goal is to leave with a decision or a precise reason why a decision cannot yet be made.</p>
 
 <h2>Use when</h2>

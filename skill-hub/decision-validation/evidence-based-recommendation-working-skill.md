@@ -1,11 +1,13 @@
 ---
+topics: ["decision-validation", "evidence-based-recommendation"]
 layout: default
 title: "Evidence-Based Recommendation Writing Working Skill"
-description: "Write recommendations that state what should be done, why it should be done, and what evidence supports the claim — so that approvers can decide without guessing."
+description: "Explain a recommendation using the available evidence, identify the main uncertainty and specify which finding could change the decision."
 permalink: /skill-hub/decision-validation/evidence-based-recommendation-working-skill/
 last_modified_at: 2026-06-12
 status: reviewed
 verified: true
+evidence_urls: ["/scenarios/sap-support-costs-growing-without-ticket-growth/"]
 ---
 
 <nav class="breadcrumbs" aria-label="Breadcrumb">
@@ -21,6 +23,7 @@ verified: true
   <p class="eyebrow">Skill Hub — Decision & Validation</p>
   <h1>Evidence-Based Recommendation Writing Working Skill</h1>
   <p class="lead">Write recommendations that state what should be done, why it should be done, and what evidence supports the claim — so that approvers can decide without guessing.</p>
+  <p><strong>Example</strong> · For the <a href="{{ page.evidence_urls.first | escape }}">support cost investigation</a>, compare ticket counts with effort spent on repeat corrections before recommending additional staffing.</p>
 
   <section>
     <h2>What this skill is for</h2>

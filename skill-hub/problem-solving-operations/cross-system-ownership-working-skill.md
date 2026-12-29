@@ -1,8 +1,9 @@
 ---
+topics: ["problem-solving-operations", "cross-system-ownership"]
 author: "Dzmitryi Kharlanau"
 layout: default
 title: "Cross-System Ownership — Working Skill"
-description: "Make ownership explicit across business outcomes, data, integrations, controls, incidents, changes, and end-to-end validation."
+description: "Trace a process across system boundaries and agree on the scope of each team’s responsibility for data, integration, incidents and validation."
 permalink: /skill-hub/problem-solving-operations/cross-system-ownership-working-skill/
 last_modified_at: 2026-12-13
 last_reviewed: 2026-12-13

@@ -1,8 +1,9 @@
 ---
+topics: ["problem-solving-operations", "solution-option-evaluation"]
 author: "Dzmitryi Kharlanau"
 layout: default
 title: "Solution Option Evaluation — Working Skill"
-description: "Compare materially different solution options against outcomes, constraints, quality attributes, risk, reversibility, and operating cost before selecting a direction."
+description: "Compare options against required outcomes, constraints, cost and risk. Record the evidence behind the choice and what would change it."
 permalink: /skill-hub/problem-solving-operations/solution-option-evaluation-working-skill/
 last_modified_at: 2026-12-13
 last_reviewed: 2026-12-13

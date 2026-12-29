@@ -1,11 +1,13 @@
 ---
+topics: ["skill-hub", "quality-rules"]
 layout: default
 title: "Quality Rules — What Makes a Skill Hub Page Good or Bad"
-description: "Quality criteria for Skill Hub pages. Good page criteria, weak page warning signs, anti-generic writing rules, public-safety rules, agent-readiness rules, artifact-readiness rules, and link quality rules."
+description: "Review a Skill Hub page for a clear task, usable inputs, decisions, a worked example and a result that a person or agent can check."
 permalink: /skill-hub/quality-rules/
 last_modified_at: 2026-06-09
 status: reviewed
 verified: true
+evidence_urls: ["/scenarios/master-data-issues-blocking-sales-orders/"]
 ---
 
 <nav class="breadcrumbs" aria-label="Breadcrumb">
@@ -20,6 +22,7 @@ verified: true
   <p class="eyebrow">Skill Hub — Foundation</p>
   <h1>Quality Rules</h1>
   <p class="lead">What makes a Skill Hub page good or bad. Use these rules when creating, reviewing, or editing skill pages.</p>
+  <p><strong>Example</strong> · Test a draft skill against the <a href="{{ page.evidence_urls.first | escape }}">blocked sales order</a>. A reader should be able to identify the missing observation and explain why a change would be premature.</p>
 
   <section>
     <h2>Good page criteria</h2>

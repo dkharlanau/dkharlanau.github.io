@@ -1,7 +1,7 @@
 ---
 title: SAP GR/IR Clearing Explained
 layout: default
-description: A clear explanation of why the GR/IR clearing account exists, what an open balance means, and how procurement and finance reconcile it.
+description: "Use purchase order history to explain the scope of a GR/IR difference. Compare receipts with invoices before investigating an open balance."
 permalink: /atlas/sap/gr-ir-clearing-explained/
 atlas_section: sap
 domain: SAP operations

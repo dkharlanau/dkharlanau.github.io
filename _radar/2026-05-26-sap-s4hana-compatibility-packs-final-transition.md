@@ -15,13 +15,19 @@ SAP announces the final transition timeline for S/4HANA compatibility packs, wit
 
 **Key points:**
 
-- Compatibility packs will reach end-of-maintenance in 18 months
+- The reported 18-month window needs confirmation against the applicable pack and release
 - Migration tools and assessment utilities are now available in SAP Cloud ALM
 - Documentation updated with detailed transition scenarios for common customizations
 
 **Practical impact:**
 
-This is a concrete deadline that affects planning cycles. AMS teams need to assess current compatibility pack usage, identify affected processes, and build transition timelines into their roadmap. The 18-month window is sufficient for planning but requires starting assessment now rather than deferring.
+An AMS team needs an inventory of the functions it uses and a named owner for each replacement decision.
+
+**Review question** — Which business process would stop if a compatibility function became unavailable?
+
+**Scope** — The signal concerns transition planning. The linked overview alone cannot establish the deadline for a particular pack, contract or release.
+
+**Practical takeaway** — Map one live dependency to its replacement and obtain dated product evidence before committing to a cutover. Record the risk if the dependency remains open.
 
 *Source: [SAP S/4HANA What's New](https://help.sap.com/docs/SAP_S4HANA_CLOUD)*
 

@@ -1,11 +1,13 @@
 ---
+topics: ["business-analysis", "acceptance-criteria"]
 layout: default
 title: "Acceptance Criteria Working Skill"
-description: "Define how to verify that a requirement is met, before work starts, so that delivery has an unambiguous pass/fail standard."
+description: "Turn a business goal into acceptance criteria with observable outcomes, edge cases and a shared definition of success."
 permalink: /skill-hub/business-analysis/acceptance-criteria-working-skill/
 last_modified_at: 2026-06-09
 status: reviewed
 verified: true
+evidence_urls: ["/scenarios/master-data-issues-blocking-sales-orders/"]
 ---
 
 <nav class="breadcrumbs" aria-label="Breadcrumb">
@@ -21,6 +23,7 @@ verified: true
   <p class="eyebrow">Skill Hub — Business Analysis</p>
   <h1>Acceptance Criteria Working Skill</h1>
   <p class="lead">Define pass/fail standards before work starts, so that delivery disputes are replaced by verifiable evidence.</p>
+  <p><strong>Example</strong> · For the <a href="{{ page.evidence_urls.first | escape }}">blocked sales order</a>, specify what the user should see when the same customer works in one sales area and fails in another.</p>
 
   <section>
     <h2>What this skill is for</h2>

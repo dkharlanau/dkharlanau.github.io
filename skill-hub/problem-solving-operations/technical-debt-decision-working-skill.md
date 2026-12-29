@@ -1,4 +1,5 @@
 ---
+topics: ["problem-solving-operations", "technical-debt-decision"]
 author: "Dzmitryi Kharlanau"
 layout: default
 title: "Technical Debt Decision — Working Skill"

@@ -128,6 +128,8 @@ Write down what MCP adds:
 
 Also write down its cost: another protocol layer, versioning, transport, and operational surface.
 
+Check the advertised tools against the read-only list. Confirm that a synthetic write request is rejected in the disposable workspace.
+
 ## Done when
 
 You can explain:

@@ -5,5 +5,6 @@ description: "Canonical AI routing page for practical AI around SAP support, ope
 permalink: /ai/practical-ai-for-sap-support/
 intent_id: practical-ai-for-sap-support
 last_modified_at: 2026-04-20
+content_model: "landing_page"
 ---
 {% include ai-intent-page.html %}

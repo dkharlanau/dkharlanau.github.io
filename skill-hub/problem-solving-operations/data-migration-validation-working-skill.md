@@ -1,4 +1,5 @@
 ---
+topics: ["problem-solving-operations", "data-migration-validation"]
 author: "Dzmitryi Kharlanau"
 layout: default
 title: "Data Migration Validation — Working Skill"
@@ -17,7 +18,7 @@ sitemap: true
 
 <article class="section note-detail atlas-page">
 <p class="eyebrow">Working skill / Data delivery</p>
-<h1>Prove that the business object survived the move.</h1>
+<h1>Data Migration Validation</h1>
 <p class="lead">Migration success is not a green load log. Validate that the right population moved, values were transformed correctly, relationships still work, business processes can use the data, and important exceptions are understood.</p>
 <p>Validation supports a decision for the tested scope and point in time; samples do not prove that every migrated record is correct. Apply the organisation's data-protection rules and acceptance criteria to the evidence.</p>
 

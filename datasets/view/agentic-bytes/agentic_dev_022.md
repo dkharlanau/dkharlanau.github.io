@@ -23,7 +23,7 @@ dataset_detail_page: true
   </div>
 </div>
 
-<div class="neub-card dataset-entry-lead">Learn how to turn individual bytes into a coherent RAG knowledge base that agents can reliably use in production.</div>
+<div class="neub-card dataset-entry-lead"><strong>Purpose</strong> · <span data-record-field="intent">Learn how to turn individual bytes into a coherent RAG knowledge base that agents can reliably use in production.</span></div>
 
 <div class="dataset-grid dataset-grid--wide">
   <div class="neub-card">

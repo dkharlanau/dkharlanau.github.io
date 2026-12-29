@@ -1,7 +1,7 @@
 ---
 layout: blog
-title: "Build a SAP AIF Mass Validation Workbench: From Fiori File Upload to ABAP Actions"
-description: "A step-by-step S/4HANA implementation pattern for CSV uploads, AIF XML or structured persistence, validation actions, BAPI simulations, error monitoring, and safe retries."
+title: "SAP AIF Mass Validation from Fiori Upload to ABAP Actions"
+description: "Follow a CSV upload from Fiori to SAP AIF in S/4HANA, with ABAP validation, BAPI simulation, error monitoring and safe retries."
 slug: build-a-sap-aif-fiori-mass-validation-workbench
 permalink: /blog/build-a-sap-aif-fiori-mass-validation-workbench/
 date: 2026-11-03

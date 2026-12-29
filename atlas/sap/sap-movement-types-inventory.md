@@ -1,7 +1,7 @@
 ---
 layout: default
 title: "SAP Movement Types and Inventory"
-description: "How SAP movement types express the business purpose of a goods movement and control quantity, valuation, account updates, and follow-on behavior."
+description: "Trace the scope of an SAP inventory posting through movement type, quantity, valuation and the resulting accounting impact."
 permalink: /atlas/sap/sap-movement-types-inventory/
 atlas_section: sap
 domain: SAP operations

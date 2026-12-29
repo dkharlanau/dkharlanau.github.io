@@ -1,7 +1,7 @@
 ---
 layout: default
 title: "Mdg Ai Reasoning Prompt Schema V0 1"
-description: "Mdg Ai Reasoning Prompt Schema V0 1"
+description: "Check how an AI assistant should use SAP MDG rules and supplied evidence to explain a proposed governance decision."
 permalink: /datasets/view/DAMA/mdg_ai_reasoning_prompt_schema_v0_1/
 sitemap: true
 last_modified_at: 2026-04-13T08:37:04+00:00
@@ -22,7 +22,7 @@ dataset_detail_page: true
   </div>
 </div>
 
-<div class="neub-card dataset-entry-lead">Mdg Ai Reasoning Prompt Schema V0 1</div>
+<div class="neub-card dataset-entry-lead">Use this schema to check whether a proposed decision follows the supplied governance rules.</div>
 
 <div class="dataset-grid dataset-grid--wide">
   <div class="neub-card">
@@ -43,7 +43,7 @@ dataset_detail_page: true
   "@context": "https://schema.org",
   "@type": "Dataset",
   "name": "Mdg Ai Reasoning Prompt Schema V0 1",
-  "description": "Mdg Ai Reasoning Prompt Schema V0 1",
+  "description": "Check how an AI assistant should use SAP MDG rules and supplied evidence to explain a proposed governance decision.",
   "url": "https://dkharlanau.github.io/datasets/view/DAMA/mdg_ai_reasoning_prompt_schema_v0_1/",
   "isAccessibleForFree": true,
   "license": "https://creativecommons.org/licenses/by-nc/4.0/",

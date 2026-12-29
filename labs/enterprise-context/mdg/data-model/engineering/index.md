@@ -1,7 +1,7 @@
 ---
 layout: default
 title: "SAP MDG Data Model Engineering — Enterprise Context Lab"
-description: "Deep SAP MDG model engineering: business grain, entity boundaries, keys, relationships, active-area design, model evolution and downstream impact."
+description: "Diagnose SAP MDG modeling problems by matching each business fact to an entity, key, relationship and active area."
 permalink: /labs/enterprise-context/mdg/data-model/engineering/
 status: draft
 verified: false

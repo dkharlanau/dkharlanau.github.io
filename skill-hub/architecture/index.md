@@ -2,7 +2,7 @@
 author: "Dzmitryi Kharlanau"
 layout: default
 content_model: landing_page
-title: "Architecture Skills"
+title: "Architecture Skills for Solution Design"
 description: "Practical working skills for solution architects: capability mapping, design review, decision records, non-functional requirements, and system context mapping."
 permalink: /skill-hub/architecture/
 last_modified_at: 2026-09-26

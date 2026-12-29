@@ -1,10 +1,13 @@
 ---
+topics: ["skill-hub", "data-lineage"]
 title: "Domain Research: Data Lineage"
 robots: noindex
 sitemap: false
 ---
 
 # Data Lineage
+
+Start with one disputed report value. A gap in the path back to its source sets the scope of the investigation. Record the last observed transformation and make the missing link the next action.
 
 ## Research question
 

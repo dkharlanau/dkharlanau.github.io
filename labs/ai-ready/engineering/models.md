@@ -1,6 +1,6 @@
 ---
 layout: default
-title: "AI Ready — Models"
+title: "AI Ready models for different tasks and budgets"
 description: "A practical guide to selecting model profiles by task, reasoning depth, latency, cost, modality, privacy, and evaluation evidence."
 permalink: /labs/ai-ready/engineering/models/
 status: draft
@@ -101,6 +101,8 @@ Select a base model first. Fine-tuning can make sense for a stable behavior patt
 **Use a smaller/faster model when:** it meets critical evals and improves latency or cost.
 
 **Do not change the model when:** the real problem is stale data, weak retrieval, vague tool schemas, missing validation, or a broken workflow.
+
+Check the same difficult input against each candidate. Record failures before comparing cost, since the choice depends on which mistakes the task can tolerate.
 
 ## Practice
 

@@ -1,7 +1,7 @@
 ---
 layout: default
 title: "C-Suites Are Trusting AI in Live Decision-Making"
-description: "Document how AI is entering executive decision loops in large enterprises."
+description: "Review an SAP-sponsored survey of executives about trust in AI and distinguish stated preferences from actual decision authority."
 permalink: /datasets/view/ai-business-signals/aibs-006/
 sitemap: true
 last_modified_at: 2026-04-13T08:37:04+00:00
@@ -23,7 +23,7 @@ dataset_detail_page: true
   </div>
 </div>
 
-<div class="neub-card dataset-entry-lead">Document how AI is entering executive decision loops in large enterprises.</div>
+<div class="neub-card dataset-entry-lead"><strong>Purpose</strong> · <span data-record-field="intent">Document how AI is entering executive decision loops in large enterprises.</span><p><strong>Try it</strong> · For example, ask who approves a recommendation. Reported trust in a survey is not a delegation of authority.</p></div>
 
 <div class="dataset-grid dataset-grid--wide">
   <div class="neub-card">
@@ -44,7 +44,7 @@ dataset_detail_page: true
   "@context": "https://schema.org",
   "@type": "Dataset",
   "name": "C-Suites Are Trusting AI in Live Decision-Making",
-  "description": "Document how AI is entering executive decision loops in large enterprises.",
+  "description": "Review an SAP-sponsored survey of executives about trust in AI and distinguish stated preferences from actual decision authority.",
   "url": "https://dkharlanau.github.io/datasets/view/ai-business-signals/aibs-006/",
   "isAccessibleForFree": true,
   "license": "https://creativecommons.org/licenses/by-nc/4.0/",

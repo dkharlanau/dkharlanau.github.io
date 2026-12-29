@@ -3,7 +3,7 @@ author: "Dzmitryi Kharlanau"
 layout: default
 content_model: landing_page
 title: "Business Analysis — Skill Group Index"
-description: "Practical working skills for business analysis: requirements elicitation, stakeholder analysis, process analysis, gap analysis, acceptance criteria, and business rules discovery."
+description: "Choose a method for eliciting requirements, testing assumptions, mapping a process or agreeing acceptance criteria with stakeholders."
 permalink: /skill-hub/business-analysis/
 last_modified_at: 2026-09-26
 status: reviewed

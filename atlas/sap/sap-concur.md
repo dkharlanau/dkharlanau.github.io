@@ -1,6 +1,6 @@
 ---
 layout: default
-title: "SAP Concur"
+title: "SAP Concur Travel and Expense Integration"
 description: "SAP Concur explained: Expense, Travel, Invoice, how employee spend becomes an approved accounting document, and where ERP integration begins."
 permalink: /atlas/sap/sap-concur/
 atlas_section: sap

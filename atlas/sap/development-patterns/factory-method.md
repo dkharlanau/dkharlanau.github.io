@@ -70,7 +70,11 @@ This parameter-driven selection is commonly called a simple factory. In the clas
 
 ## Short technical specification
 
-> Pattern: simple factory | Factory: CREATE_FOR(operation) | Output: REF TO ZIF_BP_COMMAND | Unknown operation: error | Construction side effects: none.
+- **Pattern** · simple factory
+- **Factory** · `CREATE_FOR(operation)`
+- **Output** · `REF TO ZIF_BP_COMMAND`
+- **Unknown operation** · error
+- **Construction side effects** · none.
 
 **Where it fits:** Works well in ABAP OO. RAP implementations must still obey framework transaction constraints. CAP can map service actions to injected implementation classes/functions without making a framework hook itself a factory.
 

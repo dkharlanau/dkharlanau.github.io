@@ -1,6 +1,6 @@
 ---
 layout: default
-title: "Color Changes"
+title: "TRIZ principle 32 — Color Changes"
 description: "Improve understanding, control, and reaction speed by making system states and risks immediately visible."
 permalink: /datasets/view/TRIZ-bytes/TRIZ-32/
 sitemap: true
@@ -22,7 +22,7 @@ dataset_detail_page: true
   </div>
 </div>
 
-<div class="neub-card dataset-entry-lead">Improve understanding, control, and reaction speed by making system states and risks immediately visible.</div>
+<div class="neub-card dataset-entry-lead"><strong>Purpose</strong> · <span data-record-field="intent">Improve understanding, control, and reaction speed by making system states and risks immediately visible.</span><p><strong>Risk to check</strong> · too many colors with no clear meaning</p></div>
 
 <div class="dataset-grid dataset-grid--wide">
   <div class="neub-card">

@@ -1,7 +1,8 @@
 ---
+topics: ["testing-quality-delivery", "test-evidence-review"]
 layout: default
 title: "Test Evidence Review Working Skill"
-description: "Review executed test evidence for completeness, accuracy, and traceability so the test record is audit-ready and credible."
+description: "Check a test result against its stated goal. Match the inputs, expected outcome and observed behavior to evidence a reviewer can reproduce."
 permalink: /skill-hub/testing-quality-delivery/test-evidence-review-working-skill/
 last_modified_at: 2026-12-25
 status: reviewed

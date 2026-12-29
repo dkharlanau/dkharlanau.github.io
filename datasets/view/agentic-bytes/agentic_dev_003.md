@@ -23,7 +23,7 @@ dataset_detail_page: true
   </div>
 </div>
 
-<div class="neub-card dataset-entry-lead">Understand why strict output formats (JSON schemas) are critical for building agents you can trust, debug, and automate.</div>
+<div class="neub-card dataset-entry-lead"><strong>Purpose</strong> · <span data-record-field="intent">Understand why strict output formats (JSON schemas) are critical for building agents you can trust, debug, and automate.</span></div>
 
 <div class="dataset-grid dataset-grid--wide">
   <div class="neub-card">

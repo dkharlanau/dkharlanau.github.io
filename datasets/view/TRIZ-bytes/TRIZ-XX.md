@@ -1,7 +1,7 @@
 ---
 layout: default
-title: "TRIZ Byte Template"
-description: "TRIZ Byte Template"
+title: "TRIZ design principle template"
+description: "Record a design contradiction, describe the proposed TRIZ solution and give an example that shows where the idea would fail."
 permalink: /datasets/view/TRIZ-bytes/TRIZ-XX/
 sitemap: true
 last_modified_at: 2026-04-13T08:37:04+00:00
@@ -22,7 +22,7 @@ dataset_detail_page: true
   </div>
 </div>
 
-<div class="neub-card dataset-entry-lead">TRIZ Byte Template</div>
+<div class="neub-card dataset-entry-lead">Use this blank template to record a contradiction, a proposed solution and a case where it would fail.<p><strong>Try it</strong> · This is a blank template, not a worked principle. Replace the sample number and test the proposed solution against a counterexample.</p></div>
 
 <div class="dataset-grid dataset-grid--wide">
   <div class="neub-card">
@@ -43,7 +43,7 @@ dataset_detail_page: true
   "@context": "https://schema.org",
   "@type": "Dataset",
   "name": "TRIZ Byte Template",
-  "description": "TRIZ Byte Template",
+  "description": "Record a design contradiction, describe the proposed TRIZ solution and give an example that shows where the idea would fail.",
   "url": "https://dkharlanau.github.io/datasets/view/TRIZ-bytes/TRIZ-XX/",
   "isAccessibleForFree": true,
   "license": "https://creativecommons.org/licenses/by-nc/4.0/",

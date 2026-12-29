@@ -1,4 +1,5 @@
 ---
+topics: ["dama-dmbok", "data-lineage"]
 layout: default
 title: "Data Lineage Working Skill"
 description: "Trace data from source to consumer. Document transformations, hops, and ownership at each stage. Identify lineage gaps that create audit or trust risk."
@@ -6,6 +7,7 @@ permalink: /skill-hub/dama-dmbok/data-lineage-working-skill/
 last_modified_at: 2026-06-09
 status: reviewed
 verified: true
+evidence_urls: ["/atlas/ai-operations/prompts-agents-graphs/sap-business-partner-change-case/"]
 ---
 
 <nav class="breadcrumbs" aria-label="Breadcrumb">
@@ -21,6 +23,7 @@ verified: true
   <p class="eyebrow">Skill Hub — DAMA / Data</p>
   <h1>Data Lineage Working Skill</h1>
   <p class="lead">Trace data from source to consumer. Document transformations, hops, and ownership at each stage. Identify lineage gaps that create audit or trust risk.</p>
+  <p><strong>Example</strong> · Use the <a href="{{ page.evidence_urls.first | escape }}">Business Partner change</a> to distinguish the value sent by the hub from a later write in the target. Keep both timestamps in the lineage record.</p>
 
   <section>
     <h2>What this skill is for</h2>

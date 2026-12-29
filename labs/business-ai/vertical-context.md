@@ -1,6 +1,6 @@
 ---
 layout: default
-title: "Business AI Vertical Context — Adapt the Route to the Operating Reality"
+title: "Business AI vertical context and operating constraints"
 description: "A practical method for adapting AI discovery, readiness, value, routing, and handoff to the customer's real industry and operating context."
 permalink: /labs/business-ai/vertical-context/
 status: needs_verification

@@ -8,6 +8,7 @@ status: research_note
 verified: false
 robots: noindex,follow
 sitemap: false
+content_model: "landing_page"
 ---
 
 <nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/atlas/">Knowledge Atlas</a></li><li aria-current="page">Research Notes</li></ol></nav>

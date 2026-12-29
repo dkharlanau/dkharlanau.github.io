@@ -1,6 +1,6 @@
 ---
 layout: default
-title: "SAP Is Publicly Framing Cross-Vendor Agent Collaboration as a Business Requirement"
+title: "SAP on collaboration between AI agents from different vendors"
 description: "Capture SAP’s explicit public position that enterprise agents must work across vendors and platforms."
 permalink: /datasets/view/ai-business-signals/aibs-012/
 sitemap: true
@@ -23,7 +23,7 @@ dataset_detail_page: true
   </div>
 </div>
 
-<div class="neub-card dataset-entry-lead">Capture SAP’s explicit public position that enterprise agents must work across vendors and platforms.</div>
+<div class="neub-card dataset-entry-lead"><strong>Purpose</strong> · <span data-record-field="intent">Capture SAP’s explicit public position that enterprise agents must work across vendors and platforms.</span><p><strong>Try it</strong> · For example, identify two agents that need to exchange a request. A vendor statement is not a test of that integration.</p></div>
 
 <div class="dataset-grid dataset-grid--wide">
   <div class="neub-card">

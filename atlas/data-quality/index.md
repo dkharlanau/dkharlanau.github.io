@@ -15,6 +15,7 @@ related:
   - /atlas/data-quality/sap-master-data-quality/
   - /atlas/data-quality/master-data-governance-failure-modes/
   - /atlas/ai-operations/authorization-aware-ai-for-sap/
+content_model: "landing_page"
 ---
 
 <nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/atlas/">Knowledge Atlas</a></li><li aria-current="page">Data Quality</li></ol></nav>

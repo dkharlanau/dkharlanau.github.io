@@ -1,4 +1,5 @@
 ---
+topics: ["problem-solving-operations", "end-to-end-flow-trace"]
 author: "Dzmitryi Kharlanau"
 layout: default
 title: "End-to-End Flow Trace — Working Skill"
@@ -17,7 +18,7 @@ sitemap: true
 
 <article class="section note-detail atlas-page">
 <p class="eyebrow">Working skill / Cross-system diagnostics</p>
-<h1>Follow one object across every boundary.</h1>
+<h1>End-to-End Flow Trace</h1>
 <p class="lead">When several systems are involved, every team can prove its own component is healthy while the business result is still missing. Trace one concrete object from origin to final state and find the first boundary where evidence disappears or changes unexpectedly.</p>
 
 <h2>Use when</h2>

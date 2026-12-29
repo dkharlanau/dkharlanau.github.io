@@ -1,7 +1,7 @@
 ---
 layout: default
-title: "Enterprise Certification Catalog — What Each Certificate Actually Proves"
-description: "A practical catalog of operational and industry certifications covering environment, safety, energy, assets, compliance, supply-chain security, food, medical devices, automotive quality and regulated cloud assurance."
+title: "Enterprise certification catalog and audit evidence"
+description: "Compare the scope of enterprise certifications and trace a standard to an operational control, its owner and the evidence available for an audit."
 permalink: /labs/enterprise-assurance/certification-catalog/
 status: draft
 verified: false

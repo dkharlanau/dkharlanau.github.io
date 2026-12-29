@@ -1,7 +1,8 @@
 ---
+topics: ["glossary", "clean-core"]
 layout: default
-title: "Clean Core"
-description: "Definition of Clean Core in the SAP strategy context."
+title: "Clean Core in SAP Systems"
+description: "Understand SAP Clean Core in the context of extension design. See where custom development can sit outside standard processes."
 permalink: /atlas/glossary/clean-core/
 last_modified_at: 2026-06-13
 defined_term: "Clean Core"
@@ -35,6 +36,7 @@ sitemap: false
 
     <h2>Why it matters</h2>
     <p>A clean core reduces upgrade risk and makes side-by-side extensions, AI agents, and cloud integrations easier to adopt and maintain.</p>
+    <p>Before extending an order, check which supported interface covers the change. The choice depends on the deployed release and the required transaction boundary.</p>
 
     <h2>Related terms</h2>
     <ul>

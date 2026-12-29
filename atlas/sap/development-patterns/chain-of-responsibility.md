@@ -1,6 +1,6 @@
 ---
 layout: default
-title: "Chain of Responsibility Pattern for ABAP, RAP and CAP | Implementation Guide"
+title: "Chain of Responsibility in ABAP, RAP and CAP"
 description: "Chain of Responsibility programming pattern with an SAP case, interface/class contract, clear method responsibilities, code sketch, test checks and trade-offs."
 permalink: /atlas/sap/development-patterns/chain-of-responsibility/
 author: "Dzmitryi Kharlanau"
@@ -61,7 +61,11 @@ Resolutions are pure. The application service writes later.
 
 ## Short technical specification
 
-> Pattern: Chain of Responsibility | Handler: TRY_RESOLVE | Order: exception -> standard -> reject | Output: match + target + rule ID | Side effects: forbidden.
+- **Pattern** · Chain of Responsibility
+- **Handler** · `TRY_RESOLVE`
+- **Order** · exception -> standard -> reject
+- **Output** · match + target + rule ID
+- **Side effects** · forbidden.
 
 **Where it fits:** ABAP: compose handlers as injected classes. RAP: this is one controlled algorithm; do not split it into unrelated determinations and assume their execution order. CAP: separate explicitly ordered handlers from framework before handlers, which may run concurrently.
 

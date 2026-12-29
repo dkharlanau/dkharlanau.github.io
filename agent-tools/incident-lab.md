@@ -1,6 +1,6 @@
 ---
 layout: default
-title: SAP Incident Lab
+title: "SAP Incident Lab for Diagnostic Practice"
 description: Synthetic SAP support cases for testing evidence collection, diagnostic reasoning, source use, and approval boundaries.
 permalink: /agent-tools/incident-lab/
 robots: noindex,follow

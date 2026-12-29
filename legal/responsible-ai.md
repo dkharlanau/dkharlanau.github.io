@@ -1,14 +1,17 @@
 ---
 layout: default
 title: "Responsible AI Statement"
-description: "Responsible AI rules for this personal SAP and AI lab: public or synthetic data, human review, bounded authority, evaluation, and clear separation from production systems."
+description: "Read how the personal SAP and AI lab handles privacy, human review, evaluation and limits on automated actions."
 permalink: /legal/responsible-ai/
 last_modified_at: 2026-10-05
+content_model: "policy"
 ---
 
 # Responsible AI Statement
 
 This personal lab uses AI for learning, analysis, retrieval, coding support, comparison, drafting, testing, and small technical experiments.
+
+For example, an assistant can draft a proposed correction to a synthetic order. Check the supporting record and require a person to decide whether the change should proceed.
 
 ## Guiding principles
 
@@ -36,3 +39,4 @@ Related public references:
 - [AI Ready workspace](/labs/ai-ready/)
 - [Professional disclosure](/legal/professional-disclosure/)
 - [Site independence and use](/legal/terms-of-engagement/)
+- [Privacy and contact for corrections](/legal/privacy/#questions-and-corrections)

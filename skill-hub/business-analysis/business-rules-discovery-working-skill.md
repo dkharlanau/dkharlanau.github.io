@@ -1,4 +1,5 @@
 ---
+topics: ["business-analysis", "business-rules-discovery"]
 layout: default
 title: "Business Rules Discovery Working Skill"
 description: "Discover a business rule from documents and interviews. Record the decision, inputs, exceptions and examples that a process owner can verify."

@@ -6,6 +6,8 @@ permalink: /skill-hub/integration-architecture/integration-sla-working-skill/
 last_modified_at: 2026-09-26
 status: reviewed
 verified: true
+tags: ["integration", "service levels", "monitoring"]
+evidence_urls: ["/scenarios/idoc-api-integration-failures-ownership/"]
 ---
 
 <nav class="breadcrumbs" aria-label="Breadcrumb">
@@ -21,6 +23,7 @@ verified: true
   <p class="eyebrow">Integration Architecture</p>
   <h1>Integration SLA and SLO Design Working Skill</h1>
   <p class="lead">Translate business expectations into measurable service objectives. Define what availability, latency, throughput, and freshness mean for this interface, where each metric is measured, and what happens when the target is missed.</p>
+  <p><strong>Example</strong> · For the <a href="{{ page.evidence_urls.first | escape }}">integration incident</a>, define whether the service clock stops at technical receipt or at business acceptance. Specify the record that proves the chosen event.</p>
 
   <section>
     <h2>What this skill is for</h2>

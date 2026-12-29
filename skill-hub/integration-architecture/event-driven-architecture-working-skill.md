@@ -1,4 +1,5 @@
 ---
+topics: ["integration-architecture", "event-driven-architecture"]
 layout: default
 title: "Event-Driven Architecture Working Skill"
 description: "Decide whether an event should exist, who owns it, what its contract is, and how failures are monitored and handled."
@@ -6,6 +7,7 @@ permalink: /skill-hub/integration-architecture/event-driven-architecture-working
 last_modified_at: 2026-09-26
 status: reviewed
 verified: true
+evidence_urls: ["/atlas/maps/event-driven-architecture-map/"]
 ---
 
 <nav class="breadcrumbs" aria-label="Breadcrumb">
@@ -21,6 +23,7 @@ verified: true
   <p class="eyebrow">Integration Architecture</p>
   <h1>Event-Driven Architecture Working Skill</h1>
   <p class="lead">Turn business facts into well-owned, well-contracted events that decouple systems without creating invisible dependencies or silent failures.</p>
+  <p><strong>Example</strong> · Using the <a href="{{ page.evidence_urls.first | escape }}">event map</a>, trace a delivery update that arrives twice. Identify the event key and the state transition that must occur only once.</p>
 
   <section>
     <h2>What this skill is for</h2>

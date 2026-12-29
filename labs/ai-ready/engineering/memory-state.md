@@ -1,7 +1,7 @@
 ---
 layout: default
 title: "AI Ready — Memory and State"
-description: "A practical guide to request context, conversation history, user preferences, application state, caches, summaries, and durable memory design."
+description: "When an assistant forgets an approval or repeats a request, trace the problem to conversation history, stored preferences, application state or cache."
 permalink: /labs/ai-ready/engineering/memory-state/
 status: draft
 verified: false
@@ -128,6 +128,8 @@ This is easier to test, recover, and audit than asking a model to infer the curr
 - Sensitive context is copied into long-lived memory without purpose.
 - Agent state disappears after process restart.
 - A cached fact has no freshness rule.
+
+Check a revoked permission against a previously saved answer. The authorization boundary must still hold when an older session resumes.
 
 ## Practice
 

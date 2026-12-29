@@ -37,6 +37,8 @@ next_actions:
 
 How should an SAP team choose between Integration Suite capabilities and other technologies for an event-driven integration?
 
+Keep the comparison at the level of one integration flow. A suite describes product scope, while an event-driven design describes how producers and consumers coordinate.
+
 ## Short answer
 
 Event-driven architecture (EDA) is a way to organize communication around events; SAP Integration Suite is a collection of integration capabilities. They are not mutually exclusive. SAP describes both Event Mesh and Advanced Event Mesh as options for event-driven architectures, while Cloud Integration can mediate between applications. A design may combine these with another broker, but the choice depends on the workload, supported connections, operations and subscription.

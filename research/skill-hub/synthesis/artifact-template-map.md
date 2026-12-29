@@ -1,10 +1,15 @@
 ---
+topics: ["skill-hub", "artifact-template-map"]
 title: "Synthesis: Artifact Template Map"
 robots: noindex
 sitemap: false
 ---
 
 # Artifact Template Map
+
+**Review question** · Which template captures the evidence needed for a decision?
+
+**Next action** · Fill one row with a synthetic case and remove fields that do not inform review.
 
 | Artifact | Used by skills | Source support | Template status | Gap |
 |---|---|---|---|---|

@@ -23,7 +23,7 @@ dataset_detail_page: true
   </div>
 </div>
 
-<div class="neub-card dataset-entry-lead">Anchor the AI value conversation in productivity, wage, and revenue-per-worker signals rather than generic hype.</div>
+<div class="neub-card dataset-entry-lead"><strong>Purpose</strong> · <span data-record-field="intent">Anchor the AI value conversation in productivity, wage, and revenue-per-worker signals rather than generic hype.</span><p><strong>Try it</strong> · Compare job ads with the work people actually do. The study is an example of an industry trend, not a prediction for one role.</p></div>
 
 <div class="dataset-grid dataset-grid--wide">
   <div class="neub-card">

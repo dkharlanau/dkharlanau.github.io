@@ -1,7 +1,7 @@
 ---
 layout: default
 title: "How BP replication failures break downstream SAP processes"
-description: "A Business Partner that fails to replicate from MDG to S/4 — or replicates with missing roles and data — often blocks sales orders, deliveries, invoices, and payments downstream."
+description: "Trace the downstream impact of a Business Partner replication failure. Check what the receiving system has before retrying the customer update."
 permalink: /scenarios/bp-customer-replication-downstream-impact/
 scenario_cluster: Master Data Pain
 domain: SAP AMS

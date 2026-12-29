@@ -1,7 +1,7 @@
 {
   "schema": "dkharlanau.site.verified_pages",
   "schema_version": "2.0",
-  "generated_at": "2026-12-28T00:00:00Z",
+  "generated_at": "2026-12-29T00:00:00Z",
   "canonical_url": "https://dkharlanau.github.io/ai/verified-pages.json",
   "description": "Machine-readable inventory of all reviewed and verified indexable pages across the public site. Intended for AI agents and search crawlers that need to know which pages are trustworthy and retrieval-ready.",
   "source": "scripts/generate_atlas_artifacts.py",
@@ -2377,7 +2377,7 @@
     {
       "url": "https://dkharlanau.github.io/atlas/ai-operations/practical-ai-ml-for-sap-support/",
       "title": "Practical AI and ML for SAP Support",
-      "description": "A practical evaluation frame for AI and ML use cases in SAP support work, focusing on incident triage, root-cause patterns, and safe hand-off to deterministic systems.",
+      "description": "Evaluate AI and machine learning in SAP support by comparing incident triage, evidence retrieval and root cause proposals against a known case.",
       "type": "atlas",
       "section": "ai-operations",
       "status": "reviewed",
@@ -2487,8 +2487,8 @@
     },
     {
       "url": "https://dkharlanau.github.io/atlas/ai-operations/prompts-agents-graphs/context-graph-runtime/",
-      "title": "Context Graphs for Enterprise Agents: Live, Synced, and Traceable Context",
-      "description": "A practical context-graph architecture: route between live MCP/API reads and synced data, preserve authorization and provenance, and evaluate retrieval with an SAP example.",
+      "title": "Context Graphs for Enterprise Agents with Live and Synced Data",
+      "description": "Choose between live API reads and synced records for an SAP agent. Trace permissions, provenance and retrieval quality through a worked case.",
       "type": "atlas",
       "section": "ai-operations",
       "status": "reviewed",
@@ -2672,8 +2672,8 @@
     },
     {
       "url": "https://dkharlanau.github.io/atlas/ai-tools/",
-      "title": "Atlas AI Tools — AI-Assisted Development, Repository Context, and Agent Workflows",
-      "description": "Curated Atlas pages for repository context packaging, coding agents, MCP tool integration, AI code review, testing, and security for software and SAP support work.",
+      "title": "Practical AI tools and workflows for development and analysis",
+      "description": "Choose coding agents, prepare repository context, check MCP integration and review the changes an agent proposes.",
       "type": "atlas",
       "section": "ai-tools",
       "status": "reviewed",
@@ -2877,7 +2877,7 @@
     {
       "url": "https://dkharlanau.github.io/atlas/ai-tools/mcp-for-development-workflows/",
       "title": "MCP Permissions for Development Workflows",
-      "description": "Design and review MCP tool permissions for repository investigation and proposed changes, with concrete approval and verification boundaries.",
+      "description": "Decide which MCP tools a development task needs. Check the goal and required permissions before granting access to a repository or runtime.",
       "type": "atlas",
       "section": "ai-tools",
       "status": "reviewed",
@@ -3247,7 +3247,7 @@
     },
     {
       "url": "https://dkharlanau.github.io/atlas/automation/sap-planning-exception-automation/",
-      "title": "SAP Planning Exception Automation — Recommendations, Controls, and Human Commitment",
+      "title": "SAP planning exception automation and commitment controls",
       "description": "A controlled-automation pattern for SAP planning exceptions: automate evidence and recommendations, not supply, allocation, or customer commitments.",
       "type": "atlas",
       "section": "automation",
@@ -3357,7 +3357,7 @@
     },
     {
       "url": "https://dkharlanau.github.io/atlas/concepts/data-federation/",
-      "title": "Data Federation",
+      "title": "Data Federation in SAP Datasphere",
       "description": "Compare federated remote access and replication in SAP Datasphere, including pushdown, freshness, security and workload trade-offs.",
       "type": "atlas",
       "section": "concepts",
@@ -3403,7 +3403,7 @@
     },
     {
       "url": "https://dkharlanau.github.io/atlas/concepts/data-lineage/",
-      "title": "Data Lineage",
+      "title": "Data Lineage and Change Impact in SAP",
       "description": "Data lineage shows where data comes from, how it changes, and which downstream objects depend on it across an SAP data landscape.",
       "type": "atlas",
       "section": "concepts",
@@ -3516,7 +3516,7 @@
     },
     {
       "url": "https://dkharlanau.github.io/atlas/concepts/dead-letter-queue/",
-      "title": "Dead Letter Queue",
+      "title": "Dead Letter Queue Handling in SAP Messaging",
       "description": "Compare SAP Event Mesh dead-message queues with Cloud Integration JMS dead-letter handling, including retry limits and safe recovery.",
       "type": "atlas",
       "section": "concepts",
@@ -3906,7 +3906,7 @@
     {
       "url": "https://dkharlanau.github.io/atlas/concepts/sap-ams-cost-reduction-framework/",
       "title": "SAP AMS Cost Reduction Framework",
-      "description": "Compare one- and three-year SAP support automation costs, including setup, support and exception handling. Estimate cost per request and break-even volume.",
+      "description": "Set the scope of an SAP support cost comparison. Include implementation, exception handling and maintenance in one-year and three-year estimates.",
       "type": "atlas",
       "section": "concepts",
       "status": "reviewed",
@@ -4392,7 +4392,7 @@
     {
       "url": "https://dkharlanau.github.io/atlas/concepts/store-receiving-sap-retail/",
       "title": "Store Receiving in SAP Retail",
-      "description": "A practical explanation of store receiving as the point where retail logistics becomes sellable inventory.",
+      "description": "What is the scope of store receiving in SAP Retail? A posted receipt is not a guarantee that the stock is ready to sell.",
       "type": "atlas",
       "section": "concepts",
       "status": "reviewed",
@@ -4779,7 +4779,7 @@
       "status": "reviewed",
       "verified": true,
       "last_reviewed": "2026-09-23",
-      "last_modified_at": "",
+      "last_modified_at": "2026-09-25",
       "author": "Dzmitryi Kharlanau",
       "tags": [
         "sap-ams",
@@ -4909,7 +4909,7 @@
     {
       "url": "https://dkharlanau.github.io/atlas/diagnostics/sap-billing-block-analysis/",
       "title": "SAP Billing Block Analysis",
-      "description": "A conservative diagnostic frame for billing blocks in SAP sales documents.",
+      "description": "Check why an SAP sales document is blocked for billing and trace the relevant status before asking its owner to release the block.",
       "type": "atlas",
       "section": "diagnostics",
       "status": "reviewed",
@@ -5130,7 +5130,7 @@
     {
       "url": "https://dkharlanau.github.io/atlas/diagnostics/sap-consignment-procurement-diagnostics/",
       "title": "SAP Consignment Procurement Diagnostics",
-      "description": "A conservative diagnostic frame for consignment procurement issues in SAP MM.",
+      "description": "Trace consignment issues in SAP MM through special stock, withdrawals and settlement to identify the first inconsistent document.",
       "type": "atlas",
       "section": "diagnostics",
       "status": "reviewed",
@@ -5394,7 +5394,7 @@
     {
       "url": "https://dkharlanau.github.io/atlas/diagnostics/sap-delivery-block-analysis/",
       "title": "SAP Delivery Block Analysis",
-      "description": "A conservative diagnostic frame for delivery blocks in SAP sales documents.",
+      "description": "Locate a delivery block in SAP Sales and check its effect on the order and subsequent delivery before changing the document.",
       "type": "atlas",
       "section": "diagnostics",
       "status": "reviewed",
@@ -5794,7 +5794,7 @@
     {
       "url": "https://dkharlanau.github.io/atlas/diagnostics/sap-integration-diagnostics-hub/",
       "title": "Which SAP monitor should I open for a missing message?",
-      "description": "Choose a first check for an IDoc, queued RFC, SOAP request, OData call or SAP Cloud Integration flow. Trace the missing handoff with one business reference.",
+      "description": "Choose a monitor for a missing SAP message. Trace the last confirmed handoff to distinguish a routing failure from a receiver-side cause.",
       "type": "atlas",
       "section": "diagnostics",
       "status": "reviewed",
@@ -6712,7 +6712,7 @@
     },
     {
       "url": "https://dkharlanau.github.io/atlas/diagnostics/sap-process-audit/",
-      "title": "SAP Process Audit",
+      "title": "SAP Process Audit for Enterprise Operations",
       "description": "A structured diagnostic frame for auditing SAP order-to-cash, procure-to-pay, and integration breakpoints before they become repeat incidents.",
       "type": "atlas",
       "section": "diagnostics",
@@ -7813,7 +7813,7 @@
     },
     {
       "url": "https://dkharlanau.github.io/atlas/",
-      "title": "Knowledge Atlas — SAP, Operations, Data, Automation, and AI Support Concepts",
+      "title": "SAP Knowledge Atlas for Operations, Data and AI",
       "description": "Curated Knowledge Atlas for business, SAP, operations, data, automation, and AI-assisted support concepts.",
       "type": "atlas",
       "section": "index.md",
@@ -8082,7 +8082,7 @@
     {
       "url": "https://dkharlanau.github.io/atlas/sap/cloud-connector/",
       "title": "SAP Cloud Connector: Routing, Access and High Availability",
-      "description": "SAP Cloud Connector explained through BTP destinations, virtual-to-internal mappings, access control, identity propagation, and high availability.",
+      "description": "Check the scope of SAP Cloud Connector access by tracing a BTP destination through a virtual mapping to the permitted internal resource.",
       "type": "atlas",
       "section": "sap",
       "status": "reviewed",
@@ -8900,7 +8900,7 @@
     },
     {
       "url": "https://dkharlanau.github.io/atlas/sap/development-patterns/thin-rap-handler/",
-      "title": "Thin RAP Validation Handler: ABAP Design Pattern",
+      "title": "Thin RAP Handler: ABAP Validation Design Pattern",
       "description": "Keep RAP validation handlers focused on framework duties while testing reusable business rules separately.",
       "type": "atlas",
       "section": "sap",
@@ -9151,7 +9151,7 @@
     },
     {
       "url": "https://dkharlanau.github.io/atlas/sap/sap-fieldglass/",
-      "title": "SAP Fieldglass",
+      "title": "SAP Fieldglass and External Workforce Management",
       "description": "SAP Fieldglass explained: contingent workforce, statements of work, worker profiles, and the integration boundary with procurement and ERP.",
       "type": "atlas",
       "section": "sap",
@@ -10387,7 +10387,7 @@
     {
       "url": "https://dkharlanau.github.io/labs/ai-fluency/",
       "title": "Evaluating a business AI proposal",
-      "description": "A practical Business AI guide for early technical judgment: four discovery layers, recommendation confidence, tradeoffs, implementation gaps, evals and guardrails.",
+      "description": "Assess a purchase order proposal in four layers. Identify the evidence behind an AI recommendation and the questions that still need an owner.",
       "type": "labs",
       "section": "business-ai",
       "status": "reviewed",
@@ -10425,7 +10425,7 @@
     {
       "url": "https://dkharlanau.github.io/labs/business-ai/architecture-patterns/",
       "title": "Choosing an AI architecture for a business workflow",
-      "description": "A practical framework for choosing a simple AI solution shape, separating patterns from capabilities and controls, and turning it into a first-pass enterprise blueprint.",
+      "description": "Choose an AI architecture by tracing the work, the evidence each step needs and the controls that must stay outside the model.",
       "type": "labs",
       "section": "business-ai",
       "status": "reviewed",
@@ -10535,7 +10535,7 @@
     {
       "url": "https://dkharlanau.github.io/labs/business-ai/implementation-readiness/",
       "title": "Is an AI workflow ready for release?",
-      "description": "A practical enterprise AI implementation readiness framework covering evals, safeguards, traces, logs, monitoring, release, rollback, ownership, and improvement loops.",
+      "description": "Decide whether an AI workflow can go live. Review evaluation cases, failure traces, safeguards, monitoring and recovery responsibilities.",
       "type": "labs",
       "section": "business-ai",
       "status": "reviewed",
@@ -10846,7 +10846,7 @@
     {
       "url": "https://dkharlanau.github.io/labs/enterprise-context/mdg/consolidation/",
       "title": "Consolidation and the golden record in SAP MDG",
-      "description": "Matching, match review, best-record calculation, validation, duplicate strategy, activation and provenance.",
+      "description": "Trace a duplicate problem through matching, review, best-record selection, validation and activation. Check where each surviving value came from.",
       "type": "labs",
       "section": "enterprise-context",
       "status": "reviewed",
@@ -10866,7 +10866,7 @@
     {
       "url": "https://dkharlanau.github.io/labs/enterprise-context/mdg/consolidation/survivorship/",
       "title": "SAP MDG Matching & Survivorship — Enterprise Context Lab",
-      "description": "How to design matching thresholds, review bands, best-record rules, manual overrides and duplicate strategies in SAP MDG consolidation.",
+      "description": "Separate the problem of matching two records from the choice of which value survives. Test thresholds, review bands and manual overrides in SAP MDG.",
       "type": "labs",
       "section": "enterprise-context",
       "status": "reviewed",
@@ -10886,7 +10886,7 @@
     {
       "url": "https://dkharlanau.github.io/labs/enterprise-context/mdg/domains/",
       "title": "SAP MDG Domain Engineering — Enterprise Context Lab",
-      "description": "Deep SAP MDG domain engineering for Material, Business Partner, Customer and Supplier, with governance, replication, consolidation and migration links.",
+      "description": "Use a master data problem to choose the right governance level for materials, business partners, customers and suppliers in SAP MDG.",
       "type": "labs",
       "section": "enterprise-context",
       "status": "reviewed",
@@ -10907,7 +10907,7 @@
     {
       "url": "https://dkharlanau.github.io/labs/enterprise-context/mdg/domains/business-partner/",
       "title": "Governing customers and suppliers in SAP MDG",
-      "description": "Deep domain engineering for shared Business Partner identity and customer/supplier organizational extensions.",
+      "description": "Trace SAP MDG customer and supplier problems to shared Business Partner identity, role data or a missing organizational extension.",
       "type": "labs",
       "section": "enterprise-context",
       "status": "reviewed",
@@ -10927,7 +10927,7 @@
     {
       "url": "https://dkharlanau.github.io/labs/enterprise-context/mdg/domains/material/",
       "title": "SAP MDG Material Domain — Enterprise Context Lab",
-      "description": "Deep Material data-model engineering across global, plant, sales, purchasing, storage, valuation, warehouse and quality grains.",
+      "description": "Diagnose material master problems by separating shared values from plant, sales, purchasing, storage, valuation and warehouse data.",
       "type": "labs",
       "section": "enterprise-context",
       "status": "reviewed",
@@ -11010,7 +11010,7 @@
     {
       "url": "https://dkharlanau.github.io/labs/enterprise-context/mdg/replication/",
       "title": "Replicating and distributing master data in SAP MDG",
-      "description": "DRF, replication models, outbound implementations, filters, targets, key mapping, monitoring and reconciliation.",
+      "description": "Trace SAP MDG replication problems from DRF model selection and outbound filters to target mapping, monitoring and reconciliation.",
       "type": "labs",
       "section": "enterprise-context",
       "status": "reviewed",
@@ -11050,7 +11050,7 @@
     {
       "url": "https://dkharlanau.github.io/labs/enterprise-context/performance/",
       "title": "Diagnosing performance in SAP S/4HANA",
-      "description": "A practical SAP S/4HANA performance guide for locating response time across work processes, locks and updates, remote calls, ABAP runtime, SQL/HANA, and cloud monitoring.",
+      "description": "Locate slow SAP S/4HANA transactions by separating work process waits, locks, updates, database time and application processing.",
       "type": "labs",
       "section": "enterprise-context",
       "status": "reviewed",
@@ -12732,7 +12732,7 @@
     {
       "url": "https://dkharlanau.github.io/skill-hub/agent-usage-guide/",
       "title": "Agent Usage Guide — How AI Agents Should Use Skill Hub",
-      "description": "Instructions for AI agents on how to use Skill Hub: choose skills, combine them, ask for missing context, separate facts from assumptions, produce artifacts, and avoid generic framework summaries.",
+      "description": "Choose a Skill Hub procedure for an agent, combine it with another skill and identify the missing inputs before asking for a result.",
       "type": "skill-hub",
       "section": "agent-usage-guide.md",
       "status": "reviewed",
@@ -12745,7 +12745,7 @@
     {
       "url": "https://dkharlanau.github.io/skill-hub/ai-assisted-analysis/",
       "title": "AI-Assisted Analysis — Skill Group Index",
-      "description": "Practical skills for using AI safely and effectively in professional analysis work: validating AI output, converting notes to requirements, turning problems into backlogs, and defining accountability.",
+      "description": "Review AI-assisted requirements, test cases, meeting notes and status reports against the original material before sharing them.",
       "type": "skill-hub",
       "section": "ai-assisted-analysis",
       "status": "reviewed",
@@ -12797,7 +12797,7 @@
     {
       "url": "https://dkharlanau.github.io/skill-hub/ai-assisted-analysis/ai-assisted-documentation-review-working-skill/",
       "title": "AI-Assisted Documentation Review Working Skill",
-      "description": "Use AI to accelerate documentation review while keeping human judgment in control of every finding, producing a structured review report.",
+      "description": "Review a draft for unsupported claims and missing steps. Match each problem to a passage so a human reviewer can verify the proposed change.",
       "type": "skill-hub",
       "section": "ai-assisted-analysis",
       "status": "reviewed",
@@ -12875,7 +12875,7 @@
     {
       "url": "https://dkharlanau.github.io/skill-hub/ai-assisted-analysis/ai-assisted-status-reporting-working-skill/",
       "title": "AI-Assisted Status Reporting Working Skill",
-      "description": "Draft a structured project status update using AI to synthesize inputs, then review and correct it before sending it to stakeholders.",
+      "description": "Build a status update from source notes. Flag delivery problems, unconfirmed dates and decisions that still need an owner.",
       "type": "skill-hub",
       "section": "ai-assisted-analysis",
       "status": "reviewed",
@@ -12914,7 +12914,7 @@
     {
       "url": "https://dkharlanau.github.io/skill-hub/ai-assisted-analysis/ai-assisted-test-case-generation-working-skill/",
       "title": "AI-Assisted Test Case Generation Working Skill",
-      "description": "Generate structured test cases with AI assistance, then validate coverage, edge cases, and traceability before adding them to a test plan.",
+      "description": "Generate tests from a requirement. Check the normal path, boundary values and a failure case against the original business goal.",
       "type": "skill-hub",
       "section": "ai-assisted-analysis",
       "status": "reviewed",
@@ -12953,7 +12953,7 @@
     {
       "url": "https://dkharlanau.github.io/skill-hub/ai-assisted-analysis/ai-output-review-working-skill/",
       "title": "AI Output Review Working Skill",
-      "description": "Review any AI-generated output for hallucinations, inconsistency, and hidden assumptions before using it for work decisions.",
+      "description": "Identify unsupported claims, missing evidence and privacy problems in AI output before deciding what to accept, revise or discard.",
       "type": "skill-hub",
       "section": "ai-assisted-analysis",
       "status": "reviewed",
@@ -12992,7 +12992,7 @@
     {
       "url": "https://dkharlanau.github.io/skill-hub/ai-assisted-analysis/ai-prompt-briefing-work-artifacts-working-skill/",
       "title": "AI Prompt Briefing for Work Artifacts Working Skill",
-      "description": "Write prompts that produce concrete, professional work artifacts rather than generic explanations, by structuring context, constraints, and output format.",
+      "description": "Write an AI brief that specifies the goal, audience, allowed sources, expected artifact and checks for a usable result.",
       "type": "skill-hub",
       "section": "ai-assisted-analysis",
       "status": "reviewed",
@@ -13148,7 +13148,7 @@
     {
       "url": "https://dkharlanau.github.io/skill-hub/ai-assisted-development/",
       "title": "AI-Assisted Development — Skill Group Index",
-      "description": "Practical skills for using AI safely and effectively in development work: repository context packing, coding-agent task design, code review, tool selection, and MCP workflows.",
+      "description": "Prepare repository context, define a coding agent task, choose MCP tools and check generated changes against the original request.",
       "type": "skill-hub",
       "section": "ai-assisted-development",
       "status": "reviewed",
@@ -13161,7 +13161,7 @@
     {
       "url": "https://dkharlanau.github.io/skill-hub/ai-assisted-development/ai-coding-agent-task-design/",
       "title": "AI Coding Agent Task Design",
-      "description": "Turn vague work into narrow, testable coding-agent tasks with one objective, relevant files, constraints, validation commands, done criteria, and stop conditions.",
+      "description": "Give a coding agent one objective, a small set of relevant files and an acceptance test that makes unintended changes visible.",
       "type": "skill-hub",
       "section": "ai-assisted-development",
       "status": "reviewed",
@@ -13200,7 +13200,7 @@
     {
       "url": "https://dkharlanau.github.io/skill-hub/ai-assisted-development/ai-generated-code-review/",
       "title": "AI-Generated Code Review",
-      "description": "Review AI-authored changes before merge: diff inspection, tests, security checks, public/private boundaries, architecture drift, and final merge checklist.",
+      "description": "Review generated code for changes outside the requested scope, missing tests and security problems before accepting the patch.",
       "type": "skill-hub",
       "section": "ai-assisted-development",
       "status": "reviewed",
@@ -13239,7 +13239,7 @@
     {
       "url": "https://dkharlanau.github.io/skill-hub/ai-assisted-development/ai-tool-selection-for-development/",
       "title": "AI Tool Selection for Development",
-      "description": "Select an AI coding tool for one development task. Compare access, repository context, review effort and evidence from a representative change.",
+      "description": "Match an AI development tool to a specific engineering problem. Consider repository access, data sensitivity and the cost of reviewing changes.",
       "type": "skill-hub",
       "section": "ai-assisted-development",
       "status": "reviewed",
@@ -13278,7 +13278,7 @@
     {
       "url": "https://dkharlanau.github.io/skill-hub/ai-assisted-development/mcp-development-workflow/",
       "title": "MCP Development Workflow",
-      "description": "Design and test an MCP development workflow. Define tools and their inputs, choose permissions and verify the result with a small reproducible task.",
+      "description": "Define the goal and permissions for an MCP development task. Check tool inputs, side effects and the evidence returned to the developer.",
       "type": "skill-hub",
       "section": "ai-assisted-development",
       "status": "reviewed",
@@ -13355,7 +13355,7 @@
     },
     {
       "url": "https://dkharlanau.github.io/skill-hub/architecture/",
-      "title": "Architecture Skills",
+      "title": "Architecture Skills for Solution Design",
       "description": "Practical working skills for solution architects: capability mapping, design review, decision records, non-functional requirements, and system context mapping.",
       "type": "skill-hub",
       "section": "architecture",
@@ -13411,7 +13411,7 @@
     },
     {
       "url": "https://dkharlanau.github.io/skill-hub/architecture/capability-mapping-working-skill/",
-      "title": "Capability Mapping",
+      "title": "Capability Mapping for Business Systems",
       "description": "Map what the organization does, what systems support it, and where gaps exist between business functions and technical enablement.",
       "type": "skill-hub",
       "section": "architecture",
@@ -13568,7 +13568,7 @@
     {
       "url": "https://dkharlanau.github.io/skill-hub/artifact-templates/",
       "title": "Artifact Templates — Reusable Templates for Skill Hub Skills",
-      "description": "Reusable Markdown templates for enterprise consulting and operations work. Data quality rules, root cause analysis notes, stakeholder briefs, architecture decision records, and more.",
+      "description": "Reuse Markdown templates for data quality rules, incident investigations, stakeholder briefs and architecture decisions.",
       "type": "skill-hub",
       "section": "artifact-templates.md",
       "status": "reviewed",
@@ -13581,7 +13581,7 @@
     {
       "url": "https://dkharlanau.github.io/skill-hub/business-analysis/",
       "title": "Business Analysis — Skill Group Index",
-      "description": "Practical working skills for business analysis: requirements elicitation, stakeholder analysis, process analysis, gap analysis, acceptance criteria, and business rules discovery.",
+      "description": "Choose a method for eliciting requirements, testing assumptions, mapping a process or agreeing acceptance criteria with stakeholders.",
       "type": "skill-hub",
       "section": "business-analysis",
       "status": "reviewed",
@@ -13594,7 +13594,7 @@
     {
       "url": "https://dkharlanau.github.io/skill-hub/business-analysis/acceptance-criteria-working-skill/",
       "title": "Acceptance Criteria Working Skill",
-      "description": "Define how to verify that a requirement is met, before work starts, so that delivery has an unambiguous pass/fail standard.",
+      "description": "Turn a business goal into acceptance criteria with observable outcomes, edge cases and a shared definition of success.",
       "type": "skill-hub",
       "section": "business-analysis",
       "status": "reviewed",
@@ -13984,7 +13984,7 @@
     {
       "url": "https://dkharlanau.github.io/skill-hub/dama-dmbok/",
       "title": "DAMA / Data — Practical Working Skills",
-      "description": "Practical working skills for data governance, quality root cause, metadata, master data, lineage, reference data, and integration interoperability. Usable tomorrow.",
+      "description": "Find skills for assigning data ownership, tracing quality failures and managing master data, metadata, lineage and integration.",
       "type": "skill-hub",
       "section": "dama-dmbok",
       "status": "reviewed",
@@ -14153,7 +14153,7 @@
     {
       "url": "https://dkharlanau.github.io/skill-hub/dama-dmbok/master-data-management-working-skill/",
       "title": "Master Data Management Working Skill",
-      "description": "Map master data domains, identify duplication and fragmentation, define golden record logic, and design replication governance.",
+      "description": "Trace a master data problem to the domain, owner, lifecycle stage and system responsible for correcting the record.",
       "type": "skill-hub",
       "section": "dama-dmbok",
       "status": "reviewed",
@@ -14192,7 +14192,7 @@
     {
       "url": "https://dkharlanau.github.io/skill-hub/dama-dmbok/metadata-management-working-skill/",
       "title": "Metadata Management Working Skill",
-      "description": "Catalog business, technical, and operational metadata. Identify gaps that block reporting, integration, or AI readiness. Produce a metadata inventory with ownership.",
+      "description": "Catalog business, technical and operational metadata and identify gaps that make a report or interface difficult to interpret.",
       "type": "skill-hub",
       "section": "dama-dmbok",
       "status": "reviewed",
@@ -14231,7 +14231,7 @@
     {
       "url": "https://dkharlanau.github.io/skill-hub/dama-dmbok/reference-data-management-working-skill/",
       "title": "Reference Data Management Working Skill",
-      "description": "Manage code lists, status values, and classification schemes. Prevent drift between systems. Design distribution and change control for reference data.",
+      "description": "Investigate a reference data problem by comparing code lists, owners, allowed values and the mappings used by downstream systems.",
       "type": "skill-hub",
       "section": "dama-dmbok",
       "status": "reviewed",
@@ -14270,7 +14270,7 @@
     {
       "url": "https://dkharlanau.github.io/skill-hub/decision-validation/",
       "title": "Decision & Validation — Skill Group Index",
-      "description": "Practical working skills for making evidence-based decisions and validating requirements: trade-off analysis, option comparison, risk dependency mapping, evidence-based recommendations, requirements review, traceability matrix drafting, and test scenario derivation.",
+      "description": "Compare options, challenge a recommendation, trace requirements to tests and identify risks that could change a decision.",
       "type": "skill-hub",
       "section": "decision-validation",
       "status": "reviewed",
@@ -14283,7 +14283,7 @@
     {
       "url": "https://dkharlanau.github.io/skill-hub/decision-validation/evidence-based-recommendation-working-skill/",
       "title": "Evidence-Based Recommendation Writing Working Skill",
-      "description": "Write recommendations that state what should be done, why it should be done, and what evidence supports the claim — so that approvers can decide without guessing.",
+      "description": "Explain a recommendation using the available evidence, identify the main uncertainty and specify which finding could change the decision.",
       "type": "skill-hub",
       "section": "decision-validation",
       "status": "reviewed",
@@ -14322,7 +14322,7 @@
     {
       "url": "https://dkharlanau.github.io/skill-hub/decision-validation/option-comparison-matrix-working-skill/",
       "title": "Option Comparison Matrix Working Skill",
-      "description": "Produce a structured comparison of options against weighted criteria so that stakeholders can see why one option is better without relying on narrative bias.",
+      "description": "Compare options against the same goal and constraints. Record the evidence behind each rating and test whether the decision changes with the weights.",
       "type": "skill-hub",
       "section": "decision-validation",
       "status": "reviewed",
@@ -14361,7 +14361,7 @@
     {
       "url": "https://dkharlanau.github.io/skill-hub/decision-validation/requirements-review-checklist-working-skill/",
       "title": "Requirements Review Checklist Working Skill",
-      "description": "Review requirements for completeness, consistency, testability, and feasibility before they are approved for implementation.",
+      "description": "Find problems in a requirement before handoff by checking scope, dependencies, testability and agreement on the expected outcome.",
       "type": "skill-hub",
       "section": "decision-validation",
       "status": "reviewed",
@@ -14568,8 +14568,8 @@
     },
     {
       "url": "https://dkharlanau.github.io/skill-hub/",
-      "title": "Skill Hub — Practical Working Skills for Enterprise Consultants and AI Agents",
-      "description": "A library of practical working skills for enterprise consultants, business analysts, data consultants, solution architects, integration architects, SAP AMS consultants, and AI agents. Not a glossary. Not a framework encyclopedia. Usable work skills.",
+      "title": "Skill Hub for Enterprise Analysis and Delivery",
+      "description": "Choose a practical skill for analysis, integration, SAP AMS, AI agents or delivery and check its inputs, example and expected output.",
       "type": "skill-hub",
       "section": "index.md",
       "status": "reviewed",
@@ -14634,7 +14634,7 @@
     {
       "url": "https://dkharlanau.github.io/skill-hub/integration-architecture/data-mesh-working-skill/",
       "title": "Data Mesh Working Skill",
-      "description": "Apply data mesh principles to SAP and enterprise landscapes by identifying domains, defining data products, assigning ownership, and choosing integration patterns.",
+      "description": "Map a data product to its domain, owner and consumers. Check which responsibilities stay local and which controls span the organization.",
       "type": "skill-hub",
       "section": "integration-architecture",
       "status": "reviewed",
@@ -14798,7 +14798,11 @@
       "last_reviewed": "",
       "last_modified_at": "2026-09-26",
       "author": "Dzmitryi Kharlanau",
-      "tags": [],
+      "tags": [
+        "integration",
+        "service levels",
+        "monitoring"
+      ],
       "expert_context": {
         "enabled": true,
         "domain": "sap-integration",
@@ -14881,7 +14885,7 @@
     {
       "url": "https://dkharlanau.github.io/skill-hub/problem-solving-operations/api-contract-troubleshooting-working-skill/",
       "title": "API Contract Troubleshooting — Working Skill",
-      "description": "A cross-domain method for finding API failures across request shape, authentication, routing, schema, business rules, response handling, and consumer expectations.",
+      "description": "Trace an API failure from the caller to the provider. Check request context, authentication, routing, schema and the first broken expectation.",
       "type": "skill-hub",
       "section": "problem-solving-operations",
       "status": "reviewed",
@@ -15037,7 +15041,7 @@
     {
       "url": "https://dkharlanau.github.io/skill-hub/problem-solving-operations/business-rule-ownership-analysis-working-skill/",
       "title": "Business Rule Ownership Analysis — Working Skill",
-      "description": "A practical method to identify important business rules, their source, owner, enforcement points, exceptions, conflicts, and change path across enterprise systems.",
+      "description": "Identify the owner and source of a business rule, locate each enforcement point and check how the rule changes across systems.",
       "type": "skill-hub",
       "section": "problem-solving-operations",
       "status": "reviewed",
@@ -15076,7 +15080,7 @@
     {
       "url": "https://dkharlanau.github.io/skill-hub/problem-solving-operations/configuration-drift-analysis-working-skill/",
       "title": "Configuration Drift Analysis — Working Skill",
-      "description": "A cross-domain method for explaining why environments or systems behave differently by comparing effective configuration, version, feature state, dependencies, and deployment history.",
+      "description": "Compare effective configuration across environments and trace a difference in behavior to a setting, dependency or deployment.",
       "type": "skill-hub",
       "section": "problem-solving-operations",
       "status": "reviewed",
@@ -15154,7 +15158,7 @@
     {
       "url": "https://dkharlanau.github.io/skill-hub/problem-solving-operations/cross-system-ownership-working-skill/",
       "title": "Cross-System Ownership — Working Skill",
-      "description": "Make ownership explicit across business outcomes, data, integrations, controls, incidents, changes, and end-to-end validation.",
+      "description": "Trace a process across system boundaries and agree on the scope of each team’s responsibility for data, integration, incidents and validation.",
       "type": "skill-hub",
       "section": "problem-solving-operations",
       "status": "reviewed",
@@ -15349,7 +15353,7 @@
     {
       "url": "https://dkharlanau.github.io/skill-hub/problem-solving-operations/decision-facilitation-working-skill/",
       "title": "Decision Facilitation — Working Skill",
-      "description": "A cross-domain method for turning an ambiguous enterprise discussion into a clear decision with options, evidence, trade-offs, assumptions, owners, and follow-up actions.",
+      "description": "Turn an open discussion into a decision by naming the owner, evaluating options and recording conditions that would reopen the choice.",
       "type": "skill-hub",
       "section": "problem-solving-operations",
       "status": "reviewed",
@@ -15466,7 +15470,7 @@
     {
       "url": "https://dkharlanau.github.io/skill-hub/problem-solving-operations/evidence-driven-troubleshooting-working-skill/",
       "title": "Evidence-Driven Troubleshooting — Working Skill",
-      "description": "A product-neutral troubleshooting method for reproducing failures, isolating the first failing layer, testing hypotheses, changing safely, and validating recovery.",
+      "description": "Reproduce a failure, isolate the first unexpected result and record the evidence that confirms or rules out each suspected cause.",
       "type": "skill-hub",
       "section": "problem-solving-operations",
       "status": "reviewed",
@@ -15505,7 +15509,7 @@
     {
       "url": "https://dkharlanau.github.io/skill-hub/problem-solving-operations/exception-strategy-working-skill/",
       "title": "Exception Strategy — Working Skill",
-      "description": "Design how expected exceptions are detected, classified, routed, corrected, approved, retried, reconciled, and learned from.",
+      "description": "Choose how to handle a failed business step in context. Decide when to retry, escalate or wait for an owner to correct the record.",
       "type": "skill-hub",
       "section": "problem-solving-operations",
       "status": "reviewed",
@@ -15661,7 +15665,7 @@
     {
       "url": "https://dkharlanau.github.io/skill-hub/problem-solving-operations/operational-metrics-alert-triage-working-skill/",
       "title": "Operational Metrics & Alert Triage — Working Skill",
-      "description": "A practical method to turn technical alerts into business-impact triage, identify useful signals, reduce noise, assign ownership, and improve monitoring after each incident.",
+      "description": "Trace an alert to the affected process, estimate the impact and decide whether the signal calls for escalation or closer observation.",
       "type": "skill-hub",
       "section": "problem-solving-operations",
       "status": "reviewed",
@@ -15700,7 +15704,7 @@
     {
       "url": "https://dkharlanau.github.io/skill-hub/problem-solving-operations/release-readiness-working-skill/",
       "title": "Release Readiness — Working Skill",
-      "description": "A cross-domain method for deciding whether a change is ready to move into production based on scope, evidence, dependencies, rollback, monitoring, ownership, and business acceptance.",
+      "description": "Assess release readiness using evidence for risky changes, unresolved defects, recovery options and the person responsible for the decision.",
       "type": "skill-hub",
       "section": "problem-solving-operations",
       "status": "reviewed",
@@ -15739,7 +15743,7 @@
     {
       "url": "https://dkharlanau.github.io/skill-hub/problem-solving-operations/service-dependency-mapping-working-skill/",
       "title": "Service Dependency Mapping — Working Skill",
-      "description": "A cross-domain method for mapping the runtime dependencies behind a business capability, including APIs, queues, data, identity, jobs, platforms, owners, and failure impact.",
+      "description": "Map a business outcome to its services, APIs and queues. Check how a delay or failure in each dependency would affect delivery.",
       "type": "skill-hub",
       "section": "problem-solving-operations",
       "status": "reviewed",
@@ -15778,7 +15782,7 @@
     {
       "url": "https://dkharlanau.github.io/skill-hub/problem-solving-operations/solution-option-evaluation-working-skill/",
       "title": "Solution Option Evaluation — Working Skill",
-      "description": "Compare materially different solution options against outcomes, constraints, quality attributes, risk, reversibility, and operating cost before selecting a direction.",
+      "description": "Compare options against required outcomes, constraints, cost and risk. Record the evidence behind the choice and what would change it.",
       "type": "skill-hub",
       "section": "problem-solving-operations",
       "status": "reviewed",
@@ -15856,7 +15860,7 @@
     {
       "url": "https://dkharlanau.github.io/skill-hub/productivity-execution-control/",
       "title": "Productivity and Execution Control — Skill Group Index",
-      "description": "Practical working skills for planning work, clarifying tasks, triaging priorities, escalating blockers, reviewing execution, tracking follow-ups, managing checklists, generating assessment workbooks, and controlling scope.",
+      "description": "Clarify tasks, prioritize competing requests, track follow-up work and decide when a blocker needs escalation.",
       "type": "skill-hub",
       "section": "productivity-execution-control",
       "status": "reviewed",
@@ -15986,7 +15990,7 @@
     {
       "url": "https://dkharlanau.github.io/skill-hub/productivity-execution-control/follow-up-tracking-working-skill/",
       "title": "Follow-Up Tracking Working Skill",
-      "description": "Track commitments made in meetings and messages so nothing is forgotten, every promise has an owner and a deadline, and accountability is visible.",
+      "description": "Track a commitment from the original meeting to closure. Agree on the goal, owner and due date and check the evidence of completion.",
       "type": "skill-hub",
       "section": "productivity-execution-control",
       "status": "reviewed",
@@ -16025,7 +16029,7 @@
     {
       "url": "https://dkharlanau.github.io/skill-hub/productivity-execution-control/priority-triage-working-skill/",
       "title": "Priority Triage Working Skill",
-      "description": "Compare tasks by impact, urgency, and effort to decide what to do now, what to do next, and what to decline or defer so capacity is allocated to the highest-value work.",
+      "description": "When several tasks are urgent, compare the cost of delay, effort and impact. The goal is to choose what starts now and what can wait.",
       "type": "skill-hub",
       "section": "productivity-execution-control",
       "status": "reviewed",
@@ -16103,7 +16107,7 @@
     {
       "url": "https://dkharlanau.github.io/skill-hub/productivity-execution-control/task-clarification-working-skill/",
       "title": "Task Clarification Working Skill",
-      "description": "Turn a vague or ambiguous task into a clear, actionable work item with defined inputs, outputs, success criteria, and ownership so the assignee can start immediately.",
+      "description": "Clarify a vague request by agreeing on its goal, inputs and expected output. Confirm the owner and the evidence needed to meet the commitment.",
       "type": "skill-hub",
       "section": "productivity-execution-control",
       "status": "reviewed",
@@ -16181,7 +16185,7 @@
     {
       "url": "https://dkharlanau.github.io/skill-hub/quality-rules/",
       "title": "Quality Rules — What Makes a Skill Hub Page Good or Bad",
-      "description": "Quality criteria for Skill Hub pages. Good page criteria, weak page warning signs, anti-generic writing rules, public-safety rules, agent-readiness rules, artifact-readiness rules, and link quality rules.",
+      "description": "Review a Skill Hub page for a clear task, usable inputs, decisions, a worked example and a result that a person or agent can check.",
       "type": "skill-hub",
       "section": "quality-rules.md",
       "status": "reviewed",
@@ -16194,7 +16198,7 @@
     {
       "url": "https://dkharlanau.github.io/skill-hub/sap-ams/",
       "title": "SAP AMS / Operations — Skill Group Index",
-      "description": "Practical working skills for SAP Application Management Services and operations: incident triage, root cause analysis, change impact, knowledge capture, recurring ticket patterns, and draft technical diagnostics.",
+      "description": "Investigate SAP incidents, trace recurring failures, assess change impact and preserve the evidence that the next support team will need.",
       "type": "skill-hub",
       "section": "sap-ams",
       "status": "reviewed",
@@ -16402,7 +16406,7 @@
     {
       "url": "https://dkharlanau.github.io/skill-hub/skill-page-template/",
       "title": "Skill Page Template — Standard Structure for Skill Hub Pages",
-      "description": "The standard template for all Skill Hub pages. Defines the required sections, their purpose, and quality criteria. Use this when creating or reviewing skill pages.",
+      "description": "Use a consistent structure for a skill page and check that the inputs, procedure, decision rules and expected result fit the task.",
       "type": "skill-hub",
       "section": "skill-page-template.md",
       "status": "reviewed",
@@ -16428,7 +16432,7 @@
     {
       "url": "https://dkharlanau.github.io/skill-hub/systems-analysis/interface-requirement-analysis-working-skill/",
       "title": "Interface Requirement Analysis Working Skill",
-      "description": "Define what data crosses a system boundary, in which direction, under what conditions, and with what quality and error-handling requirements.",
+      "description": "Define an interface by its business goal, source and target responsibilities, field meanings and behavior when a request fails.",
       "type": "skill-hub",
       "section": "systems-analysis",
       "status": "reviewed",
@@ -16467,7 +16471,7 @@
     {
       "url": "https://dkharlanau.github.io/skill-hub/systems-analysis/state-lifecycle-analysis-working-skill/",
       "title": "State and Lifecycle Analysis Working Skill",
-      "description": "Map the states an entity passes through, the events that trigger transitions, and the conditions that must hold at each stage so that no invalid state reaches production.",
+      "description": "Map the states of a business object, identify events that move it between states and check which transitions are allowed.",
       "type": "skill-hub",
       "section": "systems-analysis",
       "status": "reviewed",
@@ -16506,7 +16510,7 @@
     {
       "url": "https://dkharlanau.github.io/skill-hub/testing-quality-delivery/",
       "title": "Testing, QA, and Delivery Validation — Skill Group Index",
-      "description": "Practical working skills for testing, quality assurance, and delivery validation: test case design, regression planning, defect triage, QA review, deployment readiness, UAT preparation, test evidence review, and release risk assessment.",
+      "description": "Select test cases, investigate defects, plan regression coverage and decide which evidence is sufficient for release sign-off.",
       "type": "skill-hub",
       "section": "testing-quality-delivery",
       "status": "reviewed",
@@ -16558,7 +16562,7 @@
     {
       "url": "https://dkharlanau.github.io/skill-hub/testing-quality-delivery/deployment-readiness-checklist-working-skill/",
       "title": "Deployment Readiness Checklist Working Skill",
-      "description": "Confirm that every prerequisite for safe deployment is complete: tests passed, rollback plan ready, stakeholders informed, monitoring active.",
+      "description": "Check whether a deployment can proceed by reviewing prerequisites, unresolved problems, validation steps and the rollback decision.",
       "type": "skill-hub",
       "section": "testing-quality-delivery",
       "status": "reviewed",
@@ -16597,7 +16601,7 @@
     {
       "url": "https://dkharlanau.github.io/skill-hub/testing-quality-delivery/qa-review-sign-off-working-skill/",
       "title": "QA Review and Sign-Off Working Skill",
-      "description": "Run a structured quality gate review before release: verify test coverage, defect status, documentation completeness, and risk acceptance.",
+      "description": "Review test results, unresolved problems and known gaps before recording who can sign off and what the approval covers.",
       "type": "skill-hub",
       "section": "testing-quality-delivery",
       "status": "reviewed",
@@ -16636,7 +16640,7 @@
     {
       "url": "https://dkharlanau.github.io/skill-hub/testing-quality-delivery/regression-test-planning-working-skill/",
       "title": "Regression Test Planning Working Skill",
-      "description": "Select what to retest based on change risk, impact area, and historical defect density so regression effort is focused and defensible.",
+      "description": "Trace a change to affected processes and choose regression tests that cover the most costly failure modes within the release goal.",
       "type": "skill-hub",
       "section": "testing-quality-delivery",
       "status": "reviewed",
@@ -16753,7 +16757,7 @@
     {
       "url": "https://dkharlanau.github.io/skill-hub/testing-quality-delivery/test-evidence-review-working-skill/",
       "title": "Test Evidence Review Working Skill",
-      "description": "Review executed test evidence for completeness, accuracy, and traceability so the test record is audit-ready and credible.",
+      "description": "Check a test result against its stated goal. Match the inputs, expected outcome and observed behavior to evidence a reviewer can reproduce.",
       "type": "skill-hub",
       "section": "testing-quality-delivery",
       "status": "reviewed",
@@ -16831,7 +16835,7 @@
     {
       "url": "https://dkharlanau.github.io/skill-hub/work-documentation-handover/",
       "title": "Work Documentation and Handover — Skill Group Index",
-      "description": "Practical working skills for writing handover notes, decision summaries, action logs, process documentation, incident records, knowledge articles, runbooks, status updates, and lessons learned.",
+      "description": "Turn meeting notes into commitments, record a decision, prepare a handover and write procedures that another team can follow.",
       "type": "skill-hub",
       "section": "work-documentation-handover",
       "status": "reviewed",
@@ -17039,7 +17043,7 @@
     {
       "url": "https://dkharlanau.github.io/skill-hub/work-documentation-handover/meeting-notes-to-action-log-working-skill/",
       "title": "Meeting Notes to Action Log Working Skill",
-      "description": "Convert raw meeting notes into a structured action log with owners, deadlines, and dependencies so decisions become executable tasks.",
+      "description": "Extract decisions, tasks and unresolved problems from meeting notes. Preserve uncertainty when no owner or deadline was agreed.",
       "type": "skill-hub",
       "section": "work-documentation-handover",
       "status": "reviewed",

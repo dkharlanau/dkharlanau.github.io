@@ -1,7 +1,7 @@
 ---
 layout: default
-title: "Audit Trails"
-description: "SAP audit evidence explained: security audit logs, change documents, table logging, read access logging, and transport history."
+title: "Audit Trails and Change Records in SAP"
+description: "Compare the scope of security logs, change documents, table logging and read access logs before choosing evidence for an SAP audit."
 permalink: /atlas/sap/audit-trails/
 atlas_section: sap
 domain: SAP operations

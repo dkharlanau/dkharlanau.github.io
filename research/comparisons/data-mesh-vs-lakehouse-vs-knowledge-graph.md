@@ -48,6 +48,8 @@ next_actions:
 
 How do data mesh, data lakehouse, and knowledge graph paradigms differ, and which fits SAP-centric enterprise data architecture?
 
+The comparison covers three questions with different scopes. The practical finding is that assigning an owner, storing the data and tracing its relationships can require different decisions in the same project.
+
 ## Short answer
 
 Data lakehouse is the pragmatic baseline for most SAP-centric enterprises today: it centralizes structured and unstructured data from SAP and non-SAP sources into a queryable layer (Snowflake, Databricks, Azure Synapse). Data mesh is an organizational pattern that decentralizes data ownership to domain teams, treating data as a product; it is powerful but requires significant cultural change. Knowledge graph adds a semantic relationship layer on top of either, enabling AI-driven queries and network analysis. For most SAP teams, the recommended path is: (1) lakehouse for centralized analytics, (2) knowledge graph for cross-domain AI and relationship queries, (3) data mesh principles applied selectively to domains that are mature enough to own their data products.

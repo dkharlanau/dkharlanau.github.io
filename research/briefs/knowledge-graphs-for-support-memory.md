@@ -48,6 +48,8 @@ next_actions:
 
 Can knowledge graphs improve how SAP AMS teams store, query, and reason about operational memory compared to traditional document stores or vector databases?
 
+Limit the scope to a repeated incident. Follow the links between the symptom, affected service and earlier fix, then check whether the same conditions still hold.
+
 ## Short answer
 
 Knowledge graphs excel at relationship-heavy queries that span multiple entities and systems: "Which customers are affected by this supplier delay?" or "What incidents involved both material master changes and pricing procedure updates?" For these queries, graph traversals outperform vector similarity or keyword search. However, building a knowledge graph requires upfront schema design (ontology), which is a barrier for teams used to unstructured document stores. The pragmatic approach is: keep runbooks and KEDB in a document/vector store for similarity search, and add a knowledge graph layer for cross-domain relationship queries and AI reasoning (GraphRAG).

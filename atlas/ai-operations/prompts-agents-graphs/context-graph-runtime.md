@@ -1,7 +1,7 @@
 ---
 layout: default
-title: "Context Graphs for Enterprise Agents: Live, Synced, and Traceable Context"
-description: "A practical context-graph architecture: route between live MCP/API reads and synced data, preserve authorization and provenance, and evaluate retrieval with an SAP example."
+title: "Context Graphs for Enterprise Agents with Live and Synced Data"
+description: "Choose between live API reads and synced records for an SAP agent. Trace permissions, provenance and retrieval quality through a worked case."
 permalink: /atlas/ai-operations/prompts-agents-graphs/context-graph-runtime/
 atlas_section: ai-operations
 domain: Enterprise AI architecture
@@ -39,7 +39,7 @@ related:
 <article class="section note-detail atlas-page">
   <header class="note-header">
     <p class="eyebrow">Architecture decision · Enterprise agent context</p>
-    <h1>Context graphs: selecting evidence for an enterprise agent</h1>
+    <h1>Context Graphs for Enterprise Agents with Live and Synced Data</h1>
     <p class="note-subtitle">Connecting an agent to ten systems does not give it ten systems' worth of understanding. The hard part is choosing the right evidence, under the right identity, before the answer becomes too slow, stale, expensive, or unsafe.</p>
     <div class="atlas-pill-row">{% include atlas/status-badge.html %}</div>
   </header>

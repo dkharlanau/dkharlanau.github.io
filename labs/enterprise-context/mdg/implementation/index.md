@@ -1,7 +1,7 @@
 ---
 layout: default
 title: "SAP MDG Implementation and Presales Guide — Enterprise Context Lab"
-description: "A practical MDG implementation sequence: ownership, data model, workflow, data quality, replication, testing, operating model, failure modes, and presales questions."
+description: "Plan an SAP MDG implementation from domain ownership and model design through workflow, quality checks, replication and cutover tests."
 permalink: /labs/enterprise-context/mdg/implementation/
 status: draft
 verified: false

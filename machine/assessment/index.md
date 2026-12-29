@@ -1,7 +1,7 @@
 ---
 layout: default
 title: "SAP Lead Assessment — Machine Access"
-description: "Machine-readable access to SAP Lead assessment cases, schemas, practice contracts, and the local read-only MCP server."
+description: "Retrieve a synthetic SAP Lead assessment problem with its schema, practice contract and evidence through static files or the local read-only MCP server."
 permalink: /machine/assessment/
 status: draft
 verified: false

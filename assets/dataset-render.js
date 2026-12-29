@@ -5,6 +5,12 @@
     return;
   }
 
+  // Omit a field only when the static lead already contains its exact value.
+  const inLead = (key, value) => {
+    const field = document.querySelector(`.dataset-entry-lead [data-record-field="${key}"]`);
+    return field && typeof value === 'string' && field.textContent === value;
+  };
+
   const insertAfter = (target, node) => {
     const parent = target.parentNode;
     if (!parent) return;
@@ -34,11 +40,16 @@
   };
 
   const renderList = (items) => {
-    if (!items || !items.length) return null;
+    // DAMA fields such as scope, signals and outcomes also use prose or named groups.
+    if (items == null) return null;
+    if (!Array.isArray(items)) {
+      return typeof items === 'object' ? renderObject(items) : el('p', 'dataset-lead', String(items));
+    }
+    if (!items.length) return null;
     const ul = el('ul', 'dataset-list');
     items.forEach((item) => {
       const li = el('li');
-      if (typeof item === 'string' || typeof item === 'number') {
+      if (item !== null && typeof item !== 'object') {
         li.textContent = String(item);
       } else {
         li.appendChild(renderObject(item));
@@ -137,7 +148,7 @@
     const overview = renderOverview(data);
     if (overview) container.appendChild(renderSection('Overview', overview));
 
-    if (data.decision_question) {
+    if (data.decision_question && !inLead('decision_question', data.decision_question)) {
       container.appendChild(renderSection('Decision Question', el('p', 'dataset-lead', data.decision_question)));
     }
 
@@ -388,7 +399,7 @@
     const container = el('div', 'dataset-view dataset-view--signal');
 
     const signalIntro = el('div', 'dataset-signal-intro');
-    if (data.intent) signalIntro.appendChild(el('p', 'dataset-lead', data.intent));
+    if (data.intent && !inLead('intent', data.intent)) signalIntro.appendChild(el('p', 'dataset-lead', data.intent));
     const signalMeta = renderPills([data.theme, data.published_on].filter(Boolean));
     if (signalMeta) signalIntro.appendChild(signalMeta);
     if (signalIntro.childNodes.length) container.appendChild(renderSection('Signal', signalIntro));
@@ -480,7 +491,7 @@
     ];
 
     priorityKeys.forEach((key) => {
-      if (!(key in data)) return;
+      if (!(key in data) || inLead(key, data[key])) return;
       const value = data[key];
       if (Array.isArray(value)) {
         const list = renderList(value);

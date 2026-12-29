@@ -1,6 +1,6 @@
 ---
 layout: default
-title: "SAP Business One"
+title: "SAP Business One for Small Businesses"
 description: "SAP Business One explained: its ERP scope for small businesses, core business objects, deployment database options, and integration and extension model."
 permalink: /atlas/sap/sap-business-one/
 atlas_section: sap

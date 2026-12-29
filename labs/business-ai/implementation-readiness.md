@@ -1,7 +1,7 @@
 ---
 layout: default
 title: "Is an AI workflow ready for release?"
-description: "A practical enterprise AI implementation readiness framework covering evals, safeguards, traces, logs, monitoring, release, rollback, ownership, and improvement loops."
+description: "Decide whether an AI workflow can go live. Review evaluation cases, failure traces, safeguards, monitoring and recovery responsibilities."
 permalink: /labs/business-ai/implementation-readiness/
 status: reviewed
 verified: true

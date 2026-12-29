@@ -1,7 +1,7 @@
 ---
 layout: default
 title: "Human Approval Workflows"
-description: "Design the approval step for an AI-assisted action. Identify who can approve, what evidence they see and which change their approval covers."
+description: "Set the scope of human approval for an AI action. Identify who can approve, what they see and which changes require a fresh decision."
 permalink: /atlas/sap/human-approval-workflows/
 atlas_section: sap
 domain: SAP operations

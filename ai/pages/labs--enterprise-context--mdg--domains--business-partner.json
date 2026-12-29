@@ -3,7 +3,7 @@
   "id": "https://dkharlanau.github.io/labs/enterprise-context/mdg/domains/business-partner/#knowledge",
   "url": "https://dkharlanau.github.io/labs/enterprise-context/mdg/domains/business-partner/",
   "title": "Governing customers and suppliers in SAP MDG",
-  "description": "Deep domain engineering for shared Business Partner identity and customer/supplier organizational extensions.",
+  "description": "Trace SAP MDG customer and supplier problems to shared Business Partner identity, role data or a missing organizational extension.",
   "language": "en",
   "author": {
     "id": "https://dkharlanau.github.io/#dkharlanau",

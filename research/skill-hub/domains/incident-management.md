@@ -1,10 +1,13 @@
 ---
+topics: ["skill-hub", "incident-management"]
 title: "Domain Research: Incident Management"
 robots: noindex
 sitemap: false
 ---
 
 # Incident Management
+
+Scope the response around the affected service and its users. State which functions are still available before assigning a response role or opening a coordination channel.
 
 ## Research question
 

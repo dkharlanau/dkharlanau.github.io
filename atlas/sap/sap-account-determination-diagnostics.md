@@ -1,7 +1,7 @@
 ---
 layout: default
 title: "SAP Revenue Account Determination"
-description: "How SAP Sales billing connects pricing and master data to revenue G/L accounts, and how to trace an unexpected account without mixing separate FI logic."
+description: "Trace a revenue account in SAP Sales billing through the scope of account determination, pricing inputs and relevant master data."
 permalink: /atlas/sap/sap-account-determination-diagnostics/
 atlas_section: sap
 domain: SAP operations

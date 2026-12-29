@@ -1,10 +1,15 @@
 ---
+topics: ["skill-hub", "quality-gate-map"]
 title: "Synthesis: Quality Gate Map"
 robots: noindex
 sitemap: false
 ---
 
 # Quality Gate Map
+
+What question must a reviewer answer before accepting the work?
+
+**Next action** · Name one observable reason to stop, then check whether the proposed gate would catch it.
 
 ## Scope and limitations
 

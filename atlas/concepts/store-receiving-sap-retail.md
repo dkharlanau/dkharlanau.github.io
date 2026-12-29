@@ -2,7 +2,7 @@
 
 title: Store Receiving in SAP Retail
 layout: default
-description: A practical explanation of store receiving as the point where retail logistics becomes sellable inventory.
+description: "What is the scope of store receiving in SAP Retail? A posted receipt is not a guarantee that the stock is ready to sell."
 permalink: /atlas/concepts/store-receiving-sap-retail/
 atlas_section: concepts
 domain: Retail operations

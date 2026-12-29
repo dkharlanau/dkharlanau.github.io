@@ -49,6 +49,8 @@ semantic_links:
 
 **Scope and confidence.** The numerical examples are synthetic, use EUR, and first exclude VAT, withholding tax, exchange differences, discounts and special postings so the accounting logic stays visible. Actual tax rules, account determination, bank steps, payment programs and available Fiori apps depend on configuration, jurisdiction and S/4HANA edition/release. This is a source-backed learning draft awaiting human review.
 
+The first problem to solve is who owes money to whom. Take one invoice, identify the open amount and ask which later event would clear it.
+
 ## First, understand five everyday accounting words
 
 - **Asset**

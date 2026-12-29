@@ -1,7 +1,7 @@
 ---
 layout: default
 title: "AI Ready — Embeddings and Vector Search"
-description: "A practical guide to embeddings, similarity search, vector databases, metadata filters, hybrid retrieval, and when exact search is better."
+description: "Diagnose a retrieval problem by comparing the question with the returned passages, metadata filters and results from lexical and vector search."
 permalink: /labs/ai-ready/engineering/embeddings-vector-search/
 status: draft
 verified: false
@@ -137,6 +137,8 @@ Test chunking against retrieval evals rather than copying a fixed token number f
 **Use hybrid search when:** both methods solve different important eval cases.
 
 **Do not use a vector database when:** a small exact dataset, SQL query, key-value lookup, or normal search already solves the task.
+
+Check one failed query against the original paragraph. If the answer crosses a chunk boundary, repeat the search with that paragraph intact.
 
 ## Practice
 

@@ -71,7 +71,12 @@ A boolean cannot distinguish an ineligible candidate from missing or stale input
 
 ## Short technical specification
 
-> Pattern: Specification | Entry: normalized BP candidate | Interface: ZIF_BP_SPECIFICATION~IS_SATISFIED_BY | Side effects: none | Result: eligible/ineligible | Caller owns rejection message.
+- **Pattern** · Specification
+- **Entry** · normalized BP candidate
+- **Interface** · `ZIF_BP_SPECIFICATION~IS_SATISFIED_BY`
+- **Side effects** · none
+- **Result** · eligible/ineligible
+- **Rejection message** · owned by the caller.
 
 **Where it fits:** ABAP: delegate to a class that can be tested by ABAP Unit. RAP: use the predicate from a validation or feature-control implementation, but report failure through RAP's own structures. In CAP, a separate pure function may be called from an appropriate event handler; map its result according to that service’s validation and error contract.
 

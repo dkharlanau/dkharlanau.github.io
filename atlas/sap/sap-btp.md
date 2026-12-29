@@ -4,7 +4,7 @@ btp_reader: true
 hide_global_cta: true
 hide_site_share: true
 title: "SAP BTP — Decisions, Services and Working Architectures"
-description: "16 decision trees for SAP BTP: Cloud Foundry vs Kyma, CAP/RAP, mobile SDKs and offline, 94 service-map entries, minimum solution stacks, contract gates and eight practical pilots."
+description: "Use SAP BTP decision trees to compare runtimes, CAP and RAP, integration routes and mobile options, then check the service map."
 permalink: /atlas/sap/sap-btp/
 atlas_section: sap
 domain: SAP operations
@@ -34,7 +34,7 @@ related:
 <nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/labs/">Learning Labs</a></li><li aria-current="page">BTP Architecture</li></ol></nav>
 <article class="research-canvas signavio-reader btp-reader btp-handbook btp-decisions" aria-label="SAP BTP decisions and working architectures">
 <header class="research-canvas__hero signavio-reader__hero">
-<div class="research-canvas__hero-copy"><p class="research-canvas__eyebrow">SAP BTP / Practical architecture</p><h1>Choose the right service.<br />Know how it works.</h1><p>From a business requirement to a small, defensible architecture: decisions, dependencies, configuration and failure tests.</p><div class="btp-actions"><a href="#runtime-tree">Cloud Foundry or Kyma?</a><a href="#mobile">Mobile and offline</a><a href="#service-map">Explore 94 entries</a><a href="#practice">Build a pilot</a></div></div>
+<div class="research-canvas__hero-copy"><p class="research-canvas__eyebrow">SAP BTP / Practical architecture</p><h1>Choose the right service.<br />Know how it works.</h1><p>SAP BTP is a platform for building and integrating applications. Set the scope with one requirement, then check service availability and regional limitations before testing the design.</p><div class="btp-actions"><a href="#runtime-tree">Cloud Foundry or Kyma?</a><a href="#mobile">Mobile and offline</a><a href="#service-map">Explore 94 entries</a><a href="#practice">Build a pilot</a></div></div>
 <aside class="research-canvas__signal" aria-label="Guide contents"><p>The working map</p><div class="research-canvas__signal-line"><span>16</span><strong>Decision trees</strong></div><div class="research-canvas__signal-line"><span>94</span><strong>Service-map entries</strong></div><div class="research-canvas__signal-line"><span>06</span><strong>Minimum compositions</strong></div><div class="research-canvas__signal-line"><span>08</span><strong>Practical pilots</strong></div></aside>
 </header>
 <nav class="research-canvas__inventory signavio-reader__toc" id="reading-map" aria-label="Architecture questions"><header><p class="research-canvas__eyebrow">Reading routes</p><h2>Open the decision you cannot yet explain.</h2></header><div class="signavio-reader__toc-grid">

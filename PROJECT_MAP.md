@@ -3,6 +3,51 @@
 Compact map of `dkharlanau.github.io`.
 Last updated: 2026-08-18.
 
+## Local change review
+
+Run from the repository root. These commands make no model calls and never push, merge, submit URLs or change publishing settings.
+
+| Question | Local command |
+|---|---|
+| Which publication warnings need work? | `scripts/site warnings --refresh` audits the current production build. Use `scripts/site warnings` to read the last snapshot. |
+| Where does a generated dataset page come from? | `scripts/site map /datasets/view/ams/ams-050/` identifies the record, manifest and generator. |
+| What did I change, including staged, unstaged and untracked paths? | `python3 scripts/site_map.py` |
+| What does the branch change? | `python3 scripts/site_map.py --base <local-ref>` |
+| Which routes load a shared asset? | `python3 scripts/site_map.py assets/css/article-engine.css` |
+| Which file owns this page? | `python3 scripts/site_map.py /labs/enterprise-context/sales-order/` |
+| Which focused checks apply? | Append `--check` to run the suggested local commands. Inspect any unclassified paths. |
+| Where is a mechanism taught? | `python3 scripts/site_review.py find shipping point --limit 3` |
+| Which released source supports it? | `python3 scripts/site_review.py brief sales-order --step DET-SD-SHIPPING-POINT` |
+| Does a compiled article reproduce? | `python3 scripts/site_review.py check pricing` or `check sales-order` |
+| What does the reader see? | `python3 scripts/site_review.py visual sales-order` builds a fresh local `_site`, then checks desktop and narrow layouts. Other Labs routes use the standard visual smoke test with external requests blocked. |
+
+The map uses the normalized content model for Markdown and HTML sources with resolved permalinks. It follows literal data references, includes, layouts, known generator owners and component registry entries. Shared-template consumers are conservative possibilities. Actual asset consumers come from HTML in the last `_site` snapshot, which can be missing or stale. It does not evaluate Liquid branches, client-side imports, aliases, text substitutions or every generator. A removed file or an empty impact set needs manual review. A clean result from `--check` only covers the listed checks.
+
+Two disposable indexes live under `reports/local-review/`. `site-map.json` stores routes, template dependencies, incoming links and rendered resource references. `coverage.json` holds the Labs audit described in the repository at `scripts/article-engine/ARCHITECTURE.md`. Source content fingerprints include uncommitted changes. Built HTML uses size and nanosecond modification time. Use `--refresh` to force a scan. Checks and builds always run afresh. `impact.json` contains the latest plan and each run has separate logs. The ordinary terminal summary is usually sufficient. For a source dispute pass a single mechanism, matching evidence and missing inputs. For a visual dispute pass the actual screenshot. No token or billing estimate is inferred from file sizes.
+
+`visual` requires local Bundler dependencies, Playwright Core 1.55.0 and Chrome. It replaces the generated site in the current checkout. Keep a baseline in a separate output directory. Build the release-only downloads and structured metadata separately as described in AGENTS.md. The portable Decision Desk includes the skills and reference files. The repository scripts require the site checkout.
+
+### Review warnings on the Mac
+
+1. Build the checkout and run `scripts/site warnings --refresh`. The command requires a built `_site`. It never rebuilds the site or changes the baseline. An outstanding warning gives a nonzero exit and still produces a report.
+2. Save `reports/content-quality.json` outside the build, for example with `cp reports/content-quality.json reports/local-review/before.json`. Grouping uses the native rule, content model and owning directory. Use `--historical` for the older backlog. Use `--limit 5` to keep output short.
+3. Use `scripts/site map` on one representative path. Check the template and data first. A directory needs working destinations, a table needs field and usage guidance, and a worked example needs a relevant source. Preserve review and indexing flags. An illustrative case cannot verify a product claim.
+4. After a dataset change run `python3 bin/generate_dataset_pages.py --preserve-landing` and inspect the diff. After rebuilding, run `node tests/dataset_reader.browser.mjs _site` for the narrow header, structured fields, keyboard navigation and raw JSON fallback.
+5. Run `scripts/site warnings --refresh --before reports/local-review/before.json`. Review `reports/local-review/warnings.json` for resolved and introduced findings, missing pages, model changes and publication drift. The comparison uses the current baseline for both reports. Use the same baseline and quality configuration throughout. A changed model still needs a reader-task review. Compare the actual rendered output and run the normal publication gates separately.
+
+### Local maintenance commands
+
+| Task | Command | Review |
+| --- | --- | --- |
+| Suggest taxonomy | `scripts/site topics` | Reads the native missing-topic findings and proposes collection and page slugs for Skill Hub, its research notes and glossary entries. No network calls or source writes. |
+| Apply a reviewed subset | `scripts/site topics --apply reports/local-review/approved.json` | Copy selected objects from `reports/local-review/topics.json` into a separate JSON array without editing their values. Inspect the diff. Existing tags and topics are left alone. A changed hash, duplicate or unexpected path stops preflight. Writes are per file. Check Git after any interruption. |
+| Maintain the dataset reader | `python3 bin/generate_dataset_pages.py --preserve-landing` | The manifest identifies the records. Curate directory titles and descriptions plus optional page titles, descriptions and checks in `scripts/dataset_reading.json`. Use `collection/id` keys. Keep record names, data and citations in their original sources. Test regeneration with `python3 -m pytest -q tests/test_dataset_research_references.py`. |
+| Check a content-only batch | `scripts/site preserve --base <local-ref>` | After regeneration, compare the working tree with an exact local commit. Review `reports/local-review/preservation.json`. The command flags additions as well as losses. Inspect deliberate inventory changes separately. |
+| Review mixed markup | `python3 scripts/review_markdown_tables.py --site-dir _site` | Render each flagged source table with bundled Kramdown and compare every cell, its order and links with the built page. Visual and accessibility checks remain separate. The rendered Markdown gate runs this automatically. |
+| Require an empty queue | `scripts/site warnings --strict --refresh --before reports/local-review/before.json` | After rebuilding, fail on every warning, including a previously resolved baseline finding. The default publication gate stays unchanged. The JSON comparison separates `historical_resolved` and `historical_returned` from new regressions. |
+
+The preservation check compares Atlas and verified page identities, review state, expert context, retrieval edges, dataset paths and actual Career Factory decisions. It separately compares the homepage and profile sources, podcast queue and index, expert links, audit policy and baseline byte for byte. It ignores revised prose and timestamps on generated exports. It reports heuristic skill suggestions and derived workbook priorities separately for review. Those two counts are advisory. Check changed downloads, rendered links, layout and actual reader interaction separately. Neither a clean audit nor intact mappings certify the claims in an article.
+
 ## Product Architecture
 
 The public repository has many physical directories, but the site is organised around six product areas. The sixth area is a non-commercial practice layer kept on legacy URLs. Do not mirror every directory in the global navigation.

@@ -1,6 +1,6 @@
 ---
 layout: default
-title: "EDI"
+title: "EDI Document Exchange in SAP"
 description: "Follow an EDI business document between trading partners. Connect message standards, mapping and acknowledgements to IDocs and SAP Integration Suite."
 permalink: /atlas/sap/edi/
 atlas_section: sap

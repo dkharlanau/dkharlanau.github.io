@@ -1,7 +1,7 @@
 ---
 layout: default
-title: "Embedded Analytics"
-description: "Follow a KPI from an SAP S/4HANA CDS model to an analytical query and report. See where a separate analytics platform fits."
+title: "Embedded Analytics in SAP S/4HANA"
+description: "Trace a KPI from an S/4HANA CDS model to a report and check whether its scope calls for embedded analytics or a separate analytics platform."
 permalink: /atlas/sap/embedded-analytics/
 atlas_section: sap
 domain: SAP operations

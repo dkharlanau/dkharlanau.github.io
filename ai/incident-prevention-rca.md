@@ -5,5 +5,6 @@ description: "Canonical AI routing page for incident recurrence reduction, root-
 permalink: /ai/incident-prevention-rca/
 intent_id: incident-prevention-rca
 last_modified_at: 2026-04-20
+content_model: "landing_page"
 ---
 {% include ai-intent-page.html %}

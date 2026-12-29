@@ -23,7 +23,7 @@ dataset_detail_page: true
   </div>
 </div>
 
-<div class="neub-card dataset-entry-lead">Understand why initial retrieval is not enough and how reranking helps an agent select the most relevant and safe knowledge.</div>
+<div class="neub-card dataset-entry-lead"><strong>Purpose</strong> · <span data-record-field="intent">Understand why initial retrieval is not enough and how reranking helps an agent select the most relevant and safe knowledge.</span><p><strong>Try it</strong> · Reranking is not a substitute for retrieval. Verify that the supporting passage reached the candidate list.</p></div>
 
 <div class="dataset-grid dataset-grid--wide">
   <div class="neub-card">

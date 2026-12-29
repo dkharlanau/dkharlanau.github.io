@@ -8,16 +8,16 @@
     "skills": 43,
     "tracks": 6,
     "lab_pages": 429,
-    "mapped": 240,
+    "mapped": 241,
     "excluded": 4,
-    "needs_decision": 185,
-    "decision_coverage_percent": 56.9
+    "needs_decision": 184,
+    "decision_coverage_percent": 57.1
   },
   "track_stats": {
     "sales": {
       "label": "Sales & O2C",
       "skills": 7,
-      "lab_routes": 20
+      "lab_routes": 21
     },
     "logistics": {
       "label": "Procurement & Logistics",
@@ -269,28 +269,27 @@
       "reason": "",
       "suggested_skills": [
         {
-          "skill_id": "integration-patterns",
+          "skill_id": "ai-retrieval",
           "score": 3,
           "matched_terms": [
-            "guide",
-            "practical",
-            "search"
-          ]
-        },
-        {
-          "skill_id": "ai-retrieval",
-          "score": 2,
-          "matched_terms": [
+            "diagnose",
             "ready",
             "retrieval"
           ]
         },
         {
-          "skill_id": "integration-recovery",
+          "skill_id": "agent-skill-evaluation",
           "score": 2,
           "matched_terms": [
-            "guide",
-            "when"
+            "engineering",
+            "results"
+          ]
+        },
+        {
+          "skill_id": "ai-agents-mcp",
+          "score": 1,
+          "matched_terms": [
+            "ready"
           ]
         }
       ]
@@ -390,19 +389,19 @@
           ]
         },
         {
-          "skill_id": "delivery-observability",
+          "skill_id": "ai-retrieval",
           "score": 2,
           "matched_terms": [
-            "design",
-            "user"
+            "assistant",
+            "ready"
           ]
         },
         {
-          "skill_id": "integration-patterns",
+          "skill_id": "integration-development",
           "score": 2,
           "matched_terms": [
-            "guide",
-            "practical"
+            "problem",
+            "when"
           ]
         }
       ]
@@ -410,7 +409,7 @@
     {
       "source_file": "labs/ai-ready/engineering/models.md",
       "route": "/labs/ai-ready/engineering/models/",
-      "title": "AI Ready — Models",
+      "title": "AI Ready models for different tasks and budgets",
       "state": "needs_decision",
       "career_impact": "undeclared",
       "skills": [],
@@ -427,16 +426,17 @@
           ]
         },
         {
-          "skill_id": "ai-evaluation",
-          "score": 3,
+          "skill_id": "ai-retrieval",
+          "score": 4,
           "matched_terms": [
-            "evaluation",
+            "different",
+            "evidence",
             "model",
             "ready"
           ]
         },
         {
-          "skill_id": "ai-readiness",
+          "skill_id": "ai-evaluation",
           "score": 3,
           "matched_terms": [
             "evaluation",
@@ -846,6 +846,16 @@
       "reason": "",
       "suggested_skills": [
         {
+          "skill_id": "delivery-testing",
+          "score": 4,
+          "matched_terms": [
+            "evidence",
+            "practice",
+            "test",
+            "when"
+          ]
+        },
+        {
           "skill_id": "ai-data-governance",
           "score": 3,
           "matched_terms": [
@@ -862,15 +872,6 @@
             "ready",
             "retrieval"
           ]
-        },
-        {
-          "skill_id": "delivery-testing",
-          "score": 3,
-          "matched_terms": [
-            "evidence",
-            "practice",
-            "when"
-          ]
         }
       ]
     },
@@ -884,6 +885,16 @@
       "reason": "",
       "suggested_skills": [
         {
+          "skill_id": "ai-readiness",
+          "score": 4,
+          "matched_terms": [
+            "boundary",
+            "evals",
+            "model",
+            "ready"
+          ]
+        },
+        {
           "skill_id": "ai-retrieval",
           "score": 4,
           "matched_terms": [
@@ -894,20 +905,11 @@
           ]
         },
         {
-          "skill_id": "ai-evaluation",
+          "skill_id": "ai-agents-mcp",
           "score": 3,
           "matched_terms": [
-            "evals",
-            "model",
-            "ready"
-          ]
-        },
-        {
-          "skill_id": "ai-readiness",
-          "score": 3,
-          "matched_terms": [
-            "evals",
-            "model",
+            "agents",
+            "problems",
             "ready"
           ]
         }
@@ -924,29 +926,29 @@
       "suggested_skills": [
         {
           "skill_id": "ai-agents-mcp",
-          "score": 3,
+          "score": 4,
           "matched_terms": [
             "agents",
+            "change",
             "ready",
             "tools"
-          ]
-        },
-        {
-          "skill_id": "ai-retrieval",
-          "score": 3,
-          "matched_terms": [
-            "assistant",
-            "ready",
-            "retrieval"
           ]
         },
         {
           "skill_id": "integration-recovery",
           "score": 3,
           "matched_terms": [
-            "idempotency",
+            "duplicate",
             "operations",
             "practice"
+          ]
+        },
+        {
+          "skill_id": "ai-retrieval",
+          "score": 2,
+          "matched_terms": [
+            "assistant",
+            "ready"
           ]
         }
       ]
@@ -961,34 +963,32 @@
       "reason": "",
       "suggested_skills": [
         {
-          "skill_id": "ai-readiness",
-          "score": 6,
-          "matched_terms": [
-            "before",
-            "cases",
-            "choosing",
-            "evals",
-            "model",
-            "ready"
-          ]
-        },
-        {
           "skill_id": "ai-evaluation",
           "score": 4,
           "matched_terms": [
-            "before",
+            "evals",
+            "model",
+            "quality",
+            "ready"
+          ]
+        },
+        {
+          "skill_id": "ai-readiness",
+          "score": 4,
+          "matched_terms": [
+            "cases",
             "evals",
             "model",
             "ready"
           ]
         },
         {
-          "skill_id": "ai-security",
+          "skill_id": "agent-skill-evaluation",
           "score": 3,
           "matched_terms": [
+            "against",
             "model",
-            "ready",
-            "same"
+            "task"
           ]
         }
       ]
@@ -1003,27 +1003,28 @@
       "reason": "",
       "suggested_skills": [
         {
+          "skill_id": "ai-retrieval",
+          "score": 3,
+          "matched_terms": [
+            "diagnose",
+            "ready",
+            "retrieval"
+          ]
+        },
+        {
+          "skill_id": "ai-agents-mcp",
+          "score": 2,
+          "matched_terms": [
+            "problems",
+            "ready"
+          ]
+        },
+        {
           "skill_id": "ai-evaluation",
           "score": 2,
           "matched_terms": [
             "evals",
             "ready"
-          ]
-        },
-        {
-          "skill_id": "ai-readiness",
-          "score": 2,
-          "matched_terms": [
-            "evals",
-            "ready"
-          ]
-        },
-        {
-          "skill_id": "ai-retrieval",
-          "score": 2,
-          "matched_terms": [
-            "ready",
-            "retrieval"
           ]
         }
       ]
@@ -2238,31 +2239,35 @@
       "reason": "",
       "suggested_skills": [
         {
+          "skill_id": "lead-answer",
+          "score": 5,
+          "matched_terms": [
+            "decision",
+            "evidence",
+            "here",
+            "start",
+            "your"
+          ]
+        },
+        {
+          "skill_id": "sales-o2c",
+          "score": 5,
+          "matched_terms": [
+            "assessment",
+            "explain",
+            "index",
+            "logistics",
+            "one"
+          ]
+        },
+        {
           "skill_id": "integration-patterns",
           "score": 4,
           "matched_terms": [
             "decision",
+            "explain",
             "integration",
-            "practical",
             "process"
-          ]
-        },
-        {
-          "skill_id": "ai-readiness",
-          "score": 3,
-          "matched_terms": [
-            "process",
-            "start",
-            "weak"
-          ]
-        },
-        {
-          "skill_id": "delivery-lifecycle",
-          "score": 3,
-          "matched_terms": [
-            "assessment",
-            "start",
-            "test"
           ]
         }
       ]
@@ -2768,30 +2773,32 @@
       "reason": "",
       "suggested_skills": [
         {
-          "skill_id": "sales-o2c",
+          "skill_id": "ai-business-value",
           "score": 4,
           "matched_terms": [
             "business",
-            "control",
-            "map",
-            "processes"
+            "owner",
+            "process",
+            "use"
           ]
         },
         {
           "skill_id": "ai-readiness",
-          "score": 3,
+          "score": 4,
           "matched_terms": [
             "business",
-            "control",
-            "process"
+            "process",
+            "start",
+            "use"
           ]
         },
         {
-          "skill_id": "delivery-observability",
-          "score": 3,
+          "skill_id": "integration-patterns",
+          "score": 4,
           "matched_terms": [
-            "control",
-            "end-to-end",
+            "business",
+            "choose",
+            "pattern",
             "process"
           ]
         }
@@ -3012,6 +3019,15 @@
       "reason": "",
       "suggested_skills": [
         {
+          "skill_id": "lead-decision",
+          "score": 3,
+          "matched_terms": [
+            "architecture",
+            "choice",
+            "compare"
+          ]
+        },
+        {
           "skill_id": "ai-agents-mcp",
           "score": 2,
           "matched_terms": [
@@ -3026,21 +3042,13 @@
             "architecture",
             "business"
           ]
-        },
-        {
-          "skill_id": "integration-deployment",
-          "score": 2,
-          "matched_terms": [
-            "architecture",
-            "business"
-          ]
         }
       ]
     },
     {
       "source_file": "labs/business-ai/vertical-context.md",
       "route": "/labs/business-ai/vertical-context/",
-      "title": "Business AI Vertical Context — Adapt the Route to the Operating Reality",
+      "title": "Business AI vertical context and operating constraints",
       "state": "mapped",
       "career_impact": "mapped",
       "skills": [
@@ -3053,7 +3061,7 @@
     {
       "source_file": "labs/enterprise-assurance/certification-catalog/index.md",
       "route": "/labs/enterprise-assurance/certification-catalog/",
-      "title": "Enterprise Certification Catalog — What Each Certificate Actually Proves",
+      "title": "Enterprise certification catalog and audit evidence",
       "state": "mapped",
       "career_impact": "mapped",
       "skills": [
@@ -4719,7 +4727,7 @@
     {
       "source_file": "labs/enterprise-context/integrations/business-partner-api/index.md",
       "route": "/labs/enterprise-context/integrations/business-partner-api/",
-      "title": "SAP Business Partner API — Data Model, Segments, CVI and Integration Design",
+      "title": "SAP Business Partner API, roles and integration design",
       "state": "mapped",
       "career_impact": "mapped",
       "skills": [
@@ -5605,29 +5613,34 @@
       "reason": "",
       "suggested_skills": [
         {
-          "skill_id": "integration-recovery",
-          "score": 3,
+          "skill_id": "integration-ownership",
+          "score": 5,
           "matched_terms": [
-            "design",
-            "integration",
-            "monitoring"
+            "across",
+            "architecture",
+            "data",
+            "decision",
+            "integration"
+          ]
+        },
+        {
+          "skill_id": "ai-agents-mcp",
+          "score": 4,
+          "matched_terms": [
+            "architecture",
+            "change",
+            "governance",
+            "layer"
           ]
         },
         {
           "skill_id": "logistics-mdg",
-          "score": 3,
+          "score": 4,
           "matched_terms": [
-            "decisions",
+            "data",
             "governance",
-            "mdg"
-          ]
-        },
-        {
-          "skill_id": "agent-skill-evaluation",
-          "score": 2,
-          "matched_terms": [
-            "engineering",
-            "runtime"
+            "mdg",
+            "model"
           ]
         }
       ]
@@ -5655,28 +5668,25 @@
       "reason": "",
       "suggested_skills": [
         {
-          "skill_id": "delivery-cicd",
-          "score": 3,
+          "skill_id": "ai-agents-mcp",
+          "score": 2,
           "matched_terms": [
-            "how",
-            "rules",
-            "what"
+            "architecture",
+            "problems"
           ]
         },
         {
           "skill_id": "lead-decision",
-          "score": 3,
+          "score": 2,
           "matched_terms": [
             "architecture",
-            "through",
-            "what"
+            "through"
           ]
         },
         {
           "skill_id": "logistics-mdg",
-          "score": 3,
+          "score": 2,
           "matched_terms": [
-            "business",
             "mdg",
             "replication"
           ]
@@ -5718,34 +5728,31 @@
       "suggested_skills": [
         {
           "skill_id": "logistics-mdg",
-          "score": 6,
+          "score": 5,
           "matched_terms": [
             "business",
             "data",
-            "downstream",
             "master-data",
             "mdg",
             "model"
           ]
         },
         {
-          "skill_id": "delivery-testing",
-          "score": 4,
+          "skill_id": "ai-readiness",
+          "score": 3,
           "matched_terms": [
-            "boundaries",
             "business",
             "data",
-            "design"
+            "model"
           ]
         },
         {
-          "skill_id": "sales-o2c",
-          "score": 4,
+          "skill_id": "logistics-master-data",
+          "score": 3,
           "matched_terms": [
             "business",
             "data",
-            "impact",
-            "index"
+            "engineering"
           ]
         }
       ]
@@ -5801,10 +5808,11 @@
       "suggested_skills": [
         {
           "skill_id": "integration-deployment",
-          "score": 4,
+          "score": 5,
           "matched_terms": [
             "architecture",
             "cloud",
+            "constraints",
             "deployment",
             "public"
           ]
@@ -5819,11 +5827,11 @@
           ]
         },
         {
-          "skill_id": "integration-cleancore",
+          "skill_id": "ai-agents-mcp",
           "score": 2,
           "matched_terms": [
             "architecture",
-            "boundaries"
+            "governance"
           ]
         }
       ]
@@ -5839,23 +5847,14 @@
       "suggested_skills": [
         {
           "skill_id": "sales-o2c",
-          "score": 5,
+          "score": 6,
           "matched_terms": [
             "business",
             "customer",
+            "data",
             "index",
             "map",
             "organizational"
-          ]
-        },
-        {
-          "skill_id": "integration-patterns",
-          "score": 4,
-          "matched_terms": [
-            "business",
-            "partner",
-            "practical",
-            "supplier"
           ]
         },
         {
@@ -5863,9 +5862,18 @@
           "score": 4,
           "matched_terms": [
             "business",
+            "data",
             "mdg",
-            "ownership",
             "partner"
+          ]
+        },
+        {
+          "skill_id": "integration-ownership",
+          "score": 3,
+          "matched_terms": [
+            "business",
+            "data",
+            "owns"
           ]
         }
       ]
@@ -5905,36 +5913,33 @@
       "reason": "",
       "suggested_skills": [
         {
-          "skill_id": "logistics-mdg",
-          "score": 6,
+          "skill_id": "sales-o2c",
+          "score": 5,
           "matched_terms": [
-            "business",
-            "downstream",
+            "data",
+            "index",
+            "logistics",
+            "map",
+            "organizational"
+          ]
+        },
+        {
+          "skill_id": "logistics-mdg",
+          "score": 4,
+          "matched_terms": [
+            "data",
             "master-data",
             "mdg",
-            "ownership",
             "process"
           ]
         },
         {
-          "skill_id": "integration-observability",
-          "score": 5,
+          "skill_id": "integration-ownership",
+          "score": 3,
           "matched_terms": [
-            "business",
-            "ownership",
-            "process",
-            "proof",
-            "technical"
-          ]
-        },
-        {
-          "skill_id": "sales-o2c",
-          "score": 4,
-          "matched_terms": [
-            "business",
-            "index",
+            "data",
             "logistics",
-            "map"
+            "owns"
           ]
         }
       ]
@@ -5961,13 +5966,21 @@
       "reason": "",
       "suggested_skills": [
         {
+          "skill_id": "ai-security",
+          "score": 3,
+          "matched_terms": [
+            "architecture",
+            "data",
+            "model"
+          ]
+        },
+        {
           "skill_id": "integration-cleancore",
-          "score": 4,
+          "score": 3,
           "matched_terms": [
             "architecture",
             "clean-core",
-            "extension",
-            "side-by-side"
+            "extension"
           ]
         },
         {
@@ -5975,16 +5988,8 @@
           "score": 3,
           "matched_terms": [
             "architecture",
-            "cloud",
-            "extension"
-          ]
-        },
-        {
-          "skill_id": "integration-ownership",
-          "score": 2,
-          "matched_terms": [
-            "across",
-            "architecture"
+            "extension",
+            "model"
           ]
         }
       ]
@@ -5999,25 +6004,27 @@
       "reason": "",
       "suggested_skills": [
         {
+          "skill_id": "integration-ownership",
+          "score": 2,
+          "matched_terms": [
+            "data",
+            "where"
+          ]
+        },
+        {
+          "skill_id": "lead-decision",
+          "score": 2,
+          "matched_terms": [
+            "should",
+            "value"
+          ]
+        },
+        {
           "skill_id": "logistics-mdg",
           "score": 2,
           "matched_terms": [
-            "decisions",
+            "data",
             "mdg"
-          ]
-        },
-        {
-          "skill_id": "ai-evaluation",
-          "score": 1,
-          "matched_terms": [
-            "routing"
-          ]
-        },
-        {
-          "skill_id": "integration-deployment",
-          "score": 1,
-          "matched_terms": [
-            "decisions"
           ]
         }
       ]
@@ -6101,33 +6108,30 @@
       "suggested_skills": [
         {
           "skill_id": "logistics-mdg",
-          "score": 7,
+          "score": 5,
           "matched_terms": [
-            "data",
             "mdg",
             "model",
-            "operating",
             "ownership",
-            "quality"
+            "quality",
+            "replication"
           ]
         },
         {
           "skill_id": "ai-evaluation",
-          "score": 4,
+          "score": 3,
           "matched_terms": [
             "architecture",
-            "failure",
             "model",
             "quality"
           ]
         },
         {
           "skill_id": "integration-deployment",
-          "score": 4,
+          "score": 3,
           "matched_terms": [
             "architecture",
             "model",
-            "operating",
             "ownership"
           ]
         }
@@ -6197,31 +6201,30 @@
       "suggested_skills": [
         {
           "skill_id": "logistics-mdg",
-          "score": 5,
+          "score": 4,
           "matched_terms": [
-            "business",
-            "downstream",
+            "data",
             "master-data",
             "mdg",
             "replication"
           ]
         },
         {
-          "skill_id": "delivery-release",
+          "skill_id": "ai-data-governance",
           "score": 3,
           "matched_terms": [
-            "business",
-            "change",
-            "one"
+            "data",
+            "lineage",
+            "master"
           ]
         },
         {
           "skill_id": "sales-o2c",
           "score": 3,
           "matched_terms": [
-            "business",
+            "data",
             "index",
-            "one"
+            "master"
           ]
         }
       ]
@@ -6246,20 +6249,20 @@
           ]
         },
         {
+          "skill_id": "ai-business-value",
+          "score": 3,
+          "matched_terms": [
+            "decision",
+            "quality",
+            "value"
+          ]
+        },
+        {
           "skill_id": "logistics-master-data",
           "score": 3,
           "matched_terms": [
             "mrp",
             "procurement",
-            "sales"
-          ]
-        },
-        {
-          "skill_id": "logistics-tm",
-          "score": 3,
-          "matched_terms": [
-            "end-to-end",
-            "logistics",
             "sales"
           ]
         }
@@ -7168,19 +7171,12 @@
       "source_file": "labs/enterprise-context/sales-order/index.html",
       "route": "/labs/enterprise-context/sales-order/",
       "title": "Sales Order",
-      "state": "needs_decision",
+      "state": "mapped",
       "career_impact": "undeclared",
-      "skills": [],
-      "reason": "",
-      "suggested_skills": [
-        {
-          "skill_id": "sales-o2c",
-          "score": 1,
-          "matched_terms": [
-            "index"
-          ]
-        }
-      ]
+      "skills": [
+        "sales-o2c"
+      ],
+      "reason": ""
     },
     {
       "source_file": "labs/enterprise-context/sales-processes/control-plane/index.html",

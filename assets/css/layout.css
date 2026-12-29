@@ -268,6 +268,10 @@ img:where(.home-profile__portrait) {
 .faq-canvas .decision-table { max-width: 100%; overflow-x: auto; }
 .page-content:has(> .note-detail) { padding-top: clamp(1rem, 3vw, 2rem); }
 .page-content > .note-detail { display: block; padding-block: 0 var(--space-6); }
+/* Markdown headings directly under main sit outside the article reader. */
+.page-content--knowledge > :is(h2, h3, h4)[id] {
+  scroll-margin-top: calc(var(--header-height) + var(--space-5));
+}
 .note-detail > .note-article, .note-detail .note-body { min-width: 0; }
 .note-detail .note-backlink { margin-block: 0 var(--space-5); }
 .breadcrumbs a:focus-visible, .ps-breadcrumbs a:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 3px; }

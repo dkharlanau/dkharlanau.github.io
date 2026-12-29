@@ -1,7 +1,7 @@
 ---
 layout: default
 title: "SAP Lead Assessment Master Workbook"
-description: "Download a complete SAP Lead Excel preparation workbook generated from assessment requirements, the Career Roadmap, and every Lab page in Career Factory."
+description: "Use the SAP Lead assessment workbook to connect each practice problem to a skill, record evidence and plan the next study session."
 permalink: /labs/templates/sap-lead-assessment-prep/
 status: needs_verification
 verified: false
@@ -57,6 +57,8 @@ The workbook is generated and validated by the site build process before publica
 - **How to Use** — the preparation rules.
 
 The workbook uses the current `_data/career/assessment_requirements.yml`, `_data/career/roadmap.yml`, and `/ai/career-factory.json`. Preparation status stays in the downloaded workbook; it is not uploaded to the site.
+
+One limitation of a coverage count is that it cannot show whether you can explain a decision. Pick a case, hide the answer and name the observation that would change your diagnosis.
 
 ## How to prepare
 

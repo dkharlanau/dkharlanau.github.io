@@ -6,6 +6,7 @@ import { execFileSync } from 'node:child_process';
 import { mkdir, stat, writeFile } from 'node:fs/promises';
 import { extname, resolve, sep } from 'node:path';
 import process from 'node:process';
+import { pathToFileURL } from 'node:url';
 import { inspectPortraitFrames, screenshotPlan } from './lib/visual_details.mjs';
 
 const DEFAULT_ROUTES = [
@@ -67,6 +68,7 @@ function parseArgs(argv) {
     if (arg === '--site-dir') out.siteDir = argv[++i];
     else if (arg === '--output-dir') out.outputDir = argv[++i];
     else if (arg === '--routes') out.routes = argv[++i].split(',').map((v) => v.trim()).filter(Boolean);
+    else if (arg === '--local-only') out.localOnly = true;
     else if (arg === '--changed-from') out.changedFrom = argv[++i] || '';
   }
   return out;
@@ -428,6 +430,10 @@ async function main() {
         locale: 'en-US',
       });
 
+      if (args.localOnly) {
+        await context.route('**/*', request => new URL(request.request().url()).origin === baseUrl
+          ? request.continue() : request.abort());
+      }
       for (const route of args.routes) {
         const page = await context.newPage();
         const pageErrors = [];
@@ -560,7 +566,9 @@ async function main() {
   if (failures.length) process.exitCode = 1;
 }
 
-main().catch((error) => {
+export { launchBrowser, startStaticServer };
+
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) main().catch((error) => {
   console.error(`Visual smoke test could not run: ${error.stack || error.message}`);
   process.exitCode = 2;
 });

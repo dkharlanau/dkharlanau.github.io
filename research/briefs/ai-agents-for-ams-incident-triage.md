@@ -48,6 +48,8 @@ next_actions:
 
 Can AI agents reliably classify, route, and enrich SAP AMS incidents without introducing new risks?
 
+The scope ends at the handoff to a support engineer. Compare what an agent can extract from a ticket with what requires live system evidence.
+
 ## Short answer
 
 An assistant can propose a classification, retrieve relevant material and help prepare a handoff. Whether it does so reliably for a particular queue requires testing against representative cases. I would begin with a read-only proposal and human review, while keeping production changes behind existing authorisation and approval controls. A human reviewer and read-only access reduce some risks; neither proves the workflow safe.

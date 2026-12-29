@@ -1,7 +1,7 @@
 ---
 layout: default
 title: "Developer Tooling Landscape Map"
-description: "A landscape map of developer tooling around SAP for operational navigation."
+description: "Choose SAP development tools by task, from editing code and inspecting APIs to tracking errors and reviewing a transport."
 permalink: /atlas/maps/developer-tooling-landscape-map/
 atlas_section: maps
 domain: SAP operations

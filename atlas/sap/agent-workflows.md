@@ -1,6 +1,6 @@
 ---
 layout: default
-title: "Agent Workflows"
+title: "Agent Workflows with Tools and Controls"
 description: "Design an AI agent workflow around a defined task. Choose its tools, validation steps, approval points and recovery path."
 permalink: /atlas/sap/agent-workflows/
 atlas_section: sap

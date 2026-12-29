@@ -23,7 +23,7 @@ dataset_detail_page: true
   </div>
 </div>
 
-<div class="neub-card dataset-entry-lead">Understand how structured agentic bytes become a long-term personal asset you can explain, reuse, sell, and build products on.</div>
+<div class="neub-card dataset-entry-lead"><strong>Purpose</strong> · <span data-record-field="intent">Understand how structured agentic bytes become a long-term personal asset you can explain, reuse, sell, and build products on.</span><p><strong>Try it</strong> · A personal note is not a general rule. Record when the judgment applies and which evidence would change it.</p></div>
 
 <div class="dataset-grid dataset-grid--wide">
   <div class="neub-card">

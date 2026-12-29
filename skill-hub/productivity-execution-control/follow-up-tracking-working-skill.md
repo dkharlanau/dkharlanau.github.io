@@ -1,11 +1,13 @@
 ---
+topics: ["productivity-execution-control", "follow-up-tracking"]
 layout: default
 title: "Follow-Up Tracking Working Skill"
-description: "Track commitments made in meetings and messages so nothing is forgotten, every promise has an owner and a deadline, and accountability is visible."
+description: "Track a commitment from the original meeting to closure. Agree on the goal, owner and due date and check the evidence of completion."
 permalink: /skill-hub/productivity-execution-control/follow-up-tracking-working-skill/
 last_modified_at: 2026-06-12
 status: reviewed
 verified: true
+evidence_urls: ["/scenarios/vendor-supplier-master-data-procurement-issues/"]
 ---
 
 <nav class="breadcrumbs" aria-label="Breadcrumb">
@@ -21,6 +23,7 @@ verified: true
   <p class="eyebrow">Skill Hub — Productivity and Execution Control</p>
   <h1>Follow-Up Tracking Working Skill</h1>
   <p class="lead">Capture and track every commitment made in meetings and messages so nothing is forgotten, every promise has an owner and a deadline, and accountability is visible to the whole team.</p>
+  <p><strong>Example</strong> · Turn the <a href="{{ page.evidence_urls.first | escape }}">supplier case</a> into a follow-up with the purchasing data owner. Request confirmation against the affected organization and set a time to recheck the order.</p>
 
   <section>
     <h2>What this skill is for</h2>

@@ -1,7 +1,8 @@
 ---
+topics: ["glossary", "procure-to-pay"]
 layout: default
 title: "Procure to Pay (P2P)"
-description: "Definition of Procure to Pay (P2P) in SAP and enterprise operations."
+description: "Follow the scope of procure to pay in SAP, from a purchase request and order through goods receipt, invoice verification and payment."
 permalink: /atlas/glossary/procure-to-pay/
 last_modified_at: 2026-06-13
 defined_term: "Procure to Pay"
@@ -36,6 +37,7 @@ sitemap: false
 
     <h2>Why it matters</h2>
     <p>P2P touches procurement, inventory, finance, and vendor master data. Master-data inconsistencies or approval bottlenecks often produce repeated support incidents.</p>
+    <p>For a blocked invoice, check the order item and recorded receipts first. The relevant evidence depends on whether the purchase covers goods or services.</p>
 
     <h2>Related terms</h2>
     <ul>

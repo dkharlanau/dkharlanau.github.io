@@ -1,8 +1,9 @@
 ---
+topics: ["problem-solving-operations", "exception-strategy"]
 author: "Dzmitryi Kharlanau"
 layout: default
 title: "Exception Strategy — Working Skill"
-description: "Design how expected exceptions are detected, classified, routed, corrected, approved, retried, reconciled, and learned from."
+description: "Choose how to handle a failed business step in context. Decide when to retry, escalate or wait for an owner to correct the record."
 permalink: /skill-hub/problem-solving-operations/exception-strategy-working-skill/
 last_modified_at: 2026-12-13
 last_reviewed: 2026-12-13

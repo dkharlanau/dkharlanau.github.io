@@ -1,4 +1,5 @@
 ---
+topics: ["sap-ams", "operational-knowledge-capture"]
 layout: default
 title: "Operational Knowledge Capture — Working Skill"
 description: "Turn firefighting into reusable knowledge: capture what was done, why it worked, and when it applies."
@@ -6,6 +7,7 @@ permalink: /skill-hub/sap-ams/operational-knowledge-capture-working-skill/
 last_modified_at: 2026-06-09
 status: reviewed
 verified: true
+evidence_urls: ["/atlas/automation/operational-memory-for-sap-ams/"]
 ---
 
 <nav class="breadcrumbs" aria-label="Breadcrumb">
@@ -21,6 +23,7 @@ verified: true
   <p class="eyebrow">Skill Hub — SAP AMS / Operations</p>
   <h1>Operational Knowledge Capture</h1>
   <p class="lead">Turn firefighting into reusable knowledge: capture what was done, why it worked, and when it applies.</p>
+  <p><strong>Example</strong> · Apply the <a href="{{ page.evidence_urls.first | escape }}">operational memory guide</a> after recovery. Save the decisive observation and the conditions under which the same fix would be unsafe.</p>
 
   <section>
     <h2>What this skill is for</h2>

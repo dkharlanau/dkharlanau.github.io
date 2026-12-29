@@ -1,6 +1,6 @@
 ---
 layout: default
-title: "Governance Drift: How to detect degradation early and respond without panic fixes"
+title: "Detecting and responding to data governance drift"
 description: "Governance Drift: How to detect degradation early and respond without panic fixes"
 permalink: /datasets/view/DAMA/db_governance_drift_detection_response_v0_1/
 sitemap: true
@@ -23,7 +23,7 @@ dataset_detail_page: true
   </div>
 </div>
 
-<div class="neub-card dataset-entry-lead">Governance Drift: How to detect degradation early and respond without panic fixes</div>
+<div class="neub-card dataset-entry-lead">Governance Drift: How to detect degradation early and respond without panic fixes<p><strong>Use this question to frame the decision</strong></p><p data-record-field="decision_question">How do we detect governance drift early and apply the right intervention (process, ownership, rules, tooling) without increasing bypass risk?</p></div>
 
 <div class="dataset-grid dataset-grid--wide">
   <div class="neub-card">

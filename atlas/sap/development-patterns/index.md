@@ -190,7 +190,7 @@ Tests:
   </section>
 
   <section class="research-canvas__inventory" id="architecture-review-template">
-    <header><p class="research-canvas__eyebrow">Common language</p><h2>Write the pattern into an architecture decision.</h2><p>A name helps only when the transaction owner, contract, rejected alternative and acceptance tests are explicit.</p></header>
+    <header><p class="research-canvas__eyebrow">Related design resources</p><h2>Write the pattern into an architecture decision.</h2><p>A name helps only when the transaction owner, contract, rejected alternative and acceptance tests are explicit.</p></header>
     <div class="research-route-list">
       <a href="/atlas/sap/development-patterns/design-review/"><span>ADR</span><strong>Design review template</strong><small>Copy a structured architecture decision with context, failure model, alternatives and test contract.</small><i class="material-symbols-outlined" aria-hidden="true">article</i></a>
       <a href="/atlas/sap/development-patterns/manifest.json"><span>JSON</span><strong>16 worked patterns manifest</strong><small>Stable pattern IDs and canonical detail URLs for developer tools and assistants.</small><i class="material-symbols-outlined" aria-hidden="true">data_object</i></a>

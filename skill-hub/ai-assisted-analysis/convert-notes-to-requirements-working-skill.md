@@ -1,4 +1,5 @@
 ---
+topics: ["ai-assisted-analysis", "convert-notes-to-requirements"]
 layout: default
 title: "Convert Notes to Requirements Working Skill"
 description: "Turn raw meeting notes, interview transcripts, and ticket comments into structured requirements without losing the nuance that matters."
@@ -6,6 +7,7 @@ permalink: /skill-hub/ai-assisted-analysis/convert-notes-to-requirements-working
 last_modified_at: 2026-06-12
 status: reviewed
 verified: true
+evidence_urls: ["/scenarios/vendor-supplier-master-data-procurement-issues/"]
 ---
 
 <nav class="breadcrumbs" aria-label="Breadcrumb">
@@ -21,6 +23,7 @@ verified: true
   <p class="eyebrow">Skill Hub — AI-Assisted Analysis</p>
   <h1>Convert Notes to Requirements</h1>
   <p class="lead">Turn raw meeting notes, interview transcripts, and ticket comments into structured requirements without losing the nuance that matters.</p>
+  <p><strong>Example</strong> · Rewrite “supplier missing” from the <a href="{{ page.evidence_urls.first | escape }}">supplier case</a> as a requirement to identify the affected purchasing organization and show which evidence is missing.</p>
 
   <section>
     <h2>What this skill is for</h2>

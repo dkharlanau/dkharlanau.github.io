@@ -1,10 +1,15 @@
 ---
+topics: ["skill-hub", "data-governance"]
 title: "Domain Research: Data Governance"
 robots: noindex
 sitemap: false
 ---
 
 # Data Governance
+
+A missing decision owner is a useful signal when a data correction moves between teams.
+
+**Next action** · Identify who can accept the corrected value and where to record that decision.
 
 ## Research question
 

@@ -1,4 +1,5 @@
 ---
+topics: ["skill-hub", "framework-map"]
 layout: default
 title: "Framework Map — How Enterprise Frameworks Map to Practical Work"
 description: "A practical map connecting DAMA-DMBOK, BABOK, TOGAF-style architecture, integration architecture, and SAP AMS to usable work skills. Not a framework summary."
@@ -6,6 +7,7 @@ permalink: /skill-hub/framework-map/
 last_modified_at: 2026-06-12
 status: reviewed
 verified: true
+evidence_urls: ["/scenarios/invoice-verification-three-way-match-delays/"]
 ---
 
 <nav class="breadcrumbs" aria-label="Breadcrumb">
@@ -20,6 +22,7 @@ verified: true
   <p class="eyebrow">Skill Hub — Foundation</p>
   <h1>Framework Map</h1>
   <p class="lead">How major enterprise frameworks map to practical work skills. This is not a framework summary. It is a routing map: when you encounter a framework concept, here is the skill that turns it into action.</p>
+  <p><strong>Example</strong> · Look at the <a href="{{ page.evidence_urls.first | escape }}">blocked invoice</a> through two lenses. Process analysis locates the wait. Data ownership identifies who can correct the receipt.</p>
 
   <section>
     <h2>DAMA-DMBOK</h2>

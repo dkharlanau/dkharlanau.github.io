@@ -130,6 +130,12 @@
   {% endif %}
   {% if page.url == '/learn/' or page.course_tiles %}<link rel="stylesheet" href="{{ '/assets/site-focus.css' | relative_url }}?v={{ site.time | date: '%s' }}" />{% endif %}
   {% if page.professional_record %}<link rel="stylesheet" href="{{ '/assets/professional-record.css' | relative_url }}?v={{ site.time | date: '%s' }}" />{% endif %}
+  {% if page.article_engine or page.article_segment %}
+  <link rel="stylesheet" href="{{ '/assets/css/article-engine.css' | relative_url }}?v={{ site.time | date: '%s' }}" />
+  {% endif %}
+  {% if page.article_engine %}
+  <script src="{{ '/assets/js/article-engine.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>
+  {% endif %}
 </head>
 
 {% assign is_home = false %}
@@ -177,9 +183,11 @@
     {% else %}
     {{ content }}
     {% endif %}
+    {% unless page.article_engine %}
     {% include learning-case.html %}
     {% unless page.study_course == 'engineering' %}{% include learning-practice.html %}{% endunless %}
     {% if page_faq %}{% include page-faq.html faq=page_faq %}{% endif %}
+    {% endunless %}
     {% include seo/podcast-resource-note.html %}
     {% include seo/trust-strip.html %}
     {% include seo/semantic-related.html %}

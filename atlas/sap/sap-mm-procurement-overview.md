@@ -1,7 +1,7 @@
 ---
 layout: default
 title: "SAP MM Procurement Overview"
-description: "A practical explanation of SAP MM procurement from purchase requisition to purchase order, receipt, supplier invoice, and the handoff to Finance."
+description: "Follow the scope of SAP MM procurement from requisition through purchase order, goods receipt and supplier invoice."
 permalink: /atlas/sap/sap-mm-procurement-overview/
 atlas_section: sap
 domain: SAP operations

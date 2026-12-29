@@ -1,7 +1,7 @@
 ---
 layout: default
 title: "SAP Pricing Condition Technique"
-description: "A clear explanation of how SAP S/4HANA Sales builds a price from pricing procedures, condition types, access sequences, and condition records."
+description: "Trace the scope of a pricing condition in SAP Sales through procedure, condition type, access sequence and condition record."
 permalink: /atlas/sap/sap-pricing-condition-technique/
 atlas_section: sap
 domain: SAP operations

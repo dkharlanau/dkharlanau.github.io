@@ -1,7 +1,7 @@
 ---
 layout: default
 title: "SAP MDG Business Partner Entity Map — Enterprise Context Lab"
-description: "A practical map from BP technical entities to shared identity, customer and supplier roles, organizational grains and ownership."
+description: "Locate a Business Partner data problem in shared identity, a customer or supplier role, or the organizational extension that owns the value."
 permalink: /labs/enterprise-context/mdg/domains/business-partner/entity-map/
 status: needs_verification
 verified: false

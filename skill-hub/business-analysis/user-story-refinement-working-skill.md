@@ -1,4 +1,5 @@
 ---
+topics: ["business-analysis", "user-story-refinement"]
 layout: default
 title: "User Story Refinement Working Skill"
 description: "Turn vague user stories into structured, implementable backlog items with acceptance criteria, boundaries, and dependencies."
@@ -6,6 +7,7 @@ permalink: /skill-hub/business-analysis/user-story-refinement-working-skill/
 last_modified_at: 2026-06-12
 status: reviewed
 verified: true
+evidence_urls: ["/scenarios/master-data-issues-blocking-sales-orders/"]
 ---
 
 <nav class="breadcrumbs" aria-label="Breadcrumb">
@@ -21,6 +23,7 @@ verified: true
   <p class="eyebrow">Skill Hub — Business Analysis</p>
   <h1>User Story Refinement Working Skill</h1>
   <p class="lead">Turn backlog items that are too large, vague, or unbounded into sprint-ready stories with acceptance criteria, boundaries, and dependencies.</p>
+  <p><strong>Example</strong> · Narrow “fix customer data” in the <a href="{{ page.evidence_urls.first | escape }}">blocked sales order</a> to one seller, one sales area and the message that should identify a missing prerequisite.</p>
 
   <section>
     <h2>What this skill is for</h2>
@@ -208,7 +211,7 @@ Then &lt;expected outcome&gt;
         <li>The system should be user-friendly.</li>
       </ul>
       <p><strong>Dependencies:</strong> None identified.</p>
-      <p><strong>Owner:</strong> TBD.</p>
+      <p><strong>Owner:</strong> Unassigned. Confirm who can accept the change before scheduling work.</p>
     </blockquote>
     <p><strong>Why this is weak:</strong> No metric for "fast." No boundary for which order types or systems. No owner. No testable criteria. No next action. A developer cannot build against this, and a tester cannot verify it.</p>
 

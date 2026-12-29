@@ -1,8 +1,9 @@
 ---
+topics: ["dama-dmbok"]
 author: "Dzmitryi Kharlanau"
 layout: default
 title: "DAMA / Data — Practical Working Skills"
-description: "Practical working skills for data governance, quality root cause, metadata, master data, lineage, reference data, and integration interoperability. Usable tomorrow."
+description: "Find skills for assigning data ownership, tracing quality failures and managing master data, metadata, lineage and integration."
 permalink: /skill-hub/dama-dmbok/
 last_modified_at: 2026-11-22
 status: reviewed

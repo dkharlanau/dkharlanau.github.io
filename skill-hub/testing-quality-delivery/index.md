@@ -2,11 +2,12 @@
 author: "Dzmitryi Kharlanau"
 layout: default
 title: "Testing, QA, and Delivery Validation — Skill Group Index"
-description: "Practical working skills for testing, quality assurance, and delivery validation: test case design, regression planning, defect triage, QA review, deployment readiness, UAT preparation, test evidence review, and release risk assessment."
+description: "Select test cases, investigate defects, plan regression coverage and decide which evidence is sufficient for release sign-off."
 permalink: /skill-hub/testing-quality-delivery/
 last_modified_at: 2026-06-12
 status: reviewed
 verified: true
+content_model: "landing_page"
 ---
 
 <nav class="breadcrumbs" aria-label="Breadcrumb">

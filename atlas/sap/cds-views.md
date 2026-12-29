@@ -1,6 +1,6 @@
 ---
 layout: default
-title: "CDS Views"
+title: "CDS Views for ABAP Data Modeling"
 description: "ABAP CDS views explained: semantic data modeling, view entities, associations, annotations, and how applications consume them."
 permalink: /atlas/sap/cds-views/
 atlas_section: sap

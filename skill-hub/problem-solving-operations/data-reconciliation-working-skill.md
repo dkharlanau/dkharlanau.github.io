@@ -1,4 +1,5 @@
 ---
+topics: ["problem-solving-operations", "data-reconciliation"]
 author: Dzmitryi Kharlanau
 layout: default
 title: "SAP migration reconciliation when row counts match"

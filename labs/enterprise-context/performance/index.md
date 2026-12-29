@@ -1,7 +1,7 @@
 ---
 layout: default
 title: "Diagnosing performance in SAP S/4HANA"
-description: "A practical SAP S/4HANA performance guide for locating response time across work processes, locks and updates, remote calls, ABAP runtime, SQL/HANA, and cloud monitoring."
+description: "Locate slow SAP S/4HANA transactions by separating work process waits, locks, updates, database time and application processing."
 permalink: /labs/enterprise-context/performance/
 status: reviewed
 verified: true

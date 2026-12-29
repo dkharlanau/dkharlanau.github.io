@@ -1,10 +1,15 @@
 ---
+topics: ["skill-hub", "data-quality"]
 title: "Domain Research: Data Quality"
 robots: noindex
 sitemap: false
 ---
 
 # Data Quality
+
+A failed validation is a signal to inspect the incoming record. It is not a diagnosis.
+
+**Next action** · Compare the same field on both sides of the transformation.
 
 ## Research question
 

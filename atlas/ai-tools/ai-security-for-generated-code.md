@@ -53,6 +53,7 @@ related:
 </header>
 
 <div class="note-body">
+    <p>A patch may fix the reported symptom while opening a second path around an access check. Test the same request from both sides of the permission boundary.</p>
 <h2>Review the change and its evidence</h2>
 <p>AI can propose a patch quickly, but a convincing explanation or a passing scanner does not establish that the vulnerability is fixed. The review needs an affected asset, an authorized test, a change owner and evidence that the relevant security condition holds after deployment. Apply the same standard to human-authored changes.</p>
 

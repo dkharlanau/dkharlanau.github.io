@@ -457,3 +457,5 @@ source_refs:
   - SRC-SAP-DRF
   - SRC-TIBCO-BW-SAP
   - SRC-TIBCO-EMS
+
+tags: [integration, architecture, messaging, apis]

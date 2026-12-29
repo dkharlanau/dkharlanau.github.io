@@ -1,7 +1,7 @@
 ---
 layout: default
 title: "SAP Service Entry Sheet Diagnostics"
-description: "A conservative diagnostic frame for service entry sheet issues in SAP MM."
+description: "Trace a service entry sheet through the SAP purchasing process and check its status and acceptance before investigating a missing invoice."
 permalink: /atlas/diagnostics/sap-service-entry-sheet-diagnostics/
 atlas_section: diagnostics
 domain: SAP AMS

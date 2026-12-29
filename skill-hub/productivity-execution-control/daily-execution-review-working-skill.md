@@ -1,4 +1,5 @@
 ---
+topics: ["productivity-execution-control", "daily-execution-review"]
 layout: default
 title: "Daily Execution Review Working Skill"
 description: "Run a 10-minute structured daily review that tracks progress, surfaces blockers, and resets priorities so the team starts each day with clarity and alignment."
@@ -6,6 +7,7 @@ permalink: /skill-hub/productivity-execution-control/daily-execution-review-work
 last_modified_at: 2026-06-12
 status: reviewed
 verified: true
+evidence_urls: ["/scenarios/idoc-api-integration-failures-ownership/"]
 ---
 
 <nav class="breadcrumbs" aria-label="Breadcrumb">
@@ -21,6 +23,7 @@ verified: true
   <p class="eyebrow">Skill Hub — Productivity and Execution Control</p>
   <h1>Daily Execution Review Working Skill</h1>
   <p class="lead">Run a 10-minute structured daily review that tracks what was done, surfaces what is blocked, and resets priorities so the team starts each day with clarity and alignment.</p>
+  <p><strong>Example</strong> · For the <a href="{{ page.evidence_urls.first | escape }}">integration incident</a>, close the day by naming the last confirmed hop, the next inspection and the person expected to report back.</p>
 
   <section>
     <h2>What this skill is for</h2>

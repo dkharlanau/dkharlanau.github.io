@@ -1,7 +1,7 @@
 ---
 layout: default
 title: "Supplier Payment Readiness — SAP S/4HANA Lead Lab"
-description: "A practical SAP S/4HANA guide to supplier payment readiness: Business Partner and company-code data, due dates, payment blocks, bank details, payment methods, and the AP line item that reaches the payment proposal."
+description: "Check the supplier master record, company code, due date, payment method and blocks on an open item before investigating the payment run."
 permalink: /labs/enterprise-context/procurement/suppliers/readiness/
 status: needs_verification
 verified: false

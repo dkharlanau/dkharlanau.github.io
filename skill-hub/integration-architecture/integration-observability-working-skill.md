@@ -1,4 +1,5 @@
 ---
+topics: ["integration-architecture", "integration-observability"]
 layout: default
 title: "Integration Observability Working Skill"
 description: "Design monitoring and alerting for integrations so failures are detected before business users report them, and diagnostics are fast and repeatable."
@@ -6,6 +7,7 @@ permalink: /skill-hub/integration-architecture/integration-observability-working
 last_modified_at: 2026-09-26
 status: reviewed
 verified: true
+evidence_urls: ["/atlas/maps/integration-monitoring-reliability-map/"]
 ---
 
 <nav class="breadcrumbs" aria-label="Breadcrumb">
@@ -21,6 +23,7 @@ verified: true
   <p class="eyebrow">Integration Architecture</p>
   <h1>Integration Observability Working Skill</h1>
   <p class="lead">Build monitoring that catches integration failures before business impact, and create diagnostic runbooks so the first responder knows exactly what to check.</p>
+  <p><strong>Example</strong> · Use the <a href="{{ page.evidence_urls.first | escape }}">monitoring map</a> to follow a delayed message. Identify the first point without a timestamp and who can inspect it.</p>
 
   <section>
     <h2>What this skill is for</h2>

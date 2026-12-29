@@ -1,4 +1,5 @@
 ---
+topics: ["integration-architecture", "interface-ownership"]
 layout: default
 title: "Interface Ownership Working Skill"
 description: "Assign clear ownership to every interface, document who decides what, and prevent failures from sitting unresolved because no one is responsible."

@@ -1,7 +1,7 @@
 ---
 layout: default
-title: "Dataset Search"
-description: "Search all dataset bytes by Dzmitryi Kharlanau (SAP Lead)."
+title: "Search SAP and AI datasets"
+description: "Search examples by name, ID or tag across SAP operations, data governance and AI agent design, then open the original JSON."
 permalink: /datasets/search/
 sitemap: true
 last_modified_at: 2026-04-13T08:37:04+00:00
@@ -11,7 +11,7 @@ data_catalog_page: true
 <div class="dataset-hero">
   <p class="eyebrow">Datasets</p>
   <h1 class="dataset-hero__title">Search all bytes</h1>
-  <p class="lead">Fast client-side search across all collections. Filter by dataset and entity type.</p>
+  <p class="lead">Use this search to find a record by ID, title or tag. A match is not a version check. Open the JSON before reusing an example.</p>
   <div class="dataset-actions">
     <a class="button" href="/datasets/">All datasets</a>
     <a class="button button--secondary" href="/datasets/types/">Browse by type</a>
@@ -24,7 +24,7 @@ data_catalog_page: true
       <div class="dataset-filter__row">
         <div>
           <label for="globalSearch"><strong>Search</strong></label>
-          <input id="globalSearch" type="search" placeholder="Search by title, ID, tag, summary…" autocomplete="off" />
+          <input id="globalSearch" type="search" placeholder="Title, ID, tag or summary" autocomplete="off" />
         </div>
         <div>
           <label for="globalDataset"><strong>Dataset</strong></label>

@@ -1,7 +1,7 @@
 ---
 title: SAP Item Category Determination
 layout: default
-description: A clear explanation of how SAP determines sales document item categories and why the result shapes pricing, delivery, billing, and schedule-line behavior.
+description: "Trace how SAP determines a sales item category and check the scope of its influence on pricing, delivery and subsequent processing."
 permalink: /atlas/sap/sap-item-category-determination/
 atlas_section: sap
 domain: SAP operations

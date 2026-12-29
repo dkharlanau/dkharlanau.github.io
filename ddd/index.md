@@ -11,6 +11,7 @@ robots: noindex,follow
 sitemap: false
 hide_global_cta: true
 ddd_framework: true
+topics: ["domain-driven-design", "authorization"]
 ---
 
 <div class="ddd-canvas ddd-reading">

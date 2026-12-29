@@ -1,6 +1,6 @@
 ---
 layout: default
-title: "AI-Ready Data Layer"
+title: "AI-Ready Data Layer for SAP"
 description: "An AI-ready data layer makes SAP data accessible, governed, and structured for AI/ML consumption."
 tags:
   - concept

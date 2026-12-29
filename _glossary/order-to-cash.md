@@ -1,7 +1,8 @@
 ---
+topics: ["glossary", "order-to-cash"]
 layout: default
-title: "Order to Cash (O2C)"
-description: "Definition of Order to Cash (O2C) in SAP and enterprise operations."
+title: "Order to Cash (O2C) in SAP"
+description: "Follow the scope of order to cash in SAP, from a sales order and delivery through billing and customer payment."
 permalink: /atlas/glossary/order-to-cash/
 last_modified_at: 2026-06-13
 defined_term: "Order to Cash"
@@ -36,6 +37,7 @@ sitemap: false
 
     <h2>Why it matters</h2>
     <p>O2C is where customer promise, logistics execution, pricing, credit, and finance intersect. Friction in one step usually appears as a support ticket in another.</p>
+    <p>A diagnosis depends on the first document that diverged from the expected flow. Trace one order item through delivery and billing before investigating payment.</p>
 
     <h2>Related terms</h2>
     <ul>

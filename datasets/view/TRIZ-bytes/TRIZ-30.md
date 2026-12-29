@@ -1,6 +1,6 @@
 ---
 layout: default
-title: "Flexible Shells and Thin Films"
+title: "TRIZ principle 30 — Flexible Shells and Thin Films"
 description: "Protect core elements while keeping the system lightweight and adaptable by adding flexible, minimal protective layers."
 permalink: /datasets/view/TRIZ-bytes/TRIZ-30/
 sitemap: true
@@ -22,7 +22,7 @@ dataset_detail_page: true
   </div>
 </div>
 
-<div class="neub-card dataset-entry-lead">Protect core elements while keeping the system lightweight and adaptable by adding flexible, minimal protective layers.</div>
+<div class="neub-card dataset-entry-lead"><strong>Purpose</strong> · <span data-record-field="intent">Protect core elements while keeping the system lightweight and adaptable by adding flexible, minimal protective layers.</span><p><strong>Risk to check</strong> · stacking many thin layers until they become thick</p></div>
 
 <div class="dataset-grid dataset-grid--wide">
   <div class="neub-card">

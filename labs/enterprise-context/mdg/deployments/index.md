@@ -1,7 +1,7 @@
 ---
 layout: default
 title: "SAP MDG Deployment Options — Enterprise Context Lab"
-description: "Compare SAP MDG on S/4HANA, cloud edition, classic mode, cloud-ready mode, and Public Edition boundaries."
+description: "Choose a deployment for an SAP MDG governance problem. Compare S/4HANA, cloud edition, classic and cloud-ready modes and Public Edition constraints."
 permalink: /labs/enterprise-context/mdg/deployments/
 status: draft
 verified: false

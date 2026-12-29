@@ -1,7 +1,7 @@
 ---
 layout: default
 title: "Enterprise AI Technology Landscape — Business AI Lab"
-description: "A vendor-neutral map of enterprise AI technology families, platform roles, fit conditions, limits, and official source references."
+description: "Compare the scope and limitations of enterprise AI technologies, their platform roles and the vendor documentation behind each choice."
 permalink: /labs/business-ai/technologies/
 status: draft
 verified: false

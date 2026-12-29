@@ -1,8 +1,9 @@
 ---
+topics: ["problem-solving-operations", "evidence-driven-troubleshooting"]
 author: "Dzmitryi Kharlanau"
 layout: default
 title: "Evidence-Driven Troubleshooting — Working Skill"
-description: "A product-neutral troubleshooting method for reproducing failures, isolating the first failing layer, testing hypotheses, changing safely, and validating recovery."
+description: "Reproduce a failure, isolate the first unexpected result and record the evidence that confirms or rules out each suspected cause."
 permalink: /skill-hub/problem-solving-operations/evidence-driven-troubleshooting-working-skill/
 last_modified_at: 2026-12-13
 last_reviewed: 2026-12-13
@@ -17,7 +18,7 @@ sitemap: true
 
 <article class="section note-detail atlas-page">
 <p class="eyebrow">Working skill / Troubleshooting</p>
-<h1>Use evidence to narrow the failure.</h1>
+<h1>Evidence-Driven Troubleshooting</h1>
 <p class="lead">Use this method when something does not work and the failing component is not yet known. It applies to enterprise applications, SaaS, APIs, background jobs, cloud services, files, and integration flows.</p>
 <p>During an active incident, follow the incident process and reduce impact promptly. An authorised mitigation may be appropriate before the cause is known; record the action and preserve useful evidence where feasible.</p>
 

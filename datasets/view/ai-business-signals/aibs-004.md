@@ -23,7 +23,7 @@ dataset_detail_page: true
   </div>
 </div>
 
-<div class="neub-card dataset-entry-lead">Ground AI strategy discussions in supply chain data rather than generic enthusiasm.</div>
+<div class="neub-card dataset-entry-lead"><strong>Purpose</strong> · <span data-record-field="intent">Ground AI strategy discussions in supply chain data rather than generic enthusiasm.</span><p><strong>Try it</strong> · Use the survey as an example of how to ask about strategy. Its sample of supply chain leaders is not a census of all companies.</p></div>
 
 <div class="dataset-grid dataset-grid--wide">
   <div class="neub-card">

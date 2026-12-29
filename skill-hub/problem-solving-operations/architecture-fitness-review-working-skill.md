@@ -1,4 +1,5 @@
 ---
+topics: ["problem-solving-operations", "architecture-fitness-review"]
 author: "Dzmitryi Kharlanau"
 layout: default
 title: "Architecture Fitness Review — Working Skill"

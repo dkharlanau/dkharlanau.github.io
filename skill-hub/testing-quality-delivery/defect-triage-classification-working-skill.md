@@ -1,4 +1,5 @@
 ---
+topics: ["testing-quality-delivery", "defect-triage-classification"]
 layout: default
 title: "Defect Triage and Classification Working Skill"
 description: "Classify incoming defects by severity, priority, root cause area, and owner so the right team fixes the right defects in the right order."
@@ -6,6 +7,7 @@ permalink: /skill-hub/testing-quality-delivery/defect-triage-classification-work
 last_modified_at: 2026-06-12
 status: reviewed
 verified: true
+evidence_urls: ["/scenarios/pricing-account-determination-billing-failures/"]
 ---
 
 <nav class="breadcrumbs" aria-label="Breadcrumb">
@@ -21,6 +23,7 @@ verified: true
   <p class="eyebrow">Skill Hub — Testing, QA, and Delivery Validation</p>
   <h1>Defect Triage and Classification Working Skill</h1>
   <p class="lead">Produce a Defect Triage Log that assigns every found defect to a severity, priority, root cause area, and owner so the development team knows what to fix first and the project lead knows what risks remain open.</p>
+  <p><strong>Example</strong> · Use the <a href="{{ page.evidence_urls.first | escape }}">billing failure</a> to classify a missing condition separately from a failed accounting transfer. Route each report with the earliest divergent document.</p>
 
   <section>
     <h2>What this skill is for</h2>

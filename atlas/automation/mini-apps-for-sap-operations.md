@@ -48,6 +48,7 @@ sitemap: true
   </header>
 
   <div class="note-body">
+    <p>Suppose an operator must compare two lists before retrying a message. The first goal is to make that comparison reliable, even if retry stays manual.</p>
     <h2>Pick a small decision, not just a small interface</h2>
     <p>A useful support utility helps someone perform a defined task: compare two authorized records, find messages waiting beyond a threshold, or check a file against agreed input rules. A dashboard or retry button is not automatically an improvement. Name the user, the decision, the evidence and the action that follows before choosing a technology.</p>
     <p>A separate application can have its own runtime and lifecycle, but an external location does not make it secure or compatible by itself. SAP describes on-stack and side-by-side extensibility choices; check that the required API or event is released for the specific product and version. A utility can also be read-only or run offline on approved synthetic data.</p>

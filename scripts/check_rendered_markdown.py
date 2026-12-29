@@ -133,9 +133,14 @@ def main() -> int:
     fragile_sources = scan_fragile_sources(args.source_dir)
 
     if fragile_sources:
-        print("Fragile mixed Markdown/HTML sources to review:")
-        for rel in fragile_sources:
-            print(f"  WARN  {rel}: markdown=1 used together with Markdown table syntax")
+        # Check every table cell and link, rather than accepting a source-only hint.
+        from review_markdown_tables import review
+        pages, count, table_failures = review(args.source_dir, args.site_dir)
+        if table_failures:
+            for problem in table_failures:
+                print(f"  ERROR {problem}", file=sys.stderr)
+            return 1
+        print(f"Verified {count} complete mixed-Markdown tables on {pages} source pages.")
 
     if rendered_findings:
         print("\nBrowser-facing Markdown rendering failures:", file=sys.stderr)
@@ -152,7 +157,7 @@ def main() -> int:
     html_count = sum(1 for _ in args.site_dir.rglob("*.html"))
     print(
         f"Rendered Markdown check passed: {html_count} HTML files scanned; "
-        f"{len(fragile_sources)} fragile source pattern(s) reported for review."
+        f"{len(fragile_sources)} mixed-Markdown source page(s) verified."
     )
     return 0
 

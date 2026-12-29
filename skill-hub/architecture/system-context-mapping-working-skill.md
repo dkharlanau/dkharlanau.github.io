@@ -1,4 +1,5 @@
 ---
+topics: ["architecture", "system-context-mapping"]
 layout: default
 title: "System Context Mapping"
 description: "Define what a system does, what it depends on, what depends on it, and where the integration boundaries lie."
@@ -20,7 +21,7 @@ verified: true
 <article class="section note-detail atlas-page">
   <p class="eyebrow">Skill Hub — Architecture</p>
   <h1>System Context Mapping</h1>
-  <p class="lead">Define what a system does, what it depends on, what depends on it, and where the integration boundaries lie.</p>
+  <p class="lead">Draw the system boundary around the decision you need to make. One option is to show every service. That helps with debugging but can hide the people and external systems that need to agree on the interface.</p>
 
   <section>
     <h2 id="listen-responsibility-changes-hands">Listen: Where responsibility changes hands</h2>

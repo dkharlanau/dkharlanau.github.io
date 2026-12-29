@@ -5,7 +5,7 @@ content_updated_at: 2026-12-10
 level: 2
 search_intent: "Which SAP transaction or monitor can locate a missing interface message?"
 title: "Which SAP monitor should I open for a missing message?"
-description: "Choose a first check for an IDoc, queued RFC, SOAP request, OData call or SAP Cloud Integration flow. Trace the missing handoff with one business reference."
+description: "Choose a monitor for a missing SAP message. Trace the last confirmed handoff to distinguish a routing failure from a receiver-side cause."
 permalink: /atlas/diagnostics/sap-integration-diagnostics-hub/
 last_modified_at: 2026-12-10
 source_links:

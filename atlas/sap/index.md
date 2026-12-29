@@ -15,6 +15,7 @@ related:
   - /atlas/concepts/sap-atp-is-not-inventory/
   - /atlas/data-quality/sap-master-data-quality/
   - /atlas/ai-operations/authorization-aware-ai-for-sap/
+content_model: "landing_page"
 ---
 
 <nav class="breadcrumbs" aria-label="Breadcrumb">

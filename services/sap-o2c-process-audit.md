@@ -1,6 +1,6 @@
 ---
 layout: default
-title: "SAP O2C Diagnostic Practice — Delivery, Billing, and Control Breakpoints"
+title: "SAP O2C Diagnostic Practice for Delivery and Billing"
 description: "Personal SAP O2C diagnostic practice for blocked orders, billing backlog, credit issues, integration failures, and clean-core remediation priorities."
 permalink: /services/sap-o2c-process-audit/
 last_modified_at: 2026-10-05

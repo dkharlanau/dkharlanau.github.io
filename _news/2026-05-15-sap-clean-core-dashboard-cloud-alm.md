@@ -10,6 +10,7 @@ topics:
   - sap_clean_core
   - sap_cloud_alm
   - sap_s4hana_cloud
+description: "Diagnose a missing Clean Core metric in SAP Cloud ALM. Check the dashboard view, the collection schedule and possible import problems."
 ---
 
 This dated entry needs a primary release record before its original announcement claim can be confirmed. The following describes SAP documentation checked on 10 December 2026; it does not establish what changed on 15 May 2026.

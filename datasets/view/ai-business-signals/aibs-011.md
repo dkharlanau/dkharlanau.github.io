@@ -1,6 +1,6 @@
 ---
 layout: default
-title: "Open Source AI Is Being Valued for Productivity, Flexibility, and Lower Lock-In"
+title: "Open source AI, productivity and vendor dependence in Europe"
 description: "Anchor anti-lock-in and side-by-side architecture arguments in recent organizational research rather than opinion."
 permalink: /datasets/view/ai-business-signals/aibs-011/
 sitemap: true
@@ -23,7 +23,7 @@ dataset_detail_page: true
   </div>
 </div>
 
-<div class="neub-card dataset-entry-lead">Anchor anti-lock-in and side-by-side architecture arguments in recent organizational research rather than opinion.</div>
+<div class="neub-card dataset-entry-lead"><strong>Purpose</strong> · <span data-record-field="intent">Anchor anti-lock-in and side-by-side architecture arguments in recent organizational research rather than opinion.</span><p><strong>Try it</strong> · For example, distinguish the reasons respondents gave for choosing open source from measured savings. A preference is not a cost estimate.</p></div>
 
 <div class="dataset-grid dataset-grid--wide">
   <div class="neub-card">

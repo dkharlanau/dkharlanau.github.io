@@ -104,3 +104,5 @@ relations:
     object: TOPIC-MDG-LINEAGE
     evidence_type: reasoned_interpretation
     confidence: high
+
+tags: [sap, mdg, business-partner, customer, supplier]

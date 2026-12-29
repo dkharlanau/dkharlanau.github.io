@@ -61,7 +61,12 @@ approve(APPROVED) -> reject or idempotent result by policy
 
 ## Short technical specification
 
-> Pattern: State | State: persisted | Events: submit/approve/cancel | Guards: invariants+permissions | Invalid transition: typed failure | Concurrency: checked.
+- **Pattern** · State
+- **State** · persisted
+- **Events** · submit/approve/cancel
+- **Guards** · invariants+permissions
+- **Invalid transition** · typed failure
+- **Concurrency** · checked.
 
 **Where it fits:** ABAP: state classes or a guarded transition table are both valid implementations. RAP: expose explicit actions and feature control, and separately enforce authorization. CAP: validate transitions in a domain service invoked from an on handler.
 
@@ -84,5 +89,7 @@ Strategy varies algorithm by selection; State varies behavior because the object
 - [RAP BO operations — SAP Help (transaction-specific actions)](https://help.sap.com/docs/abap-cloud/abap-rap/operations)
 
 This independent educational example uses synthetic scenarios and does not claim official SAP endorsement. The page is pending editorial and release-specific review.
+
+Related pattern · [Command](/atlas/sap/development-patterns/command/) explains how to represent the requested operation.
 
 [Back to the pattern library](/atlas/sap/development-patterns/)

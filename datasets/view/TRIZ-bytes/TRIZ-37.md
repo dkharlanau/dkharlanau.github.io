@@ -1,6 +1,6 @@
 ---
 layout: default
-title: "Thermal Expansion"
+title: "TRIZ principle 37 — Thermal Expansion"
 description: "Exploit expansion, contraction, or elasticity effects to adapt to changing conditions without redesign."
 permalink: /datasets/view/TRIZ-bytes/TRIZ-37/
 sitemap: true
@@ -22,7 +22,7 @@ dataset_detail_page: true
   </div>
 </div>
 
-<div class="neub-card dataset-entry-lead">Exploit expansion, contraction, or elasticity effects to adapt to changing conditions without redesign.</div>
+<div class="neub-card dataset-entry-lead"><strong>Purpose</strong> · <span data-record-field="intent">Exploit expansion, contraction, or elasticity effects to adapt to changing conditions without redesign.</span><p><strong>Risk to check</strong> · elasticity without cost controls</p></div>
 
 <div class="dataset-grid dataset-grid--wide">
   <div class="neub-card">

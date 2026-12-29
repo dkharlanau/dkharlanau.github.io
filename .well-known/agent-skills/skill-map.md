@@ -96,6 +96,7 @@ From the repository root, export one profile with `python3 agent-skills/exporter
 - [physical-product](https://raw.githubusercontent.com/dkharlanau/dkharlanau.github.io/main/agent-skills/profiles/physical-product.yml) · 3 skills
 - [sap-ams](https://raw.githubusercontent.com/dkharlanau/dkharlanau.github.io/main/agent-skills/profiles/sap-ams.yml) · 17 skills
 - [sap-mdg](https://raw.githubusercontent.com/dkharlanau/dkharlanau.github.io/main/agent-skills/profiles/sap-mdg.yml) · 15 skills
+- [site-maintenance](https://raw.githubusercontent.com/dkharlanau/dkharlanau.github.io/main/agent-skills/profiles/site-maintenance.yml) · 2 skills
 - [solution-architecture](https://raw.githubusercontent.com/dkharlanau/dkharlanau.github.io/main/agent-skills/profiles/solution-architecture.yml) · 5 skills
 
 ## Skills by task area
@@ -214,6 +215,11 @@ From the repository root, export one profile with `python3 agent-skills/exporter
 
 - [SAP MDG Domain Solution Design](https://raw.githubusercontent.com/dkharlanau/dkharlanau.github.io/main/agent-skills/skills/sap-mdg-domain-solution-design/SKILL.md) · SAP MDG Domain Solution Design, MDG Grain and Ownership Map, MDG Distribution and Business Proof Plan
 - [SAP MDG Lineage Analysis](https://raw.githubusercontent.com/dkharlanau/dkharlanau.github.io/main/agent-skills/skills/sap-mdg-lineage-analysis/SKILL.md) · MDG Lineage & Impact Trace, MDG Model Change Impact Record
+
+### Site maintenance
+
+- [Article Evidence Review](https://raw.githubusercontent.com/dkharlanau/dkharlanau.github.io/main/agent-skills/skills/article-evidence-review/SKILL.md) · Mechanism brief, Evidence gaps, Focused test result
+- [Site Layout Regression](https://raw.githubusercontent.com/dkharlanau/dkharlanau.github.io/main/agent-skills/skills/site-layout-regression/SKILL.md) · Rendered comparison, Layout findings, Verification limits
 
 ### Solution architecture
 

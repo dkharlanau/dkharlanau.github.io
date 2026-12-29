@@ -1,7 +1,7 @@
 {
   "schema": "dkharlanau.atlas.related",
   "schema_version": "2.0",
-  "generated_at": "2026-12-28T00:00:00Z",
+  "generated_at": "2026-12-29T00:00:00Z",
   "canonical_url": "https://dkharlanau.github.io/ai/rag/related.json",
   "description": "Static related-content graph for reviewed, verified, indexable Atlas pages. Generated from frontmatter 'related' fields for agent navigation and controlled RAG ingestion.",
   "eligibility_policy": "source and target are verified, reviewed, indexable, and sitemap-enabled",
@@ -463,7 +463,7 @@
         "typed-decisions"
       ],
       "target_url": "https://dkharlanau.github.io/atlas/ai-operations/prompts-agents-graphs/context-graph-runtime/",
-      "target_title": "Context Graphs for Enterprise Agents: Live, Synced, and Traceable Context",
+      "target_title": "Context Graphs for Enterprise Agents with Live and Synced Data",
       "target_file": "atlas/ai-operations/prompts-agents-graphs/context-graph-runtime.md",
       "relation_source": "frontmatter",
       "valid": true
@@ -510,7 +510,7 @@
     },
     {
       "source_url": "https://dkharlanau.github.io/atlas/ai-operations/prompts-agents-graphs/context-graph-runtime/",
-      "source_title": "Context Graphs for Enterprise Agents: Live, Synced, and Traceable Context",
+      "source_title": "Context Graphs for Enterprise Agents with Live and Synced Data",
       "source_section": "ai-operations",
       "source_status": "reviewed",
       "source_verified": true,
@@ -532,7 +532,7 @@
     },
     {
       "source_url": "https://dkharlanau.github.io/atlas/ai-operations/prompts-agents-graphs/context-graph-runtime/",
-      "source_title": "Context Graphs for Enterprise Agents: Live, Synced, and Traceable Context",
+      "source_title": "Context Graphs for Enterprise Agents with Live and Synced Data",
       "source_section": "ai-operations",
       "source_status": "reviewed",
       "source_verified": true,
@@ -554,7 +554,7 @@
     },
     {
       "source_url": "https://dkharlanau.github.io/atlas/ai-operations/prompts-agents-graphs/context-graph-runtime/",
-      "source_title": "Context Graphs for Enterprise Agents: Live, Synced, and Traceable Context",
+      "source_title": "Context Graphs for Enterprise Agents with Live and Synced Data",
       "source_section": "ai-operations",
       "source_status": "reviewed",
       "source_verified": true,
@@ -576,7 +576,7 @@
     },
     {
       "source_url": "https://dkharlanau.github.io/atlas/ai-operations/prompts-agents-graphs/context-graph-runtime/",
-      "source_title": "Context Graphs for Enterprise Agents: Live, Synced, and Traceable Context",
+      "source_title": "Context Graphs for Enterprise Agents with Live and Synced Data",
       "source_section": "ai-operations",
       "source_status": "reviewed",
       "source_verified": true,
@@ -730,7 +730,7 @@
         "agents"
       ],
       "target_url": "https://dkharlanau.github.io/atlas/ai-operations/prompts-agents-graphs/context-graph-runtime/",
-      "target_title": "Context Graphs for Enterprise Agents: Live, Synced, and Traceable Context",
+      "target_title": "Context Graphs for Enterprise Agents with Live and Synced Data",
       "target_file": "atlas/ai-operations/prompts-agents-graphs/context-graph-runtime.md",
       "relation_source": "frontmatter",
       "valid": true
@@ -1769,7 +1769,7 @@
     },
     {
       "source_url": "https://dkharlanau.github.io/atlas/automation/sap-planning-exception-automation/",
-      "source_title": "SAP Planning Exception Automation — Recommendations, Controls, and Human Commitment",
+      "source_title": "SAP planning exception automation and commitment controls",
       "source_section": "automation",
       "source_status": "reviewed",
       "source_verified": true,
@@ -1789,7 +1789,7 @@
     },
     {
       "source_url": "https://dkharlanau.github.io/atlas/automation/sap-planning-exception-automation/",
-      "source_title": "SAP Planning Exception Automation — Recommendations, Controls, and Human Commitment",
+      "source_title": "SAP planning exception automation and commitment controls",
       "source_section": "automation",
       "source_status": "reviewed",
       "source_verified": true,
@@ -1809,7 +1809,7 @@
     },
     {
       "source_url": "https://dkharlanau.github.io/atlas/automation/sap-planning-exception-automation/",
-      "source_title": "SAP Planning Exception Automation — Recommendations, Controls, and Human Commitment",
+      "source_title": "SAP planning exception automation and commitment controls",
       "source_section": "automation",
       "source_status": "reviewed",
       "source_verified": true,
@@ -1864,7 +1864,7 @@
         "data-architecture"
       ],
       "target_url": "https://dkharlanau.github.io/atlas/concepts/data-federation/",
-      "target_title": "Data Federation",
+      "target_title": "Data Federation in SAP Datasphere",
       "target_file": "atlas/concepts/data-federation.md",
       "relation_source": "frontmatter",
       "valid": true
@@ -1892,7 +1892,7 @@
     },
     {
       "source_url": "https://dkharlanau.github.io/atlas/concepts/data-federation/",
-      "source_title": "Data Federation",
+      "source_title": "Data Federation in SAP Datasphere",
       "source_section": "concepts",
       "source_status": "reviewed",
       "source_verified": true,
@@ -1912,7 +1912,7 @@
     },
     {
       "source_url": "https://dkharlanau.github.io/atlas/concepts/data-federation/",
-      "source_title": "Data Federation",
+      "source_title": "Data Federation in SAP Datasphere",
       "source_section": "concepts",
       "source_status": "reviewed",
       "source_verified": true,
@@ -1932,7 +1932,7 @@
     },
     {
       "source_url": "https://dkharlanau.github.io/atlas/concepts/data-lineage/",
-      "source_title": "Data Lineage",
+      "source_title": "Data Lineage and Change Impact in SAP",
       "source_section": "concepts",
       "source_status": "reviewed",
       "source_verified": true,
@@ -1953,7 +1953,7 @@
     },
     {
       "source_url": "https://dkharlanau.github.io/atlas/concepts/data-lineage/",
-      "source_title": "Data Lineage",
+      "source_title": "Data Lineage and Change Impact in SAP",
       "source_section": "concepts",
       "source_status": "reviewed",
       "source_verified": true,
@@ -1986,7 +1986,7 @@
         "data-architecture"
       ],
       "target_url": "https://dkharlanau.github.io/atlas/concepts/data-lineage/",
-      "target_title": "Data Lineage",
+      "target_title": "Data Lineage and Change Impact in SAP",
       "target_file": "atlas/concepts/data-lineage.md",
       "relation_source": "frontmatter",
       "valid": true
@@ -2005,7 +2005,7 @@
         "data-architecture"
       ],
       "target_url": "https://dkharlanau.github.io/atlas/concepts/data-federation/",
-      "target_title": "Data Federation",
+      "target_title": "Data Federation in SAP Datasphere",
       "target_file": "atlas/concepts/data-federation.md",
       "relation_source": "frontmatter",
       "valid": true
@@ -2075,7 +2075,7 @@
     },
     {
       "source_url": "https://dkharlanau.github.io/atlas/concepts/dead-letter-queue/",
-      "source_title": "Dead Letter Queue",
+      "source_title": "Dead Letter Queue Handling in SAP Messaging",
       "source_section": "concepts",
       "source_status": "reviewed",
       "source_verified": true,
@@ -2094,7 +2094,7 @@
     },
     {
       "source_url": "https://dkharlanau.github.io/atlas/concepts/dead-letter-queue/",
-      "source_title": "Dead Letter Queue",
+      "source_title": "Dead Letter Queue Handling in SAP Messaging",
       "source_section": "concepts",
       "source_status": "reviewed",
       "source_verified": true,
@@ -2113,7 +2113,7 @@
     },
     {
       "source_url": "https://dkharlanau.github.io/atlas/concepts/dead-letter-queue/",
-      "source_title": "Dead Letter Queue",
+      "source_title": "Dead Letter Queue Handling in SAP Messaging",
       "source_section": "concepts",
       "source_status": "reviewed",
       "source_verified": true,
@@ -2132,7 +2132,7 @@
     },
     {
       "source_url": "https://dkharlanau.github.io/atlas/concepts/dead-letter-queue/",
-      "source_title": "Dead Letter Queue",
+      "source_title": "Dead Letter Queue Handling in SAP Messaging",
       "source_section": "concepts",
       "source_status": "reviewed",
       "source_verified": true,
@@ -2151,7 +2151,7 @@
     },
     {
       "source_url": "https://dkharlanau.github.io/atlas/concepts/dead-letter-queue/",
-      "source_title": "Dead Letter Queue",
+      "source_title": "Dead Letter Queue Handling in SAP Messaging",
       "source_section": "concepts",
       "source_status": "reviewed",
       "source_verified": true,
@@ -2170,7 +2170,7 @@
     },
     {
       "source_url": "https://dkharlanau.github.io/atlas/concepts/dead-letter-queue/",
-      "source_title": "Dead Letter Queue",
+      "source_title": "Dead Letter Queue Handling in SAP Messaging",
       "source_section": "concepts",
       "source_status": "reviewed",
       "source_verified": true,
@@ -2189,7 +2189,7 @@
     },
     {
       "source_url": "https://dkharlanau.github.io/atlas/concepts/dead-letter-queue/",
-      "source_title": "Dead Letter Queue",
+      "source_title": "Dead Letter Queue Handling in SAP Messaging",
       "source_section": "concepts",
       "source_status": "reviewed",
       "source_verified": true,
@@ -2572,7 +2572,7 @@
         "automation"
       ],
       "target_url": "https://dkharlanau.github.io/atlas/concepts/dead-letter-queue/",
-      "target_title": "Dead Letter Queue",
+      "target_title": "Dead Letter Queue Handling in SAP Messaging",
       "target_file": "atlas/concepts/dead-letter-queue.md",
       "relation_source": "frontmatter",
       "valid": true
@@ -2744,7 +2744,7 @@
         "data-architecture"
       ],
       "target_url": "https://dkharlanau.github.io/atlas/concepts/data-federation/",
-      "target_title": "Data Federation",
+      "target_title": "Data Federation in SAP Datasphere",
       "target_file": "atlas/concepts/data-federation.md",
       "relation_source": "frontmatter",
       "valid": true
@@ -2992,7 +2992,7 @@
         "integration"
       ],
       "target_url": "https://dkharlanau.github.io/atlas/concepts/dead-letter-queue/",
-      "target_title": "Dead Letter Queue",
+      "target_title": "Dead Letter Queue Handling in SAP Messaging",
       "target_file": "atlas/concepts/dead-letter-queue.md",
       "relation_source": "frontmatter",
       "valid": true
@@ -3280,7 +3280,7 @@
         "data-quality"
       ],
       "target_url": "https://dkharlanau.github.io/atlas/concepts/dead-letter-queue/",
-      "target_title": "Dead Letter Queue",
+      "target_title": "Dead Letter Queue Handling in SAP Messaging",
       "target_file": "atlas/concepts/dead-letter-queue.md",
       "relation_source": "frontmatter",
       "valid": true
@@ -3549,7 +3549,7 @@
         "data-architecture"
       ],
       "target_url": "https://dkharlanau.github.io/atlas/concepts/data-federation/",
-      "target_title": "Data Federation",
+      "target_title": "Data Federation in SAP Datasphere",
       "target_file": "atlas/concepts/data-federation.md",
       "relation_source": "frontmatter",
       "valid": true
@@ -7217,7 +7217,7 @@
     },
     {
       "source_url": "https://dkharlanau.github.io/atlas/diagnostics/sap-process-audit/",
-      "source_title": "SAP Process Audit",
+      "source_title": "SAP Process Audit for Enterprise Operations",
       "source_section": "diagnostics",
       "source_status": "reviewed",
       "source_verified": true,
@@ -7235,7 +7235,7 @@
     },
     {
       "source_url": "https://dkharlanau.github.io/atlas/diagnostics/sap-process-audit/",
-      "source_title": "SAP Process Audit",
+      "source_title": "SAP Process Audit for Enterprise Operations",
       "source_section": "diagnostics",
       "source_status": "reviewed",
       "source_verified": true,
@@ -7253,7 +7253,7 @@
     },
     {
       "source_url": "https://dkharlanau.github.io/atlas/diagnostics/sap-process-audit/",
-      "source_title": "SAP Process Audit",
+      "source_title": "SAP Process Audit for Enterprise Operations",
       "source_section": "diagnostics",
       "source_status": "reviewed",
       "source_verified": true,
@@ -8052,7 +8052,7 @@
         "diagnostics"
       ],
       "target_url": "https://dkharlanau.github.io/atlas/diagnostics/sap-process-audit/",
-      "target_title": "SAP Process Audit",
+      "target_title": "SAP Process Audit for Enterprise Operations",
       "target_file": "atlas/diagnostics/sap-process-audit.md",
       "relation_source": "frontmatter",
       "valid": true
@@ -9083,7 +9083,7 @@
         "integration"
       ],
       "target_url": "https://dkharlanau.github.io/atlas/concepts/dead-letter-queue/",
-      "target_title": "Dead Letter Queue",
+      "target_title": "Dead Letter Queue Handling in SAP Messaging",
       "target_file": "atlas/concepts/dead-letter-queue.md",
       "relation_source": "frontmatter",
       "valid": true
@@ -9404,7 +9404,7 @@
         "operations"
       ],
       "target_url": "https://dkharlanau.github.io/atlas/concepts/dead-letter-queue/",
-      "target_title": "Dead Letter Queue",
+      "target_title": "Dead Letter Queue Handling in SAP Messaging",
       "target_file": "atlas/concepts/dead-letter-queue.md",
       "relation_source": "frontmatter",
       "valid": true

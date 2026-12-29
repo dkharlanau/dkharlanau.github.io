@@ -1,6 +1,6 @@
 ---
 layout: default
-title: "SAP Planning Exception Automation — Recommendations, Controls, and Human Commitment"
+title: "SAP planning exception automation and commitment controls"
 description: "A controlled-automation pattern for SAP planning exceptions: automate evidence and recommendations, not supply, allocation, or customer commitments."
 permalink: /atlas/automation/sap-planning-exception-automation/
 last_modified_at: 2026-12-12
@@ -45,7 +45,7 @@ sitemap: true
 <article class="section note-detail atlas-page">
   <header class="note-header">
     <p class="eyebrow">Atlas automation pattern</p>
-    <h1>SAP planning exception automation: automate recommendations, not commitments</h1>
+    <h1>SAP planning exception automation and commitment controls</h1>
     <p class="note-subtitle">A conservative operating model for turning planning signals into useful review work without letting a sidecar tool silently change supply, allocation, or customer promises.</p>
     <div class="atlas-pill-row">{% include atlas/status-badge.html %}</div>
   </header>

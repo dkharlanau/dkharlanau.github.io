@@ -9,6 +9,7 @@ status: needs_verification
 verified: false
 robots: noindex, follow
 sitemap: false
+content_model: "landing_page"
 ---
 
 <nav class="breadcrumbs" aria-label="Breadcrumb">

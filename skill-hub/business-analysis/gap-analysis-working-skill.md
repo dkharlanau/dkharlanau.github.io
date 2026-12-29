@@ -1,4 +1,5 @@
 ---
+topics: ["business-analysis", "gap-analysis"]
 layout: default
 title: "Gap Analysis Working Skill"
 description: "Compare what exists today against what is required, classify the difference, and produce a closure plan with effort and ownership."
@@ -6,6 +7,7 @@ permalink: /skill-hub/business-analysis/gap-analysis-working-skill/
 last_modified_at: 2026-06-09
 status: reviewed
 verified: true
+evidence_urls: ["/scenarios/master-data-issues-blocking-sales-orders/"]
 ---
 
 <nav class="breadcrumbs" aria-label="Breadcrumb">
@@ -21,6 +23,7 @@ verified: true
   <p class="eyebrow">Skill Hub — Business Analysis</p>
   <h1>Gap Analysis Working Skill</h1>
   <p class="lead">Find the space between what you have and what you need, classify it, and build a plan to close it with known effort and clear ownership.</p>
+  <p><strong>Example</strong> · Compare the working and failing sales areas in the <a href="{{ page.evidence_urls.first | escape }}">blocked sales order</a>. Record the first missing prerequisite and how the team could confirm it.</p>
 
   <section>
     <h2>What this skill is for</h2>

@@ -169,6 +169,34 @@ def validate(root: Path = DEFAULT_ROOT) -> Report:
         if status and statuses and status not in statuses:
             report.add("error", "unknown_topic_status", f"Unknown status {status!r}.", path)
 
+    # A document may have context-specific records in two registries. The
+    # declared identity must match every actual occurrence and its exact URL.
+    variants_path = root / "source_variants.yml"
+    variants: dict[str, tuple[str, frozenset[str]]] = {}
+    if variants_path.exists():
+        variant_data = load_yaml(variants_path, report)
+        entries = variant_data.get("variants") if isinstance(variant_data, dict) else None
+        if not isinstance(entries, list):
+            report.add("error", "invalid_source_variants", "variants must be a list.", variants_path)
+            entries = []
+        for entry in entries:
+            if not isinstance(entry, dict):
+                report.add("error", "invalid_source_variant", "Variant must be a mapping.", variants_path)
+                continue
+            source_id, url, registries = entry.get("id"), entry.get("url"), entry.get("registries")
+            valid = (
+                isinstance(source_id, str) and source_id and source_id not in variants
+                and isinstance(url, str) and url.startswith("https://")
+                and isinstance(registries, list) and len(registries) == 2
+                and all(isinstance(name, str) and name.endswith(".yml") and Path(name).name == name for name in registries)
+                and len(set(registries)) == 2
+                and isinstance(entry.get("reason"), str) and entry["reason"].strip()
+            )
+            if not valid:
+                report.add("error", "invalid_source_variant", f"Invalid or repeated variant: {source_id!r}.", variants_path)
+                continue
+            variants[source_id] = (url, frozenset(registries))
+    occurrences: dict[str, list[tuple[str, Any]]] = defaultdict(list)
     sources_by_id: dict[str, tuple[Path, dict[str, Any]]] = {}
     for path in sorted((root / "sources").glob("*.yml")):
         data = load_yaml(path, report)
@@ -192,11 +220,20 @@ def validate(root: Path = DEFAULT_ROOT) -> Report:
                 report.add("error", "missing_source_id", "Source entry has no valid id.", path)
                 continue
             report.source_count += 1
+            occurrences[source_id].append((path.name, source.get("url")))
             if source_id in sources_by_id:
                 first_path, first_source = sources_by_id[source_id]
                 first_url = first_source.get("url")
                 current_url = source.get("url")
-                if first_source == source:
+                declared = variants.get(source_id)
+                declared_pair = (
+                    declared is not None
+                    and declared[0] == first_url == current_url
+                    and declared[1] == frozenset({first_path.name, path.name})
+                )
+                if declared_pair:
+                    pass
+                elif first_source == source:
                     report.add("warning", "repeated_source_id", f"{source_id} duplicates an identical record from {first_path}.", path)
                 elif first_url and current_url and first_url == current_url:
                     report.add(
@@ -209,6 +246,11 @@ def validate(root: Path = DEFAULT_ROOT) -> Report:
                     report.add("error", "duplicate_source_id", f"{source_id} also appears in {first_path} with different metadata.", path)
             else:
                 sources_by_id[source_id] = (path, source)
+
+    for source_id, (url, registries) in variants.items():
+        actual = occurrences.get(source_id, [])
+        if len(actual) != 2 or {name for name, _ in actual} != registries or any(value != url for _, value in actual):
+            report.add("error", "source_variant_mismatch", f"{source_id} registry membership or URL differs from its declaration.", variants_path)
 
     entity_occurrences: dict[str, list[tuple[Path, dict[str, Any]]]] = defaultdict(list)
     for path, data in topic_docs:

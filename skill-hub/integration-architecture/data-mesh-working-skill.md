@@ -1,11 +1,13 @@
 ---
+topics: ["integration-architecture", "data-mesh"]
 layout: default
 title: "Data Mesh Working Skill"
-description: "Apply data mesh principles to SAP and enterprise landscapes by identifying domains, defining data products, assigning ownership, and choosing integration patterns."
+description: "Map a data product to its domain, owner and consumers. Check which responsibilities stay local and which controls span the organization."
 permalink: /skill-hub/integration-architecture/data-mesh-working-skill/
 last_modified_at: 2026-09-26
 status: reviewed
 verified: true
+evidence_urls: ["/atlas/concepts/event-contracts/"]
 ---
 
 <nav class="breadcrumbs" aria-label="Breadcrumb">
@@ -21,6 +23,7 @@ verified: true
   <p class="eyebrow">Integration Architecture</p>
   <h1>Data Mesh Working Skill</h1>
   <p class="lead">Turn centralized data bottlenecks into domain-owned data products with clear contracts, discoverable interfaces, and federated governance that works in SAP and mixed landscapes.</p>
+  <p><strong>Example</strong> · Apply the <a href="{{ page.evidence_urls.first | escape }}">event contract guide</a> to an order event owned by Sales and read by Finance. Name the producer who can clarify the amount and the consumer who must approve a change in meaning.</p>
 
   <section>
     <h2>What this skill is for</h2>

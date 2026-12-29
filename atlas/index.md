@@ -3,7 +3,7 @@ author: "Dzmitryi Kharlanau"
 layout: default
 reader_directory: true
 content_model: landing_page
-title: "Knowledge Atlas — SAP, Operations, Data, Automation, and AI Support Concepts"
+title: "SAP Knowledge Atlas for Operations, Data and AI"
 description: "Curated Knowledge Atlas for business, SAP, operations, data, automation, and AI-assisted support concepts."
 permalink: /atlas/
 last_modified_at: 2026-12-03

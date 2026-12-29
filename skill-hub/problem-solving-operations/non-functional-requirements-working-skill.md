@@ -1,8 +1,9 @@
 ---
+topics: ["problem-solving-operations", "non-functional-requirements"]
 author: "Dzmitryi Kharlanau"
 layout: default
 title: "Non-Functional Requirements — Working Skill"
-description: "Turn vague quality expectations into measurable, testable, owned requirements that shape architecture and operations."
+description: "Translate a performance or availability goal into a scenario with a measurable threshold, expected response and accountable owner."
 permalink: /skill-hub/problem-solving-operations/non-functional-requirements-working-skill/
 last_modified_at: 2026-08-16
 status: needs_verification
@@ -29,6 +30,8 @@ It converts quality expectations into measurable conditions that architecture, t
 8. Assign an owner and verification method.
 9. Link the requirement to architecture decisions, tests, monitoring, and release gates.
 10. Review conflicts between attributes, such as stronger consistency versus availability or deeper logging versus privacy/cost.
+
+Check each target against a named workload and a failure condition. A response-time constraint needs a measurement point and a load level before it can guide a design.
 
 ## Output
 A **Non-Functional Requirement Set** should state the scenario, metric, target, tolerance, measurement point, verification method, owner, and related trade-off.

@@ -1,7 +1,7 @@
 ---
 layout: default
 title: "SAP AI and ML Enablement — Sidecar AI Around Clean-Core S/4HANA"
-description: "Personal SAP AI and ML practice playbook for sidecar patterns, retrieval, forecasting, risk scoring, and governance around clean-core S/4HANA."
+description: "Define the scope of an AI sidecar around SAP S/4HANA. Explore retrieval, forecasts and risk scoring with clear responsibility for decisions."
 permalink: /services/sap-ai-ml-enablement/
 last_modified_at: 2026-10-05
 ---

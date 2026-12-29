@@ -1,7 +1,7 @@
 ---
 layout: default
-title: "SAP Business Partner API — Data Model, Segments, CVI and Integration Design"
-description: "A practical SAP Lead guide to API_BUSINESS_PARTNER: BP, customer and supplier segments, roles, company code, sales area, purchasing organization, deep create, updates, CVI, errors and integration choices."
+title: "SAP Business Partner API, roles and integration design"
+description: "Map API_BUSINESS_PARTNER to shared identity, customer and supplier roles, company codes and sales areas before choosing an integration design."
 permalink: /labs/enterprise-context/integrations/business-partner-api/
 status: needs_verification
 verified: false

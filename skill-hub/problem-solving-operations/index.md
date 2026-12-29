@@ -1,4 +1,5 @@
 ---
+topics: ["problem-solving-operations"]
 author: "Dzmitryi Kharlanau"
 layout: default
 title: "Problem solving and operations for SAP and integration teams"

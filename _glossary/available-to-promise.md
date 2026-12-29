@@ -1,7 +1,8 @@
 ---
+topics: ["glossary", "available-to-promise"]
 layout: default
 title: "Available to Promise (ATP)"
-description: "Definition of Available to Promise (ATP) in SAP and enterprise operations."
+description: "Understand what an available-to-promise check tells a sales team about the quantity and date it can confirm to a customer."
 permalink: /atlas/glossary/available-to-promise/
 last_modified_at: 2026-06-13
 defined_term: "Available to Promise"
@@ -35,6 +36,7 @@ sitemap: false
 
     <h2>Why it matters</h2>
     <p>ATP is often mistaken for inventory on hand. In SAP, ATP checks rules-based availability that may exclude blocked stock, include inbounds, or respect allocations.</p>
+    <p>A confirmation depends on the check context. Compare the plant, requested date and quantity before treating two results as equivalent.</p>
 
     <h2>Related terms</h2>
     <ul>

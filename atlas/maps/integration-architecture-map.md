@@ -63,6 +63,8 @@ SAP's [integration methodology](https://help.sap.com/docs/integration-suite/sap-
 
 Check product edition, release, service plan, available interface and security prerequisites for the actual landscape. For a SOAP-specific contract and fault path, see [SOAP in SAP integrations (working draft)](/atlas/sap/soap/); for an event source, see [SAP business events](/atlas/sap/business-events/). The [Integration Suite guide](/atlas/sap/sap-integration-suite/) provides platform context.
 
+For a related decision, use the [integration pattern matrix](/atlas/concepts/integration-pattern-decision-matrix/) to compare delivery expectations.
+
 ## Sources and review limits
 
 - SAP Help — [Integration Solution Advisory Methodology](https://help.sap.com/docs/integration-suite/sap-integration-suite/sap-integration-solution-advisory-methodology).

@@ -1,7 +1,7 @@
 ---
 layout: default
 title: "AI Ready — Engineering Practice"
-description: "Runnable mini-projects for model selection, context design, retrieval, and a local assistant with controlled actions."
+description: "Run four local projects to isolate model choice, context selection, retrieval problems and the approval boundary of a tool-using assistant."
 permalink: /labs/ai-ready/practice/
 status: draft
 verified: false

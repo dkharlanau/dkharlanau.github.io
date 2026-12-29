@@ -23,7 +23,7 @@ dataset_detail_page: true
   </div>
 </div>
 
-<div class="neub-card dataset-entry-lead">Understand when a single agent is sufficient and when splitting responsibilities across multiple agents makes systems more reliable and maintainable.</div>
+<div class="neub-card dataset-entry-lead"><strong>Purpose</strong> · <span data-record-field="intent">Understand when a single agent is sufficient and when splitting responsibilities across multiple agents makes systems more reliable and maintainable.</span></div>
 
 <div class="dataset-grid dataset-grid--wide">
   <div class="neub-card">

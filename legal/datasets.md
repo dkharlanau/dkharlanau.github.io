@@ -1,10 +1,11 @@
 ---
 layout: default
 title: "Datasets License & Citation"
-description: "License and citation guidance for the published dataset bytes."
+description: "Check the dataset licence, attribution requirements and citation format for a live record or a specific archived release."
 permalink: /legal/datasets/
 sitemap: true
 last_modified_at: 2026-04-19
+content_model: "policy"
 ---
 
 # Datasets license & citation
@@ -25,6 +26,8 @@ That means:
 - ✅ Attribution must include a **source link** to the canonical dataset URL
 - ❌ You cannot use the datasets for **commercial** purposes without permission
 
+For example, if you used one record from a collection, check its individual page for the title, creator and applicable limitations before preparing the citation.
+
 ## How to cite
 
 **An individual dataset on this site:** Give the author, the title, a link to the specific dataset page or raw file you used, and the license. If you relied on particular bytes, include a version or commit when available. Do not use the collection or archive DOI as the identifier of a live item.
@@ -37,7 +40,7 @@ That means:
 
 ## Commercial licensing
 
-Commercial licensing inquiries:
+Contact for commercial licensing inquiries:
 - https://www.linkedin.com/in/dkharlanau
 
 ## Related sources

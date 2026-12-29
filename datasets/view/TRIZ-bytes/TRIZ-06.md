@@ -1,6 +1,6 @@
 ---
 layout: default
-title: "Universality"
+title: "TRIZ principle 6 — Universality"
 description: "Reduce system complexity by making one element perform multiple functions instead of introducing new specialized components."
 permalink: /datasets/view/TRIZ-bytes/TRIZ-06/
 sitemap: true
@@ -22,7 +22,7 @@ dataset_detail_page: true
   </div>
 </div>
 
-<div class="neub-card dataset-entry-lead">Reduce system complexity by making one element perform multiple functions instead of introducing new specialized components.</div>
+<div class="neub-card dataset-entry-lead"><strong>Purpose</strong> · <span data-record-field="intent">Reduce system complexity by making one element perform multiple functions instead of introducing new specialized components.</span><p><strong>Risk to check</strong> · overloading a component beyond its natural responsibility</p></div>
 
 <div class="dataset-grid dataset-grid--wide">
   <div class="neub-card">

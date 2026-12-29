@@ -1,8 +1,9 @@
 ---
+topics: ["problem-solving-operations", "release-readiness"]
 author: "Dzmitryi Kharlanau"
 layout: default
 title: "Release Readiness — Working Skill"
-description: "A cross-domain method for deciding whether a change is ready to move into production based on scope, evidence, dependencies, rollback, monitoring, ownership, and business acceptance."
+description: "Assess release readiness using evidence for risky changes, unresolved defects, recovery options and the person responsible for the decision."
 permalink: /skill-hub/problem-solving-operations/release-readiness-working-skill/
 last_modified_at: 2026-12-13
 last_reviewed: 2026-12-13
@@ -17,7 +18,7 @@ sitemap: true
 
 <article class="section note-detail atlas-page">
 <p class="eyebrow">Working skill / Delivery control</p>
-<h1>Ready means evidence exists for the risky parts.</h1>
+<h1>Release Readiness</h1>
 <p class="lead">A release is not ready because the ticket says "tested". A readiness decision needs a known change boundary, evidence for critical behavior, clear dependencies and owners, an executable recovery approach, and production signals.</p>
 <p>Use this page to frame the go/no-go decision and its trade-offs. For a detailed list of deployment prerequisites, use the <a href="/skill-hub/testing-quality-delivery/deployment-readiness-checklist-working-skill/">Deployment Readiness Checklist</a> and adapt it to the release.</p>
 

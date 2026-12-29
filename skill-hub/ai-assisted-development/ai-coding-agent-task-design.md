@@ -1,11 +1,13 @@
 ---
+topics: ["ai-assisted-development", "ai-coding-agent-task-design"]
 layout: default
 title: "AI Coding Agent Task Design"
-description: "Turn vague work into narrow, testable coding-agent tasks with one objective, relevant files, constraints, validation commands, done criteria, and stop conditions."
+description: "Give a coding agent one objective, a small set of relevant files and an acceptance test that makes unintended changes visible."
 permalink: /skill-hub/ai-assisted-development/ai-coding-agent-task-design/
 last_modified_at: 2026-06-13
 status: reviewed
 verified: true
+evidence_urls: ["/atlas/ai-tools/mcp-for-development-workflows/"]
 ---
 
 <nav class="breadcrumbs" aria-label="Breadcrumb">
@@ -21,6 +23,7 @@ verified: true
   <p class="eyebrow">Skill Hub — AI-Assisted Development</p>
   <h1>AI coding agent task design</h1>
   <p class="lead">Turn vague work into narrow, testable coding-agent tasks with one objective, relevant files, constraints, validation commands, done criteria, and stop conditions.</p>
+  <p><strong>Example</strong> · Use the <a href="{{ page.evidence_urls.first | escape }}">MCP workflow</a> to bound a repository task. Permit the agent to locate the caller and draft a test while reserving edits for a separate approval.</p>
 
   <section>
     <h2>What this skill is for</h2>

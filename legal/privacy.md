@@ -1,7 +1,7 @@
 ---
 layout: default
 content_model: policy
-title: "Privacy"
+title: "Privacy and Data on This Site"
 description: "How this site handles visits, analytics, learning progress and professional correspondence, and how to request a correction or deletion."
 permalink: /legal/privacy/
 last_modified_at: 2026-12-03

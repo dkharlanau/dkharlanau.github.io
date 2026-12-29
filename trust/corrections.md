@@ -20,6 +20,8 @@ Record a correction when it materially changes the meaning of a published profes
 
 A ledger entry should identify the affected canonical URL, the previous claim or state, the corrected claim or state, the date, the reason, and supporting evidence where available.
 
+For example, changing the denominator of a published rate can change the conclusion. Check the calculation and identify which comparison depends on the old figure.
+
 ## What normally does not belong in the ledger
 
 Spelling fixes, layout changes, broken links, accessibility improvements, metadata normalization, generated inventory refreshes, and equivalent editorial changes do not need a material correction entry unless they alter the meaning of an important claim.

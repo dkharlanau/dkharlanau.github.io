@@ -1,7 +1,7 @@
 ---
 layout: default
 title: "SAP MDG Material Domain — Enterprise Context Lab"
-description: "Deep Material data-model engineering across global, plant, sales, purchasing, storage, valuation, warehouse and quality grains."
+description: "Diagnose material master problems by separating shared values from plant, sales, purchasing, storage, valuation and warehouse data."
 permalink: /labs/enterprise-context/mdg/domains/material/
 status: reviewed
 verified: true

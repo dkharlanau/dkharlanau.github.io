@@ -69,7 +69,11 @@ A builder prepares input; it does not prove that a RAP validation was triggered 
 
 ## Short technical specification
 
-> Pattern: Test Data Builder | Default: valid synthetic object | Overrides: named and minimal | Output: independent value | Sensitive input: prohibited.
+- **Pattern** · Test Data Builder
+- **Default** · valid synthetic object
+- **Overrides** · named and minimal
+- **Output** · independent value
+- **Sensitive input** · prohibited.
 
 **Where it fits:** Use with ABAP Unit and pure policy classes. For RAP, unit-test delegated domain logic separately from behavior pool integration; fixtures alone do not verify the behavior implementation.
 

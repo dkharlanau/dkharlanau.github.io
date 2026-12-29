@@ -1,7 +1,7 @@
 ---
 layout: default
 title: "AI Ready Practice — Retrieval Benchmark"
-description: "Compare lexical, semantic-style vector, and hybrid retrieval on the same small query set."
+description: "Compare lexical, vector and hybrid search on a fixed set of queries. Diagnose retrieval problems in the context of the expected passages."
 permalink: /labs/ai-ready/practice/retrieval-benchmark/
 status: draft
 verified: false
@@ -27,6 +27,8 @@ This project compares three retrievers against the same relevance labels:
 - hybrid scoring.
 
 The semantic vector is deliberately a toy. It makes cosine similarity visible without an API key or a hidden embedding SDK.
+
+Check the rank of the expected passage for one exact term and one paraphrase. The comparison depends on keeping the relevance labels fixed.
 
 ## Run it
 

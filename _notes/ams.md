@@ -1,5 +1,5 @@
 ---
-title: "AMS Next Gen"
+title: "AMS Next Gen for SAP Operations"
 description: "Explore SAP application management patterns for recurring incidents, recovery and service ownership. Start from an operational problem or a support decision."
 subtitle: "From ticket queue to operations decision system."
 permalink: /notes/ams/

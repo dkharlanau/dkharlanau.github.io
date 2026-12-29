@@ -1,7 +1,7 @@
 ---
 layout: default
-title: "ams Datasets"
-description: "ams dataset bytes by Dzmitryi Kharlanau (SAP Lead)."
+title: "SAP AMS support playbooks"
+description: "Find practical SAP support examples for incident response, handovers, recurring work and service decisions."
 permalink: /datasets/ams/
 sitemap: true
 last_modified_at: 2026-04-13T08:37:04+00:00
@@ -10,8 +10,8 @@ data_catalog_page: true
 
 <div class="dataset-hero">
   <p class="eyebrow">Dataset</p>
-  <h1 class="dataset-hero__title">ams</h1>
-  <p class="lead">51 entries. Filter by search and type. Each entry has a clean page + raw JSON.</p>
+  <h1 class="dataset-hero__title">SAP AMS support playbooks</h1>
+  <p class="lead">51 entries. Filter by title or type, then open an example to read the record or copy its JSON.</p>
   <div class="dataset-actions">
     <a class="button" href="/datasets/">All datasets</a>
     <a class="button button--secondary" href="/datasets/search/">Search all</a>
@@ -25,7 +25,7 @@ data_catalog_page: true
       <div class="dataset-filter__row">
         <div>
           <label for="datasetSearch"><strong>Search</strong></label>
-          <input id="datasetSearch" type="search" placeholder="Search by ID, title, tag, summary…" autocomplete="off" />
+          <input id="datasetSearch" type="search" placeholder="ID, title or tag" autocomplete="off" />
         </div>
         <div>
           <label for="datasetType"><strong>Type</strong></label>
@@ -297,7 +297,7 @@ data_catalog_page: true
       <h2>License &amp; citation</h2>
       <p>Creator: <strong>Dzmitryi Kharlanau</strong> (SAP Lead).</p>
       <p>License: <a href="https://creativecommons.org/licenses/by-nc/4.0/" target="_blank" rel="noopener noreferrer">CC BY-NC 4.0</a> (non-commercial only, attribution with source link required).</p>
-      <p>Browse the <a href="/datasets/">current Dataset Bytes catalog</a>. For an individual record, use its own entry citation.</p>
+      <p>The <a href="/datasets/">live catalog</a> is not a fixed release. Cite the record you used and include the version or commit when available.</p>
       <p>Details: <a href="/legal/datasets/">/legal/datasets/</a></p>
       <p><a class="link-arrow" href="https://www.linkedin.com/in/dkharlanau" target="_blank" rel="noopener noreferrer">LinkedIn</a></p>
     </div>
@@ -323,7 +323,7 @@ data_catalog_page: true
     var shown = 0;
     items.forEach(function(el){
       var hay = (el.getAttribute('data-id')||'') + ' ' + (el.getAttribute('data-title')||'') + ' ' + (el.getAttribute('data-tags')||'');
-      var okQ = !q || hay.indexOf(q) !== -1;
+      var okQ = !q || hay.toLowerCase().indexOf(q) !== -1;
       var okT = !t || (el.getAttribute('data-type')||'').indexOf(t) !== -1;
       var ok = okQ && okT;
       el.style.display = ok ? '' : 'none';

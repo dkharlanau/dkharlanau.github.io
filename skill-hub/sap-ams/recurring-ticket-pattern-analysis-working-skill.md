@@ -1,4 +1,5 @@
 ---
+topics: ["sap-ams", "recurring-ticket-pattern-analysis"]
 layout: default
 title: "Recurring Ticket Pattern Analysis — Working Skill"
 description: "Find the patterns behind repeated tickets, quantify the cost, and design a permanent fix instead of handling the same symptom forever."
@@ -6,6 +7,7 @@ permalink: /skill-hub/sap-ams/recurring-ticket-pattern-analysis-working-skill/
 last_modified_at: 2026-06-09
 status: reviewed
 verified: true
+evidence_urls: ["/scenarios/sap-support-costs-growing-without-ticket-growth/"]
 ---
 
 <nav class="breadcrumbs" aria-label="Breadcrumb">
@@ -21,6 +23,7 @@ verified: true
   <p class="eyebrow">Skill Hub — SAP AMS / Operations</p>
   <h1>Recurring Ticket Pattern Analysis</h1>
   <p class="lead">Find the patterns behind repeated tickets, quantify the cost, and design a permanent fix instead of handling the same symptom forever.</p>
+  <p><strong>Example</strong> · In the <a href="{{ page.evidence_urls.first | escape }}">support cost investigation</a>, group repeat work by the correction performed. Compare that grouping with the original ticket categories.</p>
 
   <section>
     <h2>What this skill is for</h2>

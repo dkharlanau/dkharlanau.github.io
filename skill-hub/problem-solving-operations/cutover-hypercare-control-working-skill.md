@@ -1,4 +1,5 @@
 ---
+topics: ["problem-solving-operations", "cutover-hypercare-control"]
 author: Dzmitryi Kharlanau
 layout: default
 title: "SAP cutover checks before reopening an interface"

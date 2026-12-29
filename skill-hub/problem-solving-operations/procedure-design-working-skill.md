@@ -1,8 +1,9 @@
 ---
+topics: ["problem-solving-operations", "procedure-design"]
 author: "Dzmitryi Kharlanau"
 layout: default
 title: "Procedure / Runbook Design — Working Skill"
-description: "A reusable method for turning repeated operational work into an executable procedure with evidence, decision points, stop conditions, rollback, escalation, and validation."
+description: "Document a repeatable procedure with prerequisites, execution steps, checks on the result and a recovery path if a step fails."
 permalink: /skill-hub/problem-solving-operations/procedure-design-working-skill/
 last_modified_at: 2026-08-16
 status: needs_verification

@@ -1,7 +1,7 @@
 ---
 layout: default
-title: "SAP IBP"
-description: "SAP Integrated Business Planning explained: planning areas, key figures, time-series planning, order-based planning, scenarios, and the boundary with execution systems."
+title: "SAP IBP Planning Areas and Key Figures"
+description: "Explore SAP Integrated Business Planning through planning areas, key figures and the choice between time-series and order-based planning."
 permalink: /atlas/sap/sap-ibp/
 atlas_section: sap
 domain: SAP operations

@@ -1,11 +1,13 @@
 ---
+topics: ["skill-hub", "agent-usage-guide"]
 layout: default
 title: "Agent Usage Guide — How AI Agents Should Use Skill Hub"
-description: "Instructions for AI agents on how to use Skill Hub: choose skills, combine them, ask for missing context, separate facts from assumptions, produce artifacts, and avoid generic framework summaries."
+description: "Choose a Skill Hub procedure for an agent, combine it with another skill and identify the missing inputs before asking for a result."
 permalink: /skill-hub/agent-usage-guide/
 last_modified_at: 2026-06-09
 status: reviewed
 verified: true
+evidence_urls: ["/scenarios/master-data-issues-blocking-sales-orders/"]
 ---
 
 <nav class="breadcrumbs" aria-label="Breadcrumb">
@@ -20,6 +22,7 @@ verified: true
   <p class="eyebrow">Skill Hub — Foundation</p>
   <h1>Agent Usage Guide</h1>
   <p class="lead">How AI agents should use Skill Hub to produce useful operational output instead of generic explanations.</p>
+  <p><strong>Example</strong> · Use the <a href="{{ page.evidence_urls.first | escape }}">blocked sales order</a> to choose the first skill. If the failing sales area is unknown, ask for it before proposing a data correction.</p>
 
   <section>
     <h2>How to choose a skill</h2>

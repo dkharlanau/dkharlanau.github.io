@@ -1,0 +1,25 @@
+#!/bin/sh
+# Use an existing checkout environment. Never download dependencies on invocation.
+set -eu
+cd "$(dirname "$0")/.."
+python=python3
+if [ -x reports/local-review/.venv/bin/python ]; then
+    python=reports/local-review/.venv/bin/python
+elif [ -x .venv/bin/python ]; then
+    python=.venv/bin/python
+fi
+export PYTHONDONTWRITEBYTECODE=1
+case "${1:-}" in
+    preserve) shift; exec "$python" scripts/site_preserve.py "$@" ;;
+    topics) shift; exec "$python" scripts/site_topics.py "$@" ;;
+    warnings) shift; exec "$python" scripts/site_warnings.py "$@" ;;
+    map) shift; exec "$python" scripts/site_map.py "$@" ;;
+    find|brief|check|visual) exec "$python" scripts/site_review.py "$@" ;;
+    *) printf '%s\n' 'scripts/site map [route | path | --base ref] [--check]' \
+          'scripts/site preserve --base local-ref' \
+          'scripts/site topics [--apply reviewed-plan.json]' \
+          'scripts/site warnings [--refresh] [--before saved-audit.json] [--historical] [--strict]' \
+          'scripts/site find <terms>' 'scripts/site brief <route> [--step ID]' \
+          'scripts/site check sales-order|pricing' 'scripts/site visual <Labs route>'
+       [ "$#" = 0 ] || [ "$1" = '--help' ] ;;
+esac

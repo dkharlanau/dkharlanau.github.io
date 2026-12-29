@@ -1,4 +1,5 @@
 ---
+topics: ["testing-quality-delivery", "release-risk-review"]
 layout: default
 title: "Release Risk Review Working Skill"
 description: "Assess release risk by weighing open defects, untested areas, dependency changes, and business impact so the go/no-go decision is evidence-based."
@@ -6,6 +7,7 @@ permalink: /skill-hub/testing-quality-delivery/release-risk-review-working-skill
 last_modified_at: 2026-06-12
 status: reviewed
 verified: true
+evidence_urls: ["/scenarios/idoc-api-integration-failures-ownership/"]
 ---
 
 <nav class="breadcrumbs" aria-label="Breadcrumb">
@@ -21,6 +23,7 @@ verified: true
   <p class="eyebrow">Skill Hub — Testing, QA, and Delivery Validation</p>
   <h1>Release Risk Review Working Skill</h1>
   <p class="lead">Produce a Release Risk Assessment that weighs open defects, untested areas, dependency changes, and business impact to produce an evidence-based go/no-go recommendation.</p>
+  <p><strong>Example</strong> · Model a lost acknowledgement in the <a href="{{ page.evidence_urls.first | escape }}">integration incident</a>. Decide whether a retry can safely proceed and which evidence would halt the release.</p>
 
   <section>
     <h2>What this skill is for</h2>

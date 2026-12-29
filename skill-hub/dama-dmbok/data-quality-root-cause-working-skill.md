@@ -1,4 +1,5 @@
 ---
+topics: ["dama-dmbok", "data-quality-root-cause"]
 layout: default
 title: "Data Quality Root Cause Working Skill"
 description: "Trace a data defect from symptom to entry point. Classify the root cause type. Produce a correction plan and a prevention control."
@@ -6,6 +7,7 @@ permalink: /skill-hub/dama-dmbok/data-quality-root-cause-working-skill/
 last_modified_at: 2026-06-09
 status: reviewed
 verified: true
+evidence_urls: ["/scenarios/master-data-issues-blocking-sales-orders/"]
 ---
 
 <nav class="breadcrumbs" aria-label="Breadcrumb">
@@ -21,6 +23,7 @@ verified: true
   <p class="eyebrow">Skill Hub — DAMA / Data</p>
   <h1>Data Quality Root Cause Working Skill</h1>
   <p class="lead">Trace a data defect from symptom to entry point. Classify the root cause type. Produce a correction plan and a prevention control.</p>
+  <p><strong>Example</strong> · For the <a href="{{ page.evidence_urls.first | escape }}">blocked sales order</a>, compare where the customer record was created with where the sales area data first became necessary.</p>
 
   <section>
     <h2>What this skill is for</h2>

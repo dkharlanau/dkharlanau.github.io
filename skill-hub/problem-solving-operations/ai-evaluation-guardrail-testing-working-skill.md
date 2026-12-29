@@ -1,4 +1,5 @@
 ---
+topics: ["problem-solving-operations", "ai-evaluation-guardrail-testing"]
 author: "Dzmitryi Kharlanau"
 layout: default
 title: "AI Evaluation & Guardrail Testing — Working Skill"

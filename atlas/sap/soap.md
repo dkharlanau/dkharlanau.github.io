@@ -1,6 +1,6 @@
 ---
 layout: default
-title: "SOAP"
+title: "SOAP Services in SAP Integration"
 description: "Analytical overview of SOAP in SAP: what it is, where it sits, and how it breaks."
 permalink: /atlas/sap/soap/
 atlas_section: sap

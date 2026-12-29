@@ -1,7 +1,7 @@
 ---
 layout: default
-title: "API Gateways"
-description: "API gateways in SAP landscapes explained: API proxies, policies, products, Developer Hub, and the role of SAP Integration Suite API Management."
+title: "API Gateways in SAP Landscapes"
+description: "Trace the scope of an SAP API gateway policy from proxy to product, and distinguish access to an endpoint from permission for a business action."
 permalink: /atlas/sap/api-gateways/
 atlas_section: sap
 domain: SAP operations

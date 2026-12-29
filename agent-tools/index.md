@@ -2,7 +2,7 @@
 layout: default
 reader_directory: true
 content_model: landing_page
-title: SAP Agent Tools
+title: "SAP Agent Tools and Skills"
 description: MCP servers, agent skills and machine-readable SAP knowledge for practical SAP work.
 permalink: /agent-tools/
 robots: noindex,follow

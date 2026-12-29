@@ -1,0 +1,1102 @@
+{
+  "id": "pricing",
+  "url": "/labs/enterprise-context/pricing/",
+  "title": "How SAP determines a sales price",
+  "subtitle": "The order comes to €1,080. The invoice comes to €1,296. Both show a 10% discount. Where did the extra €216 come from?",
+  "description": "Trace SAP SD pricing from procedure determination to billing. See why the same 10% discount can produce different totals and how to prove which record SAP used.",
+  "owner": "Dzmitryi Kharlanau",
+  "intro": "The €100 customer price expires on 30 June. On 5 July, a new search finds the €120 material price. For ten units, the extra €200 becomes €180 after discount and €216 with VAT.",
+  "interactive": "pricing",
+  "sections": [
+    {
+      "id": "pricing-memory",
+      "nav": "Procedure",
+      "title": "Which procedure did the order use?",
+      "sources": [
+        26,
+        2,
+        16,
+        4
+      ],
+      "blocks": [
+        [
+          "p",
+          "A condition record can be valid and still have no bearing on this order. The order first needs a pricing procedure with a step that can use the record."
+        ],
+        [
+          "visual",
+          {
+            "kind": "process",
+            "id": "price-path",
+            "title": "How the order gets a price",
+            "caption": "Read the document in order. Find the first step that produced an unexpected result.",
+            "source": 26,
+            "origin": "illustrative",
+            "nodes": [
+              {
+                "id": "context",
+                "label": "Select procedure",
+                "owner": "OVKK",
+                "note": "1010 / 10 / 00 + A + 1"
+              },
+              {
+                "id": "step",
+                "label": "Read condition",
+                "owner": "V/08",
+                "note": "ZPR0 is required"
+              },
+              {
+                "id": "find",
+                "label": "Find a rate",
+                "owner": "V/07",
+                "note": "Try 901 before 902"
+              },
+              {
+                "id": "result",
+                "label": "Calculate",
+                "owner": "ZSTD",
+                "note": "Rate × quantity, discount, tax"
+              }
+            ],
+            "edges": [
+              {
+                "from": "context",
+                "to": "step"
+              },
+              {
+                "from": "step",
+                "to": "find"
+              },
+              {
+                "from": "find",
+                "to": "result"
+              }
+            ]
+          }
+        ],
+        [
+          "h",
+          "pricing-procedure-determination",
+          "Five fields select one procedure"
+        ],
+        [
+          "table",
+          "Example determination in OVKK",
+          [
+            "Input",
+            "Where to look",
+            "Example"
+          ],
+          [
+            [
+              "Sales area",
+              "Sales organisation, distribution channel and division on the order",
+              "1010 / 10 / 00"
+            ],
+            [
+              "Document pricing procedure",
+              "Assigned to the sales document type",
+              "OR → A"
+            ],
+            [
+              "Customer pricing procedure",
+              "Customer sales area data",
+              "C100 → 1"
+            ]
+          ]
+        ],
+        [
+          "p",
+          "In this example, the combination selects **ZSTD**. A second document type supplies B instead of A and selects **ZNET**. That procedure omits the discount. The customer record can stay exactly as it was."
+        ],
+        [
+          "open",
+          "procedure",
+          "Compare the two OVKK assignments"
+        ],
+        [
+          "detail",
+          "pricing-configuration",
+          "Where each setting lives in classic SAP SD",
+          [
+            [
+              "table",
+              "Classic configuration and master data",
+              [
+                "Object",
+                "Classic entry point",
+                "Question"
+              ],
+              [
+                [
+                  "Sales document type",
+                  "VOV8",
+                  "Which document procedure indicator does it supply?"
+                ],
+                [
+                  "Customer",
+                  "BP · sales area",
+                  "Which customer indicator applies here?"
+                ],
+                [
+                  "Determination",
+                  "OVKK",
+                  "Which procedure matches the five values?"
+                ],
+                [
+                  "Procedure",
+                  "V/08",
+                  "Which steps, requirements, bases and subtotals apply?"
+                ],
+                [
+                  "Condition type",
+                  "V/06",
+                  "How does the price or discount behave?"
+                ],
+                [
+                  "Search",
+                  "V/07",
+                  "Which tables are read and when does search stop?"
+                ],
+                [
+                  "Condition record",
+                  "VK13 / VK12",
+                  "What rate is valid for this key and date?"
+                ]
+              ]
+            ],
+            [
+              "p",
+              "Use display or pricing analysis first. These are classic entry points. In Public Edition check the configuration activities and apps available for your release and role."
+            ]
+          ]
+        ]
+      ],
+      "stageOrders": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "id": "pricing-access",
+      "nav": "Search",
+      "title": "Why did the general price win?",
+      "sources": [
+        26,
+        4,
+        17,
+        37,
+        41
+      ],
+      "blocks": [
+        [
+          "p",
+          "For automatic pricing, the condition type can point to an access sequence. Each access builds a key from the document. A successful exclusive access ends that search."
+        ],
+        [
+          "table",
+          "Illustrative lookup for ZPR0 with both accesses exclusive",
+          [
+            "Access",
+            "15 June · order",
+            "5 July · new lookup"
+          ],
+          [
+            [
+              "901 · C100 + M-42",
+              "€100 selected",
+              "Expired on 30 June"
+            ],
+            [
+              "902 · M-42",
+              "Skipped",
+              "€120 selected"
+            ]
+          ]
+        ],
+        [
+          "p",
+          "Now put the material access first. It finds €120 on both dates. The special price is still valid in June, but the search never reaches it. That is why I ask for the access log before asking someone to change a rate."
+        ],
+        [
+          "open",
+          "access",
+          "Reverse the access order in V/07"
+        ],
+        [
+          "detail",
+          "pricing-reference-conditions",
+          "Can Sales use a Purchasing condition record?",
+          [
+            [
+              "p",
+              "Yes, where the reference setup supports it. The Sales condition type can point to a reference condition type and reference application M. Check that both paths can use the shared condition table and that the required key fields are populated in Sales."
+            ],
+            [
+              "p",
+              "The lookup can reuse Purchasing master data. The Sales procedure still controls the step and calculation. Do not infer that an extra zero-value SD record is required."
+            ]
+          ]
+        ],
+        [
+          "detail",
+          "pricing-records",
+          "Which fields belong to the record?",
+          [
+            [
+              "p",
+              "Compare the exact customer, product and organisational keys. Check validity, price unit, currency, unit of measure, scales and the release status where approval applies. A rate of €100 per 100 pieces means €1 per piece."
+            ],
+            [
+              "p",
+              "Maintain rates only after proving the search key. If pricing uses the wrong customer field, changing the amount on the right record leaves the lookup unchanged."
+            ],
+            [
+              "open",
+              "records",
+              "Change validity in VK12"
+            ]
+          ]
+        ]
+      ],
+      "stageOrders": [
+        4,
+        5
+      ]
+    },
+    {
+      "id": "pricing-anatomy",
+      "nav": "Calculation",
+      "title": "How does a rate become an amount?",
+      "sources": [
+        2,
+        5,
+        27,
+        28,
+        29,
+        30,
+        19,
+        22,
+        23,
+        42
+      ],
+      "blocks": [
+        [
+          "p",
+          "Ten units at €100 give a base of €1,000. A 10% discount takes off €100. At €120 each, the discount grows to €120. The percentage never changed."
+        ],
+        [
+          "table",
+          "Worked example with a 20% illustrative tax rate",
+          [
+            "Step",
+            "Order",
+            "Repriced invoice"
+          ],
+          [
+            [
+              "10 · ZPR0 base",
+              "€1,000",
+              "€1,200"
+            ],
+            [
+              "20 · ZK01 at 10%",
+              "−€100",
+              "−€120"
+            ],
+            [
+              "Net value",
+              "€900",
+              "€1,080"
+            ],
+            [
+              "30 · MWST at 20%",
+              "€180",
+              "€216"
+            ],
+            [
+              "Total",
+              "€1,080",
+              "€1,296"
+            ]
+          ]
+        ],
+        [
+          "visual",
+          {
+            "kind": "bar",
+            "id": "price-components",
+            "title": "Order and invoice at the same discount",
+            "caption": "The base price changes first. The higher net value also increases VAT.",
+            "origin": "illustrative",
+            "source": 42,
+            "unit": "EUR",
+            "decimals": 0,
+            "columns": [
+              "Amount",
+              "Order",
+              "Invoice"
+            ],
+            "rows": [
+              [
+                "Net value",
+                900,
+                1080
+              ],
+              [
+                "VAT",
+                180,
+                216
+              ]
+            ],
+            "total": true
+          }
+        ],
+        [
+          "note",
+          "The €216 difference consists of €180 more net value and €36 more tax."
+        ],
+        [
+          "open",
+          "steps",
+          "Make the discount statistical in V/08"
+        ],
+        [
+          "detail",
+          "pricing-condition-states",
+          "Missing, inactive or statistical?",
+          [
+            [
+              "table",
+              "Where a price element disappears",
+              [
+                "Observation",
+                "First evidence to check"
+              ],
+              [
+                [
+                  "Step missing",
+                  "Procedure selection and procedure rows"
+                ],
+                [
+                  "Step skipped",
+                  "Requirement and actual field values"
+                ],
+                [
+                  "No match",
+                  "Access log, runtime key and validity"
+                ],
+                [
+                  "Found but inactive",
+                  "Exclusion or another condition taking precedence"
+                ],
+                [
+                  "Statistical",
+                  "A displayed value can leave net unchanged. Inspect later formulas separately."
+                ],
+                [
+                  "Active but unexpected",
+                  "Base, rate unit, scale level, formula and rounding"
+                ]
+              ]
+            ]
+          ]
+        ],
+        [
+          "detail",
+          "pricing-special-patterns",
+          "Eight special pricing patterns",
+          [
+            [
+              "table",
+              "What can change a condition result",
+              [
+                "Pattern",
+                "What I would inspect"
+              ],
+              [
+                [
+                  "Group condition",
+                  "Which items contribute to the scale base? Check distribution and rounding by item."
+                ],
+                [
+                  "Exclusion",
+                  "Which candidates competed, and which survived?"
+                ],
+                [
+                  "Condition update",
+                  "Has cumulative use reached a quantity, value or order limit?"
+                ],
+                [
+                  "Supplements",
+                  "Which extra conditions came with the selected main record?"
+                ],
+                [
+                  "Manual net or minimum price",
+                  "Did an override or a floor introduce a balancing amount?"
+                ],
+                [
+                  "Graduated scales",
+                  "Which part of the quantity falls in each interval?"
+                ],
+                [
+                  "Free goods",
+                  "How is the free item category priced, and what offsets its value?"
+                ],
+                [
+                  "Customer hierarchy",
+                  "Which hierarchy node, date and access order applied?"
+                ]
+              ]
+            ],
+            [
+              "p",
+              "**Exclusive access** ends a search. **Condition exclusion** chooses between candidates. Their effects can look alike on the final document."
+            ],
+            [
+              "table",
+              "Exclusion comparison methods. These letters are separate from billing pricing types.",
+              [
+                "Compare",
+                "Most favourable",
+                "Least favourable"
+              ],
+              [
+                [
+                  "Types in one group",
+                  "A",
+                  "L"
+                ],
+                [
+                  "Records for one type",
+                  "B",
+                  "E"
+                ],
+                [
+                  "Totals of two groups",
+                  "C",
+                  "F"
+                ]
+              ]
+            ],
+            [
+              "p",
+              "Exclusion method D suppresses the second group when the first qualifies. Check the configured comparison and handling of zero values."
+            ]
+          ]
+        ],
+        [
+          "detail",
+          "pricing-tax",
+          "Where tax and payment terms enter",
+          [
+            [
+              "p",
+              "The example fixes VAT at 20% of net so the price difference is visible. Actual tax depends on determination, classifications, geography and any external tax service. Never infer the tax rule from this example."
+            ],
+            [
+              "p",
+              "A statistical cash discount such as SKTO or SKTV can have a separate purpose from a commercial discount. Check the [cash discount guide](/labs/enterprise-context/pricing/cash-discount/) for payment terms and clearing."
+            ]
+          ]
+        ]
+      ],
+      "stageOrders": [
+        6,
+        7,
+        8
+      ]
+    },
+    {
+      "id": "pricing-copy-repricing",
+      "nav": "Billing",
+      "title": "What did the invoice inherit?",
+      "sources": [
+        42,
+        15,
+        18,
+        19
+      ],
+      "blocks": [
+        [
+          "p",
+          "A later invoice can carry the original pricing elements or start another price search. For delivery-related billing, I first read the pricing type on the relevant item in copying control. Then I compare the actual pricing dates."
+        ],
+        [
+          "visual",
+          {
+            "kind": "decision",
+            "id": "rate-choice",
+            "title": "Which price will the invoice use?",
+            "caption": "An exclusive search checks the customer record first. Here the general rate is valid on both dates.",
+            "origin": "illustrative",
+            "source": 42,
+            "nodes": [
+              {
+                "id": "copy",
+                "label": "Billing pricing type?"
+              },
+              {
+                "id": "keep",
+                "label": "Keep €100",
+                "note": "Copy the order elements"
+              },
+              {
+                "id": "new",
+                "label": "Customer price still valid?"
+              },
+              {
+                "id": "valid",
+                "label": "Use €100",
+                "note": "901 · Customer and material"
+              },
+              {
+                "id": "expired",
+                "label": "Use €120",
+                "note": "902 · Material"
+              }
+            ],
+            "edges": [
+              {
+                "from": "copy",
+                "to": "keep",
+                "label": "D · Copy"
+              },
+              {
+                "from": "copy",
+                "to": "new",
+                "label": "B · Reprice"
+              },
+              {
+                "from": "new",
+                "to": "valid",
+                "label": "Yes"
+              },
+              {
+                "from": "new",
+                "to": "expired",
+                "label": "No"
+              }
+            ]
+          }
+        ],
+        [
+          "table",
+          "One order, three billing outcomes",
+          [
+            "Pricing type",
+            "Lookup for the invoice",
+            "Gross total"
+          ],
+          [
+            [
+              "D · copy",
+              "Order elements carried forward",
+              "€1,080"
+            ],
+            [
+              "B · new pricing",
+              "5 July, customer price expired",
+              "€1,296"
+            ],
+            [
+              "B · new pricing",
+              "5 July, customer price extended",
+              "€1,080"
+            ]
+          ]
+        ],
+        [
+          "note",
+          "B starts a new calculation. It does not set the pricing date. If the same rate still wins, repricing can leave the total unchanged."
+        ],
+        [
+          "detail",
+          "volume-example",
+          "What if the order quantity changes?",
+          [
+            [
+              "visual",
+              {
+                "kind": "line",
+                "id": "volume-effect",
+                "title": "How quantity changes the price difference",
+                "caption": "Each additional unit adds €21.60 to the gap when billing selects €120 instead of €100. Both rates are fixed in this example.",
+                "origin": "illustrative",
+                "source": 42,
+                "unit": "EUR",
+                "decimals": 0,
+                "columns": [
+                  "Units",
+                  "D · Copy",
+                  "B · Reprice"
+                ],
+                "rows": [
+                  [
+                    "5 ea",
+                    540,
+                    648
+                  ],
+                  [
+                    "10 ea",
+                    1080,
+                    1296
+                  ],
+                  [
+                    "15 ea",
+                    1620,
+                    1944
+                  ],
+                  [
+                    "20 ea",
+                    2160,
+                    2592
+                  ],
+                  [
+                    "25 ea",
+                    2700,
+                    3240
+                  ],
+                  [
+                    "30 ea",
+                    3240,
+                    3888
+                  ]
+                ]
+              }
+            ]
+          ]
+        ],
+        [
+          "open",
+          "billing",
+          "Compare D and B in VTFL"
+        ],
+        [
+          "detail",
+          "pricing-types",
+          "Billing pricing types A through H",
+          [
+            [
+              "p",
+              "SAP lists G for standard F2 invoices in the linked release. This case compares D and B at the same quantity to isolate the second price search. Check the actual item in copying control."
+            ],
+            [
+              "billing-types"
+            ]
+          ]
+        ],
+        [
+          "detail",
+          "pricing-copy-objects",
+          "Three things people mean by “copy”",
+          [
+            [
+              "p",
+              "**Master data.** Creating a condition record with reference saves maintenance work. Check field compatibility as well as calculation rule, class, sign and scale controls."
+            ],
+            [
+              "p",
+              "**Document flow.** Copy control determines whether a target document can be created and which data passes into it."
+            ],
+            [
+              "p",
+              "**Pricing.** The pricing type governs which elements survive. When one order edit changes a price, capture the actual pricing trigger in that system before assigning a letter to the field."
+            ],
+            [
+              "p",
+              "Condition update is separate. It accumulates usage against a record. A consumed promotion can disappear even when its dates still look valid."
+            ]
+          ]
+        ],
+        [
+          "h",
+          "pricing-boundary",
+          "Where Pricing ends"
+        ],
+        [
+          "p",
+          "A €1,080 receipt against a €1,296 invoice leaves €216 to explain. Comparing amounts alone cannot establish clearing. For a correct invoice with the wrong posting, follow account determination into [FI/CO for Logistics](/labs/enterprise-context/finance-logistics/)."
+        ],
+        [
+          "open",
+          "account",
+          "Compare the invoice with the receipt"
+        ]
+      ],
+      "stageOrders": [
+        1,
+        8
+      ]
+    },
+    {
+      "id": "pricing-faq",
+      "nav": "Diagnosis",
+      "title": "Where should I look first?",
+      "sources": [
+        4,
+        13,
+        36,
+        43
+      ],
+      "blocks": [
+        [
+          "p",
+          "Put a working item beside the disputed item. Keep the product, quantity, dates and partners visible. Stop at the first decision that differs."
+        ],
+        [
+          "h",
+          "pricing-fast-model",
+          "From symptom to evidence"
+        ],
+        [
+          "table",
+          "Diagnostic routes",
+          [
+            "What you see",
+            "Where to go next"
+          ],
+          [
+            [
+              "The discount line is missing.",
+              "[Procedure and requirement](#pricing-procedure-determination)"
+            ],
+            [
+              "A valid record loses.",
+              "[Access priority and validity](#pricing-access)"
+            ],
+            [
+              "The rate is right but the value is wrong.",
+              "[Base, scales and interaction](#pricing-anatomy)"
+            ],
+            [
+              "The invoice changed.",
+              "[Copy control and pricing date](#pricing-copy-repricing)"
+            ],
+            [
+              "Only a custom field differs.",
+              "[Communication and extensions](#pricing-extensibility)"
+            ],
+            [
+              "The invoice is right and FI is wrong.",
+              "[Accounting handoff](#pricing-boundary)"
+            ]
+          ]
+        ],
+        [
+          "detail",
+          "pricing-missing",
+          "A record exists, but the order has no price",
+          [
+            [
+              "p",
+              "In the example, let the customer price expire in May and switch off access 902. The step still runs, but no valid record remains. Here the model stops. In SAP check the mandatory indicator, incompletion log and blocking settings before predicting the next document."
+            ],
+            [
+              "open",
+              "access",
+              "Inspect the lookup path"
+            ]
+          ]
+        ],
+        [
+          "detail",
+          "pricing-data",
+          "What can a table entry prove?",
+          [
+            [
+              "p",
+              "In classic condition technique a generated A-table connects a matching key to the condition record number KNUMH. That number leads to master data such as KONH and KONP, with separate scale data."
+            ],
+            [
+              "p",
+              "For saved document pricing results in S/4HANA, PRCD_ELEMENTS took over persistence from KONV. A stored price element cannot reconstruct every attempted access. Use Pricing Analysis to see the path. Prefer released interfaces for new consumers."
+            ]
+          ]
+        ],
+        [
+          "detail",
+          "pricing-assessment-recall",
+          "The short explanation",
+          [
+            [
+              "p",
+              "I check the procedure and whether the condition ran. Then I follow the actual access key to the selected record. If the rate is right, I check the calculation base. For an invoice difference I compare copying control and pricing dates before changing master data."
+            ]
+          ]
+        ]
+      ],
+      "stageOrders": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ]
+    },
+    {
+      "id": "pricing-lead-decisions",
+      "nav": "Design",
+      "title": "Who owns the price after 30 June?",
+      "sources": [
+        20,
+        21,
+        39,
+        40,
+        31
+      ],
+      "blocks": [
+        [
+          "p",
+          "The first decision is commercial. Does a confirmed order protect the June price, or can a July shipment take a new one? Both totals can be technically correct. Only one may fit the agreement."
+        ],
+        [
+          "table",
+          "Decisions to record before configuration",
+          [
+            "Decision",
+            "What the owner must be able to explain"
+          ],
+          [
+            [
+              "Sales policy",
+              "Which event locks the price? What happens on a partial delivery or correction?"
+            ],
+            [
+              "Master data",
+              "Who maintains each key, approves the rate and replaces expiring records?"
+            ],
+            [
+              "Pricing design",
+              "Which fallback is acceptable if the customer price expires?"
+            ],
+            [
+              "Support",
+              "Which document and analysis prove the rule that ran?"
+            ]
+          ]
+        ],
+        [
+          "p",
+          "Each extra key creates another combination to maintain. I would add a region only if the business can explain why two otherwise identical orders should receive different prices."
+        ],
+        [
+          "detail",
+          "pricing-modern-s4-controls",
+          "How to keep a larger procedure maintainable",
+          [
+            [
+              "p",
+              "Where the release supports modular procedures, an inclusion point can bring in a subprocedure at runtime. Separate a genuinely local rule from common logic before duplicating a complete procedure."
+            ],
+            [
+              "p",
+              "Check read and change rights separately. Access levels on conditions or subtotals can protect cost and margin in supported applications. Confirm the role, app and edition before explaining a hidden line as a failed calculation."
+            ],
+            [
+              "p",
+              "Test the rule through creation, date or quantity changes, billing, cancellation and one missing-record case. Include people responsible for record approvals and API updates."
+            ]
+          ]
+        ]
+      ],
+      "stageOrders": []
+    },
+    {
+      "id": "pricing-extensibility",
+      "nav": "Extensions",
+      "title": "When does pricing need code?",
+      "sources": [
+        7,
+        8,
+        9,
+        10,
+        11,
+        33,
+        34,
+        25
+      ],
+      "blocks": [
+        [
+          "p",
+          "Suppose the price depends on the delivery region. Before writing a formula, I would check whether that region reaches pricing in both documents. A missing field and a wrong formula call for different changes."
+        ],
+        [
+          "table",
+          "Select an extension by the missing behaviour",
+          [
+            "Need",
+            "First place to look"
+          ],
+          [
+            [
+              "A new key",
+              "Field supply, catalog and condition table"
+            ],
+            [
+              "A condition should run only sometimes",
+              "Requirement"
+            ],
+            [
+              "A different quantity or subtotal",
+              "Alternative condition base"
+            ],
+            [
+              "A different monetary result",
+              "Alternative amount calculation"
+            ],
+            [
+              "A common price across channels",
+              "Shared pricing service and ownership of the response"
+            ]
+          ]
+        ],
+        [
+          "detail",
+          "pricing-legacy-extensions",
+          "Classic and Private Edition systems",
+          [
+            [
+              "p",
+              "In inherited SD code, inspect the header and item communication structures KOMK and KOMP. Custom fields may come through KOMKAZ or KOMPAZ. Compare the work structures TKOMK and TKOMP before lookup."
+            ],
+            [
+              "p",
+              "Classic preparation exits USEREXIT_PRICING_PREPARE_TKOMK and USEREXIT_PRICING_PREPARE_TKOMP can appear in MV45AFZZ for orders and RV60AFZZ for billing. Compare both call sites."
+            ],
+            [
+              "p",
+              "Follow the requirement, base or value routine in VOFM and inspect the runtime result in XKOMV. Document any later result exit. Verify generation and transport procedures for the target release. These are diagnostic clues for existing code."
+            ]
+          ]
+        ],
+        [
+          "detail",
+          "pricing-cloud-extensions",
+          "SAP S/4HANA Cloud Public Edition",
+          [
+            [
+              "p",
+              "Publish the custom field, enable its transfer into pricing communication and expose it in the pricing field catalog. Check the condition table, access sequence and records. Include the API field if another system maintains the key."
+            ],
+            [
+              "p",
+              "For custom logic, select a released BAdI for the requirement, base or amount. Map its filter to the registered routine and assign the routine in configuration. Check item and group handling separately."
+            ],
+            [
+              "p",
+              "Use released developer objects and extension points available in the actual landscape. Classic includes have no place in this path."
+            ]
+          ]
+        ],
+        [
+          "detail",
+          "pricing-integrations",
+          "What if another system determines the price?",
+          [
+            [
+              "p",
+              "Agree which system owns the amount, the pricing date and the decision to recalculate. Preserve the request key, response and version. A Convergent Invoicing integration has its own settings. Do not generalise them to an ordinary SD invoice."
+            ],
+            [
+              "p",
+              "AI can summarise a trace or flag a discrepancy. An approved commercial rule and an auditable calculation should determine the price."
+            ]
+          ]
+        ]
+      ],
+      "stageOrders": [
+        1,
+        3,
+        6
+      ]
+    }
+  ],
+  "links": [
+    [
+      "Sales order",
+      "Find the item and its partners.",
+      "sales-order/"
+    ],
+    [
+      "Sales billing",
+      "Follow the item into the invoice.",
+      "billing/"
+    ],
+    [
+      "Sales diagnostic casebook",
+      "Compare adjacent process failures.",
+      "sales-diagnostics/"
+    ],
+    [
+      "Cash discount",
+      "Separate pricing from payment terms.",
+      "pricing/cash-discount/"
+    ],
+    [
+      "FI/CO for Logistics",
+      "Trace amounts to the posting.",
+      "finance-logistics/"
+    ]
+  ],
+  "datasets": [
+    [
+      "Pricing graph · research model",
+      "pricing-graph"
+    ],
+    [
+      "Condition anatomy",
+      "pricing-anatomy"
+    ],
+    [
+      "Configuration and tests",
+      "pricing-configuration"
+    ],
+    [
+      "Source register",
+      "pricing-sources"
+    ]
+  ],
+  "sources": {
+    "2": "SRC-SAP-PRICING-PROCEDURES",
+    "4": "SRC-SAP-PRICING-ANALYSIS",
+    "5": "SRC-SAP-PRICING-CONDITION-EXCLUSION",
+    "7": "SRC-SAP-PRICING-CUSTOM-FIELDS-SALES-DOCUMENT",
+    "8": "SRC-SAP-PRICING-CUSTOM-LOGIC-REQUIREMENT",
+    "9": "SRC-SAP-PRICING-CUSTOM-LOGIC-BASE",
+    "10": "SRC-SAP-PRICING-CUSTOM-LOGIC-AMOUNT",
+    "11": "SRC-SAP-PRICING-CLASSIC-USER-EXITS",
+    "13": "SRC-SAP-PRICING-BILLING-TROUBLESHOOTING",
+    "15": "SRC-SAP-PRICING-COPYING-CONTROL",
+    "16": "SRC-SAP-PRICING-CLASSIC-OVKK",
+    "17": "SRC-SAP-PRICING-REFERENCE-CONDITIONS",
+    "18": "SRC-SAP-PRICING-COPY-CONDITION-RECORDS",
+    "19": "SRC-SAP-PRICING-CONDITION-UPDATE",
+    "20": "SRC-SAP-PRICING-MODULAR-PROCEDURES",
+    "21": "SRC-SAP-PRICING-ACCESS-LEVELS",
+    "22": "SRC-SAP-PRICING-FREE-GOODS",
+    "23": "SRC-SAP-PRICING-CUSTOMER-HIERARCHY",
+    "25": "SRC-SAP-PRICING-CONVERGENT-INVOICING",
+    "26": "SRC-SAP-PRICING-LEARNING-CONDITION-TECHNIQUE",
+    "27": "SRC-SAP-PRICING-LEARNING-SPECIAL-FUNCTIONS",
+    "28": "SRC-SAP-PRICING-LEARNING-SPECIAL-TYPES",
+    "29": "SRC-SAP-PRICING-LEARNING-STATISTICAL",
+    "30": "SRC-SAP-PRICING-LEARNING-TAX",
+    "31": "SRC-SAP-PRICING-MANAGE-PRICES-REFERENCE",
+    "33": "SRC-SAP-PRICING-CLOUD-CONDITION-RECORD-EXT",
+    "34": "SRC-SAP-PRICING-CLOUD-DEVELOPER-EXT",
+    "36": "SRC-SAP-PRICING-S4-DATA-MODEL",
+    "37": "SRC-SAP-PRICING-MANAGE-PRICES",
+    "39": "SRC-SAP-PRICING-APPROVAL-WORKFLOW",
+    "40": "SRC-SAP-PRICING-CONDITION-RECORD-API",
+    "41": "SRC-SAP-PRICING-CLOUD-PRICE-MAINTENANCE",
+    "42": "SRC-SAP-PRICING-BILLING-2025-002",
+    "43": "SRC-SAP-PRICING-SD-MASTER"
+  },
+  "category": "SAP SD · Order to Cash",
+  "scope": "The sales data, dates, prices, tax rate and Z settings are illustrative. This comparison runs in your browser. It has no access to SAP. The transaction codes refer to SAP GUI. Check your release and item settings before applying a rule."
+}

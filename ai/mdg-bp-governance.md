@@ -5,5 +5,6 @@ description: "Canonical AI routing page for SAP MDG, Business Partner governance
 permalink: /ai/mdg-bp-governance/
 intent_id: mdg-bp-governance
 last_modified_at: 2026-04-20
+content_model: "landing_page"
 ---
 {% include ai-intent-page.html %}

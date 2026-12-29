@@ -8,6 +8,7 @@ verified: false
 robots: noindex,follow
 sitemap: false
 hide_global_cta: true
+tags: ["stock transfers", "goods movements", "SAP diagnostics"]
 ---
 
 
@@ -24,7 +25,7 @@ hide_global_cta: true
   <header class="note-header">
     <p class="eyebrow">Atlas Diagnostic</p>
     <h1>SAP stock transfer diagnostics: revised draft</h1>
-    <p class="note-subtitle">Identify the posting route before treating stock in transit as lost stock.</p>
+    <p class="note-subtitle">Start with one question. Which movement can you prove for this item? Identify the posting route before drawing a conclusion about stock in transit.</p>
     <div class="atlas-pill-row">{% include atlas/status-badge.html %}</div>
   </header>
 

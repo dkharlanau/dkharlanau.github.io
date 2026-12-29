@@ -23,7 +23,7 @@ dataset_detail_page: true
   </div>
 </div>
 
-<div class="neub-card dataset-entry-lead">Understand how to assign clear ownership and service expectations so agents can be operated like real systems, not experiments.</div>
+<div class="neub-card dataset-entry-lead"><strong>Purpose</strong> · <span data-record-field="intent">Understand how to assign clear ownership and service expectations so agents can be operated like real systems, not experiments.</span><p><strong>Try it</strong> · A named owner is not a recovery procedure. Identify who can stop a failing run and restore service.</p></div>
 
 <div class="dataset-grid dataset-grid--wide">
   <div class="neub-card">

@@ -51,6 +51,7 @@ related:
 </header>
 
 <div class="note-body">
+    <p>A reviewer needs enough context to trace a defect without receiving the entire repository. The first problem is deciding which files the analysis actually needs.</p>
 <h2>What the tool does</h2>
 <p><a href="https://github.com/yamadashy/repomix">Repomix</a> assembles selected repository files and paths into a text artifact that can be supplied to another tool. It can report size estimates and apply configurable inclusion, ignore and security checks. It does not verify an architectural claim or guarantee that a pack contains no confidential material.</p>
 <p>Use a focused pack when a reviewer needs a fixed snapshot and cannot inspect the repository directly. If the task concerns one known file and its test, direct access may be simpler. Decide what the recipient is permitted to see before creating or sharing the artifact.</p>

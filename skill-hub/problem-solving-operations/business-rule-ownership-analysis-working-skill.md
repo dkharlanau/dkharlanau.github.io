@@ -1,8 +1,9 @@
 ---
+topics: ["problem-solving-operations", "business-rule-ownership-analysis"]
 author: "Dzmitryi Kharlanau"
 layout: default
 title: "Business Rule Ownership Analysis — Working Skill"
-description: "A practical method to identify important business rules, their source, owner, enforcement points, exceptions, conflicts, and change path across enterprise systems."
+description: "Identify the owner and source of a business rule, locate each enforcement point and check how the rule changes across systems."
 permalink: /skill-hub/problem-solving-operations/business-rule-ownership-analysis-working-skill/
 last_modified_at: 2026-12-13
 last_reviewed: 2026-12-13
@@ -17,7 +18,7 @@ sitemap: true
 
 <section class="section atlas-hero">
   <p class="eyebrow">Working Skill / Governance</p>
-  <h1>Every important rule needs an owner, a source, and a place where it is enforced.</h1>
+  <h1>Business Rule Ownership Analysis</h1>
   <p class="lead">Enterprise processes are full of rules: who can buy, what price applies, when a delivery is blocked, which source is selected, which data is mandatory. Problems begin when the rule exists in five places and nobody knows which one is authoritative.</p>
 </section>
 

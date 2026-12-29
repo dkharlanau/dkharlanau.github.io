@@ -1,6 +1,6 @@
 ---
 layout: default
-title: "SAP Data Product"
+title: "SAP Data Product Discovery and Access"
 description: "SAP data products explained: how SAP Business Data Cloud and SAP Datasphere package, publish, activate, share, version, and operate reusable business datasets."
 tags:
   - concept

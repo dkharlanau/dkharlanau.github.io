@@ -1,4 +1,5 @@
 ---
+topics: ["skill-hub", "professional-operating-skills"]
 title: "Professional Operating Skills: Research Note"
 robots: noindex
 sitemap: false
@@ -13,6 +14,8 @@ review_method: agent_source_review
 ## Editorial decision
 
 Keep this note excluded from search. It combines discovery, team research, cybersecurity risk, public-sector evidence assessment, and customer-support escalation into one broad topic. The reviewed Search Console report for November 11 to December 8, 2026 contains no query for this subject or route. The source set is too heterogeneous to support one coherent public guide, and several proposed rules lacked evidence.
+
+The practical takeaway for an editor is to keep each claim with its original audience. A discovery guide and a support escalation example answer different questions.
 
 ## Sources reviewed
 

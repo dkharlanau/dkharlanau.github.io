@@ -1,4 +1,5 @@
 ---
+topics: ["work-documentation-handover", "knowledge-article-writing"]
 layout: default
 title: "Knowledge Article Writing Working Skill"
 description: "Turn a known fix, workaround, or procedure into a self-service knowledge article that reduces repeat tickets and onboarding time."
@@ -6,6 +7,7 @@ permalink: /skill-hub/work-documentation-handover/knowledge-article-writing-work
 last_modified_at: 2026-06-12
 status: reviewed
 verified: true
+evidence_urls: ["/scenarios/master-data-issues-blocking-sales-orders/"]
 ---
 
 <nav class="breadcrumbs" aria-label="Breadcrumb">
@@ -21,6 +23,7 @@ verified: true
   <p class="eyebrow">Skill Hub — Work Documentation and Handover</p>
   <h1>Knowledge Article Writing Working Skill</h1>
   <p class="lead">Turn a known fix, workaround, or procedure into a self-service knowledge article that reduces repeat tickets and onboarding time.</p>
+  <p><strong>Example</strong> · Turn the <a href="{{ page.evidence_urls.first | escape }}">blocked sales order</a> into a searchable note. Put the visible message in the title and the working versus failing sales area in the opening comparison.</p>
 
   <section>
     <h2>What this skill is for</h2>

@@ -1,4 +1,5 @@
 ---
+topics: ["ai-assisted-analysis", "ai-assisted-meeting-synthesis"]
 layout: default
 title: "AI-Assisted Meeting Synthesis Working Skill"
 description: "Turn raw meeting transcripts or notes into a structured synthesis of decisions, actions, and risks with AI assistance and human review."
@@ -6,6 +7,7 @@ permalink: /skill-hub/ai-assisted-analysis/ai-assisted-meeting-synthesis-working
 last_modified_at: 2026-06-12
 status: reviewed
 verified: true
+evidence_urls: ["/scenarios/idoc-api-integration-failures-ownership/"]
 ---
 
 <nav class="breadcrumbs" aria-label="Breadcrumb">
@@ -21,6 +23,7 @@ verified: true
   <p class="eyebrow">Skill Hub — AI-Assisted Analysis</p>
   <h1>AI-Assisted Meeting Synthesis</h1>
   <p class="lead">Turn raw meeting transcripts or notes into a structured synthesis of decisions, actions, and risks with AI assistance and human review.</p>
+  <p><strong>Example</strong> · Take the <a href="{{ page.evidence_urls.first | escape }}">integration incident</a> as a meeting brief. Separate the person coordinating the response from the engineer investigating the failed hop. Mark any unassigned action as open.</p>
 
   <section>
     <h2>What this skill is for</h2>

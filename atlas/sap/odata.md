@@ -1,6 +1,6 @@
 ---
 layout: default
-title: "OData"
+title: "OData Services in SAP"
 description: "OData in SAP explained: entities, metadata, query options, service bindings, SAPUI5 consumption, and the difference between V2 and V4."
 permalink: /atlas/sap/odata/
 atlas_section: sap

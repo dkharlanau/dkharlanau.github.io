@@ -1,7 +1,8 @@
 ---
+topics: ["ai-assisted-development", "ai-tool-selection-for-development"]
 layout: default
 title: "AI Tool Selection for Development"
-description: "Select an AI coding tool for one development task. Compare access, repository context, review effort and evidence from a representative change."
+description: "Match an AI development tool to a specific engineering problem. Consider repository access, data sensitivity and the cost of reviewing changes."
 permalink: /skill-hub/ai-assisted-development/ai-tool-selection-for-development/
 last_modified_at: 2026-12-03
 status: reviewed

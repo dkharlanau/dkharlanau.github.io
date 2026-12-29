@@ -69,5 +69,11 @@ A practical operating rule is:
 
 The talk explains a strong architecture pattern, but it does not prove that one context-engine design is the correct solution for every organization. Context systems also have their own maintenance problem: freshness, conflicting sources, permissions, and indexing rules must stay correct over time.
 
+**Review question** — Which prior decision would change the patch?
+
+**Scope** — Use one repository change and two competing design notes. Check their dates, owners and access permissions.
+
+**Practical takeaway** — Give the agent the current decision with its rationale. Ask it to flag any unresolved conflict before editing.
+
 **Primary source:** [Your agents lack context: Here's how to fix “You're absolutely right!”](https://www.youtube.com/watch?v=KcVkq5L-0f0), Brandon Waselnuk, Unblocked, AI Engineer 2026.  
 **Transcript / talk notes:** [AI Engineer](https://ai.engineer/talks/KcVkq5L-0f0-your-agents-lack-context-heres-fix-youre)

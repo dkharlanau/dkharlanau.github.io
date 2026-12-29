@@ -2,11 +2,12 @@
 author: "Dzmitryi Kharlanau"
 layout: default
 title: "SAP AMS / Operations — Skill Group Index"
-description: "Practical working skills for SAP Application Management Services and operations: incident triage, root cause analysis, change impact, knowledge capture, recurring ticket patterns, and draft technical diagnostics."
+description: "Investigate SAP incidents, trace recurring failures, assess change impact and preserve the evidence that the next support team will need."
 permalink: /skill-hub/sap-ams/
 last_modified_at: 2026-08-16
 status: reviewed
 verified: true
+content_model: "landing_page"
 ---
 
 <nav class="breadcrumbs" aria-label="Breadcrumb">

@@ -1,15 +1,17 @@
 ---
 layout: default
 title: "How SAP determines a sales price"
-description: "Trace an SAP sales price from the document pricing procedure to condition access, records and calculation. Compare a working item with the disputed one."
+description: "Trace SAP SD pricing from procedure determination to billing. See why the same 10% discount can produce different totals and how to prove which record SAP used."
 permalink: /labs/enterprise-context/pricing/
 status: reviewed
 verified: true
 robots: index,follow
 sitemap: true
-last_modified_at: 2026-11-04
+last_modified_at: 2026-12-28
 hide_global_cta: true
 enterprise_context_graph: true
+article_engine: true
+inline_provenance: true
 tags:
   - sap-s4hana
   - sap-sd
@@ -19,10 +21,10 @@ tags:
   - billing
   - extensibility
   - troubleshooting
-last_reviewed: 2026-09-29
+last_reviewed: 2026-12-28
 publication_wave: "logistics-search-wave-01"
-review_method: "SAP S/4HANA 2025 FPS01 + SAP S/4HANA Cloud Public Edition 2608 + legacy pricing enhancement cross-check + full editorial pass"
-search_intent: "SAP SD pricing procedure, condition technique and pricing troubleshooting"
+review_method: "Agent editorial review against the SAP source register, billing rules and synthetic pricing tests. No live SAP verification."
+search_intent: "SAP SD pricing procedure, condition technique, access sequence and order versus invoice pricing differences"
 # ai-discovery-managed:start
 structured_data:
   type: TechArticle
@@ -85,566 +87,282 @@ source_links:
   <ol><li><a href="/">Home</a></li><li><a href="/labs/">Labs</a></li><li><a href="/labs/enterprise-context/">Enterprise Context</a></li><li><a href="/labs/enterprise-context/sales-order/">Sales Order</a></li><li aria-current="page">Pricing</li></ol>
 </nav>
 
-<div class="research-canvas context-graph">
-  <header class="research-canvas__hero lab-intro" data-reveal>
-    <div class="research-canvas__hero-copy">
-
-      <h1>How SAP determines a sales price</h1>
-      <p>Start with one sales order item. Trace the pricing procedure and condition accesses to see which record supplied its price and where a manual change took effect.</p>
-      <a class="research-canvas__button" href="#pricing-memory">Follow the pricing chain <span class="material-symbols-outlined" aria-hidden="true">arrow_downward</span></a>
-    </div>
-    <details class="research-canvas__signal lab-reference"><summary>Reviewed model</summary>
-      <div class="research-canvas__signal-line"><strong>Choose</strong><small>Pricing procedure</small></div>
-      <div class="research-canvas__signal-line"><strong>Search</strong><small>Condition records</small></div>
-      <div class="research-canvas__signal-line"><strong>Calculate</strong><small>Commercial result</small></div>
-      <em>SAP S/4HANA 2025 FPS01 · SAP S/4HANA Cloud 2608</em>
-    </details>
-  </header>
-
-  <section class="research-canvas__boundary" data-reveal>
-    <span class="material-symbols-outlined" aria-hidden="true">calculate</span>
-    <p><strong>Core distinction:</strong> the pricing procedure defines what may be calculated; condition records provide business values; the document supplies the runtime context. A valid record in the database proves only that the record exists.</p>
-    <a href="/labs/enterprise-context/data/pricing-graph.json">Open graph JSON <span class="material-symbols-outlined" aria-hidden="true">data_object</span></a>
-  </section>
-
-  <section class="research-canvas__inventory" id="pricing-assessment-recall" data-reveal>
-    <header>
-      <p class="research-canvas__eyebrow">Assessment recall</p>
-      <h2>Choose → search → calculate → compare.</h2>
-      <p>A strong pricing answer follows the runtime chain instead of starting from a condition record or a table.</p>
+<!-- article-engine:pricing:start -->
+<article data-dk-reader id="pricing-start">
+    <header class="dk-intro lab-intro">
+      <div class="dk-by">SAP SD · Order to Cash · Field guide · <time datetime="{{ page.last_reviewed | date: '%F' }}">{{ page.last_reviewed | date: '%d %b %Y' }}</time></div>
+      <h1>How SAP determines a sales price</h1><p class="dk-lead">The order comes to €1,080. The invoice comes to €1,296. Both show a 10% discount. Where did the extra €216 come from?</p>
+      <div class="dk-by"><a href="/about/" rel="author" id="article-author-name">Dzmitryi Kharlanau</a> · <a href="#pricing-sources">Sources and scope</a> · <a href="#pricing-faq">Diagnose a price</a></div>
     </header>
-    <div class="research-canvas__boundary">
-      <span class="material-symbols-outlined" aria-hidden="true">record_voice_over</span>
-      <p><strong>60-second answer:</strong> I first confirm which pricing procedure the document uses. Then I check whether the expected condition type is present and allowed to run. If it has an access sequence, I follow the accesses with the actual runtime key until SAP finds or does not find a valid condition record. If the record is found but the result is wrong, I move to rate, base, scales, formulas, exclusion, and interaction with other conditions. For billing differences, I compare the order and invoice as separate pricing contexts before changing master data.</p>
-    </div>
-  </section>
-
-  <section class="research-canvas__inventory" id="pricing-fast-model" data-reveal>
-    <header>
-      <p class="research-canvas__eyebrow">Fast model</p>
-      <h2>Four questions before touching a condition record.</h2>
-      <p>These questions reduce most pricing incidents to the layer that actually owns the result.</p>
-    </header>
-    <div class="ecg-decision-columns">
-      <div><h3>1. Which procedure?</h3><p>Prove the pricing procedure selected for this document context.</p></div>
-      <div><h3>2. Which condition?</h3><p>Check whether the condition type is present, relevant, and allowed to participate.</p></div>
-      <div><h3>3. Which source?</h3><p>Follow the access sequence, runtime key, validity, unit, currency, and scale to the actual value source.</p></div>
-      <div><h3>4. Which calculation?</h3><p>If a value is found, inspect the base, formulas, exclusions, subtotals, scales, and interaction with other conditions.</p></div>
-    </div>
-  </section>
-
-  <section class="research-canvas__inventory" id="pricing-lead-decisions" data-reveal>
-    <header>
-      <p class="research-canvas__eyebrow">Lead design decisions</p>
-      <h2>{{ graph.lead_decision_model.title }}</h2>
-      <p>{{ graph.lead_decision_model.summary }}</p>
-    </header>
-
-    <div class="ecg-decision-columns">
-      {% for lens in graph.lead_decision_model.lenses %}
-      <div>
-        <h3>{{ lens.title }}</h3>
-        <p>{{ lens.body }}</p>
-        <p><strong>Ask:</strong> {{ lens.question }}</p>
+    <section class="dk-trace" id="pricing-trace" aria-label="Illustrative order and invoice" data-split="yes" data-has-invoice="yes">
+      <div class="dk-options"><div class="dk-spec"><b>One order item</b><span>C100</span> · <span data-out="qty">10 × M-42</span> · <span data-out="proc">ZSTD</span> · <span data-out="discount">10% automatic discount</span></div>
+        <div class="dk-tools" hidden data-js><div role="group" class="dk-switch" aria-label="Billing pricing type"><button type="button" data-copy="D" aria-pressed="false">D · Copy</button><button type="button" data-copy="B" aria-pressed="true">B · Reprice</button></div></div>
       </div>
-      {% endfor %}
-    </div>
-
-    <div class="research-canvas__boundary">
-      <span class="material-symbols-outlined" aria-hidden="true">fact_check</span>
-      <div>
-        <p><strong>Separate fact from assumption.</strong> “{{ graph.lead_decision_model.evidence_boundary.fact }}” is a fact about master data. “{{ graph.lead_decision_model.evidence_boundary.assumption }}” is an assumption until the runtime path is proven.</p>
-        <p><strong>Lead evidence:</strong> {{ graph.lead_decision_model.evidence_boundary.proof }}</p>
+      <div class="dk-comparison">
+        <div class="dk-lanes"><div class="dk-lane" data-lane="1">
+      <div><small>Order pricing date</small><strong>15 Jun</strong></div>
+      <div class="dk-source"><small><span data-out="src1">901 · customer</span></small><strong><span data-out="first">€100</span><i> / ea</i></strong></div>
+      <div><small>Net</small><strong><span data-out="net1">€900</span></strong></div>
+      <div><small>With VAT</small><strong><span data-out="total1">€1,080</span></strong></div>
+    </div><div class="dk-lane" data-lane="2">
+      <div><small>Billing pricing lookup</small><strong><span data-out="date2">5 Jul</span></strong></div>
+      <div class="dk-source"><small><span data-out="src2">902 · material</span></small><strong><span data-out="second">€120</span><i> / ea</i></strong></div>
+      <div><small>Net</small><strong><span data-out="net2">€1,080</span></strong></div>
+      <div><small>With VAT</small><strong><span data-out="total2">€1,296</span></strong></div>
+    </div></div>
+        <svg viewBox="0 0 46 140" preserveAspectRatio="none" aria-hidden="true" class="dk-fork"><path d="M0 35 H13 Q23 35 23 45 V95 Q23 105 33 105 H46 M23 65 V45 Q23 35 33 35 H46" fill="none" stroke="currentColor" stroke-width="1.8" vector-effect="non-scaling-stroke"/></svg>
+        <div class="dk-delta"><small>Invoice minus order</small><strong><span data-out="change">+€216</span></strong><small><span data-out="parts">+€180 net · +€36 VAT</span></small></div>
       </div>
-    </div>
-
-    <div class="ecg-diagnostic">
-      <div>
-        <h4>Requirement</h4>
-        <p>{{ graph.lead_decision_model.example.requirement }}</p>
-      </div>
-      <div>
-        <h4>Decision</h4>
-        <p>{{ graph.lead_decision_model.example.reasoning }}</p>
-      </div>
-    </div>
-  </section>
-
-  <section class="research-canvas__inventory" id="pricing-memory" data-reveal>
-    <header>
-      <p class="research-canvas__eyebrow">The pricing model</p>
-      <h2>The system first chooses a procedure, then works through its conditions.</h2>
-      <p>Current SAP documentation describes pricing procedure determination from the sales area, the customer pricing procedure, and the document pricing procedure. The resulting pricing procedure defines the condition types that can participate and the sequence in which they are processed.</p>
-    </header>
-
-    <div class="ecg-determination-list" id="pricing-procedure-determination">
-      <article class="ecg-determination-detail">
-        <header>
-          <div><span>01</span><small>procedure</small></div>
-          <h3>How SAP finds the pricing procedure</h3>
-        </header>
-
-        <p><strong>{{ graph.procedure_determination.formula }}</strong></p>
-        <p>{{ graph.procedure_determination.mental_model }}</p>
-
-        <div class="ecg-rail" aria-label="Pricing procedure determination formula">
-          <div class="ecg-rail__branch">
-            <span class="ecg-node ecg-node--input">Sales area</span><span class="ecg-arrow" aria-hidden="true">+</span>
-            <span class="ecg-node ecg-node--input">Document PP</span><span class="ecg-arrow" aria-hidden="true">+</span>
-            <span class="ecg-node ecg-node--input">Customer PP</span><span class="ecg-arrow" aria-hidden="true">→</span>
-            <span class="ecg-node ecg-node--output">Pricing procedure</span>
+      <div class="dk-answer"><div aria-live="polite" aria-atomic="true"><span data-out="note">On 5 July the customer rate has expired. The search moves from 901 to 902.</span></div><button type="button" class="dk-action" data-js hidden data-toggle aria-expanded="false" aria-controls="dk-inspect">Inspect pricing ↓</button></div>
+      <p class="dk-fine">Illustrative item · Full delivery · 20% VAT. Each change replays both documents from the chosen inputs; it does not edit an existing SAP order. Billing is dated 5 July; B uses a separately configurable pricing date. The guide below uses the starting values. <a href="#pricing-copy-repricing">Billing rules</a></p>
+      <div id="dk-inspect" hidden>
+        <div class="dk-inspector-summary">
+          <div class="dk-summary-heading"><strong>Scenario replay</strong><button type="button" data-close-inspect aria-controls="dk-inspect">Close settings</button></div>
+          <div class="dk-summary-result" role="status" aria-live="polite" aria-atomic="true">
+            <div><span>Invoice minus order</span> <strong><span data-out="change">+€216</span></strong></div>
+            <p><span data-out="inspectorPath">Order: 901 · B: 901 expired → 902 found</span></p>
+            <p><span data-out="inspectorDiscount">Both: 10% ZK01 active</span></p>
           </div>
         </div>
-
-        <div class="ecg-decision-columns">
-          {% for key in graph.procedure_determination.keys %}
-          <div>
-            <h3>{{ key.title }}</h3>
-            <p>{{ key.source }}</p>
-            <p><strong>Memory shortcut:</strong> {{ key.memory_question }}</p>
-            <p>{{ key.why_it_matters }}</p>
-          </div>
-          {% endfor %}
-        </div>
-
-        <p><strong>What SAP really matches:</strong> {{ graph.procedure_determination.output }}</p>
-        <div class="ecg-diagnostic">
-          <div><h4>{{ graph.procedure_determination.example_title }}</h4><p>{{ graph.procedure_determination.example }}</p></div>
-          <div><h4>Assessment shortcut</h4><p>If the pricing procedure is wrong, explain the five determination inputs first. Only then move deeper into condition types and records.</p></div>
-        </div>
-        <p class="ecg-caption">The memory questions are learning shortcuts, not SAP field definitions. Their job is to make the five-key determination easy to reconstruct under pressure.</p>
-      </article>
-    </div>
-
-    <div class="research-canvas__boundary">
-      <span class="material-symbols-outlined" aria-hidden="true">troubleshoot</span>
-      <div>
-        <p><strong>Wrong procedure? Do not open condition maintenance first.</strong> {{ graph.procedure_determination.lead_shortcut }}</p>
-        <ol>
-          {% for step in graph.procedure_determination.diagnostic_sequence %}
-          <li>{{ step }}</li>
-          {% endfor %}
-        </ol>
+        <nav class="dk-tabs" aria-label="Inspect settings"><button type="button" data-tab="procedure" aria-controls="dk-fields" aria-pressed="false">OVKK<small>Procedure</small></button><button type="button" data-tab="steps" aria-controls="dk-fields" aria-pressed="false">V/08<small>Steps</small></button><button type="button" data-tab="access" aria-controls="dk-fields" aria-pressed="false">V/07<small>Search</small></button><button type="button" data-tab="records" aria-controls="dk-fields" aria-pressed="false">VK12<small>Records</small></button><button type="button" data-tab="billing" aria-controls="dk-fields" aria-pressed="false">VTFL<small>Billing</small></button><button type="button" data-tab="account" aria-controls="dk-fields" aria-pressed="false">FI-AR<small>Receipt</small></button></nav>
+        <div class="dk-panel"><div id="dk-fields"></div><div id="dk-results"></div></div>
+        <div class="dk-actions"><a href="#pricing-access" data-explain>Read the rule ↓</a><button type="button" data-reset>Restore example</button></div>
       </div>
-    </div>
+      <noscript><p>With D the invoice stays at €1,080. B starts a fresh lookup. The table below compares both outcomes.</p></noscript>
+    </section>
+    <p class="dk-take">The €100 customer price expires on 30 June. On 5 July, a new search finds the €120 material price. For ten units, the extra €200 becomes €180 after discount and €216 with VAT.</p>
+    <div class="dk-body">
+<nav class="dk-toc" aria-label="In this article"><strong>In this article</strong>
+<a href="#pricing-trace">Working example</a>
+<a href="#pricing-memory"><span>01</span>Procedure</a>
+<a href="#pricing-access"><span>02</span>Search</a>
+<a href="#pricing-anatomy"><span>03</span>Calculation</a>
+<a href="#pricing-copy-repricing"><span>04</span>Billing</a>
+<a href="#pricing-faq"><span>05</span>Diagnosis</a>
+<a href="#pricing-lead-decisions"><span>06</span>Design</a>
+<a href="#pricing-extensibility"><span>07</span>Extensions</a>
+<a href="#pricing-sources">Sources</a></nav>
+<div class="dk-reading"><section class="dk-section" id="pricing-memory" data-stages="PRC-STAGE-CONTEXT PRC-STAGE-PROCEDURE PRC-STAGE-CONDITION">
+<header class="research-canvas__intro"><div class="dk-chapter">01 / Procedure</div><h2>Which procedure did the order use?</h2></header>
+<p>A condition record can be valid and still have no bearing on this order. The order first needs a pricing procedure with a step that can use the record.</p>
+<figure class="dkv" id="dk-pricing-price-path" data-kind="process" aria-labelledby="dk-pricing-price-path-heading">
+  <figcaption><strong id="dk-pricing-price-path-heading">How the order gets a price</strong><span>Read the document in order. Find the first step that produced an unexpected result.</span></figcaption>
+  <div class="dkv-flow" data-vwb-kind="process"><ol class="dkv-run" role="list" data-steps="4"><li class="dkv-run-step" data-node="context"><span class="dkv-step-index" aria-hidden="true">1</span><div class="dkv-flow-body"><strong class="dkv-flow-name">Select procedure</strong><span class="dkv-flow-owner">OVKK</span><span class="dkv-flow-note">1010 / 10 / 00 + A + 1</span></div></li><li class="dkv-run-step" data-node="step"><span class="dkv-step-index" aria-hidden="true">2</span><div class="dkv-flow-body"><strong class="dkv-flow-name">Read condition</strong><span class="dkv-flow-owner">V/08</span><span class="dkv-flow-note">ZPR0 is required</span></div></li><li class="dkv-run-step" data-node="find"><span class="dkv-step-index" aria-hidden="true">3</span><div class="dkv-flow-body"><strong class="dkv-flow-name">Find a rate</strong><span class="dkv-flow-owner">V/07</span><span class="dkv-flow-note">Try 901 before 902</span></div></li><li class="dkv-run-step" data-node="result"><span class="dkv-step-index" aria-hidden="true">4</span><div class="dkv-flow-body"><strong class="dkv-flow-name">Calculate</strong><span class="dkv-flow-owner">ZSTD</span><span class="dkv-flow-note">Rate × quantity, discount, tax</span></div></li></ol></div>
+  <div class="dkv-credit"><span>Illustrative example</span><a href="https://learning.sap.com/courses/configuring-pricing-in-sap-s-4hana-sales/introducing-the-condition-technique_dce0f313-dee6-470e-8851-3f1773cb5d45" rel="external noopener" target="_blank">Introducing the Condition Technique ↗</a><span>Current SAP Learning course</span></div>
+</figure>
+<h3 id="pricing-procedure-determination">Five fields select one procedure</h3>
+<div class="table-scroll study-table study-table--compact" tabindex="0" role="region" aria-label="Example determination in OVKK"><table class="study-table__table"><caption>Example determination in OVKK</caption><thead><tr><th scope="col">Input</th><th scope="col">Where to look</th><th scope="col">Example</th></tr></thead><tbody><tr><th scope="row">Sales area</th><td>Sales organisation, distribution channel and division on the order</td><td>1010 / 10 / 00</td></tr>
+<tr><th scope="row">Document pricing procedure</th><td>Assigned to the sales document type</td><td>OR → A</td></tr>
+<tr><th scope="row">Customer pricing procedure</th><td>Customer sales area data</td><td>C100 → 1</td></tr></tbody></table></div>
+<p>In this example, the combination selects <strong>ZSTD</strong>. A second document type supplies B instead of A and selects <strong>ZNET</strong>. That procedure omits the discount. The customer record can stay exactly as it was.</p>
+<button type="button" data-js hidden data-inspect="procedure" class="dk-inline">Compare the two OVKK assignments ↑</button>
+<details class="dk-deep" id="pricing-configuration"><summary>Where each setting lives in classic SAP SD</summary><div class="table-scroll study-table study-table--compact" tabindex="0" role="region" aria-label="Classic configuration and master data"><table class="study-table__table"><caption>Classic configuration and master data</caption><thead><tr><th scope="col">Object</th><th scope="col">Classic entry point</th><th scope="col">Question</th></tr></thead><tbody><tr><th scope="row">Sales document type</th><td>VOV8</td><td>Which document procedure indicator does it supply?</td></tr>
+<tr><th scope="row">Customer</th><td>BP · sales area</td><td>Which customer indicator applies here?</td></tr>
+<tr><th scope="row">Determination</th><td>OVKK</td><td>Which procedure matches the five values?</td></tr>
+<tr><th scope="row">Procedure</th><td>V/08</td><td>Which steps, requirements, bases and subtotals apply?</td></tr>
+<tr><th scope="row">Condition type</th><td>V/06</td><td>How does the price or discount behave?</td></tr>
+<tr><th scope="row">Search</th><td>V/07</td><td>Which tables are read and when does search stop?</td></tr>
+<tr><th scope="row">Condition record</th><td>VK13 / VK12</td><td>What rate is valid for this key and date?</td></tr></tbody></table></div>
+<p>Use display or pricing analysis first. These are classic entry points. In Public Edition check the configuration activities and apps available for your release and role.</p></details>
+<div class="dk-ref"><a href="https://learning.sap.com/courses/configuring-pricing-in-sap-s-4hana-sales/introducing-the-condition-technique_dce0f313-dee6-470e-8851-3f1773cb5d45" rel="external noopener" target="_blank">Introducing the Condition Technique ↗</a><details><summary>More sources (3)</summary><a href="https://help.sap.com/docs/SAP_S4HANA_ON-PREMISE/eff06b275ea640c4a827fc099df3b4aa/2897bd53d34ab64ce10000000a174cb4.html" rel="external noopener" target="_blank">Pricing Procedures ↗</a> <a href="https://help.sap.com/docs/SAP_ERP_SPV/3318ebc75ddc4d2994ca75b5fe521f24/d0bdd153e8b34208e10000000a174cb4.html" rel="external noopener" target="_blank">Define and Assign Pricing Procedures ↗</a> <a href="https://help.sap.com/docs/SAP_S4HANA_ON-PREMISE/7b24a64d9d0941bda1afa753263d9e39/918dc95360267214e10000000a174cb4.html" rel="external noopener" target="_blank">Pricing Information and Analysis ↗</a></details></div>
+</section>
+<section class="dk-section" id="pricing-access" data-stages="PRC-STAGE-ACCESS PRC-STAGE-RECORD">
+<header class="research-canvas__intro"><div class="dk-chapter">02 / Search</div><h2>Why did the general price win?</h2></header>
+<p>For automatic pricing, the condition type can point to an access sequence. Each access builds a key from the document. A successful exclusive access ends that search.</p>
+<div class="table-scroll study-table study-table--compact" tabindex="0" role="region" aria-label="Illustrative lookup for ZPR0 with both accesses exclusive"><table class="study-table__table"><caption>Illustrative lookup for ZPR0 with both accesses exclusive</caption><thead><tr><th scope="col">Access</th><th scope="col">15 June · order</th><th scope="col">5 July · new lookup</th></tr></thead><tbody><tr><th scope="row">901 · C100 + M-42</th><td>€100 selected</td><td>Expired on 30 June</td></tr>
+<tr><th scope="row">902 · M-42</th><td>Skipped</td><td>€120 selected</td></tr></tbody></table></div>
+<p>Now put the material access first. It finds €120 on both dates. The special price is still valid in June, but the search never reaches it. That is why I ask for the access log before asking someone to change a rate.</p>
+<button type="button" data-js hidden data-inspect="access" class="dk-inline">Reverse the access order in V/07 ↑</button>
+<details class="dk-deep" id="pricing-reference-conditions"><summary>Can Sales use a Purchasing condition record?</summary><p>Yes, where the reference setup supports it. The Sales condition type can point to a reference condition type and reference application M. Check that both paths can use the shared condition table and that the required key fields are populated in Sales.</p>
+<p>The lookup can reuse Purchasing master data. The Sales procedure still controls the step and calculation. Do not infer that an extra zero-value SD record is required.</p></details>
+<details class="dk-deep" id="pricing-records"><summary>Which fields belong to the record?</summary><p>Compare the exact customer, product and organisational keys. Check validity, price unit, currency, unit of measure, scales and the release status where approval applies. A rate of €100 per 100 pieces means €1 per piece.</p>
+<p>Maintain rates only after proving the search key. If pricing uses the wrong customer field, changing the amount on the right record leaves the lookup unchanged.</p>
+<button type="button" data-js hidden data-inspect="records" class="dk-inline">Change validity in VK12 ↑</button></details>
+<div class="dk-ref"><a href="https://learning.sap.com/courses/configuring-pricing-in-sap-s-4hana-sales/introducing-the-condition-technique_dce0f313-dee6-470e-8851-3f1773cb5d45" rel="external noopener" target="_blank">Introducing the Condition Technique ↗</a><details><summary>More sources (4)</summary><a href="https://help.sap.com/docs/SAP_S4HANA_ON-PREMISE/7b24a64d9d0941bda1afa753263d9e39/918dc95360267214e10000000a174cb4.html" rel="external noopener" target="_blank">Pricing Information and Analysis ↗</a> <a href="https://help.sap.com/docs/SAP_S4HANA_ON-PREMISE/7b24a64d9d0941bda1afa753263d9e39/1d8dc95360267214e10000000a174cb4.html" rel="external noopener" target="_blank">Referencing Condition Records ↗</a> <a href="https://help.sap.com/docs/SAP_S4HANA_ON-PREMISE/7b24a64d9d0941bda1afa753263d9e39/b2a4b6024aa54e30af5a523ff62f43bc.html" rel="external noopener" target="_blank">Manage Prices - Sales ↗</a> <a href="https://userapps.support.sap.com/sap/support/knowledge/en/3477329" rel="external noopener" target="_blank">VK11, VK12 and VK13 availability in SAP S/4HANA Cloud Public Edition ↗</a></details></div>
+</section>
+<section class="dk-section" id="pricing-anatomy" data-stages="PRC-STAGE-CALCULATION PRC-STAGE-COMPETE PRC-STAGE-RESULT">
+<header class="research-canvas__intro"><div class="dk-chapter">03 / Calculation</div><h2>How does a rate become an amount?</h2></header>
+<p>Ten units at €100 give a base of €1,000. A 10% discount takes off €100. At €120 each, the discount grows to €120. The percentage never changed.</p>
+<div class="table-scroll study-table study-table--compact" tabindex="0" role="region" aria-label="Worked example with a 20% illustrative tax rate"><table class="study-table__table"><caption>Worked example with a 20% illustrative tax rate</caption><thead><tr><th scope="col">Step</th><th scope="col">Order</th><th scope="col">Repriced invoice</th></tr></thead><tbody><tr><th scope="row">10 · ZPR0 base</th><td>€1,000</td><td>€1,200</td></tr>
+<tr><th scope="row">20 · ZK01 at 10%</th><td>−€100</td><td>−€120</td></tr>
+<tr><th scope="row">Net value</th><td>€900</td><td>€1,080</td></tr>
+<tr><th scope="row">30 · MWST at 20%</th><td>€180</td><td>€216</td></tr>
+<tr><th scope="row">Total</th><td>€1,080</td><td>€1,296</td></tr></tbody></table></div>
+<figure class="dkv" id="dk-pricing-price-components" data-kind="bar" aria-labelledby="dk-pricing-price-components-heading">
+  <figcaption><strong id="dk-pricing-price-components-heading">Order and invoice at the same discount</strong><span>The base price changes first. The higher net value also increases VAT.</span></figcaption>
+  <div class="dkv-measures dkv-m-bar" data-series="2"><div role="img" aria-label="Order and invoice at the same discount. Grouped bars for 3 categories. Order, Invoice in EUR. Exact data follows." aria-describedby="dk-pricing-price-components-numbers"><div class="dkv-mkey"><span class="dkv-ms-1"><i aria-hidden="true"></i>Order</span><span class="dkv-ms-2"><i aria-hidden="true"></i>Invoice</span><span class="dkv-munit">EUR</span></div><div class="dkv-mbars" style="--dkv-zero:0%;--dkv-digits:5ch"><div class="dkv-mgroup"><div class="dkv-mlabel">Net value</div><div><div class="dkv-mrow dkv-ms-1"><div class="dkv-mtrack"><span style="left:0%;width:69.4444444%"></span></div><strong>900</strong></div><div class="dkv-mrow dkv-ms-2"><div class="dkv-mtrack"><span style="left:0%;width:83.3333333%"></span></div><strong>1,080</strong></div></div></div><div class="dkv-mgroup"><div class="dkv-mlabel">VAT</div><div><div class="dkv-mrow dkv-ms-1"><div class="dkv-mtrack"><span style="left:0%;width:13.8888889%"></span></div><strong>180</strong></div><div class="dkv-mrow dkv-ms-2"><div class="dkv-mtrack"><span style="left:0%;width:16.6666667%"></span></div><strong>216</strong></div></div></div><div class="dkv-mgroup"><div class="dkv-mlabel">Total</div><div><div class="dkv-mrow dkv-ms-1"><div class="dkv-mtrack"><span style="left:0%;width:83.3333333%"></span></div><strong>1,080</strong></div><div class="dkv-mrow dkv-ms-2"><div class="dkv-mtrack"><span style="left:0%;width:100%"></span></div><strong>1,296</strong></div></div></div></div></div><details class="dkv-mdata"><summary>View exact values</summary><div id="dk-pricing-price-components-numbers"><div class="table-scroll study-table study-table--compact dkv-measure-table" role="region" tabindex="0" aria-label="Order and invoice at the same discount"><table class="study-table__table" aria-label="Order and invoice at the same discount"><thead><tr><th scope="col">Amount</th><th scope="col">Order</th><th scope="col">Invoice</th></tr></thead><tbody><tr><th scope="row">Net value</th><td data-label="Order">900 EUR</td><td data-label="Invoice">1,080 EUR</td></tr><tr><th scope="row">VAT</th><td data-label="Order">180 EUR</td><td data-label="Invoice">216 EUR</td></tr><tr><th scope="row">Total</th><td data-label="Order">1,080 EUR</td><td data-label="Invoice">1,296 EUR</td></tr></tbody></table></div></div></details></div><div class="dkv-difference"><span>Invoice − Order</span><strong>+216 EUR</strong></div>
+  <div class="dkv-credit"><span>Illustrative example</span><a href="https://help.sap.com/docs/SAP_S4HANA_ON-PREMISE/25de5f7eadc94d688aa3ce34de0cd09b/e86fb6535fe6b74ce10000000a174cb4.html?locale=en-US&amp;state=PRODUCTION&amp;version=2025.002" rel="external noopener" target="_blank">Billing pricing types A–H ↗</a><span>S/4HANA on-premise 2025.002</span></div>
+</figure>
+<p class="dk-note">The €216 difference consists of €180 more net value and €36 more tax.</p>
+<button type="button" data-js hidden data-inspect="steps" class="dk-inline">Make the discount statistical in V/08 ↑</button>
+<details class="dk-deep" id="pricing-condition-states"><summary>Missing, inactive or statistical?</summary><div class="table-scroll study-table study-table--compact" tabindex="0" role="region" aria-label="Where a price element disappears"><table class="study-table__table"><caption>Where a price element disappears</caption><thead><tr><th scope="col">Observation</th><th scope="col">First evidence to check</th></tr></thead><tbody><tr><th scope="row">Step missing</th><td>Procedure selection and procedure rows</td></tr>
+<tr><th scope="row">Step skipped</th><td>Requirement and actual field values</td></tr>
+<tr><th scope="row">No match</th><td>Access log, runtime key and validity</td></tr>
+<tr><th scope="row">Found but inactive</th><td>Exclusion or another condition taking precedence</td></tr>
+<tr><th scope="row">Statistical</th><td>A displayed value can leave net unchanged. Inspect later formulas separately.</td></tr>
+<tr><th scope="row">Active but unexpected</th><td>Base, rate unit, scale level, formula and rounding</td></tr></tbody></table></div></details>
+<details class="dk-deep" id="pricing-special-patterns"><summary>Eight special pricing patterns</summary><div class="table-scroll study-table study-table--compact" tabindex="0" role="region" aria-label="What can change a condition result"><table class="study-table__table"><caption>What can change a condition result</caption><thead><tr><th scope="col">Pattern</th><th scope="col">What I would inspect</th></tr></thead><tbody><tr><th scope="row">Group condition</th><td>Which items contribute to the scale base? Check distribution and rounding by item.</td></tr>
+<tr><th scope="row">Exclusion</th><td>Which candidates competed, and which survived?</td></tr>
+<tr><th scope="row">Condition update</th><td>Has cumulative use reached a quantity, value or order limit?</td></tr>
+<tr><th scope="row">Supplements</th><td>Which extra conditions came with the selected main record?</td></tr>
+<tr><th scope="row">Manual net or minimum price</th><td>Did an override or a floor introduce a balancing amount?</td></tr>
+<tr><th scope="row">Graduated scales</th><td>Which part of the quantity falls in each interval?</td></tr>
+<tr><th scope="row">Free goods</th><td>How is the free item category priced, and what offsets its value?</td></tr>
+<tr><th scope="row">Customer hierarchy</th><td>Which hierarchy node, date and access order applied?</td></tr></tbody></table></div>
+<p><strong>Exclusive access</strong> ends a search. <strong>Condition exclusion</strong> chooses between candidates. Their effects can look alike on the final document.</p>
+<div class="table-scroll study-table study-table--compact" tabindex="0" role="region" aria-label="Exclusion comparison methods. These letters are separate from billing pricing types."><table class="study-table__table"><caption>Exclusion comparison methods. These letters are separate from billing pricing types.</caption><thead><tr><th scope="col">Compare</th><th scope="col">Most favourable</th><th scope="col">Least favourable</th></tr></thead><tbody><tr><th scope="row">Types in one group</th><td>A</td><td>L</td></tr>
+<tr><th scope="row">Records for one type</th><td>B</td><td>E</td></tr>
+<tr><th scope="row">Totals of two groups</th><td>C</td><td>F</td></tr></tbody></table></div>
+<p>Exclusion method D suppresses the second group when the first qualifies. Check the configured comparison and handling of zero values.</p></details>
+<details class="dk-deep" id="pricing-tax"><summary>Where tax and payment terms enter</summary><p>The example fixes VAT at 20% of net so the price difference is visible. Actual tax depends on determination, classifications, geography and any external tax service. Never infer the tax rule from this example.</p>
+<p>A statistical cash discount such as SKTO or SKTV can have a separate purpose from a commercial discount. Check the <a href="/labs/enterprise-context/pricing/cash-discount/">cash discount guide</a> for payment terms and clearing.</p></details>
+<div class="dk-ref"><a href="https://help.sap.com/docs/SAP_S4HANA_ON-PREMISE/eff06b275ea640c4a827fc099df3b4aa/2897bd53d34ab64ce10000000a174cb4.html" rel="external noopener" target="_blank">Pricing Procedures ↗</a><details><summary>More sources (9)</summary><a href="https://help.sap.com/docs/SAP_S4HANA_ON-PREMISE/7b24a64d9d0941bda1afa753263d9e39/178dc95360267214e10000000a174cb4.html" rel="external noopener" target="_blank">Condition Exclusion ↗</a> <a href="https://learning.sap.com/courses/configuring-pricing-in-sap-s-4hana-sales/applying-special-pricing-functions_d3aff5cb-a5ef-4bba-9385-6c0e2ed90e9b" rel="external noopener" target="_blank">Applying Special Pricing Functions ↗</a> <a href="https://learning.sap.com/courses/configuring-pricing-in-sap-s-4hana-sales/using-special-condition-types_cc54a996-d2f1-419b-8694-f073e75d1c71" rel="external noopener" target="_blank">Using Special Condition Types ↗</a> <a href="https://learning.sap.com/courses/configuring-pricing-in-sap-s-4hana-sales/using-statistical-condition-types_aaee0ff4-46d0-42e2-add2-2eee76272d17" rel="external noopener" target="_blank">Using Statistical Condition Types ↗</a> <a href="https://learning.sap.com/courses/configuring-pricing-in-sap-s-4hana-sales/analyzing-the-determination-of-taxes_bc2ea09a-670d-4fb5-8866-11c17e698e39" rel="external noopener" target="_blank">Analyzing the Determination of Taxes ↗</a> <a href="https://help.sap.com/docs/SAP_S4HANA_ON-PREMISE/7b24a64d9d0941bda1afa753263d9e39/468dc95360267214e10000000a174cb4.html" rel="external noopener" target="_blank">Tracking Cumulative Values With Condition Update ↗</a> <a href="https://help.sap.com/docs/SAP_S4HANA_CLOUD_PE/7b24a64d9d0941bda1afa753263d9e39/e9c018416c644c098e587164a7d7d7bf.html" rel="external noopener" target="_blank">Free Goods in Sales and Distribution Processing ↗</a> <a href="https://help.sap.com/docs/SAP_S4HANA_ON-PREMISE/7b24a64d9d0941bda1afa753263d9e39/e08ac95360267214e10000000a174cb4.html" rel="external noopener" target="_blank">Customer Hierarchies and Pricing ↗</a> <a href="https://help.sap.com/docs/SAP_S4HANA_ON-PREMISE/25de5f7eadc94d688aa3ce34de0cd09b/e86fb6535fe6b74ce10000000a174cb4.html?locale=en-US&amp;state=PRODUCTION&amp;version=2025.002" rel="external noopener" target="_blank">Billing pricing types A–H ↗</a></details></div>
+</section>
+<section class="dk-section" id="pricing-copy-repricing" data-stages="PRC-STAGE-CONTEXT PRC-STAGE-RESULT">
+<header class="research-canvas__intro"><div class="dk-chapter">04 / Billing</div><h2>What did the invoice inherit?</h2></header>
+<p>A later invoice can carry the original pricing elements or start another price search. For delivery-related billing, I first read the pricing type on the relevant item in copying control. Then I compare the actual pricing dates.</p>
+<figure class="dkv" id="dk-pricing-rate-choice" data-kind="decision" aria-labelledby="dk-pricing-rate-choice-heading">
+  <figcaption><strong id="dk-pricing-rate-choice-heading">Which price will the invoice use?</strong><span>An exclusive search checks the customer record first. Here the general rate is valid on both dates.</span></figcaption>
+  <div class="dkv-flow" data-vwb-kind="checkpoint-flow"><div class="dkv-fork"><div class="dkv-fork-node" data-node="copy" data-routes="2"><div class="dkv-flow-body"><strong class="dkv-flow-name">Billing pricing type?</strong></div></div><ul class="dkv-fork-children" role="list" data-split="2"><li class="dkv-fork-way"><div class="dkv-fork-node" data-node="keep" data-routes="0"><span class="dkv-fork-edge">D · Copy</span><div class="dkv-flow-body"><strong class="dkv-flow-name">Keep €100</strong><span class="dkv-flow-note">Copy the order elements</span></div></div></li><li class="dkv-fork-way"><div class="dkv-fork-node" data-node="new" data-routes="2"><span class="dkv-fork-edge">B · Reprice</span><div class="dkv-flow-body"><strong class="dkv-flow-name">Customer price still valid?</strong></div></div><ul class="dkv-fork-children" role="list" data-split="0"><li class="dkv-fork-way"><div class="dkv-fork-node" data-node="valid" data-routes="0"><span class="dkv-fork-edge">Yes</span><div class="dkv-flow-body"><strong class="dkv-flow-name">Use €100</strong><span class="dkv-flow-note">901 · Customer and material</span></div></div></li><li class="dkv-fork-way"><div class="dkv-fork-node" data-node="expired" data-routes="0"><span class="dkv-fork-edge">No</span><div class="dkv-flow-body"><strong class="dkv-flow-name">Use €120</strong><span class="dkv-flow-note">902 · Material</span></div></div></li></ul></li></ul></div></div>
+  <div class="dkv-credit"><span>Illustrative example</span><a href="https://help.sap.com/docs/SAP_S4HANA_ON-PREMISE/25de5f7eadc94d688aa3ce34de0cd09b/e86fb6535fe6b74ce10000000a174cb4.html?locale=en-US&amp;state=PRODUCTION&amp;version=2025.002" rel="external noopener" target="_blank">Billing pricing types A–H ↗</a><span>S/4HANA on-premise 2025.002</span></div>
+</figure>
+<div class="table-scroll study-table study-table--compact" tabindex="0" role="region" aria-label="One order, three billing outcomes"><table class="study-table__table"><caption>One order, three billing outcomes</caption><thead><tr><th scope="col">Pricing type</th><th scope="col">Lookup for the invoice</th><th scope="col">Gross total</th></tr></thead><tbody><tr><th scope="row">D · copy</th><td>Order elements carried forward</td><td>€1,080</td></tr>
+<tr><th scope="row">B · new pricing</th><td>5 July, customer price expired</td><td>€1,296</td></tr>
+<tr><th scope="row">B · new pricing</th><td>5 July, customer price extended</td><td>€1,080</td></tr></tbody></table></div>
+<p class="dk-note">B starts a new calculation. It does not set the pricing date. If the same rate still wins, repricing can leave the total unchanged.</p>
+<details class="dk-deep" id="volume-example"><summary>What if the order quantity changes?</summary><figure class="dkv" id="dk-pricing-volume-effect" data-kind="line" aria-labelledby="dk-pricing-volume-effect-heading">
+  <figcaption><strong id="dk-pricing-volume-effect-heading">How quantity changes the price difference</strong><span>Each additional unit adds €21.60 to the gap when billing selects €120 instead of €100. Both rates are fixed in this example.</span></figcaption>
+  <div class="dkv-measures dkv-m-line" data-series="2"><div role="img" aria-label="How quantity changes the price difference. Line chart in row order for 6 categories. D · Copy, B · Reprice in EUR. Exact data follows." aria-describedby="dk-pricing-volume-effect-numbers"><div class="dkv-mkey"><span class="dkv-ms-1"><i aria-hidden="true"></i>D · Copy</span><span class="dkv-ms-2"><i aria-hidden="true"></i>B · Reprice</span><span class="dkv-munit">EUR</span></div><div class="dkv-mline" style="--dkv-ticks:5ch"><div class="dkv-my"><span style="top:0%">4,000</span><span style="top:25%">3,000</span><span style="top:50%">2,000</span><span style="top:75%">1,000</span><span style="top:100%">0</span></div><div class="dkv-mplot"><span class="dkv-mgrid" style="top:0%"></span><span class="dkv-mgrid" style="top:25%"></span><span class="dkv-mgrid" style="top:50%"></span><span class="dkv-mgrid" style="top:75%"></span><span class="dkv-mgrid dkv-mzero" style="top:100%"></span><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><polyline class="dkv-ms-1" points="0,86.5 20,73 40,59.5 60,46 80,32.5 100,19" fill="none" vector-effect="non-scaling-stroke" stroke-linejoin="round" stroke-width="2.5"/><polyline class="dkv-ms-2" points="0,83.8 20,67.6 40,51.4 60,35.2 80,19 100,2.8" fill="none" vector-effect="non-scaling-stroke" stroke-linejoin="round" stroke-width="2.5"/></svg><span class="dkv-mpoint dkv-ms-1" style="left:0%;top:86.5%" title="5 ea · D · Copy · 540 EUR"></span><span class="dkv-mpoint dkv-ms-1" style="left:20%;top:73%" title="10 ea · D · Copy · 1,080 EUR"></span><span class="dkv-mpoint dkv-ms-1" style="left:40%;top:59.5%" title="15 ea · D · Copy · 1,620 EUR"></span><span class="dkv-mpoint dkv-ms-1" style="left:60%;top:46%" title="20 ea · D · Copy · 2,160 EUR"></span><span class="dkv-mpoint dkv-ms-1" style="left:80%;top:32.5%" title="25 ea · D · Copy · 2,700 EUR"></span><span class="dkv-mpoint dkv-ms-1" style="left:100%;top:19%" title="30 ea · D · Copy · 3,240 EUR"></span><span class="dkv-mpoint dkv-ms-2" style="left:0%;top:83.8%" title="5 ea · B · Reprice · 648 EUR"></span><span class="dkv-mpoint dkv-ms-2" style="left:20%;top:67.6%" title="10 ea · B · Reprice · 1,296 EUR"></span><span class="dkv-mpoint dkv-ms-2" style="left:40%;top:51.4%" title="15 ea · B · Reprice · 1,944 EUR"></span><span class="dkv-mpoint dkv-ms-2" style="left:60%;top:35.2%" title="20 ea · B · Reprice · 2,592 EUR"></span><span class="dkv-mpoint dkv-ms-2" style="left:80%;top:19%" title="25 ea · B · Reprice · 3,240 EUR"></span><span class="dkv-mpoint dkv-ms-2" style="left:100%;top:2.8%" title="30 ea · B · Reprice · 3,888 EUR"></span></div><div class="dkv-mx dkv-mx-small" style="grid-template-columns:repeat(10,minmax(0,1fr))"><span style="grid-column:1 / 4">5 ea</span><span style="grid-column:5 / 9">20 ea</span><span style="grid-column:9 / 11">30 ea</span></div><div class="dkv-mx dkv-mx-medium" style="grid-template-columns:repeat(10,minmax(0,1fr))"><span style="grid-column:1 / 2">5 ea</span><span style="grid-column:2 / 4">10 ea</span><span style="grid-column:6 / 8">20 ea</span><span style="grid-column:8 / 10">25 ea</span><span style="grid-column:10 / 11">30 ea</span></div><div class="dkv-mx dkv-mx-wide" style="grid-template-columns:repeat(10,minmax(0,1fr))"><span style="grid-column:1 / 2">5 ea</span><span style="grid-column:2 / 4">10 ea</span><span style="grid-column:4 / 6">15 ea</span><span style="grid-column:6 / 8">20 ea</span><span style="grid-column:8 / 10">25 ea</span><span style="grid-column:10 / 11">30 ea</span></div><span class="dkv-mxname">Units</span></div></div><details class="dkv-mdata"><summary>View exact values</summary><div id="dk-pricing-volume-effect-numbers"><div class="table-scroll study-table study-table--compact dkv-measure-table" role="region" tabindex="0" aria-label="How quantity changes the price difference"><table class="study-table__table" aria-label="How quantity changes the price difference"><thead><tr><th scope="col">Units</th><th scope="col">D · Copy</th><th scope="col">B · Reprice</th></tr></thead><tbody><tr><th scope="row">5 ea</th><td data-label="D · Copy">540 EUR</td><td data-label="B · Reprice">648 EUR</td></tr><tr><th scope="row">10 ea</th><td data-label="D · Copy">1,080 EUR</td><td data-label="B · Reprice">1,296 EUR</td></tr><tr><th scope="row">15 ea</th><td data-label="D · Copy">1,620 EUR</td><td data-label="B · Reprice">1,944 EUR</td></tr><tr><th scope="row">20 ea</th><td data-label="D · Copy">2,160 EUR</td><td data-label="B · Reprice">2,592 EUR</td></tr><tr><th scope="row">25 ea</th><td data-label="D · Copy">2,700 EUR</td><td data-label="B · Reprice">3,240 EUR</td></tr><tr><th scope="row">30 ea</th><td data-label="D · Copy">3,240 EUR</td><td data-label="B · Reprice">3,888 EUR</td></tr></tbody></table></div></div></details></div>
+  <div class="dkv-credit"><span>Illustrative example</span><a href="https://help.sap.com/docs/SAP_S4HANA_ON-PREMISE/25de5f7eadc94d688aa3ce34de0cd09b/e86fb6535fe6b74ce10000000a174cb4.html?locale=en-US&amp;state=PRODUCTION&amp;version=2025.002" rel="external noopener" target="_blank">Billing pricing types A–H ↗</a><span>S/4HANA on-premise 2025.002</span></div>
+</figure></details>
+<button type="button" data-js hidden data-inspect="billing" class="dk-inline">Compare D and B in VTFL ↑</button>
+<details class="dk-deep" id="pricing-types"><summary>Billing pricing types A through H</summary><p>SAP lists G for standard F2 invoices in the linked release. This case compares D and B at the same quantity to isolate the second price search. Check the actual item in copying control.</p>
+<div class="table-scroll study-table study-table--compact" tabindex="0" role="region" aria-label="Standard billing pricing types"><table class="study-table__table"><caption>Standard billing pricing types</caption><thead><tr><th scope="col">Type</th><th scope="col">Treatment of pricing elements</th></tr></thead><tbody><tr><th scope="row">A</th><td>Recalculate for the billed quantity using the scales valid at order entry.</td></tr>
+<tr><th scope="row">B</th><td>Redetermine pricing from the current document context.</td></tr>
+<tr><th scope="row">C</th><td>Carry manual pricing elements forward and redetermine the remaining pricing.</td></tr>
+<tr><th scope="row">D</th><td>Copy the pricing elements unchanged. Use E to hold their values fixed.</td></tr>
+<tr><th scope="row">E</th><td>Copy pricing elements and their values unchanged.</td></tr>
+<tr><th scope="row">F</th><td>Reverse the sign of each copied condition value and fix the result.</td></tr>
+<tr><th scope="row">G</th><td>Redetermine taxes, intercompany, rebate, invoice list, cost, cash discount and category L conditions. Treat the rest as for D.</td></tr>
+<tr><th scope="row">H</th><td>Redetermine freight in categories B and F, plus conditions in category L. Treat the rest as for D.</td></tr></tbody></table></div></details>
+<details class="dk-deep" id="pricing-copy-objects"><summary>Three things people mean by “copy”</summary><p><strong>Master data.</strong> Creating a condition record with reference saves maintenance work. Check field compatibility as well as calculation rule, class, sign and scale controls.</p>
+<p><strong>Document flow.</strong> Copy control determines whether a target document can be created and which data passes into it.</p>
+<p><strong>Pricing.</strong> The pricing type governs which elements survive. When one order edit changes a price, capture the actual pricing trigger in that system before assigning a letter to the field.</p>
+<p>Condition update is separate. It accumulates usage against a record. A consumed promotion can disappear even when its dates still look valid.</p></details>
+<h3 id="pricing-boundary">Where Pricing ends</h3>
+<p>A €1,080 receipt against a €1,296 invoice leaves €216 to explain. Comparing amounts alone cannot establish clearing. For a correct invoice with the wrong posting, follow account determination into <a href="/labs/enterprise-context/finance-logistics/">FI/CO for Logistics</a>.</p>
+<button type="button" data-js hidden data-inspect="account" class="dk-inline">Compare the invoice with the receipt ↑</button>
+<div class="dk-ref"><a href="https://help.sap.com/docs/SAP_S4HANA_ON-PREMISE/25de5f7eadc94d688aa3ce34de0cd09b/e86fb6535fe6b74ce10000000a174cb4.html?locale=en-US&amp;state=PRODUCTION&amp;version=2025.002" rel="external noopener" target="_blank">Billing pricing types A–H ↗</a><details><summary>More sources (3)</summary><a href="https://help.sap.com/docs/SAP_S4HANA_ON-PREMISE/7b24a64d9d0941bda1afa753263d9e39/dc6fb6535fe6b74ce10000000a174cb4.html" rel="external noopener" target="_blank">Copying Control ↗</a> <a href="https://help.sap.com/docs/SAP_S4HANA_CLOUD_PE/7b24a64d9d0941bda1afa753263d9e39/288dc95360267214e10000000a174cb4.html" rel="external noopener" target="_blank">Copying Condition Records ↗</a> <a href="https://help.sap.com/docs/SAP_S4HANA_ON-PREMISE/7b24a64d9d0941bda1afa753263d9e39/468dc95360267214e10000000a174cb4.html" rel="external noopener" target="_blank">Tracking Cumulative Values With Condition Update ↗</a></details></div>
+</section>
+<section class="dk-section" id="pricing-faq" data-stages="PRC-STAGE-CONTEXT PRC-STAGE-PROCEDURE PRC-STAGE-CONDITION PRC-STAGE-ACCESS PRC-STAGE-RECORD PRC-STAGE-CALCULATION PRC-STAGE-COMPETE PRC-STAGE-RESULT">
+<header class="research-canvas__intro"><div class="dk-chapter">05 / Diagnosis</div><h2>Where should I look first?</h2></header>
+<p>Put a working item beside the disputed item. Keep the product, quantity, dates and partners visible. Stop at the first decision that differs.</p>
+<h3 id="pricing-fast-model">From symptom to evidence</h3>
+<div class="table-scroll study-table study-table--compact" tabindex="0" role="region" aria-label="Diagnostic routes"><table class="study-table__table"><caption>Diagnostic routes</caption><thead><tr><th scope="col">What you see</th><th scope="col">Where to go next</th></tr></thead><tbody><tr><th scope="row">The discount line is missing.</th><td><a href="#pricing-procedure-determination">Procedure and requirement</a></td></tr>
+<tr><th scope="row">A valid record loses.</th><td><a href="#pricing-access">Access priority and validity</a></td></tr>
+<tr><th scope="row">The rate is right but the value is wrong.</th><td><a href="#pricing-anatomy">Base, scales and interaction</a></td></tr>
+<tr><th scope="row">The invoice changed.</th><td><a href="#pricing-copy-repricing">Copy control and pricing date</a></td></tr>
+<tr><th scope="row">Only a custom field differs.</th><td><a href="#pricing-extensibility">Communication and extensions</a></td></tr>
+<tr><th scope="row">The invoice is right and FI is wrong.</th><td><a href="#pricing-boundary">Accounting handoff</a></td></tr></tbody></table></div>
+<details class="dk-deep" id="pricing-missing"><summary>A record exists, but the order has no price</summary><p>In the example, let the customer price expire in May and switch off access 902. The step still runs, but no valid record remains. Here the model stops. In SAP check the mandatory indicator, incompletion log and blocking settings before predicting the next document.</p>
+<button type="button" data-js hidden data-inspect="access" class="dk-inline">Inspect the lookup path ↑</button></details>
+<details class="dk-deep" id="pricing-data"><summary>What can a table entry prove?</summary><p>In classic condition technique a generated A-table connects a matching key to the condition record number KNUMH. That number leads to master data such as KONH and KONP, with separate scale data.</p>
+<p>For saved document pricing results in S/4HANA, PRCD_ELEMENTS took over persistence from KONV. A stored price element cannot reconstruct every attempted access. Use Pricing Analysis to see the path. Prefer released interfaces for new consumers.</p></details>
+<details class="dk-deep" id="pricing-assessment-recall"><summary>The short explanation</summary><p>I check the procedure and whether the condition ran. Then I follow the actual access key to the selected record. If the rate is right, I check the calculation base. For an invoice difference I compare copying control and pricing dates before changing master data.</p></details>
+<div class="dk-ref"><a href="https://help.sap.com/docs/SAP_S4HANA_ON-PREMISE/7b24a64d9d0941bda1afa753263d9e39/918dc95360267214e10000000a174cb4.html" rel="external noopener" target="_blank">Pricing Information and Analysis ↗</a><details><summary>More sources (3)</summary><a href="https://help.sap.com/docs/SUPPORT_CONTENT/sd/3362915083.html" rel="external noopener" target="_blank">Troubleshooting Guide for Item Pricing Error VF073 ↗</a> <a href="https://help.sap.com/doc/pdfe68bfa55e988410ee10000000a441470/1511%20001/en-US/CONV_OP1511_FPS01.pdf" rel="external noopener" target="_blank">Data Model Changes in SD Pricing ↗</a> <a href="https://help.sap.com/docs/SUPPORT_CONTENT/sd/3362915292.html" rel="external noopener" target="_blank">SD pricing master data ↗</a></details></div>
+</section>
+<section class="dk-section" id="pricing-lead-decisions">
+<header class="research-canvas__intro"><div class="dk-chapter">06 / Design</div><h2>Who owns the price after 30 June?</h2></header>
+<p>The first decision is commercial. Does a confirmed order protect the June price, or can a July shipment take a new one? Both totals can be technically correct. Only one may fit the agreement.</p>
+<div class="table-scroll study-table study-table--compact" tabindex="0" role="region" aria-label="Decisions to record before configuration"><table class="study-table__table"><caption>Decisions to record before configuration</caption><thead><tr><th scope="col">Decision</th><th scope="col">What the owner must be able to explain</th></tr></thead><tbody><tr><th scope="row">Sales policy</th><td>Which event locks the price? What happens on a partial delivery or correction?</td></tr>
+<tr><th scope="row">Master data</th><td>Who maintains each key, approves the rate and replaces expiring records?</td></tr>
+<tr><th scope="row">Pricing design</th><td>Which fallback is acceptable if the customer price expires?</td></tr>
+<tr><th scope="row">Support</th><td>Which document and analysis prove the rule that ran?</td></tr></tbody></table></div>
+<p>Each extra key creates another combination to maintain. I would add a region only if the business can explain why two otherwise identical orders should receive different prices.</p>
+<details class="dk-deep" id="pricing-modern-s4-controls"><summary>How to keep a larger procedure maintainable</summary><p>Where the release supports modular procedures, an inclusion point can bring in a subprocedure at runtime. Separate a genuinely local rule from common logic before duplicating a complete procedure.</p>
+<p>Check read and change rights separately. Access levels on conditions or subtotals can protect cost and margin in supported applications. Confirm the role, app and edition before explaining a hidden line as a failed calculation.</p>
+<p>Test the rule through creation, date or quantity changes, billing, cancellation and one missing-record case. Include people responsible for record approvals and API updates.</p></details>
+<div class="dk-ref"><a href="https://help.sap.com/docs/SAP_S4HANA_ON-PREMISE/7b24a64d9d0941bda1afa753263d9e39/9a61c1e4c1c64d89976562331c55d475.html" rel="external noopener" target="_blank">Modular Pricing Procedures for Automatic Inclusion of Price Conditions ↗</a><details><summary>More sources (4)</summary><a href="https://help.sap.com/docs/SAP_S4HANA_CLOUD/a376cd9ea00d476b96f18dea1247e6a5/9c40ae09d5cc46d8b9d16d67edaeb5b2.html" rel="external noopener" target="_blank">Setting Up Role-Based Access to Price Elements ↗</a> <a href="https://help.sap.com/docs/SAP_S4HANA_CLOUD/03c04db2a7434731b7fe21dca77440da/1aa0d730ee4144599da2e8ba0c608d71.html" rel="external noopener" target="_blank">Approval Workflows for Prices in Sales ↗</a> <a href="https://help.sap.com/docs/SAP_S4HANA_CLOUD/03c04db2a7434731b7fe21dca77440da/7916962329ee49b293156fffddfb7dd8.html" rel="external noopener" target="_blank">Condition Record for Pricing in Sales API ↗</a> <a href="https://help.sap.com/docs/SAP_S4HANA_ON-PREMISE/f5d3e1005efd4e86acf9a65abf428082/982accd3fa57426c8478d7acfa277627.html?version=2025.001" rel="external noopener" target="_blank">Manage Prices - Sales: Create Condition Records with Reference ↗</a></details></div>
+</section>
+<section class="dk-section" id="pricing-extensibility" data-stages="PRC-STAGE-CONTEXT PRC-STAGE-CONDITION PRC-STAGE-CALCULATION">
+<header class="research-canvas__intro"><div class="dk-chapter">07 / Extensions</div><h2>When does pricing need code?</h2></header>
+<p>Suppose the price depends on the delivery region. Before writing a formula, I would check whether that region reaches pricing in both documents. A missing field and a wrong formula call for different changes.</p>
+<div class="table-scroll study-table study-table--compact" tabindex="0" role="region" aria-label="Select an extension by the missing behaviour"><table class="study-table__table"><caption>Select an extension by the missing behaviour</caption><thead><tr><th scope="col">Need</th><th scope="col">First place to look</th></tr></thead><tbody><tr><th scope="row">A new key</th><td>Field supply, catalog and condition table</td></tr>
+<tr><th scope="row">A condition should run only sometimes</th><td>Requirement</td></tr>
+<tr><th scope="row">A different quantity or subtotal</th><td>Alternative condition base</td></tr>
+<tr><th scope="row">A different monetary result</th><td>Alternative amount calculation</td></tr>
+<tr><th scope="row">A common price across channels</th><td>Shared pricing service and ownership of the response</td></tr></tbody></table></div>
+<details class="dk-deep" id="pricing-legacy-extensions"><summary>Classic and Private Edition systems</summary><p>In inherited SD code, inspect the header and item communication structures KOMK and KOMP. Custom fields may come through KOMKAZ or KOMPAZ. Compare the work structures TKOMK and TKOMP before lookup.</p>
+<p>Classic preparation exits USEREXIT_PRICING_PREPARE_TKOMK and USEREXIT_PRICING_PREPARE_TKOMP can appear in MV45AFZZ for orders and RV60AFZZ for billing. Compare both call sites.</p>
+<p>Follow the requirement, base or value routine in VOFM and inspect the runtime result in XKOMV. Document any later result exit. Verify generation and transport procedures for the target release. These are diagnostic clues for existing code.</p></details>
+<details class="dk-deep" id="pricing-cloud-extensions"><summary>SAP S/4HANA Cloud Public Edition</summary><p>Publish the custom field, enable its transfer into pricing communication and expose it in the pricing field catalog. Check the condition table, access sequence and records. Include the API field if another system maintains the key.</p>
+<p>For custom logic, select a released BAdI for the requirement, base or amount. Map its filter to the registered routine and assign the routine in configuration. Check item and group handling separately.</p>
+<p>Use released developer objects and extension points available in the actual landscape. Classic includes have no place in this path.</p></details>
+<details class="dk-deep" id="pricing-integrations"><summary>What if another system determines the price?</summary><p>Agree which system owns the amount, the pricing date and the decision to recalculate. Preserve the request key, response and version. A Convergent Invoicing integration has its own settings. Do not generalise them to an ordinary SD invoice.</p>
+<p>AI can summarise a trace or flag a discrepancy. An approved commercial rule and an auditable calculation should determine the price.</p></details>
+<div class="dk-ref"><a href="https://help.sap.com/docs/SAP_S4HANA_ON-PREMISE/7b24a64d9d0941bda1afa753263d9e39/c4e2ff09c1b948c081d674c225f6c513.html" rel="external noopener" target="_blank">Custom Fields: Sales Document ↗</a><details><summary>More sources (7)</summary><a href="https://help.sap.com/docs/SAP_S4HANA_CLOUD/a376cd9ea00d476b96f18dea1247e6a5/82e0fb545ab4495ea83511ba57465e28.html" rel="external noopener" target="_blank">Custom Logic: Requirement ↗</a> <a href="https://help.sap.com/docs/sap_s4hana_cloud/a376cd9ea00d476b96f18dea1247e6a5/a6d37c82cccc4df293cb4dae33a32358.html" rel="external noopener" target="_blank">Custom Logic: Condition Base Value ↗</a> <a href="https://help.sap.com/docs/SAP_S4HANA_CLOUD/a376cd9ea00d476b96f18dea1247e6a5/f90a91ef60d345b0aa49e919f481d2d7.html" rel="external noopener" target="_blank">Custom Logic: Condition Amount ↗</a> <a href="https://help.sap.com/docs/S4_INTELLCLINICSUPPLYMGMT/ce56d2f8efac473d8e4fc7d71d38f0ba/16795b71c74947d192aef2751c076a9c.html" rel="external noopener" target="_blank">Study-Specific Sales Orders and Deliveries - Pricing Field Extension Example ↗</a> <a href="https://help.sap.com/docs/SAP_S4HANA_CLOUD/03c04db2a7434731b7fe21dca77440da/af4a34071e484fb28bd3008febfa0c5e.html" rel="external noopener" target="_blank">Extensibility: Condition Record for Pricing in Sales ↗</a> <a href="https://help.sap.com/docs/SAP_S4HANA_CLOUD/6aa39f1ac05441e5a23f484f31e477e7/d8cec788fc104ff9ad9c3757b4dd13d4.html" rel="external noopener" target="_blank">Developer Extensibility ↗</a> <a href="https://help.sap.com/docs/SAP_S4HANA_ON-PREMISE/fc005cff24e9430691c1e05ffd5f0eee/fd1d2eacfb764d8e85ba1410e1ac98a5.html" rel="external noopener" target="_blank">Integration with Sales and Distribution Pricing ↗</a></details></div>
+</section>
+<section class="dk-section" id="pricing-sources"><h2>Sources and scope</h2>
+<p>The sales data, dates, prices, tax rate and Z settings are illustrative. This comparison runs in your browser. It has no access to SAP. The transaction codes refer to SAP GUI. Check your release and item settings before applying a rule.</p>
+<details class="dk-deep"><summary>Source index · 34 references</summary>
+<ol class="dk-register"><li><a href="https://help.sap.com/docs/SAP_S4HANA_ON-PREMISE/eff06b275ea640c4a827fc099df3b4aa/2897bd53d34ab64ce10000000a174cb4.html" rel="external noopener" target="_blank">Pricing Procedures ↗</a><small>SAP S/4HANA 2025 FPS01</small></li>
+<li><a href="https://help.sap.com/docs/SAP_S4HANA_ON-PREMISE/7b24a64d9d0941bda1afa753263d9e39/918dc95360267214e10000000a174cb4.html" rel="external noopener" target="_blank">Pricing Information and Analysis ↗</a><small>SAP S/4HANA 2025 FPS01</small></li>
+<li><a href="https://help.sap.com/docs/SAP_S4HANA_ON-PREMISE/7b24a64d9d0941bda1afa753263d9e39/178dc95360267214e10000000a174cb4.html" rel="external noopener" target="_blank">Condition Exclusion ↗</a><small>SAP S/4HANA 2025 FPS01</small></li>
+<li><a href="https://help.sap.com/docs/SAP_S4HANA_ON-PREMISE/7b24a64d9d0941bda1afa753263d9e39/c4e2ff09c1b948c081d674c225f6c513.html" rel="external noopener" target="_blank">Custom Fields: Sales Document ↗</a><small>SAP S/4HANA 2025 FPS01</small></li>
+<li><a href="https://help.sap.com/docs/SAP_S4HANA_CLOUD/a376cd9ea00d476b96f18dea1247e6a5/82e0fb545ab4495ea83511ba57465e28.html" rel="external noopener" target="_blank">Custom Logic: Requirement ↗</a><small>SAP S/4HANA Cloud 2608 documentation</small></li>
+<li><a href="https://help.sap.com/docs/sap_s4hana_cloud/a376cd9ea00d476b96f18dea1247e6a5/a6d37c82cccc4df293cb4dae33a32358.html" rel="external noopener" target="_blank">Custom Logic: Condition Base Value ↗</a><small>SAP S/4HANA Cloud 2608 documentation</small></li>
+<li><a href="https://help.sap.com/docs/SAP_S4HANA_CLOUD/a376cd9ea00d476b96f18dea1247e6a5/f90a91ef60d345b0aa49e919f481d2d7.html" rel="external noopener" target="_blank">Custom Logic: Condition Amount ↗</a><small>SAP S/4HANA Cloud 2602 documentation</small></li>
+<li><a href="https://help.sap.com/docs/S4_INTELLCLINICSUPPLYMGMT/ce56d2f8efac473d8e4fc7d71d38f0ba/16795b71c74947d192aef2751c076a9c.html" rel="external noopener" target="_blank">Study-Specific Sales Orders and Deliveries - Pricing Field Extension Example ↗</a><small>Classic SD enhancement pattern documented by SAP</small></li>
+<li><a href="https://help.sap.com/docs/SUPPORT_CONTENT/sd/3362915083.html" rel="external noopener" target="_blank">Troubleshooting Guide for Item Pricing Error VF073 ↗</a><small>SAP SD support guidance</small></li>
+<li><a href="https://help.sap.com/docs/SAP_S4HANA_ON-PREMISE/7b24a64d9d0941bda1afa753263d9e39/dc6fb6535fe6b74ce10000000a174cb4.html" rel="external noopener" target="_blank">Copying Control ↗</a><small>SAP S/4HANA 2025 FPS01</small></li>
+<li><a href="https://help.sap.com/docs/SAP_ERP_SPV/3318ebc75ddc4d2994ca75b5fe521f24/d0bdd153e8b34208e10000000a174cb4.html" rel="external noopener" target="_blank">Define and Assign Pricing Procedures ↗</a><small>Classic SAP ERP / SD configuration reference</small></li>
+<li><a href="https://help.sap.com/docs/SAP_S4HANA_ON-PREMISE/7b24a64d9d0941bda1afa753263d9e39/1d8dc95360267214e10000000a174cb4.html" rel="external noopener" target="_blank">Referencing Condition Records ↗</a><small>SAP S/4HANA 2025 FPS01</small></li>
+<li><a href="https://help.sap.com/docs/SAP_S4HANA_CLOUD_PE/7b24a64d9d0941bda1afa753263d9e39/288dc95360267214e10000000a174cb4.html" rel="external noopener" target="_blank">Copying Condition Records ↗</a><small>SAP S/4HANA 2025 FPS01</small></li>
+<li><a href="https://help.sap.com/docs/SAP_S4HANA_ON-PREMISE/7b24a64d9d0941bda1afa753263d9e39/468dc95360267214e10000000a174cb4.html" rel="external noopener" target="_blank">Tracking Cumulative Values With Condition Update ↗</a><small>SAP S/4HANA 2025 FPS01</small></li>
+<li><a href="https://help.sap.com/docs/SAP_S4HANA_ON-PREMISE/7b24a64d9d0941bda1afa753263d9e39/9a61c1e4c1c64d89976562331c55d475.html" rel="external noopener" target="_blank">Modular Pricing Procedures for Automatic Inclusion of Price Conditions ↗</a><small>SAP S/4HANA 2025 FPS01</small></li>
+<li><a href="https://help.sap.com/docs/SAP_S4HANA_CLOUD/a376cd9ea00d476b96f18dea1247e6a5/9c40ae09d5cc46d8b9d16d67edaeb5b2.html" rel="external noopener" target="_blank">Setting Up Role-Based Access to Price Elements ↗</a><small>SAP S/4HANA Cloud Public Edition 2608</small></li>
+<li><a href="https://help.sap.com/docs/SAP_S4HANA_CLOUD_PE/7b24a64d9d0941bda1afa753263d9e39/e9c018416c644c098e587164a7d7d7bf.html" rel="external noopener" target="_blank">Free Goods in Sales and Distribution Processing ↗</a><small>SAP S/4HANA Cloud Private Edition / current Sales documentation</small></li>
+<li><a href="https://help.sap.com/docs/SAP_S4HANA_ON-PREMISE/7b24a64d9d0941bda1afa753263d9e39/e08ac95360267214e10000000a174cb4.html" rel="external noopener" target="_blank">Customer Hierarchies and Pricing ↗</a><small>SAP S/4HANA 2025 FPS01</small></li>
+<li><a href="https://help.sap.com/docs/SAP_S4HANA_ON-PREMISE/fc005cff24e9430691c1e05ffd5f0eee/fd1d2eacfb764d8e85ba1410e1ac98a5.html" rel="external noopener" target="_blank">Integration with Sales and Distribution Pricing ↗</a><small>SAP S/4HANA 2025 FPS01</small></li>
+<li><a href="https://learning.sap.com/courses/configuring-pricing-in-sap-s-4hana-sales/introducing-the-condition-technique_dce0f313-dee6-470e-8851-3f1773cb5d45" rel="external noopener" target="_blank">Introducing the Condition Technique ↗</a><small>Current SAP Learning course</small></li>
+<li><a href="https://learning.sap.com/courses/configuring-pricing-in-sap-s-4hana-sales/applying-special-pricing-functions_d3aff5cb-a5ef-4bba-9385-6c0e2ed90e9b" rel="external noopener" target="_blank">Applying Special Pricing Functions ↗</a><small>Current SAP Learning course</small></li>
+<li><a href="https://learning.sap.com/courses/configuring-pricing-in-sap-s-4hana-sales/using-special-condition-types_cc54a996-d2f1-419b-8694-f073e75d1c71" rel="external noopener" target="_blank">Using Special Condition Types ↗</a><small>Current SAP Learning course</small></li>
+<li><a href="https://learning.sap.com/courses/configuring-pricing-in-sap-s-4hana-sales/using-statistical-condition-types_aaee0ff4-46d0-42e2-add2-2eee76272d17" rel="external noopener" target="_blank">Using Statistical Condition Types ↗</a><small>Current SAP Learning course</small></li>
+<li><a href="https://learning.sap.com/courses/configuring-pricing-in-sap-s-4hana-sales/analyzing-the-determination-of-taxes_bc2ea09a-670d-4fb5-8866-11c17e698e39" rel="external noopener" target="_blank">Analyzing the Determination of Taxes ↗</a><small>Current SAP Learning course</small></li>
+<li><a href="https://help.sap.com/docs/SAP_S4HANA_ON-PREMISE/f5d3e1005efd4e86acf9a65abf428082/982accd3fa57426c8478d7acfa277627.html?version=2025.001" rel="external noopener" target="_blank">Manage Prices - Sales: Create Condition Records with Reference ↗</a><small>SAP S/4HANA 2025 FPS01</small></li>
+<li><a href="https://help.sap.com/docs/SAP_S4HANA_CLOUD/03c04db2a7434731b7fe21dca77440da/af4a34071e484fb28bd3008febfa0c5e.html" rel="external noopener" target="_blank">Extensibility: Condition Record for Pricing in Sales ↗</a><small>SAP S/4HANA Cloud Public Edition 2608</small></li>
+<li><a href="https://help.sap.com/docs/SAP_S4HANA_CLOUD/6aa39f1ac05441e5a23f484f31e477e7/d8cec788fc104ff9ad9c3757b4dd13d4.html" rel="external noopener" target="_blank">Developer Extensibility ↗</a><small>SAP S/4HANA Cloud Public Edition 2608</small></li>
+<li><a href="https://help.sap.com/doc/pdfe68bfa55e988410ee10000000a441470/1511%20001/en-US/CONV_OP1511_FPS01.pdf" rel="external noopener" target="_blank">Data Model Changes in SD Pricing ↗</a><small>SAP S/4HANA conversion guidance</small></li>
+<li><a href="https://help.sap.com/docs/SAP_S4HANA_ON-PREMISE/7b24a64d9d0941bda1afa753263d9e39/b2a4b6024aa54e30af5a523ff62f43bc.html" rel="external noopener" target="_blank">Manage Prices - Sales ↗</a><small>SAP S/4HANA 2025 FPS01 / current app documentation</small></li>
+<li><a href="https://help.sap.com/docs/SAP_S4HANA_CLOUD/03c04db2a7434731b7fe21dca77440da/1aa0d730ee4144599da2e8ba0c608d71.html" rel="external noopener" target="_blank">Approval Workflows for Prices in Sales ↗</a><small>SAP S/4HANA Cloud current documentation</small></li>
+<li><a href="https://help.sap.com/docs/SAP_S4HANA_CLOUD/03c04db2a7434731b7fe21dca77440da/7916962329ee49b293156fffddfb7dd8.html" rel="external noopener" target="_blank">Condition Record for Pricing in Sales API ↗</a><small>SAP S/4HANA Cloud current documentation</small></li>
+<li><a href="https://userapps.support.sap.com/sap/support/knowledge/en/3477329" rel="external noopener" target="_blank">VK11, VK12 and VK13 availability in SAP S/4HANA Cloud Public Edition ↗</a><small>SAP S/4HANA Cloud Public Edition</small></li>
+<li><a href="https://help.sap.com/docs/SAP_S4HANA_ON-PREMISE/25de5f7eadc94d688aa3ce34de0cd09b/e86fb6535fe6b74ce10000000a174cb4.html?locale=en-US&amp;state=PRODUCTION&amp;version=2025.002" rel="external noopener" target="_blank">Billing pricing types A–H ↗</a><small>S/4HANA on-premise 2025.002</small></li>
+<li><a href="https://help.sap.com/docs/SUPPORT_CONTENT/sd/3362915292.html" rel="external noopener" target="_blank">SD pricing master data ↗</a><small>Classic SD support content</small></li></ol>
+</details>
+<details class="dk-deep"><summary>Research data and configuration</summary><ul><li><a href="/labs/enterprise-context/data/pricing-graph.json">Pricing graph · research model</a></li><li><a href="/labs/enterprise-context/data/pricing-anatomy.json">Condition anatomy</a></li><li><a href="/labs/enterprise-context/data/pricing-configuration.json">Configuration and tests</a></li><li><a href="/labs/enterprise-context/data/pricing-sources.json">Source register</a></li></ul></details>
+<h3>Follow the document</h3><div class="research-route-list"><a href="/labs/enterprise-context/sales-order/"><strong>Sales order</strong><small>Find the item and its partners.</small></a><a href="/labs/enterprise-context/billing/"><strong>Sales billing</strong><small>Follow the item into the invoice.</small></a><a href="/labs/enterprise-context/sales-diagnostics/"><strong>Sales diagnostic casebook</strong><small>Compare adjacent process failures.</small></a><a href="/labs/enterprise-context/pricing/cash-discount/"><strong>Cash discount</strong><small>Separate pricing from payment terms.</small></a><a href="/labs/enterprise-context/finance-logistics/"><strong>FI/CO for Logistics</strong><small>Trace amounts to the posting.</small></a></div>
+</section>
+<p class="dk-fine"><a href="{{ page.ai_sidecar | relative_url }}">Machine-readable article</a></p>
+<a class="dk-return" href="#pricing-start">↑ Back to the start</a>
+</div></div>
+  </article>
+<!-- article-engine:pricing:end -->
+{% include atlas/disclaimer.html %}
 
-    <div class="ecg-decision-columns">
-      {% for note in graph.procedure_determination.practical_notes %}
-      <div><h3>{{ note.title }}</h3><p>{{ note.body }}</p></div>
-      {% endfor %}
-    </div>
-
-    <div class="ecg-rail" aria-label="Sales pricing determination chain">
-      <div class="ecg-rail__branch">
-        <span class="ecg-node ecg-node--input">Document context</span><span class="ecg-arrow" aria-hidden="true">→</span>
-        <span class="ecg-node ecg-node--decision">Pricing procedure</span><span class="ecg-arrow" aria-hidden="true">→</span>
-        <span class="ecg-node ecg-node--decision">Condition type</span><span class="ecg-arrow" aria-hidden="true">→</span>
-        <span class="ecg-node ecg-node--decision">Access sequence</span><span class="ecg-arrow" aria-hidden="true">→</span>
-        <span class="ecg-node ecg-node--decision">Condition record</span><span class="ecg-arrow" aria-hidden="true">→</span>
-        <span class="ecg-node ecg-node--output">Price element</span>
-      </div>
-    </div>
-
-    <p>The distinction matters during support. If the wrong pricing procedure was selected, adding another condition record cannot repair the real cause. If the correct procedure and condition type are present but no record is found, the problem has moved further down the chain into the access sequence, runtime key, validity, or master data.</p>
-
-    <p>SAP's current <a href="https://help.sap.com/docs/SAP_S4HANA_CLOUD/a376cd9ea00d476b96f18dea1247e6a5/50ce78a27e4546c3914360f1b17961e2.html" target="_blank" rel="noopener">Example of Pricing Process</a> shows this same sequence explicitly: determine the pricing procedure, read its condition types, follow the assigned access sequence, and use the valid condition record that matches the runtime values.</p>
-  </section>
-
-  <section class="research-canvas__inventory" data-reveal>
-    <header>
-      <p class="research-canvas__eyebrow">Condition technique</p>
-      <h2>An access sequence is a search strategy.</h2>
-      <p>A condition type can use an access sequence to search several condition tables in a defined order. Each table represents a key combination such as customer and material, a broader customer group, or a more general material price.</p>
-    </header>
-
-    <p>Suppose a list price first searches <em>customer + material</em>, then <em>price list + currency + material</em>, then <em>material</em>. If the first access finds nothing and the second finds a valid record, pricing can use the second result. An exclusive access can stop the search after the first successful match. The result therefore depends on the actual runtime key, not on which record looks most specific when viewed separately.</p>
-
-    <p>Condition records are pricing master data. They hold values such as prices, discounts, surcharges, freight, or tax-related amounts together with their key fields and validity. SAP's current Sales documentation also supports APIs for condition records, pricing procedures, condition types, access sequences, condition tables, and the pricing field catalog. That separation is useful: the master data and the determination design are related, but they are not the same object.</p>
-  </section>
-
-
-  <section class="research-canvas__inventory" id="pricing-reference-conditions" data-reveal>
-    <header>
-      <p class="research-canvas__eyebrow">Cross-application condition records</p>
-      <h2>SD can read a Purchasing condition record — without turning SD into MM.</h2>
-      <p>{{ graph.reference_condition_records.principle }}</p>
-    </header>
-
-    <div class="research-canvas__boundary">
-      <span class="material-symbols-outlined" aria-hidden="true">sync_alt</span>
-      <p><strong>Reference Condition Type + Reference Application.</strong> {{ graph.reference_condition_records.cross_application_example }}</p>
-    </div>
-
-    <div class="ecg-decision-columns">
-      <div>
-        <h3>What is reused</h3>
-        <p>{{ graph.reference_condition_records.runtime }}</p>
-      </div>
-      <div>
-        <h3>What stays in SD</h3>
-        <p>{{ graph.reference_condition_records.boundary }}</p>
-      </div>
-      <div>
-        <h3>What must exist</h3>
-        <ul>
-          {% for item in graph.reference_condition_records.prerequisites %}
-          <li>{{ item }}</li>
-          {% endfor %}
-        </ul>
-      </div>
-    </div>
-
-    <div class="research-canvas__boundary">
-      <span class="material-symbols-outlined" aria-hidden="true">rule</span>
-      <p><strong>Important correction:</strong> {{ graph.reference_condition_records.myth }}</p>
-    </div>
-
-    <ol>
-      {% for step in graph.reference_condition_records.diagnostic_sequence %}
-      <li>{{ step }}</li>
-      {% endfor %}
-    </ol>
-
-    <p class="ecg-caption">Classic consultants know these fields from condition-type configuration such as V/06. The durable mental model is more important than the transaction: <strong>the Sales condition can point to another application's record source, while Sales still owns the pricing step.</strong></p>
-  </section>
-
-  <section class="research-canvas__inventory" data-reveal>
-    <header>
-      <p class="research-canvas__eyebrow">Calculation</p>
-      <h2>Finding a record is only the start of the calculation.</h2>
-      <p>The pricing procedure controls how individual price elements interact. Requirements can decide whether a condition is relevant; scales can change a rate; formulas can change the base or amount; subtotals can feed later conditions; and condition exclusion can suppress one result in favor of another.</p>
-    </header>
-
-    <p>This is why the useful evidence is the complete price element, not only its rate. A 10% discount can be technically correct and still produce the wrong value if its base is wrong. A condition can be found but inactive. A manual condition can coexist with automatic pricing. Group conditions can also make one item's pricing depend on quantities or values across related items.</p>
-
-    <div class="ecg-decision-columns">
-      <div><h3>Rate</h3><p>What amount, percentage, or quantity-based rate was determined?</p></div>
-      <div><h3>Base</h3><p>Which value or quantity did the condition use for its calculation?</p></div>
-      <div><h3>Interaction</h3><p>Did a requirement, scale, formula, exclusion rule, subtotal, or group condition change the final effect?</p></div>
-    </div>
-  </section>
-
-
-  <section class="research-canvas__inventory" id="pricing-special-patterns" data-reveal>
-    <header>
-      <p class="research-canvas__eyebrow">Special pricing patterns</p>
-      <h2>Special cases are easier when we ask what changed in the normal chain.</h2>
-      <p>{{ graph.special_pricing_patterns.thesis }}</p>
-    </header>
-
-    <div class="ecg-determination-list">
-      {% for pattern in graph.special_pricing_patterns.patterns %}
-      <article class="ecg-determination-detail">
-        <header>
-          <div><span>{{ forloop.index | prepend: '0' | slice: -2, 2 }}</span><small>pattern</small></div>
-          <h3>{{ pattern.title }}</h3>
-        </header>
-        <p><strong>Memory:</strong> {{ pattern.memory }}</p>
-        <p>{{ pattern.changes }}</p>
-        {% if pattern.examples %}<p><strong>Examples:</strong> {{ pattern.examples }}</p>{% endif %}
-        <p><strong>Boundary:</strong> {{ pattern.boundary }}</p>
-        <p><strong>First check:</strong> {{ pattern.first_check }}</p>
-      </article>
-      {% endfor %}
-    </div>
-
-    <h3>Condition exclusion: seven useful comparison methods</h3>
-    <div class="table-scroll study-table" tabindex="0" role="region" aria-label="SAP condition exclusion comparison methods">
-      <table class="study-table__table">
-        <thead><tr><th>Method</th><th>What SAP keeps</th></tr></thead>
-        <tbody>
-          {% for method in graph.special_pricing_patterns.exclusion_methods %}
-          <tr><th scope="row">{{ method.code }}</th><td>{{ method.behavior }}</td></tr>
-          {% endfor %}
-        </tbody>
-      </table>
-    </div>
-
-    <div class="research-canvas__boundary">
-      <span class="material-symbols-outlined" aria-hidden="true">percent</span>
-      <p><strong>Tax boundary:</strong> {{ graph.special_pricing_patterns.tax_boundary.memory }} {{ graph.special_pricing_patterns.tax_boundary.behavior }} <strong>Lead check:</strong> {{ graph.special_pricing_patterns.tax_boundary.first_check }}</p>
-    </div>
-
-    <div class="research-canvas__boundary">
-      <span class="material-symbols-outlined" aria-hidden="true">hub</span>
-      <p><strong>{{ graph.special_pricing_patterns.integration_boundary.title }}:</strong> {{ graph.special_pricing_patterns.integration_boundary.memory }} {{ graph.special_pricing_patterns.integration_boundary.behavior }} <strong>Lead check:</strong> {{ graph.special_pricing_patterns.integration_boundary.lead_check }}</p>
-    </div>
-
-  </section>
-
-  <section class="research-canvas__inventory" id="pricing-anatomy" data-reveal>
-    <header>
-      <p class="research-canvas__eyebrow">One condition, one reasoning chain</p>
-      <h2>Read a pricing result from permission to amount.</h2>
-      <p>A rate alone never explains a condition result. We need five questions in order. This replaces the separate mandatory Anatomy reading path.</p>
-    </header>
-    <ol>
-      <li><strong>Place:</strong> Is the expected condition type in the active pricing procedure, and does its requirement allow it to participate?</li>
-      <li><strong>Behavior:</strong> What reusable behavior does the condition type define: calculation type, manual behavior, scale basis, plus/minus effect, grouping, or another rule?</li>
-      <li><strong>Source:</strong> Where does the value come from: a valid condition record, manual entry, formula, or another supported source?</li>
-      <li><strong>Base:</strong> Which quantity or value is the rate applied to? A correct percentage on the wrong base is still a wrong price.</li>
-      <li><strong>Interaction:</strong> Do scales, group conditions, exclusion, supplements, statistical behavior, or another condition change whether the result is active and how it contributes?</li>
-    </ol>
-    <p><strong>Compact example:</strong> a 5% discount can be found correctly and still produce the wrong amount if the base is wrong, the scale level is different, or an exclusion rule deactivates it. Compare working and failing documents at these five layers before changing condition records.</p>
-    <p><strong>Do not mix price and payment:</strong> <a href="/labs/enterprise-context/pricing/cash-discount/">Cash discount in Sales, Purchasing and FI</a> explains why statistical <code>SKTO</code>/<code>SKTV</code> does not reduce order net value, and when FI applies the discount.</p>
-    <p>The detailed research model remains available in <a href="/labs/enterprise-context/data/pricing-anatomy.json">pricing-anatomy.json</a>.</p>
-  </section>
-
-  <section class="research-canvas__inventory" id="pricing-configuration" data-reveal>
-    <header>
-      <p class="research-canvas__eyebrow">Configuration path</p>
-      <h2>Configure the rule in layers, then test its lifecycle.</h2>
-      <p>Pricing configuration is easier to review when every layer has one job. This replaces the separate mandatory Configuration Playbook reading path.</p>
-    </header>
-    <ol>
-      <li><strong>Business rule:</strong> state who receives the price or discount, for which product and context, from which date, and under which quantity or value condition.</li>
-      <li><strong>Search key:</strong> choose the business fields that identify the commercial record. Do not add dimensions that the business cannot maintain reliably.</li>
-      <li><strong>Condition type:</strong> define the reusable behavior of the price, surcharge, discount, or statistical value.</li>
-      <li><strong>Access logic:</strong> define how SAP searches from more specific to more general records where condition technique is used.</li>
-      <li><strong>Procedure row:</strong> place the condition in the pricing procedure and define sequence, eligibility, subtotals, requirements, and calculation controls.</li>
-      <li><strong>Commercial data:</strong> maintain rates, validity periods, currencies, units, and scales separately from the configuration that interprets them.</li>
-      <li><strong>Lifecycle test:</strong> test creation, quantity/date changes, copying to follow-on documents, billing repricing where relevant, cancellation/correction, and one negative case.</li>
-    </ol>
-    <p><strong>Lead rule:</strong> do not solve a master-data problem with configuration, and do not solve a configuration problem with custom code. Use an extension only when the standard model cannot express the rule cleanly and the deployment model supports the extension point.</p>
-    <p>The detailed sequence and test matrix remain available in <a href="/labs/enterprise-context/data/pricing-configuration.json">pricing-configuration.json</a>.</p>
-  </section>
-
-
-  <section class="research-canvas__inventory" id="pricing-modern-s4-controls" data-reveal>
-    <header>
-      <p class="research-canvas__eyebrow">S/4HANA design controls</p>
-      <h2>Two controls that change how a Lead should design pricing.</h2>
-      <p>Pricing design is not only about finding a number. It is also about keeping the rule set maintainable and protecting sensitive commercial information.</p>
-    </header>
-
-    <div class="ecg-decision-columns">
-      {% for item in graph.modern_s4_pricing_controls.items %}
-      <div>
-        <h3>{{ item.title }}</h3>
-        <p><strong>Problem:</strong> {{ item.problem }}</p>
-        <p>{{ item.model }}</p>
-        <p><strong>Lead question:</strong> {{ item.lead_question }}</p>
-      </div>
-      {% endfor %}
-    </div>
-
-    <p class="ecg-caption">This is where S/4HANA pricing becomes an architecture topic: procedure decomposition affects maintainability, while access levels affect governance. Neither belongs in a condition-record troubleshooting discussion.</p>
-  </section>
-
-  <section class="research-canvas__inventory" data-reveal>
-    <header>
-      <p class="research-canvas__eyebrow">A concrete example</p>
-      <h2>“The condition record exists, but the sales order has no price.”</h2>
-      <p>This symptom is useful because it shows why pricing should be read from the document outward rather than from master data inward.</p>
-    </header>
-
-    <p>First confirm which pricing procedure the document actually uses. Then check whether the expected condition type is in that procedure and whether its requirement allows it to run. If the condition type uses an access sequence, pricing analysis should show which accesses were attempted and the field values used for each key. Only then does the existence, validity, currency, unit, and scale of the condition record become decisive.</p>
-
-    <p>If the record is found, continue into the calculation. A zero or unexpected value may come from the condition base, a scale, a formula, an exclusion rule, or another condition that changes the result. The diagnosis is complete when we can name the first pricing decision that differs from the expected design—not when we have merely found a table entry that looks plausible.</p>
-  </section>
-
-  <section class="research-canvas__inventory" id="pricing-copy-repricing" data-reveal>
-    <header>
-      <p class="research-canvas__eyebrow">Copying and repricing</p>
-      <h2>“Copy the condition” can mean three completely different things.</h2>
-      <p>{{ graph.copy_and_repricing_model.lead_rule }}</p>
-    </header>
-
-    <div class="ecg-decision-columns">
-      {% for item in graph.copy_and_repricing_model.distinction %}
-      <div>
-        <h3>{{ item.title }}</h3>
-        <p><strong>Owner:</strong> {{ item.owns }}</p>
-        <p>{{ item.explanation }}</p>
-      </div>
-      {% endfor %}
-    </div>
-
-    <p>This distinction matters most in billing. A billing document can take quantities from one source, pricing elements from another, and still run a configured pricing type that selectively redetermines parts of pricing. So “the order price was correct” is evidence, but it is not proof that the invoice must be identical.</p>
-
-    <h3>Pricing types: what survives and what gets recalculated</h3>
-    <div class="table-scroll study-table" tabindex="0" role="region" aria-label="SAP pricing types during copy and repricing">
-      <table class="study-table__table">
-        <thead><tr><th>Type</th><th>Memory cue</th><th>Behavior</th></tr></thead>
-        <tbody>
-          {% for type in graph.copy_and_repricing_model.pricing_types %}
-          <tr><th scope="row">{{ type.code }}</th><td><strong>{{ type.short }}</strong></td><td>{{ type.behavior }}</td></tr>
-          {% endfor %}
-        </tbody>
-      </table>
-    </div>
-
-    <div class="research-canvas__boundary">
-      <span class="material-symbols-outlined" aria-hidden="true">edit_note</span>
-      <p><strong>A field change can trigger repricing.</strong> A user can change one ordinary document field and SAP can intentionally invoke a pricing type. That is why “the price changed after I edited the order” is not enough to call it a defect.</p>
-    </div>
-
-    <div class="table-scroll study-table" tabindex="0" role="region" aria-label="Standard field changes and triggered pricing types">
-      <table class="study-table__table">
-        <thead><tr><th>Field changed</th><th>Pricing type</th></tr></thead>
-        <tbody>
-          {% for trigger in graph.copy_and_repricing_model.automatic_field_triggers %}
-          <tr><td>{{ trigger.field }}</td><td><strong>{{ trigger.pricing_type }}</strong></td></tr>
-          {% endfor %}
-        </tbody>
-      </table>
-    </div>
-
-    <h3>And condition-record copying is a different tool again</h3>
-    <p>Condition-record copy rules are for master-data productivity: create new records from existing records. They do not define quotation → order → billing behavior. SAP allows controlled copying across different condition tables and condition types when their structures are compatible.</p>
+<details class="research-canvas" aria-label="Earlier pricing practice and reference links">
+  <summary>More practice and earlier reference links</summary>
+  {% include learning-practice.html %}
+  {% include page-faq.html %}
+  <section aria-labelledby="previous-pricing-sources">
+    <h2 id="previous-pricing-sources">Earlier reference links</h2>
+    <p>These links were included in an earlier version of this page. They cover related pricing and extensibility topics. Check the product, release and deployment scope before applying them.</p>
+    {% assign earlier_pricing_ids = "SRC-SAP-PRICING-ACCESS-EXCLUSIVE|SRC-SAP-PRICING-CUSTOMER-HIERARCHY-CLOUD|SRC-SAP-PRICING-CLOUD-EXTENSIBILITY-OBJECTS|SRC-SAP-PRICING-CUSTOM-FIELDS-MANAGE-PRICES|SRC-SAP-PRICING-CONDITION-TECHNIQUE|SRC-SAP-PRICING-BILLING-PRICING-TYPES|SRC-SAP-PRICING-PROCEDURE-DETERMINATION|SRC-SAP-PRICING-VOFM|SRC-STOOLKIT-PRICING-TECHNICAL" | split: "|" %}
     <ul>
-      {% for rule in graph.copy_and_repricing_model.condition_record_copy_rules %}
-      <li>{{ rule }}</li>
-      {% endfor %}
+      {% for item in evidence.sources %}{% if earlier_pricing_ids contains item.id %}
+      <li><a href="{{ item.url | escape }}" rel="external noopener">{{ item.title | escape }}</a>{% if item.release_scope %} — {{ item.release_scope | escape }}{% endif %}</li>
+      {% endif %}{% endfor %}
+      <li><a href="https://help.sap.com/docs/SAP_S4HANA_CLOUD/a376cd9ea00d476b96f18dea1247e6a5/50ce78a27e4546c3914360f1b17961e2.html" rel="external noopener">Example of Pricing Process</a></li>
     </ul>
-
-    <div class="research-canvas__boundary">
-      <span class="material-symbols-outlined" aria-hidden="true">functions</span>
-      <p><strong>Condition Update is another mechanism.</strong> {{ graph.copy_and_repricing_model.condition_update.principle }} {{ graph.copy_and_repricing_model.condition_update.use }} <strong>Diagnostic question:</strong> {{ graph.copy_and_repricing_model.condition_update.diagnostic_question }}</p>
-    </div>
-
-    <p>This boundary becomes especially important when billing has a different pricing date, tax context, custom field, manual condition, price source, or repricing rule. Compare order and billing as separate runtime contexts and find the first difference. The <a href="/labs/enterprise-context/billing/">Billing guide</a> covers the broader copying-control and invoice lifecycle.</p>
   </section>
-
-  <section class="research-canvas__inventory" id="pricing-extensibility" data-reveal>
-    <header>
-      <p class="research-canvas__eyebrow">Extensibility</p>
-      <h2>Legacy and cloud pricing use different extension contracts.</h2>
-      <p>The business question is the same in every edition: which pricing input or calculation cannot be expressed by standard configuration? The technical answer is different. Classic SAP ERP and many private-edition systems can contain VOFM routines, communication-structure appends, and SD user exits. SAP S/4HANA Cloud Public Edition uses released custom fields, Custom Logic BAdIs, configuration activities, and released developer objects.</p>
-    </header>
-
-    <div class="ecg-decision-columns">
-      <div><h3>Classic / Private Edition</h3><p>Expect VOFM routines, <code>KOMK</code>/<code>KOMP</code> extensions, and document-specific user exits. These are powerful, but they create upgrade and clean-core responsibilities.</p></div>
-      <div><h3>Public Cloud — key user</h3><p>Use <strong>Custom Fields</strong>, <strong>Custom Logic</strong>, and released pricing configuration. A BAdI implementation is mapped to a routine number instead of editing a generated VOFM routine.</p></div>
-      <div><h3>Public Cloud — developer</h3><p>ABAP Cloud development can use only released APIs, released objects, and predefined extension points. Classic includes such as <code>MV45AFZZ</code> or <code>RV60AFZZ</code> are not a Public Cloud extension model.</p></div>
-    </div>
-
-    <p class="ecg-caption"><strong>Migration rule:</strong> do not translate old custom code line by line. First classify the intent: add a pricing field, control whether a condition runs, change the base, change the condition amount, change document data, or integrate an external pricing service. Then select the released extension point for that intent.</p>
-  </section>
-
-  <section class="research-canvas__inventory" id="pricing-legacy-extensions" data-reveal>
-    <header>
-      <p class="research-canvas__eyebrow">Legacy technical map</p>
-      <h2>In classic pricing, the communication structures are the main hand-off point.</h2>
-      <p>The pricing engine does not read every sales or billing table directly for every decision. The calling application prepares pricing communication data. Header data is carried in <code>KOMK</code>/<code>TKOMK</code>; item data is carried in <code>KOMP</code>/<code>TKOMP</code>. Requirements, accesses, and formulas work with this pricing context.</p>
-    </header>
-
-    <ol>
-      <li><strong>Add a field:</strong> the classic pattern is to add header fields through <code>KOMKAZ</code> or item fields through <code>KOMPAZ</code>, activate the structures, and add the field to the pricing field catalog.</li>
-      <li><strong>Populate it at runtime:</strong> for sales-order processing, the well-known preparation exits are <code>USEREXIT_PRICING_PREPARE_TKOMK</code> and <code>USEREXIT_PRICING_PREPARE_TKOMP</code> in <code>MV45AFZZ</code>. For billing, the corresponding exits are in <code>RV60AFZZ</code>.</li>
-      <li><strong>Use it in condition technique:</strong> create or extend the condition table, place it in an access sequence, assign that access sequence to a condition type, and use the condition type in the pricing procedure.</li>
-      <li><strong>Change calculation logic:</strong> VOFM provides classic routines for requirements, alternative condition-base calculation, alternative condition-value calculation, and related pricing formulas. Keep customer routines in the customer namespace and document where each routine is assigned.</li>
-      <li><strong>Transport carefully:</strong> classic VOFM changes may require generation in the target system. A common transport pattern includes the XPRA <code>RV80HGEN</code>; follow the release-specific transport procedure used by the landscape.</li>
-    </ol>
-
-    <div class="ecg-decision-columns">
-      <div><h3>Preparation exits</h3><p><code>USEREXIT_PRICING_PREPARE_TKOMK</code> and <code>...TKOMP</code> enrich the pricing context before access and calculation. In billing, SAP support guidance recommends using the runtime buffers such as <code>XVBRK</code>/<code>XVBRP</code> where the standard flow requires them.</p></div>
-      <div><h3>Pricing-result exits</h3><p>Classic pricing also exposes exits around <code>XKOMV</code>, including patterns such as <code>USEREXIT_XKOMV_FUELLEN</code> and evaluation exits. Treat these as high-impact code: they can change or suppress results after condition access.</p></div>
-      <div><h3>Repricing and copying</h3><p>Legacy code can influence pricing types and repricing during document changes or copying. Before changing such code, inspect copying control and the configured pricing type, because the standard layer may already own the behavior.</p></div>
-    </div>
-
-    <p><strong>Runtime objects worth knowing:</strong> <code>PRICING</code> performs item pricing and <code>PRICING_COMPLETE</code> completes document-level pricing work. Classic debugging often follows the pricing communication structures, the condition list in <code>XKOMV</code>, and the condition-access path. A requirement that fails early can prevent database access completely, so checking the requirement is often faster than debugging the condition table first.</p>
-
-    <p><strong>Legacy persistence:</strong> in SAP ERP, condition access uses generated A-tables for the search key and the condition record number <code>KNUMH</code> to reach condition data such as <code>KONH</code>, <code>KONP</code>, and scale tables. For business-document pricing results, SAP S/4HANA replaced <code>KONV</code> as the persistence table with <code>PRCD_ELEMENTS</code>. New integrations should use released APIs or CDS views instead of building new direct-table dependencies on the old model.</p>
-
-    <p class="ecg-caption">The legacy patterns above are useful for reading inherited systems and for assessment discussions. They are not a recommendation to introduce new classic exits when a released clean-core extension can solve the same requirement.</p>
-  </section>
-
-  <section class="research-canvas__inventory" id="pricing-cloud-extensions" data-reveal>
-    <header>
-      <p class="research-canvas__eyebrow">Public Cloud extension path</p>
-      <h2>Cloud pricing keeps the condition technique, but replaces the old code-entry points.</h2>
-      <p>SAP S/4HANA Cloud Public Edition supports custom pricing keys and custom pricing calculations through released extensibility. The important design step is to make the field available to pricing communication and then connect custom logic to the pricing procedure through supported configuration.</p>
-    </header>
-
-    <ol>
-      <li><strong>Create the business field:</strong> if the value belongs to a sales document, create it in <em>Sales: Sales Document</em> or <em>Sales: Sales Document Item</em> and enable the business scenario that transfers the field to pricing communication. Pricing-specific fields can also use the released pricing communication business contexts where supported.</li>
-      <li><strong>Publish and expose it:</strong> add the custom field to <em>Change Field Catalog for Pricing in Sales</em>. A field that exists in the UI but is missing from the pricing field catalog cannot become a condition-table key.</li>
-      <li><strong>Build the condition path:</strong> create the condition table, add it to an access sequence, assign the access sequence to the condition type, and place the condition type in the custom pricing procedure.</li>
-      <li><strong>Use Custom Logic for calculations:</strong> implement the released pricing BAdI, assign a unique filter value, register a routine number in the relevant configuration activity, and map that routine number to the requirement, alternative base, or alternative amount field in the pricing procedure.</li>
-      <li><strong>Expose the same key to integrations when needed:</strong> the Condition Record for Pricing in Sales OData API can be extended with supported custom key fields. Enable the custom field for the API and keep the API field, field catalog, condition table, and condition records aligned.</li>
-    </ol>
-
-    <div class="ecg-decision-columns">
-      <div><h3>Requirement</h3><p>Cloud provides released BAdIs <code>PRICING_DOCUMENT_REQUIREMENT</code> for document-level checks and <code>PRCG_DOCUMENT_ITEM_REQUIREMENT</code> for item-level checks. The result controls whether the assigned condition or access participates.</p></div>
-      <div><h3>Condition base</h3><p>Use the released <em>Condition Base Value</em> custom logic when the standard base is not the required quantity or value. The implementation is connected to the pricing procedure by a configured routine number.</p></div>
-      <div><h3>Condition amount</h3><p>Use the released <em>Condition Amount</em> custom logic for an alternative condition amount. Item and group-condition scenarios have separate BAdI handling, and SAP requires the related implementations to be mapped consistently when group conditions are used.</p></div>
-    </div>
-
-    <p><strong>Developer extensibility boundary:</strong> Public Cloud developer extensibility is available in a three-system landscape and uses the ABAP Cloud model. Custom ABAP can reference only released SAP APIs and objects and can extend SAP behavior only at released extension points. This is the key clean-core difference from classic direct includes and unrestricted table access.</p>
-
-    <p><strong>Side-by-side option:</strong> if the pricing rule belongs outside the S/4 core—for example, a shared pricing service used by commerce, CPQ, and sales channels—evaluate SAP Variant Configuration and Pricing or another released integration pattern instead of duplicating pricing logic in several document exits.</p>
-  </section>
-
-  <section class="research-canvas__inventory" data-reveal>
-    <header>
-      <p class="research-canvas__eyebrow">Process boundaries</p>
-      <h2>Pricing owns the commercial value, not every downstream consequence.</h2>
-      <p>Several neighboring processes consume pricing results, but they answer different questions.</p>
-    </header>
-
-    <div class="ecg-decision-columns">
-      <div><h3>Sales document</h3><p>Which pricing procedure and runtime context apply, and which price elements are calculated?</p></div>
-      <div><h3>Billing</h3><p>Which pricing elements are copied, retained, or redetermined when the invoice is created?</p></div>
-      <div><h3>Finance</h3><p>How do the resulting billing values feed account determination, receivables, revenue, tax, and other accounting effects?</p></div>
-    </div>
-
-    <p class="ecg-caption">If the commercial price is correct but the accounting result is wrong, the investigation has crossed out of Pricing. Continue with <a href="/labs/enterprise-context/finance-logistics/">FI/CO for Logistics</a> rather than changing condition records.</p>
-  </section>
-
-  <section class="research-canvas__inventory" id="pricing-faq" data-reveal>
-    <header>
-      <p class="research-canvas__eyebrow">FAQ / fast repetition</p>
-      <h2>Five questions that separate search, calculation, and downstream effects.</h2>
-    </header>
-    <div class="ecg-determination-list">
-      <article class="ecg-determination-detail"><header><div><span>01</span><small>procedure</small></div><h3>The condition record exists, but there is no price. What do I check first?</h3></header><p>Start with the pricing procedure used by the document. A valid record cannot help if the expected condition type is missing, inactive, or not reached in this procedure.</p></article>
-      <article class="ecg-determination-detail"><header><div><span>02</span><small>access</small></div><h3>Why is another record selected instead of the one I expected?</h3></header><p>Read the access sequence with the actual runtime key and access order. Pricing uses the configured search path, not the record that looks most specific when viewed separately.</p></article>
-      <article class="ecg-determination-detail"><header><div><span>03</span><small>base</small></div><h3>The rate is correct but the amount is wrong. Where is the problem?</h3></header><p>Inspect the condition base, scales, formulas, group behavior, and exclusions. A correct rate applied to the wrong base still gives the wrong commercial result.</p></article>
-      <article class="ecg-determination-detail"><header><div><span>04</span><small>billing</small></div><h3>The order price is correct but the invoice price differs. Is Pricing broken?</h3></header><p>Not necessarily. Billing can copy or redetermine pricing according to copying control and the billing context. Compare the two documents and find the first pricing-context difference.</p></article>
-      <article class="ecg-determination-detail"><header><div><span>05</span><small>extension</small></div><h3>When should I use custom logic?</h3></header><p>Only after standard condition technique cannot express the business rule cleanly. First classify the missing capability—field, requirement, base, amount, or external service—then use the extension model supported by the deployment.</p></article>
-      <article class="ecg-determination-detail"><header><div><span>06</span><small>reference</small></div><h3>Can SD pricing reuse a Purchasing condition record?</h3></header><p>Yes. A Sales condition type can use a Reference Condition Type and Reference Application <code>M</code> to search the Purchasing record source. The SD pricing procedure still owns the Sales step and calculation. Standard SAP does not require a second zero-value SD placeholder record.</p></article>
-    </div>
-  </section>
-
-  <section class="research-canvas__inventory" data-reveal>
-    <header><p class="research-canvas__eyebrow">Related context</p><h2>Follow the process that consumes the price.</h2></header>
-    <div class="research-route-list">
-      <a href="/labs/enterprise-context/sales-order/"><span>SD</span><strong>Sales Order</strong><small>See the document, partner, item, schedule-line, credit, and availability decisions that provide pricing context.</small><i class="material-symbols-outlined" aria-hidden="true">shopping_cart</i></a>
-      <a href="/labs/enterprise-context/billing/"><span>SD</span><strong>Sales Billing</strong><small>Understand how pricing is copied or redetermined when a billable reference becomes an invoice.</small><i class="material-symbols-outlined" aria-hidden="true">receipt_long</i></a>
-      <a href="/labs/enterprise-context/sales-diagnostics/"><span>OPS</span><strong>Sales Diagnostic Casebook</strong><small>Apply the same first-divergence method across broader Sales incidents.</small><i class="material-symbols-outlined" aria-hidden="true">troubleshoot</i></a>
-      <a href="/labs/enterprise-context/pricing/cash-discount/"><span>FI</span><strong>Cash Discount: SD, MM and FI</strong><small>Understand SKTO, SKTV, payment terms, configuration, and the clearing entry.</small><i class="material-symbols-outlined" aria-hidden="true">payments</i></a>
-      <a href="/labs/enterprise-context/finance-logistics/"><span>FI</span><strong>FI/CO for Logistics</strong><small>Continue from commercial values into account determination and financial posting.</small><i class="material-symbols-outlined" aria-hidden="true">account_balance</i></a>
-    </div>
-  </section>
-
-  <section class="research-canvas__inventory" data-reveal>
-    <header>
-      <p class="research-canvas__eyebrow">Sources</p>
-      <h2>Current SAP documentation behind this model.</h2>
-      <p>The article is independently written. The pricing-procedure, condition-technique, billing, and extensibility claims are grounded in SAP documentation; the diagnostic sequence is an editorial model for reading those mechanisms coherently.</p>
-    </header>
-    <div class="research-route-list">
-      {% for source in evidence.sources %}
-      <a href="{{ source.url }}" target="_blank" rel="noopener"><span>SRC</span><strong>{{ source.title }}</strong><small>{{ source.product_scope }} · {{ source.release_scope }} · checked {{ source.verified_at }}</small><i class="material-symbols-outlined" aria-hidden="true">open_in_new</i></a>
-      {% endfor %}
-    </div>
-  </section>
-
-  <section class="ecg-machine" data-reveal>
-    <div>
-      <p class="research-canvas__eyebrow">For tools and AI</p>
-      <h2>The supporting pricing model remains machine-readable.</h2>
-      <p>The structured pricing graph and source registry remain available for grounded navigation and later diagnostic tooling.</p>
-    </div>
-    <div class="ecg-machine__actions">
-      <a class="research-canvas__button" href="/labs/enterprise-context/data/pricing-graph.json">Pricing graph JSON <span class="material-symbols-outlined" aria-hidden="true">data_object</span></a>
-      <a href="/labs/enterprise-context/data/pricing-sources.json">Pricing sources JSON</a>
-    </div>
-  </section>
-
-  <div class="research-canvas__support" data-reveal>
-    {% include atlas/author-block.html %}
-    {% include atlas/disclaimer.html %}
-  </div>
-</div>
+</details>

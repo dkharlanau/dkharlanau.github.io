@@ -1,6 +1,6 @@
 ---
 layout: default
-title: "ABAP Cloud"
+title: "ABAP Cloud Development Model"
 description: "ABAP Cloud explained: the development model, language versions, released APIs, and its role in clean-core extensions."
 permalink: /atlas/sap/abap-cloud/
 atlas_section: sap

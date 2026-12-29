@@ -33,6 +33,7 @@ related:
   - /atlas/ai-operations/prompts-agents-graphs/system-one-models-jev/
   - /atlas/ai-operations/prompts-agents-graphs/context-graph-runtime/
   - /atlas/automation/operational-memory-for-sap-ams/
+content_model: "landing_page"
 ---
 
 <nav class="breadcrumbs" aria-label="Breadcrumb">

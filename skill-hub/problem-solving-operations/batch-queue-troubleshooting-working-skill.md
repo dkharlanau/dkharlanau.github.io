@@ -1,4 +1,5 @@
 ---
+topics: ["problem-solving-operations", "batch-queue-troubleshooting"]
 author: "Dzmitryi Kharlanau"
 layout: default
 title: "Batch & Queue Troubleshooting — Working Skill"
@@ -17,7 +18,7 @@ sitemap: true
 
 <article class="section note-detail atlas-page">
 <p class="eyebrow">Working skill / Asynchronous operations</p>
-<h1>Find where the work stopped moving.</h1>
+<h1>Batch &amp; Queue Troubleshooting</h1>
 <p class="lead">Scheduled and asynchronous processing creates distance between cause and symptom. Diagnose the flow as states: created, eligible, scheduled, picked up, processed, retried, completed, failed, or dead-lettered.</p>
 <p>These are diagnostic categories, not a universal queue lifecycle. A scheduled job may have no message or dead-letter queue, and acknowledgement, ordering, timeout, and retry semantics depend on the product and configuration.</p>
 

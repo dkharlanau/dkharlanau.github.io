@@ -1,4 +1,5 @@
 ---
+topics: ["integration-architecture", "api-integration"]
 layout: default
 title: "API Integration Working Skill"
 description: "Choose protocols, define contracts, and design resilient synchronous integrations for REST, OData, SOAP, and SAP services."
@@ -6,6 +7,7 @@ permalink: /skill-hub/integration-architecture/api-integration-working-skill/
 last_modified_at: 2026-09-26
 status: reviewed
 verified: true
+evidence_urls: ["/atlas/diagnostics/sap-integration-error-handling-diagnostics/"]
 ---
 
 <nav class="breadcrumbs" aria-label="Breadcrumb">
@@ -21,6 +23,7 @@ verified: true
   <p class="eyebrow">Integration Architecture</p>
   <h1>API Integration Working Skill</h1>
   <p class="lead">Choose the right protocol, define the contract, handle auth and versioning, and design error behavior so the integration works under real load and real failure conditions.</p>
+  <p><strong>Example</strong> · Use the <a href="{{ page.evidence_urls.first | escape }}">error handling guide</a> to specify the response to a repeated request when the caller lost the first response.</p>
 
   <section>
     <h2>What this skill is for</h2>

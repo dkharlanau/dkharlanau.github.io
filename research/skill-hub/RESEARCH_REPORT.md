@@ -1,10 +1,15 @@
 ---
+topics: ["skill-hub", "research-report"]
 title: Skill Hub Research Report
 robots: noindex
 sitemap: false
 ---
 
 # Skill Hub Research Base — Research Report
+
+**Review question** · Which findings are ready to inform a skill? Start with a single artifact and ask what a reviewer could verify from the cited material.
+
+**Next action** · Check the weakest source behind that artifact.
 
 ## Executive Summary
 

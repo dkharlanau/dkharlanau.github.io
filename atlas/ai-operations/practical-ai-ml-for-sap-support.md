@@ -2,7 +2,7 @@
 
 layout: default
 title: "Practical AI and ML for SAP Support"
-description: "A practical evaluation frame for AI and ML use cases in SAP support work, focusing on incident triage, root-cause patterns, and safe hand-off to deterministic systems."
+description: "Evaluate AI and machine learning in SAP support by comparing incident triage, evidence retrieval and root cause proposals against a known case."
 permalink: /atlas/ai-operations/practical-ai-ml-for-sap-support/
 atlas_section: ai-operations
 domain: AI-assisted operations
@@ -49,6 +49,7 @@ last_modified_at: 2026-12-12
   </header>
 
   <div class="note-body">
+    <p>A queue recommendation and a suggested fix solve different problems. A routing error costs time. A wrong fix can change business data. Decide which consequence the proposed tool can cause.</p>
     <h2>Start with a support decision</h2>
     <p>An SAP support team may want to find a relevant runbook, suggest the next queue for an incident, or identify likely duplicate tickets. These are different jobs: retrieval finds evidence, classification proposes a category, and similarity search offers candidates for a person to compare. None establishes the root cause by itself.</p>
     <p>Choose one decision and compare it with the current workflow. A stable interface-to-queue table may be cheaper and easier to maintain than a model. If the text varies and a model is considered, keep the existing route available as a baseline and fallback.</p>

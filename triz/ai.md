@@ -1,6 +1,6 @@
 ---
 layout: default
-title: "TRIZ for AI Systems"
+title: "TRIZ for AI Systems and Agent Design"
 description: "How to use contradiction-driven design for AI, agents, retrieval, tools, autonomy, controls, protocols, and evaluation."
 permalink: /triz/ai/
 status: draft

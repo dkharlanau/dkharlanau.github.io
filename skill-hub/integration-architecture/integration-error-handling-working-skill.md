@@ -1,4 +1,5 @@
 ---
+topics: ["integration-architecture", "integration-error-handling"]
 layout: default
 title: "Integration Error Handling Working Skill"
 description: "Design retry, dead letter, and escalation logic so transient failures recover safely and permanent failures escalate correctly."

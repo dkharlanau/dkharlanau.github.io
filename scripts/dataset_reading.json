@@ -1,0 +1,256 @@
+{
+  "directories": {
+    "DAMA": [
+      "DAMA data governance and SAP MDG examples",
+      "Explore governance decisions, data quality checks and SAP MDG migration examples with the original JSON records."
+    ],
+    "ams": [
+      "SAP AMS support playbooks",
+      "Find practical SAP support examples for incident response, handovers, recurring work and service decisions."
+    ],
+    "TRIZ-bytes": [
+      "TRIZ principles and design examples",
+      "Explore design contradictions through TRIZ principles, application examples and questions for testing a solution."
+    ],
+    "agentic-bytes": [
+      "AI agent design examples",
+      "Browse examples of retrieval, planning, evaluation and control for AI agents. Open each JSON record to inspect its structure."
+    ],
+    "LLM-prompts": [
+      "Context engineering for language models",
+      "Use these context engineering examples to investigate retrieval, prompt design and evidence selection for a language model."
+    ],
+    "ai-business-signals": [
+      "Enterprise AI adoption and research signals",
+      "Compare survey findings, company reports and product announcements about enterprise AI adoption with the source behind each claim."
+    ],
+    "agentic_byte": [
+      "AI agent design records",
+      "Find agent design records by subject and inspect the intent, practical checks and supporting examples in each JSON file."
+    ],
+    "ai_business_signal": [
+      "Business AI research records",
+      "Compare dated records of AI adoption by source, evidence type, business relevance and the author’s interpretation."
+    ],
+    "ams_byte": [
+      "SAP support operations records",
+      "Look up individual SAP application management records and review the reasoning and operational examples behind each decision."
+    ],
+    "data_governance_byte": [
+      "Data governance decision records",
+      "Find governance records for assigning decision rights, tracking changes and assessing the maturity of master data processes."
+    ],
+    "llm_prompt_byte": [
+      "Language model prompt records",
+      "Explore the research and examples behind context engineering, retrieval quality and prompt optimization for language models."
+    ],
+    "mdg_byte": [
+      "SAP MDG implementation records",
+      "Find SAP Master Data Governance records on migration, decision rules and the tools needed to manage a controlled change."
+    ],
+    "triz_byte": [
+      "TRIZ design principle records",
+      "Browse TRIZ principles by name and inspect each design contradiction, proposed mechanism and example in the underlying JSON."
+    ],
+    "triz_technique": [
+      "TRIZ problem solving techniques",
+      "Find TRIZ techniques for analyzing contradictions and compare the questions and steps in each structured example."
+    ]
+  },
+  "entries": {
+    "DAMA/db_governance_decision_rights_v0_1": {
+      "description": "Map a master data decision to the responsible team, approver and people who need to be consulted or informed."
+    },
+    "DAMA/db_governance_drift_detection_response_v0_1": {
+      "title": "Detecting and responding to data governance drift"
+    },
+    "DAMA/db_governance_maturity_model_mdg_v0_1": {
+      "title": "SAP MDG governance maturity levels and next steps"
+    },
+    "DAMA/mdg_ai_reasoning_prompt_schema_v0_1": {
+      "description": "Check how an AI assistant should use SAP MDG rules and supplied evidence to explain a proposed governance decision."
+    },
+    "DAMA/mdg_migration_data_architecture_v0_1": {
+      "description": "Trace an SAP MDG migration from raw data through staging, quality controls, reconciliation and promotion to the target."
+    },
+    "DAMA/mdg_migration_sequence_playbook_v0_1": {
+      "description": "Plan the sequence of an SAP MDG migration, identify cutover checks and investigate data drift during stabilization."
+    },
+    "DAMA/mdg_tool_pack_v0_1": {
+      "title": "SAP MDG governance tools and decision schemas"
+    },
+    "LLM-prompts/CE-01": {
+      "description": "Examine how the selection of information and constraints affects a language model’s answer. Compare the result against the task."
+    },
+    "LLM-prompts/CE-02": {
+      "title": "Positioning evidence in long contexts and RAG"
+    },
+    "LLM-prompts/CE-03": {
+      "title": "Refining retrieval and reducing noise in RAG"
+    },
+    "LLM-prompts/CE-04": {
+      "title": "Testing and optimizing language model prompts"
+    },
+    "TRIZ-bytes/TRIZ-XX": {
+      "title": "TRIZ design principle template",
+      "description": "Record a design contradiction, describe the proposed TRIZ solution and give an example that shows where the idea would fail.",
+      "check": "This is a blank template, not a worked principle. Replace the sample number and test the proposed solution against a counterexample."
+    },
+    "agentic-bytes/agentic_dev_004": {
+      "check": "Check whether the boundary between chunks separates a rule from an exception required to apply it."
+    },
+    "agentic-bytes/agentic_dev_006": {
+      "check": "Reranking is not a substitute for retrieval. Verify that the supporting passage reached the candidate list."
+    },
+    "agentic-bytes/agentic_dev_009": {
+      "check": "An approved plan is not a blanket permission to act. Recheck authority at the step that changes a record."
+    },
+    "agentic-bytes/agentic_dev_011": {
+      "check": "A passing example is not a coverage measure. Include a nearby case where the agent should refuse to decide."
+    },
+    "agentic-bytes/agentic_dev_012": {
+      "check": "A trace is not a reason to retain sensitive input. Check that the decision can be reconstructed from safe references."
+    },
+    "agentic-bytes/agentic_dev_016": {
+      "check": "A version number is not a rollback plan. Verify which prompts, tools and source records produced the earlier answer."
+    },
+    "agentic-bytes/agentic_dev_019": {
+      "check": "Matching field names are not a compatibility test. Check how the receiver interprets a missing value."
+    },
+    "agentic-bytes/agentic_dev_020": {
+      "check": "A named owner is not a recovery procedure. Identify who can stop a failing run and restore service."
+    },
+    "agentic-bytes/agentic_dev_021": {
+      "check": "A shorter response time is not a business outcome. Check whether the next person still has to repeat the work."
+    },
+    "agentic-bytes/agentic_dev_023": {
+      "check": "A personal note is not a general rule. Record when the judgment applies and which evidence would change it."
+    },
+    "ai-business-signals/aibs-001": {
+      "title": "Enterprise AI adoption and data complexity in the IBM survey",
+      "check": "For example, compare the reported adoption figure with the survey population. A survey response is not a measure of readiness in your team."
+    },
+    "ai-business-signals/aibs-004": {
+      "check": "Use the survey as an example of how to ask about strategy. Its sample of supply chain leaders is not a census of all companies."
+    },
+    "ai-business-signals/aibs-005": {
+      "check": "SAP reports its own support activity. This is not a benchmark for the volume or cost of a different service desk."
+    },
+    "ai-business-signals/aibs-006": {
+      "description": "Review an SAP-sponsored survey of executives about trust in AI and distinguish stated preferences from actual decision authority.",
+      "check": "For example, ask who approves a recommendation. Reported trust in a survey is not a delegation of authority."
+    },
+    "ai-business-signals/aibs-007": {
+      "check": "Compare job ads with the work people actually do. The study is an example of an industry trend, not a prediction for one role."
+    },
+    "ai-business-signals/aibs-008": {
+      "description": "Examine survey evidence about redesigning workflows, assigning responsibility and assessing the business value of enterprise AI.",
+      "check": "Take one workflow as an example. An association in survey responses is not a guarantee that changing this workflow will improve margins."
+    },
+    "ai-business-signals/aibs-009": {
+      "title": "Gartner forecasts for agentic software and project risks",
+      "check": "For example, compare the forecast horizon with the date of the poll before using either figure in a plan."
+    },
+    "ai-business-signals/aibs-011": {
+      "title": "Open source AI, productivity and vendor dependence in Europe",
+      "check": "For example, distinguish the reasons respondents gave for choosing open source from measured savings. A preference is not a cost estimate."
+    },
+    "ai-business-signals/aibs-012": {
+      "title": "SAP on collaboration between AI agents from different vendors",
+      "check": "For example, identify two agents that need to exchange a request. A vendor statement is not a test of that integration."
+    },
+    "ai-business-signals/aibs-013": {
+      "title": "Modular enterprise AI stacks in the Linux Foundation report",
+      "check": "Ask which component you could replace in a concrete example. An ecosystem report is not a compatibility test."
+    },
+    "ai-business-signals/aibs-014": {
+      "title": "Anthropic on MCP and connections across AI tools",
+      "check": "A protocol announcement is not a guarantee that a particular host supports the operation your tool needs."
+    },
+    "ai-business-signals/aibs-015": {
+      "title": "Open enterprise AI and the OPEA project",
+      "check": "Use one component swap as an example. A project launch is not a production test of that combination."
+    },
+    "ai-business-signals/aibs-016": {
+      "check": "A design principle is not an upgrade guarantee. Check which interface a proposed extension depends on."
+    },
+    "ai-business-signals/aibs-017": {
+      "title": "SAP on framework choice for professional agent development",
+      "check": "For example, check the announced framework against the runtime and release available to your project."
+    },
+    "ams/ams-002": {
+      "check": "For example, agree which rise in repeat incidents would trigger a review and who would open it."
+    },
+    "ams/ams-003": {
+      "check": "Run one proposed change through both designs. Compare the upgrade work inside the core with the integration work outside it."
+    },
+    "ams/ams-004": {
+      "check": "Check the last recorded event against the business document. A missing tile is not a reliable indication of processing failure."
+    },
+    "ams/ams-005": {
+      "check": "For example, count repeat corrections for one issue before and after fixing its source."
+    },
+    "ams/ams-006": {
+      "check": "For example, trace one custom program to its business owner and list what must be retested after an upgrade."
+    },
+    "ams/ams-008": {
+      "check": "Run a past incident through the diagnostic steps and check the proposed cause against the evidence that resolved it."
+    },
+    "ams/ams-013": {
+      "check": "For example, ask the incident lead to send one update naming the impact, current owner and next decision time."
+    },
+    "ams/ams-019": {
+      "check": "Run a handover using only the recorded evidence. Ask the next shift which decision it still cannot make."
+    },
+    "ams/ams-022": {
+      "description": "Turn recurring SAP incidents into training, knowledge updates and automation decisions, then check whether the same issue returns.",
+      "check": "A written fix is not a measure of learning. Check whether the next shift can use it to resolve the same failure."
+    },
+    "ams/ams-026": {
+      "check": "For example, estimate a known change twice, with and without a dependency on another team."
+    },
+    "ams/ams-028": {
+      "check": "An old ticket is not a reason to close it. Check the outstanding business impact with its owner first."
+    },
+    "ams/ams-029": {
+      "check": "For example, pair the count of closed tickets with the number that returned for the same reason."
+    },
+    "ams/ams-031": {
+      "check": "Run a synthetic outage review. Name the person who decides on recovery and the person who updates affected users."
+    },
+    "ams/ams-032": {
+      "check": "For example, separate the cost of repeated manual corrections from the effort to fix their cause."
+    },
+    "ams/ams-036": {
+      "check": "For example, take a request for a new report and agree which decision the report must support before estimating it."
+    },
+    "ams/ams-037": {
+      "check": "For example, trace one failed message across the handoff and agree which team can verify the last successful step."
+    },
+    "ams/ams-038": {
+      "title": "Verifying an SAP change before closing the ticket"
+    },
+    "ams/ams-040": {
+      "check": "For example, ask two shifts to describe when they would escalate the same incident. Review differences in their decisions."
+    },
+    "ams/ams-044": {
+      "title": "Introducing new capabilities through SAP support"
+    },
+    "ams/ams-046": {
+      "title": "SAP AMS ownership across multiple vendors"
+    },
+    "ams/ams-047": {
+      "title": "Estimating effort for an SAP support decision"
+    },
+    "ams/ams-049": {
+      "check": "For example, compare promised updates with the times users actually received them."
+    },
+    "ams/ams-050": {
+      "title": "Managing business risk in SAP application support",
+      "check": "Run a delay scenario. Identify the first customer commitment at risk and who can decide whether to change it."
+    },
+    "ams/ams-051": {
+      "check": "A retrieved passage is not a current procedure. Check the version and the process owner before relying on it."
+    }
+  }
+}

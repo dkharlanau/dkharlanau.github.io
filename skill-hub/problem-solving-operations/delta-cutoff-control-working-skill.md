@@ -1,4 +1,5 @@
 ---
+topics: ["problem-solving-operations", "delta-cutoff-control"]
 author: Dzmitryi Kharlanau
 layout: default
 title: "Why a delta load can miss a late commit"

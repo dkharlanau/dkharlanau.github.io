@@ -17,6 +17,7 @@ further_reading:
     url: "/notes/ams/"
   - label: "Run process diagnostics to prioritise the next automation candidate"
     url: "/notes/process-audit/"
+evidence_urls: ["/atlas/automation/mini-apps-for-sap-operations/"]
 ---
 
 ## What I build
@@ -57,6 +58,8 @@ Small, outcome‑focused tools that remove tedious manual work or unblock analys
 - **Automation:** Temporal or Airflow for orchestrations; observable jobs by default.
 - **Hosting:** Docker/Kubernetes, or serverless if it fits the use case.
 - **Security:** SSO via the enterprise IdP, OPA policies, auditable logs.
+
+The [mini-app design guide]({{ page.evidence_urls.first | escape }}) walks through the decision to make a utility read-only or allow a controlled action.
 
 ## Reference mini apps (examples)
 

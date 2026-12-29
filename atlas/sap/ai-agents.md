@@ -1,6 +1,6 @@
 ---
 layout: default
-title: "AI Agents"
+title: "AI Agents, Tools and State"
 description: "See how models, tools and state work together in an AI agent, and where SAP authorisations and business approvals apply."
 permalink: /atlas/sap/ai-agents/
 atlas_section: sap

@@ -1,6 +1,6 @@
 ---
 layout: default
-title: "Dead Letter Queue"
+title: "Dead Letter Queue Handling in SAP Messaging"
 description: "Compare SAP Event Mesh dead-message queues with Cloud Integration JMS dead-letter handling, including retry limits and safe recovery."
 tags:
   - concept

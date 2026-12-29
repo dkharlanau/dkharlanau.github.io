@@ -580,3 +580,15 @@ small explanatory diagram, a linked title and a short outcome. Keep reference
 links below the collection or in the separate existing home-record link layout.
 Use two columns when there is room and one below 42rem; do not shrink the text.
 This domain component is owned by `assets/site-focus.css`.
+
+## article-engine
+
+**Candidate for Enterprise Context.** Use a document comparison when the reader needs to follow one item across a change of context. The [Pricing example](/labs/enterprise-context/pricing/#pricing-trace) traces an order into billing. It marks the selected price and separates the net difference from the tax difference. Changing a setting replays only this synthetic item. The explanation and reference figures below remain at the initial values.
+
+Use a static table for exact rules, a bar chart for magnitudes or a line for equal intervals. A process shows one sequence. A decision tree shows alternatives with one parent per outcome. Keep arbitrary dependencies in the existing graph tools. A static chart includes an equivalent study table. A diagram uses real ordered or nested lists. A local calculation requires explicit rules and tests for missing inputs and stopped paths.
+
+Enable `article_engine` on an article only when it supplies its own case, diagnosis and sources. This keeps automatic practice and FAQ blocks out of the article. Other pages retain their existing layout. The two document rows become columns on narrow screens, the inspector stacks above its result and wide study tables scroll within labelled regions. Native controls and an announced explanation support keyboard use. Escape closes the settings.
+
+The source and regeneration instructions live in `scripts/article-engine/`. The figure format also accepts rows saved by DK Article Studio after binding their reference to the topic registry.
+
+The [Sales Order example](/labs/enterprise-context/sales-order/#dependency-engine) uses the same ordered evaluation list in a single embedded segment. Enable only `article_segment` to retain the host article and its appendices. Two labelled paths rejoin at the check. Each path keeps its own reading order as the columns stack. Native radios compare an evidenced example with an explicitly unknown outcome. Older browsers display both cases. Never present a missing result as zero. Keep relationship types, scope and source IDs under a native disclosure.

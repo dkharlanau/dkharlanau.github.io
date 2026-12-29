@@ -1,11 +1,13 @@
 ---
+topics: ["decision-validation", "option-comparison-matrix"]
 layout: default
 title: "Option Comparison Matrix Working Skill"
-description: "Produce a structured comparison of options against weighted criteria so that stakeholders can see why one option is better without relying on narrative bias."
+description: "Compare options against the same goal and constraints. Record the evidence behind each rating and test whether the decision changes with the weights."
 permalink: /skill-hub/decision-validation/option-comparison-matrix-working-skill/
 last_modified_at: 2026-06-12
 status: reviewed
 verified: true
+evidence_urls: ["/scenarios/custom-extensions-driving-sap-change-cost/"]
 ---
 
 <nav class="breadcrumbs" aria-label="Breadcrumb">
@@ -21,6 +23,7 @@ verified: true
   <p class="eyebrow">Skill Hub — Decision & Validation</p>
   <h1>Option Comparison Matrix Working Skill</h1>
   <p class="lead">Produce a structured comparison of options against weighted criteria so that stakeholders can see why one option is better without relying on narrative bias.</p>
+  <p><strong>Example</strong> · Score the alternatives in the <a href="{{ page.evidence_urls.first | escape }}">extension review</a> against upgrade work, support effort and reversibility. Mark any option that relies on an untested assumption.</p>
 
   <section>
     <h2>What this skill is for</h2>

@@ -1,7 +1,7 @@
 ---
 layout: default
-title: "CI/CD"
-description: "How continuous integration and delivery fit SAP development, testing, deployment, and transport management."
+title: "CI/CD for SAP Development and Transports"
+description: "Separate the scope of continuous integration and automated testing from SAP transport, deployment and release decisions."
 permalink: /atlas/sap/cicd/
 atlas_section: sap
 domain: SAP operations

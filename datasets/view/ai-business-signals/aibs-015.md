@@ -1,6 +1,6 @@
 ---
 layout: default
-title: "Open Enterprise AI Is Explicitly Being Framed as Multi-Provider and Composable"
+title: "Open enterprise AI and the OPEA project"
 description: "Support a build-versus-buy strategy centered on composability rather than proprietary platform dependence."
 permalink: /datasets/view/ai-business-signals/aibs-015/
 sitemap: true
@@ -23,7 +23,7 @@ dataset_detail_page: true
   </div>
 </div>
 
-<div class="neub-card dataset-entry-lead">Support a build-versus-buy strategy centered on composability rather than proprietary platform dependence.</div>
+<div class="neub-card dataset-entry-lead"><strong>Purpose</strong> · <span data-record-field="intent">Support a build-versus-buy strategy centered on composability rather than proprietary platform dependence.</span><p><strong>Try it</strong> · Use one component swap as an example. A project launch is not a production test of that combination.</p></div>
 
 <div class="dataset-grid dataset-grid--wide">
   <div class="neub-card">

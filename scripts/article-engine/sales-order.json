@@ -1,0 +1,14 @@
+{
+  "id": "sales-order",
+  "segment": "sales-order",
+  "url": "/labs/enterprise-context/sales-order/",
+  "title": "How an SAP sales order is processed",
+  "description": "A practical map of SAP sales-order decisions, dependencies, failure patterns, and diagnostic paths for S/4HANA Sales.",
+  "checks": [
+    ["Shipping point", "Check the configured assignment for the plant, shipping condition and material loading group."],
+    ["Route", "Check departure and ship-to countries and zones, shipping condition and transportation group. The sold-to zone differs here."],
+    ["Scheduling", "Work back from the requested delivery date using the route, shipping point, lead times and calendars."]
+  ],
+  "scopeCheck": "Use the item plant and material. Compare the checking scope with the supply and demand it includes. Stock on hand alone cannot explain a confirmation.",
+  "diagnosis": "I would verify the ship-to, compare the calculated material availability date with the one ATP used and inspect the requirements competing for supply. The order alone cannot tell me which constraint caused the shortfall."
+}

@@ -1,6 +1,6 @@
 ---
 layout: default
-title: "Enterprise AI Deployment Is Real, but Data Complexity Still Blocks Scale"
+title: "Enterprise AI adoption and data complexity in the IBM survey"
 description: "Use current enterprise survey data to anchor conversations about AI rollout, skills gaps, and data readiness in large organizations."
 permalink: /datasets/view/ai-business-signals/aibs-001/
 sitemap: true
@@ -23,7 +23,7 @@ dataset_detail_page: true
   </div>
 </div>
 
-<div class="neub-card dataset-entry-lead">Use current enterprise survey data to anchor conversations about AI rollout, skills gaps, and data readiness in large organizations.</div>
+<div class="neub-card dataset-entry-lead"><strong>Purpose</strong> · <span data-record-field="intent">Use current enterprise survey data to anchor conversations about AI rollout, skills gaps, and data readiness in large organizations.</span><p><strong>Try it</strong> · For example, compare the reported adoption figure with the survey population. A survey response is not a measure of readiness in your team.</p></div>
 
 <div class="dataset-grid dataset-grid--wide">
   <div class="neub-card">

@@ -1,7 +1,7 @@
 ---
 layout: default
 title: "AI Ready Practice — Model Selection Benchmark"
-description: "Compare model profiles on the same cases before choosing by reputation, size, or price."
+description: "Run the same cases against two model profiles. The goal is to find the lowest cost within a fixed task scope and quality threshold."
 permalink: /labs/ai-ready/practice/model-benchmark/
 status: draft
 verified: false
@@ -35,6 +35,8 @@ cases
 ```
 
 The dataset mixes classification, extraction, no-evidence behavior, routing, and permission handling.
+
+Check one recorded response against its expected decision by hand. Then raise the quality floor and identify the first profile it rules out.
 
 ## Run it
 

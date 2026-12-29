@@ -1,6 +1,6 @@
 ---
 layout: default
-title: "ABAP Platform"
+title: "ABAP Platform Runtime and Development"
 description: "ABAP Platform explained: the runtime and development foundation behind ABAP-based SAP applications and its relationship to ABAP Cloud."
 permalink: /atlas/sap/abap-platform/
 atlas_section: sap

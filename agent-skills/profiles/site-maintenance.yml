@@ -1,0 +1,5 @@
+profile: site-maintenance
+description: Find article evidence, test a bounded change and inspect rendered layouts in a local knowledge site checkout.
+skills:
+  - article-evidence-review
+  - site-layout-regression

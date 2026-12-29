@@ -1,11 +1,13 @@
 ---
+topics: ["decision-validation", "requirements-review-checklist"]
 layout: default
 title: "Requirements Review Checklist Working Skill"
-description: "Review requirements for completeness, consistency, testability, and feasibility before they are approved for implementation."
+description: "Find problems in a requirement before handoff by checking scope, dependencies, testability and agreement on the expected outcome."
 permalink: /skill-hub/decision-validation/requirements-review-checklist-working-skill/
 last_modified_at: 2026-06-12
 status: reviewed
 verified: true
+evidence_urls: ["/scenarios/master-data-issues-blocking-sales-orders/"]
 ---
 
 <nav class="breadcrumbs" aria-label="Breadcrumb">
@@ -21,6 +23,7 @@ verified: true
   <p class="eyebrow">Skill Hub — Decision & Validation</p>
   <h1>Requirements Review Checklist Working Skill</h1>
   <p class="lead">Catch gaps, contradictions, and untestable requirements before they enter implementation, so that rework and production failures are prevented at the source.</p>
+  <p><strong>Example</strong> · Test the proposed requirement against the <a href="{{ page.evidence_urls.first | escape }}">blocked sales order</a>. Does it identify the sales area, the visible failure and the outcome after correction?</p>
 
   <section>
     <h2>What this skill is for</h2>

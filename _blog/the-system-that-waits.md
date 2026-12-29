@@ -1,7 +1,7 @@
 ---
 layout: blog
 title: "The System That Waits"
-description: "Batch architecture is where fast systems admit they need rhythm, traceability, and deliberate recovery paths to survive unpredictable loads and failures."
+description: "Explore the recovery boundary in batch processing. Track what finished, isolate failed records and verify the output before a retry."
 date: 2025-10-31
 last_modified_at: 2026-12-03
 category: Systems design

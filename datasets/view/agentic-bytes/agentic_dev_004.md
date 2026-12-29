@@ -23,7 +23,7 @@ dataset_detail_page: true
   </div>
 </div>
 
-<div class="neub-card dataset-entry-lead">Learn how to structure knowledge so an agent can reliably retrieve and use it without confusion or hallucination.</div>
+<div class="neub-card dataset-entry-lead"><strong>Purpose</strong> · <span data-record-field="intent">Learn how to structure knowledge so an agent can reliably retrieve and use it without confusion or hallucination.</span><p><strong>Try it</strong> · Check whether the boundary between chunks separates a rule from an exception required to apply it.</p></div>
 
 <div class="dataset-grid dataset-grid--wide">
   <div class="neub-card">

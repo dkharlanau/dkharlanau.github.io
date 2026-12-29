@@ -1,7 +1,7 @@
 ---
 layout: default
 title: "Consulting Principles for SAP Programmes"
-description: "Five principles that anchor how SAP consulting engagements should be run: clarity before configuration, clean core, observability, co-creation, and auditable AI."
+description: "Apply five SAP consulting principles to clarify the problem, protect the core and agree how a proposed change will be checked."
 permalink: /atlas/concepts/consulting-principles-for-sap/
 atlas_section: concepts
 domain: Business operations

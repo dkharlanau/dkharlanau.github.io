@@ -1,7 +1,7 @@
 ---
 layout: default
 title: "TRIZ Digital Evolution"
-description: "Directional hypotheses for how digital systems and business processes tend to evolve when recurring contradictions are resolved."
+description: "Explore how recurring design problems shape digital systems and business processes. Treat each proposed direction as a hypothesis to test."
 permalink: /triz/evolution/
 status: draft
 verified: false

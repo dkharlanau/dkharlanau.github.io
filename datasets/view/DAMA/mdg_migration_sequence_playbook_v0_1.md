@@ -1,7 +1,7 @@
 ---
 layout: default
 title: "Mdg Migration Sequence Playbook V0 1"
-description: "Mdg Migration Sequence Playbook V0 1"
+description: "Plan the sequence of an SAP MDG migration, identify cutover checks and investigate data drift during stabilization."
 permalink: /datasets/view/DAMA/mdg_migration_sequence_playbook_v0_1/
 sitemap: true
 last_modified_at: 2026-04-13T08:37:04+00:00
@@ -22,7 +22,7 @@ dataset_detail_page: true
   </div>
 </div>
 
-<div class="neub-card dataset-entry-lead">Mdg Migration Sequence Playbook V0 1</div>
+<div class="neub-card dataset-entry-lead">Use this playbook to plan the move to MDG and S/4HANA and check for drift after cutover.</div>
 
 <div class="dataset-grid dataset-grid--wide">
   <div class="neub-card">
@@ -43,7 +43,7 @@ dataset_detail_page: true
   "@context": "https://schema.org",
   "@type": "Dataset",
   "name": "Mdg Migration Sequence Playbook V0 1",
-  "description": "Mdg Migration Sequence Playbook V0 1",
+  "description": "Plan the sequence of an SAP MDG migration, identify cutover checks and investigate data drift during stabilization.",
   "url": "https://dkharlanau.github.io/datasets/view/DAMA/mdg_migration_sequence_playbook_v0_1/",
   "isAccessibleForFree": true,
   "license": "https://creativecommons.org/licenses/by-nc/4.0/",

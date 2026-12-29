@@ -1,6 +1,6 @@
 ---
 layout: default
-title: "SAP S/4HANA"
+title: "SAP S/4HANA Core Processes and Architecture"
 description: "SAP S/4HANA explained: the ERP application, HANA foundation, core data-model changes, deployment variants, and extension boundaries."
 permalink: /atlas/sap/sap-s4hana/
 atlas_section: sap

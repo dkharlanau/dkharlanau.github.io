@@ -1,10 +1,15 @@
 ---
+topics: ["skill-hub", "ai-agent-skills"]
 title: "Domain Research: AI Agent Skills"
 robots: noindex
 sitemap: false
 ---
 
 # AI Agent Skills
+
+Within the scope of a portable skill, separate the procedure from permissions supplied by the host. A package is not an authorization.
+
+**Next action** · Test what happens when the host denies a required tool.
 
 ## Research question
 

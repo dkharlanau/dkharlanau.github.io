@@ -1,4 +1,5 @@
 ---
+topics: ["architecture", "solution-architecture-review"]
 layout: default
 title: "Solution Architecture Review"
 description: "Review a proposed solution design against requirements, constraints, risks, and non-functional needs before commitment."
@@ -6,6 +7,7 @@ permalink: /skill-hub/architecture/solution-architecture-review-working-skill/
 last_modified_at: 2026-06-09
 status: reviewed
 verified: true
+evidence_urls: ["/scenarios/custom-extensions-driving-sap-change-cost/"]
 ---
 
 <nav class="breadcrumbs" aria-label="Breadcrumb">
@@ -21,6 +23,7 @@ verified: true
   <p class="eyebrow">Skill Hub — Architecture</p>
   <h1>Solution Architecture Review</h1>
   <p class="lead">Review a proposed solution design against requirements, constraints, risks, and non-functional needs before commitment.</p>
+  <p><strong>Example</strong> · For the <a href="{{ page.evidence_urls.first | escape }}">extension review</a>, compare retaining a local enhancement with replacing it. List the process owner, upgrade exposure and recovery path for each option.</p>
 
   <section>
     <h2>What this skill is for</h2>

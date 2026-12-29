@@ -1,10 +1,15 @@
 ---
+topics: ["skill-hub", "api-design"]
 title: "Domain Research: API Design"
 robots: noindex
 sitemap: false
 ---
 
 # API Design
+
+A useful finding for an interface review is a request whose retry could duplicate an effect. The contract alone is not a runtime guarantee.
+
+**Next action** · Check how the receiver handles the second request.
 
 ## Research question
 

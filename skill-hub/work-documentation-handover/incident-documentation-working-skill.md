@@ -1,4 +1,5 @@
 ---
+topics: ["work-documentation-handover", "incident-documentation"]
 layout: default
 title: "Incident Documentation Working Skill"
 description: "Write an incident record that captures symptom, diagnosis, resolution, and prevention so the next incident is handled faster and patterns are visible."
@@ -6,6 +7,7 @@ permalink: /skill-hub/work-documentation-handover/incident-documentation-working
 last_modified_at: 2026-06-12
 status: reviewed
 verified: true
+evidence_urls: ["/scenarios/pricing-account-determination-billing-failures/"]
 ---
 
 <nav class="breadcrumbs" aria-label="Breadcrumb">
@@ -21,6 +23,7 @@ verified: true
   <p class="eyebrow">Skill Hub — Work Documentation and Handover</p>
   <h1>Incident Documentation Working Skill</h1>
   <p class="lead">Write an incident record that captures symptom, diagnosis, resolution, and prevention so the next incident is handled faster and patterns are visible.</p>
+  <p><strong>Example</strong> · Document the <a href="{{ page.evidence_urls.first | escape }}">billing failure</a> with separate entries for what the user observed, what the document proves and which explanation remains untested.</p>
 
   <section>
     <h2>What this skill is for</h2>

@@ -1,7 +1,7 @@
 ---
 layout: default
 title: "SAP MDG Build & Runtime Anatomy — Enterprise Context Lab"
-description: "How an SAP MDG solution is built at design time and what happens at runtime from request and staging through rules, workflow, activation, replication and business proof."
+description: "Diagnose SAP MDG runtime problems by tracing a request from staging through workflow and activation to the outbound replication step."
 permalink: /labs/enterprise-context/mdg/build-runtime/
 status: draft
 verified: false

@@ -1,6 +1,6 @@
 ---
 layout: default
-title: "Nested Doll"
+title: "TRIZ principle 7 — Nested Doll"
 description: "Manage complexity by placing systems or components inside others, creating clear containment and layered responsibility."
 permalink: /datasets/view/TRIZ-bytes/TRIZ-07/
 sitemap: true
@@ -22,7 +22,7 @@ dataset_detail_page: true
   </div>
 </div>
 
-<div class="neub-card dataset-entry-lead">Manage complexity by placing systems or components inside others, creating clear containment and layered responsibility.</div>
+<div class="neub-card dataset-entry-lead"><strong>Purpose</strong> · <span data-record-field="intent">Manage complexity by placing systems or components inside others, creating clear containment and layered responsibility.</span><p><strong>Risk to check</strong> · leaky abstractions between layers</p></div>
 
 <div class="dataset-grid dataset-grid--wide">
   <div class="neub-card">

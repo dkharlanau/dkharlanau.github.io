@@ -1,6 +1,6 @@
 ---
 layout: default
-title: "Feedback"
+title: "TRIZ principle 23 — Feedback"
 description: "Improve control and outcomes by continuously feeding results back into the system to adjust behavior."
 permalink: /datasets/view/TRIZ-bytes/TRIZ-23/
 sitemap: true
@@ -22,7 +22,7 @@ dataset_detail_page: true
   </div>
 </div>
 
-<div class="neub-card dataset-entry-lead">Improve control and outcomes by continuously feeding results back into the system to adjust behavior.</div>
+<div class="neub-card dataset-entry-lead"><strong>Purpose</strong> · <span data-record-field="intent">Improve control and outcomes by continuously feeding results back into the system to adjust behavior.</span><p><strong>Risk to check</strong> · collecting metrics without acting on them</p></div>
 
 <div class="dataset-grid dataset-grid--wide">
   <div class="neub-card">

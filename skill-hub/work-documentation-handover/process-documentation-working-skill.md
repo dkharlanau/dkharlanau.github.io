@@ -1,4 +1,5 @@
 ---
+topics: ["work-documentation-handover", "process-documentation"]
 layout: default
 title: "Process Documentation Working Skill"
 description: "Document how a business process actually works, who owns each step, what systems are involved, and where it breaks."
@@ -6,6 +7,7 @@ permalink: /skill-hub/work-documentation-handover/process-documentation-working-
 last_modified_at: 2026-06-12
 status: reviewed
 verified: true
+evidence_urls: ["/scenarios/invoice-verification-three-way-match-delays/"]
 ---
 
 <nav class="breadcrumbs" aria-label="Breadcrumb">
@@ -21,6 +23,7 @@ verified: true
   <p class="eyebrow">Skill Hub — Work Documentation and Handover</p>
   <h1>Process Documentation Working Skill</h1>
   <p class="lead">Document how a business process actually works, who owns each step, what systems are involved, and where it breaks.</p>
+  <p><strong>Example</strong> · Document the <a href="{{ page.evidence_urls.first | escape }}">blocked invoice</a> from the invoice processor’s perspective. Show where the receipt is checked and when a discrepancy returns to the buyer.</p>
 
   <section>
     <h2>What this skill is for</h2>

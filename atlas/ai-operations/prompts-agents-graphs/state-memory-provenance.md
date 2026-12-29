@@ -37,6 +37,7 @@ related:
   </header>
 
   <div class="note-body">
+    <p>A saved answer can outlive its source. Whether it is safe to reuse depends on who is asking now, which record was read and when that record changed.</p>
     <h2>“Memory” is another word that became too broad</h2>
     <p>An AI product says it has memory. What does that mean? It may mean the model can see the previous ten messages. It may mean a vector store contains old conversations. It may mean user preferences are persisted. Or it may mean a workflow stores a checkpoint from which it can attempt recovery after a crash.</p>
     <p>Those are not equivalent capabilities.</p>

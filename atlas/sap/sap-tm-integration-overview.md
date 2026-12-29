@@ -1,7 +1,7 @@
 ---
 layout: default
 title: "SAP TM Integration Overview"
-description: "How SAP Transportation Management connects orders, deliveries, freight planning, EWM execution, and freight settlement in SAP S/4HANA."
+description: "Follow the scope of SAP TM integration across orders, deliveries, freight planning, EWM execution and settlement."
 permalink: /atlas/sap/sap-tm-integration-overview/
 atlas_section: sap
 domain: SAP operations

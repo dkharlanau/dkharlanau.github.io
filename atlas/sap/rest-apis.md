@@ -1,6 +1,6 @@
 ---
 layout: default
-title: "REST APIs"
+title: "REST APIs for SAP Integration"
 description: "REST APIs in SAP landscapes explained: HTTP semantics, resource contracts, retries, OpenAPI, CAP, API Management, and the boundary with OData."
 permalink: /atlas/sap/rest-apis/
 atlas_section: sap

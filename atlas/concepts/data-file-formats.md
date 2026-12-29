@@ -1,7 +1,7 @@
 ---
 layout: default
 title: "Data File Formats: CSV, JSON, Parquet, ORC, Avro and Beyond"
-description: "A practical guide to choosing data file formats for SAP exports, APIs, S3 data lakes, analytics, dbt and AI: comparisons, design trade-offs, and a runnable DuckDB lab."
+description: "Compare CSV, JSON, Parquet, ORC and Avro for SAP exports, APIs and analytics, then test format choices in a runnable DuckDB lab."
 permalink: /atlas/concepts/data-file-formats/
 parent: Concepts
 author: Dzmitryi Kharlanau

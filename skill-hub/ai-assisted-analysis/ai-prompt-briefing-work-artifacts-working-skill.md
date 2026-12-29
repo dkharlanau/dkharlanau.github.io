@@ -1,11 +1,13 @@
 ---
+topics: ["ai-assisted-analysis", "ai-prompt-briefing-work-artifacts"]
 layout: default
 title: "AI Prompt Briefing for Work Artifacts Working Skill"
-description: "Write prompts that produce concrete, professional work artifacts rather than generic explanations, by structuring context, constraints, and output format."
+description: "Write an AI brief that specifies the goal, audience, allowed sources, expected artifact and checks for a usable result."
 permalink: /skill-hub/ai-assisted-analysis/ai-prompt-briefing-work-artifacts-working-skill/
 last_modified_at: 2026-06-12
 status: reviewed
 verified: true
+evidence_urls: ["/scenarios/idoc-api-integration-failures-ownership/"]
 ---
 
 <nav class="breadcrumbs" aria-label="Breadcrumb">
@@ -21,6 +23,7 @@ verified: true
   <p class="eyebrow">Skill Hub — AI-Assisted Analysis</p>
   <h1>AI Prompt Briefing for Work Artifacts</h1>
   <p class="lead">Write prompts that produce concrete, professional work artifacts rather than generic explanations, by structuring context, constraints, and output format.</p>
+  <p><strong>Example</strong> · Brief an assistant on the <a href="{{ page.evidence_urls.first | escape }}">integration incident</a> using only a sanitized timeline. Ask for a handoff note that labels the last confirmed event and leaves missing owners open.</p>
 
   <section>
     <h2>What this skill is for</h2>

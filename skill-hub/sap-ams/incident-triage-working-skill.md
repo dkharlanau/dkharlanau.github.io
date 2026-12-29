@@ -1,4 +1,5 @@
 ---
+topics: ["sap-ams", "incident-triage"]
 layout: default
 title: "Incident Triage — Working Skill"
 description: "Classify SAP incidents fast, contain business impact, and route to the right owner without wasting time on premature diagnosis."
@@ -6,6 +7,7 @@ permalink: /skill-hub/sap-ams/incident-triage-working-skill/
 last_modified_at: 2026-06-09
 status: reviewed
 verified: true
+evidence_urls: ["/scenarios/idoc-api-integration-failures-ownership/"]
 ---
 
 <nav class="breadcrumbs" aria-label="Breadcrumb">
@@ -21,6 +23,7 @@ verified: true
   <p class="eyebrow">Skill Hub — SAP AMS / Operations</p>
   <h1>Incident Triage</h1>
   <p class="lead">Classify incidents fast, contain business impact, and route to the right owner without wasting time on premature diagnosis.</p>
+  <p><strong>Example</strong> · Start the <a href="{{ page.evidence_urls.first | escape }}">integration incident</a> with the business impact and last confirmed hop. Assign a coordinator while the technical cause remains open.</p>
 
   <section>
     <h2>What this skill is for</h2>

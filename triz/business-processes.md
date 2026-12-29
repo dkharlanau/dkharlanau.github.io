@@ -27,6 +27,7 @@ tags: [triz, business-processes, process-design, process-mining, automation]
 
   <section class="research-canvas__inventory" data-reveal>
     <header><p class="research-canvas__eyebrow">Process system map</p><h2>Model more than boxes and arrows.</h2></header>
+    <p>Check the handoff where work waits longest. Write down the constraint it protects, then ask whether the same control could run earlier.</p>
     <p>For each process I capture <strong>business objects, events, decisions, actors, rules, states, handoffs, evidence, waiting time, exceptions, and outcome</strong>. Applications are attached to that model, not used as the model itself.</p>
     <p>Object-centric data is useful here because one real process can involve an order, delivery, invoice, customer, approval, task, and message at the same time. A single case ID can hide those relationships.</p>
   </section>

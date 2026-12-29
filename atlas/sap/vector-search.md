@@ -1,7 +1,7 @@
 ---
 layout: default
-title: "Vector Search"
-description: "Analytical overview of vector search and semantic retrieval in SAP contexts: HANA vector engine and third-party stores."
+title: "Vector Search in SAP Landscapes"
+description: "Compare the scope of semantic retrieval in SAP HANA and external vector stores, from document selection to matching and filtering."
 permalink: /atlas/sap/vector-search/
 atlas_section: sap
 domain: SAP operations

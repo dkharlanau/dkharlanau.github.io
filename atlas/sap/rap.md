@@ -1,6 +1,6 @@
 ---
 layout: default
-title: "RAP"
+title: "RAP and the ABAP RESTful Application Programming Model"
 description: "How the ABAP RESTful Application Programming Model structures business objects, behavior, services, and transactional applications."
 permalink: /atlas/sap/rap/
 atlas_section: sap

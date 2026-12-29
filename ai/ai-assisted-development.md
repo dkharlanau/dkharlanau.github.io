@@ -5,5 +5,6 @@ description: "Canonical AI routing page for AI-assisted development: repository 
 permalink: /ai/ai-assisted-development/
 intent_id: ai-assisted-development
 last_modified_at: 2026-06-13
+content_model: "landing_page"
 ---
 {% include ai-intent-page.html %}

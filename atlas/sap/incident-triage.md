@@ -1,7 +1,7 @@
 ---
 layout: default
-title: "Incident Triage"
-description: "Analytical overview of Incident Triage in SAP operations: what it is, where it sits, and how it breaks."
+title: "Incident Triage in SAP Operations"
+description: "Establish the scope of an SAP incident, identify the affected process and choose evidence that helps the next support team investigate."
 permalink: /atlas/sap/incident-triage/
 atlas_section: sap
 domain: SAP operations

@@ -1,7 +1,7 @@
 ---
 layout: default
 title: "AMS Cost Center or Catalyst — Personal SAP AMS Analysis"
-description: "A structured SAP AMS analysis page with questions for SLA quality, repeat incidents, integrations, side-by-side AI, change throughput, and TCO reduction."
+description: "Assess the scope of recurring SAP support problems by comparing service levels, repeat incidents, integration failures and avoidable manual work."
 permalink: /services/ams-cost-center-catalyst/
 last_modified_at: 2026-10-05
 ---

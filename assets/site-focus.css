@@ -632,7 +632,7 @@ body[data-page="/learn/"] .page-content { width: min(calc(100% - 2 * var(--space
   .focus-search__row button { align-self: flex-start; }
   .focus-home { padding-block: var(--space-5) var(--space-7); }
   .home-profile__portrait { height: 7rem; }
-  .focus-home h1 { font-size: clamp(1rem, 5vw, 1.7rem); }
+  .focus-home h1 { font-size: clamp(1rem, 5vw, 1.7rem); white-space: normal; }
   .home-profile__specialties { font-size: 1rem; }
   .home-profile .home-profile__bio { text-align: start; text-wrap: pretty; }
   .home-contact { margin-top: var(--space-3); }

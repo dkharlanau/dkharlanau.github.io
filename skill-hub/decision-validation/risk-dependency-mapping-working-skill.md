@@ -1,4 +1,5 @@
 ---
+topics: ["decision-validation", "risk-dependency-mapping"]
 layout: default
 title: "Risk and Dependency Mapping Working Skill"
 description: "Identify what could go wrong, what depends on what, and which risks are connected so that mitigation plans address root causes instead of symptoms."
@@ -6,6 +7,7 @@ permalink: /skill-hub/decision-validation/risk-dependency-mapping-working-skill/
 last_modified_at: 2026-06-12
 status: reviewed
 verified: true
+evidence_urls: ["/scenarios/idoc-api-integration-failures-ownership/"]
 ---
 
 <nav class="breadcrumbs" aria-label="Breadcrumb">
@@ -21,6 +23,7 @@ verified: true
   <p class="eyebrow">Skill Hub — Decision & Validation</p>
   <h1>Risk and Dependency Mapping Working Skill</h1>
   <p class="lead">Identify what could go wrong, what depends on what, and which risks are connected so that mitigation plans address root causes instead of symptoms.</p>
+  <p><strong>Example</strong> · In the <a href="{{ page.evidence_urls.first | escape }}">integration incident</a>, flag the dependency on the receiving team. Record the risk of a second posting if delivery remains unconfirmed.</p>
 
   <section>
     <h2>What this skill is for</h2>

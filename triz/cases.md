@@ -1,6 +1,6 @@
 ---
 layout: default
-title: "TRIZ Digital Cases"
+title: "TRIZ Digital Cases in Enterprise Systems"
 description: "Synthetic examples of contradiction-driven problem solving across sales, procurement, master data, integration, process design, and AI-assisted operations."
 permalink: /triz/cases/
 status: draft

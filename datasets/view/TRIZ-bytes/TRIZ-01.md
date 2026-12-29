@@ -1,6 +1,6 @@
 ---
 layout: default
-title: "Segmentation"
+title: "TRIZ principle 1 — Segmentation"
 description: "Reduce system rigidity by dividing a problem into independently changeable parts."
 permalink: /datasets/view/TRIZ-bytes/TRIZ-01/
 sitemap: true
@@ -22,7 +22,7 @@ dataset_detail_page: true
   </div>
 </div>
 
-<div class="neub-card dataset-entry-lead">Reduce system rigidity by dividing a problem into independently changeable parts.</div>
+<div class="neub-card dataset-entry-lead"><strong>Purpose</strong> · <span data-record-field="intent">Reduce system rigidity by dividing a problem into independently changeable parts.</span><p><strong>Risk to check</strong> · splitting only organizationally but not technically</p></div>
 
 <div class="dataset-grid dataset-grid--wide">
   <div class="neub-card">

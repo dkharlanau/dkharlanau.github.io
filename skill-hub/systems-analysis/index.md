@@ -7,6 +7,7 @@ permalink: /skill-hub/systems-analysis/
 last_modified_at: 2026-06-12
 status: reviewed
 verified: true
+content_model: "landing_page"
 ---
 
 <nav class="breadcrumbs" aria-label="Breadcrumb">

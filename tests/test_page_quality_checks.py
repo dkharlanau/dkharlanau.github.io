@@ -261,3 +261,23 @@ def test_placeholder_in_weak_example_is_not_critical():
     code, findings = run_on_site({"atlas/good-article/index.html": content}, fail_on_critical=True)
     assert code == 0
     assert not any(f["rule"] == "ARTICLE_PLACEHOLDER_TEXT" for f in findings)
+
+
+def test_plain_intro_after_h1_is_recognized():
+    page = MINIMAL_ARTICLE.replace('class="lead"', 'class="opening"')
+    _, findings = run_on_site({"atlas/good-article/index.html": page})
+    assert not any(f["rule"] == "ARTICLE_LEAD_MISSING" for f in findings)
+
+
+@pytest.mark.parametrize("intro", [
+    '<nav><br><p>This navigation text is long enough but is not an introduction.</p></nav>',
+    '<p hidden>This hidden text is long enough but is not an introduction.</p>',
+    '<p>Too short.</p><h2>First section</h2><h2>Second section</h2><p>This later paragraph is not an introduction.</p>',
+])
+def test_unrelated_text_is_not_a_lead(intro):
+    page = MINIMAL_ARTICLE.replace(
+        '<p class="lead">This is the lead paragraph that summarizes the article for the reader.</p>',
+        intro,
+    ).replace("<h2>Implementation guidance</h2>", "<h2>First section</h2><h2>Implementation guidance</h2>")
+    _, findings = run_on_site({"atlas/good-article/index.html": page})
+    assert any(f["rule"] == "ARTICLE_LEAD_MISSING" for f in findings)

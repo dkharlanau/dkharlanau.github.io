@@ -1,4 +1,5 @@
 ---
+topics: ["ai-assisted-analysis", "business-problem-to-backlog"]
 layout: default
 title: "Business Problem to Backlog Working Skill"
 description: "Transform a vague business complaint into a structured analysis backlog with priorities, owners, and dependencies that a team can execute."
@@ -6,6 +7,7 @@ permalink: /skill-hub/ai-assisted-analysis/business-problem-to-backlog-working-s
 last_modified_at: 2026-06-12
 status: reviewed
 verified: true
+evidence_urls: ["/scenarios/sap-support-costs-growing-without-ticket-growth/"]
 ---
 
 <nav class="breadcrumbs" aria-label="Breadcrumb">
@@ -21,6 +23,7 @@ verified: true
   <p class="eyebrow">Skill Hub — AI-Assisted Analysis</p>
   <h1>Business Problem to Backlog</h1>
   <p class="lead">Transform a vague business complaint into a structured analysis backlog with priorities, owners, and dependencies that a team can execute.</p>
+  <p><strong>Example</strong> · Split the <a href="{{ page.evidence_urls.first | escape }}">support cost investigation</a> into two tasks. Measure time spent outside tickets first, then decide which recurring activity merits a change.</p>
 
   <section>
     <h2>What this skill is for</h2>

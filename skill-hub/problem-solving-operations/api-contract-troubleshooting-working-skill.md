@@ -1,8 +1,9 @@
 ---
+topics: ["problem-solving-operations", "api-contract-troubleshooting"]
 author: "Dzmitryi Kharlanau"
 layout: default
 title: "API Contract Troubleshooting — Working Skill"
-description: "A cross-domain method for finding API failures across request shape, authentication, routing, schema, business rules, response handling, and consumer expectations."
+description: "Trace an API failure from the caller to the provider. Check request context, authentication, routing, schema and the first broken expectation."
 permalink: /skill-hub/problem-solving-operations/api-contract-troubleshooting-working-skill/
 last_modified_at: 2026-12-13
 last_reviewed: 2026-12-13
@@ -17,7 +18,7 @@ sitemap: true
 
 <article class="section note-detail atlas-page">
 <p class="eyebrow">Working skill / Integration diagnostics</p>
-<h1>Trace the first broken contract.</h1>
+<h1>API Contract Troubleshooting</h1>
 <p class="lead">An API issue is rarely solved by staring at the final error. Trace the request from caller to provider and check where the shared contract first stops being true.</p>
 
 <h2>Use when</h2>

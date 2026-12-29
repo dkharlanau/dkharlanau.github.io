@@ -1,7 +1,8 @@
 ---
+topics: ["glossary", "side-by-side-extensibility"]
 layout: default
 title: "Side-by-Side Extensibility"
-description: "Definition of Side-by-Side Extensibility in SAP."
+description: "Understand side-by-side extensibility in the context of SAP Clean Core and see where a separate application connects to the ERP system."
 permalink: /atlas/glossary/side-by-side-extensibility/
 last_modified_at: 2026-06-13
 defined_term: "Side-by-Side Extensibility"
@@ -35,6 +36,7 @@ sitemap: false
 
     <h2>Why it matters</h2>
     <p>Side-by-side extensions can be upgraded, replaced, and scaled independently of the core ERP. They rely on stable APIs and clear data contracts.</p>
+    <p>Check what happens if the external service fails after SAP saves a document. Define the retry owner and the transaction boundary before choosing the extension.</p>
 
     <h2>Related terms</h2>
     <ul>

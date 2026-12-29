@@ -51,6 +51,7 @@ related:
 </header>
 
 <div class="note-body">
+    <p>If a model can see the caller but misses the contract it relies on, it may propose a plausible change in the wrong place. The goal is to preserve that dependency in the snapshot.</p>
 <h2>Choose the evidence for the question</h2>
 <p>A repository pack is a selected snapshot of source files and their paths for an analysis task. It can make a review reproducible when a model cannot explore the repository directly. It can also omit the file that explains the behavior, include material the recipient should not see, or become stale after a commit.</p>
 <p>Start with the question and the recipient's authorized data scope. For a small change, the relevant source, its tests and the contract may be enough. For an architecture review, include a map of components and selected entry points, then expand to dependencies when a question requires them. More text is not automatically better evidence.</p>

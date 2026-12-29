@@ -1,6 +1,6 @@
 ---
 layout: default
-title: "Local Quality"
+title: "TRIZ principle 3 — Local Quality"
 description: "Allow different parts of a system to have different properties instead of forcing uniformity everywhere."
 permalink: /datasets/view/TRIZ-bytes/TRIZ-03/
 sitemap: true
@@ -22,7 +22,7 @@ dataset_detail_page: true
   </div>
 </div>
 
-<div class="neub-card dataset-entry-lead">Allow different parts of a system to have different properties instead of forcing uniformity everywhere.</div>
+<div class="neub-card dataset-entry-lead"><strong>Purpose</strong> · <span data-record-field="intent">Allow different parts of a system to have different properties instead of forcing uniformity everywhere.</span><p><strong>Risk to check</strong> · local optimizations without clear boundaries</p></div>
 
 <div class="dataset-grid dataset-grid--wide">
   <div class="neub-card">

@@ -1,7 +1,7 @@
 ---
 layout: default
 title: "SAP MDG Domain Engineering — Enterprise Context Lab"
-description: "Deep SAP MDG domain engineering for Material, Business Partner, Customer and Supplier, with governance, replication, consolidation and migration links."
+description: "Use a master data problem to choose the right governance level for materials, business partners, customers and suppliers in SAP MDG."
 permalink: /labs/enterprise-context/mdg/domains/
 status: reviewed
 verified: true

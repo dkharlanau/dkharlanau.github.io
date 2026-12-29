@@ -820,3 +820,5 @@ source_refs:
   - SRC-IBM-APP-CONNECT
   - SRC-IBM-S4HANA
   - SRC-BOOMI-SAP
+
+tags: [sap, integration, architecture, logistics]

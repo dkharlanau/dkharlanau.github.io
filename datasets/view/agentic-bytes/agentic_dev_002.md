@@ -23,7 +23,7 @@ dataset_detail_page: true
   </div>
 </div>
 
-<div class="neub-card dataset-entry-lead">Learn to clearly distinguish between &#x27;thinking in text&#x27; and &#x27;acting on the world&#x27;, and explain why serious agents must use tools.</div>
+<div class="neub-card dataset-entry-lead"><strong>Purpose</strong> · <span data-record-field="intent">Learn to clearly distinguish between &#x27;thinking in text&#x27; and &#x27;acting on the world&#x27;, and explain why serious agents must use tools.</span></div>
 
 <div class="dataset-grid dataset-grid--wide">
   <div class="neub-card">

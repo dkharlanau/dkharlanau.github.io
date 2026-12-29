@@ -1,6 +1,6 @@
 ---
 layout: default
-title: "Identity and Access"
+title: "Identity and Access in SAP Landscapes"
 description: "How identity, authentication, provisioning, roles, and authorizations fit together across SAP ABAP and SAP BTP landscapes."
 permalink: /atlas/sap/identity-access/
 atlas_section: sap

@@ -1,4 +1,5 @@
 ---
+topics: ["ai-assisted-analysis", "validate-ai-generated-requirements"]
 layout: default
 title: "Validate AI-Generated Requirements Working Skill"
 description: "Check AI-generated requirements for hallucinations, missing context, fake certainty, and hidden assumptions before they enter a requirements document."

@@ -1,7 +1,7 @@
 ---
 layout: default
 title: "Choosing an AI architecture for a business workflow"
-description: "A practical framework for choosing a simple AI solution shape, separating patterns from capabilities and controls, and turning it into a first-pass enterprise blueprint."
+description: "Choose an AI architecture by tracing the work, the evidence each step needs and the controls that must stay outside the model."
 permalink: /labs/business-ai/architecture-patterns/
 status: reviewed
 verified: true

@@ -24,6 +24,7 @@ related:
   - /atlas/ai-operations/prompts-agents-graphs/
   - /atlas/ai-operations/prompts-agents-graphs/system-one-models-jev/
   - /scenarios/ai-pilots-for-sap-support-fail-before-value/
+content_model: "landing_page"
 ---
 
 <nav class="breadcrumbs" aria-label="Breadcrumb">

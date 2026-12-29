@@ -8,6 +8,7 @@ verified: false
 robots: noindex,follow
 sitemap: false
 hide_global_cta: true
+tags: ["SAP procurement", "flexible workflow", "Situation Handling"]
 ---
 <style>
 .approval-details{border-top:1px solid #dce1e8;margin:1.5rem 0 2rem}.approval-details section{padding:1rem 0;border-bottom:1px solid #dce1e8}.approval-details h4{font-size:1rem;margin:0 0 .75rem}.approval-details dl{display:grid;grid-template-columns:minmax(8rem, 13rem) minmax(0, 1fr);gap:.5rem 1rem;margin:0}.approval-details dt{font-weight:600}.approval-details dd{margin:0}.approval-details code{overflow-wrap:anywhere}@media(max-width:600px){.approval-details dl{display:block}.approval-details dt{margin-top:.75rem}.approval-details dd{margin-top:.2rem}}
@@ -15,7 +16,7 @@ hide_global_cta: true
 
 <nav aria-label="Breadcrumb" class="breadcrumbs"><ol><li><a href="/">Home</a></li><li><a href="/labs/enterprise-context/procurement/">Procurement</a></li><li aria-current="page">Approvals</li></ol></nav>
 <div class="research-canvas">
-<header class="research-canvas__hero"><div class="research-canvas__hero-copy"><h1>Procurement approvals and Situation Handling</h1><p>A working guide to approval, exceptions and supplier communication in SAP purchasing.</p></div></header>
+<header class="research-canvas__hero"><div class="research-canvas__hero-copy"><h1>Procurement approvals and Situation Handling</h1><p>The question is whether an approved order reached the supplier. The scope covers approval, exceptions and output. A conclusion about delivery needs separate evidence from the communication channel.</p></div></header>
 <section class="research-canvas__inventory" id="approval-situation-handling">
 <header>
 <p class="research-canvas__eyebrow">Purchase-order control</p>

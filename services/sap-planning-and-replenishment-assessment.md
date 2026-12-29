@@ -1,6 +1,6 @@
 ---
 layout: default
-title: "SAP Planning and Replenishment Assessment — Exceptions, Commitments, and Control"
+title: "SAP Planning and Replenishment Assessment"
 description: "A bounded SAP planning assessment for recurring shortages, expedites, overstock, and exception queues that do not lead to reliable decisions."
 permalink: /services/sap-planning-and-replenishment-assessment/
 last_modified_at: 2026-10-05

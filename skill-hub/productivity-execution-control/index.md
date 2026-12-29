@@ -2,11 +2,12 @@
 author: "Dzmitryi Kharlanau"
 layout: default
 title: "Productivity and Execution Control — Skill Group Index"
-description: "Practical working skills for planning work, clarifying tasks, triaging priorities, escalating blockers, reviewing execution, tracking follow-ups, managing checklists, generating assessment workbooks, and controlling scope."
+description: "Clarify tasks, prioritize competing requests, track follow-up work and decide when a blocker needs escalation."
 permalink: /skill-hub/productivity-execution-control/
 last_modified_at: 2026-09-10
 status: reviewed
 verified: true
+content_model: "landing_page"
 ---
 
 <nav class="breadcrumbs" aria-label="Breadcrumb">

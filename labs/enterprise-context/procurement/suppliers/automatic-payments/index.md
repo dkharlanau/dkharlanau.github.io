@@ -1,7 +1,7 @@
 ---
 layout: default
 title: "Supplier Automatic Payments — F110 and F0770 Lead Lab"
-description: "A practical SAP S/4HANA guide to supplier automatic payments: F110, Manage Automatic Payments, proposal logic, bank determination, payment media, controls, and diagnostics."
+description: "Trace supplier payments in SAP S/4HANA from F110 proposal selection and exceptions through payment execution and output."
 permalink: /labs/enterprise-context/procurement/suppliers/automatic-payments/
 status: needs_verification
 verified: false

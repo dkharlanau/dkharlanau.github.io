@@ -1,0 +1,15 @@
+# These registries cite the same documents for different topic scopes.
+# Keep both records and their original evidence and review fields.
+variants:
+  - id: SRC-SAP-INTEGRATION-SUITE
+    url: https://help.sap.com/docs/integration-suite/sap-integration-suite/decide-on-integration-technology
+    registries: [development_registry.yml, integration_registry.yml]
+    reason: Development evidence and integration landscape scope use the same SAP document.
+  - id: SRC-SAP-EWM-NONSAP-WCU
+    url: https://help.sap.com/docs/SAP_S4HANA_ON-PREMISE/9832125c23154a179bfa1784cdc9577a/ecc8cb53ad377114e10000000a174cb4.html
+    registries: [ewm.yml, iot_devices.yml]
+    reason: Warehouse execution and connected-device contexts retain their own scope.
+  - id: SRC-SAP-MDG-MATERIAL-DATA-MODEL-2025
+    url: https://help.sap.com/docs/SAP_S4HANA_ON-PREMISE/6d52de87aa0d4fb6a90924720a5b0549/2a500de376504b4386a04d1085a52f22.html
+    registries: [mdg_domain_deep_dive_registry.yml, mdg_knowledge_model_registry.yml]
+    reason: Domain evidence and model reference retain their own release and review fields.

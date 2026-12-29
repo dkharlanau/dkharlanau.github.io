@@ -1,7 +1,7 @@
 ---
 layout: default
 title: "SAP Invoice Verification Patterns"
-description: "How SAP invoice verification compares supplier invoices with purchasing history, why invoices are blocked, and how to read a variance before correcting it."
+description: "Check the scope of an SAP invoice block by comparing the supplier invoice with purchase order history, receipts and tolerance checks."
 permalink: /atlas/sap/sap-invoice-verification-patterns/
 atlas_section: sap
 domain: SAP operations

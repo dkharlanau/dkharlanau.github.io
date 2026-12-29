@@ -52,6 +52,7 @@ related:
 </header>
 
 <div class="note-body">
+    <p>A test generated from the implementation can repeat the same defect. Start with the symptom a user could observe and write the expected outcome independently.</p>
 <h2>Start with the behavior, then ask for tests</h2>
 <p>An assistant can suggest test cases, fixtures and assertions. The reviewer still needs an independent source for expected behavior: an agreed requirement, protocol contract, observed defect or domain decision. A test copied from the implementation can repeat its mistake and pass while the product is wrong.</p>
 <p>GitHub's Copilot documentation describes generating tests and warns that generated cases may be incomplete. That is a capability of the documented product, not a guarantee about every assistant or framework. Whether an agent can execute a test depends on its configured tools and permissions.</p>

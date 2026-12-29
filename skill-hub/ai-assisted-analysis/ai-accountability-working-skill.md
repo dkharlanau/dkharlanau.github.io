@@ -1,4 +1,5 @@
 ---
+topics: ["ai-assisted-analysis", "ai-accountability"]
 layout: default
 title: "AI Accountability Working Skill"
 description: "Define who owns AI-generated output, how it is reviewed, and what happens when it is wrong so that AI assistance does not become blame avoidance."
@@ -6,6 +7,7 @@ permalink: /skill-hub/ai-assisted-analysis/ai-accountability-working-skill/
 last_modified_at: 2026-06-12
 status: reviewed
 verified: true
+evidence_urls: ["/scenarios/ai-pilots-for-sap-support-fail-before-value/"]
 ---
 
 <nav class="breadcrumbs" aria-label="Breadcrumb">
@@ -21,6 +23,7 @@ verified: true
   <p class="eyebrow">Skill Hub — AI-Assisted Analysis</p>
   <h1>AI Accountability</h1>
   <p class="lead">Define who owns AI-generated output, how it is reviewed, and what happens when it is wrong so that AI assistance does not become blame avoidance.</p>
+  <p><strong>Example</strong> · In the <a href="{{ page.evidence_urls.first | escape }}">support pilot</a>, name the reviewer who may reject an incident summary and the owner who must correct a misleading recommendation.</p>
 
   <section>
     <h2>What this skill is for</h2>

@@ -1,7 +1,7 @@
 ---
 layout: default
 title: "SAP Consignment Procurement Diagnostics"
-description: "A conservative diagnostic frame for consignment procurement issues in SAP MM."
+description: "Trace consignment issues in SAP MM through special stock, withdrawals and settlement to identify the first inconsistent document."
 permalink: /atlas/diagnostics/sap-consignment-procurement-diagnostics/
 atlas_section: diagnostics
 domain: SAP AMS

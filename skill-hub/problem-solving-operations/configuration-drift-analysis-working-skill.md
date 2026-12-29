@@ -1,8 +1,9 @@
 ---
+topics: ["problem-solving-operations", "configuration-drift-analysis"]
 author: "Dzmitryi Kharlanau"
 layout: default
 title: "Configuration Drift Analysis — Working Skill"
-description: "A cross-domain method for explaining why environments or systems behave differently by comparing effective configuration, version, feature state, dependencies, and deployment history."
+description: "Compare effective configuration across environments and trace a difference in behavior to a setting, dependency or deployment."
 permalink: /skill-hub/problem-solving-operations/configuration-drift-analysis-working-skill/
 last_modified_at: 2026-12-13
 last_reviewed: 2026-12-13
@@ -17,7 +18,7 @@ sitemap: true
 
 <article class="section note-detail atlas-page">
 <p class="eyebrow">Working skill / Environment diagnostics</p>
-<h1>Compare effective state, not configuration screenshots.</h1>
+<h1>Configuration Drift Analysis</h1>
 <p class="lead">When DEV works and production does not, or two tenants behave differently, the useful question is which effective configuration difference explains the behavior. Build a controlled diff across version, settings, feature flags, secrets, dependencies, data, and deployment history.</p>
 
 <h2>Use when</h2>

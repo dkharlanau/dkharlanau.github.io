@@ -1,6 +1,6 @@
 ---
 layout: default
-title: "SAP Ariba"
+title: "SAP Ariba Sourcing and Procurement"
 description: "SAP Ariba explained: sourcing, supplier management, buying, invoicing, SAP Business Network, and the boundary with SAP S/4HANA."
 permalink: /atlas/sap/sap-ariba/
 atlas_section: sap

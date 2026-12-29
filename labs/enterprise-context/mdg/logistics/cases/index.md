@@ -1,7 +1,7 @@
 ---
 layout: default
 title: "SAP MDG Logistics End-to-End Cases — Enterprise Context Lab"
-description: "Assessment-ready MDG traces into Sales, Procurement, MRP, Quality and EWM."
+description: "Follow SAP MDG changes into Sales, Procurement, MRP, Quality and EWM and identify the first logistics decision affected by each value."
 permalink: /labs/enterprise-context/mdg/logistics/cases/
 status: needs_verification
 verified: false
@@ -78,6 +78,8 @@ Trace Material and warehouse-relevant data through replication and local identit
 ## Case 5: Quality-Relevant Material Change
 
 Trace the changed quality-related value by plant, rule owner, approval, activation and inspection execution. Test that the change affects the intended plant and does not leak into another organizational slice.
+
+The conclusion depends on the downstream task. Record the target system and organizational level where the master data must work before deciding a case is closed.
 
 ## Lead diagnostic questions
 

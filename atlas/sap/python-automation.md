@@ -1,7 +1,7 @@
 ---
 layout: default
-title: "Python Automation"
-description: "Analytical overview of Python Automation for SAP: what it is, where it sits, and how it breaks."
+title: "Python Automation for SAP Operations"
+description: "Define the scope of a Python automation task around SAP, including the interface, data access and checks needed when execution fails."
 permalink: /atlas/sap/python-automation/
 atlas_section: sap
 domain: SAP operations

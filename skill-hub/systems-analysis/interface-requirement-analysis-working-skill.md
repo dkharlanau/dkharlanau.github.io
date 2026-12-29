@@ -1,11 +1,13 @@
 ---
+topics: ["systems-analysis", "interface-requirement-analysis"]
 layout: default
 title: "Interface Requirement Analysis Working Skill"
-description: "Define what data crosses a system boundary, in which direction, under what conditions, and with what quality and error-handling requirements."
+description: "Define an interface by its business goal, source and target responsibilities, field meanings and behavior when a request fails."
 permalink: /skill-hub/systems-analysis/interface-requirement-analysis-working-skill/
 last_modified_at: 2026-06-12
 status: reviewed
 verified: true
+evidence_urls: ["/atlas/diagnostics/idoc-aif-integration-diagnostics/"]
 ---
 
 <nav class="breadcrumbs" aria-label="Breadcrumb">
@@ -21,6 +23,7 @@ verified: true
   <p class="eyebrow">Skill Hub — Systems Analysis</p>
   <h1>Interface Requirement Analysis</h1>
   <p class="lead">Define what data crosses a system boundary, in which direction, under what conditions, and with what quality and error-handling requirements.</p>
+  <p><strong>Example</strong> · Walk the <a href="{{ page.evidence_urls.first | escape }}">message trace</a> from sender to receiver. Specify which identifier must survive transformation and which response constitutes acceptance.</p>
 
   <section>
     <h2>What this skill is for</h2>

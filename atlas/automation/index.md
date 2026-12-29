@@ -15,6 +15,7 @@ related:
   - /atlas/automation/operational-memory-for-sap-ams/
   - /atlas/automation/rule-based-automation-vs-ai/
   - /atlas/ai-operations/ai-agent-for-sap-support/
+content_model: "landing_page"
 ---
 
 <nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/atlas/">Knowledge Atlas</a></li><li aria-current="page">Automation</li></ol></nav>

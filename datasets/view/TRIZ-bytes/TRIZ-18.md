@@ -1,6 +1,6 @@
 ---
 layout: default
-title: "Mechanical Vibration"
+title: "TRIZ principle 18 — Mechanical Vibration"
 description: "Improve performance by introducing controlled oscillation, iteration, or repetition instead of static operation."
 permalink: /datasets/view/TRIZ-bytes/TRIZ-18/
 sitemap: true
@@ -22,7 +22,7 @@ dataset_detail_page: true
   </div>
 </div>
 
-<div class="neub-card dataset-entry-lead">Improve performance by introducing controlled oscillation, iteration, or repetition instead of static operation.</div>
+<div class="neub-card dataset-entry-lead"><strong>Purpose</strong> · <span data-record-field="intent">Improve performance by introducing controlled oscillation, iteration, or repetition instead of static operation.</span><p><strong>Risk to check</strong> · oscillation without learning or metrics</p></div>
 
 <div class="dataset-grid dataset-grid--wide">
   <div class="neub-card">

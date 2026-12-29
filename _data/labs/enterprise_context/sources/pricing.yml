@@ -1,4 +1,4 @@
-updated_at: "2026-09-29"
+updated_at: "2026-12-28"
 scope: "SAP S/4HANA Sales pricing, diagnostics, and extensibility"
 policy: >-
   Primary SAP sources are used to verify product behavior and release scope.
@@ -158,6 +158,28 @@ sources:
     verified_at: "2026-08-14"
     release_scope: "SAP S/4HANA 2025 FPS01"
     product_scope: "SAP S/4HANA Sales Billing Pricing"
+    status: source_verified
+
+  - id: SRC-SAP-PRICING-BILLING-2025-002
+    publisher: SAP
+    source_type: official_help
+    title: "Billing pricing types A–H"
+    url: "https://help.sap.com/docs/SAP_S4HANA_ON-PREMISE/25de5f7eadc94d688aa3ce34de0cd09b/e86fb6535fe6b74ce10000000a174cb4.html?locale=en-US&state=PRODUCTION&version=2025.002"
+    accessed_at: "2026-12-28"
+    verified_at: "2026-12-28"
+    release_scope: "S/4HANA on-premise 2025.002"
+    product_scope: "Billing item copying control and pricing types A–H"
+    status: source_verified
+
+  - id: SRC-SAP-PRICING-SD-MASTER
+    publisher: SAP
+    source_type: official_help
+    title: "SD pricing master data"
+    url: "https://help.sap.com/docs/SUPPORT_CONTENT/sd/3362915292.html"
+    accessed_at: "2026-12-28"
+    verified_at: "2026-12-28"
+    release_scope: "Classic SD support content"
+    product_scope: "Condition table and record maintenance in SAP ERP SD"
     status: source_verified
 
   - id: SRC-SAP-PRICING-COPYING-CONTROL

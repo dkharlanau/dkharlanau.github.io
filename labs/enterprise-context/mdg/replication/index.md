@@ -1,7 +1,7 @@
 ---
 layout: default
 title: "Replicating and distributing master data in SAP MDG"
-description: "DRF, replication models, outbound implementations, filters, targets, key mapping, monitoring and reconciliation."
+description: "Trace SAP MDG replication problems from DRF model selection and outbound filters to target mapping, monitoring and reconciliation."
 permalink: /labs/enterprise-context/mdg/replication/
 status: reviewed
 verified: true
