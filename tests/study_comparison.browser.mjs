@@ -129,6 +129,22 @@ try {
         if (name==='job') assert.equal(check.current,['Validate','Output'][i]);
         if (width!==768) await page.screenshot({path:out+'/'+name+'-'+width+'-'+i+'.png'});
       }
+      if (width===390 && name==='address-rework') {
+        // A locator click can scroll the choice to the centre and conceal a
+        // missed pointerup. Press the visible part at each viewport edge.
+        for (const [index,edge] of [[0,'bottom'],[1,'top']]) {
+          const button = buttons.nth(index);
+          await button.evaluate((b,edge)=>{
+            const header = document.querySelector('.site-header').getBoundingClientRect().bottom;
+            const target = edge==='bottom' ? innerHeight-b.offsetHeight+8 : header-8;
+            window.scrollBy({top:b.getBoundingClientRect().top-target,behavior:'instant'});
+          },edge);
+          const box = await button.boundingBox();
+          await page.mouse.click(box.x+box.width/2,box.y+box.height/2);
+          assert.equal(await button.getAttribute('aria-pressed'),'true',edge+' edge click');
+          assert.ok((await status.textContent()).includes(results[index]));
+        }
+      }
       await buttons.first().click();
     }
     await page.emulateMedia({reducedMotion:'reduce'});

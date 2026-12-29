@@ -167,7 +167,11 @@
     });
     select(0);
     intro.after(panel);
-    panel.addEventListener('focusin', keepFocusVisible);
+    panel.addEventListener('focusin', event => {
+      // A pointer can press a partly visible button. Moving it before
+      // pointerup loses the click. Keyboard focus still needs clearance.
+      if (event.target.matches(':focus-visible')) keepFocusVisible();
+    });
     if ('IntersectionObserver' in window) {
       new IntersectionObserver(entries => {
         panelVisible = entries[entries.length - 1].isIntersecting;
