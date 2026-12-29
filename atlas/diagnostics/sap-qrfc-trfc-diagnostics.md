@@ -13,7 +13,7 @@ source_links:
     url: https://help.sap.com/saphelp_snc70/helpdata/en/ad/7b623c6374a865e10000000a11402f/content.htm?no_cache=true
 description: "Choose SMQ1, SMQ2 or SM58 for an SAP RFC delay. Check the first blocked unit, WAITUPDA, SYSFAIL and CPICERR before replaying work."
 permalink: /atlas/diagnostics/sap-qrfc-trfc-diagnostics/
-last_modified_at: 2026-12-28
+last_modified_at: 2026-12-29
 content_updated_at: 2026-12-28
 schema_updated_at: 2026-11-21
 primary_entity: sap-rfc-monitoring
@@ -54,6 +54,41 @@ related:
 robots: index,follow,max-image-preview:large
 sitemap: true
 level: 2
+study_example:
+  comparison: true
+  anchor: queue-blockers
+  name: How many qRFC failures are behind twelve stalled units?
+  description: The inbound qRFC monitor shows twelve stalled units. In this example each independent queue has one failed
+    head. Every later unit in that queue is waiting its turn. The same backlog can call for very different investigations
+    depending on how the units are distributed.
+  citation: https://help.sap.com/saphelp_snc70/helpdata/EN/76/e12041c877f623e10000000a155106/content.htm?no_cache=true
+  reference: SAP inbound and outbound queue monitors in SMQ1 and SMQ2
+  prompt: How many independent queues are blocked?
+  mode: measure
+  maximum: 12
+  unit: failed
+  remainder: waiting
+  cases:
+  - label: One
+    value: 1
+    finding: One failed unit holds up eleven others.
+    summary: Which unit should the owner inspect?
+    detail: Read the first unit’s error and business key. The eleven waiting units have yet to run. Their eventual outcomes
+      remain unknown.
+  - label: Three
+    value: 3
+    finding: Three failed units hold up nine others.
+    summary: Do three failures imply three causes?
+    detail: Compare the errors and affected keys. Three independent queues can encounter the same missing master data. Keep
+      each queue’s evidence even if one owner handles the correction.
+  - label: Twelve
+    value: 12
+    finding: All twelve units failed at the head of separate queues.
+    summary: What would disprove this count?
+    detail: A queue waiting on another queue breaks the independence assumption. Follow that dependency and identify the
+      failure it leads to before counting another incident.
+  related_example: /atlas/diagnostics/sap-idoc-status-diagnostics/#idoc-direction
+  related_label: Distinguish a sender handoff from a receiver failure
 ---
 <nav class="breadcrumbs" aria-label="Breadcrumb">
   <ol>
@@ -68,17 +103,19 @@ level: 2
   <header class="note-header">
     <p class="eyebrow">Atlas Diagnostic</p>
     <h1>SAP qRFC and tRFC troubleshooting</h1>
-    <p class="note-subtitle">Use SM58 for transactional RFC, SMQ1 for outbound queues and SMQ2 for inbound queues. Read the oldest blocked unit before you retry.</p>
+    <p class="note-subtitle">Read the first blocked unit in each queue. A long waiting list can follow a single error.</p>
     <div class="atlas-pill-row">{% include atlas/status-badge.html %}</div>
   </header>
 
   <div class="note-body">
+    <p>Worked example · <a href="#queue-blockers">Count the failed units in a backlog</a></p>
     {% include article-visual.html %}
     <h2>What does qRFC add to tRFC?</h2>
     <p>Transactional RFC (tRFC) and queued RFC (qRFC) carry many ALE, IDoc, and custom integration calls. qRFC adds queue-based serialization, so an earlier failed unit can hold later work in the same queue. The diagnostic task is to identify the direction, the first blocking unit, and whether the failure belongs to connectivity, authorization, scheduling, serialization, or the target application.</p>
     <p>Use SM59 when an outbound destination or connection is involved, but do not treat a successful destination test as proof that the queued function will execute successfully. Application data, authorization, locks, and queue state can still block the call.</p>
 
     <h2>Choose the monitor by processing path</h2>
+    <p>In an ABAP system with these monitors, start with <code>SM58</code> for transactional RFC, <code>SMQ1</code> for an outbound queue or <code>SMQ2</code> for an inbound queue. Record the system, client, direction and queue name together. Identical names in two clients can lead you to different work.</p>
     <table>
       <thead>
         <tr><th>Evidence location</th><th>What it tells you</th><th>First diagnostic question</th></tr>
@@ -158,6 +195,9 @@ level: 2
       <p>Before controlled recovery, establish the original outcome, the correction, dependencies and owner. Verify both queue progress and the intended business state afterwards. Deleting the first unit to shorten the queue would not prove successful processing.</p>
       <p><strong>Change the condition:</strong> the first unit has no application error and the queue is waiting on another queue. Follow that dependency before proposing a payload correction or scheduler restart.</p>
     </details>
+
+
+{% include study-comparison.html %}
 
     <h2 id="queue-check-payback">When does a read-only qRFC queue check pay for itself?</h2>
     <p>Suppose a support engineer opens SMQ2 and finds one inbound unit in SYSFAIL with three updates waiting behind it. Today the engineer records the first error, finds the application owner and opens a ticket. Which part would you automate?</p>

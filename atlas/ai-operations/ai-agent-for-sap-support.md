@@ -27,9 +27,9 @@ expert_context:
     - /atlas/ai-operations/ai-ready-process-documentation/
     - /atlas/automation/operational-memory-for-sap-ams/
 last_reviewed: 2026-05-06
-last_modified_at: 2026-12-22
-content_updated_at: 2026-12-22
-significant_lastmod: 2026-12-22
+last_modified_at: 2026-12-29
+content_updated_at: 2026-12-29
+significant_lastmod: 2026-12-29
 schema_updated_at: 2026-12-04
 author: Dzmitryi Kharlanau
 source_links:
@@ -57,6 +57,39 @@ related:
   - /atlas/automation/operational-memory-for-sap-ams/
 robots: index,follow
 sitemap: true
+study_example:
+  comparison: true
+  anchor: replication-proof
+  name: Which customer change did the successful message carry?
+  description: A support agent sees a successful replication message at 09:45. The customer setting changed from OLD to
+    NEW at 10:15. In this exercise, follow the change ID to its outbound message and then to a later observation of the
+    same customer in S/4HANA. The earlier success cannot explain the new value.
+  citation: https://github.com/dkharlanau/sap-agentic-operations/tree/5a860bce8d77fcaa300543b606ec5dc32e4652a9/examples/evidence-packs/customer-replication-missing-event
+  reference: SAP Agentic Operations sample replication records
+  prompt: What can the agent verify?
+  mode: trace
+  stages: Change|Message|Target
+  cases:
+  - label: Old log
+    at: 0
+    finding: Only the source change is confirmed for NEW.
+    summary: Why leave the old message alone?
+    detail: It predates the change by 30 minutes. Find a message linked to the 10:15 change. A missing log entry alone
+      cannot tell you whether the sender failed.
+  - label: Linked log
+    at: 1
+    finding: The message carries the current change ID, but the target still shows OLD.
+    summary: What does the receiving team need?
+    detail: Send the message reference and the mapped customer key. Ask for the receiving result and the time of the target
+      read before considering a replay.
+  - label: New value
+    at: 2
+    finding: A later read of the mapped customer shows NEW.
+    summary: What does that still leave open?
+    detail: Another process could have written the same value. Use the receiving audit trail to attribute the update.
+      The agent has read access only in every case.
+  related_example: /blog/what-managers-should-know-before-adding-ai-to-sap-support/#escalation-misses
+  related_label: Test whether an assistant escalates cases with missing evidence
 ---
 <nav class="breadcrumbs" aria-label="Breadcrumb">
   <ol>
@@ -71,14 +104,15 @@ sitemap: true
   <header class="note-header">
     <p class="eyebrow">Atlas AI Operations</p>
     <h1>AI agent for SAP support</h1>
-    <p class="note-subtitle">The useful agent is not the one that sounds confident. It is the one that knows what evidence to collect, what it may do, and when a human must decide.</p>
+    <p class="note-subtitle">A successful message can belong to yesterday’s change. Ask the support agent to show which record changed, what reached the receiver and which decision still belongs to a person.</p>
     <div class="atlas-pill-row">{% include atlas/status-badge.html %}</div>
   </header>
 
   <div class="note-body">
+    <p>Worked example · <a href="#replication-proof">Identify the change behind a success message</a></p>
     <h2>The problem this architecture solves</h2>
-    <p>SAP support work is expensive when every incident starts with the same manual search: find the document, collect logs, identify the process owner, search old tickets, and decide which evidence matters. The problem is not a lack of chat. It is repeated context reconstruction across systems, teams, and years of operational history.</p>
-    <p>An AI assistant can reduce that reconstruction work, but only if it respects access, evidence quality, and process ownership. Without those controls it may produce a faster answer while making the support decision less trustworthy.</p>
+    <p>A customer’s delivery setting has changed. The source shows the new value, the warehouse still sees the old one and the interface monitor reports success. What should support check before anyone requests a replay?</p>
+    <p>Give the assistant a narrow job. It can collect the permitted records, match them to this change and state what is missing. A consultant should be able to reproduce the conclusion from those records even if the assistant goes offline.</p>
 
     <h2>Start with the support decision, not with the agent</h2>
     <p>“Build an SAP support agent” is too vague to be an architecture. A better starting point is a small support decision: classify an incident, collect missing evidence, find the right runbook, compare a failing document with a known pattern, or prepare an escalation.</p>
@@ -122,6 +156,7 @@ sitemap: true
     <p>Imagine that a customer record in SAP MDG has a delivery setting called <code>OLD</code>. At 09:45 a message transfers that setting successfully. At 10:15 the source changes the setting to <code>NEW</code>. Five minutes later, S/4 still shows <code>OLD</code>. The support team finds the successful message and asks the assistant to repeat it. Before reaching for an AI model or an integration tool, ask one question: which change did that message actually carry?</p>
     <p>The gap is between the new source change and an event carrying that change, not necessarily between two systems. It may indicate a missing outbound event, a delay, or simply incomplete logs. An assistant can ask for the relevant event without claiming that it knows the cause. Repeating the previous message might send the older value again.</p>
     <p>This is where an LLM and a small engineering tool can work together. The model can interpret an incident description and explain the next investigation. A read-only tool should check the object identity, the source change, the message reference and the observed target value. The application, not the model, must enforce the permission boundary. If the tool cannot establish the relationship, another confident sentence is not a substitute for evidence.</p>
+    {% include study-comparison.html %}
     <h3>Try the same decision without an LLM</h3>
     <p><a href="https://github.com/dkharlanau/sap-agentic-operations">SAP Agentic Operations</a> is an independent, local Python toolkit maintained by Dzmitryi Kharlanau. Its incident analyzer reads an evidence pack: a manifest and small CSV files for source changes, messages, identity mapping and target observations. The example is not a connection to SAP or a deployed support agent.</p>
     <p>With Python 3.11 or later, use the exact public version tested on 22 December 2026:</p>

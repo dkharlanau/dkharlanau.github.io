@@ -37,6 +37,10 @@
     const value = add(legend, 'b', 'age');
     const remainder = intro.dataset.remainder?.trim();
     if (intro.hasAttribute('data-remainder') && (!remainder || remainder === unit)) return;
+    // Named partitions only work when the first N members share the result.
+    const members = intro.dataset.members?.split('|').map(s => s.trim());
+    if (members && (!remainder || members.length !== maximum || maximum > 4 ||
+        new Set(members).size !== maximum || members.some(s => !s || s.length > 8))) return;
     const comparison = intro.dataset.benchmark !== undefined;
     const benchmark = number(intro.dataset.benchmark);
     const caption = intro.dataset.benchmarkLabel?.trim();
@@ -45,6 +49,15 @@
     const bar = add(plot, 'div', 'bar');
     if (remainder) bar.classList.add('study-comparison__partition');
     const fill = add(bar, 'div', 'fill');
+    const parts = [];
+    if (members) {
+      const row = add(plot, 'div', 'members');
+      for (const member of members) {
+        const cell = add(row, 'div', 'member');
+        add(cell, 'strong', 'key', member);
+        parts.push(add(cell, 'span', 'outcome'));
+      }
+    }
     if (comparison) {
       bound.classList.add('study-comparison__benchmark');
       add(bar, 'span', 'limit').style.left = percent(benchmark / maximum);
@@ -53,6 +66,11 @@
       value.textContent = c.value + ' ' + unit;
       fill.style.transform = 'scaleX(' + number(c.value) / maximum + ')';
       if (remainder) bound.textContent = (maximum - number(c.value)) + ' ' + remainder;
+      parts.forEach((part, i) => {
+        const included = i < number(c.value);
+        part.textContent = included ? unit : remainder;
+        part.parentElement.classList.toggle('is-included', included);
+      });
       // The plot already displays both numbers and is hidden from assistive
       // technology. Announce them once with the finding in the live region.
       const result = document.createDocumentFragment();

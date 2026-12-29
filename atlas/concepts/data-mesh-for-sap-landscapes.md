@@ -13,8 +13,8 @@ status: reviewed
 verified: true
 review_method: agent_source_review
 last_reviewed: 2026-12-13
-last_modified_at: 2026-12-13
-content_updated_at: 2026-12-13
+last_modified_at: 2026-12-29
+content_updated_at: 2026-12-29
 search_intent: "When does data mesh fit an SAP landscape and who owns each part?"
 related:
   - /atlas/concepts/data-product/
@@ -22,6 +22,39 @@ related:
   - /atlas/concepts/data-contracts/
   - /atlas/concepts/data-lineage/
   - /atlas/concepts/data-federation/
+study_example:
+  comparison: true
+  anchor: missing-order-item
+  name: Who investigates an order item missing from a finance report?
+  description: In this data mesh pilot Sales owns the order data product and Finance owns the report. One eligible item
+    is missing at close. Check its key in the published product, the shared view available to Finance and the report.
+    Route the investigation to the first place the item disappears.
+  citation: https://martinfowler.com/articles/data-mesh-principles.html
+  reference: Zhamak Dehghani on data mesh principles
+  prompt: Where is the item first missing?
+  mode: trace
+  stages: Product|Share|Report
+  cases:
+  - label: Product
+    at: 0
+    finding: Sales needs to check the published item set.
+    summary: Is the extraction late?
+    detail: Compare the source change time with the agreed cut-off and refresh time. If the item arrived in time, test
+      the product’s status filter against the contract.
+  - label: Share
+    at: 1
+    finding: The item exists in the product but Finance cannot see it.
+    summary: Should the platform team grant more access?
+    detail: Verify the agreed scope and test the share using the intended consumer role. A correct restriction can explain
+      the missing row. Resolve entitlement questions with the data owner.
+  - label: Report
+    at: 2
+    finding: Finance can read the item through the share.
+    summary: Which report step lost it?
+    detail: Follow the item through the report joins and filters. An inner join to a customer list can discard an order
+      when a new customer is missing from that list.
+  related_example: /atlas/concepts/order-to-cash/#payment-application
+  related_label: Reconcile cash against a particular invoice
 ---
 
 # Data mesh for SAP landscapes: ownership and readiness
@@ -30,7 +63,9 @@ related:
 
 Data mesh is an approach to organizing data work around domains that produce and support data for other teams. It combines domain responsibility, data as a product, self-service platform capabilities and shared governance. These are the four principles described in [Zhamak Dehghani's data-mesh architecture](https://martinfowler.com/articles/data-mesh-principles.html); adopting a particular SAP product does not, by itself, establish them.
 
-For an SAP-centric organization, the hard question is practical: **can a domain make and support a reliable data promise while other teams share infrastructure and standards?** A space, catalog entry or published view can help, but a named owner, consumer agreement and operating process must exist around it.
+At month-end, Finance finds an order item missing from its report. Sales says the order exists. The platform team says the refresh succeeded. Both observations can be true. Before assigning the incident, agree which items Sales promised to publish and how Finance can check that promise.
+
+Worked example · [Trace one missing order item](#missing-order-item)
 
 ## Separate the responsibilities
 
@@ -57,6 +92,8 @@ A released source interface may provide a supported technical boundary. The [SAP
 In this hypothetical pilot, a sales domain offers an order-item dataset to a finance analytics team. The producer defines the row grain, statuses and currency semantics. Finance tests the definition against a reconciled sample and states when it needs the data. The platform team supplies the agreed access path and monitors the pipeline; a governance representative helps resolve shared customer identifiers and access rules.
 
 Before rollout, agree what happens when the source changes, a delivery is late, or a consumer finds an incorrect number. Record who contacts whom and how the impact is assessed. If no domain can commit time to support the offering, a centrally managed dataset with explicit ownership may be a better near-term choice. If domains need different platforms but cannot operate them safely, improve shared services before multiplying products.
+
+{% include study-comparison.html %}
 
 ## Decide whether to expand
 

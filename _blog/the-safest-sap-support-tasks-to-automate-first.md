@@ -15,7 +15,7 @@ tags:
 canonical_url: https://dkharlanau.github.io/blog/the-safest-sap-support-tasks-to-automate-first/
 status: reviewed
 verified: true
-last_modified_at: 2026-12-03
+last_modified_at: 2026-12-29
 last_reviewed: 2026-12-03
 robots: index,follow
 sitemap: true
@@ -31,32 +31,46 @@ reading_sections:
   - {label: "A simple prioritization matrix", id: "a-simple-prioritization-matrix"}
   - {label: "Every automation needs a kill switch", id: "every-automation-needs-a-kill-switch"}
   - {label: "Product documentation", id: "sources-and-further-reading"}
+study_example:
+  comparison: true
+  anchor: job-monitor-coverage
+  name: How many scheduled jobs can the monitor actually see?
+  description: A nightly schedule calls for twelve job runs. Every run visible to the monitoring account finished successfully.
+    To test monitoring coverage, match each expected run to its execution record for that night. Subtract the matches
+    from twelve to find how many runs still need investigation.
+  citation: https://support.sap.com/en/alm/sap-cloud-alm/operations/expert-portal/job-monitoring.html?anchorId=section_952643890
+  reference: Job and automation monitoring
+  prompt: How many expected runs have a matching record?
+  mode: measure
+  maximum: 12
+  unit: verified
+  remainder: unknown
+  cases:
+  - label: 8 runs
+    value: 8
+    finding: A third of the schedule is still unaccounted for.
+    summary: Why avoid reporting four failed jobs?
+    detail: Check the collector’s access and the selected systems. A run outside its scope can succeed without appearing
+      in the report.
+  - label: 11 runs
+    value: 11
+    finding: One expected run still lacks a result.
+    summary: Which record should the operator look for?
+    detail: Use the planned start, system and job identity to locate the missing execution. Check the time zone if the
+      schedule crosses midnight.
+  - label: 12 runs
+    value: 12
+    finding: All scheduled runs have a successful execution record.
+    summary: Can the operations team rely on the output?
+    detail: Check the business result separately. For a file export, ask the receiver to confirm the file date and expected
+      contents.
+  related_example: /blog/where-automation-actually-makes-sense-in-sap-ams/#exception-capacity
+  related_label: Size the manual review queue for unresolved cases
 ---
 
-The safest SAP support automation does not post financial documents, modify master data or deploy production changes.
+A morning report lists eight successful jobs. The run schedule lists twelve. The most useful first automation is the one that shows the operator which four runs still need evidence.
 
-It collects evidence.
-
-It checks known conditions.
-
-It prepares work for a qualified person.
-
-This may sound less ambitious than an autonomous SAP support agent. It is also much more likely to produce measurable value without creating a new operational risk.
-
-Many automation programmes begin in the wrong place. Teams look for the task with the largest possible saving or the most impressive demonstration.
-
-They should first look for tasks with:
-
-- frequent repetition;
-- predictable inputs;
-- limited business impact;
-- reversible results;
-- clear verification;
-- low exception rates.
-
-The first objective should not be maximum autonomy.
-
-It should be reliable removal of low-value operational work.
+Start with a read-only check that a consultant can repeat by hand. Fix the time window, record the expected runs and attach the matching log for each one. When the evidence runs out, send the open question to the job owner. A restart needs a separate decision.
 
 ## The first automation should teach the organization
 
@@ -218,6 +232,8 @@ The evidence pack should clearly state:
 - percentage of incidents with complete evidence.
 
 SAP Cloud ALM for Operations currently supports monitoring across business processes, integrations, jobs, users, applications and cloud services. SAP describes drill-down into business documents, execution-level job information, end-to-end integration correlation and context-rich alerts as part of its current capabilities.
+
+{% include study-comparison.html %}
 
 ## Priority 2: Incident summarization
 

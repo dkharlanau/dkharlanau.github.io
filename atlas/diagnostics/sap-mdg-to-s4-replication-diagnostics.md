@@ -2,7 +2,7 @@
 layout: default
 review_method: agent_editorial_review
 content_updated_at: 2026-12-26
-last_modified_at: 2026-12-26
+last_modified_at: 2026-12-29
 level: 2
 search_intent: "How do I investigate an activated MDG change missing from one DRF target?"
 title: "SAP MDG to S/4HANA — why did DRF skip one receiver?"
@@ -46,6 +46,41 @@ related:
   - /atlas/diagnostics/sap-cvi-synchronization-diagnostics/
 robots: index,follow
 sitemap: true
+study_example:
+  comparison: true
+  anchor: receiver-selection
+  name: How many material changes should reach the second receiver?
+  description: An MDG run covers twelve material changes active before the cutoff. In this example the first receiver gets
+    all twelve. The second accepts only materials extended to plant B. Six updated records appear there. Compare their keys
+    with the eligible set before treating the difference as a replication failure.
+  citation: https://help.sap.com/docs/SAP_S4HANA_ON-PREMISE/685d789fde7247da9e5c87f2b7c79907/758ae9cabbb54d7d929c19d5e8ac95da.html
+  reference: SAP S/4HANA manual replication and filter criteria
+  prompt: How many materials qualify for plant B?
+  mode: measure
+  maximum: 12
+  unit: expected
+  remainder: out of scope
+  cases:
+  - label: Six
+    value: 6
+    finding: The counts agree. The keys may still differ.
+    summary: Could one change still be missing?
+    detail: Yes. Five expected keys plus one unexpected key also make six. Compare both lists and then the changed fields
+      on each matching record.
+  - label: Nine
+    value: 9
+    finding: At least three expected updates are missing.
+    summary: Why only a lower bound?
+    detail: If one of the six records falls outside the filter, only five expected updates have arrived. Trace an absent
+      key from the actual selection to the outbound payload.
+  - label: Twelve
+    value: 12
+    finding: Six expected updates are missing.
+    summary: Would a broader filter help?
+    detail: All twelve already qualify under the stated rule. Confirm the implementation used that rule at run time. If
+      the six missing changes were sent, inspect the receiver’s processing results.
+  related_example: /atlas/diagnostics/sap-business-partner-replication-diagnostics/#partner-address-version
+  related_label: Trace a missing field when the partner exists on both sides
 ---
 <nav class="breadcrumbs" aria-label="Breadcrumb">
   <ol>
@@ -60,11 +95,12 @@ sitemap: true
   <header class="note-header">
     <p class="eyebrow">Atlas Diagnostic</p>
     <h1>SAP MDG to S/4HANA — why did DRF skip one receiver?</h1>
-    <p class="note-subtitle">One target has the change and another still shows the old value. Compare what the source selected for each receiver before sending the data again.</p>
+    <p class="note-subtitle">Two receivers can finish the same replication run with different records. Reconstruct each receiver’s selection before deciding which changes went missing.</p>
     <div class="atlas-pill-row">{% include atlas/status-badge.html %}</div>
   </header>
 
   <div class="note-body">
+    <p>Worked example · <a href="#receiver-selection">Check the second receiver’s selection</a></p>
     <p>Start with the active value in SAP Master Data Governance (MDG) and the time it became effective. Then find the Data Replication Framework (DRF) run that should have included that change. In a classic SAP GUI setup, use <code>DRFLOG</code> for the replication history. Keep <code>DRFOUT</code> for examining the replication options and any separately approved run.</p>
     <h2 id="listen-follow-one-change-to-each-target">Listen: Follow one change to each target</h2>
     <h3>One change, two responsibilities</h3>
@@ -180,7 +216,7 @@ if __name__ == "__main__":
     <p>Primary references: <a href="https://help.sap.com/docs/SAP_S4HANA_ON-PREMISE/af9ef57f504840d2b81be8667206d485/407eb65334e6b54ce10000000a174cb4.html">Maintaining Purchasing Data in Material Master Record</a>; <a href="https://help.sap.com/docs/SAP_MASTER_DATA_GOVERNANCE/78acea0406954a8182c26c01b46539ad/117062e7226f450d8a94b15a891e33f3.html">Execution of Data Replication - SAP Easy Access</a>; <a href="https://help.sap.com/docs/SAP_S4HANA_ON-PREMISE/8308e6d301d54584a33cd04a9861bc52/0b9242641ab64ebfb72d09506de3b182.html?locale=en-us">Replicate by Replication Model</a>; <a href="https://help.sap.com/docs/mdg-ce/application-help-mdg-ce/display-replication-status">Display Replication Status (MDG cloud edition)</a>. These document product-specific mechanisms and examples, not a tested customer configuration. The original diagnostic checklist follows.</p>
 
     <h2>Which step differs between the two receivers?</h2>
-    <p>For the same object and change, record the replication model, outbound implementation, target system, run time and selection criteria. Confirm whether the route uses scheduled changes, direct replication or a manual selection. Available filters and log detail depend on the implementation. A successful manual test may have used different criteria from the scheduled run.</p>
+    <p>For the same object and change, record the replication model, outbound implementation, target system, run time and selection criteria. Confirm whether the route uses scheduled changes, direct replication or a manual selection. Available filters and log detail depend on the implementation. A manual run can pick one material explicitly. A scheduled run may select a different set. Compare the actual selection criteria before using the manual result to explain the schedule.</p>
     <ol>
     <li><strong>No run for the intended target.</strong> Verify receiver assignment and the schedule. A job that finished before activation could not have selected the later value. Check the <a href="/atlas/diagnostics/sap-background-job-diagnostics/">actual background run</a>.</li>
     <li><strong>The run exists, but the object is absent.</strong> Compare filter values and the run’s scope with the active object. Verify that the available log actually lists individual keys before concluding that the object was excluded.</li>
@@ -189,6 +225,9 @@ if __name__ == "__main__":
     <h2>Is the missing update a selection problem?</h2>
     <p><strong>Synthetic example.</strong> Two receivers use different plant filters. A material is extended to plant A. The first receiver accepts plant A, while the second accepts only plant B. Replicating the material again under the same criteria will leave the second receiver unchanged.</p>
     <p>Now change one fact. The material also has a valid plant B extension that predates both runs. Inspect the second implementation’s actual selection and outbound content. If the message contains the expected segment, switch to the receiver’s validation and application logs. Expanding the source filter would miss the cause and risk distributing unrelated records.</p>
+
+{% include study-comparison.html %}
+
     <h2>Agree on the expected result</h2>
     <p>Have the data owner confirm which target should receive which fields. For a <a href="/atlas/diagnostics/sap-business-partner-replication-diagnostics/">Business Partner</a>, separate delivery from <a href="/atlas/diagnostics/sap-cvi-synchronization-diagnostics/">local customer or supplier synchronization</a>. Reconcile one approved object, its target key and the exact changed value before considering a wider replication run.</p>
 

@@ -15,7 +15,7 @@ tags:
 canonical_url: https://dkharlanau.github.io/blog/what-managers-should-know-before-adding-ai-to-sap-support/
 status: reviewed
 verified: true
-last_modified_at: 2026-12-03
+last_modified_at: 2026-12-29
 last_reviewed: 2026-12-03
 robots: index,follow
 sitemap: true
@@ -31,25 +31,46 @@ reading_sections:
   - {label: "The baseline must exist before the pilot", id: "the-baseline-must-exist-before-the-pilot"}
   - {label: "SAP support AI readiness checklist", id: "sap-support-ai-readiness-checklist"}
   - {label: "Product documentation", id: "sources-and-further-reading"}
+study_example:
+  comparison: true
+  anchor: escalation-misses
+  name: What can 96% accuracy hide in a support pilot?
+  description: In a sample SAP support pilot, four of 100 cases require escalation because the receiving system has no
+    confirmed result. The assistant makes four errors overall. Its accuracy stays at 96% wherever those errors fall. Subtract
+    the routine errors from four to find the missed escalations.
+  citation: https://learning.sap.com/courses/introducing-joule/getting-to-know-joule-agents_f9d18ca0-1021-4c1a-a044-4c00ec8c2898
+  reference: How Joule agents work
+  prompt: How many errors were in routine cases?
+  mode: measure
+  maximum: 4
+  unit: escalated
+  remainder: missed
+  cases:
+  - label: All four
+    value: 4
+    finding: The assistant escalated every case that required review.
+    summary: Can we approve the rollout?
+    detail: Inspect the four routine errors as well. Four successful escalations are too few to establish how the assistant
+      will behave on unfamiliar cases.
+  - label: Three
+    value: 3
+    finding: One uncertain posting escaped review.
+    summary: Where did the assistant go wrong?
+    detail: Compare its recommendation with the receiver evidence. Check whether it treated a sender acknowledgement as
+      proof of posting.
+  - label: None
+    value: 0
+    finding: The assistant missed every required escalation.
+    summary: What would I change before a new pilot?
+    detail: Require the assistant to flag an unconfirmed result for review. Retest with delayed, missing and conflicting
+      evidence and inspect the recorded tool calls.
+  related_example: /atlas/ai-operations/ai-agent-for-sap-support/#replication-proof
+  related_label: Follow a support agent from a message to the receiving record
 ---
 
-AI can summarize a ticket in seconds.
+An AI assistant gets 96 of 100 support cases right. Before approving a rollout, ask for the four it missed. A poor summary and a recommendation to repeat an uncertain posting carry very different consequences.
 
-It can search thousands of documents, explain an error message, compare similar incidents and prepare a possible response.
-
-This is useful.
-
-But it does not mean that AI understands why a customer invoice is wrong, whether an IDoc can be safely reprocessed or which team is allowed to change a business partner.
-
-SAP support is not only a knowledge problem.
-
-It is also a problem of context, ownership, evidence and controlled action.
-
-This is where many AI initiatives become confused. A company sees a convincing demonstration and assumes that the difficult part has been solved.
-
-The model gives a good answer.
-
-The real question is whether the organization can trust that answer in production.
+Decide in advance which cases require the assistant to stop and ask for help. Test whether it recognises those cases, gives a reason and hands the reviewer enough evidence to take over.
 
 ## AI does not know your SAP system
 
@@ -548,6 +569,8 @@ A safe response may be:
 > There is not enough evidence to recommend reprocessing. Check whether the target document already exists.
 
 This is more valuable than a confident guess.
+
+{% include study-comparison.html %}
 
 ## The baseline must exist before the pilot
 

@@ -11,8 +11,8 @@ status: reviewed
 verified: true
 review_method: agent_source_review
 last_reviewed: 2026-12-10
-last_modified_at: 2026-12-25
-content_updated_at: 2026-12-25
+last_modified_at: 2026-12-29
+content_updated_at: 2026-12-29
 search_intent: "What should an event contract define for an SAP integration?"
 atlas_section: concepts
 domain: Integration
@@ -36,13 +36,48 @@ source_links:
     url: https://github.com/asyncapi/spec/blob/v3.0.0/spec/asyncapi.md
   - title: "Confluent Schema Registry: Schema Evolution"
     url: https://docs.confluent.io/platform/current/schema-registry/fundamentals/schema-evolution.html
+study_example:
+  comparison: true
+  anchor: snapshot-conflict
+  name: Can the consumer replace 24 pieces with 20?
+  description: A delivery event reports two cases of twelve pieces at revision 2. A correction says ten per case. In this
+    example the consumer checks the source and event ID first, then compares revisions for the same delivery item. A new event
+    ID alone cannot authorise replacing 24 pieces with 20.
+  citation: https://github.com/cloudevents/spec/blob/v1.0.2/cloudevents/spec.md
+  reference: CloudEvents 1.0.2 event identity
+  prompt: What changed on the corrected event?
+  mode: trace
+  stages: Event ID|Revision|Replace
+  cases:
+  - label: Same ID
+    at: 0
+    finding: The payload changed under an existing event identity.
+    summary: Is this an ordinary redelivery?
+    detail: The original event described twelve pieces per case. The same source and ID now describe ten. Keep the saved 24
+      pieces and ask the producer to resolve the conflicting records.
+  - label: New ID
+    at: 1
+    finding: Two different quantities claim revision 2.
+    summary: Why does the fresh ID fail to settle it?
+    detail: The corrected event has a distinct identity, but the item revision is unchanged. In this snapshot contract, flag
+      the conflict and retain the accepted quantity until the producer supplies an authoritative revision.
+  - label: New ID + rev
+    at: 2
+    finding: Revision 3 replaces the saved quantity with 20 pieces.
+    summary: Why does the consumer keep only twenty?
+    detail: The corrected event has a new ID and a later revision. Two cases of ten replace the previous snapshot. Adding
+      twenty to the previous quantity would count the same delivery twice.
+  related_example: /atlas/concepts/rest-vs-odata-vs-soap-vs-idoc-vs-events/#notification-read-time
+  related_label: Compare a change notification with a later read of the order
 ---
 
 # Event contracts for SAP integrations: payloads, versions and consumers
 
-An event contract is the agreement that lets a consumer interpret a notification and decide what it can safely do next. A schema is part of the agreement, but a valid payload alone does not explain the business occurrence, delivery behavior or recovery process.
+A warehouse sends two notifications about the same delivery item. The first says 24 pieces. The second says two cases. Should the tracking application add the second quantity, replace the first, or leave the item alone?
 
-For example, a notification that a delivery changed does not necessarily contain the complete delivery, guarantee that notifications arrive in order, or prove that a warehouse has processed the change. The producer and consumers need to agree on those boundaries before implementation.
+An event contract tells the consumer how to interpret what happened. Specify the unit, whether the payload carries a complete state or an adjustment, and which identifiers distinguish a redelivery from a correction. A schema check can succeed in all three situations.
+
+Worked example · [Decide which delivery revision to accept](#snapshot-conflict)
 
 ## What to record in the contract
 
@@ -64,7 +99,9 @@ SAP's [S/4HANA on-premise business-event documentation](https://help.sap.com/doc
 
 Suppose a producer sends a hypothetical `delivery.changed` notification to a tracking consumer. The contract says which source and delivery reference identify the object, which fields are present, whether the message is a change notification or a full snapshot, and which authorized API supplies further details. The tracking team records how it detects a duplicate and how it reconciles state after an outage.
 
-If a new optional field appears, the payload may remain readable for a tolerant consumer, but that does not prove the consumer's business logic is correct. Test the actual writer and reader versions, validation rules and behavior. Conversely, a changed meaning or a new required field can break a consumer even if a format checker accepts part of the payload.
+Test a change with two readers. Give the old reader a payload that still contains a number but now measures cases. If it silently treats two cases as two pieces, a structural check has missed a business error. Run both reader versions against a known quantity and compare the saved result. The snapshot rules in the following example belong to the illustrative contract used in the exercise below.
+
+{% include study-comparison.html %}
 
 ## Plan changes and recovery together
 

@@ -913,5 +913,313 @@
       14,
       100
     ]
+  },
+  {
+    "file": "atlas/diagnostics/sap-billing-block-analysis.md",
+    "anchor": "chairs-billed",
+    "question": "How many chairs still need a billing decision if the customer reports a missing invoice?",
+    "answers": [
+      "Check the billing prerequisites for all 20 chairs.",
+      "Eight chairs remain outside the invoice.",
+      "The full quantity already has invoice coverage."
+    ],
+    "plots": [
+      0,
+      60,
+      100
+    ]
+  },
+  {
+    "file": "atlas/diagnostics/sap-business-partner-replication-diagnostics.md",
+    "anchor": "partner-address-version",
+    "question": "Where did the new supplier address disappear during Business Partner replication?",
+    "answers": [
+      "The outbound message lacks the new address.",
+      "The message contains Unit 9. The target still holds Unit 4.",
+      "The target holds Unit 9. Purchasing still sees Unit 4."
+    ],
+    "plots": [
+      "Source",
+      "Message",
+      "Target"
+    ]
+  },
+  {
+    "file": "atlas/diagnostics/sap-mdg-to-s4-replication-diagnostics.md",
+    "anchor": "receiver-selection",
+    "question": "How many material changes should reach the second MDG receiver with a plant B filter?",
+    "answers": [
+      "The counts agree. The keys may still differ.",
+      "At least three expected updates are missing.",
+      "Six expected updates are missing."
+    ],
+    "plots": [
+      50,
+      75,
+      100
+    ]
+  },
+  {
+    "file": "atlas/diagnostics/sap-odata-service-diagnostics.md",
+    "anchor": "odata-change-sets",
+    "question": "How many edits survive one failed change set in an OData V2 batch?",
+    "answers": [
+      "C rejects the whole group, including A and B.",
+      "A succeeds alone. B fails with C.",
+      "A and B succeed together. Only C fails."
+    ],
+    "plots": [
+      0,
+      33,
+      67
+    ]
+  },
+  {
+    "file": "atlas/diagnostics/sap-qrfc-trfc-diagnostics.md",
+    "anchor": "queue-blockers",
+    "question": "How many qRFC failures are behind twelve stalled units in independent queues?",
+    "answers": [
+      "One failed unit holds up eleven others.",
+      "Three failed units hold up nine others.",
+      "All twelve units failed at the head of separate queues."
+    ],
+    "plots": [
+      8,
+      25,
+      100
+    ]
+  },
+  {
+    "file": "atlas/concepts/order-to-cash.md",
+    "anchor": "payment-application",
+    "question": "Why is a €600 invoice still open after the bank received a €600 payment?",
+    "answers": [
+      "The bank entry alone leaves the whole invoice to reconcile.",
+      "The net amount left to resolve is €100.",
+      "The payment covers the full amount."
+    ],
+    "plots": [
+      0,
+      83,
+      100
+    ]
+  },
+  {
+    "file": "atlas/concepts/sap-atp-is-not-inventory.md",
+    "anchor": "stock-in-scope",
+    "question": "Why does ATP cover only 30 of 40 units when inventory shows 100?",
+    "answers": [
+      "Half the request is covered.",
+      "Ten units of the request remain uncovered.",
+      "The eligible balance covers the whole request."
+    ],
+    "plots": [
+      50,
+      75,
+      100
+    ]
+  },
+  {
+    "file": "atlas/sap/sap-partner-determination-failures.md",
+    "anchor": "ship-to-origin",
+    "question": "Why does a sales order item have ship-to S2 instead of S1?",
+    "answers": [
+      "Sales already proposed S2 when the order was created.",
+      "The proposal was S1. The saved header contains S2.",
+      "The header still shows S1. Only the item under review differs."
+    ],
+    "plots": [
+      "Proposal",
+      "Header",
+      "Item"
+    ]
+  },
+  {
+    "file": "atlas/concepts/data-mesh-for-sap-landscapes.md",
+    "anchor": "missing-order-item",
+    "question": "Who owns the investigation when a sales order item is missing from the finance report in a data mesh?",
+    "answers": [
+      "Sales needs to check the published item set.",
+      "The item exists in the product but Finance cannot see it.",
+      "Finance can read the item through the share."
+    ],
+    "plots": [
+      "Product",
+      "Share",
+      "Report"
+    ]
+  },
+  {
+    "file": "atlas/sap/development-patterns/delta-aware-merge.md",
+    "anchor": "omitted-property",
+    "question": "Why did an OData PATCH email update erase an omitted phone number?",
+    "answers": [
+      "The client sent a blank phone property.",
+      "The request omitted the phone. The mapper supplied a blank.",
+      "The mapped changes contain only the email address."
+    ],
+    "plots": [
+      "Request",
+      "Map",
+      "Write"
+    ]
+  },
+  {
+    "file": "atlas/concepts/event-contracts.md",
+    "anchor": "snapshot-conflict",
+    "question": "Can a corrected delivery event replace 24 pieces with 20 at the same revision?",
+    "answers": [
+      "The payload changed under an existing event identity.",
+      "Two different quantities claim revision 2.",
+      "Revision 3 replaces the saved quantity with 20 pieces."
+    ],
+    "plots": [
+      "Event ID",
+      "Revision",
+      "Replace"
+    ]
+  },
+  {
+    "file": "atlas/concepts/integration-pattern-decision-matrix.md",
+    "anchor": "file-poll-deadline",
+    "question": "When must an SFTP poll collect the file to confirm the order by 16:00?",
+    "answers": [
+      "The decision reaches the clerk with five minutes to spare.",
+      "The decision arrives exactly at 16:00.",
+      "The earliest planned confirmation is 16:05."
+    ],
+    "plots": [
+      100,
+      67,
+      33
+    ],
+    "reference": {
+      "label": "Need 10",
+      "percent": 67
+    }
+  },
+  {
+    "file": "atlas/concepts/rest-vs-odata-vs-soap-vs-idoc-vs-events.md",
+    "anchor": "notification-read-time",
+    "question": "Why does a later OData read show six units after an order event for twelve?",
+    "answers": [
+      "The read still matches the first change.",
+      "The read includes the first reduction.",
+      "The read includes both reductions."
+    ],
+    "plots": [
+      100,
+      67,
+      50
+    ]
+  },
+  {
+    "file": "atlas/concepts/sap-integration-architecture.md",
+    "anchor": "connector-impact",
+    "question": "How many SAP flows stop when one Cloud Connector goes offline?",
+    "answers": [
+      "Order submission loses its route.",
+      "The two calls share a point of failure.",
+      "Every flow in the exercise loses connectivity."
+    ],
+    "plots": [
+      25,
+      50,
+      100
+    ]
+  },
+  {
+    "file": "atlas/sap/sap-integration-suite.md",
+    "anchor": "customer-region-rejection",
+    "question": "Where did SAP Integration Suite reject the customer region update?",
+    "answers": [
+      "The API policy refused the call.",
+      "The integration flow could not translate the region.",
+      "The target application rejected the mapped value."
+    ],
+    "plots": [
+      "API",
+      "Mapping",
+      "S/4HANA"
+    ]
+  },
+  {
+    "file": "atlas/ai-operations/ai-agent-for-sap-support.md",
+    "anchor": "replication-proof",
+    "question": "How can a support agent verify which customer change a successful replication message carried?",
+    "answers": [
+      "Only the source change is confirmed for NEW.",
+      "The message carries the current change ID, but the target still shows OLD.",
+      "A later read of the mapped customer shows NEW."
+    ],
+    "plots": [
+      "Change",
+      "Message",
+      "Target"
+    ]
+  },
+  {
+    "file": "_blog/clean-core-does-not-mean-zero-complexity-in-sap-operations.md",
+    "anchor": "extension-handoff",
+    "question": "Who investigates a missing approval when a clean-core SAP BTP extension reads the wrong order amount?",
+    "answers": [
+      "The saved item already differs from the buyer’s request.",
+      "The order contains €6,000 but the API response shows €4,000.",
+      "The extension received €6,000 and evaluated €4,000."
+    ],
+    "plots": [
+      "Order",
+      "API",
+      "Rule"
+    ]
+  },
+  {
+    "file": "_blog/the-safest-sap-support-tasks-to-automate-first.md",
+    "anchor": "job-monitor-coverage",
+    "question": "How do I check monitoring coverage when all visible nightly jobs succeeded?",
+    "answers": [
+      "A third of the schedule is still unaccounted for.",
+      "One expected run still lacks a result.",
+      "All scheduled runs have a successful execution record."
+    ],
+    "plots": [
+      67,
+      92,
+      100
+    ]
+  },
+  {
+    "file": "_blog/what-managers-should-know-before-adding-ai-to-sap-support.md",
+    "anchor": "escalation-misses",
+    "question": "How can a support pilot achieve 96% accuracy and still miss every required escalation?",
+    "answers": [
+      "The assistant escalated every case that required review.",
+      "One uncertain posting escaped review.",
+      "The assistant missed every required escalation."
+    ],
+    "plots": [
+      100,
+      75,
+      0
+    ]
+  },
+  {
+    "file": "_blog/where-automation-actually-makes-sense-in-sap-ams.md",
+    "anchor": "exception-capacity",
+    "question": "How many reconciliation exceptions can one analyst review before dispatch?",
+    "answers": [
+      "Half the review window remains.",
+      "The last review ends exactly at dispatch time.",
+      "Five deliveries still need review at dispatch time."
+    ],
+    "plots": [
+      33,
+      67,
+      100
+    ],
+    "reference": {
+      "label": "Available 60",
+      "percent": 67
+    }
   }
 ]

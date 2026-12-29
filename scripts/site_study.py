@@ -38,6 +38,8 @@ class StudyPage(desk.Article):
         if (parent and self.current and "hidden" not in a and a.get("aria-hidden") != "true"
                 and "data-nosnippet" not in a):
             signals = self.current["signals"]
+            if tag == "details" and "data-case" in a:
+                self.current["choices"].append((a["data-case"], a.get("data-finding")))
             if tag == "details" and "study-answer" in a.get("class", "").split() and a.get("name"):
                 self.answer_groups[a["name"]] += 1
                 self.current["answer_names"].add(a["name"])
@@ -53,7 +55,7 @@ class StudyPage(desk.Article):
             if tag == "h3" and not a.get("id") and self.current:
                 return
             self.current = dict(anchor=a.get("id") or container, container=container,
-                                heading="", signals=set(), links=set(), answer_names=set())
+                                heading="", signals=set(), links=set(), answer_names=set(), choices=[])
             self.blocks.append(self.current)
 
     def handle_endtag(self, tag):
@@ -113,6 +115,12 @@ def inspect(html, url, paragraphs, example=None, source=None, reviews=()):
         target = url + "#" + anchor
         parts = [n for n in nodes if isinstance(n, dict) and n.get("@id") == target]
         block = next((b for b in page.blocks if b["anchor"] == anchor), None)
+        if block and example.get("cases"):
+            # Jekyll and PyYAML can coerce clock labels differently. Compare
+            # the actual button inputs with the author's text, in case order.
+            expected = [(c["label"], c["finding"]) for c in example["cases"]]
+            if block["choices"] != expected or any(not isinstance(label, str) for label, _ in expected):
+                raise ValueError(f"Check rendered choices and findings at {target}. Quote times and numeric labels.")
         text = example["description"]
         visible = [s for s in page.sections if s["anchor"] == anchor and text in s["paragraphs"]]
         if (not source or not source.startswith("https://") or not block or page.ids[anchor] != 1

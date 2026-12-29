@@ -10,7 +10,7 @@ og_image_height: 630
 og_image_alt: "Trace source and selection, outbound message, transport, and target processing. A message handoff does not establish the target business result."
 description: "A source-backed SAP Business Partner replication guide for DRF selection, SOAP or ALE delivery, confirmations, key mapping, and duplicates."
 permalink: /atlas/diagnostics/sap-business-partner-replication-diagnostics/
-last_modified_at: 2026-12-25
+last_modified_at: 2026-12-29
 atlas_section: diagnostics
 domain: SAP AMS
 subdomain: Master data and MDG
@@ -49,6 +49,39 @@ related:
   - /atlas/data-quality/master-data-governance-failure-modes/
 robots: index,follow
 sitemap: true
+study_example:
+  comparison: true
+  anchor: partner-address-version
+  name: Where did the new supplier address disappear?
+  description: A supplier moved from Unit 4 to Unit 9. Purchasing still sees Unit 4. In this Business Partner replication
+    example, compare the same address usage and effective date under the mapped partner keys. Follow Unit 9 from the active
+    source through the outbound message to the target record.
+  citation: https://help.sap.com/docs/SAP_S4HANA_ON-PREMISE/44e06f22436c43e582db6ccd5250e29b/511df2733fab4fcba3c1b0eaae97b0c8.html
+  reference: SAP Business Partner partial data model for S/4HANA on-premise
+  prompt: Where can you last confirm Unit 9?
+  mode: trace
+  stages: Source|Message|Target
+  cases:
+  - label: Source
+    at: 0
+    finding: The outbound message lacks the new address.
+    summary: Did the sender owe this field?
+    detail: Check which address segments this receiver should get. Compare the active version with the message from that
+      run. A partial update can legitimately omit an unchanged segment.
+  - label: Message
+    at: 1
+    finding: The message contains Unit 9. The target still holds Unit 4.
+    summary: Can the sender close the case?
+    detail: Match the outbound reference to inbound processing and inspect the application result. A delivered message can
+      still fail validation. Check for a later change to the same record.
+  - label: Target
+    at: 2
+    finding: The target holds Unit 9. Purchasing still sees Unit 4.
+    summary: Which address did the buyer actually read?
+    detail: Trace the address on the purchase document and when the buyer created it. Compare its partner, address usage
+      and date with the updated record before considering another send.
+  related_example: /atlas/diagnostics/sap-mdg-to-s4-replication-diagnostics/#receiver-selection
+  related_label: Check which changes the receiver should have received
 ---
 <nav class="breadcrumbs" aria-label="Breadcrumb">
   <ol>
@@ -63,11 +96,12 @@ sitemap: true
   <header class="note-header">
     <p class="eyebrow">Atlas Diagnostic</p>
     <h1>SAP business partner replication diagnostics</h1>
-    <p class="note-subtitle">Trace one business partner from replication scope to the target object, without confusing source selection, transport, inbound processing, and cross-system identity.</p>
+    <p class="note-subtitle">A supplier can exist in both systems and still have two different addresses. Trace one changed field through the message and the receiving application.</p>
     <div class="atlas-pill-row">{% include atlas/status-badge.html %}</div>
   </header>
 
   <div class="note-body">
+    <p>Worked example · <a href="#partner-address-version">Trace a supplier’s new address</a></p>
     {% include article-visual.html %}
     <h2 id="listen-first-unproven-boundary">Listen: the first missing piece of evidence</h2>
     <p>The principle is to diagnose a distributed process at its first unproven boundary. When an SAP Business Partner is replicated, a green message is a statement about one step, not a certificate for the entire business process. Before we send the data again, we should know what was selected, what was sent, what the receiver did with it, and which business object was affected. This principle helps us solve the incident without accidentally creating a second one.</p>
@@ -187,12 +221,16 @@ print(f"{len(cases)} cases passed")
     <p>The replication model answers who should receive which business object under which filters. The outbound implementation determines how that object is prepared and sent. Object Replication Status and its replication log can then show the progress and result of a replication run for a business object and business system.</p>
     <p>Once an outbound message exists, switch from configuration to runtime evidence. For SOAP-based BP replication, SAP documents the <code>BusinessPartnerSUITEBulkReplicateRequest</code> service and message monitoring in <code>SRT_MONI</code>. For ALE, follow the actual IDoc control record and status history. Do not keep changing DRF filters after the correct object and target have already produced a message.</p>
 
+
+{% include study-comparison.html %}
+
     <h2>When the BP exists but some data is missing</h2>
     <p>An incomplete target BP is not automatically a transport failure. The current SOAP Business Partner service has segment-level behavior, and SAP supports partial-data handling through DRF segment filters and Complete Transmission Indicators (CTI). A role, tax number, address usage, customer sales-area partner function, or another segment may therefore be absent because it was outside the selected payload scope or handled differently by the target.</p>
     <p>Compare the source data, the outbound payload, and the target result at the first missing segment. If the field was not sent, investigate selection or service scope. If it was sent but rejected or transformed, move to target validation, value mapping, or application logic.</p>
     <p>Relationships also deserve their own trace. SAP exposes separate SOAP services for Business Partner relationships, and relationship processing can depend on the main BP message. A BP that exists correctly while its contact or other relationship is missing is therefore a different incident from a missing BP header.</p>
 
     <h2>Identity must be proven before a resend</h2>
+    <p>Keep the sender key and receiver key side by side. If two records share the same name, compare the actual mapping used by this message. A second send to the wrong key can repeat a perfectly successful update on the wrong partner.</p>
     <p>Different BP numbers across systems can be intentional. Key mapping records that the source and receiver identifiers represent the same business object. SAP's SOAP confirmation service can return the receiver BP identifiers together with replication status, which is useful evidence when the target uses a different number.</p>
     <p>This makes blind resends risky. If the first message created a target BP but the confirmation or key mapping did not complete as expected, another send may not follow the same identity path. Before replaying, establish whether a target object already exists, which source and receiver IDs are linked, and whether the previous confirmation was processed. For deeper identity analysis, use the <a href="/atlas/diagnostics/sap-key-mapping-diagnostics/">SAP Key Mapping Diagnostics</a>.</p>
 

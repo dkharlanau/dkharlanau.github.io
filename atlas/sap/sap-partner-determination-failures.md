@@ -14,7 +14,7 @@ verified: true
 review_method: agent_source_review
 level: 2
 last_reviewed: 2026-12-12
-last_modified_at: 2026-12-25
+last_modified_at: 2026-12-29
 tags:
   - order-to-cash
   - sap-sd
@@ -31,6 +31,39 @@ h1: SAP partner determination in Sales
 subtitle: Sold-to, ship-to, bill-to, and payer are document roles. Partner determination decides which roles are required and where their partners come from.
 sitemap: true
 author: Dzmitryi Kharlanau
+study_example:
+  comparison: true
+  anchor: ship-to-origin
+  name: Why does this sales order item have ship-to S2 instead of S1?
+  description: In this example the customer requested ship-to S1 but item 20 shows S2. Compare the original ship-to proposal
+    with the saved sales order header and the effective partner for item 20. The first appearance of S2 tells you which
+    record to investigate. It cannot tell you who changed it.
+  citation: https://learning.sap.com/courses/fundamental-customizing-in-sap-s-4hana-sales/configuring-partner-functions-and-a-partner-determination-procedure_b9d77500-5034-440e-86bb-883b1961fc51
+  reference: SAP Learning on partner functions and determination in S/4HANA Sales
+  prompt: Where does S2 first appear?
+  mode: trace
+  stages: Proposal|Header|Item
+  cases:
+  - label: Proposal
+    at: 0
+    finding: Sales already proposed S2 when the order was created.
+    summary: Which source supplied the proposal?
+    detail: Check the partner procedure and its source in the original sales area. Compare the relationship valid then
+      with the reference document, if one was used.
+  - label: Header
+    at: 1
+    finding: The proposal was S1. The saved header contains S2.
+    summary: Did a user override the partner?
+    detail: Compare the inbound order, any reference values and the change history. The difference alone cannot distinguish
+      an integration input from a permitted manual edit.
+  - label: Item 20
+    at: 2
+    finding: The header still shows S1. Only the item under review differs.
+    summary: Which item value should I trust?
+    detail: Check whether the service returns effective partners or only item-specific entries. Verify the item assignment
+      in the document before changing a relationship that other orders use.
+  related_example: /atlas/sap/development-patterns/delta-aware-merge/#omitted-property
+  related_label: Find where a partial update first acquired a blank value
 ---
 <nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/atlas/">Knowledge Atlas</a></li><li><a href="/atlas/sap/">SAP</a></li><li aria-current="page">Partner Determination in Sales</li></ol></nav>
 
@@ -43,6 +76,7 @@ author: Dzmitryi Kharlanau
 </header>
 
 <div class="note-body">
+    <p>Worked example · <a href="#ship-to-origin">Find the first appearance of ship-to S2</a></p>
 <p>This guide concerns partner determination in SAP Sales. Procedure assignment, available apps and redetermination behavior depend on the document, deployment, release and configuration. A partner role or BP record existing alone is not proof of the value used on a specific order.</p>
 
 <h2 id="listen-role-context-source-record">Listen: role, context, source and record</h2>
@@ -206,7 +240,7 @@ print(f&quot;{n} illustrative partner-context checks passed&quot;)
 <h3>The procedure defines which roles belong in the document</h3>
 <p>A <strong>partner determination procedure</strong> groups the partner functions that are relevant for a business object. In Sales, procedures can be assigned to contexts such as customer master records, sales document types, billing documents, or item categories. The procedure can define whether a partner function is mandatory and whether users are allowed to change it in the document.</p>
 
-<p>So when a partner is missing, we separate two questions. First: should this partner function exist in this document at all? That is a procedure/configuration question. Second: if the function belongs here, which partner should fill it? That is usually a master-data and determination question.</p>
+<p>Start by checking which partner functions the procedure requires for this document or item. Then check the source assigned to the unexpected role. For example, an order that requires a payer can still propose the wrong payer from an otherwise valid customer relationship.</p>
 
 <h3>Customer master data supplies the normal relationship</h3>
 <p>SAP documentation describes partner relationships as being maintained in customer master data and then proposed into sales documents. In the common case, the sold-to party has the related ship-to, bill-to, and payer partners maintained for the relevant sales context. In the documented common pattern, those relationships can be proposed into the document according to partner determination. Other configured sources can also be used, so trace the actual determination sequence.</p>
@@ -226,8 +260,10 @@ print(f&quot;{n} illustrative partner-context checks passed&quot;)
 <p>A good explanation sounds like this: “The order requires a ship-to partner, but the sold-to customer did not provide the expected ship-to relationship for this sales area,” or “The correct payer exists in master data, but the document already contains a manually changed payer.” That tells us which layer owns the correction.</p>
 
 <h3>Illustrative trace: unexpected ship-to</h3>
-<p>In this example, an order in sales area A contains ship-to S2, but the requester expected S1. Record the order/item, partner function, sales area and document history; check whether the value is at header or item level. Compare the active procedure and source sequence with the applicable customer master data and any reference document. If the document value was changed, establish by whom and under which permitted process. A current master-data value alone cannot establish what was determined when the order was created.</p>
-<p>Ask the Sales and master-data owners to decide whether the document, source data or configuration is wrong. Retest the relevant path in an appropriate environment; do not change a partner merely to remove a subsequent delivery error.</p>
+<p>A requester expected ship-to S1 in sales area A. The delivery team sees S2. Before anyone updates the customer master, identify the sales order item behind the delivery and retrieve the partner records as they stood at creation. A current master record cannot reconstruct the original proposal.</p>
+<p>If the original proposal was never recorded, mark that step unknown. A test order under today’s settings establishes current behavior. It cannot prove what a user saw on the original order.</p>
+
+{% include study-comparison.html %}
 
 <h2>Sources</h2>
 <ul>

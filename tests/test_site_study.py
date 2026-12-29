@@ -23,6 +23,20 @@ def example_html():
             f'<table></table><a href="{SOURCE}">Check</a></section></main>')
 
 
+def test_study_matches_choice_labels_and_findings_even_when_yaml_parsers_disagree():
+    cases = [dict(label="09:02", finding="Twelve units."), dict(label="09:07", finding="Eight units.")]
+    html = example_html().replace("<table></table>", "".join(
+        f'<details data-case="{c["label"]}" data-finding="{c["finding"]}"></details>' for c in cases))
+
+    def inspect(text):
+        return study.inspect(text, URL, {"scope": [TEXT]}, dict(EXAMPLE, cases=cases), SOURCE)
+
+    inspect(html)
+    for broken in (html.replace("09:02", "542.0"), html.replace("Eight units.", "Twelve units.")):
+        with pytest.raises(ValueError, match="rendered choices"):
+            inspect(broken)
+
+
 def test_study_example_requires_same_visible_passage_source_and_schema():
     def check(html, paragraphs=None):
         return study.inspect(html, URL, {"scope": [TEXT]} if paragraphs is None else paragraphs, EXAMPLE, SOURCE)

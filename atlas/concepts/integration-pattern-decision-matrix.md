@@ -13,8 +13,8 @@ status: reviewed
 verified: true
 review_method: agent_source_review
 last_reviewed: 2026-12-13
-last_modified_at: 2026-12-27
-content_updated_at: 2026-12-27
+last_modified_at: 2026-12-29
+content_updated_at: 2026-12-29
 search_intent: "How do I choose an SAP integration pattern for a business requirement?"
 related:
   - /atlas/concepts/point-to-point-vs-middleware-vs-event-bus/
@@ -23,11 +23,51 @@ related:
   - /atlas/concepts/data-federation/
   - /atlas/concepts/retry-and-error-handling/
   - /atlas/concepts/integration-ownership-model/
+study_example:
+  comparison: true
+  anchor: file-poll-deadline
+  name: Can a scheduled file still meet the 16:00 promise?
+  description: A clerk promises an order decision by 16:00. In this example the file is ready before collection. Validation
+    and confirmation take ten minutes after the first successful SFTP poll. Subtract the poll time from 16:00 to find the
+    available window. A poll after 15:50 leaves too little time.
+  citation: https://help.sap.com/docs/cloud-integration/sap-cloud-integration/configure-sftp-sender-adapter
+  reference: SAP Cloud Integration SFTP sender adapter
+  prompt: When does the file get picked up?
+  mode: measure
+  maximum: 15
+  unit: min available
+  benchmark: 10
+  benchmark_label: Need
+  cases:
+  - label: '15:45'
+    value: 15
+    finding: The decision reaches the clerk with five minutes to spare.
+    summary: Could a small delay fit?
+    detail: Ten minutes of work finish at 15:55. A delay of up to five minutes still fits if the remaining steps take exactly
+      as long as planned.
+  - label: '15:50'
+    value: 10
+    finding: The decision arrives exactly at 16:00.
+    summary: What should the team measure?
+    detail: There is no time left for a retry. Check how often files are incomplete at collection and how long the slowest
+      confirmation actually takes.
+  - label: '15:55'
+    value: 5
+    finding: The earliest planned confirmation is 16:05.
+    summary: Which part of the design needs to change?
+    detail: An earlier collection could work if the file is ready. Otherwise assess a faster decision path or agree a later
+      deadline with the customer.
+  related_example: /atlas/concepts/sap-integration-architecture/#connector-impact
+  related_label: Check which other flows depend on the same connection
 ---
 
 # SAP integration pattern decision matrix
 
-Choose an integration pattern from the business outcome and its failure conditions, not from a protocol's reputation for being fast or reliable. A single process can use a synchronous API for a decision, an event for later notification and replication for analytics. The candidates below describe interactions; REST, OData, SOAP and IDoc are interface technologies or formats that can appear within a broader design.
+An order clerk can promise a decision now, or give the customer a receipt and promise an answer by 16:00. Those two sentences lead to different integration designs. Write down the exact words the clerk may use when the order system is slow.
+
+One process can use a synchronous API for a decision, an event for notification and replication for analytics. Decide which task each exchange serves before choosing an interface such as OData, SOAP or IDoc.
+
+Worked example · [Test the 16:00 deadline](#file-poll-deadline)
 
 ## Compare candidates against the requirement
 
@@ -59,9 +99,11 @@ A reporting team may also need order history in a data platform. A supported rep
 - **An event is a notification contract.** SAP describes S/4HANA business events as notifications and documents their payload schemas in its [business-event guide](https://help.sap.com/docs/SAP_S4HANA_ON-PREMISE/8308e6d301d54584a33cd04a9861bc52/8cbf952e55364254be2da77aa1342aa5.html). Check the actual event and release; do not assume its payload contains a full business object.
 - **A file schedule is part of the contract.** SAP Cloud Integration's [SFTP sender adapter](https://help.sap.com/docs/cloud-integration/sap-cloud-integration/configure-sftp-sender-adapter) can poll on a schedule. The teams still need agreement on file readiness, completeness and recovery.
 
+{% include study-comparison.html %}
+
 ## Record the decision
 
-For each interface, write down the business outcome, candidate pattern, source and target, timing and consistency requirement, contract owner, supported product capabilities, monitoring evidence and recovery owner. Note any rejected option and the requirement it could not meet. Revisit the decision when consumer count, data volume, source support or the business deadline changes.
+For each interface, write down the business outcome, candidate pattern, source and target, timing and consistency requirement, contract owner, supported product capabilities, monitoring evidence and recovery owner. For a scheduled transfer, record the latest safe collection time and who handles an incomplete file at that point. Keep the rejected option and the requirement it could not meet alongside the decision. Revisit the decision when consumer count, data volume, source support or the business deadline changes.
 
 The [topology comparison](/atlas/concepts/point-to-point-vs-middleware-vs-event-bus/) explains when direct connections, middleware and brokers can be combined. The [integration ownership working draft](/atlas/concepts/integration-ownership-model/) explores how to assign the operational decisions.
 

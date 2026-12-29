@@ -36,8 +36,8 @@ related:
 - /atlas/concepts/idempotency/
 robots: index,follow
 sitemap: true
-last_modified_at: '2026-12-25'
-content_updated_at: '2026-12-25'
+last_modified_at: '2026-12-29'
+content_updated_at: '2026-12-29'
 search_intent: What does SAP Integration Suite do and when should I use its capabilities?
 level: 2
 review_method: agent_editorial_review
@@ -58,6 +58,39 @@ source_links:
   url: https://help.sap.com/docs/SAP_INTEGRATION_SUITE/9519789d5664487f8b9cd89eba514477/what-is-migration-tooling
 - title: SAP BTP Connectivity
   url: https://help.sap.com/docs/connectivity/sap-btp-connectivity-cf/e54cc8fbbb571014beb5caaf6aa31280.html
+study_example:
+  comparison: true
+  anchor: customer-region-rejection
+  name: Where did the customer region update stop?
+  description: A partner submits a customer region change through SAP Integration Suite. In this example API Management checks
+    the caller, Cloud Integration maps the region code and S/4HANA validates the customer update. The old region is still
+    visible. Match the request reference to the first explicit rejection before changing a rule.
+  citation: https://help.sap.com/docs/integration-suite/sap-integration-suite
+  reference: SAP Integration Suite capability overview
+  prompt: Which record explains the rejection?
+  mode: trace
+  stages: API|Mapping|S/4HANA
+  cases:
+  - label: Policy
+    at: 0
+    finding: The API policy refused the call.
+    summary: Should the mapping team change anything?
+    detail: The gateway recorded a denial before forwarding the request. Ask the API owner to compare the permitted operation
+      with the one requested. The mapper never received this attempt.
+  - label: Code lookup
+    at: 1
+    finding: The integration flow could not translate the region.
+    summary: Which value needs checking?
+    detail: The caller passed the API check. Compare the incoming country and region with the approved mapping for that pair.
+      Check whether the source value is valid before adding a conversion.
+  - label: Validation
+    at: 2
+    finding: The target application rejected the mapped value.
+    summary: Does that prove the target rule is wrong?
+    detail: Compare the actual mapped code with the country on the target record. An incorrect translation can produce a target
+      rejection. After correction, verify the saved customer region.
+  related_example: /atlas/concepts/integration-pattern-decision-matrix/#file-poll-deadline
+  related_label: Test whether a scheduled transfer can meet the promised deadline
 ---
 <nav class="breadcrumbs" aria-label="Breadcrumb">
   <ol>
@@ -77,6 +110,7 @@ source_links:
   </header>
 
   <div class="note-body">
+    <p>Worked example · <a href="#customer-region-rejection">Find where the region update stopped</a></p>
     <section>
     <h2 id="listen-contract-mediation-distribution-runtime">Listen: choose an integration capability for the business promise</h2>
     <p>The principle I would use when designing with SAP Integration Suite is to choose an integration capability for the business interaction we need, and then decide where that capability runs. Those are two separate decisions. We cannot choose a message processor, an API gateway, an event broker and a private runtime as though they were four alternative names for the same thing.</p>
@@ -195,12 +229,14 @@ print(&quot;23 illustrative integration boundary checks passed&quot;)
     </ul>
     </section>
 
-    <p>SAP Integration Suite is SAP's modular integration platform on SAP BTP. The important point is that it is not one middleware runtime with several names. Its capabilities solve different integration problems: Cloud Integration processes messages, API Management governs APIs, event capabilities broker asynchronous communication, Integration Advisor and Trading Partner Management support B2B work, and other capabilities cover areas such as non-SAP connectivity, data spaces, migration assessment, and private runtime requirements.</p>
+    <p>SAP Integration Suite brings several integration capabilities together on SAP BTP. A single customer update can pass through an API policy, a message transformation and an application check. To diagnose it, identify the decision each component made and the evidence it kept.</p>
 
-    <p>A useful design starts with the interaction we need rather than with the product menu. Are we moving a message between two applications, exposing a stable API to many consumers, distributing an event without waiting for a response, or managing partner-specific B2B agreements? Those choices lead to different artifacts, runtime behavior, and operational evidence.</p>
+    <p>For a different requirement, the design may need asynchronous event distribution, a partner agreement or private processing. Describe the interaction before choosing the runtime. Integration Advisor and Trading Partner Management support B2B work, while connectivity and runtime choices determine where and how the exchange can run.</p>
 
     <h2>Which capability fits the task?</h2>
     <p>In a customer-data integration example, a CRM update needs a field mapping before S/4HANA receives it. Cloud Integration can run that message flow. If a partner application also needs a governed endpoint, API Management can apply access and traffic policies to an API; it does not replace the message mapping or the target system’s business validation. The two capabilities can be used together when the requirements call for both.</p>
+
+{% include study-comparison.html %}
 
     <h2>Cloud Integration processes message flows</h2>
     <p>Cloud Integration is the message-processing capability. An integration flow receives a message through a sender adapter, applies steps such as routing, mapping, transformation, or calls to other systems, and sends the result through one or more receiver adapters. SAP provides adapters for SAP and non-SAP protocols and applications, while message monitoring records how deployed flows behave at runtime.</p>

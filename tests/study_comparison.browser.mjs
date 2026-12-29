@@ -76,6 +76,16 @@ try {
         assert.equal(await button.getAttribute('aria-pressed'),'true');
         assert.equal(await panel.locator('[aria-pressed=true]').count(),1);
         assert.ok((await status.innerText()).includes(result),name+' '+result);
+        if (name==='odata-change-sets') {
+          const items = panel.locator('.study-comparison__member');
+          const outcomes = [
+            ['A rejected','B rejected','C rejected'],
+            ['A saved','B rejected','C rejected'],
+            ['A saved','B saved','C rejected']
+          ];
+          assert.deepEqual(await items.evaluateAll(nodes => nodes.map(n => n.innerText.replace(/\s+/g,' '))),outcomes[i]);
+          assert.ok(await items.evaluateAll(nodes=>nodes.every(n=>n.scrollWidth<=n.clientWidth+1)));
+        }
         if (name==='allowance-cutover') {
           const pair = ['100 included, 20 chargeable','70 included, 50 chargeable'][i];
           assert.equal(await status.textContent(),pair+'. '+result);
@@ -200,6 +210,14 @@ try {
     console.log('PASS',url,windows,results.length,'cases, keyboard, reduced motion, JS off, schema');
   }
   if (!remote) {
+    const batch = '/atlas/diagnostics/sap-odata-service-diagnostics/';
+    await page.route('**'+batch,async r=>{
+      const response = await r.fetch();
+      await r.fulfill({response,body:(await response.text()).replace('data-members="A|B|C"','data-members="A|B|B"')});
+    });
+    await page.goto(baseUrl+batch);
+    assert.equal(await page.locator('.study-comparison').count(),0);
+    assert.equal(await page.locator('[data-case]').count(),3);
     const cost = (await readFile(fixtures.find(f=>f.anchor==='freight-break-even').file,'utf8'))
       .match(/^permalink: (\S+)/m)[1];
     await page.route('**'+cost,async r=>{
