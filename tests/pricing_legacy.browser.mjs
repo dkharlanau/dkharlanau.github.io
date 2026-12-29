@@ -21,6 +21,18 @@ try {
     const panel = page.locator('details[aria-label="Earlier pricing practice and reference links"]');
     await panel.locator('summary').first().click();
     await page.getByRole('heading', {name: 'Earlier reference links'}).waitFor({state: 'visible'});
+    const skill = panel.locator('details.study-skill').first();
+    await skill.locator('> summary').click();
+    const answer = skill.locator('details.study-answer').first();
+    await answer.locator('> summary').click();
+    const text = answer.locator('.study-answer__body p').first();
+    await text.waitFor({state:'visible'});
+    for (const [width,gutter] of [[390,16],[320,12]]) {
+      await page.setViewportSize({width,height:844});
+      const {x,width:measure} = await text.boundingBox();
+      assert.ok(Math.abs(x-gutter-10)<=1 && Math.abs(width-x-measure-gutter)<=1,
+        JSON.stringify({width,x,measure,javascriptEnabled}));
+    }
     assert.ok(await panel.locator('a[href="https://help.sap.com/docs/PRODUCT_ID/19d48293097f4a2589433856b034dfa5/27072c300bcb425586e8da6f133f7a6f.html"]').count());
     assert.ok(await panel.locator('a[href="https://stoolkit.blogspot.com/2020/03/pricing-explained.html"]').count());
     assert.equal(await page.evaluate(() => matchMedia('(scripting: enabled)').matches), javascriptEnabled);

@@ -9,7 +9,11 @@
  container:dkread/inline-size;background:var(--dk-paper);overflow-wrap:anywhere;
 }
 @media (max-width: 40rem) {
- .page-content > [data-dk-reader] { width:min(100%, calc(100vw - 2 * var(--reading-gutter))); }
+ .page-content > [data-dk-reader],
+ .page-content > [data-dk-reader] ~ details.research-canvas {
+   width:min(100%, calc(100vw - 2 * var(--reading-gutter)));
+   margin-inline:auto;
+ }
 }
 [data-dk-reader] *{box-sizing:border-box}
 [data-dk-reader] [hidden]{display:none!important}
