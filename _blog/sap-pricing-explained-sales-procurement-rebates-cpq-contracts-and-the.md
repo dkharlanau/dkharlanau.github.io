@@ -15,7 +15,7 @@ tags:
 canonical_url: https://dkharlanau.github.io/blog/sap-pricing-explained-sales-procurement-rebates-cpq-contracts-and-the/
 status: reviewed
 verified: true
-last_modified_at: 2026-12-03
+last_modified_at: 2026-12-29
 last_reviewed: 2026-12-03
 robots: index,follow
 sitemap: true
@@ -31,31 +31,45 @@ reading_sections:
   - {label: "Rating versus billing", id: "rating-versus-billing"}
   - {label: "How to choose the right solution", id: "part-x-how-to-choose-the-right-solution"}
   - {label: "Product documentation", id: "sources-and-further-reading"}
+study_example:
+  comparison: true
+  anchor: scale-break
+  name: Why can one extra unit lower the order total?
+  description: Consider an illustrative price scale. The first price is €10 per unit. From 100 units the price is €9 for every
+    unit in the order. So 99 units cost €990 and 100 cost €900. A scale that discounts only the units from the threshold onwards
+    would give a different total.
+  citation: https://learning.sap.com/courses/configuring-pricing-in-sap-s-4hana-sales/introducing-the-condition-technique_dce0f313-dee6-470e-8851-3f1773cb5d45
+  reference: The condition technique in SAP sales pricing
+  prompt: Which quantity is priced under the all-units rule?
+  mode: measure
+  maximum: 1000
+  unit: EUR before tax
+  cases:
+  - label: 99 units
+    value: 990
+    finding: The order is one unit below the break.
+    summary: Which quantity should I inspect?
+    detail: Check the quantity and unit used to select the scale. In this example the order holds one item and the pricing
+      quantity is 99. A conversion or grouping rule would change the test.
+  - label: 100 units
+    value: 900
+    finding: The new rate applies to all 100 units.
+    summary: Why is the difference €90?
+    detail: The extra unit costs €9 and the first 99 each become €1 cheaper. That saves €99 and adds €9. If only the hundredth
+      unit earned the new rate, the total would be €999.
+  - label: 101 units
+    value: 909
+    finding: The next unit adds €9 to the total.
+    summary: How do I test the boundary?
+    detail: Keep the customer, currency and pricing date fixed. Compare the selected rate and the line value below, at and
+      above the threshold before investigating tax or rounding.
+  related_example: /blog/how-to-design-a-sales-solution-for-subscription-and-usage-based-offers/#allowance-cutover
+  related_label: Compare a usage allowance across two price periods
 ---
 
-A company has a pricing problem.
+A buyer orders one extra unit and the total price falls. A supplier invoice includes freight that purchasing had not expected. Finance sees a rebate accrual that sales cannot reproduce. All three arrive as pricing tickets. Each calls for different evidence.
 
-Sales says that SAP calculates the wrong price.
-
-Procurement says that purchase prices do not match negotiated contracts.
-
-Finance says that rebates are accrued incorrectly.
-
-Commercial managers maintain discounts in spreadsheets.
-
-Customer-specific prices are copied manually between systems.
-
-Suppliers send invoices with additional freight and commodity surcharges that were not visible when the purchase order was created.
-
-The company decides to implement a new pricing tool.
-
-This may solve part of the problem.
-
-It may also create another pricing engine that disagrees with SAP.
-
-The main difficulty is that “pricing” is not one process.
-
-It can mean:
+Start with the amount someone disputes. Find the transaction, the effective date and the agreement that should determine it. Then decide which pricing decision needs attention. That decision might involve any of the following activities.
 
 - calculating the price of a sales order;
 - negotiating a customer quote;
@@ -582,6 +596,8 @@ Do not create quantity discounts when larger quantities actually increase:
 - delivery splitting;
 - inventory risk;
 - special transport cost.
+
+{% include study-comparison.html %}
 
 ## Header and item conditions
 

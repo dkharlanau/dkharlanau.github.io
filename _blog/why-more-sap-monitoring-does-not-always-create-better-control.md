@@ -13,7 +13,7 @@ tags:
 canonical_url: https://dkharlanau.github.io/blog/why-more-sap-monitoring-does-not-always-create-better-control/
 status: reviewed
 verified: true
-last_modified_at: 2026-12-03
+last_modified_at: 2026-12-29
 last_reviewed: 2026-12-03
 robots: index,follow
 sitemap: true
@@ -29,25 +29,40 @@ reading_sections:
   - {label: "Metrics for monitoring effectiveness", id: "metrics-for-monitoring-effectiveness"}
   - {label: "SAP monitoring effectiveness checklist", id: "sap-monitoring-effectiveness-checklist"}
   - {label: "Product documentation", id: "sources-and-further-reading"}
+study_example:
+  comparison: true
+  anchor: missing-task-clock
+  name: How early can monitoring catch a missing warehouse task?
+  description: An order arrives at 09:00. A warehouse task should exist by 09:15 and the carrier cut-off is 10:00. If no task
+    appears, a check at 09:15 leaves 45 minutes to recover. A dashboard reviewed at 09:50 leaves ten. Both can report the
+    same missing task with very different consequences.
+  citation: https://help.sap.com/docs/cloud-alm/applicationhelp/business-process-monitoring
+  reference: Business process monitoring in SAP Cloud ALM
+  prompt: When does someone act on the missing task?
+  mode: measure
+  maximum: 60
+  unit: minutes elapsed
+  remainder: minutes left
+  cases:
+  - label: 09:15
+    value: 15
+    finding: The team has 45 minutes to recover.
+    summary: What makes this alert actionable?
+    detail: Show the order, the expected task, its due time and the warehouse owner. Check whether the order was cancelled
+      or held before treating the missing task as an incident.
+  - label: 09:50
+    value: 50
+    finding: Only ten minutes remain before the cut-off.
+    summary: Which metric hides the delay?
+    detail: A support clock started at 09:50 omits 35 minutes since the task became overdue. Record both timestamps and compare
+      the remaining time with a realistic recovery duration.
+  related_example: /blog/how-to-automate-sap-incident-triage-without-building-an-unreliable-ai/#triage-timeline
+  related_label: Match the first alert to the right delivery attempt
 ---
 
-A company has dashboards for almost everything.
+At 09:50 a warehouse supervisor notices that an order has no picking task. The carrier leaves at 10:00. Application health, background jobs and interface dashboards are all green. Which check could have bought the team more time?
 
-SAP system health is monitored. Background jobs are monitored. Interfaces are monitored. Cloud services are monitored. Users receive alerts by email, service desk tickets are created automatically, and technical teams meet every morning to review the latest failures.
-
-Still, an important delivery stops.
-
-The monitoring team sees green systems. The integration team sees successfully processed messages. The warehouse reports missing data. The business discovers the problem several hours later.
-
-Nothing was technically invisible.
-
-The organization simply monitored the wrong things separately.
-
-This is a common problem in modern SAP operations. Companies add more tools, more metrics and more alerts, but they do not always gain more control.
-
-Monitoring produces signals.
-
-Control requires someone to understand what those signals mean for the business, decide what must happen and verify that the process has recovered.
+Take the last successful order and record when its task appeared. Agree how late the next one can be, who will investigate a missing task and what evidence will close the alert.
 
 ## Monitoring and control are not the same
 
@@ -190,6 +205,8 @@ This is why end-to-end visibility matters. SAP describes Business Process Monito
 The product capability creates the possibility of better control.
 
 The organization still needs to define which outcomes matter and what an unhealthy process looks like.
+
+{% include study-comparison.html %}
 
 ## The second problem: monitoring grows without a design
 

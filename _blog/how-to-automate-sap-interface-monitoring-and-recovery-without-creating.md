@@ -15,7 +15,7 @@ tags:
 canonical_url: https://dkharlanau.github.io/blog/how-to-automate-sap-interface-monitoring-and-recovery-without-creating/
 status: reviewed
 verified: true
-last_modified_at: 2026-12-03
+last_modified_at: 2026-12-29
 last_reviewed: 2026-12-03
 robots: index,follow
 sitemap: true
@@ -31,41 +31,44 @@ reading_sections:
   - {label: "Visibility", id: "phase-1-visibility"}
   - {label: "SAP integration-recovery automation checklist", id: "sap-integration-recovery-automation-checklist"}
   - {label: "Product documentation", id: "sources-and-further-reading"}
+study_example:
+  comparison: true
+  anchor: two-recovery-owners
+  name: How did one failed interface create two orders?
+  description: In the 02:10 incident, the original request is still running when a second recovery job starts. Both attempts
+    can reach the receiver. Search by the external order reference before retrying. In this example a receiver with no duplicate
+    protection can create a second order even after the connection recovers.
+  citation: https://support.sap.com/en/alm/sap-cloud-alm/operations/expert-portal/integration-monitoring.html?anchorId=section
+  reference: Integration and exception monitoring
+  prompt: What did the receiver find?
+  mode: trace
+  stages: Send|In flight|Order
+  cases:
+  - label: Still running
+    at: 1
+    finding: The first attempt can still finish.
+    summary: Why pause the second recovery job?
+    detail: The original worker still owns a live attempt. Wait for its outcome or establish a safe stop with its owner. A
+      timeout in the sender cannot settle that question.
+  - label: One order
+    at: 2
+    finding: The receiver has already created an order.
+    summary: What if the interface still reports failure?
+    detail: Match the buyer reference, quantities and lines. If they agree, repair the missing acknowledgement and stop any
+      pending resend.
+  - label: No access
+    at: '?'
+    finding: The receiver outcome is unknown.
+    summary: Should a missing log trigger another send?
+    detail: Record who can check the receiver and when they will report back. Until then, keep the request out of automatic
+      replay.
+  related_example: /blog/how-to-modernize-sap-idoc-and-file-integrations-without-rewriting-the/#cutover-duplicate
+  related_label: Carry the order reference across an IDoc cutover
 ---
 
-An interface fails at 02:10.
+At 02:10 the sender loses contact with the receiver. A monitor retries the order. Another job restarts the flow while the original request is still running. By morning the connection is healthy and the buyer has two orders.
 
-The monitoring system detects the error and retries the message.
-
-The retry also fails.
-
-A second automation restarts the integration flow. The original message continues processing at the same time. Both attempts reach the target system.
-
-By morning, the interface is green.
-
-The customer order exists twice.
-
-From a technical perspective, the automation recovered the connection.
-
-From a business perspective, it created a new incident.
-
-This is the central risk in SAP integration automation: a successful technical action does not always produce a correct business outcome.
-
-Monitoring interfaces is relatively safe.
-
-Automatically recovering them requires much stronger control.
-
-The objective should not be:
-
-> Retry every failed message as quickly as possible.
-
-It should be:
-
-> Detect the failure, understand its type, determine whether recovery is safe, execute only within approved limits and verify the final business result.
-
-That is a complete automation loop.
-
-Anything less is only automated reprocessing.
+When I review an automatic recovery rule, I ask the team to show me how it recognises a completed order after a lost response. The answer determines whether the next step is a retry, a status check or a handoff to the business owner.
 
 ## Integration automation is not one use case
 
@@ -126,6 +129,8 @@ It should also know:
 - recovery restrictions.
 
 Without this context, automation can make a technical flow green while leaving the business process incomplete.
+
+{% include study-comparison.html %}
 
 ## The five main classes of integration failure
 

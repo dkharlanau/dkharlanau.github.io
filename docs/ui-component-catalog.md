@@ -463,6 +463,11 @@ Write a complete finding that makes sense without the highlighted label.
 * `measure` animates one non-negative integer `data-value` against a constant
   `data-max`. Specify the common `data-unit` and state the arithmetic in prose.
   The scale starts at zero. A position on this scale need not be a target.
+  For a partition, set `remainder` on the example. The shared include emits
+  `data-remainder` and the striped part represents the total minus the solid
+  part. Both labels must count the same population in the same units.
+  Keep the total fixed between cases. Never infer missing observations
+  from a partial count. See the warehouse productivity example.
 * `quantity` uses the request in the paragraph's `data` element. The ATP
   example adds `data-later` to `data-early` for the cumulative day 10 result.
   Keep the days and units consistent with the static table.

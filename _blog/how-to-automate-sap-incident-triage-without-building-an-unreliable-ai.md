@@ -5,7 +5,7 @@ description: "Design an SAP triage agent that gathers evidence, tests possible c
 slug: how-to-automate-sap-incident-triage-without-building-an-unreliable-ai
 permalink: /blog/how-to-automate-sap-incident-triage-without-building-an-unreliable-ai/
 date: 2026-07-17
-last_modified_at: 2026-12-03
+last_modified_at: 2026-12-29
 author: "Dzmitryi Kharlanau"
 language: en
 category: "SAP automation"
@@ -32,9 +32,42 @@ reading_sections:
   - {label: "Example handoff to a support engineer", id: "example-triage-output"}
   - {label: "SAP incident-triage automation checklist", id: "sap-incident-triage-automation-checklist"}
   - {label: "Product documentation", id: "sources-and-further-reading"}
+study_example:
+  comparison: true
+  anchor: triage-timeline
+  name: Which clue belongs to this delivery failure?
+  description: A warehouse delivery stopped at 09:12. An old ticket blames master data. Today the connection log shows a certificate
+    error at 09:12. Before assigning the incident, match that entry to the delivery attempt. A shared timestamp makes a useful
+    lead, but only a matching request reference ties the two records together.
+  citation: https://support.sap.com/en/alm/sap-cloud-alm/operations.html
+  reference: SAP Cloud ALM for Operations
+  prompt: Which evidence can you link to this attempt?
+  mode: trace
+  stages: History|Log|Request
+  cases:
+  - label: Old ticket
+    at: 0
+    finding: The earlier incident suggests a question to ask.
+    summary: What can the old diagnosis tell us?
+    detail: Find the field that failed last time. Check whether this delivery even reached the validation step before routing
+      it to the master data team.
+  - label: Same minute
+    at: 1
+    finding: The connection error is a candidate explanation.
+    summary: Why is the time insufficient?
+    detail: Two deliveries can use different destinations in the same minute. Match the endpoint and request reference before
+      assigning the failed call to this order.
+  - label: Same request
+    at: 2
+    finding: The error belongs to this delivery attempt.
+    summary: Who gets the handoff?
+    detail: Give the connection owner the destination, timestamp and matched request. Ask whether any earlier attempt reached
+      the warehouse before someone authorises a resend.
+  related_example: /blog/how-to-automate-sap-interface-monitoring-and-recovery-without-creating/#two-recovery-owners
+  related_label: Decide whether the delivery can be retried
 ---
 
-Consider a delivery that has stopped reaching the warehouse. An earlier ticket mentions missing master data. Today the connection log reports a certificate error. A useful triage agent gives the support engineer both pieces of evidence, with their times and sources. It can identify the next check without guessing which team should reprocess the delivery.
+One delivery has stopped reaching the warehouse. The previous ticket points to a master data problem. The latest log mentions a certificate. The support engineer needs to know which evidence belongs to this delivery, which team can test the leading explanation and who can authorise a retry.
 
 **Recovery needs a named decision-maker.** The agent can gather logs, match earlier incidents and suggest an owner. A support engineer checks the diagnosis before approving a retry.
 {: #my-default-boundary}
@@ -106,6 +139,8 @@ The support structure sees several technical queues.
 A keyword such as “order” may route the ticket to the SD team even when the real failure is in Integration Suite or an external warehouse service.
 
 This is why automation should route by business service and evidence, not only by SAP module.
+
+{% include study-comparison.html %}
 
 ## The unreliable-agent approach
 

@@ -16,7 +16,7 @@ tags:
 canonical_url: https://dkharlanau.github.io/blog/why-mrp-alone-cannot-run-your-supply-chain-the-complete-sap-landscape/
 status: reviewed
 verified: true
-last_modified_at: 2026-12-03
+last_modified_at: 2026-12-29
 last_reviewed: 2026-12-03
 robots: index,follow
 sitemap: true
@@ -32,31 +32,40 @@ reading_sections:
   - {label: "Scenario 6: Automotive JIT/JIS supply", id: "scenario-6-automotive-jitjis-supply"}
   - {label: "SAP demand, MRP, and replenishment architecture checklist", id: "sap-demand-mrp-and-replenishment-architecture-checklist"}
   - {label: "Product documentation", id: "sources-and-further-reading"}
+study_example:
+  comparison: true
+  anchor: capacity-gap
+  name: Can the line finish what MRP proposes?
+  description: A material plan calls for 120 units on Friday. One production line can finish 20 units per hour. Six productive
+    hours cover the plan, but a two-hour maintenance stop leaves capacity for only 80 units. All components can be on site
+    while the order is still 40 units short.
+  citation: https://help.sap.com/docs/SAP_INTEGRATED_BUSINESS_PLANNING
+  reference: SAP Integrated Business Planning
+  prompt: How much productive time is available on Friday?
+  mode: measure
+  maximum: 120
+  unit: can finish
+  remainder: still due
+  cases:
+  - label: Six hours
+    value: 120
+    finding: The line can produce 120 units at the assumed rate.
+    summary: How much slack is there?
+    detail: None. The calculation assumes six full productive hours with no further setup, scrap or downtime. Check the shift
+      calendar and competing operations before treating the result as a schedule.
+  - label: Four hours
+    value: 80
+    finding: The remaining 40 units need two more productive hours.
+    summary: Will another material planning run solve this?
+    detail: Recalculate the finish time using the actual line calendar. Check an alternative resource or agree a later receipt
+      with the planner. Another component order cannot restore lost machine time.
+  related_example: /blog/your-atp-is-not-a-stock-check-how-sap-aatp-gatp-ibp-allocation-and/#friday-promise
+  related_label: Follow a delayed production receipt into an order promise
 ---
 
-A company runs MRP every night.
+The overnight MRP run produced material proposals for Friday. By breakfast the planner is moving dates and asking another plant for help. A maintenance stop has taken two hours out of the shift. The parts can arrive on time while the line still misses the order.
 
-The planning job finishes successfully.
-
-Thousands of planned orders and purchase requisitions are created.
-
-The system has technically calculated every material requirement.
-
-Yet planners still spend the morning:
-
-- moving dates;
-- cancelling proposals;
-- increasing quantities;
-- calling suppliers;
-- checking production capacity;
-- transferring stock between plants;
-- expediting critical components.
-
-Management asks why the company needs SAP IBP, PP/DS, aATP, supplier collaboration and warehouse planning when MRP already exists.
-
-The answer is simple:
-
-> MRP calculates material requirements. It does not manage the complete demand-to-supply process.
+Separate the material requirement from the capacity, scheduling and customer commitment decisions. Then ask where each decision is made and how a change in one reaches the others.
 
 MRP can determine:
 
@@ -1231,6 +1240,8 @@ Basic capacity evaluation can show:
 This is useful for identifying problems.
 
 It may not be enough to solve complex sequencing.
+
+{% include study-comparison.html %}
 
 ## Embedded PP/DS
 

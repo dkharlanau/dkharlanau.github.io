@@ -14,7 +14,7 @@ tags:
 canonical_url: https://dkharlanau.github.io/blog/your-atp-is-not-a-stock-check-how-sap-aatp-gatp-ibp-allocation-and/
 status: reviewed
 verified: true
-last_modified_at: 2026-12-03
+last_modified_at: 2026-12-29
 last_reviewed: 2026-12-03
 robots: index,follow
 sitemap: true
@@ -30,23 +30,40 @@ reading_sections:
   - {label: "ATP and Transportation Management", id: "atp-and-transportation-management"}
   - {label: "SAP ATP architecture checklist", id: "sap-atp-architecture-checklist"}
   - {label: "Product documentation", id: "sources-and-further-reading"}
+study_example:
+  comparison: true
+  anchor: friday-promise
+  name: How much of the Friday promise depends on one receipt?
+  description: A customer needs 1,000 units on Friday. In this simplified availability check, 600 units are free and a production
+    receipt supplies 400 more. If the receipt slips beyond the material availability date, only 600 remain in time. The order
+    quantity stays fixed. Check the dated supply before blaming a stock discrepancy.
+  citation: https://help.sap.com/docs/SAP_S4HANA_ON-PREMISE/f132c385e0234fe68ae9ff35b2da178c/00497dff45fa4c50b11be4c653de094d.html
+  reference: Advanced available-to-promise in SAP S/4HANA
+  prompt: When will the 400 units be available?
+  mode: measure
+  maximum: 1000
+  unit: in time
+  remainder: uncovered
+  cases:
+  - label: Before the deadline
+    value: 1000
+    finding: The 600 free units and the receipt cover the request.
+    summary: Does that settle the delivery date?
+    detail: This calculation assumes the receipt is eligible and no other demand consumes it. Check the actual schedule lines,
+      picking time and carrier departure before telling the customer the truck will arrive on Friday.
+  - label: After the deadline
+    value: 600
+    finding: Four hundred units fall outside the required window.
+    summary: What would change the answer?
+    detail: A different eligible receipt or a later agreed date could close the gap. Whether the customer can receive 600
+      now depends on delivery terms and the actual confirmation result.
+  related_example: /blog/why-mrp-alone-cannot-run-your-supply-chain-the-complete-sap-landscape/#capacity-gap
+  related_label: Test whether the production line can finish the receipt
 ---
 
-A customer requests 1,000 units for delivery next Friday.
+Sales confirms 1,000 units for Friday. Three days later a production receipt slips and the warehouse warns that picking may miss the carrier cut-off. Which part of the original promise can the team still keep?
 
-SAP confirms the order.
-
-Sales informs the customer.
-
-Three days later, the confirmation changes.
-
-Another customer has received the available stock. A production receipt was delayed. The warehouse cannot complete the delivery before the carrier cut-off. The sales team escalates the order and asks planning to “fix ATP.”
-
-The availability check was technically correct at the moment it ran.
-
-The customer promise was not reliable.
-
-This is the central misunderstanding around Available-to-Promise:
+Reconstruct the supply and competing demand as they stood when the order was confirmed. Compare them with the current schedule lines. A late receipt, a reassignment to another customer and a missed departure each require a different response.
 
 > ATP does not create supply. It determines what the company is willing to promise based on the supply, demand, rules and priorities currently visible to it.
 
@@ -471,6 +488,8 @@ Otherwise, the availability engine may create technically valid split fulfilment
 - freight;
 - billing;
 - customer receiving effort.
+
+{% include study-comparison.html %}
 
 ## Product Allocation
 

@@ -35,11 +35,19 @@
     if (!maximum || !unit || cases.some(c => !c.finding || !(number(c.value) <= maximum))) return;
     const legend = add(plot, 'div', 'legend');
     const value = add(legend, 'b', 'age');
-    add(legend, 'span', 'bound', 'Scale 0–' + maximum);
-    const fill = add(add(plot, 'div', 'bar'), 'div', 'fill');
+    const remainder = intro.dataset.remainder?.trim();
+    if (intro.hasAttribute('data-remainder') && (!remainder || remainder === unit)) return;
+    const bound = add(legend, 'span', 'bound', 'Scale 0–' + maximum);
+    const bar = add(plot, 'div', 'bar');
+    if (remainder) bar.classList.add('study-comparison__partition');
+    const fill = add(bar, 'div', 'fill');
     return c => {
       value.textContent = c.value + ' ' + unit;
       fill.style.transform = 'scaleX(' + number(c.value) / maximum + ')';
+      if (remainder) {
+        bound.textContent = (maximum - number(c.value)) + ' ' + remainder;
+        return value.textContent + ', ' + bound.textContent + '. ' + c.finding;
+      }
       return value.textContent + '. ' + c.finding;
     };
   }

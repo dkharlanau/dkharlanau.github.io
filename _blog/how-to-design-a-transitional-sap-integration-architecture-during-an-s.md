@@ -15,7 +15,7 @@ tags:
 canonical_url: https://dkharlanau.github.io/blog/how-to-design-a-transitional-sap-integration-architecture-during-an-s/
 status: reviewed
 verified: true
-last_modified_at: 2026-12-03
+last_modified_at: 2026-12-29
 last_reviewed: 2026-12-03
 robots: index,follow
 sitemap: true
@@ -32,23 +32,44 @@ reading_sections:
   - {label: "Example: supplier data in two systems", id: "example-supplier-master-data-during-coexistence"}
   - {label: "Cutover architecture checklist", id: "sap-transitional-integration-architecture-checklist"}
   - {label: "Product documentation", id: "sources-and-further-reading"}
+study_example:
+  comparison: true
+  anchor: cutover-owner
+  name: Which system owns a return after cutover?
+  description: A country moves new orders from ECC to S/4HANA on Monday. A customer returns an item on Tuesday. In this transition
+    design, returns follow the original invoice owner unless that invoice was migrated and reconciled. Routing by the return
+    date alone can send the credit request to a system that cannot find the invoice.
+  citation: https://help.sap.com/docs/integration-suite/sap-integration-suite/sap-integration-solution-advisory-methodology
+  reference: SAP Integration Solution Advisory Methodology
+  prompt: Where is the invoice authoritative?
+  mode: trace
+  stages: ECC|Transfer|S/4
+  cases:
+  - label: Still in ECC
+    at: 0
+    finding: The original invoice remains with the ECC team.
+    summary: What should the new channel send?
+    detail: Look up the original invoice and item before choosing the return route. Pass that reference to the legacy process
+      and keep the resulting credit reference visible to customer service.
+  - label: Copy pending
+    at: 1
+    finding: A copied invoice has no confirmed handover yet.
+    summary: Why hold the credit request?
+    detail: The two systems may disagree about credits already issued. Compare the open amount and item history and identify
+      one owner before either side posts another credit.
+  - label: Reconciled
+    at: 2
+    finding: The agreed handover makes S/4HANA the owner.
+    summary: Which detail makes the handover auditable?
+    detail: Keep the source and target invoice references, the reconciliation result and the time the old route stopped accepting
+      credits. Test a second request for the same item.
+  related_example: /blog/how-to-modernize-sap-idoc-and-file-integrations-without-rewriting-the/#cutover-duplicate
+  related_label: Check for duplicate orders during a route change
 ---
 
-The target architecture looks simple.
+A customer buys in a country still running ECC and returns an item after the country moves to S/4HANA. The web shop has switched to a new API. Which system can issue the credit without losing the invoice history?
 
-SAP ECC will be replaced by SAP S/4HANA. Old middleware will move to SAP Integration Suite. New applications will use APIs and events. Legacy systems will gradually disappear.
-
-The programme is approved.
-
-Then the transition begins.
-
-Some countries move to S/4HANA first. Others remain on ECC. Customer master data is governed centrally but maintained locally for several processes. New sales orders are created in S/4HANA, while old contracts and invoices remain in ECC. A warehouse receives transactions from both systems. The customer portal needs one order view across the old and new landscapes.
-
-The integration architecture becomes more complex than either the old or target state.
-
-This is normal.
-
-The mistake is treating the transition as a short technical phase that does not need its own architecture.
+For every migration wave, draw the routes that will run on the first Monday morning. Include an open order, a late invoice and a return. These transactions reveal where legacy middleware, SAP Integration Suite and the two business systems still depend on each other.
 
 Large SAP transformations rarely move all processes, countries, data and systems at once. The transitional landscape may operate for several years.
 
@@ -147,6 +168,8 @@ A transition plan without a target architecture is a collection of temporary fix
 Integration architecture should follow how business processes move.
 
 Several migration strategies are common.
+
+{% include study-comparison.html %}
 
 ## Migration by country or legal entity
 

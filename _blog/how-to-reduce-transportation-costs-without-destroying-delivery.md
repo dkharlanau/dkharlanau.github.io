@@ -14,7 +14,7 @@ tags:
 canonical_url: https://dkharlanau.github.io/blog/how-to-reduce-transportation-costs-without-destroying-delivery/
 status: reviewed
 verified: true
-last_modified_at: 2026-12-03
+last_modified_at: 2026-12-29
 last_reviewed: 2026-12-03
 robots: index,follow
 sitemap: true
@@ -30,52 +30,46 @@ reading_sections:
   - {label: "Failed delivery is an end-to-end defect", id: "failed-delivery-is-an-end-to-end-defect"}
   - {label: "A strong first pilot", id: "a-strong-first-pilot"}
   - {label: "Product documentation", id: "sources-and-further-reading"}
+study_example:
+  comparison: true
+  anchor: consolidation-window
+  name: How long can a shipment wait for consolidation?
+  description: A truck must leave by 16:00 to keep a delivery promise. The load is ready at 14:00 and loading takes 30 minutes.
+    That leaves 90 minutes for consolidation. If the second shipment arrives at 15:45, waiting for it puts departure at 16:15.
+    The cheaper combined load misses the agreed window.
+  citation: https://learning.sap.com/learning-journeys/implementing-transportation-management-in-sap-s-4hana-cloud
+  reference: Transportation management in SAP S/4HANA
+  prompt: When is the second shipment ready?
+  mode: measure
+  maximum: 120
+  unit: minutes waiting
+  remainder: minutes left
+  cases:
+  - label: '15:00'
+    value: 60
+    finding: Loading can finish at 15:30, leaving 30 minutes of slack.
+    summary: Why are 60 minutes left on the bar?
+    detail: They are the minutes from 15:00 to departure. Loading still consumes 30 of them. Confirm that the dock and crew
+      are available for that half hour.
+  - label: '15:30'
+    value: 90
+    finding: Loading uses all 30 remaining minutes.
+    summary: Is this a safe departure plan?
+    detail: It works only if loading starts immediately and finishes on time. Check whether the route requires a separate
+      document or gate check before relying on that boundary.
+  - label: '15:45'
+    value: 105
+    finding: Only 15 minutes remain for a 30-minute load.
+    summary: What is the cheaper carrier quote missing?
+    detail: Price the consequence of leaving at 16:15. Compare a separate departure with the cost of a missed slot or an expedited
+      replacement before accepting the saving.
+  related_example: /blog/how-to-reduce-warehouse-costs-with-sap-ewm-without-slowing-order/#packing-queue
+  related_label: Find the packing queue behind a missed departure
 ---
 
-A company launches a freight-cost reduction programme.
+The freight rate fell when the team began combining more loads. Then orders started missing the evening departure. Completed deliveries occupied staging space, customer service chased new dates and planners booked urgent replacements.
 
-Transportation planners are instructed to consolidate more orders and select cheaper carriers.
-
-Average freight cost per shipment falls.
-
-Then the side effects begin.
-
-Orders wait longer for consolidation.
-
-Warehouse staging areas fill with completed deliveries.
-
-Carrier rejections increase because cheaper capacity is not always available.
-
-Sales requests more exceptions.
-
-Customer service cannot explain changing delivery dates.
-
-When consolidated shipments miss their departure, the company pays for premium transport anyway.
-
-The transport team reports savings.
-
-The customer receives a less reliable service.
-
-This is not transportation optimization.
-
-It is moving cost from the freight invoice into:
-
-- inventory;
-- warehouse congestion;
-- customer-service effort;
-- delivery delays;
-- lost sales;
-- premium recovery shipments.
-
-The management objective should not be:
-
-> Buy transportation at the lowest possible rate.
-
-It should be:
-
-> Move the required goods reliably, using the lowest sustainable total cost for the agreed service.
-
-The difference matters.
+Price one of those departures from the time the goods were ready. Include waiting, extra handling, inventory and any replacement freight. Compare the options against the same customer delivery window.
 
 A cheap freight order that misses the customer commitment is not cheap.
 
@@ -460,6 +454,8 @@ This prevents planners from making inconsistent decisions shipment by shipment.
 If the customer was promised next-day delivery, waiting for more freight is not optimization unless the customer commitment is changed.
 
 Transportation should not repair a commercial policy silently.
+
+{% include study-comparison.html %}
 
 ## Vehicle utilization needs a complete definition
 

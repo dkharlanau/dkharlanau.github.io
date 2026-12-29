@@ -27,7 +27,10 @@ layout: default
     {% if page.reading_sections %}
     <nav id="on-this-page" class="journal-contents" aria-label="Article sections">
       <details><summary>In this article</summary>
-        <ul>{% for section in page.reading_sections %}<li><a href="#{{ section.id | escape }}">{{ section.label | escape }}</a></li>{% endfor %}</ul>
+        <ul>
+          {% if page.study_example.cases %}<li><a href="#{{ page.study_example.anchor | escape }}">{{ page.study_example.name | escape }}</a></li>{% endif %}
+          {% for section in page.reading_sections %}<li><a href="#{{ section.id | escape }}">{{ section.label | escape }}</a></li>{% endfor %}
+        </ul>
       </details>
     </nav>
     {% endif %}

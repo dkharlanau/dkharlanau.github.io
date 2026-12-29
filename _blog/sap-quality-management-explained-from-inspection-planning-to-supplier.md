@@ -15,7 +15,7 @@ tags:
 canonical_url: https://dkharlanau.github.io/blog/sap-quality-management-explained-from-inspection-planning-to-supplier/
 status: reviewed
 verified: true
-last_modified_at: 2026-12-03
+last_modified_at: 2026-12-29
 last_reviewed: 2026-12-03
 robots: index,follow
 sitemap: true
@@ -31,36 +31,46 @@ reading_sections:
   - {label: "Root-cause quality", id: "root-cause-quality"}
   - {label: "Migration from ECC QM to S/4HANA", id: "part-xvi-migration-from-ecc-qm-to-s4hana"}
   - {label: "Product documentation", id: "sources-and-further-reading"}
+study_example:
+  comparison: true
+  anchor: inspection-release
+  name: Why is an accepted inspection lot still unavailable?
+  description: Imagine a receipt of 100 units in inspection stock. The quality team accepts the lot, but production needs
+    the units in unrestricted stock. Check the stock posting separately from the usage decision. If only 80 units moved and
+    the remaining 20 stayed in inspection, the planner still has a quantity gap.
+  citation: https://learning.sap.com/courses/applying-sap-s-4hana-quality-management/identifying-the-sap-s-4hana-quality-management-functions_cfc42f85-b1d7-4858-bd8f-eecec7d90d27
+  reference: Quality management functions in SAP S/4HANA
+  prompt: How many units moved to unrestricted stock?
+  mode: measure
+  maximum: 100
+  unit: unrestricted
+  remainder: in inspection
+  cases:
+  - label: None
+    value: 0
+    finding: All 100 units are still in inspection in this example.
+    summary: What does the acceptance prove?
+    detail: It records the quality decision for the lot. Check the intended destination, posting status and any error before
+      asking someone to repeat a decision that already exists.
+  - label: 80 units
+    value: 80
+    finding: Twenty units remain in inspection.
+    summary: Where are the missing twenty?
+    detail: Match material, batch, location and quantity in the stock movements. This illustration has only two destinations.
+      In a real lot, account for samples, scrap or other destinations before calling the balance missing.
+  - label: 100 units
+    value: 100
+    finding: All units reached unrestricted stock.
+    summary: Does this guarantee an order confirmation?
+    detail: The quality stock restriction has cleared for this quantity. Check existing commitments and the relevant availability
+      check before promising it to an order.
+  related_example: /blog/your-atp-is-not-a-stock-check-how-sap-aatp-gatp-ibp-allocation-and/#friday-promise
+  related_label: Check what the stock change means for a customer promise
 ---
 
-A company has implemented SAP Quality Management.
+A supplier’s material passes inspection, yet production cannot use it. On another line, the team rejects the same defect three weeks in a row. One problem calls for a stock posting check. The other asks whether anyone has investigated the recurring defect.
 
-Incoming materials are placed into quality-inspection stock.
-
-Inspectors record results.
-
-Usage decisions are made.
-
-Rejected materials are blocked.
-
-The system appears to work.
-
-Yet the business still experiences:
-
-- recurring supplier defects;
-- production scrap;
-- delayed release of materials;
-- expired inspection lots;
-- customer complaints managed in email;
-- corrective actions tracked in spreadsheets;
-- certificates prepared manually;
-- repeated quality holds with no root-cause closure.
-
-SAP QM is recording quality events.
-
-It is not necessarily managing quality.
-
-This distinction matters.
+Follow the quantity through the inspection lot, recorded results, usage decision and stock movements. Then follow the defect into the corrective action process. Each trail needs an owner and evidence of completion.
 
 > SAP QM can control whether a specific quantity, batch, delivery or production result is accepted. It does not automatically create an effective quality-management system.
 
@@ -705,6 +715,8 @@ Examples:
 The quality user is therefore making an inventory decision.
 
 Authorization and responsibility should reflect this impact.
+
+{% include study-comparison.html %}
 
 ## Automatic usage decision
 

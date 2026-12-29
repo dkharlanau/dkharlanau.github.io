@@ -164,6 +164,9 @@ diagrams).
   Keep the answer in the visible description and give each disclosure a
   diagnostic follow-up. Cite the underlying mechanism separately from
   fictional numbers. Link the next question to the relevant example anchor.
+  Journal examples appear in the article contents automatically. Use a
+  partition only when the two quantities exhaust one known population.
+  Label both parts and explain the arithmetic without relying on colour.
 - **Worked example comparisons** use the article's own table, figure or
   disclosures. The selected case moves a marker or changes a bar against a
   stable scale. Keep the result in words, leave unknown positions unmarked
