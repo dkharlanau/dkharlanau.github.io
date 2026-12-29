@@ -13,6 +13,19 @@ const local = document.documentElement.dataset.desk === 'model' && location.host
 const label = form.querySelector('label');
 let original = '', review, busy = false;
 
+// The submit lock serializes first use. Cache only a successfully initialized desk.
+async function openLibrary(question, previous) {
+  const response = await fetch('/assets/decision-evidence.json', {
+    credentials: 'omit', signal: AbortSignal.timeout?.(30000)
+  });
+  if (!response.ok) throw Error();
+  const corpus = await response.json();
+  review = createDesk(corpus);
+  byId('method').prepend('Matches ' + corpus.decisions.length + ' worked decisions and searches ' +
+    corpus.pages.length + ' reviewed pages. ');
+  return review(question, previous);
+}
+
 function action(text, click) {
   const button = node('button', text);
   button.type = 'button';
@@ -161,12 +174,8 @@ async function setup() {
     };
   } else {
     byId('privacy').textContent = 'Guided answers and article search, in this browser. Use public or fictional details only.';
-    const response = await fetch('/assets/decision-evidence.json', { credentials: 'omit' });
-    if (!response.ok) throw Error();
-    const corpus = await response.json();
-    byId('method').prepend('Matches ' + corpus.decisions.length + ' worked decisions and searches ' + corpus.pages.length +
-      ' reviewed pages. No AI service receives your question. ');
-    review = createDesk(corpus);
+    byId('method').prepend('The library loads on your first question. No AI service receives your question. ');
+    review = openLibrary;
     const download = node('a', 'Download the offline library (ZIP)');
     download.href = '/assets/downloads/decision-library.zip';
     download.download = 'decision-library.zip';
