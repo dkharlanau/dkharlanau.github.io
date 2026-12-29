@@ -58,7 +58,8 @@ try {
         await page.setViewportSize({width,height:1000});
         await page.waitForTimeout(150);
         await heading.evaluate(h=>h.scrollIntoView({behavior:'instant'}));
-        await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))));
+        // A document with scripting disabled will not run animation callbacks.
+        await page.waitForTimeout(80);
         const geometry = await heading.evaluate(start => {
           const next = [...document.querySelectorAll('h2')].find(h => start.compareDocumentPosition(h)&4);
           const elements = [...document.querySelectorAll('.atlas-process-map, .study-evidence, .study-table, .ecg-rail__branch')]
