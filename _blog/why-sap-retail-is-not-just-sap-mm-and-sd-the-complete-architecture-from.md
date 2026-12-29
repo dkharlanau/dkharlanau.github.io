@@ -16,7 +16,7 @@ tags:
 canonical_url: https://dkharlanau.github.io/blog/why-sap-retail-is-not-just-sap-mm-and-sd-the-complete-architecture-from/
 status: reviewed
 verified: true
-last_modified_at: 2026-12-03
+last_modified_at: 2026-12-29
 last_reviewed: 2026-12-03
 robots: index,follow
 sitemap: true
@@ -32,65 +32,50 @@ reading_sections:
   - {label: "Inventory visibility versus availability", id: "inventory-visibility-versus-availability"}
   - {label: "Migration to S/4HANA Retail", id: "part-xvi-migration-to-s4hana-retail"}
   - {label: "Product documentation", id: "sources-and-further-reading"}
+study_example:
+  comparison: true
+  anchor: pickup-reservations
+  name: Can a store with five jackets accept a pickup order for two?
+  description: A store reports five jackets in the requested size before any deductions. In this click-and-collect example
+    the retailer protects one for the shop floor. Subtract that unit and each existing reservation once. Three reserved
+    jackets leave just one available for pickup, even though the stock feed still shows five.
+  citation: https://help.sap.com/docs/IPR/e06664caf4074dca8be8f67c3efb4d52/3a1851b8212b4e3eb3881ed85c4d5ab0.html
+  reference: Omnichannel article availability and sourcing
+  prompt: How many jackets have other shoppers reserved?
+  mode: measure
+  maximum: 5
+  unit: available
+  remainder: set aside
+  cases:
+  - label: None
+    value: 4
+    finding: The order fits with two jackets to spare.
+    summary: Why are only four available?
+    detail: One jacket stays on the shop floor under this retailer’s policy. Check whether the stock feed already applies
+      that rule before subtracting it.
+  - label: Two
+    value: 2
+    finding: The order would take the last two available jackets.
+    summary: What makes the promise binding?
+    detail: Check whether the order service actually reserved both units for this shopper. Another order could claim
+      them between the availability check and the reservation.
+  - label: Three
+    value: 1
+    finding: The store is one jacket short for this order.
+    summary: What could change the answer?
+    detail: Check the expiry of the earlier reservations and whether the stock feed reflects their release. If all three
+      still apply, check another collection point.
+  related_example: /blog/sap-business-data-cloud-explained-architecture-data-products-bw/#schedule-line-grain
+  related_label: See how counting the same item twice changes a sales report
 ---
 
-A retailer implements SAP S/4HANA.
+A shopper can buy a jacket at the till but cannot reserve the same size online for collection at that store. The article exists, the price is valid and the store reports five units. Which of those five can the website promise?
 
-The project team says that most processes already exist in standard ERP:
+Start with one variant, one store and one collection window. Check the assortment and listing for that channel, then the published price, stock feed, existing reservations and store picking capacity. A nearby store can sell the same jacket under different conditions.
 
-- products are materials;
-- stores are plants;
-- purchases are purchase orders;
-- sales are sales orders;
-- stock is inventory;
-- customers are business partners.
+In a large retail network those decisions repeat across millions of article and location combinations. Pack sizes matter to replenishment. A seasonal range can expire while stock remains on the shelf. A promotion can reach the website before a store receives its new prices.
 
-Technically, these statements are partly correct.
-
-Operationally, they miss the nature of retail.
-
-A manufacturer may manage tens of thousands of materials and a limited number of customers.
-
-A retailer may manage:
-
-- millions of product-location combinations;
-- thousands of stores and fulfilment nodes;
-- hundreds of price and promotion changes every day;
-- short product lifecycles;
-- seasonal collections;
-- supplier-funded promotions;
-- point-of-sale transactions at receipt level;
-- store inventory that changes every few seconds;
-- online orders competing with physical shoppers for the same stock.
-
-The problem is not simply processing more documents.
-
-Retail has a different operating model.
-
-A product is not usable merely because its master record exists.
-
-It must also be:
-
-- ranged for the relevant channel;
-- listed for the location;
-- purchasable from an approved source;
-- priced;
-- replenishable;
-- delivered in the right pack;
-- sellable at POS;
-- visible online;
-- eligible for promotions;
-- available for fulfilment.
-
-That is why SAP Retail should not be understood as “MM and SD with some additional fields.”
-
-It is an industry-specific merchandise, supply, store, sales and financial model.
-
-SAP currently positions its retail portfolio around connected merchandise management, demand and supply planning, omnichannel commerce, store fulfilment, customer activity and financial operations. Its current merchandise-management product is SAP S/4HANA Retail for merchandise management, while adjacent capabilities are supplied through CAR, Commerce Cloud, Order Management, Predictive Replenishment, EWM, TM and other applications.
-
-The main architectural lesson is:
-
-> SAP for Retail is not one product. It is a set of bounded systems that must share one product, location, price, inventory and order model.
+SAP S/4HANA Retail, CAR, Commerce Cloud, Order Management, Predictive Replenishment, EWM and TM can each play a part. Map where each decision is made and how the next system identifies the same article, location and order.
 
 ## What “SAP for Retail” means today
 
@@ -1663,6 +1648,8 @@ Order X is routed, fulfilled, monitored and returned
 CAR, S/4HANA aATP and Order Management may each contain part of this picture.
 
 One system must own the binding reservation.
+
+{% include study-comparison.html %}
 
 ## aATP versus OMS availability
 

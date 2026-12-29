@@ -29,6 +29,17 @@ Schema 1 records route, source file, inventory and Ask membership, interview que
 4. Regenerate Atlas artifacts. Rebuild and repeat the scan. Add one realistic question and expected answer fragments to `tests/fixtures/study_examples.json`. Run `python3 -m pytest -q tests/test_site_study.py`, `node tests/atp_study.browser.mjs` and `node tests/study_examples.browser.mjs`. Inspect the screenshots in `reports/local-review/examples/` and check the cited section with and without scripts. Refresh the static agent artifacts after committing the source as described in the main project guide. Check links, schema, indexing and the full release gates before publishing.
 5. For learning quality, ask a reader to explain an unfamiliar variant later without prompts. Record the first check they propose, any missing dependency and unsupported claim. Compare against the previous article with the order varied across readers. Treat outcomes as unknown until observed.
 
+### Check an interactive comparison
+
+For the shared comparison include, put the expected `plots` beside the
+question and answers in the fixture. In button order, supply the stage name,
+`null` for an unknown stage, or the percentage of the common scale rounded
+to the nearest integer. Calculate these from the worked case independently.
+For a fixed reference add `"reference": {"label": "Before 480", "percent": 96}`
+when the old cost was 480 on a 500 scale. Run
+`node tests/study_comparison.browser.mjs _site`. Check the changing result
+against the fixed mark and open two explanations with scripts disabled.
+
 ## Change the Pricing guide
 
 Edit `pricing.json`. The Enterprise Context graph supplies the eight stage IDs and billing rules A–H. The source register supplies titles, releases and links. The numbered references in the article select existing source IDs. The worked prices and dates are synthetic.

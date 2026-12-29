@@ -14,7 +14,7 @@ tags:
 canonical_url: https://dkharlanau.github.io/blog/how-to-build-ai-workflows-around-sap-without-creating-a-second/
 status: reviewed
 verified: true
-last_modified_at: 2026-12-03
+last_modified_at: 2026-12-29
 last_reviewed: 2026-12-03
 robots: index,follow
 sitemap: true
@@ -30,76 +30,46 @@ reading_sections:
   - {label: "Examples of good SAP AI workflows", id: "examples-of-good-sap-ai-workflows"}
   - {label: "Evidence provenance", id: "evidence-provenance"}
   - {label: "Product documentation", id: "sources-and-further-reading"}
+study_example:
+  comparison: true
+  anchor: approval-version
+  name: Does an approval still cover a changed sales order?
+  description: An AI assistant proposes a delivery date for order version 7. A planner approves it. In this workflow
+    the approval covers one version and quantity. If the buyer doubles the quantity before execution, the workflow must
+    reassess the proposal. The saved order and its current version are the evidence for what actually changed.
+  citation: https://learning.sap.com/courses/introducing-joule/getting-to-know-joule-agents_f9d18ca0-1021-4c1a-a044-4c00ec8c2898
+  reference: How Joule agents work
+  prompt: What is the state of the order?
+  mode: trace
+  stages: Propose|Approve|Verify
+  cases:
+  - label: Revised
+    at: 0
+    finding: The planner needs a proposal for the revised quantity.
+    summary: Why start again if the date stayed the same?
+    detail: The supply check covered the smaller quantity. Compare the order lines, calculate a feasible date for the
+      new quantity and ask the planner to review it.
+  - label: Same
+    at: 1
+    finding: The approval still applies. The write is pending.
+    summary: What protects the gap before the update?
+    detail: Use a version check at the write boundary where supported. If the target cannot reject a stale write, use
+      a controlled update process that protects the same record.
+  - label: Saved
+    at: 2
+    finding: The saved order shows the approved date and quantity.
+    summary: What should the workflow keep?
+    detail: Keep the order key, saved version and returned values with the approval and request reference. A matching
+      date on its own cannot identify which request made the change.
+  related_example: /blog/where-automation-actually-makes-sense-in-sap-sd-sales-order-processing/#case-quantity
+  related_label: Check what the quantity on a customer order means
 ---
 
-A company wants to introduce AI into its SAP processes.
+A planner approves a delivery date while an AI assistant is preparing an order update. Before the workflow writes to SAP, the buyer doubles the quantity. The assistant can quote the approval correctly and still apply it to the wrong order state.
 
-The first use cases sound reasonable:
+Give the workflow responsibility for waiting, approvals, retries, escalation and the audit trail. Let the model interpret emails, classify discrepancies and propose a next step. Check the current SAP record again before acting, then read back the result.
 
-- analyse blocked sales orders;
-- classify supplier confirmations;
-- resolve invoice discrepancies;
-- prepare material-master changes;
-- investigate failed interfaces;
-- propose delivery alternatives;
-- answer user questions.
-
-A vendor demonstrates an AI agent.
-
-The agent reads an email, searches SAP, identifies a problem, selects an action and updates a transaction.
-
-Management sees an end-to-end autonomous workflow.
-
-The demonstration takes ten minutes.
-
-The production problem begins later.
-
-What happens when:
-
-- the email contains incorrect instructions;
-- SAP data changes while the agent is reasoning;
-- two agents act on the same order;
-- the model chooses a valid but commercially wrong action;
-- an API call times out after SAP has already posted the document;
-- the agent cannot explain which evidence supported the decision;
-- the model provider changes;
-- the workflow waits for approval for two weeks;
-- the business must reverse the result?
-
-The real problem is not connecting an LLM to SAP.
-
-That is increasingly easy.
-
-The hard problem is designing a controlled operating model in which probabilistic reasoning can interact with deterministic business transactions.
-
-My position is simple:
-
-> An AI agent should not run the SAP process. A durable workflow should run the process and use AI as one bounded capability inside it.
-
-SAP should remain the transactional authority.
-
-The workflow layer should own:
-
-- process state;
-- retries;
-- waiting;
-- approvals;
-- escalation;
-- compensation;
-- audit.
-
-The AI layer should own selected tasks such as:
-
-- understanding;
-- classification;
-- summarization;
-- evidence retrieval;
-- recommendation;
-- explanation.
-
-This division is less impressive in a demo.
-
-It is much safer in production.
+The same design question comes up with supplier confirmations, invoice differences, material changes and interface failures. Decide what happens if the evidence is wrong, two agents act together, the model changes, approval takes two weeks or a timeout hides a successful posting. For each case, name the person who can stop or reverse the action.
 
 ## What is an AI workflow?
 
@@ -270,11 +240,7 @@ A surprising number of “AI workflows” are conventional workflows with an unn
 
 ## The most useful design rule
 
-Use AI for ambiguity.
-
-Use rules for policy.
-
-Use SAP for transactions.
+Ask the model to extract the requested change and quote the supporting message. The workflow checks policy, the approver decides within their authority and SAP records the result. Keep the request reference with each step so a reviewer can reconstruct the decision.
 
 ```text
 Unstructured evidence
@@ -293,6 +259,8 @@ Read-after-write verification
 The model may propose the action.
 
 It should not define the company’s authority model.
+
+{% include study-comparison.html %}
 
 ## The current SAP-native stack
 

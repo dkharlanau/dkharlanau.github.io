@@ -16,7 +16,7 @@ tags:
 canonical_url: https://dkharlanau.github.io/blog/sap-business-data-cloud-explained-architecture-data-products-bw/
 status: reviewed
 verified: true
-last_modified_at: 2026-12-03
+last_modified_at: 2026-12-29
 last_reviewed: 2026-12-03
 robots: index,follow
 sitemap: true
@@ -32,63 +32,49 @@ reading_sections:
   - {label: "Commercial and cost model", id: "commercial-and-cost-model"}
   - {label: "Decide copy versus virtual access", id: "phase-7-decide-copy-versus-virtual-access"}
   - {label: "Product documentation", id: "sources-and-further-reading"}
+study_example:
+  comparison: true
+  anchor: schedule-line-grain
+  name: Why did a €120 sales order item become €240 in a report?
+  description: In a sample SAP Business Data Cloud report, a join repeats the full €120 item value on every schedule
+    line. Two delivery dates produce two rows and a sum of €240. The customer still ordered €120 of goods. Count rows
+    per sales order item before comparing the report with BW.
+  citation: https://www.sap.com/products/data-cloud.html
+  reference: SAP Business Data Cloud
+  prompt: How many schedule lines match the item?
+  mode: measure
+  benchmark: 120
+  benchmark_label: Item
+  maximum: 360
+  unit: EUR reported
+  cases:
+  - label: One
+    value: 120
+    finding: A single match conceals the error.
+    summary: Why did the migration test pass?
+    detail: A test item with one delivery date gives the expected result even when the join is unsafe. Include an item
+      with a split delivery in the test set.
+  - label: Two
+    value: 240
+    finding: The report counts the same item twice.
+    summary: Where should I look first?
+    detail: Compare the order and item keys before and after the join. If only the schedule line changes, keep the item
+      value at item level or define how to allocate it across dates.
+  - label: Three
+    value: 360
+    finding: The report adds another €120 without another sale.
+    summary: Can I sum distinct amounts?
+    detail: Two different items can each be worth €120. Removing repeated amounts would lose a real sale. Group by the
+      complete item key and reconcile the result with the source.
+  related_example: /blog/why-sap-car-becomes-the-most-important-retail-system-nobody-can-clearly/#receipt-reconciliation
+  related_label: Check whether a store total includes each receipt once
 ---
 
-A company has accumulated a familiar SAP data landscape:
+A sales order is worth €120 in SAP BW. After migration, an analyst finds €240 for the same item in a report built on SAP Business Data Cloud. Both reports use the same currency and refresh overnight. What does one row represent in each report?
 
-- SAP S/4HANA;
-- several legacy SAP ERP systems;
-- SAP BW;
-- SAP Datasphere;
-- SAP Analytics Cloud;
-- a cloud data lake;
-- Databricks or Snowflake;
-- dozens of extraction pipelines;
-- hundreds of reports;
-- several definitions of revenue, inventory and margin.
+Start with the item key. BW may show one row for the item while a new data product exposes a row for each delivery date. If a join repeats the full item value on every row, a perfectly fresh report can still overstate sales.
 
-Every platform contains part of the truth.
-
-Finance trusts BW.
-
-Data scientists trust the lakehouse.
-
-Business users export data to Excel.
-
-AI teams ask for direct access to S/4HANA tables.
-
-Management concludes that the company needs one data platform.
-
-SAP proposes SAP Business Data Cloud.
-
-The presentation promises:
-
-- unified SAP and non-SAP data;
-- preserved business context;
-- governed data products;
-- BW modernization;
-- integrated analytics and planning;
-- Databricks-based engineering and AI;
-- intelligent applications;
-- a trusted foundation for AI agents.
-
-All of these capabilities can create value.
-
-But SAP Business Data Cloud does not remove the hardest parts of enterprise data management:
-
-- agreeing on business definitions;
-- assigning data ownership;
-- correcting poor master data;
-- resolving conflicting source systems;
-- controlling access;
-- proving freshness;
-- retiring old reports;
-- paying for storage and computation;
-- changing how people make decisions.
-
-The most important conclusion is:
-
-> SAP Business Data Cloud can simplify access to SAP business data and preserve more SAP semantics than a generic data platform. It cannot create one trusted enterprise truth unless the company governs the meaning and ownership of that truth.
+A useful migration test follows that one item from S/4HANA through the data product and semantic model to the consuming report. Ask who owns the definition, which users can see the item and which checks would justify retiring the old report. Those questions also apply when the consumer is a lakehouse, an application or an AI assistant.
 
 ## What SAP Business Data Cloud is
 
@@ -672,6 +658,8 @@ Includes:
 - status;
 - documented refresh and ownership.
 ```
+
+{% include study-comparison.html %}
 
 ## Data contracts and change
 

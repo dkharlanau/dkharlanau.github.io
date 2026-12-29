@@ -14,7 +14,7 @@ tags:
 canonical_url: https://dkharlanau.github.io/blog/modern-sap-integrations-how-to-choose-between-apis-events-files-queues/
 status: reviewed
 verified: true
-last_modified_at: 2026-12-03
+last_modified_at: 2026-12-29
 last_reviewed: 2026-12-03
 robots: index,follow
 sitemap: true
@@ -30,11 +30,44 @@ reading_sections:
   - {label: "Example: customer order integration", id: "example-customer-order-integration"}
   - {label: "Example: supplier master data distribution", id: "example-supplier-master-data-distribution"}
   - {label: "Product documentation", id: "sources-and-further-reading"}
+study_example:
+  comparison: true
+  anchor: stock-interaction
+  name: When does a stock enquiry become a command?
+  description: In this example a shop can read stock, request a hold or report dispatch. Asking whether six units are available
+    is a query. Holding those six units is a command because it changes what other buyers can take. Once the warehouse has
+    shipped the order, a dispatch event can inform subscribers.
+  citation: https://help.sap.com/docs/integration-suite/sap-integration-suite/sap-integration-solution-advisory-methodology
+  reference: SAP Integration Solution Advisory Methodology
+  prompt: What does the sender need to communicate?
+  mode: trace
+  stages: Check|Reserve|Dispatch
+  cases:
+  - label: Read stock
+    at: 0
+    finding: The shop needs a current availability answer.
+    summary: What can checkout promise?
+    detail: Use a synchronous query if checkout must wait for the answer. A second buyer could still take the stock before
+      the first buyer requests a hold.
+  - label: Hold six
+    at: 1
+    finding: The stock owner must accept or reject the hold.
+    summary: Could a queue carry the command?
+    detail: Yes, if the shop can show a pending state and retrieve the final decision. A queue receipt alone gives the buyer
+      no claim on those units.
+  - label: Shipped
+    at: 2
+    finding: The warehouse announces a completed dispatch.
+    summary: What if a subscriber is offline?
+    detail: Check how the subscriber can recover a missed dispatch and recognise one it has already processed. The warehouse
+      can ship independently only if no subscriber owes it prior approval.
+  related_example: /blog/why-sap-retail-is-not-just-sap-mm-and-sd-the-complete-architecture-from/#pickup-reservations
+  related_label: Calculate what the store can still promise after reservations
 ---
 
-Consider two messages about the same order. At checkout the buyer needs an availability answer before they can proceed. After SAP creates a delivery, several applications may need to learn that it exists, each on its own schedule. These interactions call for different contracts even though they share an order number.
+A checkout asks how many units are available. The buyer then asks to hold six. Later, the warehouse tells the carrier that those six have shipped. All three exchanges can carry the same order reference, yet only one asks a system to set stock aside.
 
-First describe what the receiver owes the sender and by when. Then ask what should happen if the receiver is offline or sees the message twice. Use those answers to choose among a synchronous API, an event, a queue, a file or a partner document.
+Before choosing an API, event, queue or file, write down what the receiver owes the sender and when. Try the design with the receiver offline. Which decision has to wait, and what would make a second attempt safe?
 
 ## Integration is a business contract between systems
 
@@ -152,11 +185,9 @@ EDI, B2B standards and trading-partner management may be more appropriate than a
 
 SAP Integration Suite currently includes B2B and EDI capabilities such as partner management, validation, message mapping, reusable templates and centralized monitoring.
 
-These interaction types should not be mixed without a reason.
+One process may need several of these patterns. Mark the point where the caller can safely continue. A request that must succeed before checkout has a different timing requirement from a notification sent after dispatch.
 
-An event is not simply a faster API.
-
-An API is not automatically better than a file.
+{% include study-comparison.html %}
 
 ## When a synchronous API is the right choice
 

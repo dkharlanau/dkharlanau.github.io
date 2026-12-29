@@ -15,7 +15,7 @@ tags:
 canonical_url: https://dkharlanau.github.io/blog/how-to-automate-sap-master-data-exception-handling-without-automating/
 status: reviewed
 verified: true
-last_modified_at: 2026-12-03
+last_modified_at: 2026-12-29
 last_reviewed: 2026-12-03
 robots: index,follow
 sitemap: true
@@ -31,44 +31,46 @@ reading_sections:
   - {label: "Example: automating a supplier-readiness exception", id: "example-automating-a-supplier-readiness-exception"}
   - {label: "SAP master data exception automation checklist", id: "sap-master-data-exception-automation-checklist"}
   - {label: "Product documentation", id: "sources-and-further-reading"}
+study_example:
+  comparison: true
+  anchor: supplier-identity
+  name: Should two suppliers with the same name and address be merged?
+  description: The same name and address flag two supplier records for a duplicate check. Before deciding whether to
+    merge them, the steward compares registration numbers in the same legal register. In this example, even a confirmed
+    identity match leaves a question for purchasing. Which open orders still depend on each record?
+  citation: https://help.sap.com/docs/master-data-governance
+  reference: SAP Master Data Governance
+  prompt: What has the steward established?
+  mode: trace
+  stages: Match|Identity|Decision
+  cases:
+  - label: Same site
+    at: 0
+    finding: The address identifies a candidate pair.
+    summary: What could explain the match?
+    detail: Two companies may share a warehouse. Ask for the issuing register and registration number for each company
+      before treating them as one.
+  - label: Same ID
+    at: 1
+    finding: Both records point to one registered company.
+    summary: What still depends on the old records?
+    detail: Check purchasing roles, open orders and payment arrangements on both records. A shared legal identity leaves
+      the treatment of those references open.
+  - label: Keep both
+    at: 2
+    finding: The steward has documented why both records must stay.
+    summary: How can the next duplicate check use that decision?
+    detail: Keep the pair, reason and review date together. Reopen it when the dependency ends or the identity data changes.
+      A blanket exception could hide a later duplicate.
+  related_example: /blog/how-to-build-ai-workflows-around-sap-without-creating-a-second/#approval-version
+  related_label: Check whether an approval still covers the proposed change
 ---
 
-A supplier cannot be used in a purchase order.
+A supplier has been approved and replicated, yet a buyer cannot use it on a purchase order. A routine copies the most common purchasing organisation from similar records. The order goes through under the wrong organisation.
 
-The record exists. The approval workflow is complete. Replication shows a successful status.
+The safer response is to show the buyer which organisation the order needs, which ones were approved and where the difference first appears. That gives the owner a decision they can make without guessing.
 
-The purchasing organization is missing.
-
-An automation reviews similar suppliers, selects the most common purchasing organization and extends the record automatically.
-
-The purchase order now works.
-
-It also uses the wrong procurement organization.
-
-The automation corrected the technical symptom and created a governance problem.
-
-This is the central difficulty in master data automation.
-
-Many data exceptions look repetitive. The technical correction may be simple. But the correct value often represents a business decision:
-
-- Which company may buy from this supplier?
-- Which sales organization may sell to this customer?
-- Which plant may use this material?
-- Which payment terms are approved?
-- Which record is the real duplicate?
-- Which system owns the attribute?
-
-These questions cannot always be answered from frequency, similarity or historical patterns.
-
-The safest objective is therefore not:
-
-> Automatically correct every master data exception.
-
-It is:
-
-> Detect exceptions early, identify the responsible owner, prepare reliable evidence, automate deterministic controls and execute changes only within clearly approved boundaries.
-
-That approach removes substantial manual work without allowing the automation to invent business truth.
+The same distinction applies to customer sales areas, plant extensions, payment terms and duplicate records. A routine can find patterns and prepare corrections. The owner of the attribute decides which value or relationship belongs on the record.
 
 ## Master data exceptions are operational incidents
 
@@ -156,9 +158,9 @@ The similarity may be based on:
 - product attributes;
 - external identifiers.
 
-Duplicate detection can be automated.
+A matching rule produces a pair of records to investigate. Give the steward the fields that matched, the fields that disagree and the transactions that still rely on each record.
 
-The final decision to merge, block or retain records may require business review.
+{% include study-comparison.html %}
 
 ## 4. Organizational-readiness exception
 

@@ -14,7 +14,7 @@ tags:
 canonical_url: https://dkharlanau.github.io/blog/sap-ams-is-not-a-ticket-factory-what-a-better-operating-model-looks-like/
 status: reviewed
 verified: true
-last_modified_at: 2026-12-03
+last_modified_at: 2026-12-29
 last_reviewed: 2026-12-03
 robots: index,follow
 sitemap: true
@@ -30,23 +30,46 @@ reading_sections:
   - {label: "Metrics for a better operating model", id: "metrics-for-a-better-operating-model"}
   - {label: "Practical AMS operating model checklist", id: "practical-ams-operating-model-checklist"}
   - {label: "Product documentation", id: "sources-and-further-reading"}
+study_example:
+  comparison: true
+  anchor: dispatch-priority
+  name: Which deliveries can still miss the truck after service resumes?
+  description: After a warehouse outage, picking has resumed for 100 of 120 deliveries. Eight of the 120 must leave on
+    the next truck. The recovery percentage stays the same even if all eight urgent deliveries are still blocked. Match
+    the dispatch list to the delivery IDs with active picking tasks before reporting the risk.
+  citation: https://support.sap.com/en/alm/sap-cloud-alm/operations.html
+  reference: SAP Cloud ALM for Operations
+  prompt: How many of the eight urgent deliveries can be picked?
+  mode: measure
+  maximum: 8
+  unit: can start
+  remainder: still blocked
+  cases:
+  - label: None
+    value: 0
+    finding: Every urgent delivery is still waiting.
+    summary: How can 100 recoveries leave the whole truck at risk?
+    detail: All 100 recovered deliveries are for later departures. Give the shift supervisor the eight urgent references
+      and check how recovery work is prioritised.
+  - label: Six
+    value: 6
+    finding: Two deliveries need attention before dispatch.
+    summary: Which two would you escalate?
+    detail: Remove the six matched delivery IDs from the list for this truck. Check the remaining pair for missing tasks
+      or a separate warehouse block before asking for another restart.
+  - label: All eight
+    value: 8
+    finding: Picking can start for the entire urgent group.
+    summary: Can support report that the truck left?
+    detail: Ask the warehouse for the loading and departure records. The other 20 deliveries still need a recovery owner,
+      even if this truck leaves on time.
+  related_example: /blog/why-sap-teams-keep-solving-the-same-incidents/#postcode-recurrence
+  related_label: Check whether the same warehouse rejection has returned
 ---
 
-Many SAP support organizations are managed like production lines.
+A delivery interface starts moving messages again. The consultant can show a successful transmission. At the loading bay, the supervisor can still point to a row of orders that nobody can pick.
 
-A ticket enters the system. It receives a category, priority and owner. The consultant investigates it, adds a comment, waits for more information, applies a correction and closes it.
-
-Then the next ticket arrives.
-
-This model creates visible activity. It produces dashboards, queues, service levels and monthly reports. It can also create the impression of control.
-
-But SAP Application Management Services should not be measured only by how efficiently they process tickets.
-
-The real purpose of SAP AMS is to keep important business processes reliable and to improve them over time.
-
-A ticket is only one signal that something in the operating system needs attention.
-
-When support is designed around the ticket instead of the business process, the organization becomes very good at managing symptoms.
+An SAP support team needs an answer for both people. In Application Management Services (AMS), assign one person to account for the affected deliveries with the warehouse. Then give the recurring fault an owner who can change what happens on the next shift.
 
 ## What is a ticket factory?
 
@@ -111,6 +134,8 @@ When teams manage the business process, they ask:
 > What must change so that the problem does not return?
 
 Both sets of questions are necessary. But many AMS organizations focus mainly on the first set.
+
+{% include study-comparison.html %}
 
 ## Why the ticket factory model survives
 

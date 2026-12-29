@@ -1074,11 +1074,11 @@
       "status": "candidate",
       "scope": "Reviewed worked examples with a single variable",
       "intent": "Trace a change to its first observation, compare a quantity against a fixed reference or partition a known total.",
-      "selectors": [".study-comparison", ".study-comparison__choice", ".study-comparison-heading", ".study-comparison__partition"],
+      "selectors": [".study-comparison", ".study-comparison__choice", ".study-comparison-heading", ".study-comparison__partition", ".study-comparison__benchmark"],
       "source_files": ["assets/css/study-comparison.css", "assets/js/study-comparison.js", "_includes/study-comparison.html"],
       "use_when": ["Two or more supported cases share one ordered path, request or freshness cutoff."],
       "avoid_when": ["The order, amount or causal interpretation would have to be inferred."],
-      "accessibility": ["Native buttons report selection. A live text result and the static example explain the visual without motion."],
+      "accessibility": ["Native buttons report selection. A live text result and independent disclosures identify each choice and its outcome without motion. A fixed reference has a labelled tick and a numeric value."],
       "responsive": ["Wrap the controls. Keep stage labels aligned with their markers after resize."],
       "examples": [
         {"route": "/labs/enterprise-context/atp/", "source_file": "labs/enterprise-context/atp/index.html"},

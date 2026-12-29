@@ -37,10 +37,18 @@
     const value = add(legend, 'b', 'age');
     const remainder = intro.dataset.remainder?.trim();
     if (intro.hasAttribute('data-remainder') && (!remainder || remainder === unit)) return;
-    const bound = add(legend, 'span', 'bound', 'Scale 0–' + maximum);
+    const comparison = intro.dataset.benchmark !== undefined;
+    const benchmark = number(intro.dataset.benchmark);
+    const caption = intro.dataset.benchmarkLabel?.trim();
+    if (comparison && (remainder || !caption || !(benchmark > 0 && benchmark <= maximum))) return;
+    const bound = add(legend, 'span', 'bound', comparison ? caption + ' ' + benchmark : 'Scale 0–' + maximum);
     const bar = add(plot, 'div', 'bar');
     if (remainder) bar.classList.add('study-comparison__partition');
     const fill = add(bar, 'div', 'fill');
+    if (comparison) {
+      bound.classList.add('study-comparison__benchmark');
+      add(bar, 'span', 'limit').style.left = percent(benchmark / maximum);
+    }
     return c => {
       value.textContent = c.value + ' ' + unit;
       fill.style.transform = 'scaleX(' + number(c.value) / maximum + ')';
@@ -50,7 +58,7 @@
       const result = document.createDocumentFragment();
       const amounts = document.createElement('span');
       amounts.className = 'visually-hidden';
-      amounts.textContent = value.textContent + (remainder ? ', ' + bound.textContent : '') + '. ';
+      amounts.textContent = value.textContent + (remainder || comparison ? ', ' + bound.textContent : '') + '. ';
       result.append(amounts, c.finding);
       return result;
     };
@@ -159,7 +167,11 @@
     });
     select(0);
     intro.after(panel);
-    panel.addEventListener('focusin', keepFocusVisible);
+    panel.addEventListener('focusin', event => {
+      // A pointer can press a partly visible button. Moving it before
+      // pointerup loses the click. Keyboard focus still needs clearance.
+      if (event.target.matches(':focus-visible')) keepFocusVisible();
+    });
     if ('IntersectionObserver' in window) {
       new IntersectionObserver(entries => {
         panelVisible = entries[entries.length - 1].isIntersecting;

@@ -15,7 +15,7 @@ tags:
 canonical_url: https://dkharlanau.github.io/blog/15-sap-ams-tasks-that-should-be-automated-and-10-that-should-not/
 status: reviewed
 verified: true
-last_modified_at: 2026-12-03
+last_modified_at: 2026-12-29
 last_reviewed: 2026-12-03
 robots: index,follow
 sitemap: true
@@ -31,11 +31,46 @@ reading_sections:
   - {label: "A scoring method for automation candidates", id: "a-scoring-method-for-automation-candidates"}
   - {label: "Every automated action needs four checks", id: "every-automated-action-needs-four-checks"}
   - {label: "Product documentation", id: "sources-and-further-reading"}
+study_example:
+  comparison: true
+  anchor: reconciliation-keys
+  name: Can a duplicate hide a missing document in a balanced batch?
+  description: A support job expects one posting for each of four references, A, B, C and D. It finds four rows and the
+    right total amount. In this example each posting has the same value. Replacing C with a second B preserves both totals.
+    Count the expected references that appear exactly once before clearing the batch.
+  citation: https://support.sap.com/en/alm/sap-cloud-alm/operations.html
+  reference: SAP Cloud ALM for Operations
+  prompt: Which references did the receiver record?
+  mode: measure
+  maximum: 4
+  unit: matched once
+  remainder: to check
+  cases:
+  - label: A B C D
+    value: 4
+    finding: Every reference has one row.
+    summary: Can the job close the case?
+    detail: Only if this is the full control. If the rule also requires final posting status, match that status to each
+      reference before closing.
+  - label: A B B D
+    value: 2
+    finding: B appears twice and C is absent.
+    summary: Why do two references need attention?
+    detail: A and D pass. Trace both B rows to their document numbers and look for C at the receiver. A duplicate report
+      row and a duplicate posting require different fixes.
+  - label: A B X D
+    value: 3
+    finding: C is missing and X is unexpected.
+    summary: Why is only one expected reference flagged?
+    detail: The bar counts the four expected references. X falls outside that set. Record it separately and check the
+      batch boundary before requesting a resend.
+  related_example: /blog/how-to-automate-sap-master-data-exception-handling-without-automating/#supplier-identity
+  related_label: Decide whether two similar suppliers are duplicates
 ---
 
-Two daily queue checks can look identical on a timesheet. One gathers the failed document numbers and routes them to an owner. The other resubmits a posting that may already exist in FI. The first saves someone a search. The second needs evidence of the original outcome before it can run.
+Two queue checks can look identical on a timesheet. One collects failed document numbers and routes them to an owner. The other resubmits a posting that may already exist in FI. The first saves someone a search. The second needs evidence of the original outcome.
 
-Use the examples below to decide how far an automation may go. For each task, identify what it reads or changes, what proves the result and who can authorise an exception.
+For each of the 25 tasks below, ask what the routine may change, how it can establish the result and who can authorise an exception. If a check fails, the routine can still do useful work. It can hand the owner the exact records that disagree.
 
 ## The basic rule
 
@@ -57,9 +92,7 @@ A task is a weak candidate for autonomous execution when:
 - responsibility is unclear;
 - failure may remain undetected.
 
-This produces a simple principle:
-
-> Automate evidence, coordination and verified routine execution before automating business judgment.
+A queue check can collect evidence and assign an owner even when a decision is still open. Allow an automatic correction only when you can state the rule, bound the effect and verify the result independently.
 
 ### Not all automation requires AI
 
@@ -92,6 +125,8 @@ AI interprets.
 Rules control.
 
 People remain accountable for high-impact decisions.
+
+{% include study-comparison.html %}
 
 ## 15 SAP AMS tasks that should be automated
 

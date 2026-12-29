@@ -123,6 +123,17 @@
   margin-bottom: var(--space-3);
 }
 .study-comparison__age { color: var(--color-accent); }
+.study-comparison__benchmark {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+.study-comparison__benchmark::before {
+  content: "";
+  height: 1em;
+  width: 3px;
+  background: currentColor;
+}
 .study-comparison__limit {
   position: absolute;
   top: -6px;

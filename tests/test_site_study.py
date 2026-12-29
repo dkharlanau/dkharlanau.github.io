@@ -110,6 +110,28 @@ def test_reviewed_atlas_comparisons_reach_plain_text_readers():
         assert all(answer in section for answer in item["answers"])
 
 
+def test_every_shared_comparison_has_independent_visual_expectations():
+    fixtures = json.loads((ROOT / "tests/fixtures/study_examples.json").read_text())
+    registered = {row["file"]: row for row in fixtures if "plots" in row}
+    sources = {p.relative_to(ROOT).as_posix()
+               for area in ("_blog", "atlas") for p in (ROOT / area).rglob("*.md")
+               if "{% include study-comparison.html %}" in p.read_text()}
+    assert sources == set(registered)
+    assert len({row["anchor"] for row in fixtures}) == len(fixtures)
+    for file, row in registered.items():
+        fm, _, _ = study.parse_frontmatter(ROOT / file)
+        example = fm["study_example"]
+        choices = example["cases"]
+        assert len(choices) == len(row["plots"]) == len(row["answers"]), file
+        assert len(set(row["plots"])) > 1, file
+        assert len({c["label"] for c in choices}) == len(choices), file
+        assert ("reference" in row) == ("benchmark" in example), file
+        if "benchmark" in example:
+            assert example["mode"] == "measure" and not example.get("remainder"), file
+            assert 0 < example["benchmark"] <= example["maximum"], file
+            assert row["reference"]["label"] == f'{example["benchmark_label"]} {example["benchmark"]}', file
+
+
 def test_worked_examples_match_ask_and_visible_sources():
     site = ROOT / "_site"
     if not (site / "index.html").is_file():
