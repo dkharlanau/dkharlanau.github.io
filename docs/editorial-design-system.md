@@ -199,11 +199,13 @@ diagrams).
 - **Atlas, scenario and skill articles** put the explanation before the optional contents and provenance material in the source order. Group related resources after the practical guidance.
 - **Research and learning directories** introduce the topics with a heading and descriptions. Reserve numbering for lessons or steps that have an actual order.
 - **Technical labs** use .lab-intro for a title, introduction and optional link in normal document flow. Place secondary object details in a native disclosure. Keep prose in one reading column. Diagrams and field matrices can use a wider measure.
-- **Home** (`focus-home`): the cutout portrait, consultant role, introduction and LinkedIn action
-  share a single reading column. Searchable tags are grouped by logistics, data and integration, and development and AI.
-  Two research questions precede the latest blog articles and the Business AI lab. The AI Engineering course links to its lessons and SAP exercise below them.
-  The archive link follows the articles. A short professional background closes the page. Links to the CV,
-  credentials and publications pair a small outline icon with a visible label.
+- **Home** (`focus-home`): lead with the author's name, role, short introduction,
+  LinkedIn and CV. The cutout portrait sits beside this column on desktop and above
+  it through 800px. Each programme diagram and title share one link and focus stop.
+  Research questions lead into an optional AI comparison. Keep the Decision Library
+  visible with the prompt closed. Pair recent articles and publications with a
+  practice directory, then show the credentials and searchable expertise groups.
+  Use native disclosures for the prompt and topic links so both work without scripts.
   The shared footer pairs copyright and research notes with a personal-profile notice, privacy, terms of use, citation and accessibility links. The primary profile link goes to the CV. The compact author page at /about/ remains the attribution target.
 - **CV and credentials**: both use the reading width and type scale in
   `assets/professional-record.css`. The CV pairs career history with references,

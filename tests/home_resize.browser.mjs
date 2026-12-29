@@ -20,7 +20,28 @@ try {
     await page.waitForTimeout(300);
     await page.screenshot({fullPage: true, animations: 'disabled'});
 
-    for (const width of [320, 390, 320, 375, 320]) {
+    const programmes = page.locator('.home-programmes__list > li');
+    assert.equal(await programmes.count(), 4);
+    for (const item of await programmes.all()) {
+      const link = item.locator('a:has(img)');
+      assert.equal(await link.count(), 1);
+      assert.equal(await link.getAttribute('aria-labelledby'), await item.locator('h3').getAttribute('id'));
+    }
+    // Both disclosures must work from the keyboard even without the copy script.
+    for (const [summary, content] of [
+      ['#home-ai-title', '#home-ai-prompt'],
+      ['#expertise-title', '.home-profile__tags a'],
+    ]) {
+      const control = page.locator(summary);
+      const first = page.locator(content).first();
+      assert.equal(await first.isVisible(), false);
+      await control.press('Enter');
+      assert.equal(await first.isVisible(), true);
+      assert.equal(await control.evaluate(el => el.matches(':focus-visible') && getComputedStyle(el).outlineStyle !== 'none'), true);
+    }
+    assert.equal(await page.getByRole('button', {name: 'Copy prompt'}).isVisible(), javascriptEnabled);
+
+    for (const width of [320, 390, 320, 375, 320, 360, 430, 768, 1024, 1280, 1440, 320]) {
       await page.setViewportSize({width, height: 844});
       const geometry = await page.evaluate(() => {
         const root = document.documentElement;
@@ -37,6 +58,10 @@ try {
       assert.ok(geometry.left >= 12 && geometry.right >= 12, JSON.stringify({javascriptEnabled, width, geometry}));
       assert.ok(geometry.titleLeft >= 12 && geometry.titleRight >= 12, JSON.stringify({javascriptEnabled, width, geometry}));
     }
+    for (const summary of ['#expertise-title', '#home-ai-title']) {
+      await page.locator(summary).press('Space');
+    }
+    assert.equal(await page.locator('.focus-home details[open]').count(), 0);
     assert.equal(await page.evaluate(() => matchMedia('(scripting: enabled)').matches), javascriptEnabled);
     await context.close();
   }

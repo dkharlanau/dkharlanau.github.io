@@ -74,7 +74,7 @@
         "Navigation only needs a compact list or the image explains nothing."
       ],
       "accessibility": [
-        "Use one labelled section, a semantic list, descriptive links and useful alternative text for each diagram."
+        "Use one labelled section and a semantic list. Group each diagram and title in a single link named by the visible title. Give each diagram useful alternative text and keep exercise links separate."
       ],
       "responsive": [
         "Keep two columns while the illustrations have room; reflow to one column below 42rem without reducing type size."

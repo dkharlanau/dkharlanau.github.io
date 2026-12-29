@@ -640,8 +640,9 @@ Reference implementation:
 
 Purpose: help visitors choose among the four English homepage programmes. In
 `_includes/sections/home-focus.html`, put one programme in each list item, with a
-small explanatory diagram, a linked title and a short outcome. Keep reference
-links below the collection or in the separate existing home-record link layout.
+single link around the explanatory diagram and title, followed by a short outcome.
+Use the visible title to name the link. Keep any exercise link in the outcome
+and secondary destinations in the practice directory.
 Use two columns when there is room and one below 42rem; do not shrink the text.
 This domain component is owned by `assets/site-focus.css`.
 
