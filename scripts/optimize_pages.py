@@ -88,7 +88,7 @@ def compact_html(text):
         offset = starts[line - 1] + col
         if offset < pos or not text.startswith(old, offset):
             raise ValueError("HTML source position mismatch")
-        if new == "\n" and not text.startswith("<", offset + len(old)):
+        if not text.startswith(">", offset - 1) or not text.startswith("<", offset + len(old)):
             continue
         output.extend((text[pos:offset], new))
         pos = offset + len(old)

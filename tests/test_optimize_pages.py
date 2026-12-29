@@ -51,3 +51,8 @@ def test_structural_indent_preserves_preformatted_fragments_and_inline_spacing()
     for tag in ("pre", "template", "textarea", "code", "svg"):
         protected = f"<{tag}>{block}</{tag}>"
         assert compact_html(protected) == protected
+
+
+def test_keep_whitespace_after_escaped_text():
+    source = "<section>&lt;/section&gt;\n\n  <div>Title</div></section>"
+    assert compact_html(source) == source
