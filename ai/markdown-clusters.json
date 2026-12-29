@@ -7090,7 +7090,7 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 2454,
+        "body_characters": 2979,
         "heading_count": 4,
         "headings": [
           "Explore the site",
@@ -7098,7 +7098,7 @@
           "Supporting files and references",
           "Search by topic"
         ],
-        "internal_link_count": 18,
+        "internal_link_count": 22,
         "decision": "ready",
         "reason": "Markdown has the minimum title, description, permalink, heading, and substantive-content signals.",
         "indexable": true,
@@ -17329,13 +17329,13 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 1515,
+        "body_characters": 1553,
         "heading_count": 2,
         "headings": [
           "Browse by subject",
           "Selected reading"
         ],
-        "internal_link_count": 16,
+        "internal_link_count": 17,
         "decision": "ready",
         "reason": "Markdown has the minimum title, description, permalink, heading, and substantive-content signals.",
         "indexable": true,
@@ -25010,12 +25010,12 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 1250,
+        "body_characters": 1310,
         "heading_count": 1,
         "headings": [
           "Collections"
         ],
-        "internal_link_count": 12,
+        "internal_link_count": 13,
         "decision": "ready",
         "reason": "Markdown has the minimum title, description, permalink, heading, and substantive-content signals.",
         "indexable": true,
@@ -25475,7 +25475,7 @@
     {
       "source_file": "datasets/view/DAMA/db_governance_decision_rights_v0_1.md",
       "canonical_url": "https://dkharlanau.github.io/datasets/view/DAMA/db_governance_decision_rights_v0_1/",
-      "title": "Decision Rights &amp; RACI for Master Data (Who decides what?)",
+      "title": "Decision Rights & RACI for Master Data (Who decides what?)",
       "description": "Map a master data decision to the responsible team, approver and people who need to be consulted or informed.",
       "content_type": "datasets",
       "section": "view",
@@ -25882,7 +25882,7 @@
       "source_file": "datasets/view/LLM-prompts/CE-02.md",
       "canonical_url": "https://dkharlanau.github.io/datasets/view/LLM-prompts/CE-02/",
       "title": "Positioning evidence in long contexts and RAG",
-      "description": "Positional Strategy: Engineering Around &#x27;Lost in the Middle&#x27; in Long Context + RAG",
+      "description": "Positional Strategy: Engineering Around 'Lost in the Middle' in Long Context + RAG",
       "content_type": "datasets",
       "section": "view",
       "clusters": [
@@ -27650,7 +27650,7 @@
       "source_file": "datasets/view/agentic-bytes/agentic_dev_002.md",
       "canonical_url": "https://dkharlanau.github.io/datasets/view/agentic-bytes/agentic_dev_002/",
       "title": "Tools vs Chat: When an Agent Must Act, Not Just Talk",
-      "description": "Learn to clearly distinguish between &#x27;thinking in text&#x27; and &#x27;acting on the world&#x27;, and explain why serious agents must use tools.",
+      "description": "Learn to clearly distinguish between 'thinking in text' and 'acting on the world', and explain why serious agents must use tools.",
       "content_type": "datasets",
       "section": "view",
       "clusters": [
@@ -27982,7 +27982,7 @@
     {
       "source_file": "datasets/view/agentic-bytes/agentic_dev_011.md",
       "canonical_url": "https://dkharlanau.github.io/datasets/view/agentic-bytes/agentic_dev_011/",
-      "title": "Golden Set &amp; Evals: How to Know Your Agent Works",
+      "title": "Golden Set & Evals: How to Know Your Agent Works",
       "description": "Learn how to evaluate agents systematically so improvements do not break existing behavior.",
       "content_type": "datasets",
       "section": "view",
@@ -28019,7 +28019,7 @@
     {
       "source_file": "datasets/view/agentic-bytes/agentic_dev_012.md",
       "canonical_url": "https://dkharlanau.github.io/datasets/view/agentic-bytes/agentic_dev_012/",
-      "title": "Tracing &amp; Observability: Making Agent Behavior Explainable",
+      "title": "Tracing & Observability: Making Agent Behavior Explainable",
       "description": "Understand how to trace, inspect, and explain what an agent did, step by step, in production.",
       "content_type": "datasets",
       "section": "view",
@@ -28093,7 +28093,7 @@
     {
       "source_file": "datasets/view/agentic-bytes/agentic_dev_014.md",
       "canonical_url": "https://dkharlanau.github.io/datasets/view/agentic-bytes/agentic_dev_014/",
-      "title": "Prompt Injection &amp; RAG Defense: How Agents Protect Themselves",
+      "title": "Prompt Injection & RAG Defense: How Agents Protect Themselves",
       "description": "Learn how to prevent agents from being manipulated by user input or retrieved content, especially in RAG systems.",
       "content_type": "datasets",
       "section": "view",
@@ -28130,7 +28130,7 @@
     {
       "source_file": "datasets/view/agentic-bytes/agentic_dev_015.md",
       "canonical_url": "https://dkharlanau.github.io/datasets/view/agentic-bytes/agentic_dev_015/",
-      "title": "Cost &amp; Latency Budgeting: Designing Agents That Are Economical",
+      "title": "Cost & Latency Budgeting: Designing Agents That Are Economical",
       "description": "Understand how to design agents with predictable cost and latency, so they are usable at scale and acceptable for business.",
       "content_type": "datasets",
       "section": "view",
@@ -28204,7 +28204,7 @@
     {
       "source_file": "datasets/view/agentic-bytes/agentic_dev_017.md",
       "canonical_url": "https://dkharlanau.github.io/datasets/view/agentic-bytes/agentic_dev_017/",
-      "title": "Failure Modes &amp; Fallbacks: What Agents Do When Things Go Wrong",
+      "title": "Failure Modes & Fallbacks: What Agents Do When Things Go Wrong",
       "description": "Understand the most common ways agents fail in production and how to design explicit fallback strategies instead of silent breakdowns.",
       "content_type": "datasets",
       "section": "view",
@@ -28278,7 +28278,7 @@
     {
       "source_file": "datasets/view/agentic-bytes/agentic_dev_019.md",
       "canonical_url": "https://dkharlanau.github.io/datasets/view/agentic-bytes/agentic_dev_019/",
-      "title": "Agent Interfaces &amp; Contracts: How Agents Communicate Safely",
+      "title": "Agent Interfaces & Contracts: How Agents Communicate Safely",
       "description": "Understand how agents should communicate with other agents and systems using strict contracts instead of free text.",
       "content_type": "datasets",
       "section": "view",
@@ -28316,7 +28316,7 @@
     {
       "source_file": "datasets/view/agentic-bytes/agentic_dev_020.md",
       "canonical_url": "https://dkharlanau.github.io/datasets/view/agentic-bytes/agentic_dev_020/",
-      "title": "Ownership, SLAs &amp; Accountability: Who Is Responsible for the Agent",
+      "title": "Ownership, SLAs & Accountability: Who Is Responsible for the Agent",
       "description": "Understand how to assign clear ownership and service expectations so agents can be operated like real systems, not experiments.",
       "content_type": "datasets",
       "section": "view",
@@ -30158,7 +30158,7 @@
     {
       "source_file": "datasets/view/ams/ams-030.md",
       "canonical_url": "https://dkharlanau.github.io/datasets/view/ams/ams-030/",
-      "title": "Handover &amp; Transition at Scale: Zero-Drama AMS Transfers",
+      "title": "Handover & Transition at Scale: Zero-Drama AMS Transfers",
       "description": "Most AMS transitions fail quietly. Not on day one — three months later, when the same incidents return and nobody remembers why.",
       "content_type": "datasets",
       "section": "view",
@@ -30269,7 +30269,7 @@
     {
       "source_file": "datasets/view/ams/ams-033.md",
       "canonical_url": "https://dkharlanau.github.io/datasets/view/ams/ams-033/",
-      "title": "Demand Forecasting &amp; Capacity Planning: Stop Scheduling Surprises",
+      "title": "Demand Forecasting & Capacity Planning: Stop Scheduling Surprises",
       "description": "SAP AMS feels ‘overloaded’ when demand is unmanaged and capacity is planned as if tomorrow will be like yesterday.",
       "content_type": "datasets",
       "section": "view",
@@ -30381,7 +30381,7 @@
     {
       "source_file": "datasets/view/ams/ams-036.md",
       "canonical_url": "https://dkharlanau.github.io/datasets/view/ams/ams-036/",
-      "title": "Change Intake &amp; Agreement: Stop Negotiating Chaos",
+      "title": "Change Intake & Agreement: Stop Negotiating Chaos",
       "description": "Most SAP AMS pain starts before any work begins — at intake. Vague requests turn into scope creep, rework, and unsafe changes.",
       "content_type": "datasets",
       "section": "view",
@@ -30937,7 +30937,7 @@
     {
       "source_file": "datasets/view/ams/ams-052.md",
       "canonical_url": "https://dkharlanau.github.io/datasets/view/ams/ams-052/",
-      "title": "TCO &amp; ROI in Modern AMS: Measuring What Actually Matters",
+      "title": "TCO & ROI in Modern AMS: Measuring What Actually Matters",
       "description": "AMS cost is not what you pay the vendor. It’s what the system forces you to repeat.",
       "content_type": "datasets",
       "section": "view",
@@ -31152,7 +31152,7 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 9311,
+        "body_characters": 9249,
         "heading_count": 8,
         "headings": [
           "Problem and design target",
@@ -31164,7 +31164,7 @@
           "Adoption stages",
           "References"
         ],
-        "internal_link_count": 2,
+        "internal_link_count": 3,
         "decision": "deferred",
         "reason": "Noindex or sitemap-disabled content is not exposed as a retrieval candidate.",
         "indexable": false,
@@ -32299,7 +32299,7 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 5852,
+        "body_characters": 5851,
         "heading_count": 15,
         "headings": [
           "Learn, then build",
@@ -57825,7 +57825,7 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 3406,
+        "body_characters": 3445,
         "heading_count": 7,
         "headings": [
           "Identity and source of record",
@@ -57836,7 +57836,7 @@
           "Security",
           "Reuse and limitations"
         ],
-        "internal_link_count": 2,
+        "internal_link_count": 4,
         "decision": "ready",
         "reason": "Markdown has the minimum title, description, permalink, heading, and substantive-content signals.",
         "indexable": true,

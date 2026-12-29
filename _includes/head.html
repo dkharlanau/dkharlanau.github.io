@@ -180,7 +180,7 @@ normalize_whitespace %}
 <link rel="stylesheet" href="{{ '/assets/search-canvas.css' | relative_url }}?v={{ asset_version }}" />
 {% endif %}
 <link rel="stylesheet" href="{{ '/assets/reader-layout.css' | relative_url }}?v={{ asset_version }}" />
-<script src="{{ '/assets/dataset-render.js' | relative_url }}?v={{ asset_version }}" defer></script>
+{% if page.dataset_detail_page or page.home_locale or page.url == '/about/' or page.url == '/cv/' %}<script src="{{ '/assets/dataset-render.js' | relative_url }}?v={{ asset_version }}" defer></script>{% endif %}
 <script src="{{ '/assets/reader-tools.js' | relative_url }}?v={{ asset_version }}" defer></script>
 <script src="{{ '/assets/product-system.js' | relative_url }}?v={{ asset_version }}" defer></script>
 

@@ -1,6 +1,6 @@
 ---
 layout: default
-title: "Tracing &amp; Observability: Making Agent Behavior Explainable"
+title: "Tracing & Observability: Making Agent Behavior Explainable"
 description: "Understand how to trace, inspect, and explain what an agent did, step by step, in production."
 permalink: /datasets/view/agentic-bytes/agentic_dev_012/
 sitemap: true

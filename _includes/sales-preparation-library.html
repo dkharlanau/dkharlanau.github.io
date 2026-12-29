@@ -50,6 +50,6 @@ Keep the curated roadmap authoritative for reading order and edition applicabili
   {% endcapture %}
   <details>
     <summary>{% case group %}{% when 'sales' %}Sales and SD resources{% when 'support' %}Implementation and cross-process support{% when 'practice' %}Assessment and practice tools{% endcase %} — {{ match_count }} linked pages</summary>
-    {% if match_count > 0 %}<ul>{{ library_items }}</ul>{% else %}<p>No additional pages matched this group in the current build. Use the curated links above.</p>{% endif %}
+    {% if match_count > 0 %}<ul>{{ library_items | normalize_whitespace }}</ul>{% else %}<p>No additional pages matched this group in the current build. Use the curated links above.</p>{% endif %}
   </details>
 {% endfor %}

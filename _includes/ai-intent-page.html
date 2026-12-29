@@ -1,6 +1,6 @@
 {% assign intent = site.data.discovery_map.intents | where: "id", page.intent_id | first %}
 {% if intent %}
-{% assign intent_reviewed = page.last_modified_at | default: site.data.discovery_map.meta.updated_at %}
+{% assign intent_updated = page.last_modified_at | default: site.data.discovery_map.meta.updated_at %}
 <div class="intent-brief" data-intent-brief>
   <header class="intent-brief__hero section" data-intent-reveal>
     <div>
@@ -10,7 +10,7 @@
     </div>
     <dl class="intent-brief__ledger">
       <div><dt>Purpose</dt><dd>Find the next useful record</dd></div>
-      <div><dt>Reviewed</dt><dd>{{ intent_reviewed | date: "%d %b %Y" }}</dd></div>
+      <div><dt>Updated</dt><dd>{{ intent_updated | date: "%d %b %Y" }}</dd></div>
       <div><dt>Scope</dt><dd>Public SAP knowledge</dd></div>
     </dl>
   </header>
@@ -54,7 +54,7 @@
       <section><h3>Next checks</h3><ol>{% for step in intent.routing %}<li>{{ step }}</li>{% endfor %}</ol></section>
       {% if intent.related.datasets.size > 0 %}<section><h3>Datasets</h3><ul>{% for item in intent.related.datasets %}<li><a href="{{ item.url }}">{{ item.label }}</a></li>{% endfor %}</ul></section>{% endif %}
       {% if intent.related.notes.size > 0 %}<section><h3>Notes</h3><ul>{% for item in intent.related.notes %}<li><a href="{{ item.url }}">{{ item.label }}</a></li>{% endfor %}</ul></section>{% endif %}
-      {% if intent.related.services.size > 0 %}<section><h3>Services</h3><ul>{% for item in intent.related.services %}<li><a href="{{ item.url }}">{{ item.label }}</a></li>{% endfor %}</ul></section>{% endif %}
+      {% if intent.related.services.size > 0 %}<section><h3>Practice playbooks</h3><ul>{% for item in intent.related.services %}<li><a href="{{ item.url }}">{{ item.label }}</a></li>{% endfor %}</ul></section>{% endif %}
     </div>
   </section>
 
@@ -94,7 +94,7 @@
   "isPartOf": {
     "@id": "https://dkharlanau.github.io/ai/#webpage"
   },
-  {% if intent_reviewed %}"dateModified": "{{ intent_reviewed | date_to_xmlschema }}",{% endif %}
+  {% if intent_updated %}"dateModified": "{{ intent_updated | date_to_xmlschema }}",{% endif %}
   "about": {
     "@id": "https://dkharlanau.github.io/#dkharlanau"
   }{% if intent.preferred_citation %},

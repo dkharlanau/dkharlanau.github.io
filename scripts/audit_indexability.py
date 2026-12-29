@@ -219,8 +219,10 @@ def classify_page(row: dict) -> str:
 
     # Private paths
     body = row.get("_body", "")
+    # A public credential profile uses the same path component as a Mac home.
+    path_text = body.replace("https://www.credly.com/users/", "").lower()
     for pattern in PRIVATE_PATH_PATTERNS:
-        if pattern.lower() in body.lower():
+        if pattern.lower() in path_text:
             reasons.append("private_paths_exposed")
             break
 
@@ -314,12 +316,10 @@ def main() -> int:
         # JSON-LD
         jsonld_types = detect_jsonld_types(content)
 
-        # URL reconstruction
-        url = canonical
-        if not url:
-            url = f"https://dkharlanau.github.io/{rel.replace('index.html', '').replace('.html', '')}"
-
+        # Sitemap and full-text membership belong to the requested path.
+        # A legacy noindex alias may point to a different, listed canonical.
         route = "/" + rel.removesuffix("index.html") if file_path.name == "index.html" else "/" + rel
+        url = "https://dkharlanau.github.io" + route
         source = sources.get(route)
 
         sitemap_included = "yes" if url in sitemap_urls else "no"

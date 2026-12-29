@@ -1,4 +1,4 @@
-# LLM Access Manifest (v1.23)
+# LLM Access Manifest (v1.24)
 
 | Field | Value |
 |-------|-------|
@@ -20,7 +20,7 @@
 | ARWP site profile | https://dkharlanau.github.io/ai/site-profile.json |
 | Robots policy | https://dkharlanau.github.io/robots.txt |
 | Sitemap | https://dkharlanau.github.io/sitemap.xml |
-| Updated | 2026-12-17 |
+| Updated | {{ page.last_modified_at | date: "%Y-%m-%d" }} |
 
 ## Site Status
 
@@ -79,6 +79,13 @@ The Knowledge hub and Technology Radar are navigation and working routes with `n
 - Do not treat synthetic exercises or prototypes as production validation.
 - Respect page-level verification and indexing state.
 
+## Work with the whole site
+
+- Map sections, tools, data and trust policies from https://dkharlanau.github.io/ai/site-profile.json and https://dkharlanau.github.io/ai/focus-map.json before fetching individual pages.
+- For a coverage report, use the summary and clusters in https://dkharlanau.github.io/ai/markdown-clusters.json. Clusters overlap. Count distinct canonical URLs and keep Markdown totals separate from the HTML sitemaps.
+- For a task, use https://dkharlanau.github.io/ai/skill-map.json to select a workflow and its required inputs. The offline workspace is at https://dkharlanau.github.io/assets/downloads/decision-library.zip.
+- Compare https://dkharlanau.github.io/ai/verified-pages.json with https://dkharlanau.github.io/ai/rag/decisions.json to distinguish reviewed sources from guided exercises. Only the excerpt quotes a source. Practice cases are fictional.
+
 ## Machine Endpoints
 
 - Focus routing map: https://dkharlanau.github.io/ai/focus-map.json
@@ -89,9 +96,9 @@ The Knowledge hub and Technology Radar are navigation and working routes with `n
 - Canonical entity graph: https://dkharlanau.github.io/ai/entity-graph.jsonld
 - Page knowledge index: https://dkharlanau.github.io/ai/page-knowledge-index.json
 - Verified Atlas compact index: https://dkharlanau.github.io/ai/atlas-compact-index.json
-- Verified page inventory: https://dkharlanau.github.io/ai/verified-pages.json
+- Reviewed sources for retrieval: https://dkharlanau.github.io/ai/verified-pages.json
 - Markdown cluster index: https://dkharlanau.github.io/ai/markdown-clusters.json
-- Full text pack: https://dkharlanau.github.io/llms-full.txt
+- Reviewed Atlas articles with linked references: https://dkharlanau.github.io/llms-full.txt
 - Agent workflows and skill files: https://dkharlanau.github.io/.well-known/agent-skills/skill-map.md
 - Agent skill metadata: https://dkharlanau.github.io/ai/skill-map.json
 - Agent Skills catalog: https://dkharlanau.github.io/.well-known/agent-skills/index.json
@@ -111,6 +118,8 @@ Use: `Route → Domain → Decision → Scenario → Evidence`.
 Treat only pages marked reviewed, verified, and indexable as retrieval-ready when those flags are required by the publication contract.
 
 ## Change Log
+
+- 2026-12-29 v1.24 — Added whole-site mapping, workflow selection and reviewed evidence routes.
 
 - 2026-12-26 v1.23 — Added electronics and the written podcast reading list to the public learning routes.
 

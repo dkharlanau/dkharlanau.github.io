@@ -24,7 +24,7 @@ For example, before quoting a benchmark, check its stated dataset and date again
 
 ## Evidence and review model
 
-The site distinguishes authored material, generated structure, reviewed retrieval-ready content, external evidence, and independent validation. Build success or machine-readable completeness does not by itself make a technical or professional claim verified.
+The site distinguishes authored material, generated structure, reviewed retrieval-ready content, external evidence, and [independent validation](/products/VALIDATION/). Build success or machine-readable completeness does not by itself make a technical or professional claim verified.
 
 For public retrieval, the site's review state remains authoritative. Where a page or dataset carries explicit review, verification, evidence, confidence, or limitation metadata, agents should preserve those boundaries rather than infer stronger claims.
 
@@ -61,7 +61,7 @@ Minor spelling, layout, broken-link, or generated-inventory refreshes do not req
 
 ## Security
 
-Security reporting guidance is published in <https://github.com/dkharlanau/dkharlanau.github.io/blob/main/SECURITY.md>. A passing CI run, static deployment, schema validation, crawler configuration, or trust metadata must not be represented as a security certification.
+[Security reporting guidance](/SECURITY/) is published in <https://github.com/dkharlanau/dkharlanau.github.io/blob/main/SECURITY.md>. A passing CI run, static deployment, schema validation, crawler configuration, or trust metadata must not be represented as a security certification.
 
 ## Reuse and limitations
 

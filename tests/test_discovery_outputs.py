@@ -317,3 +317,30 @@ def test_load_baseline_parses_valid_json():
         assert result[0]["id"] == "t1"
     finally:
         tmp.unlink()
+
+
+def test_external_research_citation_does_not_hide_local_research_or_private_paths(tmp_path):
+    from scripts.audit_discovery_outputs import audit_llms_files
+
+    citation = "- Source — https://example.org/research/public-study"
+    (tmp_path / "llms.txt").write_text("Manifest")
+    pack = tmp_path / "llms-full.txt"
+    for extra in ("", " /research/draft/", " https://dkharlanau.github.io/research/draft/",
+                  " https://example.org/research/private/x"):
+        pack.write_text(citation + extra)
+        violations = []
+        audit_llms_files(tmp_path, violations, [])
+        assert bool(violations) == bool(extra), (extra, violations)
+
+
+def test_discovery_audits_html_sources_without_guessing_routes_for_templates(tmp_path):
+    from scripts.audit_discovery_outputs import build_source_url_map, is_noindex_page
+
+    (tmp_path / "atlas").mkdir()
+    (tmp_path / "atlas/widget.html").write_text("<div>component</div>")
+    (tmp_path / "example.html").write_text("---\npermalink: /example/\nrobots: noindex,follow\n---\n")
+    (tmp_path / "_site").mkdir()
+    (tmp_path / "_site/example.html").write_text("---\npermalink: /example/\nrobots: index,follow\n---\n")
+    sources = build_source_url_map(tmp_path)
+    assert set(sources) == {"/example/"}
+    assert is_noindex_page(sources["/example/"])

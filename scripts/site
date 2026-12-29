@@ -10,6 +10,7 @@ elif [ -x .venv/bin/python ]; then
 fi
 export PYTHONDONTWRITEBYTECODE=1
 case "${1:-}" in
+    overview) shift; exec "$python" scripts/site_overview.py "$@" ;;
     study) shift; exec "$python" scripts/site_study.py "$@" ;;
     preserve) shift; exec "$python" scripts/site_preserve.py "$@" ;;
     topics) shift; exec "$python" scripts/site_topics.py "$@" ;;
@@ -17,6 +18,7 @@ case "${1:-}" in
     map) shift; exec "$python" scripts/site_map.py "$@" ;;
     find|brief|check|visual) exec "$python" scripts/site_review.py "$@" ;;
     *) printf '%s\n' 'scripts/site map [route | path | --base ref] [--check]' \
+          'scripts/site overview [--google-report google-indexing.json]' \
           'scripts/site study [route] [--limit 8]' \
           'scripts/site preserve --base local-ref' \
           'scripts/site topics [--apply reviewed-plan.json]' \

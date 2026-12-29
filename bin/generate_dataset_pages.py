@@ -540,8 +540,8 @@ def main(*, preserve_landing: bool = False) -> int:
         type_page = (
             "---\n"
             "layout: default\n"
-            f"title: \"{esc(directories[t_name][0])}\"\n"
-            f"description: \"{esc(directories[t_name][1])}\"\n"
+            f"title: {json.dumps(directories[t_name][0], ensure_ascii=False)}\n"
+            f"description: {json.dumps(directories[t_name][1], ensure_ascii=False)}\n"
             f"permalink: /datasets/types/{slug(t_name)}/\n"
             "sitemap: true\n"
             + (f"last_modified_at: {manifest_lastmod}\n" if manifest_lastmod else "")
@@ -619,8 +619,8 @@ def main(*, preserve_landing: bool = False) -> int:
         dataset_index = (
             "---\n"
             "layout: default\n"
-            f"title: \"{esc(directories[dataset_name][0])}\"\n"
-            f"description: \"{esc(directories[dataset_name][1])}\"\n"
+            f"title: {json.dumps(directories[dataset_name][0], ensure_ascii=False)}\n"
+            f"description: {json.dumps(directories[dataset_name][1], ensure_ascii=False)}\n"
             f"permalink: /datasets/{esc(dataset_name)}/\n"
             "sitemap: true\n"
             + (f"last_modified_at: {manifest_lastmod}\n" if manifest_lastmod else "")
@@ -704,8 +704,8 @@ def main(*, preserve_landing: bool = False) -> int:
             content = (
                 "---\n"
                 "layout: default\n"
-                f"title: \"{esc(page_title)}\"\n"
-                f"description: \"{esc(description)}\"\n"
+                f"title: {json.dumps(page_title, ensure_ascii=False)}\n"
+                f"description: {json.dumps(description, ensure_ascii=False)}\n"
                 f"permalink: /datasets/view/{esc(dataset_name)}/{esc(entry_id)}/\n"
                 "sitemap: true\n"
                 + (f"last_modified_at: {entry_modified}\n" if entry_modified else "")

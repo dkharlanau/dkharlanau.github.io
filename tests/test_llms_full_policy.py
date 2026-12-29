@@ -57,6 +57,39 @@ def test_llms_full_exists():
     assert path.stat().st_size > 0, "llms-full.txt should not be empty"
 
 
+def test_atlas_text_preserves_reading_order_columns_and_code():
+    from scripts.generate_atlas_artifacts import atlas_full_text
+
+    body = """<nav class="breadcrumbs">Home</nav>
+<h2>Checks</h2><p>Read <strong>both</strong> values.</p>
+<table><tr><th>Value</th><th>Result</th></tr><tr><td>0</td>
+<td>Review &amp; retry</td></tr></table>
+<ol><li>First</li><li>Second</li></ol>
+<pre><code>if 0 &lt;= count &lt; 2:
+    print("&amp;lt;")</code></pre>
+{% include atlas/status-badge.html %}{{ page.title }}"""
+    assert atlas_full_text(body) == (
+        'Checks\nRead both values.\nValue | Result\n0 | Review & retry\n'
+        'First\nSecond\nif 0 <= count < 2:\n    print("&lt;")'
+    )
+
+
+def test_atlas_text_preserves_source_labels_without_rewriting_sentences():
+    from scripts.generate_atlas_artifacts import atlas_full_text
+
+    body = """<p>The <a href="https://example.org/doc?x=1&amp;y=2"><em>official</em> guide</a> explains it.</p>
+<p><a href="https://example.org/doc?x=1&amp;y=2">Read again</a>.</p>
+<script>ignored</script><style>ignored</style><template>ignored</template>
+<a href="javascript:ignored">No script</a>
+<a href="https://ignored@example.org/">No credentials</a>
+<a href="https://example.org/{{ ignored }}">No dynamic targets</a>"""
+    text = atlas_full_text(body)
+    assert "The official guide explains it." in text
+    assert text.count("https://") == 1
+    assert "official guide — https://example.org/doc?x=1&y=2" in text
+    assert "ignored" not in text
+
+
 def test_llms_full_only_includes_verified_reviewed_pages():
     llms_path = REPO_ROOT / "llms-full.txt"
     text = llms_path.read_text(encoding="utf-8")

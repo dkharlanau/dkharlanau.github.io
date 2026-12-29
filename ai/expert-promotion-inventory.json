@@ -5079,7 +5079,7 @@
       "indexable": true,
       "verified": false,
       "status": "",
-      "title": "Decision Rights &amp; RACI for Master Data (Who decides what?)",
+      "title": "Decision Rights & RACI for Master Data (Who decides what?)",
       "expert_domain": "",
       "decision": "deferred",
       "reason": "Not promoted until human verification and indexability requirements are met."
@@ -5907,7 +5907,7 @@
       "indexable": true,
       "verified": false,
       "status": "",
-      "title": "Golden Set &amp; Evals: How to Know Your Agent Works",
+      "title": "Golden Set & Evals: How to Know Your Agent Works",
       "expert_domain": "",
       "decision": "deferred",
       "reason": "Not promoted until human verification and indexability requirements are met."
@@ -5919,7 +5919,7 @@
       "indexable": true,
       "verified": false,
       "status": "",
-      "title": "Tracing &amp; Observability: Making Agent Behavior Explainable",
+      "title": "Tracing & Observability: Making Agent Behavior Explainable",
       "expert_domain": "",
       "decision": "deferred",
       "reason": "Not promoted until human verification and indexability requirements are met."
@@ -5943,7 +5943,7 @@
       "indexable": true,
       "verified": false,
       "status": "",
-      "title": "Prompt Injection &amp; RAG Defense: How Agents Protect Themselves",
+      "title": "Prompt Injection & RAG Defense: How Agents Protect Themselves",
       "expert_domain": "",
       "decision": "deferred",
       "reason": "Not promoted until human verification and indexability requirements are met."
@@ -5955,7 +5955,7 @@
       "indexable": true,
       "verified": false,
       "status": "",
-      "title": "Cost &amp; Latency Budgeting: Designing Agents That Are Economical",
+      "title": "Cost & Latency Budgeting: Designing Agents That Are Economical",
       "expert_domain": "",
       "decision": "deferred",
       "reason": "Not promoted until human verification and indexability requirements are met."
@@ -5979,7 +5979,7 @@
       "indexable": true,
       "verified": false,
       "status": "",
-      "title": "Failure Modes &amp; Fallbacks: What Agents Do When Things Go Wrong",
+      "title": "Failure Modes & Fallbacks: What Agents Do When Things Go Wrong",
       "expert_domain": "",
       "decision": "deferred",
       "reason": "Not promoted until human verification and indexability requirements are met."
@@ -6003,7 +6003,7 @@
       "indexable": true,
       "verified": false,
       "status": "",
-      "title": "Agent Interfaces &amp; Contracts: How Agents Communicate Safely",
+      "title": "Agent Interfaces & Contracts: How Agents Communicate Safely",
       "expert_domain": "",
       "decision": "deferred",
       "reason": "Not promoted until human verification and indexability requirements are met."
@@ -6015,7 +6015,7 @@
       "indexable": true,
       "verified": false,
       "status": "",
-      "title": "Ownership, SLAs &amp; Accountability: Who Is Responsible for the Agent",
+      "title": "Ownership, SLAs & Accountability: Who Is Responsible for the Agent",
       "expert_domain": "",
       "decision": "deferred",
       "reason": "Not promoted until human verification and indexability requirements are met."
@@ -6615,7 +6615,7 @@
       "indexable": true,
       "verified": false,
       "status": "",
-      "title": "Handover &amp; Transition at Scale: Zero-Drama AMS Transfers",
+      "title": "Handover & Transition at Scale: Zero-Drama AMS Transfers",
       "expert_domain": "",
       "decision": "deferred",
       "reason": "Not promoted until human verification and indexability requirements are met."
@@ -6651,7 +6651,7 @@
       "indexable": true,
       "verified": false,
       "status": "",
-      "title": "Demand Forecasting &amp; Capacity Planning: Stop Scheduling Surprises",
+      "title": "Demand Forecasting & Capacity Planning: Stop Scheduling Surprises",
       "expert_domain": "",
       "decision": "deferred",
       "reason": "Not promoted until human verification and indexability requirements are met."
@@ -6687,7 +6687,7 @@
       "indexable": true,
       "verified": false,
       "status": "",
-      "title": "Change Intake &amp; Agreement: Stop Negotiating Chaos",
+      "title": "Change Intake & Agreement: Stop Negotiating Chaos",
       "expert_domain": "",
       "decision": "deferred",
       "reason": "Not promoted until human verification and indexability requirements are met."
@@ -6867,7 +6867,7 @@
       "indexable": true,
       "verified": false,
       "status": "",
-      "title": "TCO &amp; ROI in Modern AMS: Measuring What Actually Matters",
+      "title": "TCO & ROI in Modern AMS: Measuring What Actually Matters",
       "expert_domain": "",
       "decision": "deferred",
       "reason": "Not promoted until human verification and indexability requirements are met."

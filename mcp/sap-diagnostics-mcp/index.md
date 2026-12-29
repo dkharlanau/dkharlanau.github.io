@@ -39,7 +39,7 @@ hide_global_cta: true
     <span class="material-symbols-outlined" aria-hidden="true">lock</span>
     <p><strong>Why this shape:</strong> start with public data and read-only behavior. Learn tool contracts, context boundaries, protocol messages, testing, and evidence before adding credentials or writes.</p>
     <p><strong>Current-protocol note:</strong> MCP changes quickly. The AI Ready lab tracks the current protocol baseline separately from this small implementation.</p>
-    <a href="/labs/ai-ready/#mcp">Open MCP architecture notes</a>
+    <a href="/labs/ai-ready/tools-mcp/#what-mcp-exposes">Open MCP architecture notes</a>
   </section>
 
   <section class="research-canvas__inventory" data-reveal>
@@ -54,10 +54,10 @@ hide_global_cta: true
   <section class="research-canvas__inventory" data-reveal>
     <header><p class="research-canvas__eyebrow">Exercise</p><h2>What to learn from it.</h2><p>The server is useful because the boundaries are visible, not because it has many tools.</p></header>
     <div class="research-route-list">
-      <a href="/labs/ai-ready/#mcp"><strong>Contract design</strong><small>Make names, arguments, outputs, errors, and descriptions predictable enough for both models and software.</small><i class="material-symbols-outlined" aria-hidden="true">data_object</i></a>
-      <a href="/labs/ai-ready/#security"><strong>Permission design</strong><small>See why read-only and credential-free is a useful first trust boundary before remote access or writes.</small><i class="material-symbols-outlined" aria-hidden="true">key</i></a>
-      <a href="/labs/ai-ready/#evals"><strong>Protocol and behavior tests</strong><small>Test deterministic results and the protocol surface. Add evals later when a model becomes part of the loop.</small><i class="material-symbols-outlined" aria-hidden="true">science</i></a>
-      <a href="/labs/ai-ready/#deploy"><strong>Production gap</strong><small>Identify what a real remote service still needs: identity, authorization, current protocol support, tracing, deployment, rate limits, and operations.</small><i class="material-symbols-outlined" aria-hidden="true">rocket_launch</i></a>
+      <a href="/labs/ai-ready/labs/mcp-readonly/#good-contract-shape"><strong>Contract design</strong><small>Make names, arguments, outputs, errors, and descriptions predictable enough for both models and software.</small><i class="material-symbols-outlined" aria-hidden="true">data_object</i></a>
+      <a href="/labs/ai-ready/security-governance/#least-privilege-for-tools"><strong>Permission design</strong><small>See why read-only and credential-free is a useful first trust boundary before remote access or writes.</small><i class="material-symbols-outlined" aria-hidden="true">key</i></a>
+      <a href="/labs/ai-ready/tools-mcp/#what-to-test"><strong>Protocol and behavior tests</strong><small>Test deterministic results and the protocol surface. Add evals later when a model becomes part of the loop.</small><i class="material-symbols-outlined" aria-hidden="true">science</i></a>
+      <a href="/labs/ai-ready/labs/production-readiness/"><strong>Production gap</strong><small>Identify what a real remote service still needs: identity, authorization, current protocol support, tracing, deployment, rate limits, and operations.</small><i class="material-symbols-outlined" aria-hidden="true">rocket_launch</i></a>
     </div>
   </section>
 

@@ -1,7 +1,7 @@
 ---
 layout: default
 title: "Tools vs Chat: When an Agent Must Act, Not Just Talk"
-description: "Learn to clearly distinguish between &#x27;thinking in text&#x27; and &#x27;acting on the world&#x27;, and explain why serious agents must use tools."
+description: "Learn to clearly distinguish between 'thinking in text' and 'acting on the world', and explain why serious agents must use tools."
 permalink: /datasets/view/agentic-bytes/agentic_dev_002/
 sitemap: true
 last_modified_at: 2026-04-13T08:37:04+00:00

@@ -32,6 +32,7 @@ import os
 import re
 import sys
 from datetime import date, datetime
+from html.parser import HTMLParser
 from pathlib import Path
 
 try:
@@ -1124,6 +1125,84 @@ def generate_manifest(all_pages, atlas_files, check_mode=False):
     return manifest
 
 
+class _AtlasText(HTMLParser):
+    """Keep the article readable without adding URLs inside quotable sentences."""
+
+    blocks = {"p", "div", "li", "dt", "dd", "summary", "tr", "pre", "br",
+              "h1", "h2", "h3", "h4", "h5", "h6", "figcaption", "blockquote"}
+
+    def __init__(self):
+        super().__init__(convert_charrefs=True)
+        self.chunks = []
+        self.references = {}
+        self.anchor = None
+        self.skip = None
+        self.line_break = False
+        self.has_cell = False
+
+    def handle_starttag(self, tag, attrs):
+        if self.skip:
+            return
+        attrs = dict(attrs)
+        if tag in {"script", "style", "template"} or (tag == "nav" and attrs.get("class") == "breadcrumbs"):
+            self.skip = tag
+        elif tag in self.blocks:
+            self.line_break = True
+            if tag == "tr":
+                self.has_cell = False
+            elif tag == "pre" and self.chunks and not self.chunks[-1].strip():
+                # Indentation on the HTML wrapper is not part of the first code line.
+                self.chunks[-1] = self.chunks[-1].rstrip(" \t")
+        elif tag in {"th", "td"}:
+            if self.has_cell:
+                if self.chunks:
+                    self.chunks[-1] = self.chunks[-1].rstrip()
+                self.chunks.append(" | ")
+                self.line_break = False
+            self.has_cell = True
+        elif tag == "a":
+            # Literal HTTPS citations only. Never expand templates or export credentials.
+            href = attrs.get("href") or ""
+            if re.fullmatch(r'https://[a-z0-9.-]+\.[a-z]{2,}(?:[/?#][^\s<>"{}\\]*)?', href, re.I):
+                self.anchor = href, len(self.chunks)
+
+    def handle_data(self, data):
+        if self.skip:
+            return
+        if self.line_break and self.chunks and not data.startswith("\n"):
+            if not self.chunks[-1].rstrip(" \t").endswith("\n"):
+                self.chunks.append("\n")
+        self.line_break = False
+        self.chunks.append(data)
+
+    def handle_endtag(self, tag):
+        if self.skip:
+            if tag == self.skip:
+                self.skip = None
+        elif tag in self.blocks:
+            self.line_break = True
+        elif tag == "a" and self.anchor:
+            href, start = self.anchor
+            label = " ".join("".join(self.chunks[start:]).split())
+            if label and label != href:
+                self.references.setdefault(href, label)
+            self.anchor = None
+
+
+def atlas_full_text(body):
+    parser = _AtlasText()
+    parser.feed(body)
+    parser.close()
+    text = "".join(parser.chunks)
+    if parser.references:
+        text += "\n\nLinked references\n" + "\n".join(
+            f"- {label} — {href}" for href, label in parser.references.items()
+        )
+    text = re.sub(r"{%.*?%}|{{.*?}}", "", text, flags=re.S)
+    text = "\n".join(line.rstrip() for line in text.splitlines())
+    return re.sub(r"\n{3,}", "\n\n", text).strip()
+
+
 def generate_llms_full(all_pages, atlas_files, check_mode=False):
     """Generate llms-full.txt with verified pages only. Returns text. Writes to disk unless check_mode."""
     lines = []
@@ -1183,8 +1262,7 @@ def generate_llms_full(all_pages, atlas_files, check_mode=False):
                 parts.append(f"- {case['label']} — {case['finding']} {case['detail']}")
             parts.append(f"Background reading — {example['citation']}")
             body = body.replace(include, "\n\n".join(parts))
-        clean_body = strip_jekyll_and_html(body)
-        lines.append("\n".join(line.rstrip() for line in clean_body.splitlines()))
+        lines.append(atlas_full_text(body))
         expert_block = expert_context_markdown(fm, rel_path, all_pages, body)
         if expert_block:
             lines.append("")

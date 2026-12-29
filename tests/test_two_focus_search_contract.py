@@ -132,3 +132,55 @@ def test_rendered_routes_and_graph_match_the_machine_contract():
     assert [(part["name"], part["url"]) for part in website["hasPart"]] == [(d["label"], d["human_entry"]) for d in data["directions"]]
     toolkit_head = (site / "lab/index.html").read_text().split("</head>")[0]
     assert '<link rel="describedby" type="application/json" href="https://dkharlanau.github.io/lab/toolkit.json"' in toolkit_head
+
+
+def test_specialist_routes_match_reviewed_inventory_and_public_robots():
+    from scripts.check_seo import ROBOTS_RE, pick
+
+    site = ROOT / "_site"
+    if not site.exists():
+        pytest.skip("Build the site to check specialist routing")
+    catalog = json.loads((site / "ai/discovery-map.json").read_text())
+    inventory = json.loads((site / "ai/verified-pages.json").read_text())
+    verified = {urlparse(row["url"]).path for row in inventory["entries"]}
+    for cluster in catalog["clusters"]:
+        path = cluster["permalink"]
+        target = site / path.strip("/") / "index.html"
+        assert cluster["verified"] == (path in verified), path
+        robots = pick(ROBOTS_RE, target.read_text()).lower()
+        assert ("noindex" in cluster["indexing"]) == ("noindex" in robots), path
+
+
+def test_decision_passages_are_discoverable_from_each_public_entry_point():
+    site = ROOT / "_site"
+    if not site.exists():
+        pytest.skip("Build the site to check public agent entry points")
+    profile = json.loads((site / "ai/site-profile.json").read_text())
+    retrieval = {entry["url"] for entry in profile["retrieval"]["indexes"]}
+    search = json.loads((site / "ai/ai-search-profile.json").read_text())
+    catalog = json.loads((site / "ai/catalog.json").read_text())
+    manifest = (site / "llms.txt").read_text()
+    hub = (site / "ai/index.html").read_text()
+    for key, path in [("decisionPassages", "/ai/rag/decisions.json"), ("verifiedPages", "/ai/verified-pages.json")]:
+        url = "https://dkharlanau.github.io" + path
+        assert url == catalog[key] and url in manifest
+        assert url in search["modules"]["answerPages"]["machineReadable"]
+        assert url in retrieval and f'href="{path}"' in hub
+        assert json.loads((site / path[1:]).read_text())["entries"]
+
+
+def test_machine_sitemap_only_uses_declared_modification_dates():
+    import xml.etree.ElementTree as ET
+
+    site = ROOT / "_site"
+    if not site.exists():
+        pytest.skip("Build the site to check machine resource dates")
+    sitemap = ET.parse(site / "ai/sitemap.xml").getroot()
+    assert len(sitemap)
+    for item in sitemap:
+        path = urlparse(item.findtext("{*}loc")).path
+        assert (site / path.lstrip("/")).is_file(), path
+        front, _, error = parse_frontmatter(ROOT / path.lstrip("/"))
+        assert not error and front["permalink"] == path
+        date = front.get("last_modified_at")
+        assert item.findtext("{*}lastmod", "")[:10] == (str(date) if date else ""), path

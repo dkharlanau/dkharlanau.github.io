@@ -40,3 +40,27 @@ def test_rendered_publication_boundary():
     assert target.is_file()
     signal = site / "radar/harness-engineering-software-factory-dru-knox/index.html"
     assert f'href="{TARGET}"' in signal.read_text()
+
+
+def test_operator_files_stay_available_to_tools_but_out_of_pages():
+    excluded = yaml.safe_load((ROOT / "_config.yml").read_text())["exclude"]
+    for path in ("Gemfile", "Gemfile.lock", "bin", "config", "data/content-maintenance", "data/seo"):
+        assert (ROOT / path).exists()
+        assert path in excluded
+        assert not (ROOT / "_site" / path).exists()
+    # The local IndexNow dry run creates an ignored report beside the source.
+    assert "indexnow-report.json" in excluded
+    assert not (ROOT / "_site/indexnow-report.json").exists()
+
+
+def test_rendered_dataset_reader_loads_only_on_detail_and_protected_pages():
+    site = ROOT / "_site"
+    if not (site / "index.html").is_file():
+        pytest.skip("requires real Jekyll build")
+    for page in site.rglob("*.html"):
+        route = page.relative_to(site).as_posix()
+        html = page.read_text()
+        if route in {"index.html", "about/index.html", "cv/index.html"}:
+            continue
+        loaded = html.count('src="/assets/dataset-render.js')
+        assert loaded == int(route.startswith("datasets/view/")), route

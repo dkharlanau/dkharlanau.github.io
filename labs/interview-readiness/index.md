@@ -156,7 +156,7 @@ semantic_links:
     </ol>
   </section>
 
-  <section class="research-canvas__inventory" data-reveal>
+  <section class="research-canvas__inventory" id="intelligence" data-reveal>
     <header><p class="research-canvas__eyebrow">Evidence</p><h2>A good answer needs more than correct terminology.</h2><p>For senior roles, prepare evidence that shows what you did, what you decided, and what changed.</p></header>
     <div class="ir-grid">
       <article class="ir-card"><p class="ir-kicker">Knowledge</p><h3>Can I explain it?</h3><p>Process, data, rules, systems, and boundaries in plain language.</p></article>

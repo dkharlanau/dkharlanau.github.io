@@ -15,7 +15,7 @@ ROOT = Path(__file__).resolve().parents[1]
 DISALLOWED_PATH_RE = re.compile(
     r"^(?:TRIZ-bytes|DAMA|LLM-prompts|agentic-bytes|transfer_datasets_[^/]+)(?:/|$)|"
     r"(^|/)(?:"
-    r"_site|\.jekyll-cache|\.sass-cache|\.pytest_cache|__pycache__|"
+    r"_site|\.playwright-cli|\.jekyll-cache|\.sass-cache|\.pytest_cache|__pycache__|"
     r"Complete_LinkedIn[^/]*|LinkedinComplete|LinkedInComplete"
     r")(?:/|$)|"
     r"(^|/)Basic_LinkedInDataExport_[^/]+\.zip(?:/|$)|"
