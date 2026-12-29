@@ -88,6 +88,7 @@ jobs:
           python3 scripts/pack_agent_workspace.py --desk "$RUNNER_TEMP/decision-library.zip"
           cp "$RUNNER_TEMP/decision-library.zip" _site/assets/downloads/decision-library.zip
           python3 scripts/pack_prototype_skill.py _site/assets/downloads
+          python3 scripts/check_static_public_artifacts.py --site-dir _site
           node --test tests/prototype_review.test.mjs
           unzip -q "$RUNNER_TEMP/decision-library.zip" -d "$RUNNER_TEMP/decision-library"
           node "$RUNNER_TEMP/decision-library/desk.mjs" verify

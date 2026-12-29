@@ -16,7 +16,10 @@ import re
 import subprocess
 import sys
 
-from check_rendered_markdown import TABLE_DELIMITER_RE, scan_fragile_sources
+try:
+    from .check_rendered_markdown import TABLE_DELIMITER_RE, scan_fragile_sources
+except ImportError:
+    from check_rendered_markdown import TABLE_DELIMITER_RE, scan_fragile_sources
 
 ROOT = Path(__file__).resolve().parents[1]
 RUBY_RENDER = (
@@ -83,7 +86,15 @@ def target_for(path, root, site):
     return next((candidate for candidate in candidates if candidate.is_file()), candidates[0])
 
 
-def review(root, site):
+def render_sources(sources):
+    result = subprocess.run(
+        ["bundle", "exec", "ruby", "-e", RUBY_RENDER],
+        input=json.dumps(sources), text=True, capture_output=True, check=True, cwd=ROOT,
+    )
+    return json.loads(result.stdout)
+
+
+def review(root, site, renderer=render_sources):
     names = scan_fragile_sources(root)
     items = []
     failures = []
@@ -98,12 +109,7 @@ def review(root, site):
         return len(names), 0, failures
 
     try:
-        result = subprocess.run(
-            ["bundle", "exec", "ruby", "-e", RUBY_RENDER],
-            input=json.dumps([source for _, source in items]), text=True,
-            capture_output=True, check=True, cwd=ROOT,
-        )
-        rendered = json.loads(result.stdout)
+        rendered = renderer([source for _, source in items])
     except (OSError, subprocess.CalledProcessError, ValueError) as exc:
         failures.append(f"Could not render source tables with bundled Kramdown: {exc}")
         return len(names), len(items), failures
