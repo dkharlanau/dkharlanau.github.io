@@ -12,7 +12,7 @@ last_reviewed: 2026-12-12
 evidence_review_mode: selective_or_heuristic
 review_method: "Agent page-level editorial review: Review one-source documentation model, retrieval metrics and synthetic BP evidence exercise; vendor traffic claim remains attributed. Original talk and transcript were not independently rechecked in this pass; no live SAP or vendor experiment claimed."
 search_intent: "write evidence-aware documentation for humans and AI retrieval"
-last_modified_at: 2026-12-24
+last_modified_at: 2026-12-29
 hide_global_cta: true
 tags: [ai, video-learning, architecture, sap, evaluation]
 career_impact: mapped
@@ -45,9 +45,9 @@ semantic_links:
 ---
 # Documentation for Humans and Agents: Small, Clear, Verifiable
 
-A person and an AI assistant can read the same sentence and arrive at the same wrong decision. Both may have found a perfectly accurate sentence in a technical document. The difficulty is that the sentence doesn't contain everything they need to know.
+A business rule should travel with the conditions that make it true. A person and an AI assistant can read the same perfectly accurate sentence and reach the same wrong decision if neither has found the exception.
 
-Today I want to talk about documentation as part of an AI system's architecture. In particular, how can we write and organize a business rule so that a human can use it, a retrieval system can find it, and an agent can explain it without losing the conditions that make it true?
+Good documentation is part of the architecture of an AI application. How can we organize a rule so that a human can use it, a retrieval system can find it, and an agent can explain it without losing its meaning?
 
 ## A parcel with a torn seal
 
@@ -100,6 +100,26 @@ We can use a common structured source for them. An ordinary document or Markdown
 What if the clerk hasn't checked the seal yet? The assistant could ask the clerk to check it and explain why that matters. It should not decide that an unchecked seal is intact. If the complete, applicable rule isn't available, the application should hold the decision or direct the person to the process owner rather than accept whatever answer the model produces.
 
 And keep the references visible. If the assistant says the parcel needs inspection, link to the correct version of the note and the instruction it relied on. The model is there to help the clerk understand the policy in the context of her question. The business owner decides what the policy means, and the application supplies the trustworthy facts about the return.
+
+## A correct edition number is not the same as correct content
+
+There is a subtle failure we have not tested yet. The publishing team has moved the torn-seal exception into the right place, and the search index returns a note marked as the December edition. It contains all four decisions that we expect. But someone has changed the instruction for a torn seal to say that the parcel may go back into stock.
+
+We can reach a wrong decision without losing a field or selecting the wrong edition. Even more interesting, the note may contain the correct owner and source reference. Those are useful identifiers, but if they arrive from the same unverified copy as the rules, they cannot independently establish that the copy is correct.
+
+Consider how the note travels. The returns owner approves the actual procedure. A publishing process takes the approved material, produces a readable page and creates the retrieval representation. Search may store that representation separately. A later editor changes the layout of the page or updates the search export. We want readers to get the same approved decision even though the way it is displayed can change.
+
+I would give the publishing process a small, independently approved record of the structured decision content. It includes the identity and scope of the procedure, its edition, the owning source and the four possible actions. The application can obtain this approved record from a controlled registry. The search engine can suggest an edition, but its own description of that edition is not the registry.
+
+One option is simply to compare the retrieved decision record, field by field, with the approved version. For a larger collection, we may compare a content fingerprint instead. A fingerprint, often called a hash or digest, is a value calculated from the content. If two copies differ, a suitable cryptographic hash will almost certainly differ too. But it only gives us useful evidence if we obtain the expected fingerprint independently, from a source we are entitled to trust. Ask the retrieved note to send its own fingerprint and a modified copy can calculate a new one.
+
+We also have to agree on the representation. Two objects can contain the same fields in a different order. If we use a defined, repeatable way of arranging those fields before calculating the fingerprint, an unimportant change of order need not invalidate the record. However, changing the action for a torn seal is a different decision and must be detected. A new version of the actual policy can be approved, recorded and published instead.
+
+This technique does not decide whether the original rule was right. It does not prove that a natural-language paraphrase preserves its meaning, and it does not check that the person using the rule is authorised to carry out the action. It gives us one narrower piece of evidence: the structured note being used matches the content we independently approved for this edition.
+
+If the system finds a difference, it should not ask the language model to decide which of the two versions sounds more plausible. Request the exact approved note or send the discrepancy back to the document owner. The application can refuse to make the routing recommendation until that evidence is available. Once the verified note is loaded, the assistant can explain why a torn parcel needs inspection, and the clerk can see the original source.
+
+For a documentation team doing a migration, this is especially valuable. We can permit a new layout, reorganise the navigation and change the search technology without silently changing the answers. The owner's decisions should survive the change of representation. A good publication check tells us when that did not happen.
 
 ## Test the answer people can actually see
 
@@ -276,6 +296,134 @@ print("10 documentation checks passed")
 **Try breaking it:** choose the newest edition for every date. The November assertion should fail. Then restore the date filter. These checks can detect the missing case and the wrong edition in the example. They cannot tell whether a sentence has been rewritten accurately, a source supports its claim, or a real search engine finds it. Before publishing a change, compare the rendered page and the actual returned excerpt with the owner-approved note. In a real system, also validate the excerpt against its schema before passing it to this kind of decision function.
 
 
+### Verify the exact approved structured note
+
+The previous exercise checks the edition, required fields and decision selection. It intentionally does not check whether the field values are the ones that the owner approved. Try it with a copy of `CURRENT` in which only the torn-seal action is changed to `return_to_shelf`: the original function returns that action. That is a limitation of the teaching model, not evidence about a deployed application.
+
+For this second offline example, separate the approved content fingerprints from the retrieval result. The policy registry is fixed by the exercise at approval time. A matching edition and complete record are required, but neither is sufficient without a match to the expected fingerprint. The two editions use a limited, deterministic representation of ASCII string fields and maps only; key order in these maps is not significant. For other data types or cross-language systems, agree on and test a real canonical serialization contract, such as the [JSON Canonicalization Scheme (RFC 8785)](https://www.rfc-editor.org/rfc/rfc8785.html). The Python [JSON](https://docs.python.org/3.12/library/json.html) and [hashlib](https://docs.python.org/3.12/library/hashlib.html) libraries provide the primitives used here. This small serialization is not a JCS implementation.
+
+Save as `approved_note.py` and run `python3 approved_note.py`.
+
+~~~python
+"""Check one exact structured note with a separately trusted registry."""
+import hashlib
+import json
+from datetime import date
+from copy import deepcopy
+from itertools import product
+
+def note(version, start, torn):
+    return {"desk": "returns", "version": version, "effective_from": start,
+            "owner": "returns process owner", "source": "returns guide / parcel routing",
+            "rules": {"torn": torn, "unchecked": "check_seal",
+                      "intact_pending": "finish_intake",
+                      "intact_complete": "return_to_shelf"}}
+
+OLD = note("returns-v1", "2026-11-01", "supervisor")
+NEW = note("returns-v2", "2026-12-01", "inspection")
+FIELDS = {"desk", "version", "effective_from", "owner", "source", "rules"}
+RULES = {"torn", "unchecked", "intact_pending", "intact_complete"}
+
+def valid_shape(value):
+    return (type(value) is dict and set(value) == FIELDS
+            and all(type(value[k]) is str and value[k] for k in FIELDS - {"rules"})
+            and type(value["rules"]) is dict and set(value["rules"]) == RULES
+            and all(type(v) is str and v for v in value["rules"].values()))
+
+def fingerprint(value):
+    # Fixture-local deterministic representation of simple string maps.
+    # Not a general cross-language JSON canonicalizer.
+    data = json.dumps(value, sort_keys=True, separators=(",", ":"),
+                      ensure_ascii=True, allow_nan=False).encode("utf-8")
+    return hashlib.sha256(data).hexdigest()
+
+# Simulates the policy owner's registry at approval time, independent
+# of subsequent retrieval results. In a real service authenticate it.
+TRUSTED = (
+    (date(2026, 11, 1), "returns-v1", fingerprint(OLD)),
+    (date(2026, 12, 1), "returns-v2", fingerprint(NEW)),
+)
+
+def route(desk, day, seal, intake_complete, excerpt):
+    if type(day) is not date:
+        return "check_receipt_date"
+    if desk != "returns":
+        return "request_applicable_note"
+    valid = [entry for entry in TRUSTED if entry[0] <= day]
+    if not valid:
+        return "request_applicable_note"
+    if not valid_shape(excerpt):
+        return "request_complete_note"
+    effective, version, expected = valid[-1]
+    if (excerpt["desk"], excerpt["version"], excerpt["effective_from"]) != (
+            desk, version, effective.isoformat()):
+        return "request_applicable_note"
+    if fingerprint(excerpt) != expected:
+        return "request_approved_note"
+    if seal == "intact":
+        key = "intact_complete" if intake_complete is True else "intact_pending"
+    else:
+        key = "torn" if seal == "torn" else "unchecked"
+    return excerpt["rules"][key]
+
+def checks():
+    nov, dec = date(2026, 11, 30), date(2026, 12, 1)
+    changed = deepcopy(NEW)
+    changed["rules"]["torn"] = "return_to_shelf"
+    cropped = deepcopy(NEW)
+    del cropped["rules"]["torn"]
+    reordered = dict(reversed(list(deepcopy(NEW).items())))
+    reordered["rules"] = dict(reversed(list(reordered["rules"].items())))
+    same_label_old_action = deepcopy(NEW)
+    same_label_old_action["rules"]["torn"] = "supervisor"
+    cases = [
+        ("returns", dec, "torn", True, NEW, "inspection"),
+        ("returns", nov, "torn", True, OLD, "supervisor"),
+        ("returns", dec, "torn", True, changed, "request_approved_note"),
+        ("returns", dec, "torn", True, same_label_old_action, "request_approved_note"),
+        ("returns", dec, "torn", True, reordered, "inspection"),
+        ("returns", dec, "torn", True, cropped, "request_complete_note"),
+        ("returns", dec, "torn", True, OLD, "request_applicable_note"),
+        ("returns", nov, "torn", True, NEW, "request_applicable_note"),
+        ("returns", None, "torn", True, NEW, "check_receipt_date"),
+        ("returns", "2026-12-01", "torn", True, NEW, "check_receipt_date"),
+        ("dispatch", dec, "torn", True, NEW, "request_applicable_note"),
+        ("dispatch", dec, "torn", True, {**NEW,"desk":"dispatch"}, "request_applicable_note"),
+        ("returns", date(2026,10,31), "torn", True, OLD, "request_applicable_note"),
+        ("returns", dec, "torn", True, {**NEW,"owner":"different"}, "request_approved_note"),
+        ("returns", dec, "torn", True, {**NEW,"source":"wrong source"}, "request_approved_note"),
+        ("returns", dec, "torn", True, {**NEW,"effective_from":"2026-11-01"}, "request_applicable_note"),
+        ("returns", dec, "torn", True, {**NEW,"desk":"dispatch"}, "request_applicable_note"),
+        ("returns", dec, "torn", True, {**changed,"digest":fingerprint(changed)}, "request_complete_note"),
+        ("returns", dec, "torn", True, {**NEW,"owner":""}, "request_complete_note"),
+        ("returns", dec, "torn", True, {**NEW,"rules":[]}, "request_complete_note"),
+        ("returns", dec, "torn", True, None, "request_complete_note"),
+        ("returns", dec, "torn", True, {**NEW,"rules":{**NEW["rules"],"torn":False}}, "request_complete_note"),
+        ("returns", dec, "intact", None, NEW, "finish_intake"),
+    ]
+    for *args, expected in cases:
+        actual = route(*args)
+        assert actual == expected, (args, expected, actual)
+    count = 0
+    for seal, complete, candidate in product(("torn", None, "intact"),
+                                            (True, False), (NEW, changed)):
+        # Independent expected mapping, not generated by route.
+        expected = {("torn", True): "inspection", ("torn", False): "inspection",
+                    (None, True): "check_seal", (None, False): "check_seal",
+                    ("intact", True): "return_to_shelf",
+                    ("intact", False): "finish_intake"}[(seal, complete)]
+        if candidate is changed:
+            expected = "request_approved_note"
+        assert route("returns", dec, seal, complete, candidate) == expected
+        count += 1
+    print(f"{len(cases)} named and {count} combined note checks passed")
+
+if __name__ == "__main__":
+    checks()
+~~~
+
+Expected: `23 named and 12 combined note checks passed`. Reordered keys do not change the meaning. A copied edition number with a different action, a changed owner or a different source reference cannot justify the routing recommendation; a self-declared fingerprint is not accepted. The outdated edition and unavailable receipt date still hold their own decisions. The trusted registry is a prepared fixture, not a real signature or access-control system. Recalculating the expected fingerprint from untrusted retrieved data defeats the check. A real system needs authenticated owner-controlled publication, strict parsing and version management, and must separately test the visible human prose and actual retrieved text; this test proves neither semantic equivalence nor a business right to execute an action. No search engine, model or live returns system is used.
+
 ## A 45-minute experiment on DK Harlanau Labs
 
 Pick one long article (for example, a SAP integration explanation). Before rewriting, prepare **ten questions**: three direct facts, three comparison questions, two failure diagnoses, two "not enough information" cases.
@@ -299,6 +447,7 @@ Further reading: [AI Ready — Data & RAG](/labs/ai-ready/data-rag/) · [Prompt 
 ## Update log
 
 <ul class="ai-lesson-log" role="list" aria-labelledby="update-log">
+  <li><time datetime="2026-12-29">2026-12-29</time><span>Added independently verified structured-note identity, including a same-edition wrong-action example and 35 local fixture checks. The original decision and date exercise remains. No real service or model run claimed.</span></li>
   <li><time datetime="2026-12-24">2026-12-24</time><span>Reworked the read-aloud narrative for the solo episode; retained the practical lesson and stable URL. <a href="https://github.com/dkharlanau/dkharlanau.github.io/pull/740">Publication record</a>.</span></li>
   <li><time datetime="2026-12-19">2026-12-19</time><span>Rebuilt the spoken lesson around the same returns desk and added a replay for effective dates, missing exceptions and note ownership.</span></li>
   <li><time datetime="2026-12-18">2026-12-18</time><span>Expanded the spoken lesson with a returns decision, search excerpts, effective dates and the difference between an editorial and a policy change.</span></li>

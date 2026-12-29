@@ -129,7 +129,8 @@ diagrams).
   horizontal scrolling on small screens. Reuse this component before adding
   route-local table CSS. Use .study-table--compact for a lookup with short fields.
   Use .study-table--stacked for longer comparisons with a row header and
-  repeated column labels on phones. See the study table in the UI catalog.
+  repeated column labels up to 48rem of viewport width. See the study table in
+  the UI catalog.
 - **Code**: `pre` on `--color-surface`, 1px border, 8px radius, horizontal
   scroll. Inline code with a subtle border.
 - **Callouts**: `.callout--note` (accent), `.callout--important` (amber),

@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="400" viewBox="0 0 360 400" role="img" aria-labelledby="title description">
+  <title id="title">Same cohort size, different conclusion</title>
+  <desc id="description">Four cases in each group. Before: three timely, one missed, zero unknown, mean among closed cases 3.5 hours, timely 75 percent. After: two timely, two missed, zero unknown, mean 1.5 hours, timely 50 percent. Incomplete evidence: two timely, one missed, one unknown, mean 1.5 hours, timely between 50 and 75 percent.</desc>
+  <rect width="360" height="400" rx="12" fill="#f6f8fc"/>
+  <g font-family="Arial, sans-serif" fill="#18263b">
+    <text x="14" y="25" font-size="16" font-weight="700">Same cohort size, different conclusion</text>
+    <g font-size="12" font-weight="600">
+      <rect x="14" y="39" width="19" height="19" rx="3" fill="#1455ab"/><text x="23.5" y="53" text-anchor="middle" fill="#fff">T</text>
+      <text x="39" y="53">Timely</text>
+      <rect x="104" y="39" width="19" height="19" rx="3" fill="#a34b21"/><text x="113.5" y="53" text-anchor="middle" fill="#fff">M</text>
+      <text x="129" y="53">Miss</text>
+      <rect x="182" y="39" width="19" height="19" rx="3" fill="#fff" stroke="#5a6877" stroke-dasharray="3 2"/><text x="191.5" y="53" text-anchor="middle">?</text>
+      <text x="207" y="53">Unknown</text>
+    </g>
+    <g transform="translate(12 70)">
+      <rect width="336" height="98" rx="9" fill="#fff" stroke="#c8d4e5"/>
+      <text x="12" y="21" font-size="15" font-weight="700">Before</text>
+      <g font-size="15" font-weight="700" text-anchor="middle">
+        <rect x="12" y="32" width="44" height="29" rx="4" fill="#1455ab"/><text x="34" y="51" fill="#fff">T</text>
+        <rect x="62" y="32" width="44" height="29" rx="4" fill="#1455ab"/><text x="84" y="51" fill="#fff">T</text>
+        <rect x="112" y="32" width="44" height="29" rx="4" fill="#1455ab"/><text x="134" y="51" fill="#fff">T</text>
+        <rect x="162" y="32" width="44" height="29" rx="4" fill="#a34b21"/><text x="184" y="51" fill="#fff">M</text>
+      </g>
+      <text x="324" y="54" text-anchor="end" font-size="20" font-weight="700">75%</text>
+      <text x="12" y="83" font-size="13">Closed mean: 3.5 h</text>
+      <text x="324" y="83" text-anchor="end" font-size="12">Timely: 3 of 4</text>
+    </g>
+    <g transform="translate(12 177)">
+      <rect width="336" height="98" rx="9" fill="#fff" stroke="#c8d4e5"/>
+      <text x="12" y="21" font-size="15" font-weight="700">After · complete evidence</text>
+      <g font-size="15" font-weight="700" text-anchor="middle">
+        <rect x="12" y="32" width="44" height="29" rx="4" fill="#1455ab"/><text x="34" y="51" fill="#fff">T</text>
+        <rect x="62" y="32" width="44" height="29" rx="4" fill="#1455ab"/><text x="84" y="51" fill="#fff">T</text>
+        <rect x="112" y="32" width="44" height="29" rx="4" fill="#a34b21"/><text x="134" y="51" fill="#fff">M</text>
+        <rect x="162" y="32" width="44" height="29" rx="4" fill="#a34b21"/><text x="184" y="51" fill="#fff">M</text>
+      </g>
+      <text x="324" y="54" text-anchor="end" font-size="20" font-weight="700">50%</text>
+      <text x="12" y="83" font-size="13">Closed mean: 1.5 h</text>
+      <text x="324" y="83" text-anchor="end" font-size="12">Timely: 2 of 4</text>
+    </g>
+    <g transform="translate(12 284)">
+      <rect width="336" height="104" rx="9" fill="#fff" stroke="#c8d4e5"/>
+      <text x="12" y="21" font-size="15" font-weight="700">After · one incomplete feed</text>
+      <g font-size="15" font-weight="700" text-anchor="middle">
+        <rect x="12" y="32" width="44" height="29" rx="4" fill="#1455ab"/><text x="34" y="51" fill="#fff">T</text>
+        <rect x="62" y="32" width="44" height="29" rx="4" fill="#1455ab"/><text x="84" y="51" fill="#fff">T</text>
+        <rect x="112" y="32" width="44" height="29" rx="4" fill="#a34b21"/><text x="134" y="51" fill="#fff">M</text>
+        <rect x="162" y="32" width="44" height="29" rx="4" fill="#fff" stroke="#5a6877" stroke-dasharray="4 2"/><text x="184" y="51">?</text>
+      </g>
+      <text x="324" y="54" text-anchor="end" font-size="18" font-weight="700">50–75%</text>
+      <text x="12" y="84" font-size="13">Closed mean: 1.5 h</text>
+      <text x="324" y="84" text-anchor="end" font-size="12">Timely: 2–3 of 4</text>
+    </g>
+  </g>
+</svg>

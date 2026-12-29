@@ -170,7 +170,8 @@
         "Keep normal text size.",
         "Use horizontal scrolling instead of compressed columns.",
         "Preserve normal wrapping inside cells.",
-        "Use the compact variant for short code lookups when all columns naturally fit on a phone."
+        "Use the compact variant for short code lookups when all columns naturally fit on a phone.",
+        "For the explicit stacked variant, stack rows with matching cell labels through a 48rem viewport."
       ],
       "examples": [
         {
@@ -1076,11 +1077,11 @@
       "scope": "Reviewed worked examples with a single variable",
       "intent": "Trace a change to its first observation, compare a quantity against a fixed reference or partition a known total.",
       "selectors": [".study-comparison", ".study-comparison__choice", ".study-comparison-heading", ".study-comparison__partition", ".study-comparison__benchmark", ".study-comparison__members"],
-      "source_files": ["assets/css/study-comparison.css", "assets/js/study-comparison.js", "_includes/study-comparison.html"],
+      "source_files": ["assets/css/study-comparison.css", "assets/js/study-comparison.js", "_includes/study-comparison.html", "assets/learning-materials.css"],
       "use_when": ["Two or more supported cases share one ordered path, request or freshness cutoff."],
       "avoid_when": ["The order, amount or causal interpretation would have to be inferred."],
       "accessibility": ["Native buttons report selection. A live text result and independent disclosures identify each choice and its outcome without motion. A fixed reference has a labelled tick and a numeric value."],
-      "responsive": ["Wrap the controls. Keep stage labels aligned with their markers after resize."],
+      "responsive": ["Wrap the controls. Keep stage labels aligned with their markers after resize.", "On narrow viewports reserve scroll space below native answer questions; reveal the first line on keyboard activation with JavaScript and preserve native keyboard scrolling without it."],
       "examples": [
         {"route": "/labs/enterprise-context/atp/", "source_file": "labs/enterprise-context/atp/index.html"},
         {"route": "/atlas/concepts/data-federation/", "source_file": "atlas/concepts/data-federation.md"},
@@ -1115,7 +1116,8 @@
         "The optional same-day clock starts on request. Keep manual steps for reduced motion and all calculations in the list without scripts."
       ],
       "responsive": [
-        "Through 30rem of figure width keep the number beside the title. Give the object and evidence the full width below, without a connector or a list indent."
+        "Through 30rem of figure width keep the number beside the title. Give the object and evidence the full width below, without a connector or a list indent.",
+        "Give the optional backward clock extra endpoint label space through a 23rem viewport."
       ],
       "examples": [
         {

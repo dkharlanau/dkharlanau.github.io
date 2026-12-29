@@ -12,7 +12,7 @@ last_reviewed: 2026-12-12
 evidence_review_mode: selective_or_heuristic
 review_method: "Agent page-level editorial review: Review business parity and dependency evidence beyond code symbols; vendor scale and duration remain reported claims. Original recordings were not independently rechecked; no live SAP or vendor experiment claimed."
 search_intent: "legacy modernization business parity testing and dependency graphs"
-last_modified_at: 2026-12-24
+last_modified_at: 2026-12-29
 hide_global_cta: true
 tags: [ai, video-learning, architecture, sap, evaluation]
 career_impact: mapped
@@ -45,9 +45,9 @@ semantic_links:
 ---
 # AI Can Translate Code. Can It Preserve the Whole Business Process?
 
-When a coding assistant translates an old billing program into a new language, the first thing we usually compare is the result of the calculation. If the same invoice produces the same total, that seems like a good beginning.
+When we modernize a service, we need to preserve the agreed business outcome, not just the result of a calculation. If an AI coding assistant translates an old billing program into a new language and the invoice total remains the same, that seems like a good beginning.
 
-But before calling the migration successful, I would like to see how the invoice is used by the next system. Sometimes the most important change is outside the code we intended to replace.
+But before calling the migration successful, I want to see how the next system uses that invoice. Sometimes the most important change is outside the code we intended to replace.
 
 ## The invoice that matched until finance opened it
 
@@ -110,6 +110,28 @@ Try the small test cases in this lesson. Keep the amount at one hundred and twen
 All three cases tell us something different about the comparison. In two of them we have observed evidence of a wrong outcome. In the third we don't have sufficient evidence to claim either success or failure. The local practice demonstrates the acceptance logic; it doesn't establish a live finance system's behavior.
 
 If somebody asks an agent to translate another legacy program, my first request would be to map one consumer outcome before rewriting the code. Choose an actual record that the downstream team relies on and trace how it reaches them. That may reveal a requirement that never appears in a comparison of the old and new calculation.
+
+## First check that the whole test population is present
+
+There is one more reason why a comparison can look better than it really is. We have discussed a wrong customer reference and a duplicate posting. What happens if the comparison does not receive an invoice at all?
+
+Think of three invoices in our migration trial. The first and the third have matching results. The second is the one with the shortened customer reference. Now the candidate's export might exclude that second invoice because it selects only records which reached a successful status. The comparison receives two rows, both correct. It reports that every result matches.
+
+The comparison may have calculated exactly what we asked it to calculate. The problem is that we asked the wrong question. We tested the invoices that appeared in the file. We did not test whether the file contained all the invoices that should have appeared.
+
+This distinction matters when AI helps write migration tests. An agent might inspect a report, generate a loop over its rows and conclude that all cases passed. If the same agent also decides which cases count, it can accidentally narrow the test to the behavior of the new implementation. No deliberate trick is required. A reasonable filter, perhaps added to avoid incomplete records, may be enough.
+
+Agree on a list of case identities before the replay. For our billing example, the list comes from the cases selected for the trial, not from the successful output of either billing service. The expected values come from the agreed business rules. Then an independent observer collects what the candidate actually produced, including missing or unresolved outcomes. We need a stable reference linking each observation back to the intended invoice.
+
+The comparison has two jobs, in that order. First, check membership. Do we have exactly the cases we planned to examine? A missing result is not a passing result; an unexpected result is not silently ignored. If the same invoice occurs twice in the observation file, we need to know why. It might be a repeated observation rather than a second posting. Don't confuse duplicate evidence rows with duplicate business effects.
+
+Only then should we compare the field values for each identity. Two invoices can have the same amount and still belong to different customers. Sorting both lists by amount or comparing grand totals cannot establish that the correct invoice reached the correct customer. Join them by the agreed identity, not by their position on the screen.
+
+A small mismatch report is more useful here than a percentage. If one case is missing, it names the case. If another has a wrong customer, it names the field. Those are different investigations. For the first, we need to check the export, the delivery path and whether the result is still pending. For the second, we can follow the customer mapping.
+
+This also tells us what to delegate. Let an AI assistant propose interesting boundary cases or help find the path that dropped an invoice. Keep the agreed list of cases and expected values outside its generated results. A release decision should depend on the required evidence, not on the set of evidence which happened to arrive.
+
+Remember the distinction: check who is present before checking who is right.
 
 The test of good modernization is not how closely the new source code resembles the old implementation. It's whether the business meaning is preserved, the intentional changes are explicit, and the result is observable at the point where somebody needs to use it.
 
@@ -264,6 +286,100 @@ After you repair the candidate reference, make a copy of the exercise JSON. In t
 
 For the team building the migration, use two separate review fields: **observed result** and **source of observation**. An absent count and a count of zero are different facts. This practice compares saved records; it does not produce or cancel a real posting.
 
+### Check the case list before comparing the values
+
+The earlier download compares only cases present in its input file. Run it on a copy of the original JSON with the failing second case removed: both remaining candidate rows match, so the command exits zero. That result is correct for the rows still present, but it cannot establish coverage of the three originally planned cases.
+
+The next bounded example separates the expected roster from the candidate observations. All three invoices have the same amount but different identities and customers. The approved rule is one posting per invoice. An observation row represents the receiving outcome for one invoice, not an individual posting or an event. Keep the planned roster independent of the candidate export: the program assumes the fixture and its identifiers are trusted, and does not verify the source system or data acquisition.
+
+Save the code as `coverage.py` and run `python3 coverage.py`.
+
+~~~python
+"""Local case coverage and business field comparison; no live ERP."""
+from collections import Counter
+from itertools import permutations
+from dataclasses import dataclass, replace
+
+@dataclass(frozen=True)
+class Observation:
+    invoice: str
+    customer: str
+    amount_minor: int
+    posting_count: int
+
+EXPECTED = (
+    Observation("INV-1", "0042", 12000, 1),
+    Observation("INV-2", "0043", 12000, 1),
+    Observation("INV-3", "0044", 12000, 1),
+)
+
+def compare(expected, observed):
+    """One observation per invoice in this fixture, not an event log."""
+    if not expected or len({r.invoice for r in expected}) != len(expected):
+        return ("invalid expected roster",)
+    count = Counter(r.invoice for r in observed)
+    wanted = {r.invoice: r for r in expected}
+    problems = []
+    for key in sorted(wanted.keys() - count.keys()):
+        problems.append(f"missing:{key}")
+    for key in sorted(count.keys() - wanted.keys()):
+        problems.append(f"unexpected:{key}")
+    for key, n in sorted(count.items()):
+        if n > 1:
+            problems.append(f"duplicate evidence:{key}")
+    for row in observed:
+        if row.invoice not in wanted or count[row.invoice] != 1:
+            continue
+        ref = wanted[row.invoice]
+        for field in ("customer", "amount_minor", "posting_count"):
+            value, target = getattr(row, field), getattr(ref, field)
+            if type(value) is not type(target) or value != target:
+                problems.append(f"mismatch:{row.invoice}:{field}")
+    return tuple(sorted(problems))
+
+def checks():
+    a, b, c = EXPECTED
+    n = 0
+    def check(rows, expected_problems, expected=EXPECTED):
+        nonlocal n
+        actual = compare(expected, rows)
+        assert actual == tuple(sorted(expected_problems)), (rows, actual)
+        n += 1
+    # An honest reorder must not change the decision.
+    for rows in permutations(EXPECTED):
+        check(rows, ())
+    check((a, c), ("missing:INV-2",))
+    check((), ("missing:INV-1", "missing:INV-2", "missing:INV-3"))
+    check((a, a, c), ("duplicate evidence:INV-1", "missing:INV-2"))
+    check((a, b, c, a), ("duplicate evidence:INV-1",))
+    check((a, b, c, replace(c, invoice="INV-4")), ("unexpected:INV-4",))
+    check((a, b, replace(c, invoice="INV-4")),
+          ("missing:INV-3", "unexpected:INV-4"))
+    check(EXPECTED, ("invalid expected roster",), expected=())
+    check(EXPECTED, ("invalid expected roster",), expected=(a,a))
+    check((a, replace(b, customer="43"), c), ("mismatch:INV-2:customer",))
+    check((a, replace(b, posting_count=2), c), ("mismatch:INV-2:posting_count",))
+    check((a, replace(b, posting_count=None), c), ("mismatch:INV-2:posting_count",))
+    check((a, replace(b, posting_count=True), c), ("mismatch:INV-2:posting_count",))
+    check((a, replace(b, amount_minor=12000.0), c), ("mismatch:INV-2:amount_minor",))
+    swapped = (replace(a, customer=b.customer),
+               replace(b, customer=a.customer), c)
+    # Both amounts and grand total still match.
+    for rows in permutations(swapped):
+        check(rows, ("mismatch:INV-1:customer", "mismatch:INV-2:customer"))
+    # Retaining two matching rows must not conceal a missing failure.
+    for rows in permutations((a,c)):
+        check(rows, ("missing:INV-2",))
+    print(f"{n} coverage and field checks passed")
+
+if __name__ == "__main__":
+    checks()
+~~~
+
+Expected: `27 coverage and field checks passed`. An absent second invoice is reported as missing; repeating the first invoice does not fill that gap. The two exchanged customer values are rejected in every row order, even though the amounts and overall total have not changed. The expected roster cannot be empty or contain a repeated identity. Duplicate evidence rows are a separate defect from a posting count of two. Unknown posting count is not evidence of zero postings or a successful outcome. A real migration needs an independently established source scope and verified receiving-system observations. This code compares prepared, typed in-memory records; it does not read or modify an ERP, run an LLM, validate arbitrary external input or establish real migration completeness.
+
+The Python [set and dictionary reference](https://docs.python.org/3.12/library/stdtypes.html#set-types-set-frozenset) describes membership and set differences. A set alone hides repetitions, which is why the example counts rows before evaluating individual values. For a real comparison, preserve the planned roster, scope and evidence identifiers with the report; do not silently redesign them from the rows that arrived.
+
 **Architect question:** What would convince you that an AI-generated modernization plan covers a business process rather than just code symbols?
 
 Related: [SAP Enterprise](/labs/enterprise-context/) · [Graph Engineering](/labs/ai-ready/video-lessons/graph-engineering-execution-context/) · [Source transcript](https://ainotes.us/summary/how-we-mapped-a-35-million-line-mainframe-in-4-days-stephen-chin-neo4j-neeraj).
@@ -277,6 +393,7 @@ Related: [SAP Enterprise](/labs/enterprise-context/) · [Graph Engineering](/lab
 ## Update log
 
 <ul class="ai-lesson-log" role="list" aria-labelledby="update-log">
+  <li><time datetime="2026-12-29">2026-12-29</time><span>Added a spoken explanation of missing-case coverage and a local invoice roster comparison. Retained the original parity and rounding exercises; checked 27 fixture outcomes. No ERP or LLM was run.</span></li>
   <li><time datetime="2026-12-24">2026-12-24</time><span>Reworked the read-aloud narrative for the solo episode; retained the practical lesson and stable URL. <a href="https://github.com/dkharlanau/dkharlanau.github.io/pull/740">Publication record</a>.</span></li>
   <li><time datetime="2026-12-21">2026-12-21</time><span>Added a rounding parity exercise with line, document, credit and exact-cent cases.</span></li>
   <li><time datetime="2026-12-19">2026-12-19</time><span>Rebuilt the spoken modernization case and added a rehearsal that separates missing evidence from a confirmed duplicate posting.</span></li>

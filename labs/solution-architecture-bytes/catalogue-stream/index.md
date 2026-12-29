@@ -23,7 +23,7 @@ status: reviewed
 verified: true
 robots: index,follow
 sitemap: true
-last_modified_at: '2026-12-24'
+last_modified_at: '2026-12-29'
 last_reviewed: '2026-12-16'
 review_method: Agent review of public sources and the proposed design. The scenario and pilot size are illustrative.
   No implementation or measured result is claimed.
@@ -139,6 +139,26 @@ The difficult part is showing that the candidate index has every change it needs
 
 Now consider the customer who still has the old page open. The index writer may have done everything correctly and the customer's browser may remain stale. Checkout checks the authoritative catalogue state at acceptance. We must not put an unguarded network call between a check and a later unconditional order creation, because a withdrawal can occur during that gap. The order-acceptance design needs a defined business boundary: for example, an atomic validation and reservation in the authoritative service, or a documented reservation contract that determines how withdrawal affects existing reservations. If current eligibility cannot be established, do not silently accept from the search result.
 
+## Three different signs that a rebuilt index is ready
+
+Suppose the team wants to switch public search to the new index at ten past nine. The Kafka monitor shows that the consumers have caught up. The index writer reports success. Can we now move search to the new index?
+
+I would ask the team to show three different pieces of evidence. The first is that the required stream interval has been resolved. The second is that its effects are in the intended index. The third is that a search request can actually see the expected result there. A green indicator at one of these boundaries says little about the next one.
+
+Return to our seller and product P42. There are two Kafka partitions in this example. A partition is an independently ordered portion of a stream. One has carried the withdrawal of P42. The other has carried a change to a product that is still visible. The rebuild coordinator records a required position for each partition at an agreed source boundary. It does not compare the numbers between partitions. An offset of one hundred in the first partition and ten in the second is not a sign that the first partition is ahead in business time.
+
+The consumer can receive a record and ask OpenSearch to apply it. If the application commits its Kafka position before it has checked the index result, a successful offset commit may conceal unfinished work. The same problem appears when the application uses a bulk request to write many documents at once. Some items in that response can succeed while another fails. A general success message from the worker cannot replace the individual outcomes. A strict version conflict needs investigation or proof that the required state has already been superseded; it is not automatically a reason to skip the event.
+
+I would maintain an application-level record of resolved progress for the candidate index. A position can move forward when the required business effects before it have been accounted for, including an explicitly verified supersession. If a worker finishes later records before an earlier failed item, the progress marker cannot move across that gap. This is different from the consumer's fetch position. It is also not a request to manufacture events for missing numeric offsets: Kafka can skip offset numbers for legitimate reasons. The important thing is the eligible work observed in the defined stream interval.
+
+Now consider the third piece of evidence. Our writer has successfully stored the withdrawal, but a search still returns P42. Search indexes prepare their internal data for queries during a process called refresh. In OpenSearch, a document can be retrieved using its identifier before the new version is visible to a search query. Reading it directly by identifier and searching for it are different operations. For a controlled cutover, we can wait for the relevant refresh, check the actual search path, and compare the result against our agreed snapshot.
+
+Why check a product that should remain visible as well as the withdrawn product? If the search filter is broken and hides every product, P42 will disappear, but the new index is not healthy. The visible product gives us a positive control. We must also know which candidate received the query and which boundary it represents. There is little value in an earlier successful test of yesterday's index.
+
+An alias is a stable name that points to an index. OpenSearch can remove and add the alias in one atomic operation. That avoids a separate interval in which we accidentally point to no index, but it does not make the candidate complete. It is the last step, not the readiness test. A controller must ensure that its evidence still belongs to the cutover it is about to perform. If changes are allowed during that preparation, it must have an explicit handover for later events, including updates that occur after our agreed boundary. For a small controlled trial, we can briefly pause source edits and catch up to a fixed boundary. For a busy marketplace, the business may reject such a pause; we would need a different, tested handover design.
+
+The principle is useful beyond searching products. Before handing traffic to any derived view, distinguish what was received, what was resolved and what can actually be observed by the consuming application. Keep the authority for accepting an order where it belongs, even after all three pieces of evidence agree.
+
 ## The number I would put beside search latency
 {: #pilot-test}
 
@@ -150,6 +170,121 @@ The core lesson is that a derived read model can be temporarily behind without b
 
 **After listening: Rebuild after a withdrawal.** Build a prepared state record for seller A's P42 at revision seventeen and apply a withdrawal at eighteen. Replay seventeen, repeat eighteen with the same state, repeat eighteen with a conflicting state, and try another seller's identity. Work out which version remains visible and why checkout must independently check authority. Thirteen prepared projection and acceptance checks passed in a local sequential model, not in Kafka, OpenSearch or a real marketplace.
 
+### Separate the stream receipt from search readiness
+
+In this offline extension, the coordinator has a fixed, held source boundary. The approved plan requires a resolved **exclusive** position of 121 for partition 0 and 9 for partition 1. A resolved position is application-owned evidence that eligible work before it has been accounted for. It is not a Kafka fetch or commit position, and arbitrary numeric offset gaps are not evidence of missing records.
+
+The fixture assumes trusted receipts from the chosen candidate index and a controlled, fixed handover boundary. The refresh observation concerns that same candidate and interval. The two search observations are taken after refresh via the intended search path: seller A's P42 must not appear and a known control listing must still appear. The boundary flag stands in for a coordinator guarantee, not a locking mechanism. A real cutover must hold the appropriate coordination control until the switch, or reissue and revalidate the plan before performing it.
+
+Save as `index_readiness.py` and run `python3 index_readiness.py`.
+
+~~~python
+"""An offline cutover receipt model; not Kafka/OpenSearch client code."""
+from dataclasses import dataclass, replace
+from itertools import product
+
+@dataclass(frozen=True)
+class Plan:
+    candidate: str = "catalogue-v2"
+    fence: str = "cutover-7"
+    # Exclusive positions, in independent partitions.
+    target: tuple = ((0, 121), (1, 9))
+
+@dataclass(frozen=True)
+class Receipt:
+    candidate: str = "catalogue-v2"
+    fence: str = "cutover-7"
+    # Trusted application evidence of complete resolved prefixes,
+    # not broker fetch/commit offsets.
+    resolved: tuple = ((0, 121), (1, 9))
+    refresh_ok: bool = True
+    probe_candidate: str = "catalogue-v2"
+    probe_fence: str = "cutover-7"
+    withdrawn_hit: bool = False
+    control_hit: bool = True
+    # The coordinator still holds this controlled source boundary.
+    boundary_held: bool = True
+
+def positions(rows):
+    out = {}
+    for partition, position in rows:
+        if (type(partition) is not int or partition < 0 or
+                type(position) is not int or position < 0 or partition in out):
+            return None
+        out[partition] = position
+    return out
+
+def ready(plan, proof):
+    target, resolved = positions(plan.target), positions(proof.resolved)
+    if not target or resolved is None or resolved.keys() != target.keys():
+        return "hold: scope"
+    if (proof.candidate, proof.fence) != (plan.candidate, plan.fence):
+        return "hold: receipt identity"
+    if proof.boundary_held is not True:
+        return "hold: boundary released"
+    # Fixed fence exercise: records beyond the held plan are not part of
+    # this receipt. A changed boundary needs a new plan.
+    if any(resolved[p] != target[p] for p in target):
+        return "hold: unresolved or changed interval"
+    if proof.refresh_ok is not True:
+        return "hold: refresh not established"
+    if (proof.probe_candidate, proof.probe_fence) != (plan.candidate, plan.fence):
+        return "hold: probe identity"
+    if proof.withdrawn_hit is not False or proof.control_hit is not True:
+        return "hold: search behavior"
+    return "eligible for guarded switch"
+
+def checks():
+    plan, good = Plan(), Receipt()
+    cases = [
+        ({}, "eligible for guarded switch"),
+        ({"resolved": ((1,9),(0,121))}, "eligible for guarded switch"),
+        ({"resolved": ((0,120),(1,9))}, "hold: unresolved or changed interval"),
+        ({"resolved": ((0,121),(1,8))}, "hold: unresolved or changed interval"),
+        ({"resolved": ((0,122),(1,9))}, "hold: unresolved or changed interval"),
+        ({"resolved": ((0,121),)}, "hold: scope"),
+        ({"resolved": ((0,121),(1,9),(2,3))}, "hold: scope"),
+        ({"resolved": ((0,121),(1,8),(1,9))}, "hold: scope"),
+        ({"resolved": ((0,121),(1,9.0))}, "hold: scope"),
+        ({"resolved": ((0,121),(True,9))}, "hold: scope"),
+        ({"candidate":"catalogue-v1"}, "hold: receipt identity"),
+        ({"fence":"cutover-6"}, "hold: receipt identity"),
+        ({"boundary_held":False}, "hold: boundary released"),
+        ({"boundary_held":None}, "hold: boundary released"),
+        ({"refresh_ok":False}, "hold: refresh not established"),
+        ({"refresh_ok":None}, "hold: refresh not established"),
+        ({"probe_candidate":"catalogue-v1"}, "hold: probe identity"),
+        ({"probe_fence":"cutover-6"}, "hold: probe identity"),
+        ({"withdrawn_hit":True}, "hold: search behavior"),
+        ({"control_hit":False}, "hold: search behavior"),
+        ({"withdrawn_hit":None}, "hold: search behavior"),
+        ({"control_hit":None}, "hold: search behavior"),
+        ({"withdrawn_hit":0}, "hold: search behavior"),
+        ({"control_hit":1}, "hold: search behavior"),
+    ]
+    for changes, want in cases:
+        result = ready(plan, replace(good, **changes))
+        assert result == want, (changes, result)
+    combinations = 0
+    for complete, fresh, hidden, control, held in product((False, True), repeat=5):
+        proof = replace(good,
+            resolved=good.resolved if complete else ((0,120),(1,9)),
+            refresh_ok=fresh, withdrawn_hit=not hidden, control_hit=control,
+            boundary_held=held)
+        want = complete and fresh and hidden and control and held
+        assert (ready(plan, proof) == "eligible for guarded switch") == want
+        combinations += 1
+    print(f"{len(cases)} named checks and {combinations} combined cases passed")
+
+if __name__ == "__main__":
+    checks()
+~~~
+
+The expected output is `24 named checks and 32 combined cases passed`. Reordered partition receipts still permit a guarded switch. One unfinished partition, a receipt from another generation, uncertain refresh, a previous-generation probe, a missing positive control or a released boundary holds the switch. A matching receipt is only eligibility in this local model, not an actual alias mutation or complete proof of production readiness. The model does not implement a snapshot, Kafka offset processing, source locks, version conflict reconciliation, cluster operations, checkout, cache invalidation or a live search query.
+
+References for implementation: [Kafka consumer positions](https://kafka.apache.org/42/javadoc/org/apache/kafka/clients/consumer/KafkaConsumer.html), [OpenSearch bulk item results](https://docs.opensearch.org/latest/api-reference/document-apis/bulk/), [refresh](https://docs.opensearch.org/latest/api-reference/index-apis/refresh/), [real-time Get Document API](https://docs.opensearch.org/latest/api-reference/document-apis/get-documents/) and [atomic alias management](https://docs.opensearch.org/latest/api-reference/index-apis/alias/). These document distinct behaviors of the tools, not a built-in cross-system cutover guarantee.
+
 ## Update log
 
+- **29 December 2026:** Added a spoken cutover explanation separating resolved stream progress, refresh and search behavior, with 56 offline fixture checks. No Kafka, OpenSearch or real marketplace run claimed.
 - **24 December 2026:** Expanded narrated projection versioning, withdrawal markers, rebuild boundaries and authoritative checkout.

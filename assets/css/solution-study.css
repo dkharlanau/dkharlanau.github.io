@@ -37,6 +37,8 @@
   text-wrap: pretty;
 }
 
+/* Anchored subsections use the same header clearance as main study sections. */
+.solution-study__body h3[id] { scroll-margin-top: calc(var(--header-height) + var(--space-5)); }
 .solution-study__body h2:first-of-type { margin-top: var(--space-6); }
 .solution-study__body > p:last-child { color: var(--color-text-muted); font-size: var(--text-md); }
 .solution-study__body :is(a, summary, input, [tabindex]) { scroll-margin-top: calc(var(--header-height) + 4.5rem); }
@@ -136,7 +138,7 @@
     font-weight: 400;
     line-height: 1.6;
   }
-  .solution-study__body h2, body.site .page-content:has(> .solution-study) #study-title {
+  .solution-study__body h2, .solution-study__body h3[id], body.site .page-content:has(> .solution-study) #study-title {
     scroll-margin-top: calc(var(--header-height) + 4.25rem);
   }
   .solution-study__nav details { padding-inline: var(--space-1); }

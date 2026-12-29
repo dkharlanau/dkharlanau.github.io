@@ -38,12 +38,13 @@ async function compareAnswers(page, prompts, item, javaScriptEnabled, input) {
       await page.keyboard.press('Enter');
     }
     await page.waitForTimeout(150);
-    const state = await prompt.evaluate(d => {
+    const measure = () => prompt.evaluate(d => {
       const s = d.querySelector('summary');
       const body = d.querySelector('.study-answer__body');
       const first = body.querySelector('p, th, li') || body;
       return {
         top:s.getBoundingClientRect().top,
+        summaryBottom:s.getBoundingClientRect().bottom,
         header:document.querySelector('.site-header').getBoundingClientRect().bottom,
         line:first.getBoundingClientRect().top + parseFloat(getComputedStyle(first).lineHeight),
         bottom:innerHeight, focused:document.activeElement===s, open:d.open,
@@ -51,9 +52,28 @@ async function compareAnswers(page, prompts, item, javaScriptEnabled, input) {
           ...[...d.querySelectorAll('.study-table, .study-answer__body')].map(el=>el.scrollWidth-el.clientWidth))
       };
     });
+    let state = await measure();
     const previousOpen = i===0 || await prompts[i-1].evaluate(d=>d.open);
+    // The native, script-free control cannot guarantee automatic scrolling
+    // when its complete summary was already visible. Verify that the answer
+    // is reachable by ordinary keyboard scrolling, with focus and the earlier
+    // answer retained. The enhanced mode still must reveal the line unaided.
+    if (!javaScriptEnabled && input==='keyboard' && state.line>state.bottom+1) {
+      check(state.open && state.focused && previousOpen && state.top>=state.header-1 &&
+        state.summaryBottom<=state.bottom+1 && state.overflow<=1, [item.anchor,'native before scroll',i,state]);
+      let scrolls = 0;
+      while (state.line>state.bottom+1 && scrolls<3) {
+        await page.keyboard.press('ArrowDown');
+        await page.waitForTimeout(150);
+        state = await measure();
+        scrolls++;
+      }
+      check(i===0 || await prompts[i-1].evaluate(d=>d.open),
+        [item.anchor,'native prior answer after scroll',i]);
+      console.log('Native keyboard scroll',item.anchor,i,scrolls);
+    }
     check(state.open && previousOpen && state.top>=state.header-1 &&
-      state.line<=state.bottom+1 && state.overflow<=1 && (input!=='keyboard'||state.focused),
+      state.summaryBottom<=state.bottom+1 && state.line<=state.bottom+1 && state.overflow<=1 && (input!=='keyboard'||state.focused),
       [item.anchor,javaScriptEnabled,input,i,previousOpen,state]);
     if (javaScriptEnabled && input==='keyboard') {
       await page.screenshot({path:out+'/'+item.anchor+'-open-'+(i+1)+'.png'});

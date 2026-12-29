@@ -8,7 +8,7 @@ verified: true
 robots: index,follow
 sitemap: true
 last_reviewed: 2026-12-21
-last_modified_at: 2026-12-26
+last_modified_at: 2026-12-29
 evidence_review_mode: selective_or_heuristic
 review_method: "Editorial and Arduino reference review, with offline timestamp replay checks. No board run claimed."
 search_intent: "how to use elapsed time to blink an Arduino LED without ignoring sensor input"
@@ -72,7 +72,7 @@ Suppose the box is detected at time zero. The light is on, and its planned on in
 
 Now take a different run. The box was detected at zero, but after that the measurement code stops providing reports. The state has not received a far reading, and it has not received a reported failure either. It has only received silence. In the example, we decide that after three hundred and fifty milliseconds without current evidence, the guide must no longer display the last confirmed state. At precisely that elapsed time, on the first loop pass that observes it, the guide goes to unknown. That is different from clear. A light that is off may mean either; the development console should retain the distinction. We will deal with a better human cue in the next lesson.
 
-The value of three hundred and fifty milliseconds is an exercise assumption. It is not the answer for every distance sensor. If a sensor normally needs half a second between meaningful acquisitions, that expiry period may be too short. If a process needs to react within a hundred milliseconds, it may be too long. To choose an expiry value, first ask how frequently the input can supply real observations, what variation in timing is expected, and how long the product can use a previous result. Then test the decision with delays near the proposed limit. There are two questions here: how old can a result be, and how quickly can the program notice that it is too old? The practical constraint is that normal gaps between useful reports must be shorter than the expiry interval if we expect the indication to remain continuously available, while that interval plus the longest gap between expiry checks must fit the acceptable duration of a stale indication. If both conditions cannot be met, the design needs a faster or more reliable measurement path, not a more optimistic timeout.
+The value of three hundred and fifty milliseconds is an exercise assumption. It is not the answer for every distance sensor. If a sensor normally needs half a second between meaningful acquisitions, that expiry period may be too short. If a process needs to react within a hundred milliseconds, it may be too long. To choose an expiry value, first ask how frequently the input can supply real observations, what variation in timing is expected, and how long the product can use a previous result. Then test the decision with delays near the proposed limit. There are two questions here: how old can a result be, and how quickly can the program notice that it is too old? The first timing constraint is to keep normal gaps between useful reports shorter than the expiry interval. Add the longest gap between expiry checks to that interval. The total must fit the maximum time we can accept a stale indication. If both conditions cannot be met, the design needs a faster or more reliable measurement path, not a more optimistic timeout.
 
 ## Read the clock as an elapsed duration
 
@@ -86,7 +86,7 @@ The usual Arduino pattern is to store the previous time in a suitable unsigned v
 
 ## Keep freshness and animation phase independent
 
-There is another subtle trap when we connect this approach to the readings from Lesson 04. Imagine a report was captured at time zero, but it is delivered to the application at time three hundred. The fact that the application received a message just now does not make the observation new. It still describes what the sensor saw three hundred milliseconds ago. In a direct single-board sketch the capture time and processing time may be close together; in a more complex device, especially one that sends results over Wi-Fi or does inference in another process, the gap may be significant.
+There is another subtle trap when we connect this approach to the readings from Lesson 04. Imagine a report was captured at time zero, but it is delivered to the application at time three hundred. The fact that the application received a message just now does not make the observation new. It still describes what the sensor saw three hundred milliseconds ago. In a direct single-board sketch, capture and processing may happen almost together. A device that sends results over Wi-Fi or runs inference in another process can introduce a much longer gap.
 
 For the local exercise below, a report has an acquisition number, a capture timestamp and an already decided state. We assume the timestamp belongs to this same clock and the report stream has a known session. A duplicate cannot refresh the age of the observation. An older report is ignored, and a contradictory copy of the same report makes the result unknown. A report that is already too old when it arrives is not shown as fresh. After a restart the receiver must establish a new session and begin with unknown rather than compare the previous session's clock labels with the new clock. On separate devices, we would need an agreed method of measuring age or transferring timestamps; copying millis values between unrelated devices does not synchronize their clocks.
 
@@ -105,6 +105,16 @@ Picture a program that normally reads an input every twenty milliseconds. A smal
 We can reduce the work in the loop, sample more frequently, or use hardware that records a transition when it occurs. On an Arduino board, a supported input interrupt can request a short function when a pin changes. That handler is not a second full application. It should capture the fact that an edge occurred, or update a small counter or timestamp as supported by the board, then return. The ordinary loop can interpret the result, update the light and print the message. A single flag may merge two events into one, so when each pulse matters we need a counting or buffering strategy with an explicit limit. For a more demanding measurement, a suitable timer capture peripheral may be a better option than software polling.
 
 We should also be careful with the shared information between the handler and the main loop. On some microcontrollers, reading a multi-byte counter may take more than one instruction. An interrupt between those instructions can lead to an inconsistent value. Use the appropriate atomic read or synchronization mechanism for the particular board, and keep the interrupt routine short. A variable marked volatile is a useful way to tell the compiler that the value may change unexpectedly in simple embedded code, but it is not a guarantee of an atomic update or thread safety. Arduino's attachInterrupt documentation describes supported pins and restrictions; the details of timing peripherals and synchronization depend on the board and its software framework.
+
+## Decide how much of the input history you need
+
+We can now see why an interrupt is useful, but we still need to decide what to keep when it runs. Consider two separate tabs passing through the optical sensor while the ordinary loop is busy. Each produces one clean rising edge. A handler sets a flag to true when it sees an edge. The first tab sets the flag, and the second sets the same flag again. When the loop returns, it knows that something happened, but it cannot tell whether there was one tab or two. A flag is rather like the light on a doorbell. It tells you that someone rang, not how many times they pressed the button.
+
+If the only question is whether anything happened, that may be all we need. If we need to count captured edges, a counter keeps more information. But a counter cannot tell us how far apart those edges were. For that, we need a small collection of observations, each with its own timestamp. A queue is a way to keep those observations in the order they were recorded until the main program can use them. We should choose which of these three structures answers our question, rather than assume that the most complex one is best.
+
+Give the queue room for two entries in our paper model. The handler records the first two edges at twelve and eighteen milliseconds. A third arrives at twenty-four, before the main loop has taken either entry. There is nowhere to put it. We can still read the first two timestamps, but they are no longer a complete history. If the next observation fits after we empty the queue, the missing one has not returned. Mark the record as incomplete until we can establish a new reliable starting point. A larger buffer can absorb a longer burst of events, but no finite buffer can absorb an unlimited stream if we process it more slowly than it arrives.
+
+The figures in this example describe edges that have already been captured. They say nothing about whether a physical pulse was missed before the handler ran, or whether several electrical edges came from one bouncing contact. On an actual board, use a documented capture method and a safe way to exchange data with the loop. A platform with FreeRTOS, for example, has a queue operation intended for interrupt handlers that reports when the queue has no free space. The exact platform and its timing limits still need to be checked. The small distinction I want to remember is this: a flag remembers whether, a counter remembers how many, and a queue can remember when. Each has limits.
 
 ## Decide what the product needs before adding complexity
 
@@ -377,7 +387,92 @@ print("A regular loop can miss the short pulse; a late check can miss both width
 
 Change the late check back to sixty milliseconds. The test that expects a miss should fail. Then explain why a missed beam signal does not prove that no tab passed. On a physical bench you would measure the shortest valid pulse and the read gaps under load, then repeat with different arrival times. This example checks detection of a single clean pulse. It does not check bounce, repeated pulses, or what hardware can capture.
 
+### Keep captured events without hiding overflow
+
+The next replay begins after the capture layer: every `capture` operation represents one already accepted edge at the stated millisecond. It uses a finite FIFO queue (first in, first out), drops a new entry if full, and makes the exact total unavailable when any entry was lost. The sticky overflow flag tells us that at least one entry was lost, not how many. A separate trusted loss counter could support a count, but it would not recover missing timestamps. Emptying the queue does not clear the incomplete-history flag. The check compares exact captured sequences, not just the last number, against independently grouped input histories. A real board needs a documented synchronization mechanism, counter limits and a way to establish a new counting baseline. See the [Arduino interrupt reference](https://docs.arduino.cc/language-reference/en/functions/external-interrupts/attachInterrupt/) and [FreeRTOS queue-from-interrupt reference](https://www.freertos.org/Documentation/02-Kernel/04-API-references/06-Queues/04-xQueueSendFromISR) for platform-specific constraints.
+
+Save this optional computer-only replay as `event_buffer.py` and run `python3 event_buffer.py`. It does not run a timer, sensor, interrupt routine or real-time operating system.
+
+~~~python
+from collections import deque
+from itertools import product
+
+
+def replay(steps, capacity):
+    """Ideal captured events and explicit drains; no board or ISR."""
+    pending = deque()
+    drained = []
+    overflow = False
+    for operation, event in steps:
+        if operation == "capture":
+            if len(pending) < capacity:
+                pending.append(event)
+            else:
+                overflow = True
+        elif operation == "drain":
+            drained.extend(pending)
+            pending.clear()
+        else:
+            raise ValueError(operation)
+    # Exact delivered count is not an exact capture count after overflow.
+    count = None if overflow else len(drained) + len(pending)
+    return tuple(drained), tuple(pending), overflow, count
+
+
+def capture(value):
+    return ("capture", value)
+
+
+DRAIN = ("drain", None)
+a, b, c = capture(12), capture(18), capture(24)
+assert replay([], 2) == ((), (), False, 0)
+assert replay([a, b, DRAIN], 2) == ((12, 18), (), False, 2)
+assert replay([a, DRAIN, b, DRAIN], 1) == ((12, 18), (), False, 2)
+assert replay([a, b, c, DRAIN], 2) == ((12, 18), (), True, None)
+assert replay([a, b, c, DRAIN, capture(30), DRAIN], 2) == (
+    (12, 18, 30), (), True, None
+)
+assert replay([a, b], 2) == ((), (12, 18), False, 2)
+assert replay([a, b, c, capture(30)], 2) == ((), (12, 18), True, None)
+assert replay([a, DRAIN, DRAIN], 2) == ((12,), (), False, 1)
+
+
+def exhaustive():
+    checked = 0
+    for capacity in (1, 2, 3):
+        for pattern in product(("capture", "drain"), repeat=6):
+            steps = [(op, i if op == "capture" else None)
+                     for i, op in enumerate(pattern)]
+            # Independent oracle: split the input at each drain.
+            chunks = [[]]
+            for op, value in steps:
+                if op == "drain":
+                    chunks.append([])
+                else:
+                    chunks[-1].append(value)
+            expected_drained = tuple(
+                v for chunk in chunks[:-1] for v in chunk[:capacity])
+            expected_pending = tuple(chunks[-1][:capacity])
+            expected_overflow = any(len(chunk) > capacity for chunk in chunks)
+            expected_count = (None if expected_overflow else
+                              sum(map(len, chunks)))
+            assert replay(steps, capacity) == (
+                expected_drained, expected_pending,
+                expected_overflow, expected_count
+            )
+            checked += 1
+    return checked
+
+
+assert exhaustive() == 192
+print("8 named traces and 192 deterministic buffer schedules passed.")
+~~~
+
+**Expected result:** Two entries fit into the two-place buffer and retain their timestamps. A third entry before the drain makes the exact count unavailable, even if subsequent captures succeed. Draining between captures avoids that particular overflow. The exhaustive replay uses six operations and three capacities, testing 192 possible schedules with a separate grouping calculation. It cannot establish how many physical tabs passed.
+
 ## Update log
+
+- **2026-12-29:** Explained flags, counters and finite event queues using captured edges; added eight named traces and 192 offline schedules covering retained order, overflow and loss persistence. No hardware run claimed.
 
 - **2026-12-26:** Expanded the spoken explanation of cooperative timing, deadline precedence, stale report handling, counter wraparound and interrupt trade-offs. Added a timing diagram and 62 offline checks; 11 deliberately faulty variants rejected. No board or hardware measurements claimed.
 

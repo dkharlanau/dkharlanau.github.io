@@ -72,6 +72,10 @@
   color: white;
   background: var(--color-accent);
 }
+/* Keep enough horizontal room for independently labelled time ticks on phones. */
+@media (max-width: 23rem) {
+  .backward-clock__rail { margin-inline: 1.4em; }
+}
 @media print {
   .backward-clock { display: none; }
 }

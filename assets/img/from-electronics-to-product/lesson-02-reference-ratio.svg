@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="750" viewBox="0 0 560 750" role="img" aria-labelledby="title desc">
+<title id="title">The ADC reads a ratio</title>
+<desc id="desc">Four ideal ten-bit conversions. Two equal resistors generate 2.5 volts with a 5 volt supply, giving code 512 with a 5 volt reference. When both supply and reference are 4.8 volts the input is 2.4 volts and the code remains 512. Holding the reference at 5 volts gives code 491. An independent 2.5 volt source against a 4.8 volt reference gives code 533. These are arithmetic models, not wiring diagrams.</desc>
+<defs><style>text{font-family:system-ui,Arial,sans-serif;fill:#183149}.title{font-size:28px;font-weight:700}.sub{font-size:18px;fill:#37546a}.head{font-size:23px;font-weight:700}.value{font-size:20px;font-weight:650}.label{font-size:17px;fill:#37546a}.track{fill:#e7eef5;stroke:#92adc5;stroke-width:1}.fill{fill:#3c709c}.marker{stroke:#183149;stroke-width:3}.card{fill:#fff;stroke:#b1c7db;stroke-width:1.2}.tag{fill:#eef4fa;stroke:#b1c7db}</style></defs>
+<rect width="560" height="750" rx="20" fill="#f4f8fc"/>
+<text x="24" y="40" class="title">The ADC reads a ratio</text>
+<text x="24" y="66" class="sub">Ideal 10-bit examples · no hardware test</text>
+<rect x="16" y="85" width="528" height="148" rx="13" class="card"/>
+<text x="34" y="117" class="head">1 · Baseline divider</text>
+<text x="34" y="143" class="label">Supply 5.0 V · input 2.5 V</text>
+<rect x="34" y="155" width="492" height="16" rx="6" class="track"/><rect x="34" y="155" width="246" height="16" rx="6" class="fill"/><path d="M280 151v24" class="marker"/>
+<text x="34" y="195" class="label">0 V</text><text x="526" y="195" class="label" text-anchor="end">Reference 5.0 V</text>
+<text x="34" y="220" class="value">50% → code 512</text>
+<rect x="16" y="242" width="528" height="148" rx="13" class="card"/>
+<text x="34" y="274" class="head">2 · Supply and reference track</text>
+<text x="34" y="300" class="label">Supply 4.8 V · input 2.4 V</text>
+<rect x="34" y="312" width="492" height="16" rx="6" class="track"/><rect x="34" y="312" width="246" height="16" rx="6" class="fill"/><path d="M280 308v24" class="marker"/>
+<text x="34" y="352" class="label">0 V</text><text x="526" y="352" class="label" text-anchor="end">Reference 4.8 V</text>
+<text x="34" y="377" class="value">50% → code 512 · same ratio</text>
+<rect x="16" y="399" width="528" height="148" rx="13" class="card"/>
+<text x="34" y="431" class="head">3 · Reference stays fixed</text>
+<text x="34" y="457" class="label">Supply 4.8 V · input 2.4 V</text>
+<rect x="34" y="469" width="492" height="16" rx="6" class="track"/><rect x="34" y="469" width="236.16" height="16" rx="6" class="fill"/><path d="M270.16 465v24" class="marker"/>
+<text x="34" y="509" class="label">0 V</text><text x="526" y="509" class="label" text-anchor="end">Reference 5.0 V</text>
+<text x="34" y="534" class="value">48% → code 491 · lower ratio</text>
+<rect x="16" y="556" width="528" height="148" rx="13" class="card"/>
+<text x="34" y="588" class="head">4 · Independent voltage output</text>
+<text x="34" y="614" class="label">Input stays 2.5 V</text>
+<rect x="34" y="626" width="492" height="16" rx="6" class="track"/><rect x="34" y="626" width="256.25" height="16" rx="6" class="fill"/><path d="M290.25 622v24" class="marker"/>
+<text x="34" y="666" class="label">0 V</text><text x="526" y="666" class="label" text-anchor="end">Reference 4.8 V</text>
+<text x="34" y="691" class="value">52.1% → code 533 · higher ratio</text>
+<text x="24" y="732" class="sub">Bar length = input ÷ reference, not volts.</text>
+</svg>
