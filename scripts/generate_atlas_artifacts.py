@@ -964,6 +964,21 @@ def decision_passages_text(all_pages, inventory):
     }, indent=2, ensure_ascii=False) + "\n"
 
 
+def study_pages():
+    """Only explicitly authored examples opt HTML guides into the Markdown inventory."""
+    for path in sorted((REPO_DIR / "labs/enterprise-context").rglob("index.html")):
+        rel = path.relative_to(REPO_DIR)
+        if path.is_symlink() or not re.fullmatch(r"labs/enterprise-context/(?:[a-z0-9-]+/)+index.html", rel.as_posix()):
+            continue
+        fm, _ = parse_frontmatter(path)
+        if not fm.get("study_example") or not is_retrieval_eligible_frontmatter(fm):
+            continue
+        route = "/" + rel.parent.as_posix() + "/"
+        if fm.get("permalink") != route or not re.fullmatch(r"[a-z][a-z0-9-]*", fm["study_example"]["anchor"]):
+            raise ValueError(f"Check study example route and fragment in {rel}")
+        yield route, {"file": rel.as_posix(), "fm": fm}
+
+
 def generate_verified_inventory(all_pages, check_mode=False):
     """Generate ai/verified-pages.json — site-wide verified, indexable pages.
 
@@ -971,7 +986,10 @@ def generate_verified_inventory(all_pages, check_mode=False):
     marked noindex or sitemap=false. Source file paths are excluded.
     """
     entries = []
-    for permalink, info in all_pages.items():
+    guides = dict(study_pages())
+    if guides.keys() & all_pages.keys():
+        raise ValueError("Duplicate study guide route")
+    for permalink, info in (all_pages | guides).items():
         rel_path = info["file"]
         fm = info["fm"]
 
@@ -1003,6 +1021,8 @@ def generate_verified_inventory(all_pages, check_mode=False):
             "author": fm.get("author", ""),
             "tags": fm.get("tags", []) or [],
         }
+        if permalink in guides:
+            entry["study_anchor"] = fm["study_example"]["anchor"]
         if page_type == "atlas" and _is_retrieval_eligible(fm):
             sections = read_atlas_citation_sections(
                 body, fm.get("citation_sections"), entry["url"], task_anchors=fm.get("task_pack_sections")

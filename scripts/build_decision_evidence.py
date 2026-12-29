@@ -122,6 +122,8 @@ def build(site):
         sections = []
         for section in parsed.sections:
             anchor = section["anchor"]
+            if "study_anchor" in item and anchor != item["study_anchor"]:
+                continue
             if parsed.ids[anchor] != 1:
                 continue
             parent = section.pop("parent")
@@ -140,6 +142,8 @@ def build(site):
                 r"https?://|@|\{\{|^\s*(?:listen to|download|read also|last reviewed|copyright|share this)", p, re.I)]
             if texts:
                 sections.append({**section, "paragraphs": texts})
+        if "study_anchor" in item and not sections:
+            raise ValueError(f"Missing or ambiguous worked example in {url}")
         if sections:
             pages.append({"title": item["title"], "url": url, "sections": sections})
     if set(selected) != confirmed:

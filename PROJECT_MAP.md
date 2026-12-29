@@ -19,6 +19,7 @@ Run from the repository root. These commands make no model calls and never push,
 | Where is a mechanism taught? | `python3 scripts/site_review.py find shipping point --limit 3` |
 | Which released source supports it? | `python3 scripts/site_review.py brief sales-order --step DET-SD-SHIPPING-POINT` |
 | Does a compiled article reproduce? | `python3 scripts/site_review.py check pricing` or `check sales-order` |
+| Where could a visual explanation help? | After a production build with Decision Desk evidence, use `scripts/site study` or `scripts/site study atp`. See the [review workflow](scripts/article-engine/README.md#review-the-next-article). |
 | What does the reader see? | `python3 scripts/site_review.py visual sales-order` builds a fresh local `_site`, then checks desktop and narrow layouts. Other Labs routes use the standard visual smoke test with external requests blocked. |
 
 The map uses the normalized content model for Markdown and HTML sources with resolved permalinks. It follows literal data references, includes, layouts, known generator owners and component registry entries. Shared-template consumers are conservative possibilities. Actual asset consumers come from HTML in the last `_site` snapshot, which can be missing or stale. It does not evaluate Liquid branches, client-side imports, aliases, text substitutions or every generator. A removed file or an empty impact set needs manual review. A clean result from `--check` only covers the listed checks.

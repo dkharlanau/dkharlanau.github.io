@@ -7,7 +7,8 @@ body[data-page^="/labs/"] :is(.research-canvas, .context-graph) {
   overflow: visible;
 }
 
-body[data-page^="/labs/"] .research-canvas > :is(header, section, article) {
+body[data-page^="/labs/"] .research-canvas > :is(header, section, article),
+body[data-page^="/labs/"] .research-canvas > section > header > h2[id] {
   scroll-margin-top: 6rem;
 }
 
