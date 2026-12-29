@@ -95,6 +95,15 @@ jobs:
           node --test tests/decision_desk.test.mjs tests/workspace.test.mjs
           python3 -m pytest -q tests/test_portable_desk.py
 
+      - name: Capture generated evidence when validation fails
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: decision-evidence-debug-${{ github.run_id }}
+          path: _site/assets/decision-evidence.json
+          if-no-files-found: ignore
+          retention-days: 1
+
       - name: Verify agent skills, MCP routing and published discovery
         run: |
           python3 agent-skills/exporters/validate_agent_skills.py
