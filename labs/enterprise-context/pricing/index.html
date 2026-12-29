@@ -92,7 +92,7 @@ source_links:
     <header class="dk-intro lab-intro">
       <div class="dk-by">SAP SD · Order to Cash · Field guide · <time datetime="{{ page.last_reviewed | date: '%F' }}">{{ page.last_reviewed | date: '%d %b %Y' }}</time></div>
       <h1>How SAP determines a sales price</h1><p class="dk-lead">The order comes to €1,080. The invoice comes to €1,296. Both show a 10% discount. Where did the extra €216 come from?</p>
-      <div class="dk-by"><a href="/about/" rel="author">Dzmitryi Kharlanau</a> · <a href="#pricing-sources">Sources and scope</a> · <a href="#pricing-faq">Diagnose a price</a></div>
+      <div class="dk-by"><a href="/about/" rel="author" id="article-author-name">Dzmitryi Kharlanau</a> · <a href="#pricing-sources">Sources and scope</a> · <a href="#pricing-faq">Diagnose a price</a></div>
     </header>
     <section class="dk-trace" id="pricing-trace" aria-label="Illustrative order and invoice" data-split="yes" data-has-invoice="yes">
       <div class="dk-options"><div class="dk-spec"><b>One order item</b><span>C100</span> · <span data-out="qty">10 × M-42</span> · <span data-out="proc">ZSTD</span> · <span data-out="discount">10% automatic discount</span></div>
@@ -349,3 +349,20 @@ source_links:
   </article>
 <!-- article-engine:pricing:end -->
 {% include atlas/disclaimer.html %}
+
+<details class="research-canvas" aria-label="Earlier pricing practice and reference links">
+  <summary>More practice and earlier reference links</summary>
+  {% include learning-practice.html %}
+  {% if page_faq %}{% include page-faq.html faq=page_faq %}{% endif %}
+  <section aria-labelledby="previous-pricing-sources">
+    <h2 id="previous-pricing-sources">Earlier reference links</h2>
+    <p>These links were included in an earlier version of this page. They cover related pricing and extensibility topics. Check the product, release and deployment scope before applying them.</p>
+    {% assign earlier_pricing_ids = "SRC-SAP-PRICING-ACCESS-EXCLUSIVE|SRC-SAP-PRICING-CUSTOMER-HIERARCHY-CLOUD|SRC-SAP-PRICING-CLOUD-EXTENSIBILITY-OBJECTS|SRC-SAP-PRICING-CUSTOM-FIELDS-MANAGE-PRICES|SRC-SAP-PRICING-CONDITION-TECHNIQUE|SRC-SAP-PRICING-BILLING-PRICING-TYPES|SRC-SAP-PRICING-PROCEDURE-DETERMINATION|SRC-SAP-PRICING-VOFM|SRC-STOOLKIT-PRICING-TECHNICAL" | split: "|" %}
+    <ul>
+      {% for item in evidence.sources %}{% if earlier_pricing_ids contains item.id %}
+      <li><a href="{{ item.url | escape }}" rel="external noopener">{{ item.title | escape }}</a>{% if item.release_scope %} — {{ item.release_scope | escape }}{% endif %}</li>
+      {% endif %}{% endfor %}
+      <li><a href="https://help.sap.com/docs/SAP_S4HANA_CLOUD/a376cd9ea00d476b96f18dea1247e6a5/50ce78a27e4546c3914360f1b17961e2.html" rel="external noopener">Example of Pricing Process</a></li>
+    </ul>
+  </section>
+</details>

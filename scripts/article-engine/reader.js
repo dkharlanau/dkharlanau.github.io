@@ -103,7 +103,7 @@ ${d.links?.length?'<h3>Follow the document</h3><div class="research-route-list">
     <header class="dk-intro lab-intro">
       <div class="dk-by">${escape(d.category)} · Field guide · <time datetime="{{ page.last_reviewed | date: '%F' }}">{{ page.last_reviewed | date: '%d %b %Y' }}</time></div>
       <h1>${escape(d.title)}</h1><p class="dk-lead">${txt(d.subtitle)}</p>
-      <div class="dk-by"><a href="/about/" rel="author">${escape(d.owner)}</a> · <a href="#${prefix}-sources">Sources and scope</a>${pricing?' · <a href="#pricing-faq">Diagnose a price</a>':''}</div>
+      <div class="dk-by"><a href="/about/" rel="author" id="article-author-name">${escape(d.owner)}</a> · <a href="#${prefix}-sources">Sources and scope</a>${pricing?' · <a href="#pricing-faq">Diagnose a price</a>':''}</div>
     </header>
     ${trace}
     <p class="dk-take">${txt(d.intro)}</p>
