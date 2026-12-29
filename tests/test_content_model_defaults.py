@@ -94,8 +94,9 @@ def test_real_source_model_matches_rendered_radar_state_and_route():
     assert error is None
     page = make_page(ROOT, source, fm, body)
     built = ROOT / '_site' / page.permalink.strip('/') / 'index.html'
-    if not built.exists():
+    if not (ROOT / '_site').is_dir():
         pytest.skip('Build the site to compare rendered publication state')
+    assert built.is_file(), f'Rendered publication missing from built site: {built}'
     html = built.read_text()
     robots = re.findall(r'<meta[^>]+name="robots"[^>]+content="([^"]*)"', html)
     assert page.robots in robots and 'noindex' in page.robots

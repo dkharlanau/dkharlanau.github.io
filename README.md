@@ -209,3 +209,15 @@ workflow, [PROJECT_MAP.md](PROJECT_MAP.md) for route ownership and the
 [content quality guide](docs/content-quality-pipeline.md#decision-passages)
 for the excerpt format. Changes belong in the source files. Jekyll replaces
 `_site/` on the next build.
+
+To include checks of rendered pages, run the full Python suite after the
+production build and the two generation steps above:
+
+```sh
+PYTHONDONTWRITEBYTECODE=1 python3 -m pytest -ra tests
+```
+
+The suite requires pytest, PyYAML and Pillow. It reports skips and their
+reasons; tests for local-only Atlas documents are skipped when those documents
+are absent from a public checkout. Never copy private documents into a site
+build or publish them to make those checks run.

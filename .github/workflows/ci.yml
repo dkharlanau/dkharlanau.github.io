@@ -65,9 +65,6 @@ jobs:
       - name: Materialize deterministic repository state for validation
         run: python3 scripts/sync_repository_state.py
 
-      - name: Run Python tests
-        run: PYTHONDONTWRITEBYTECODE=1 python3 -m pytest tests
-
       - name: Enforce Career Factory contract
         run: python3 scripts/check_career_factory.py --changed-from origin/main
 
@@ -94,6 +91,11 @@ jobs:
           node "$RUNNER_TEMP/decision-library/desk.mjs" verify
           node --test tests/decision_desk.test.mjs tests/workspace.test.mjs
           python3 -m pytest -q tests/test_portable_desk.py
+
+      - name: Run Python tests against the built site
+        run: |
+          test -s _site/index.html
+          PYTHONDONTWRITEBYTECODE=1 python3 -m pytest -ra tests
 
       - name: Capture generated evidence when validation fails
         if: failure()
@@ -147,9 +149,6 @@ jobs:
           path: reports/visual-smoke/
           if-no-files-found: ignore
           retention-days: 7
-
-      - name: Check rendered structured data
-        run: PYTHONDONTWRITEBYTECODE=1 python3 -m pytest tests/test_rendered_structured_data.py
 
       - name: Audit complete content quality on default branch
         if: github.event_name != 'pull_request'

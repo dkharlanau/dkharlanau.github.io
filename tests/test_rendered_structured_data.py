@@ -555,13 +555,12 @@ def test_breadcrumbs_are_contiguous_and_end_at_canonical():
 
 def test_reviewed_scenario_emits_techarticle_and_product_breadcrumb():
     scenario_path = (
-        SITE_DIR
+        _require_site()
         / "scenarios"
         / "ai-pilots-for-sap-support-fail-before-value"
         / "index.html"
     )
-    if not scenario_path.exists():
-        pytest.skip("Reviewed scenario not present in the current _site build")
+    assert scenario_path.is_file(), f"Reviewed scenario missing from built site: {scenario_path}"
 
     content = scenario_path.read_text(encoding="utf-8", errors="ignore")
     blocks = _jsonld_blocks(content, scenario_path.relative_to(SITE_DIR))
@@ -1035,3 +1034,9 @@ def test_decision_library_has_stable_exercises_and_separate_sources():
         for key in ("scenario", "option_a", "option_b", "probe_a", "probe_b", "reasoning", "tradeoff", "reconsider"):
             assert exercise[key] in case
         assert row["question"] in case and row["check"] in case
+
+
+def test_reviewed_scenario_missing_from_built_site_fails(tmp_path, monkeypatch):
+    monkeypatch.setitem(test_reviewed_scenario_emits_techarticle_and_product_breadcrumb.__globals__, "SITE_DIR", tmp_path)
+    with pytest.raises(AssertionError, match="Reviewed scenario missing from built site"):
+        test_reviewed_scenario_emits_techarticle_and_product_breadcrumb()
