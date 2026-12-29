@@ -127,7 +127,8 @@ def main() -> int:
             else:
                 target_rel = target.relative_to(site_dir).as_posix()
                 outbound[rel].append(link)
-                inbound[target_rel].add(rel)
+                if target_rel != rel:
+                    inbound[target_rel].add(rel)
 
     # Build CSV rows
     rows: list[dict] = []
@@ -138,6 +139,7 @@ def main() -> int:
             "title": info["title"],
             "noindex": "yes" if info["is_noindex"] else "no",
             "inbound_count": len(inbound[rel]),
+            "indexable_inbound_count": sum(not page_info[src]["is_noindex"] for src in inbound[rel]),
             "outbound_count": len(outbound[rel]),
             "broken_count": len(broken[rel]),
             "inbound_from": " | ".join(sorted(inbound[rel]))[:200],
@@ -148,7 +150,7 @@ def main() -> int:
         with open(csv_path, "w", newline="", encoding="utf-8") as f:
             writer = csv.DictWriter(f, fieldnames=[
                 "page", "title", "noindex", "inbound_count", "outbound_count",
-                "broken_count", "inbound_from", "broken_links",
+                "broken_count", "inbound_from", "broken_links", "indexable_inbound_count",
             ], lineterminator="\n")
             writer.writeheader()
             writer.writerows(rows)
