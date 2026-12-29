@@ -107,21 +107,34 @@
         cases.some(c => !c.case) || new Set(cases.map(c => c.case)).size !== cases.length) continue;
     const panel = document.createElement('div');
     panel.className = 'study-comparison';
-    // Long articles can shift a whole panel when tables reflow. Remember
-    // visibility before resize so scrolling away deliberately stays possible.
+    // A wide layout can settle over several frames. Only follow a choice
+    // that was in view when resizing began, never one the reader left behind.
     let panelVisible = false;
-    function keepFocusVisible(event) {
+    let resizing;
+    let stopFollowing;
+    function keepFocusVisible() {
       const button = document.activeElement;
       if (!panel.contains(button)) return;
-      if (event.type === 'resize' && !panelVisible) return;
-      requestAnimationFrame(() => requestAnimationFrame(() => {
-        if (document.activeElement !== button) return;
-        const rect = button.getBoundingClientRect();
-        const edge = document.querySelector('.site-header')?.getBoundingClientRect().bottom || 0;
-        if (rect.top < edge || rect.bottom > innerHeight) {
-          button.scrollIntoView({block:'center', behavior:'instant'});
-        }
-      }));
+      const rect = button.getBoundingClientRect();
+      const edge = document.querySelector('.site-header')?.getBoundingClientRect().bottom || 0;
+      if (rect.top < edge || rect.bottom > innerHeight) {
+        button.scrollIntoView({block:'center', behavior:'instant'});
+      }
+    }
+    function stop() {
+      resizing?.disconnect();
+      resizing = null;
+      clearTimeout(stopFollowing);
+    }
+    function followResize() {
+      if (!panel.contains(document.activeElement) || (!panelVisible && !resizing)) return;
+      if (!resizing && 'ResizeObserver' in window) {
+        resizing = new ResizeObserver(keepFocusVisible);
+        resizing.observe(document.body);
+      }
+      keepFocusVisible();
+      clearTimeout(stopFollowing);
+      stopFollowing = setTimeout(stop, 300);
     }
     add(panel, 'strong', 'title', intro.dataset.question);
     const controls = add(panel, 'div', 'controls');
@@ -151,7 +164,11 @@
       new IntersectionObserver(entries => {
         panelVisible = entries[entries.length - 1].isIntersecting;
       }).observe(panel);
-      window.addEventListener('resize', keepFocusVisible);
+      window.addEventListener('resize', followResize);
+      panel.addEventListener('focusout', stop);
+      for (const event of ['wheel', 'touchstart', 'pointerdown', 'keydown']) {
+        window.addEventListener(event, stop, {passive:true});
+      }
     }
   }
 })();
