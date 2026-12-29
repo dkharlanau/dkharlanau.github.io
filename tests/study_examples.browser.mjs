@@ -15,6 +15,7 @@ await mkdir(out, {recursive:true});
 // group can collapse several hundred pixels above the newly focused control.
 async function compareAnswers(page, prompts, item, javaScriptEnabled, input) {
   await page.setViewportSize({width:320,height:640});
+  await page.waitForTimeout(200);
   for (const [i, prompt] of prompts.entries()) {
     const summary = prompt.locator('summary');
     // Start with a visible target. Never scroll the answer into view after activation.
@@ -25,9 +26,9 @@ async function compareAnswers(page, prompts, item, javaScriptEnabled, input) {
       await summary.click();
     } else {
       if (i === 0) await summary.focus();
-      else await page.keyboard.press('Tab');
       // Some answers contain links. Traverse them without bypassing focus order.
       if (i>0) {
+        await page.keyboard.press('Tab');
         for (let hop = 0; hop < 20 && !(await summary.evaluate(el=>el===document.activeElement)); hop++) {
           assert.ok(await prompts[i-1].evaluate(el=>el.contains(document.activeElement)), item.anchor+' unexpected tab stop');
           await page.keyboard.press('Tab');

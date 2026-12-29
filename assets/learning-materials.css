@@ -74,6 +74,11 @@ body.site .page-content :is(.study-skill, .study-answer, .study-review) {
   cursor: pointer;
 }
 
+/* Leave room for the sticky header and the first answer line when tabbing. */
+.study-answer > summary {
+  scroll-margin-block: 6rem;
+}
+
 .study-skill > summary::marker,
 .study-answer > summary::marker,
 .study-review > summary::marker {
