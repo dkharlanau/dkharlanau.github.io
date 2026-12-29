@@ -23,7 +23,7 @@ status: reviewed
 verified: true
 robots: index,follow
 sitemap: true
-last_modified_at: '2026-12-24'
+last_modified_at: '2026-12-29'
 last_reviewed: '2026-12-21'
 review_method: Agent review of public sources and the proposed design. The scenario and pilot size are illustrative.
   The failure examples and acceptance criteria are proposed for a future pilot.
@@ -146,6 +146,25 @@ Run the proposed notification in observation mode. Compare what it would have se
 
 The business measure I would use is whether the intervention reduces unresolved handoffs and repeated manual work. A shorter observed average can come from excluding cases with missing evidence, from a changed mix of orders, or from simply shifting work to another queue. Compare like-for-like outcomes and keep the rates of unsuitable alerts and missing observations visible. Stop the automated trigger if the evidence becomes unreliable. A team that has agreed exactly one measurable handoff has a better starting point than a company-wide automation programme that cannot explain its event model.
 
+## A faster average can hide a growing queue
+{: #keep-the-original-cohort}
+
+There is another measurement trap to watch for when comparing the intervention. Even a perfectly reconstructed event log can give us the wrong impression of improvement. It happens when we measure only the work that has finished.
+
+Extend the warehouse example to four collection exceptions. Each starts when the coordinator becomes responsible for the handoff. For this comparison, the four-hour target applies to elapsed time, not working hours. Before automation, the four cases take one, two, four and seven hours. We observe them for eight hours, by which time all four are resolved. Their average resolution time is three and a half hours. Three of the four meet the four-hour target, including the case that finishes exactly at the deadline.
+
+Next, we try the new notification rule with another comparable group of four exceptions. Two are resolved in one and two hours. The other two remain unresolved when we look at the end of the eighth hour. If the dashboard averages only completed cases, the new average is one and a half hours. That sounds like a substantial improvement. But only two of the new group’s four cases meet the target, rather than three. The completed cases look fast. Yet these numbers have not demonstrated a better service outcome for the whole group.
+
+Notice what we know about the two open cases. Neither resolved within the four-hour window, provided that the source evidence for that period is complete. We do not know their eventual resolution times. They might finish after nine hours or on another day. Statistics calls this right censoring: the observed period ends without the event of interest having occurred. [The NIST engineering statistics handbook](https://www.itl.nist.gov/div898/handbook/apr/section1/apr131.htm) explains the concept in the context of reliability testing. Our process question is similar, although the event we want to observe is a successful resolution, not a component failure. We do not need to guess a final duration to determine whether a fully observed deadline was missed.
+
+Now change just one thing. The warehouse feed for the fourth case stops after two hours. Our report must separate an observed failure to meet the target from an unknown outcome. We have two confirmed timely resolutions, one confirmed miss and one case without sufficient evidence. At least half the group met the target. At most three quarters did, if the missing case turns out to have resolved on time. These are bounds from the four known cases, not a statistical confidence interval. Even the best possible outcome in this example would only match the original group's three timely resolutions.
+
+The design starts with a roster, not a collection of completed task events. I would take IDs and responsible handoff start times from an agreed operational register. This creates a cohort, meaning a group defined by entry into the process before we know its outcomes. Join the resolution evidence to that roster without dropping records that have no resolution. Keep the time of the observation cut-off, and the source completeness boundary for each case. The latter needs a real source contract; a recent heartbeat is not automatically proof that no earlier event is missing.
+
+For comparisons, wait until every case in each selected cohort has had the full four hours available. Do not quietly remove the latest arrivals. If a deadline has not passed, report the comparison as not ready or publish a clearly separate provisional operational view. If it has passed but the feed is incomplete, retain the case in the denominator as unknown. Record cancellations, transfers and reopened work according to an explicitly agreed outcome policy rather than allowing them to disappear. And keep the closed-case mean as a diagnostic alongside the deadline result, not as the sole measure of business value.
+
+The SQL view can classify each case with a deadline, verified completion time and complete-through time. Operators can then inspect the individual cases underneath each number. If late evidence arrives, recompute the historical view and retain the original decision record. The same architecture team can use this method to compare the manual route and the automated route, provided the comparison groups, business calendars and case mix are comparable. A small example exposes the measurement error; it does not prove that the notification rule caused the difference.
+
 ## Count the shipment, not the join
 {: #count-the-shipment-not-the-join}
 
@@ -206,7 +225,83 @@ The expected first line is `24 6 12`. A second reopening for O92 must not change
 
 **After listening: Separate event time from data availability.** A noon pickup deadline passes, but the trustworthy source checkpoint covers only eleven forty. Decide whether the system should open an automatic exception or send the case to manual review. At two in the afternoon a pickup recorded before noon arrives. Reconstruct both the operational timeline and what the intervention knew when it ran. Eight additional prepared checks passed in a local model using an assumed complete-through checkpoint; real feed completeness must be proved separately.
 
+## After listening: keep the original cases in the comparison
+{: #fixed-horizon-replay}
+
+This replay uses simple elapsed hours and one verified final resolution per case. It assumes that a complete-through marker covers the relevant case evidence, not simply the most recent event. In a production process, validate that contract and the resolution event separately. All four cases enter at hour zero; the four-hour deadline is inclusive and the report runs at hour eight.
+
+<figure>
+  <img src="/assets/img/articles/process-mining-cohort-comparison.svg" alt="Three four-case groups: before, three timely and one miss; after, two timely and two misses; partial evidence, two timely, one miss and one unknown." width="360" height="400" loading="lazy" />
+  <figcaption>Same denominator, different outcomes. T means timely, M means confirmed miss, and ? means unknown. Closed-case means: three and a half hours before, one and a half in both after scenarios. Timely fractions: 75%, 50% and 50%–75%.</figcaption>
+</figure>
+
+All rows refer to four cases. An immature cohort is deliberately rejected rather than silently shortened. The bounds only describe the known roster; they do not estimate a population effect. Save the following self-contained Python 3 example as `deadline_cohort.py` and run `python3 deadline_cohort.py`. The tuple reports cohort size, timely, miss, unknown, fraction bounds and observed closed-case mean, in that order. A missing evidence row remains unknown. A verified timely final resolution establishes a timely result; otherwise the complete-through marker must reach the deadline before declaring a miss. SQLite's [aggregate documentation](https://sqlite.org/lang_aggfunc.html) explains how NULL values can disappear from a completed-case mean; this example deliberately carries the unresolved records through a left join.
+
+```python
+"""Illustrative fixed-horizon comparison; integer elapsed hours, no real feed."""
+import sqlite3
+
+def measure(roster, evidence, cutoff=8, horizon=4):
+    # Roster and evidence have separate, stable keys. Each case has at most
+    # one verified final resolution in this simplified contract.
+    if horizon <= 0 or cutoff < 0:
+        raise ValueError("invalid observation window")
+    db = sqlite3.connect(":memory:")
+    db.executescript("""
+        CREATE TABLE cohort (id TEXT PRIMARY KEY, start INTEGER NOT NULL);
+        CREATE TABLE evidence (id TEXT PRIMARY KEY, resolved INTEGER, covered INTEGER);
+    """)
+    db.executemany("INSERT INTO cohort VALUES (?, ?)", roster)
+    db.executemany("INSERT INTO evidence VALUES (?, ?, ?)", evidence)
+    if db.execute("SELECT id FROM evidence EXCEPT SELECT id FROM cohort").fetchone():
+        raise ValueError("unknown case")
+    if db.execute("SELECT 1 FROM cohort WHERE start + ? > ?", (horizon, cutoff)).fetchone():
+        raise ValueError("cohort not mature")
+    if db.execute("""
+        SELECT 1 FROM cohort JOIN evidence USING(id)
+        WHERE resolved < start OR resolved > ? OR covered > ?
+    """, (cutoff, cutoff)).fetchone():
+        raise ValueError("invalid evidence timestamp")
+    rows = db.execute("""
+        WITH input AS (
+          SELECT c.id, start, resolved, covered, ? AS deadline
+          FROM cohort c LEFT JOIN evidence e USING(id)
+        )
+        SELECT id, CASE WHEN resolved <= start + deadline THEN 'timely'
+                        WHEN covered >= start + deadline THEN 'miss'
+                        ELSE 'unknown' END,
+               resolved - start
+        FROM input ORDER BY id
+    """, (horizon,)).fetchall()
+    db.close()
+    n = len(rows)
+    if not n:
+        raise ValueError("empty cohort")
+    good = sum(row[1] == "timely" for row in rows)
+    unknown = sum(row[1] == "unknown" for row in rows)
+    closed = [row[2] for row in rows if row[2] is not None]
+    return (n, good, n - good - unknown, unknown,
+            (good / n, (good + unknown) / n),
+            sum(closed) / len(closed) if closed else None)
+
+roster = [(key, 0) for key in "ABCD"]
+before = [(key, end, 8) for key, end in zip("ABCD", [1, 2, 4, 7])]
+after = [('A', 1, 8), ('B', 2, 8), ('C', None, 8), ('D', None, 8)]
+partial = after[:-1] + [('D', None, 2)]
+
+assert measure(roster, before) == (4, 3, 1, 0, (.75, .75), 3.5)
+assert measure(roster, after) == (4, 2, 2, 0, (.5, .5), 1.5)
+assert measure(roster, partial) == (4, 2, 1, 1, (.5, .75), 1.5)
+assert measure(roster, after[:-1]) == measure(roster, partial)
+for label, data in [("Before", before), ("After", after), ("Partial", partial)]:
+    print(label, measure(roster, data))
+```
+
+The replay prints the three groups shown in the comparison. Try changing D's complete-through marker from two to four: the unknown becomes a confirmed miss. Restoring the marker without restoring actual evidence would not be a valid operational repair. For a new case starting at hour five, the hour-eight comparison should not run because the deadline is hour nine. To apply this logic to a live queue, first test membership, lifecycle semantics, late arrivals, missing source partitions and the agreed clock. No live warehouse or tool was used here.
+
 ## Update log
 
 - **21 December 2026:** Added a local SQL comparison that shows how case history inflates shipment totals, and why summing distinct quantities is not a fix.
 - **24 December 2026:** Expanded the narrated event model, object identity, freshness and intervention test; preserved the SQL practice and added late-event reasoning.
+
+- **29 December 2026:** Added a fixed-horizon cohort comparison, tested in SQLite, that separates confirmed misses from missing evidence and shows why completed-case averages alone can mislead.

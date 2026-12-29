@@ -122,6 +122,31 @@
     };
   }
 
+  // Native disclosures stay independent. When a keyboard user opens one on
+  // a narrow screen, reveal its first answer line without moving focus or
+  // closing another answer. A reader who has scrolled away is not followed.
+  document.addEventListener('toggle', event => {
+    const details = event.target;
+    if (!(details instanceof HTMLDetailsElement) || !details.open ||
+        !details.matches('.study-answer') || !matchMedia('(max-width: 40rem)').matches) return;
+    const summary = details.querySelector(':scope > summary');
+    if (!summary || document.activeElement !== summary || !summary.matches(':focus-visible')) return;
+    requestAnimationFrame(() => {
+      if (!details.open || document.activeElement !== summary) return;
+      const body = details.querySelector('.study-answer__body');
+      const first = body?.querySelector('p, th, li') || body;
+      if (!first) return;
+      const box = summary.getBoundingClientRect();
+      const edge = document.querySelector('.site-header')?.getBoundingClientRect().bottom || 0;
+      if (box.top < edge || box.bottom > innerHeight) return;
+      const line = parseFloat(getComputedStyle(first).lineHeight) || first.getBoundingClientRect().height;
+      const needed = first.getBoundingClientRect().top + line + 8 - innerHeight;
+      const available = box.top - edge - 8;
+      const shift = Math.min(needed, available);
+      if (shift > 0) window.scrollBy({top:shift, behavior:'instant'});
+    });
+  }, true);
+
   for (const intro of document.querySelectorAll('[data-study-compare]')) {
     const build = {trace, quantity, limit, measure}[intro.dataset.studyCompare];
     const cases = [];

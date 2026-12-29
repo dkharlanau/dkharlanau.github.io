@@ -14,14 +14,14 @@
     "status": "reviewed",
     "verified": true,
     "last_reviewed": "2026-12-18",
-    "last_modified_at": "2026-12-27",
+    "last_modified_at": "2026-12-29",
     "evidence_review_mode": "Editorial and Arduino reference review, with host-side distance and timeout checks; added TMP102 datasheet and 29 prepared register checks plus exhaustive 12-bit code round trips. No physical board measurements claimed.",
     "publication_wave": null,
     "date_published": null,
-    "content_updated_at": "2026-12-27",
+    "content_updated_at": "2026-12-29",
     "last_reviewed_at": "2026-12-18",
     "schema_updated_at": null,
-    "significant_lastmod": "2026-12-27"
+    "significant_lastmod": "2026-12-29"
   },
   "search": {
     "intent": "what an ultrasonic sensor measures and why no echo does not mean zero distance",

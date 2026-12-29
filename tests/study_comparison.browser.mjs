@@ -72,6 +72,23 @@ try {
         if (i===0) await button.focus();
         else await page.keyboard.press('Tab');
         assert.ok(await button.evaluate(el=>el===document.activeElement),name+' tab order');
+        // Observe the transition before activation. A fast animation may have
+        // already completed by the time the status and button assertions return.
+        const expectTransition = i===results.length-1 && width===390 && plots[name]?.[i]!==null;
+        if (expectTransition) {
+          await panel.evaluate(p => {
+            p.__studyTransitionEvents = [];
+            p.__studyTransitionObserver = new AbortController();
+            for (const type of ['transitionrun','transitionend']) {
+              p.addEventListener(type, e => {
+                const target = e.target;
+                const valid = (target.matches('.study-comparison__marker, .study-comparison__limit') && e.propertyName==='left')
+                  || (target.matches('.study-comparison__fill') && e.propertyName==='transform');
+                if (valid) p.__studyTransitionEvents.push({type,target,property:e.propertyName,elapsed:e.elapsedTime});
+              }, {signal:p.__studyTransitionObserver.signal});
+            }
+          });
+        }
         await page.keyboard.press('Enter');
         assert.equal(await button.getAttribute('aria-pressed'),'true');
         assert.equal(await panel.locator('[aria-pressed=true]').count(),1);
@@ -94,8 +111,22 @@ try {
           assert.deepEqual(await labels.allTextContents(),pair.split(', '));
           assert.equal(await panel.locator('.study-comparison__partition').count(),1);
         }
-        if (i===results.length-1 && width===390 && plots[name]?.[i]!==null) {
-          assert.ok(await panel.evaluate(p=>p.getAnimations({subtree:true}).length>0),name+' transition');
+        if (expectTransition) {
+          const completed = await panel.evaluate(async p => {
+            const seen = () => p.__studyTransitionEvents.some(run => run.type==='transitionrun'
+              && p.__studyTransitionEvents.some(end => end.type==='transitionend'
+                && end.target===run.target && end.property===run.property && end.elapsed>0));
+            const deadline = performance.now()+2500;
+            try {
+              while (!seen() && performance.now()<deadline) await new Promise(r=>setTimeout(r,25));
+              return seen();
+            } finally {
+              p.__studyTransitionObserver.abort();
+              delete p.__studyTransitionObserver;
+              delete p.__studyTransitionEvents;
+            }
+          });
+          assert.ok(completed,name+' plot transition ran and completed');
         }
         await panel.evaluate(async p=>{ await Promise.all(p.getAnimations({subtree:true}).map(a=>a.finished)); });
         const check = await panel.evaluate(p=>{

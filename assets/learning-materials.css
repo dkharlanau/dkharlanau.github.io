@@ -305,3 +305,8 @@ body.site .study-answer__body p {
 body.site:is([data-page="/atlas/diagnostics/sap-odata-service-diagnostics/"], [data-page="/atlas/diagnostics/sap-qrfc-trfc-diagnostics/"]) .atlas-page .note-body h2[id] {
   scroll-margin-block-start: calc(var(--header-height) + var(--space-3));
 }
+
+/* On a narrow screen, leave room for both a wrapped question and the first answer line. */
+@media (max-width: 40rem) {
+  .study-answer > summary { scroll-margin-block-end: min(16rem, 40vh); }
+}

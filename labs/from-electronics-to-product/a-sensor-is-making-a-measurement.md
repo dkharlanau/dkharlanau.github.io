@@ -8,7 +8,7 @@ verified: true
 robots: index,follow
 sitemap: true
 last_reviewed: 2026-12-18
-last_modified_at: 2026-12-27
+last_modified_at: 2026-12-29
 evidence_review_mode: selective_or_heuristic
 review_method: "Editorial and Arduino reference review, with host-side distance and timeout checks; added TMP102 datasheet and 29 prepared register checks plus exhaustive 12-bit code round trips. No physical board measurements claimed."
 search_intent: "what an ultrasonic sensor measures and why no echo does not mean zero distance"
@@ -63,6 +63,14 @@ A good first example is a light-dependent resistor, often called an LDR or photo
 Our reference circuit uses a nominal five-volt supply, an LDR at the top and a ten-kilohm fixed resistor at the bottom. If the two resistances happen to be ten kilohms each, the junction is halfway between supply and ground: about two and a half volts. If the LDR drops to two kilohms under brighter light, more of the supply voltage appears across the fixed resistor, and the junction rises to about four point two volts. If the LDR rises to forty kilohms in a darker room, the junction falls to one volt. These are calculations for an ideal divider, not measured values from a particular photoresistor. The arrangement is important. Swap the positions of the resistors and the voltage changes in the opposite direction.
 
 This is where the analog-to-digital converter, or ADC, comes into the picture. The Arduino UNO R3 has a ten-bit ADC. It can express a measurement as one of 1,024 possible integer codes, from zero to 1,023. Think of a scale with discrete marks rather than an endless number of positions. With a nominal five-volt reference the step size is roughly five millivolts. An input at about the middle of the reference range should produce a number near 512. But the number 512 is not a measurement of light in lux. It is a voltage code, and the voltage is related to the LDR through the divider. To claim a number in lux, we would need a suitable conversion model and evidence about the physical sensor, including its response to different light sources.
+
+There is one detail about that number which is easy to miss. The converter compares the input voltage with a reference voltage. Take the divider with two equal resistances. If the example supply changes from five volts to four point eight volts, the junction changes from two point five to two point four volts. If the converter's reference follows that very same supply, both measurements are still halfway up its scale. The ideal code remains five hundred and twelve. The voltage changed, but the ratio did not.
+
+Now hold the reference at five volts while the divider's supply falls to four point eight. The junction is again two point four volts, but this time the converter reports a smaller number. Nothing happened to the light. The change came from the way we measured the divider. This is the idea behind a ratiometric measurement: a resistive sensor and its reference can share a proportional relationship so that a common supply variation cancels in the ratio.
+
+An independent voltage-output sensor presents a different problem. If it keeps producing two point five volts as the reference falls, its code rises. So the right approach depends on what the sensor delivers. A fixed conversion from codes into volts using five volts will be wrong if the actual reference is different. Stable codes do not prove a stable supply or an accurate physical measurement.
+
+In real equipment the supply at the sensor and the reference at the converter need not track perfectly. Wiring losses, different ground potentials, noise, converter errors and sensor response can affect the result. The example is just a calculation; do not change a board's reference wiring or supply to demonstrate it. The important habit is to know what both sides of the ratio represent before interpreting the number.
 
 A different board might have a three-point-three-volt input limit and a different ADC range or reference. Even two boards with the same Arduino programming interface do not necessarily tolerate the same signal voltage. So the pin name A0 is not a sufficient connection specification. Check the board and the sensor together. The official [Arduino UNO R3 analog input tutorial](https://docs.arduino.cc/tutorials/uno-rev3/AnalogInput) explains the voltage divider and ADC; follow the electrical limits of your actual hardware, not a generic sketch from another device.
 
@@ -300,6 +308,95 @@ if __name__ == "__main__":
 
 Expected output: `31 illustrative checks passed`. Explain why the rejected echo keeps its original time but carries no accepted distance; then reverse the divider and explain why the voltage changes direction. Consult the actual sensor and board datasheets before choosing connections, range or timing.
 
+### Paper exercise: distinguish voltage from a ratio
+
+Keep the two resistors equal and calculate the junction voltage. Then compare the code with different assumed references. The figure shows the fraction of the conversion range, not an absolute voltage scale. The example uses an ideal ten-bit converter and positive resistance values in the same units. No actual supply is changed.
+
+<figure>
+  <img src="/assets/img/from-electronics-to-product/lesson-02-reference-ratio.svg" width="560" height="750" loading="lazy" decoding="async" alt="Four ideal analog conversions compare an input voltage with its reference. Equal 2.5 over 5 and 2.4 over 4.8 give code 512. With 2.4 over a fixed 5 volt reference the code is 491; with independent 2.5 over 4.8 the code is 533.">
+  <figcaption>The same divider ratio yields the same ideal code when its supply and reference track together. An independent voltage output behaves differently.</figcaption>
+</figure>
+
+Save as `reference_ratio.py` and run `python3 reference_ratio.py`. The arithmetic uses exact fractions rather than measured converter values.
+
+~~~python
+"""Ideal voltage-divider and ADC arithmetic; no physical measurements."""
+from fractions import Fraction as F
+from itertools import product
+
+def divider(supply, top, bottom):
+    supply, top, bottom = map(F, (supply, top, bottom))
+    if supply <= 0 or top <= 0 or bottom <= 0:
+        raise ValueError("positive ideal divider values required")
+    return supply * bottom / (top + bottom)
+
+def code(voltage, reference, bits=10):
+    voltage, reference = map(F, (voltage, reference))
+    if (type(bits) is not int or not 1 <= bits <= 16
+            or reference <= 0 or not 0 <= voltage <= reference):
+        raise ValueError("outside this ideal model")
+    # An endpoint at full scale receives the largest available code.
+    return min((1 << bits) - 1, int(voltage / reference * (1 << bits)))
+
+def checks():
+    # Independently calculated examples, not observed hardware readings.
+    cases = [
+        ("5", "5", "10", "10", F("2.5"), 512),
+        ("4.8", "4.8", "10", "10", F("2.4"), 512),
+        ("4.8", "5", "10", "10", F("2.4"), 491),
+        ("5", "4.8", "10", "10", F("2.5"), 533),
+        ("5", "5", "2", "10", F(25,6), 853),
+        ("5", "5", "40", "10", F(1), 204),
+        ("5", "5", "10", "40", F(4), 819),
+    ]
+    for supply, ref, top, bottom, voltage, expected in cases:
+        actual = divider(supply, top, bottom)
+        assert actual == voltage
+        assert code(actual, ref) == expected
+    for u, ref, bits, expected in [
+        ("2.5", "5", 10, 512),
+        ("2.5", "4.8", 10, 533),  # independent output
+        ("0", "5", 10, 0),
+        ("5", "5", 10, 1023),
+        ("4.9999", "5", 10, 1023),
+        ("2.5", "5", 8, 128),
+        ("2.4", "5", 10, 491),
+    ]:
+        assert code(u, ref, bits) == expected
+    failures = [
+        lambda: divider("0", "10", "10"),
+        lambda: divider("5", "0", "10"),
+        lambda: divider("5", "10", "-1"),
+        lambda: code("5", "3.3"),
+        lambda: code("-0.1", "5"),
+        lambda: code("0", "0"),
+        lambda: code("2.5", "5", True),
+        lambda: code("2.5", "5", 0),
+    ]
+    for action in failures:
+        try:
+            action()
+        except ValueError:
+            pass
+        else:
+            raise AssertionError("invalid paper input was accepted")
+    count = 0
+    for supply, (top, bottom, expected) in product(
+        ("4.5", "4.8", "5", "5.2"),
+        (("10", "10", 512), ("2", "10", 853), ("40", "10", 204))
+    ):
+        assert code(divider(supply, top, bottom), supply) == expected
+        count += 1
+    print(f"{len(cases)} divider, 7 ADC, {len(failures)} invalid and {count} shared-reference checks passed")
+
+if __name__ == "__main__":
+    checks()
+~~~
+
+Expected: `7 divider, 7 ADC, 8 invalid and 12 shared-reference checks passed`. Both equal-resistor cases give 512 when the supply and reference track. With a fixed 5 V reference the 4.8 V divider case gives 491, and an independent 2.5 V output against a 4.8 V reference gives 533. Inputs outside the declared range are rejected by this paper model; this is not an assertion about an actual ADC's overload behavior or electrical safety. The 4.5–5.2 V values in the loop are mathematical examples, not suggested board operating voltages. The model assumes a shared zero reference, ideal ratio and settled readings. It does not simulate converter offset, nonlinearity, source impedance, wiring noise or sensor response.
+
+For the UNO R3 reference context, see the [Arduino analog input tutorial](https://docs.arduino.cc/tutorials/uno-rev3/AnalogInput) and [analogReference reference](https://docs.arduino.cc/language-reference/en/functions/analog-io/analogReference). Changes to AREF configuration and external reference connections require exact board documentation and electrical verification; this exercise does not instruct you to connect or change either. Texas Instruments' [ratiometric remote sensor application note](https://www.ti.com/lit/an/sboa628/sboa628.pdf) explains proportional sensor outputs and mismatched reference and supply voltages in a more general measurement system.
+
 ### Paper exercise: decode a digital temperature measurement
 {: #decode-a-digital-temperature-measurement}
 
@@ -476,6 +573,8 @@ if __name__ == "__main__":
 Expect 26 supply-interval checks. Eleven deliberately incorrect implementations were rejected locally. The upper bound is not the nominal voltage, and the four-volt absolute maximum is never treated as an operating target. Missing evidence produces an unknown result. A range that fits produces a qualified answer, not a connection instruction.
 
 ## Update log
+
+- **2026-12-29:** Explained how a divider and its conversion reference can track together, with a visual comparison and 34 offline arithmetic cases. No board, sensor or supply changes tested.
 
 - **2026-12-27:** Added a datasheet reading decision, supply tolerance diagram and 26 offline interval checks. Distinguishes typical versus maximum error, bare chip versus module, and operating range versus stress limit; no hardware tested.
 

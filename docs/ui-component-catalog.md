@@ -69,7 +69,9 @@ route-local table skin on top of this component. For compact lookups such as Bus
 
 For longer comparisons, opt into `.study-table--stacked`. Keep native row and
 column headers, explicit table roles for the block layout and a matching
-`data-label` on every data cell. A narrow viewport shows one row at a time.
+`data-label` on every data cell. At viewport widths up to 48rem, the rows
+stack with their labels; above that, preserve the normal table layout and
+horizontal scrolling when needed.
 
 Reference implementation:
 /labs/enterprise-context/master-data/#high-leverage-fields
@@ -489,6 +491,10 @@ choices and findings with their source in order. A clock label such as
 
 The article owns the facts and the accessible fallback. Keep controls optional,
 use a distinct label for each choice and preserve simultaneous answer disclosures.
+On phones, reserve extra scroll space after a focused answer question. The
+enhancement reveals its first line when opened by keyboard, without moving
+focus or closing another answer. Without JavaScript, native keyboard
+scrolling must reach the answer while both disclosures remain open.
 The shared include prints the case and its stage or quantity inside each
 disclosure, including the remainder or reference where applicable.
 Check the outputs against the static evidence with
@@ -515,7 +521,9 @@ Set `study_example.backward_clock: true` in front matter and add
 `data-backward-clock` to the figure. Start each step title with a plain
 `<time>HH:MM</time>` and put the reason for the deduction in the adjacent
 `span`. Use strictly decreasing times in one uninterrupted working day.
-The clock derives distances and minute differences from these values.
+The clock derives distances and minute differences from these values. On very
+narrow phones (up to 23rem), leave extra space for the endpoint labels; do not
+compress the tick labels or hide a distinct time just to fit the rail.
 Leave branches, calendar exceptions and overnight calculations in the text.
 The complete ordered list remains available in print and without JavaScript.
 Run `node tests/backward_clock.browser.mjs _site` on the built example.

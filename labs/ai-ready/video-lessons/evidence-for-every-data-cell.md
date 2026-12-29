@@ -12,7 +12,7 @@ last_reviewed: 2026-12-12
 evidence_review_mode: selective_or_heuristic
 review_method: "Agent page-level editorial review: Review distinction between detection, recommendation and execution and synthetic review ledger; reported productivity is not a general result. Original recordings were not independently rechecked; no live SAP or vendor experiment claimed."
 search_intent: "audit evidence for individual SAP master data changes"
-last_modified_at: 2026-12-24
+last_modified_at: 2026-12-29
 hide_global_cta: true
 tags: [ai, video-learning, architecture, sap, evaluation]
 career_impact: mapped
@@ -45,7 +45,7 @@ semantic_links:
 ---
 # One Changed Cell, One Defensible Decision
 
-A spreadsheet contains ten thousand proposed corrections to business data. Before approving the file, I'd like to take one of those cells and ask the person who prepared it to explain why it should change.
+A data correction should have three independent pieces of evidence: the reason for the change, the exact decision someone approved, and the result recorded by the system that performed it. Let's look at a spreadsheet containing ten thousand proposed corrections. Before approving the file, I'd like to take one cell and ask the person who prepared it to explain why it should change.
 
 If the only explanation is that the old system contains a value and the new one is blank, we probably have more work to do.
 
@@ -107,13 +107,25 @@ One possible implementation is a conditional update. If the target interface sup
 
 A preflight check is useful, but it is not the same guarantee. Imagine that the loader reads the record, confirms that it is still at version four, and prepares its request. A second application changes the record one second later. Without an enforced condition at the point of the write, our loader can still overwrite that update.
 
-Some systems don't offer the required kind of conditional operation. In that situation I'd discuss with the system owner what mechanism can actually prevent conflicts. A controlled change window might be appropriate if it can be enforced. An email asking everybody not to edit the data doesn't provide the same protection.
+The main constraint is whether the receiving system can enforce the condition at the point of change. If it cannot, I would discuss with the system owner what mechanism can actually prevent conflicts. A controlled change window might be appropriate if it can be enforced. An email asking everybody not to edit the data doesn't provide the same protection.
 
 There is also a trade-off when checking versions. An edit to an unrelated field might change the version of the whole record, resulting in a conflict even though the delivery field itself is unchanged. I'd start with the safer rule for data that has significant business consequences and measure how many conflicts require unnecessary review. If the system can reliably protect a smaller business scope, that may be worth considering.
 
 In the practice accompanying this lesson, we can make a small set of cases before we use a large file. North has a supported missing value. South uses a default and doesn't need a change. An ambiguous mapping shouldn't produce an automatic proposal. And a reviewed North record that changed while waiting should be held instead of overwritten.
 
-After the loader finishes, compare accepted changes and conflicts with what we can observe in the target system. If the target contains Scheduled, that tells us the observed value. It doesn't prove that this particular loader wrote it unless the execution evidence also supports that conclusion.
+After the loader finishes, compare accepted changes and conflicts with what we can observe in the target system. Here we face a different question from the one we asked during approval.
+
+The loader sends Alex's approved change, but the connection breaks before it receives a response. When Alex opens the customer record, the value is Scheduled. Has his correction succeeded? Maybe. Another data steward could have independently entered the same value. A matching value is evidence about the current state, not about who changed it.
+
+There is a useful way to separate these questions. Before sending the update, assign it a unique operation reference. The system that owns the update must keep a trustworthy result linked to that reference and the exact approved action. If the update commits, the owner should be able to identify the committed version. If it refuses because the record has changed, we need that result too. Where the architecture allows it, record the committed update and its execution receipt in the same transaction. That avoids a gap where the data changes but the evidence of the change is lost. A client log showing that a request was sent is not such a receipt.
+
+Come back to North. The original approval was for version four. Our example system moves the record to version five when the update succeeds. Alex now has a receipt for his operation saying that Scheduled was written at version five. He reads the record and sees Pickup at version six. That is not evidence that his original update failed. The receipt tells him his update succeeded; the later observation tells him the value is different now. It might be a legitimate subsequent business decision.
+
+A reconciliation report needs room for both facts. I would not put this row back into the upload simply because it no longer matches the original spreadsheet. That could undo the later decision. Nor would I mark the row as currently matching the proposed value just because the original execution receipt says it succeeded. Keep the original execution result and the current observation separate.
+
+If the receipt is missing, the operation remains unresolved. Ask the execution owner for its result, or use the documented recovery path where the same operation can safely be checked or retried. Don't generate a new operation identifier to make the uncertainty disappear. If the interface cannot provide trustworthy execution evidence, the report should say exactly that. No language model can infer the missing history from a green cell.
+
+The principle works beyond a migration. Whenever an assistant proposes a business action, it is worth separating permission to perform that action, proof that it happened, and the facts that are true now. The system may have three different answers. An architect should be able to explain each one.
 
 So when you look at the next large reconciliation spreadsheet, choose one change and follow its complete story. Which business record does it belong to? Why is the proposed value right? Which version did a reviewer approve, and can the receiving system enforce that condition? If you can explain those questions for one cell, you have a much better basis for designing a safe correction of ten thousand.
 
@@ -285,6 +297,126 @@ print("14 checks passed.")
 
 **Expected result:** only the unchanged, approved North snapshot accepts the edit. South remains blank; the second attempt does not change the record again. Even when North returns to blank, the earlier approval cannot be used at version six. To see what the version check adds, remove `AND version = ?` **and** its matching parameter in a spare copy. The earlier “Pickup” conflict still holds, but the returned-to-blank case must fail its assertion. In an application, save `APPLIED`, `CONFLICT` and pending review outcomes in a durable ledger. The local example checks behavior, not a production audit mechanism or a live integration.
 
+### Reconcile the original decision and the latest observation
+
+The previous exercise protects the write. This one starts after an uncertain response. Read trusted execution receipts separately from observed record values. An operation reference identifies one exact approved change, including record, field, previous version and value, new value, and approval. In this small read-only fixture, a successful update increments the version by exactly one. Real SAP interfaces may use opaque entity tags or different version rules; verify those contracts rather than assuming the arithmetic applies. A later record version can result from a different field change. A matching value at that version is not proof that no intervening edits occurred.
+
+Save as `reconcile_cell.py` and run `python3 reconcile_cell.py`. The dataset is synthetic; it assumes trusted receipts delivered by the execution owner. It neither authenticates receipts nor creates them, sends updates, or implements recovery. For a local database that owns both kinds of records, see the [SQLite transaction guarantees](https://www.sqlite.org/transactional.html); for an external system, confirm that it actually exposes a suitable result and version contract.
+
+~~~python
+from dataclasses import dataclass, replace
+
+
+@dataclass(frozen=True)
+class Change:
+    operation: str = "change-71"
+    customer: str = "C-204"
+    area: str = "North"
+    field: str = "delivery_rule"
+    old: str | None = None
+    version: int = 4
+    new: str = "Scheduled"
+    approval: str = "approval-23"
+
+
+@dataclass(frozen=True)
+class Receipt:
+    change: Change
+    outcome: str = "APPLIED"
+    committed_version: int | None = 5
+
+
+@dataclass(frozen=True)
+class Observation:
+    customer: str = "C-204"
+    area: str = "North"
+    field: str = "delivery_rule"
+    value: str | None = "Scheduled"
+    version: int = 5
+
+
+def reconcile(change, receipts, observed):
+    # Input receipts come from the trusted execution owner,
+    # not from the review workbook or an LLM.
+    matching = [r for r in receipts
+                if r.change.operation == change.operation]
+    if not matching:
+        return "UNKNOWN_EXECUTION"
+    if len(matching) != 1 or matching[0].change != change:
+        return "REVIEW_RECEIPT"
+    receipt = matching[0]
+    if receipt.outcome == "CONFLICT":
+        return ("NOT_APPLIED_CONFLICT" if receipt.committed_version is None
+                else "REVIEW_RECEIPT")
+    # This practice schema increments the row version by exactly one.
+    if (receipt.outcome != "APPLIED"
+            or type(receipt.committed_version) is not int
+            or receipt.committed_version != change.version + 1):
+        return "REVIEW_RECEIPT"
+    if observed is None:
+        return "APPLIED_CURRENT_UNKNOWN"
+    if ((observed.customer, observed.area, observed.field)
+            != (change.customer, change.area, change.field)
+            or type(observed.version) is not int
+            or observed.version < receipt.committed_version):
+        return "REVIEW_OBSERVATION"
+    if observed.version == receipt.committed_version:
+        if observed.value != change.new:
+            return "REVIEW_OBSERVATION"
+        return "APPLIED_CURRENT"
+    return ("APPLIED_LATER_VERSION_SAME_VALUE"
+            if observed.value == change.new
+            else "APPLIED_LATER_VERSION_DIFFERENT_VALUE")
+
+
+c = Change()
+r = Receipt(c)
+o = Observation()
+other = Receipt(replace(c, operation="change-72"))
+cases = [
+    ("current", [r], o, "APPLIED_CURRENT"),
+    ("no receipt, matching value", [], o, "UNKNOWN_EXECUTION"),
+    ("no receipt, different value", [], replace(o, value="Pickup"), "UNKNOWN_EXECUTION"),
+    ("wrong operation", [other], o, "UNKNOWN_EXECUTION"),
+    ("correct plus unrelated", [other, r], o, "APPLIED_CURRENT"),
+    ("duplicate", [r, r], o, "REVIEW_RECEIPT"),
+    ("conflicting duplicate", [r, replace(r, outcome="CONFLICT",
+      committed_version=None)], o, "REVIEW_RECEIPT"),
+    ("wrong area", [Receipt(replace(c, area="South"))], o, "REVIEW_RECEIPT"),
+    ("wrong customer", [Receipt(replace(c, customer="C-205"))], o, "REVIEW_RECEIPT"),
+    ("wrong field", [Receipt(replace(c, field="note"))], o, "REVIEW_RECEIPT"),
+    ("wrong approval", [Receipt(replace(c, approval="approval-99"))], o, "REVIEW_RECEIPT"),
+    ("wrong old value", [Receipt(replace(c, old="Pickup"))], o, "REVIEW_RECEIPT"),
+    ("wrong new value", [Receipt(replace(c, new="Pickup"))], o, "REVIEW_RECEIPT"),
+    ("wrong expected version", [Receipt(replace(c, version=3))], o, "REVIEW_RECEIPT"),
+    ("wrong commit version", [replace(r, committed_version=6)], o, "REVIEW_RECEIPT"),
+    ("missing commit version", [replace(r, committed_version=None)], o, "REVIEW_RECEIPT"),
+    ("bad commit type", [replace(r, committed_version=5.0)], o, "REVIEW_RECEIPT"),
+    ("unrecognised result", [replace(r, outcome="QUEUED")], o, "REVIEW_RECEIPT"),
+    ("conflict with misleading value", [replace(r, outcome="CONFLICT",
+      committed_version=None)], o, "NOT_APPLIED_CONFLICT"),
+    ("conflict with commit version", [replace(r, outcome="CONFLICT")], o, "REVIEW_RECEIPT"),
+    ("missing read", [r], None, "APPLIED_CURRENT_UNKNOWN"),
+    ("stale replica", [r], replace(o, version=4), "REVIEW_OBSERVATION"),
+    ("wrong read customer", [r], replace(o, customer="C-205"), "REVIEW_OBSERVATION"),
+    ("wrong read area", [r], replace(o, area="South"), "REVIEW_OBSERVATION"),
+    ("wrong read field", [r], replace(o, field="note"), "REVIEW_OBSERVATION"),
+    ("bad read version type", [r], replace(o, version=5.0), "REVIEW_OBSERVATION"),
+    ("same version wrong value", [r], replace(o, value="Pickup"), "REVIEW_OBSERVATION"),
+    ("later still Scheduled", [r], replace(o, version=6), "APPLIED_LATER_VERSION_SAME_VALUE"),
+    ("later Pickup", [r], replace(o, version=6, value="Pickup"),
+     "APPLIED_LATER_VERSION_DIFFERENT_VALUE"),
+    ("later blank", [r], replace(o, version=7, value=None),
+     "APPLIED_LATER_VERSION_DIFFERENT_VALUE"),
+]
+for name, receipts, current, expected in cases:
+    actual = reconcile(c, receipts, current)
+    assert actual == expected, (name, actual, expected)
+print(f"{len(cases)} reconciliation cases passed.")
+~~~
+
+**Expected result:** 30 cases pass. With no matching receipt, both a matching and a different current value leave the original execution unknown. A verified version-five receipt and version-six Pickup show a completed operation followed by a different current value. Do not treat a version-six Scheduled as proof there were no intervening edits. Conflicting receipt evidence and inconsistent reads require investigation, not another write. No SAP or model request is made. For a real batch, preserve the independent roster of expected operations, give each one an outcome, and count unresolved items alongside completed changes.
+
 ## Which changes are safe to automate?
 
 | Change | Reasonable default |
@@ -324,6 +456,7 @@ Related: [Data Quality Atlas](/atlas/data-quality/) · [Reusable Data Procedures
 ## Update log
 
 <ul class="ai-lesson-log" role="list" aria-labelledby="update-log">
+  <li><time datetime="2026-12-29">2026-12-29</time><span>Separated the original execution receipt from the current observed value; added a reproducible reconciliation exercise for unknown outcomes, conflicts and later record versions.</span></li>
   <li><time datetime="2026-12-24">2026-12-24</time><span>Reworked the read-aloud narrative for the solo episode; retained the practical lesson and stable URL. <a href="https://github.com/dkharlanau/dkharlanau.github.io/pull/740">Publication record</a>.</span></li>
   <li><time datetime="2026-12-19">2026-12-19</time><span>Rebuilt the spoken lesson around one approved field change and added a runnable SQLite exercise that rejects stale approval even when the old value returns.</span></li>
   <li><time datetime="2026-12-18">2026-12-18</time><span>Expanded the spoken lesson with a mismatched sales area, a reviewer’s evidence ledger and a target value changed after approval.</span></li>

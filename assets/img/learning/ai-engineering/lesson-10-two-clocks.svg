@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="410" viewBox="0 0 360 410" role="img" aria-labelledby="title description">
+ <title id="title">Two clocks for a replacement path</title>
+ <desc id="description">P2 changes to P3 at 10 but is recorded at 12. P3 changes to P4 at 13 and is recorded immediately. For business time 11, known at 11 with coverage through 9, the path is incomplete at P2. For business time 11, known at 14 with complete coverage, the candidate is P3. For business time 14, known at 14 with complete coverage, the candidate is P4. Neither label proves receipt.</desc>
+ <rect width="360" height="410" rx="12" fill="#f5f8fc"/>
+ <g font-family="Arial,sans-serif" fill="#162840">
+  <text x="14" y="25" font-size="17" font-weight="700">One path, two clocks</text>
+  <text x="14" y="45" font-size="12">When it happened / when it became known</text>
+  <g transform="translate(14 58)">
+   <rect width="332" height="99" rx="8" fill="#fff" stroke="#c6d4e7"/>
+   <text x="12" y="20" font-size="13" font-weight="700">Replacement</text>
+   <text x="207" y="20" font-size="12" text-anchor="middle" fill="#315a92">Effective</text>
+   <text x="296" y="20" font-size="12" text-anchor="middle" fill="#315a92">Recorded</text>
+   <path d="M12 28 H320 M12 61 H320" fill="none" stroke="#e2e9f2"/>
+   <text x="12" y="48" font-size="15" font-weight="700">P2 → P3</text>
+   <text x="207" y="48" font-size="15" font-weight="700" text-anchor="middle">10:00</text>
+   <text x="296" y="48" font-size="15" font-weight="700" text-anchor="middle">12:00</text>
+   <text x="12" y="81" font-size="15" font-weight="700">P3 → P4</text>
+   <text x="207" y="81" font-size="15" font-weight="700" text-anchor="middle">13:00</text>
+   <text x="296" y="81" font-size="15" font-weight="700" text-anchor="middle">13:00</text>
+  </g>
+  <g transform="translate(14 170)">
+   <rect width="332" height="67" rx="8" fill="#fff" stroke="#c6d4e7"/>
+   <text x="12" y="19" font-size="13">Business 11 · Known 11 · Coverage 9</text>
+   <text x="12" y="43" font-size="17" font-weight="700">P2 only</text>
+   <rect x="200" y="29" width="120" height="25" rx="5" fill="#fff2dd" stroke="#bc7423"/>
+   <text x="260" y="46" font-size="12" text-anchor="middle" fill="#884c13" font-weight="700">INCOMPLETE</text>
+  </g>
+  <g transform="translate(14 244)">
+   <rect width="332" height="67" rx="8" fill="#fff" stroke="#c6d4e7"/>
+   <text x="12" y="19" font-size="13">Business 11 · Known 14 · Coverage 14</text>
+   <text x="12" y="43" font-size="17" font-weight="700">P2 → P3</text>
+   <rect x="200" y="29" width="120" height="25" rx="5" fill="#e6effc" stroke="#315a92"/>
+   <text x="260" y="46" font-size="12" text-anchor="middle" fill="#224f8e" font-weight="700">CANDIDATE</text>
+  </g>
+  <g transform="translate(14 318)">
+   <rect width="332" height="67" rx="8" fill="#fff" stroke="#c6d4e7"/>
+   <text x="12" y="19" font-size="13">Business 14 · Known 14 · Coverage 14</text>
+   <text x="12" y="43" font-size="17" font-weight="700">P2 → P3 → P4</text>
+   <rect x="200" y="29" width="120" height="25" rx="5" fill="#e6effc" stroke="#315a92"/>
+   <text x="260" y="46" font-size="12" text-anchor="middle" fill="#224f8e" font-weight="700">CANDIDATE</text>
+  </g>
+  <text x="14" y="400" font-size="11" fill="#315a92">A candidate label still needs independent receipt evidence.</text>
+ </g>
+</svg>

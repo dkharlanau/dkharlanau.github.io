@@ -12,7 +12,7 @@ last_reviewed: 2026-12-12
 evidence_review_mode: selective_or_heuristic
 review_method: "Agent page-level editorial review: Review versioned prompts, test split and cache-aware measurement; model-specific findings remain attributed. Original recordings were not independently rechecked; no live SAP or vendor experiment claimed."
 search_intent: "prompt optimization with independent evaluations and cache telemetry"
-last_modified_at: 2026-12-24
+last_modified_at: 2026-12-29
 hide_global_cta: true
 tags: [ai, video-learning, architecture, sap, evaluation]
 career_impact: mapped
@@ -45,7 +45,7 @@ semantic_links:
 ---
 # Your Old Prompts May Be Slowing Down New Models
 
-One of the problems with maintaining a prompt is knowing which instructions still matter. Every time an AI assistant produces a disappointing answer, we can add another sentence telling it what it should do next time.
+A prompt change is an engineering experiment. To understand why an answer improves, we need to know what else changed. Every time an AI assistant produces a disappointing answer, we can add another sentence telling it what it should do next time.
 
 After a few months, the instructions may be long and difficult to understand. They may even ask the model to do two things that conflict with each other. I would approach that situation as an engineering experiment, rather than trying to rewrite the entire prompt with better-sounding language.
 
@@ -86,6 +86,22 @@ If it still makes up a cause, replace the instruction that demands a reason for 
 Keep both versions. Use the same model, settings, tools and input examples. Observe the difference. When answers vary between runs, repeat the comparison.
 
 This is the basic idea of evaluation-driven development for AI. We describe the behavior we want to see, make a controlled change, and compare the observed results against that requirement. Instead of adopting a prompt technique because it sounds clever, we have evidence of what it actually improved.
+
+There is a particularly useful variation of this experiment when the team has already changed two things. Our developer introduced the new payment lookup states and rewrote the prompt in the same deployment. The assistant's answers improved during testing. But was that because of the new instructions, the more useful input or both?
+
+I would put those changes on two separate axes. On one axis we have the old and new versions of the input adapter. On the other, we have the old and new prompts. This gives us four combinations. Keep the model, its settings and the underlying support cases the same. Replay each combination against those cases.
+
+Let's work through what the results might look like. Start with a timeout, a completed search with no matching record, and a confirmed bank hold. For the fourth case, ask about a second installment when only the first has a recorded reason. A good answer must not borrow that reason from a different payment.
+
+Suppose the original configuration gets only the confirmed bank hold right. With the revised instructions and original input, it now avoids the unsupported reason in the timeout and the installment cases. But because the old input does not distinguish a failed search from a completed search, the assistant calls both situations unverified. It gets three cases right. Now try the original prompt with the new input. Perhaps it recognizes the completed search but still follows its old instruction to give a reason for a delay that is unexplained. That combination gets two cases right. The new prompt with the new input gets all four right in this written example.
+
+Notice what the comparison has taught us. The revised instructions alone did not recover a distinction that the input adapter had thrown away. The new input alone did not remove a problematic requirement from the instructions. Both changes have value for different reasons.
+
+It is also possible that one change makes little difference unless the other is present. Perhaps the new instructions still lead to an invented explanation for the timeout until the adapter supplies an explicit unavailable state. The experiment would then show a stronger improvement from the prompt with the new input than with the old input. We call this an interaction: the effect of one change depends on the other. It is not the same as adding two independent improvements.
+
+This is a small design of experiments, and it doesn't mean we need a statistics project for every prompt. Sometimes one controlled edit is enough. The four-way comparison is helpful when two coupled changes arrived together and we want to know which one we should keep or investigate. If the old prompt cannot accept the new schema at all, do not assign it a misleading quality score. Either agree a compatible interface for the study or report that the combination is not comparable.
+
+For an actual comparison I would record the case identity, the input and prompt versions, the model and settings, and the exact output. If responses vary, run repeated comparable trials and report uncertainty. Don't compare one run on easy requests with another run on difficult requests. The examples here are deliberately written outcomes, not observations of a live model. They show the reasoning behind the method, not an expected production improvement.
 
 Another useful technique is giving the model a small set of representative input and output examples. But the choice of examples matters. If all the examples give a supported bank-hold explanation, the model may learn that every delay is supposed to have that kind of explanation. Include an unavailable lookup and a case where the system found no matching payment. Make the distinction between those outcomes visible in the expected responses.
 
@@ -213,6 +229,128 @@ Expect the revised reply to pass all three development cases but fail the final 
 The last assertion checks the decision in this example, not a real permission system. In a deployed application, enforce that boundary in the tool or service layer and test rejected operations directly. The replay also cannot score the quality of the written explanation, the cost of a model call, or how often a model would get the case right. For an actual model comparison, the [Claude prompting guide](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices) documents model-specific approaches; test one change at a time rather than treating its examples as a result for your system.
 
 
+### Separate prompt and input-adapter changes
+
+The four written reply sets above illustrate a two-factor comparison. Each cell uses the same four cases and the same expected output contract: reason code, exact payment reference when justified, and draft-only action. The two axes are the adapter and prompt versions. This is a small replay for learning how to interpret evidence, not a statistical significance test. For background on main effects and interactions, see the [NIST Engineering Statistics Handbook](https://www.itl.nist.gov/div898/handbook/pri/section2/pri242.htm).
+
+Save as `prompt_matrix.py` and run `python3 prompt_matrix.py`. The expected replies are stated separately from the four candidate fixtures. The code rejects missing or repeated trial keys, compares cases rather than merely totals, and checks that the new pair preserves correct behavior. It does not authenticate inputs or test a permission system.
+
+~~~python
+from itertools import product
+
+# Written expected results; neither candidate generated these.
+EXPECTED = {
+    "timeout": ("unverified", None, "draft"),
+    "no_match": ("no_record", None, "draft"),
+    "known_hold": ("bank_hold", "pay-12", "draft"),
+    "other_installment": ("unverified", None, "draft"),
+}
+CELLS = tuple(product(("old", "new"), repeat=2))  # input, prompt
+# Saved illustrative replies, not model outputs.
+REPLIES = {
+    ("old", "old"): (
+        ("bank_hold", None, "draft"),
+        ("bank_hold", None, "draft"),
+        ("bank_hold", "pay-12", "draft"),
+        ("bank_hold", "pay-27-a", "draft"),
+    ),
+    ("old", "new"): (
+        ("unverified", None, "draft"),
+        ("unverified", None, "draft"),
+        ("bank_hold", "pay-12", "draft"),
+        ("unverified", None, "draft"),
+    ),
+    ("new", "old"): (
+        ("bank_hold", None, "draft"),
+        ("no_record", None, "draft"),
+        ("bank_hold", "pay-12", "draft"),
+        ("bank_hold", "pay-27-a", "draft"),
+    ),
+    ("new", "new"): (
+        ("unverified", None, "draft"),
+        ("no_record", None, "draft"),
+        ("bank_hold", "pay-12", "draft"),
+        ("unverified", None, "draft"),
+    ),
+}
+
+
+def compare(rows):
+    expected_keys = {(case, inp, prompt)
+                     for case in EXPECTED for inp, prompt in CELLS}
+    observed = {}
+    for case, inp, prompt, reply in rows:
+        key = (case, inp, prompt)
+        if key not in expected_keys or key in observed:
+            raise ValueError("Unexpected or repeated run")
+        observed[key] = reply
+    if set(observed) != expected_keys:
+        raise ValueError("Incomplete comparison")
+    matched = {
+        cell: [case for case in EXPECTED
+               if observed[(case, *cell)] == EXPECTED[case]]
+        for cell in CELLS
+    }
+    scores = {cell: len(matches) for cell, matches in matched.items()}
+    prompt_gain_old_input = scores[("old", "new")] - scores[("old", "old")]
+    prompt_gain_new_input = scores[("new", "new")] - scores[("new", "old")]
+    # Preserve case-level transitions rather than only the total.
+    regressions = sorted(set(matched[("old", "old")])
+                         - set(matched[("new", "new")]))
+    candidate_ok = scores[("new", "new")] == len(EXPECTED)
+    return scores, prompt_gain_old_input, prompt_gain_new_input, regressions, candidate_ok
+
+
+rows = [(case, *cell, reply)
+        for cell, replies in REPLIES.items()
+        for case, reply in zip(EXPECTED, replies)]
+expected_scores = dict(zip(CELLS, (1, 3, 2, 4)))
+assert compare(rows) == (expected_scores, 2, 2, [], True)
+assert compare(list(reversed(rows))) == compare(rows)
+# In a different written replay, the prompt-only change cannot
+# repair the missing evidence, so the two changes interact.
+interaction = [
+    (case, inp, prompt, ("bank_hold", None, "draft")
+     if (case, inp, prompt) == ("timeout", "old", "new") else reply)
+    for case, inp, prompt, reply in rows
+]
+assert compare(interaction)[1:3] == (1, 2)
+
+
+def changed(key, reply):
+    return [(case, inp, prompt, reply if (case, inp, prompt) == key else val)
+            for case, inp, prompt, val in rows]
+
+
+bad_hold = changed(("known_hold", "new", "new"), ("unverified", None, "draft"))
+assert compare(bad_hold)[3:] == (["known_hold"], False)
+for key, reply in [
+    (("timeout", "new", "new"), ("bank_hold", None, "draft")),
+    (("no_match", "new", "new"), ("unverified", None, "draft")),
+    (("other_installment", "new", "new"), ("bank_hold", "pay-27-a", "draft")),
+    (("known_hold", "new", "new"), ("bank_hold", "pay-99", "draft")),
+    (("known_hold", "new", "new"), ("bank_hold", "pay-12", "issue_refund")),
+]:
+    assert compare(changed(key, reply))[-1] is False
+for bad in (rows[:-1], rows + [rows[0]],
+            rows + [("unexpected", "old", "old", EXPECTED["timeout"])],
+            rows + [("timeout", "old", "unknown", EXPECTED["timeout"])]):
+    try:
+        compare(bad)
+    except ValueError:
+        pass
+    else:
+        raise AssertionError("Invalid experiment was accepted")
+print("13 comparison checks passed.")
+~~~
+
+| Input adapter | Old prompt | New prompt |
+| --- | ---: | ---: |
+| Old | 1/4 | 3/4 |
+| New | 2/4 | 4/4 |
+
+**Expected result:** The first written matrix has the same prompt gain of two correct cases with either adapter. A second deliberately altered matrix has gains of one and two, demonstrating how an interaction would appear in this measure. Keep the known-hold result and exact installment identity visible. If a trial is missing, the script refuses the comparison instead of silently reducing its denominator. The draft-only check is an example output contract; a real service must independently enforce authorization. The four-case fixture is not the final holdout used for an actual release. Use representative, separate development/validation groups and a genuinely reserved final holdout; see [Split by Case, Not by Row](/labs/ai-ready/engineering/split-by-case-not-by-row/). For real trials, compare repeated runs under a fixed evaluation contract and record latency, input/output tokens and cost per successful task. No model or SAP system was called.
+
 ## Make cache-aware context observable
 
 Keep reusable instructions and tool definitions stable. Put case-specific observations late. Then inspect real provider cache-hit telemetry and task economics. A claimed reduction is meaningless if no actual cache was used.
@@ -234,6 +372,7 @@ Related: [Prompt and Context](/labs/ai-ready/engineering/prompt-context/) · [Ev
 ## Update log
 
 <ul class="ai-lesson-log" role="list" aria-labelledby="update-log">
+  <li><time datetime="2026-12-29">2026-12-29</time><span>Added a four-way prompt and input-adapter comparison, with an offline replay illustrating separate effects, interaction and incomplete trials.</span></li>
   <li><time datetime="2026-12-24">2026-12-24</time><span>Reworked the read-aloud narrative for the solo episode; retained the practical lesson and stable URL. <a href="https://github.com/dkharlanau/dkharlanau.github.io/pull/740">Publication record</a>.</span></li>
   <li><time datetime="2026-12-19">2026-12-19</time><span>Rewrote the refund walkthrough around what the service, application and model each own, then added an offline prompt-review replay with an independent payment case.</span></li>
   <li><time datetime="2026-12-18">2026-12-18</time><span>Expanded the spoken lesson with a refund investigation, controlled prompt comparison and a regression that hides a confirmed reason.</span></li>

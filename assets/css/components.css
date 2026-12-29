@@ -905,7 +905,7 @@ a.external-link::after {
 /* Long comparison rows can stack when every cell carries its column label. */
 .study-table--stacked > .study-table__table { min-width: 0; }
 .study-table--stacked > .study-table__table tbody :is(td, th) { padding: .8rem; line-height: 1.5; }
-@media (max-width: 40rem) {
+@media (max-width: 48rem) {
   .study-table--stacked > .study-table__table,
   .study-table--stacked > .study-table__table :is(tbody, tr, td, th) { display: block; }
   .study-table--stacked thead { position: absolute; width: 1px; height: 1px; clip-path: inset(50%); overflow: hidden; }
