@@ -95,6 +95,20 @@
         cases.some(c => !c.case) || new Set(cases.map(c => c.case)).size !== cases.length) continue;
     const panel = document.createElement('div');
     panel.className = 'study-comparison';
+    // Table hints above an example can reflow after a resize. Only recover
+    // a focused choice that is still on screen but obscured by the header.
+    function keepFocusVisible() {
+      const button = document.activeElement;
+      if (!panel.contains(button)) return;
+      requestAnimationFrame(() => requestAnimationFrame(() => {
+        if (document.activeElement !== button) return;
+        const rect = button.getBoundingClientRect();
+        const edge = document.querySelector('.site-header')?.getBoundingClientRect().bottom || 0;
+        if (rect.top < edge && rect.bottom > 0) {
+          button.scrollIntoView({block:'center', behavior:'instant'});
+        }
+      }));
+    }
     add(panel, 'strong', 'title', intro.dataset.question);
     const controls = add(panel, 'div', 'controls');
     controls.setAttribute('role', 'group');
@@ -118,5 +132,7 @@
     });
     select(0);
     intro.after(panel);
+    panel.addEventListener('focusin', keepFocusVisible);
+    window.addEventListener('resize', keepFocusVisible);
   }
 })();

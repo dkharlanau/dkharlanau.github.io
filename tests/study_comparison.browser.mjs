@@ -100,7 +100,10 @@ try {
           const labels = find('stage');
           const marker = find('marker')[0];
           const active = p.querySelector('.is-current');
+          const focused = rect(document.activeElement);
+          const header = rect(document.querySelector('.site-header'));
           return {
+            focusVisible:focused.top>=header.bottom-1 && focused.bottom<=innerHeight+1,
             fit:document.documentElement.scrollWidth<=innerWidth+1 &&
               [p,...find('choice'),...labels].every(el=>el.scrollWidth<=el.clientWidth+1) &&
               find('choice').every(b=>b.offsetHeight>=44),
@@ -110,7 +113,7 @@ try {
             limit:find('limit').map(m=>Math.round(100*(rect(m).right-rect(bar).left)/rect(bar).width))
           };
         });
-        assert.ok(check.fit && check.aligned,JSON.stringify([name,width,i,check]));
+        assert.ok(check.fit && check.aligned && check.focusVisible,JSON.stringify([name,width,i,check]));
         if (plots[name]) {
           const expected = plots[name][i];
           if (typeof expected === 'number') assert.deepEqual(check.bars,[expected],name);
