@@ -79,11 +79,16 @@ jobs:
           INDEXNOW_KEY: ${{ secrets.INDEXNOW_KEY }}
           INPUT_MAX_URLS: ${{ inputs.max_urls }}
         run: |
+          limits=(--max-urls "${INPUT_MAX_URLS:-100}")
+          if [[ "$GITHUB_EVENT_NAME" == deployment_status ]]; then
+            # One verified POST per deployment. Keep a separate guard on new and removed URLs.
+            limits=(--max-urls 10000 --max-inventory-changes 100)
+          fi
           python scripts/indexnow_submit.py \
             --pages-release "$RUNNER_TEMP/indexnow-pages" \
             --report "$RUNNER_TEMP/indexnow-report.json" \
             --submit --require-key-file \
-            --max-urls "${INPUT_MAX_URLS:-100}"
+            "${limits[@]}"
           if test -f "$RUNNER_TEMP/indexnow-pages/manifest.json"; then
             echo "manifest=true" >> "$GITHUB_OUTPUT"
           fi
@@ -121,7 +126,11 @@ jobs:
               if report.exists():
                   data = json.loads(report.read_text())
                   print(f"IndexNow status: {data['status']}", file=summary)
-                  print(f"URLs accepted: {len(data['submitted'])}", file=summary)
+                  if delta := data.get("delta"):
+                      for field in ("added", "changed", "deleted"):
+                          print(f"{field.title()}: {len(delta[field])}", file=summary)
+                  print(f"Verified live: {data.get('live_verified', 0)}", file=summary)
+                  print(f"URLs submitted: {len(data['submitted'])}", file=summary)
                   print(f"Provider HTTP status: {data['http_status']}", file=summary)
               else:
                   print("No IndexNow receipt. See the Pages preparation step.", file=summary)

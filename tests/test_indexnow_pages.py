@@ -1,6 +1,11 @@
 """Regression tests for overlapping native and custom Pages deployments."""
 
+import json
+from pathlib import Path
+import subprocess
+
 import pytest
+import yaml
 
 from scripts import indexnow_pages, indexnow_submit
 
@@ -57,3 +62,49 @@ def test_no_current_success_cannot_fall_back_to_inactive_history(monkeypatch):
     })
     with pytest.raises(ValueError, match="No active successful"):
         indexnow_pages.deployed("owner/site")
+
+
+def test_native_pages_does_not_submit_or_advance_baseline(monkeypatch, tmp_path):
+    repo = "owner/site"
+    active = ({"id": 18, "sha": "a" * 40}, {
+        "log_url": f"https://github.com/{repo}/actions/runs/99/job/123",
+    }, "success")
+    monkeypatch.setattr(indexnow_pages, "deployed", lambda repo: [active])
+    run = {"path": "dynamic/pages/pages-build-deployment", "head_branch": "main", "head_sha": "a" * 40}
+    monkeypatch.setattr(indexnow_pages, "api", {f"repos/{repo}/actions/runs/99": run}.__getitem__)
+    root = tmp_path / "release"
+    context = indexnow_pages.prepare(repo, {"deployment": {"id": 18}}, root)
+    assert context["state"] == "native_pages"
+    (root / "release.json").write_text(json.dumps(context))
+    report = tmp_path / "report.json"
+    assert indexnow_submit.main(["--pages-release", str(root), "--report", str(report), "--submit"]) == 0
+    assert json.loads(report.read_text())["status"] == "native_pages"
+    assert not (root / "manifest.json").exists()
+    run["head_sha"] = "b" * 40
+    with pytest.raises(ValueError, match="does not match"):
+        indexnow_pages.prepare(repo, {}, tmp_path / "mismatch")
+
+
+def test_stable_pages_runs_on_every_main_push():
+    root = Path(__file__).resolve().parents[1]
+    workflow = yaml.safe_load((root / ".github/workflows/publish-stable-pages.yml").read_text())
+    # PyYAML treats the unquoted workflow key 'on' as True.
+    assert workflow[True]["push"] == {"branches": ["main"]}
+
+
+def test_automatic_and_manual_limits_are_separate(tmp_path):
+    root = Path(__file__).resolve().parents[1]
+    workflow = yaml.safe_load((root / ".github/workflows/indexnow.yml").read_text())
+    steps = workflow["jobs"]["indexnow"]["steps"]
+    command = next(step["run"] for step in steps if step.get("id") == "release")
+    # Intercept the Python command in the runner shell. Never contact the provider.
+    script = 'python() { printf "%s\\n" "$@"; }\n' + command
+
+    def limits(event, maximum=""):
+        env = {"GITHUB_EVENT_NAME": event, "INPUT_MAX_URLS": maximum, "RUNNER_TEMP": str(tmp_path)}
+        args = subprocess.check_output(["bash", "-e", "-c", script], env=env, text=True).splitlines()
+        return args[args.index("--max-urls"):]
+
+    assert limits("deployment_status") == ["--max-urls", "10000", "--max-inventory-changes", "100"]
+    assert limits("workflow_dispatch") == ["--max-urls", "100"]
+    assert limits("workflow_dispatch", "17") == ["--max-urls", "17"]
