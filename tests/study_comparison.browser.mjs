@@ -117,7 +117,10 @@ try {
         assert.ok((await status.innerText()).includes(result),name+' '+result);
         if (name==='allowance-cutover') {
           const pair = ['100 included, 20 chargeable','70 included, 50 chargeable'][i];
-          assert.ok((await status.innerText()).startsWith(pair));
+          assert.equal(await status.textContent(),pair+'. '+result);
+          assert.equal(await status.locator('.visually-hidden').textContent(),pair+'. ');
+          const labels = panel.locator('.study-comparison__legend > *');
+          assert.deepEqual(await labels.allTextContents(),pair.split(', '));
           assert.equal(await panel.locator('.study-comparison__partition').count(),1);
         }
         if (i===results.length-1 && width===390 && plots[name]?.[i]!==null) {

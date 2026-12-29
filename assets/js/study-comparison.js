@@ -44,11 +44,15 @@
     return c => {
       value.textContent = c.value + ' ' + unit;
       fill.style.transform = 'scaleX(' + number(c.value) / maximum + ')';
-      if (remainder) {
-        bound.textContent = (maximum - number(c.value)) + ' ' + remainder;
-        return value.textContent + ', ' + bound.textContent + '. ' + c.finding;
-      }
-      return value.textContent + '. ' + c.finding;
+      if (remainder) bound.textContent = (maximum - number(c.value)) + ' ' + remainder;
+      // The plot already displays both numbers and is hidden from assistive
+      // technology. Announce them once with the finding in the live region.
+      const result = document.createDocumentFragment();
+      const amounts = document.createElement('span');
+      amounts.className = 'visually-hidden';
+      amounts.textContent = value.textContent + (remainder ? ', ' + bound.textContent : '') + '. ';
+      result.append(amounts, c.finding);
+      return result;
     };
   }
 
@@ -132,7 +136,7 @@
     answer.setAttribute('aria-atomic', 'true');
     function select(choice) {
       buttons.forEach((button,i) => button.setAttribute('aria-pressed', String(i === choice)));
-      answer.textContent = show(cases[choice]);
+      answer.replaceChildren(show(cases[choice]));
     }
     const buttons = cases.map((c, i) => {
       const button = add(controls, 'button', 'choice', c.case);
