@@ -1,0 +1,77 @@
+.backward-clock {
+  padding-block: var(--space-4);
+  border-block: 1px solid var(--color-border);
+  text-align: center;
+  font-size: var(--text-md);
+  line-height: 1.5;
+  color: var(--color-text);
+}
+.backward-clock__equation {
+  display: block;
+  font: 600 clamp(1rem, 5.5cqi, 1.5rem)/1.5 var(--font-mono);
+  color: var(--color-accent);
+}
+.backward-clock__rail {
+  position: relative;
+  height: 4px;
+  background: var(--color-border);
+  margin: var(--space-5) 1.6em 3em;
+}
+.backward-clock__tick {
+  position: absolute;
+  top: 0;
+  transform: translateX(-50%);
+  font: 500 .94em/1.5 var(--font-mono);
+  padding-top: .8em;
+}
+.backward-clock__tick::before,
+.backward-clock__progress::before {
+  content: "";
+  position: absolute;
+  top: 2px;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: .6rem;
+  height: .6rem;
+  border-radius: 50%;
+  background: var(--color-text-muted);
+}
+.backward-clock__progress {
+  position: absolute;
+  right: 0;
+  height: 100%;
+  background: var(--color-accent);
+}
+.backward-clock__progress::before {
+  left: 0;
+  width: 1rem;
+  height: 1rem;
+  background: var(--color-accent);
+  box-shadow: 0 0 0 4px var(--color-accent-soft);
+}
+.backward-clock__controls {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-2);
+}
+.backward-clock__controls button.btn {
+  padding-inline: var(--space-2);
+  min-width: 4.8em;
+}
+.backward-clock__controls button.btn--secondary {
+  border-color: var(--color-border);
+}
+.backward-clock__controls .btn[hidden] { display: none; }
+.backward-clock__controls [aria-disabled="true"] {
+  color: var(--color-text-muted);
+  background: var(--color-surface);
+  cursor: default;
+}
+[data-backward-clock] .atlas-process-map__steps > li[aria-current="step"]::before {
+  color: white;
+  background: var(--color-accent);
+}
+@media print {
+  .backward-clock { display: none; }
+}

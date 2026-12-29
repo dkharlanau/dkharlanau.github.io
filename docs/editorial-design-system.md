@@ -162,6 +162,9 @@ diagrams).
   rail connects the steps. At a figure width of 36rem or more, evidence aligns
   beside the object. Smaller containers stack the description below it. Keep the
   ordered list, figure caption and readable body text at every size.
+  For a same-day backward calculation the optional clock uses the same steps.
+  Time increases to the right. The marker travels left as the reader subtracts
+  each duration. Always offer manual steps and respect reduced motion.
 - **Reviewed directories** use the route list with a local filter. Each row
   pairs a title with enough context to choose the next guide. Related reading
   links carry their relationship in text. The review row identifies the author

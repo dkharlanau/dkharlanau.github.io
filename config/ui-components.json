@@ -1072,14 +1072,17 @@
       "id": "atlas-process-map",
       "title": "Atlas process map",
       "status": "candidate",
-      "scope": "Atlas process and evidence flows",
+      "scope": "Atlas and Labs process and evidence flows",
       "intent": "Trace an ordered sequence of checkpoints and compare the evidence for each step.",
       "selectors": [
         ".atlas-process-map",
-        ".atlas-process-map__steps"
+        ".atlas-process-map__steps",
+        ".backward-clock"
       ],
       "source_files": [
-        "assets/css/components.css"
+        "assets/css/components.css",
+        "assets/css/backward-clock.css",
+        "assets/js/backward-clock.js"
       ],
       "use_when": [
         "Each step has an object and a description of its evidence."
@@ -1088,7 +1091,8 @@
         "Branches or concurrent events make a linear sequence misleading."
       ],
       "accessibility": [
-        "Keep the figure caption and native ordered list. Connectors are decorative."
+        "Keep the figure caption and native ordered list. Connectors are decorative.",
+        "The optional same-day clock starts on request. Keep manual steps for reduced motion and all calculations in the list without scripts."
       ],
       "responsive": [
         "Through 30rem of figure width keep the number beside the title. Give the object and evidence the full width below, without a connector or a list indent."
@@ -1097,6 +1101,10 @@
         {
           "route": "/atlas/maps/procure-to-pay-map/",
           "source_file": "atlas/maps/procure-to-pay-map.md"
+        },
+        {
+          "route": "/labs/enterprise-context/shipping/",
+          "source_file": "labs/enterprise-context/shipping/index.html"
         }
       ],
       "documentation_anchor": "atlas-process-map"

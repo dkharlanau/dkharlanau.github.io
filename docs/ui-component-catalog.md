@@ -461,6 +461,16 @@ Remove inherited list indentation. Follow the [mobile reading width rules](edito
 Reference implementation:
 /atlas/maps/procure-to-pay-map/
 
+For a backward calculation see [Shipping](/labs/enterprise-context/shipping/#shipping-date-for-atp).
+Set `study_example.backward_clock: true` in front matter and add
+`data-backward-clock` to the figure. Start each step title with a plain
+`<time>HH:MM</time>` and put the reason for the deduction in the adjacent
+`span`. Use strictly decreasing times in one uninterrupted working day.
+The clock derives distances and minute differences from these values.
+Leave branches, calendar exceptions and overnight calculations in the text.
+The complete ordered list remains available in print and without JavaScript.
+Run `node tests/backward_clock.browser.mjs _site` on the built example.
+
 The AI Engineering chapters project the ordered steps in
 `_data/labs/receiving_flows.yml` through `labs/ai-ready/receiving-flow.html`.
 Each figure follows a single run. Alternative outcomes belong in the exercise.

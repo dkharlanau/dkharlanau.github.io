@@ -11,9 +11,10 @@ last_modified_at: 2026-12-29
 study_example:
   anchor: shipping-date-for-atp
   name: "Which date does shipping pass to ATP?"
-  description: "ATP checks the material availability date. Backward scheduling works back from requested delivery through goods issue and loading to the start of picking and packing."
+  description: "ATP checks stock for the material availability date. For a 16:00 delivery, picking must start at 11:30 in this example. Can the warehouse rely on a confirmation for that day?"
+  backward_clock: true
   registry: shipping
-  source: SRC-SAP-SHP-SCHEDULING
+  source: SRC-SAP-LEARN-SCHEDULING
 hide_global_cta: true
 enterprise_context_graph: true
 tags:
@@ -397,20 +398,25 @@ source_links:
       <h2 id="{{ page.study_example.anchor | escape }}">{{ page.study_example.name | escape }}</h2>
       <p>{{ page.study_example.description | escape }}</p>
     </header>
-    <figure class="atlas-process-map" aria-labelledby="backward-path">
-      <figcaption id="backward-path">Example with one working day, one time zone and no breaks. How early must the material be ready for a 16:00 delivery?</figcaption>
+    <figure class="atlas-process-map" data-backward-clock aria-labelledby="backward-path">
+      <figcaption id="backward-path">Count back from delivery on one working day, in one time zone, with no breaks.</figcaption>
       <ol class="atlas-process-map__steps">
-        <li><strong>16:00 · Delivery</strong><span>Customer request</span><small>Start at the time the goods must arrive.</small></li>
-        <li><strong>14:00 · Goods issue</strong><span>Subtract 2 hours in transit</span><small>The goods must leave by 14:00.</small></li>
-        <li><strong>13:00 · Loading</strong><span>Subtract 1 hour to load</span><small>The goods must be ready to load.</small></li>
-        <li><strong>11:30 · Material availability</strong><span>Subtract 90 minutes to pick and pack</span><small>ATP needs to check availability at the start of picking.</small></li>
+        <li><strong><time>16:00</time> · Delivery</strong><span>Requested arrival</span><small>Start with the time the customer expects the goods at the receiving dock.</small></li>
+        <li><strong><time>14:00</time> · Goods issue</strong><span>Allow 2 hours for transit</span><small>The truck must leave by 14:00 to reach the customer by 16:00.</small></li>
+        <li><strong><time>13:00</time> · Loading</strong><span>Allow 1 hour for loading</span><small>The warehouse needs the packed goods at the loading bay by 13:00.</small></li>
+        <li><strong><time>11:30</time> · Material availability</strong><span>Allow 90 minutes to pick and pack</span><small>The warehouse needs the goods at 11:30. ATP checks stock for that date.</small></li>
       </ol>
     </figure>
-    <p class="ecg-caption">Transportation planning runs on a separate branch. Do not subtract its lead time a second time from the loading date to calculate material readiness.</p>
+    <p><strong>A receipt on the right day can still be late.</strong> Suppose the material becomes available to pick at noon. The team has 60 minutes before loading and needs 90. The date looks fine, but the warehouse is already 30 minutes short.</p>
+    <p>To find the cause, I compare two intervals on the same order item.</p>
+    <ul>
+      <li><strong>Planned time.</strong> Count the working minutes from material availability to loading. If the gap differs from 90 minutes, check the pick and pack duration and the <a href="#scheduling-modes">working calendar</a>. Transportation planning has its own deadline, so keep its lead time out of this calculation.</li>
+      <li><strong>Time left to pick and pack.</strong> Ask when the goods will actually be ready to pick. Count from that time to loading. A date-level stock confirmation alone cannot tell you whether the truck can leave on time.</li>
+    </ul>
     <details class="study-answer">
       <summary>What if loading cannot start at 13:00?</summary>
       <div class="study-answer__body">
-        <p>Recheck the loading date first. Find a working window for the full loading activity. Count back 90 working minutes from the revised start and compare the result with the date ATP actually checked.</p>
+        <p>Find a working window for the full loading activity. Count back 90 working minutes from its start. Compare the resulting date with the date ATP checked, then verify that the warehouse can start picking at the required time.</p>
         <p>If the required start is already in the past, check forward scheduling from the earliest feasible start. A closed window alone cannot tell you the new delivery date.</p>
       </div>
     </details>
@@ -423,7 +429,9 @@ source_links:
       </div>
     </details>
     {% assign scheduling = evidence.sources | where: "id", page.study_example.source | first %}
-    <p>See <a href="{{ scheduling.url | escape }}">{{ scheduling.title | escape }}</a> for {{ scheduling.release_scope | escape }}. Once the date is right, <a href="/labs/enterprise-context/atp/#atp-scope-comparison">check which demand and receipts ATP counts</a>.</p>
+    {% assign delivery = evidence.sources | where: "id", "SRC-SAP-SHP-SCHEDULING" | first %}
+    <p>If the date is right but the confirmed quantity is low, follow the demand and receipts in a separate ATP example. <a href="/labs/enterprise-context/atp/#atp-scope-comparison">Why can ATP confirm only 20 of 60 units when 100 are in stock?</a></p>
+    <p class="ecg-caption">See <a href="{{ delivery.url | escape }}">{{ delivery.title | escape }}</a> for {{ delivery.release_scope | escape }} and <a href="{{ scheduling.url | escape }}">SAP Learning on precise scheduling and date-level stock checks</a>. The times here are illustrative.</p>
   </section>
 
   <section class="ecg-anatomy" data-reveal>

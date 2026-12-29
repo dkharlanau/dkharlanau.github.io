@@ -430,8 +430,8 @@ source_links:
   <section class="research-canvas__inventory" id="atp-requirement-date" data-reveal>
     <header>
       <p class="research-canvas__eyebrow">Requirement date</p>
-      <h2>ATP does not normally check the customer's requested delivery date directly.</h2>
-      <p>Scheduling first translates the customer request into the date on which the material must be ready for shipping. That material availability date is the requirement date used by ATP.</p>
+      <h2>When does the warehouse need the material?</h2>
+      <p>Scheduling turns the requested delivery date into the material availability date used by ATP. To see why a receipt on the right day can still be too late for picking, <a href="/labs/enterprise-context/shipping/#shipping-date-for-atp">work back from a 16:00 delivery to an 11:30 picking start</a>. If the date is right, <a href="#atp-scope-comparison">check which quantities ATP counted</a>.</p>
     </header>
     <div class="ecg-decision-columns">
       <div><h3>Backward scheduling works</h3><p>{{ graph.scheduling_confirmation_model.backward.logic }}</p><p><strong>Confirmation:</strong> {{ graph.scheduling_confirmation_model.backward.result }}</p></div>
