@@ -4,7 +4,7 @@ layout: default
 title: "SAP Order-to-Cash Process"
 description: "A source-backed explanation of the SAP order-to-cash process from sales order and ATP through delivery, billing, accounting, and clearing."
 permalink: /atlas/concepts/order-to-cash/
-last_modified_at: 2026-12-25
+last_modified_at: 2026-12-29
 schema_updated_at: 2026-12-04
 atlas_section: concepts
 primary_entity: sap-sales
@@ -31,6 +31,41 @@ related:
   - /atlas/diagnostics/sap-business-partner-replication-diagnostics/
 robots: index,follow
 sitemap: true
+study_example:
+  comparison: true
+  anchor: payment-application
+  name: Why can a €600 invoice still be open after a €600 payment?
+  description: In this order-to-cash example the bank received €600. Subtract only the payment amount matched to the
+    €600 invoice, with no discounts or other adjustments. A €500 match leaves €100 to resolve. Check for a linked residual
+    item even if the original invoice shows as cleared.
+  citation: https://help.sap.com/docs/SAP_S4HANA_CLOUD/918bca53037f408f91a2295d04ac16bc/279bad94d6414e05aab0cacf42eb3803.html?locale=en-US
+  reference: SAP S/4HANA Cloud guidance on partial payments and residual items
+  prompt: How much did finance match to this invoice?
+  mode: measure
+  maximum: 600
+  unit: EUR matched
+  remainder: EUR left
+  cases:
+  - label: €0
+    value: 0
+    finding: The bank entry alone leaves the whole invoice to reconcile.
+    summary: Should we ask the customer to pay again?
+    detail: First trace the payment reference to the customer account. The cash could be on account or assigned to a
+      different invoice.
+  - label: €500
+    value: 500
+    finding: The net amount left to resolve is €100.
+    summary: How can a cleared invoice leave a balance?
+    detail: With residual item processing, the difference becomes a new open item. With a partial payment, both the invoice
+      and the payment can remain open. Also trace where the other €100 of cash went.
+  - label: €600
+    value: 600
+    finding: The payment covers the full amount.
+    summary: What proves settlement?
+    detail: Follow the clearing reference in both directions. Confirm the payment belongs to this invoice and check that
+      no reversal or linked obligation remains open.
+  related_example: /atlas/concepts/data-mesh-for-sap-landscapes/#missing-order-item
+  related_label: Trace an order item missing from a finance report
 ---
 <nav class="breadcrumbs" aria-label="Breadcrumb">
   <ol>
@@ -50,9 +85,10 @@ sitemap: true
   </header>
 
   <div class="note-body">
+    <p>Worked example · <a href="#payment-application">Reconcile a €600 payment</a></p>
     <h2>Core idea</h2>
     <p>Order to cash is the end-to-end operating chain from customer demand to financial settlement. In a standard sell-from-stock path, the evidence normally progresses through a sales order, availability confirmation, outbound delivery, goods issue, billing document, accounting entry, receivable, and clearing result.</p>
-    <p>The document chain is not merely technical history. Each transition represents a business control: what can be promised, what can be shipped, what can be invoiced, what can be posted, and what can be considered settled.</p>
+    <p>Start with the order item and keep its identity through every split. Six units issued on one delivery and four on another can account for ten ordered units. If only the first delivery has an invoice, the same item still has four units to investigate. Check the billing basis before assuming both deliveries should already have been invoiced.</p>
 
     <h2>Process and evidence map</h2>
     <figure class="atlas-process-map atlas-process-map--table" aria-labelledby="o2c-flow-caption">
@@ -108,6 +144,8 @@ sitemap: true
       <li>Last successful document, missing next document, exact error text, and time of the last processing attempt.</li>
       <li>Expected business outcome and the control or team that owns the failed transition.</li>
     </ul>
+
+{% include study-comparison.html %}
 
     <h2>Useful measures</h2>
     <p>Process health is clearer when teams measure transitions rather than raw ticket counts. Useful signals include order-to-confirmation time, order-to-delivery time, goods-issue-to-billing time, billing-to-accounting failures, aged open deliveries, billing blocks, disputed receivables, and cash-application delay. SAP's order-to-cash performance guidance similarly treats blocks and lead times between process events as operational evidence.</p>

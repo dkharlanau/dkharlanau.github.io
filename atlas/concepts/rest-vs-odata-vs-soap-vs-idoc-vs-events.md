@@ -29,8 +29,8 @@ review_method: agent_source_review
 expert_context:
   enabled: false
 last_reviewed: '2026-12-10'
-last_modified_at: '2026-12-10'
-content_updated_at: '2026-12-10'
+last_modified_at: '2026-12-29'
+content_updated_at: '2026-12-29'
 source_links:
 - title: OASIS OData documentation
   url: https://www.odata.org/documentation/
@@ -44,11 +44,49 @@ source_links:
   url: https://datatracker.ietf.org/doc/html/rfc9110
 - title: Fielding REST architecture
   url: https://ics.uci.edu/~fielding/pubs/dissertation/rest_arch_style.htm
+study_example:
+  comparison: true
+  anchor: notification-read-time
+  name: Why can an OData read disagree with the order event?
+  description: An order changes to twelve units at 09:00. The event carries only its order key. The buyer reduces the order
+    to eight units at 09:05 and six at 09:10. In this example an OData read returns the current saved quantity. The later
+    the consumer reads, the less it can infer about the original change.
+  citation: https://www.odata.org/documentation/
+  reference: OASIS OData documentation
+  prompt: When does the consumer read the order?
+  mode: measure
+  maximum: 12
+  unit: units returned
+  cases:
+  - label: "09:02"
+    value: 12
+    finding: The read still matches the first change.
+    summary: Does this test prove the event carries the quantity?
+    detail: Inspect the payload. The example supplies only the order key. A quick follow-up read happened to recover the quantity
+      that triggered the event.
+  - label: "09:07"
+    value: 8
+    finding: The read includes the first reduction.
+    summary: Was the notification incorrect?
+    detail: The order did change at 09:00. The service answered a later question about the current state. Compare the event
+      time with the change history before raising a mapping defect.
+  - label: "09:12"
+    value: 6
+    finding: The read includes both reductions.
+    summary: When would the consumer need a different contract?
+    detail: A current order view may correctly show six units. A historical audit needs the original snapshot or a reference
+      that can retrieve that exact version. Verify what the service supports.
+  related_example: /atlas/concepts/event-contracts/#snapshot-conflict
+  related_label: Trace the difference between event identity and item revision
 ---
 
 # REST, OData, SOAP, IDoc and events in SAP integrations
 
-These terms describe different aspects of an interface. REST is an architectural style. OData specifies conventions for data services. SOAP defines a messaging framework. IDoc is a structured SAP business message. An event describes an occurrence that interested consumers may use. Choose using the business operation, existing contracts, supported interfaces and operational requirements.
+A portal receives an order event and calls an OData service to display the order. A partner receives an IDoc for the same sale. Which exchange can tell you what the buyer ordered at a particular moment?
+
+Start with the question each interface answers. REST describes an architectural style, OData specifies conventions for data services and SOAP defines a messaging framework. An IDoc carries a structured SAP business message. An event describes an occurrence. Several of these can appear in a single transaction.
+
+Worked example · [Compare an event with a later read](#notification-read-time)
 
 ## Compare the contract first
 
@@ -62,9 +100,11 @@ These categories can overlap. An OData service commonly uses HTTP. An IDoc can t
 
 ## A synthetic order example
 
-A sales portal needs an immediate view of the current order. A supported query API may fit if the service contract and availability meet the user experience. For an established ERP-to-ERP order exchange, an existing IDoc interface may be a better fit if both systems support its message type and operations can monitor the handoff. If several applications need to learn that an order changed, an event can signal the change. Each consumer still needs a contract and a way to verify or recover its own processing.
+A sales portal needs an immediate view of the current order. A supported query API may fit if the service contract and availability meet the user experience. For an established ERP-to-ERP order exchange, an existing IDoc interface may be a better fit if both systems support its message type and operations can monitor the handoff. If several applications need to learn that an order changed, an event can signal the change. Give each consumer a way to verify or recover its own processing. For a consumer that reads the order after receiving a notification, specify whether it needs the current state or the state when the event occurred.
 
 Change one condition. If the portal must also create the order and show an authoritative result before the customer continues, the design needs a clear request and response contract. A timeout leaves uncertainty about whether the order was created. Agree an external reference and duplicate handling before offering a repeat action. If the portal can accept the request and report the result later, an asynchronous workflow may be suitable.
+
+{% include study-comparison.html %}
 
 ## Where diagnosis begins
 

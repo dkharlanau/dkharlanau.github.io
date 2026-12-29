@@ -14,7 +14,7 @@ tags:
 canonical_url: https://dkharlanau.github.io/blog/clean-core-does-not-mean-zero-complexity-in-sap-operations/
 status: reviewed
 verified: true
-last_modified_at: 2026-12-03
+last_modified_at: 2026-12-29
 last_reviewed: 2026-12-03
 robots: index,follow
 sitemap: true
@@ -30,35 +30,44 @@ reading_sections:
   - {label: "Every extension needs a business case", id: "every-extension-needs-a-business-case"}
   - {label: "Clean core operations checklist", id: "clean-core-operations-checklist"}
   - {label: "Product documentation", id: "sources-and-further-reading"}
+study_example:
+  comparison: true
+  anchor: extension-handoff
+  name: Who investigates a missing approval in a clean-core extension?
+  description: A sample clean-core extension on SAP BTP should request approval when an order exceeds €5,000 net. A buyer
+    requests one item worth €6,000 net, but the approver sees no task. Follow the amount from the saved S/4HANA order
+    through the API response to the extension rule. Compare the same revision at each step.
+  citation: https://learning.sap.com/courses/introducing-rise-with-sap-methodology-for-sap-partners-and-customers/exploring-how-to-make-extensions-clean-core-compliant_d285a299-b152-452f-9cb4-ed3f6e382b10
+  reference: Clean-core extensions in SAP S/4HANA
+  prompt: Where do the amounts first diverge?
+  mode: trace
+  stages: Order|API|Rule
+  cases:
+  - label: Order
+    at: 0
+    finding: The saved item already differs from the buyer’s request.
+    summary: Which amount belongs in the test?
+    detail: Here the buyer requested €6,000 but the saved order contains €4,000. Ask the order team to explain the difference
+      before testing the approval rule.
+  - label: API value
+    at: 1
+    finding: The order contains €6,000 but the API response shows €4,000.
+    summary: Does the interface need a code change?
+    detail: First check the selected fields, revision and currency with the integration owner. A response for an earlier
+      revision could be internally correct.
+  - label: Rule input
+    at: 2
+    finding: The extension received €6,000 and evaluated €4,000.
+    summary: Who can narrow the fault further?
+    detail: Give the extension team the request reference. Check the transformation and any cached values before changing
+      the threshold.
+  related_example: /atlas/ai-operations/ai-agent-for-sap-support/#replication-proof
+  related_label: Check whether an integration message belongs to the latest change
 ---
 
-A company removes a large custom development from SAP S/4HANA.
+An order needs a second approval. The rule used to run inside SAP S/4HANA. The team has moved it to an application on SAP BTP, and the approver’s inbox is empty. Which team takes the first call?
 
-The old logic is rebuilt as an application on SAP BTP. It uses released APIs, follows the clean core direction and no longer modifies the ERP system.
-
-The architecture review is successful.
-
-Six months later, the support team is responsible for:
-
-- another application runtime;
-- additional integrations;
-- identity and access setup;
-- API monitoring;
-- application logs;
-- data synchronization;
-- separate deployments;
-- new support skills;
-- another provider.
-
-The SAP core is cleaner.
-
-The complete operating landscape may not be simpler.
-
-This does not mean that clean core is a bad strategy. It means that clean core should not be confused with zero complexity.
-
-Clean core changes where complexity is allowed, how it is controlled and who must operate it.
-
-That is a much more useful way to understand it.
+Moving the rule can make an ERP upgrade easier. It also gives support a new runtime, an integration contract, access policies and a separate release cycle to check. A good clean-core design lets the person on call trace one order across those boundaries without asking each provider to start a separate investigation.
 
 ## Clean core is not “no customization”
 
@@ -386,6 +395,8 @@ The operations team should still know:
 - which data may be duplicated;
 - how consumers are notified about changes;
 - who verifies business completion.
+
+{% include study-comparison.html %}
 
 ## Event-driven architecture does not remove failure
 

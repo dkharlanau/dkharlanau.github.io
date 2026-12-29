@@ -3,7 +3,7 @@ layout: default
 review_method: agent_editorial_review
 last_reviewed: 2026-12-10
 content_updated_at: 2026-12-28
-last_modified_at: 2026-12-28
+last_modified_at: 2026-12-29
 search_intent: "When do I use /IWFND/ERROR_LOG or /IWBEP/ERROR_LOG for an OData request?"
 title: "SAP Gateway OData errors — which log should you open?"
 description: "Trace a failed OData operation from the HTTP response to /IWFND/ERROR_LOG and /IWBEP/ERROR_LOG, including an error inside a batch response."
@@ -36,6 +36,42 @@ related:
   - /atlas/diagnostics/sap-btp-cloud-integration-diagnostics/
 robots: index,follow
 sitemap: true
+study_example:
+  comparison: true
+  anchor: odata-change-sets
+  name: How many edits survive one failed OData change set?
+  description: An OData V2 batch carries three independent edits. A and B are valid. C fails validation. Each change set
+    succeeds or fails as a unit. In this example the service processes every group and confirms success for each group without
+    C. A plus sign separates the groups.
+  citation: https://www.odata.org/documentation/odata-version-2-0/batch-processing/
+  reference: OData V2 batch processing and change sets
+  prompt: How did the client group the edits?
+  mode: measure
+  maximum: 3
+  members: A|B|C
+  unit: saved
+  remainder: rejected
+  cases:
+  - label: ABC
+    value: 0
+    finding: C rejects the whole group, including A and B.
+    summary: Why can two valid edits disappear?
+    detail: The client put all three edits in one atomic change set. Locate its error response. The outer batch status cannot
+      confirm any of the three writes.
+  - label: A + BC
+    value: 1
+    finding: A succeeds alone. B fails with C.
+    summary: Should the client submit all three again?
+    detail: First read back A under the same business key and version. A repeat could duplicate a completed action. Keep
+      B with C when investigating the rejected group.
+  - label: AB + C
+    value: 2
+    finding: A and B succeed together. Only C fails.
+    summary: Is splitting the group always better?
+    detail: Separate groups allow partial success. If the business requires all three edits to take effect together, that
+      outcome would break the rule. Choose the grouping with the process owner.
+  related_example: /atlas/sap/development-patterns/unit-of-work/#rollback-boundary
+  related_label: See which side effects a rollback can undo
 ---
 <nav class="breadcrumbs" aria-label="Breadcrumb">
   <ol>
@@ -50,11 +86,12 @@ sitemap: true
   <header class="note-header">
     <p class="eyebrow">Atlas Diagnostic</p>
     <h1>SAP Gateway OData errors — which log should you open?</h1>
-    <p class="note-subtitle">Find the request behind the screen error. A working service document tells you little about a failed write.</p>
+    <p class="note-subtitle">Trace the Save action to its change set. A successful read in the same batch can hide a rejected write.</p>
     <div class="atlas-pill-row">{% include atlas/status-badge.html %}</div>
   </header>
 
   <div class="note-body">
+    <p>Worked example · <a href="#odata-change-sets">Compare three ways to group a batch</a></p>
     <p>In an SAP Gateway hub deployment, check <code>/IWFND/ERROR_LOG</code> on the Gateway front end. If the request reached the SAP back end, check <code>/IWBEP/ERROR_LOG</code> there. With embedded Gateway both roles may be in the same system. Confirm the system and client behind the service before searching for the error.</p>
     <h2>Capture the failed operation</h2>
     <p>From the client response, record the HTTP method, service, resource path without sensitive parameters, status, timestamp and any transaction ID. Keep the error code and the smallest useful piece of the message. Remove session cookies, tokens and personal data.</p>
@@ -62,7 +99,10 @@ sitemap: true
     <p>Batching groups operations, while response timing is a separate design decision. See <a href="/atlas/concepts/synchronous-vs-asynchronous-integration/">synchronous and asynchronous integration</a>.</p>
     <h2>Why a batch response can hide a problem with Save</h2>
     <p><strong>Example for a multipart OData batch.</strong> The screen sends a read and a change set in one <code>$batch</code> request. The read returns a list of items. The change set returns an application error about a missing unit. The outer response alone cannot tell the user whether the change was accepted.</p>
-    <p>Locate the failed part in the response, retain the change-set error and correlate it with the Gateway log. In this example, check the submitted unit and the target validation rule. Replaying the whole batch carries a risk of repeating unrelated writes. Check each operation’s result first.</p>
+    <p>Draw one box around each change set in the request. Match each box to its response, then use the transaction ID and time to find the Gateway error. In this example, check the submitted unit and the target validation rule. Replaying the whole batch carries a risk of repeating unrelated writes. Check each operation’s result first.</p>
+
+{% include study-comparison.html %}
+
     <h2>Where does the evidence stop?</h2>
     <ul>
     <li><strong>No matching Gateway entry.</strong> Check client selection, time window, endpoint and upstream routing. An HTTP response can come from a proxy before Gateway sees the call.</li>

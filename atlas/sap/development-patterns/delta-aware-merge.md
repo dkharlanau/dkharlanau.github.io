@@ -9,7 +9,7 @@ verified: true
 review_method: agent_source_review
 robots: index,follow
 sitemap: true
-last_modified_at: 2026-12-25
+last_modified_at: 2026-12-29
 last_reviewed: 2026-12-13
 level: 2
 search_intent: "How to safely process SAP IDoc deltas and partial updates"
@@ -19,6 +19,39 @@ tags:
   - abap
   - software-architecture
   - design-patterns
+study_example:
+  comparison: true
+  anchor: omitted-property
+  name: How did a phone number disappear after an email update?
+  description: A customer changes an email address and the saved phone number disappears. In this example an OData PATCH
+    should leave an omitted phone property unchanged. Trace the first explicit blank through the request, the mapped
+    fields and the database write. Assume this service accepts an empty string to clear the phone number.
+  citation: https://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html
+  reference: OASIS OData 4.01 protocol
+  prompt: Where does the blank phone first appear?
+  mode: trace
+  stages: Request|Map|Write
+  cases:
+  - label: Request
+    at: 0
+    finding: The client sent a blank phone property.
+    summary: Was that a request to clear the number?
+    detail: Compare the submitted properties with the fields the user changed. A form can send a blank for a field the
+      user never saw.
+  - label: Mapping
+    at: 1
+    finding: The request omitted the phone. The mapper supplied a blank.
+    summary: What information did the mapper lose?
+    detail: Check whether the decoded structure distinguishes an absent property from an empty string. Preserve field
+      presence alongside the value when building the change set.
+  - label: Write
+    at: 2
+    finding: The mapped changes contain only the email address.
+    summary: How can the database still lose the phone?
+    detail: Inspect the fields included in the write for this record version. Replacing the full row from a partially
+      populated structure can clear unrelated columns. Check for concurrent writes as well.
+  related_example: /atlas/sap/sap-partner-determination-failures/#ship-to-origin
+  related_label: Trace an unexpected ship-to from proposal to order item
 ---
 
 <nav class="breadcrumbs" aria-label="Breadcrumb"><ol>
@@ -33,6 +66,7 @@ tags:
     <div class="atlas-pill-row">{% include atlas/status-badge.html %}</div>
   </header>
   <div class="note-body">
+    <p>Worked example · <a href="#omitted-property">Find where an update lost the phone number</a></p>
     <h2 id="listen-preserve-update-intent">Listen: preserve the meaning of a partial update</h2>
     <p>The principle of a delta-aware merge is that the absence of a value is not an instruction to clear it. When a system sends a partial change to another system, the receiving application must understand which record should change, which properties are intentionally supplied, and which properties it has permission to change. If those meanings are lost during mapping, even an interface that never fails technically can damage the receiving data.</p>
     <p>Imagine two applications that manage information about a customer. The central master data system owns a customer&#x27;s name and general address. The sales application is responsible for a local delivery preference, and the accounting application maintains a payment arrangement for its company code. One morning the customer asks to change their company name. The central system sends that change to the sales application. After processing, the name is correct, but the local delivery preference has disappeared. Nobody requested that change. The interface may show a successful message because the receiving application did exactly what its implementation told it to do.</p>
@@ -63,7 +97,7 @@ tags:
     <p>The important measurement is not simply the number of successful messages. For each prepared case, compare the intended changes, the fields that must stay unchanged, the actual target records and the evidence of rejected or pending operations. In an incident, begin from the exact composite key and the previous and proposed values. Then find the first boundary that changed the intended interpretation. Did the source omit the field? Did a map substitute a blank? Did the receiver use the wrong scope? Or did a later retry overwrite another change?</p>
     <p>The memory aid is identity, intent, authority, version. Identity tells me which record the message describes. Intent tells me which changes it actually requests. Authority tells me which of those changes the source may make. Version tells me whether the decision is still applicable. If those four questions have clear answers, an SAP interface can preserve the business meaning of a change even when the underlying technology is replaced.</p>
     <h2>The situation</h2>
-    <p>An inbound delta updates one field but unexpectedly wipes unrelated customer data, or a hierarchy carrier segment is misread as a full replace.</p>
+    <p>An update to a customer’s email address also clears the phone number. Inspect the record key and version, then compare which fields were present at each handover. An empty field in a decoded structure can hide two different instructions. The sender may have omitted the field or deliberately sent an empty value.</p>
     <h2>The mental model</h2>
     <pre><code>Decode segment intention → translate keys → field-presence policy → merge or delete</code></pre>
     <p><strong>Use when:</strong> Master-data IDocs, event-driven updates, partial API updates, reduced messages and selective field protection.</p>
@@ -87,6 +121,8 @@ tags:
     <h2>Two contracts, different meanings</h2>
     <p>For reducible master-data IDocs, SAP describes a slash marker that preserves the existing database field. That is not a universal rule for every interface. OData version 3 describes PATCH as changing supplied properties and leaving omitted properties unchanged; whether a supplied null is accepted depends on the property and service contract. Check the actual protocol version and API, and do not carry IDoc markers into an OData request.</p>
     <p>Partial updates can still overwrite a concurrent change. Where the API supports an ETag, use its documented conditional-update behavior and handle conflicts rather than silently retrying with stale data. Repeated or out-of-order messages also need an explicit deduplication and ordering strategy.</p>
+{% include study-comparison.html %}
+
     <h2>Say it in a design review</h2>
     <blockquote><p>We need Delta-Aware Merge: resolve MSGFN and field presence before lookup or write, then protect fields explicitly.</p></blockquote>
     <h2>Trade-offs and failure modes</h2>

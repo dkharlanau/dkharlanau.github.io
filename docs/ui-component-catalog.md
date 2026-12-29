@@ -457,6 +457,10 @@ next heading contain the named `data-case` rows or answer disclosures.
 The shared include gives the anchor a `study-comparison-heading` class.
 Check a direct link from Ask on a fresh load as well as in-page navigation.
 Write a complete finding that makes sense without the highlighted label.
+Quote time and number labels in YAML, including times with a leading zero.
+Run `scripts/site study` on the production build. It compares the rendered
+choices and findings with their source in order. A clock label such as
+`"09:02"` can otherwise turn into a number during publication.
 
 * `trace` uses pipe-separated `data-stages`. A case has a zero-based
   `data-at` and a short `data-finding`. Use `?` when the position is unknown.
@@ -468,6 +472,11 @@ Write a complete finding that makes sense without the highlighted label.
   part. Both labels must count the same population in the same units.
   Keep the total fixed between cases. Never infer missing observations
   from a partial count. See the warehouse productivity example.
+  For up to four named items, use `members` with short unique labels separated
+  by pipes. Each label sits under its share of the bar. Only use this when
+  the first N items have the first outcome and all remaining items have the
+  second. Name the affected items in each finding for readers using text
+  alone. See the [OData batch example](/atlas/diagnostics/sap-odata-service-diagnostics/#odata-change-sets).
   For a fixed comparison instead, set `benchmark` to a positive value on the
   scale and `benchmark_label` to a short name such as “Before”. The labelled
   tick stays still while the bar moves. The freight example compares the cost

@@ -3,6 +3,7 @@
 <p data-study-compare="{{ study.mode | escape }}" data-question="{{ study.prompt | escape }}"
   {% if study.mode == 'trace' %}data-stages="{{ study.stages | escape }}"{% else %}data-max="{{ study.maximum | escape }}" data-unit="{{ study.unit | escape }}"{% endif %}
   {% if study.remainder %}data-remainder="{{ study.remainder | escape }}"{% endif %}
+  {% if study.members %}data-members="{{ study.members | escape }}"{% endif %}
   {% if study.benchmark %}data-benchmark="{{ study.benchmark | escape }}" data-benchmark-label="{{ study.benchmark_label | escape }}"{% endif %}>{{ study.description | escape }}</p>
 {% assign stages = study.stages | split: '|' %}
 {% for option in study.cases %}

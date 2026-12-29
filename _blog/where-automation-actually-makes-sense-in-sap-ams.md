@@ -15,7 +15,7 @@ tags:
 canonical_url: https://dkharlanau.github.io/blog/where-automation-actually-makes-sense-in-sap-ams/
 status: reviewed
 verified: true
-last_modified_at: 2026-12-03
+last_modified_at: 2026-12-29
 last_reviewed: 2026-12-03
 robots: index,follow
 sitemap: true
@@ -31,41 +31,47 @@ reading_sections:
   - {label: "7. Controlled retries", id: "7-controlled-retries"}
   - {label: "SAP AMS automation assessment checklist", id: "sap-ams-automation-assessment-checklist"}
   - {label: "Product documentation", id: "sources-and-further-reading"}
+study_example:
+  comparison: true
+  anchor: exception-capacity
+  name: Will the exception queue fit into the review window?
+  description: A reconciliation job checks 200 deliveries before dispatch. One analyst has 60 minutes to review exceptions.
+    In this example each mismatch takes six minutes, so the review window holds ten cases. Multiply the exception count
+    by six to see when the team needs a second reviewer or an earlier start.
+  citation: https://support.sap.com/en/alm/sap-cloud-alm/operations.html
+  reference: SAP Cloud ALM for Operations
+  prompt: How many deliveries need a manual check?
+  mode: measure
+  maximum: 90
+  unit: min needed
+  benchmark: 60
+  benchmark_label: Available
+  cases:
+  - label: 5 cases
+    value: 30
+    finding: Half the review window remains.
+    summary: What should the analyst record?
+    detail: Classify each mismatch by cause. Repeated differences in the same field may justify a better comparison rule
+      once the owner confirms the intended meaning.
+  - label: 10 cases
+    value: 60
+    finding: The last review ends exactly at dispatch time.
+    summary: Why is that still a risk?
+    detail: There is no time left to act on a finding. Reserve time for corrections and approvals before setting the operational
+      limit.
+  - label: 15 cases
+    value: 90
+    finding: Five deliveries still need review at dispatch time.
+    summary: How can the team protect the cut-off?
+    detail: Escalate the shortfall as soon as the job finishes. A second qualified reviewer could take five cases if the
+      checks are independent. Leave unresolved deliveries visible.
+  related_example: /blog/the-safest-sap-support-tasks-to-automate-first/#job-monitor-coverage
+  related_label: Check which scheduled runs a monitoring report might omit
 ---
 
-A support team spends every morning checking failed interfaces.
+An automated check can compare hundreds of interface records in seconds. At the next desk, one consultant has an hour to investigate every mismatch before dispatch. That hour sets a practical limit on the work the team can accept.
 
-A consultant opens several monitoring tools, copies document numbers into a spreadsheet, checks whether the same error happened before and sends messages to the responsible teams.
-
-Management sees an obvious automation opportunity.
-
-And it probably is one.
-
-But another team wants to automate corrections to supplier master data because approvals take too long.
-
-That may also look repetitive.
-
-It is a very different type of decision.
-
-The first scenario mainly collects evidence and routes work. The second changes business data that may affect purchasing, payments, tax and compliance.
-
-Both are called automation.
-
-They should not be treated in the same way.
-
-The useful question is not:
-
-> What can we automate in SAP support?
-
-Almost anything can be automated at some level.
-
-The better question is:
-
-> Which work can be automated without hiding process weakness, removing necessary judgment or creating a larger operational risk?
-
-That question usually leads to fewer use cases.
-
-It also leads to better ones.
+Separate the tasks. A rule can collect identifiers and compare values. A support analyst investigates an unexplained difference. If the remedy changes supplier data or creates a posting, the process owner decides who may authorise it.
 
 ## Automation should remove work, not responsibility
 
@@ -336,6 +342,8 @@ Automating evidence collection can reduce resolution time without allowing a mac
 This distinction is important:
 
 > Automate the preparation before automating the judgment.
+
+{% include study-comparison.html %}
 
 ## Where automation usually makes sense in SAP AMS
 

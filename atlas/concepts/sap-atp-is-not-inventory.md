@@ -4,7 +4,7 @@ layout: default
 title: "SAP ATP Is Not Inventory"
 description: "A practical explanation of why SAP available-to-promise is customer commitment logic, not a simple inventory count."
 permalink: /atlas/concepts/sap-atp-is-not-inventory/
-last_modified_at: 2026-12-25
+last_modified_at: 2026-12-29
 atlas_section: concepts
 domain: SAP operations
 subdomain: Sales and fulfillment
@@ -34,6 +34,41 @@ related:
   - /atlas/maps/order-to-cash-map/
 robots: index,follow,max-image-preview:large
 sitemap: true
+study_example:
+  comparison: true
+  anchor: stock-in-scope
+  name: Why can ATP cover only 30 of 40 units when inventory shows 100?
+  description: The inventory report shows 100 units. In this simplified ATP example, 50 units of earlier demand compete
+    with a new request for 40. If the check includes 80 units, 30 remain for the new order. Hold the date and demand
+    fixed, with no other receipts or controls, and vary only the stock in scope.
+  citation: https://help.sap.com/docs/SAP_S4HANA_ON-PREMISE/f132c385e0234fe68ae9ff35b2da178c/d0960a564b52fb37e10000000a44147b.html
+  reference: SAP S/4HANA scope of availability check
+  prompt: How many of the 100 units are eligible?
+  mode: measure
+  maximum: 40
+  unit: covered
+  remainder: short
+  cases:
+  - label: 70 units
+    value: 20
+    finding: Half the request is covered.
+    summary: Where did the other 80 units go?
+    detail: Thirty units fall outside the check and earlier demand uses fifty. Reconcile those two groups separately
+      before looking for a shortage on the warehouse floor.
+  - label: 80 units
+    value: 30
+    finding: Ten units of the request remain uncovered.
+    summary: What would explain a different answer?
+    detail: Inspect which requirements competed for stock at the time of the check. An earlier order cancelled later
+      can make the current position look better than the original one.
+  - label: 90 units
+    value: 40
+    finding: The eligible balance covers the whole request.
+    summary: Can sales promise the delivery date?
+    detail: Check the actual schedule line and the time needed to pick and transport the goods. This exercise isolates
+      the supply quantity and cannot establish the arrival date.
+  related_example: /atlas/concepts/order-to-cash/#payment-application
+  related_label: Follow an invoice from payment to clearing
 ---
 <nav class="breadcrumbs" aria-label="Breadcrumb">
   <ol>
@@ -53,6 +88,7 @@ sitemap: true
   </header>
 
   <div class="note-body">
+    <p>Worked example · <a href="#stock-in-scope">Change the stock available to ATP</a></p>
     {% include article-visual.html %}
     <h2>Core idea</h2>
     <p>Available-to-promise answers a commitment question: what quantity can the business responsibly promise to a customer, and when? It is not the same as asking what quantity exists physically in a plant or warehouse.</p>
@@ -93,14 +129,16 @@ sitemap: true
     </ul>
 
     <h2>A small example: reconcile the quantities before changing the check</h2>
-    <p>Use this synthetic exercise to explain the distinction in an interview. Assume 100 units are recorded now, only 80 belong to the stated check scope, and 50 of those units are already consumed by relevant demand. Assume no additional eligible receipts before the requested date and no other active controls. Within this deliberately simplified model, 30 units remain against a new request for 40.</p>
-    <p>The ten-unit gap describes the example; it does not identify a configuration defect. The excluded 20 units and the existing 50 units of demand require separate evidence. This arithmetic is not an SAP ATP formula and must not be reused without those assumptions.</p>
+    <p>First reconcile two different gaps. Of 100 recorded units, 20 fall outside the check. Of the 80 included, earlier orders need 50. That leaves 30 for a request of 40, a shortfall of ten.</p>
+    <p>The excluded stock and the earlier orders have different owners and evidence. Match stock categories to the active checking scope, then identify the requirements by date. This arithmetic illustrates that distinction. It assumes no further receipts or controls and does not reproduce the full ATP calculation.</p>
     <details class="study-review">
       <summary>Practise the explanation, then open the review</summary>
       <p><strong>Question:</strong> which two observations would you request before proposing a change to the confirmation?</p>
       <p>First reconcile the inventory selection with the check scope: material, location, category and date. Then inspect the eligible supply and consuming requirements in that same context. A larger inventory total does not establish that those units can satisfy this demand.</p>
       <p><strong>Change the condition:</strong> 25 additional units are due tomorrow while the customer requests delivery today. Explain which scheduling and eligibility facts you need before promising a quantity or date. A receipt quantity alone cannot establish a customer delivery date.</p>
     </details>
+
+{% include study-comparison.html %}
 
     <section>
     <h2 id="listen-scope-sequence-commitment">Listen: scope, sequence and commitment</h2>

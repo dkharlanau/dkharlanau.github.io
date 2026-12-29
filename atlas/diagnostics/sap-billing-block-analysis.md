@@ -14,7 +14,7 @@ verified: true
 review_method: agent_source_review
 level: 2
 last_reviewed: 2026-12-12
-last_modified_at: 2026-12-26
+last_modified_at: 2026-12-29
 author: Dzmitryi Kharlanau
 
 tags:
@@ -29,6 +29,41 @@ related:
   - /atlas/concepts/order-to-cash/
 robots: index,follow
 sitemap: true
+study_example:
+  comparison: true
+  anchor: chairs-billed
+  name: How many chairs still need a billing decision?
+  description: One delivery item covers 20 chairs. A customer reports a missing invoice. Count only chairs covered by valid
+    invoices for this item after checking cancellations. The difference tells you how many chairs still need a billing decision.
+    It cannot tell you whether a billing block exists.
+  citation: https://help.sap.com/docs/SAP_S4HANA_CLOUD/a376cd9ea00d476b96f18dea1247e6a5/7dc3125477a98c24e10000000a4450e5.html
+  reference: Create Billing Documents in SAP S/4HANA Cloud Public Edition
+  prompt: How many chairs do the invoices cover?
+  mode: measure
+  maximum: 20
+  unit: billed
+  remainder: to check
+  cases:
+  - label: None
+    value: 0
+    finding: Check the billing prerequisites for all 20 chairs.
+    summary: Does an empty due list prove a hold?
+    detail: A selection date can hide an eligible item. Check the reference, billing date and item status before asking
+      anyone to lift a hold.
+  - label: Twelve
+    value: 12
+    finding: Eight chairs remain outside the invoice.
+    summary: How can the same item need two investigations?
+    detail: Trace the invoice for twelve chairs through posting and output. Check separately whether the other eight are
+      due. A new invoice for all twenty would count twelve twice.
+  - label: All 20
+    value: 20
+    finding: The full quantity already has invoice coverage.
+    summary: What would explain the customer’s call?
+    detail: Follow the existing invoice. Confirm the expected accounting status, then check the recipient and the output
+      record. A sent message still leaves receipt to verify.
+  related_example: /atlas/concepts/order-to-cash/#payment-application
+  related_label: Follow the invoice through payment and clearing
 ---
 <nav class="breadcrumbs" aria-label="Breadcrumb">
   <ol>
@@ -43,13 +78,17 @@ sitemap: true
   <header class="note-header">
     <p class="eyebrow">Atlas Diagnostic</p>
     <h1>SAP billing block analysis</h1>
-    <p class="note-subtitle">A first-pass structure for understanding why a sales document cannot be billed.</p>
+    <p class="note-subtitle">Use one item and its billed quantity to distinguish an invoice that was never created from one the customer never received.</p>
     <div class="atlas-pill-row">{% include atlas/status-badge.html %}</div>
   </header>
 
   <div class="note-body">
-    <p>For a missing customer refund after a return, see <a href="/atlas/diagnostics/sap-returns-processing-diagnostics/">returns processing diagnostics</a>.</p>
-    <p>When an expected customer invoice is missing, first identify what should be billed: an order, a delivery or another billing-relevant document. A billing block can be an intentional control. A missing invoice can also have another cause, so capture the document status and processing message before deciding what to change.</p>
+    <p>Worked example · <a href="#chairs-billed">Reconcile one delivery of 20 chairs</a></p>
+    <p>A customer asking for a <a href="/atlas/diagnostics/sap-returns-processing-diagnostics/">refund after a return</a> needs a different document trail.</p>
+    <p>Ask the customer which goods and quantities the invoice should cover. Find the corresponding order or delivery item and trace its billing documents. An invoice number at header level may belong to a different item. Record the block reason only if the relevant status actually shows one.</p>
+
+{% include study-comparison.html %}
+
     <h2 id="listen-find-the-missing-billing-boundary">Listen: find the missing billing boundary</h2>
     <p>The first question in a billing incident is not how to remove a block. It is which business event we expected, and whether the system has actually reached it. An invoice that was never created, an invoice that exists without an accounting document, and an invoice that was posted but never reached the customer are three different problems. They may all arrive at the support desk under the same subject: missing invoice.</p>
     <p>Consider a simple example. A company sells twenty chairs to a customer. The customer has accepted the delivery of all twenty. The sales team expects an invoice, but the customer calls and says that nothing has arrived. The account manager asks the support team to release the billing block. How do we know that such a block exists? And even if we find one, how do we know that it should be removed?</p>

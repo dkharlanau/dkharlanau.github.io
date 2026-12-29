@@ -13,8 +13,8 @@ status: reviewed
 verified: true
 review_method: agent_source_review
 last_reviewed: 2026-12-13
-last_modified_at: 2026-12-13
-content_updated_at: 2026-12-13
+last_modified_at: 2026-12-29
+content_updated_at: 2026-12-29
 search_intent: "How do I design and operate integration between SAP and other systems?"
 related:
   - /atlas/concepts/integration-pattern-decision-matrix/
@@ -24,13 +24,52 @@ related:
   - /atlas/concepts/integration-ownership-model/
   - /atlas/maps/integration-monitoring-reliability-map/
   - /atlas/sap/sap-integration-suite/
+study_example:
+  comparison: true
+  anchor: connector-impact
+  name: How many flows stop when one Cloud Connector goes offline?
+  description: A team reviews four flows for orders, returns, stock and invoices. For this outage exercise, a flow stops if
+    its only route uses the unavailable Cloud Connector. All independent paths remain healthy. Count the flows that need that
+    connection before declaring a landscape outage.
+  citation: https://help.sap.com/docs/connectivity/sap-btp-connectivity-cf/cloud-connector-faq
+  reference: SAP Cloud Connector FAQ
+  prompt: Which flows depend on this connector?
+  mode: measure
+  maximum: 4
+  unit: blocked
+  remainder: still running
+  cases:
+  - label: Orders
+    value: 1
+    finding: Order submission loses its route.
+    summary: Can the other teams keep working?
+    detail: Their three connections still work. Check whether any downstream task needs a newly submitted order before telling
+      users that the business process can continue.
+  - label: Orders + stock
+    value: 2
+    finding: The two calls share a point of failure.
+    summary: Why might two healthy applications fail together?
+    detail: Trace both destinations to the on-premise route. If both require this connection, a single outage can interrupt
+      two separate services. Verify the route before restarting either application.
+  - label: All four
+    value: 4
+    finding: Every flow in the exercise loses connectivity.
+    summary: What would reduce the impact?
+    detail: Identify the operations that must keep running and test a supported alternative path where available. Restored
+      connectivity still leaves queued work and uncertain writes to reconcile.
+  related_example: /atlas/sap/sap-integration-suite/#customer-region-rejection
+  related_label: Locate a rejected update along the API and message path
 ---
 
 # SAP integration architecture: a practical design framework
 
-SAP integration architecture describes how a business process crosses system boundaries and how those boundaries are secured, operated and changed. It applies to a direct call between two systems as much as to a landscape with middleware and event brokers. The architecture decision is not simply which product to buy: it is what each participant promises and what happens when part of the process fails.
+When order entry and stock checks fail together, start with the route they share. Draw both calls from the originating application to the business operation in SAP. Mark the destination, connection, identity and receiver on each path. Which dependency would explain both symptoms, and which successful call would rule it out?
+
+SAP integration architecture describes these dependencies and the promises each participant makes. It covers direct calls as well as designs with middleware or event brokers.
 
 SAP's [Integration Solution Advisory Methodology](https://help.sap.com/docs/sap-btp-guidance-framework/integration-architecture-guide/sap-integration-solution-advisory-methodology) separates integration requirements and use-case patterns from technology selection, and includes governance and organization. The framework below is an independent practical guide for documenting one flow.
+
+Worked example · [Count the flows that rely on one connector](#connector-impact)
 
 ## Start with the business boundary
 
@@ -57,7 +96,9 @@ Use the [integration decision matrix](/atlas/concepts/integration-pattern-decisi
 
 For supported SAP BTP-to-on-premise paths, [Cloud Connector](https://help.sap.com/docs/connectivity/sap-btp-connectivity-cf/cloud-connector-faq) acts as a reverse-invoke connectivity component. An outage affects flows that depend on that connector and its configured path, not necessarily every hybrid integration in the organization. Network connectivity alone does not establish application authorization or business success.
 
-Do not assume one authentication mechanism, SAP service or protocol is the default for every landscape. Check the target's supported security configuration, the identity to be propagated, the trust boundary and the organization's operating requirements.
+Trace the configured route for each destination. Two calls can reach the same SAP system through different connections, or share a connection and use different identities. If one succeeds and the other fails, first establish which parts of the path they actually share. Then check the supported authentication method and the permissions at the receiver.
+
+{% include study-comparison.html %}
 
 ## Example: an order crossing a system boundary
 
