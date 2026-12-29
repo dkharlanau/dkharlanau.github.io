@@ -6,6 +6,13 @@ skills:
     path: agent-skills/skills/article-evidence-review/SKILL.md
     outputs: [Mechanism brief, Evidence gaps, Focused test result]
     tags: [article, enterprise-context, evidence, assessment, review]
+  - name: visual-study-authoring
+    title: Visual Study Authoring
+    category: site-maintenance
+    source_page: labs/enterprise-context/shipping/index.html
+    path: agent-skills/skills/visual-study-authoring/SKILL.md
+    outputs: [Worked example, Comparison table, Reader question]
+    tags: [article, worked-example, diagram, timeline, study, authoring, learning]
   - name: site-layout-regression
     title: Site Layout Regression
     category: site-maintenance

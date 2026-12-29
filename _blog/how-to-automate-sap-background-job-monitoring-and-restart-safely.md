@@ -145,27 +145,24 @@ They do not prove that restarting a failed job is safe.
 A cancelled SAP background job can leave committed documents behind. Before a restart, match the selected business keys to saved documents and check whether another run would process the same keys again.
 
 <figure class="atlas-process-map" aria-labelledby="job-commit-trace">
-  <figcaption id="job-commit-trace">One illustrative run with a single commit. Follow one business key through the job.</figcaption>
+  <figcaption id="job-commit-trace">Two runs show “Cancelled”. Follow one order through this example with a single commit.</figcaption>
   <ol class="atlas-process-map__steps">
-    <li><strong>Select</strong><span>Input records</span><small>Which keys did the run select?</small></li>
-    <li><strong>Validate</strong><span>Accepted records</span><small>Which keys passed the checks?</small></li>
-    <li><strong>Write</strong><span>New or changed documents</span><small>Which updates did the program attempt?</small></li>
-    <li><strong>Commit</strong><span>Saved changes</span><small>Can you find the saved document by its business key?</small></li>
-    <li><strong>Send</strong><span>Output</span><small>Did the recipient already receive it?</small></li>
-    <li><strong>Update</strong><span>Processing status</span><small>Will the next run skip the completed key?</small></li>
-    <li><strong>Log</strong><span>Final job result</span><small>Does the log agree with the saved documents?</small></li>
+    <li><strong>Select and validate</strong><span>Run A stops here</span><small>Which input failed before the first write?</small></li>
+    <li><strong>Write and commit</strong><span>Run B saves the order</span><small>Can you find the saved order by its business key?</small></li>
+    <li><strong>Send output</strong><span>Run B stops before the status update</span><small>Did the recipient get the message? Check the output history.</small></li>
+    <li><strong>Update status and log</strong><span>Expected final step</span><small>Would the next run select the same order again?</small></li>
   </ol>
 </figure>
 
-Both runs below show the same cancelled status. Where would you look before restarting each one?
+What could a retry repeat in each run?
 
-<details class="study-answer" name="job-stop">
-  <summary>Run A stopped during validation</summary>
+<details class="study-answer">
+  <summary>Run A · Before the first write</summary>
   <div class="study-answer__body"><p>In this sequence, validation precedes the first write. Confirm that no earlier batch committed and no other execution is active. If the input failed a business rule, correct it before considering an approved retry.</p></div>
 </details>
-<details class="study-answer" name="job-stop">
-  <summary>Run B stopped after commit, before the status update</summary>
-  <div class="study-answer__body"><p>The document may exist even though its input still looks pending. Check the saved document and output history separately. If only the output is missing, investigate recovery of that step. A full rerun could duplicate the document.</p></div>
+<details class="study-answer">
+  <summary>Run B · After commit</summary>
+  <div class="study-answer__body"><p>A full rerun could duplicate the document. The saved order can still look pending to the job. If only the output is missing, investigate how to recover that step separately.</p></div>
 </details>
 
 [SAP Cloud ALM job monitoring](https://support.sap.com/en/alm/sap-cloud-alm/operations/expert-portal/job-monitoring.html?anchorId=section_952643890) provides the operational signal. The program's actual commit boundaries and recovery controls determine whether a restart is safe.

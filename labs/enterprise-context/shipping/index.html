@@ -11,7 +11,7 @@ last_modified_at: 2026-12-29
 study_example:
   anchor: shipping-date-for-atp
   name: "Which date does shipping pass to ATP?"
-  description: "In backward scheduling, start with the requested delivery date. Subtract transit time to find goods issue, loading time to find the loading date, then pick and pack time to find the material availability date used by ATP. Check the working calendar at each step."
+  description: "ATP checks the material availability date. Backward scheduling works back from requested delivery through goods issue and loading to the start of picking and packing."
   registry: shipping
   source: SRC-SAP-SHP-SCHEDULING
 hide_global_cta: true
@@ -398,19 +398,19 @@ source_links:
       <p>{{ page.study_example.description | escape }}</p>
     </header>
     <figure class="atlas-process-map" aria-labelledby="backward-path">
-      <figcaption id="backward-path">Work back from the customer’s date. Each step gives the starting point for the next calculation.</figcaption>
+      <figcaption id="backward-path">Example with one working day, one time zone and no breaks. How early must the material be ready for a 16:00 delivery?</figcaption>
       <ol class="atlas-process-map__steps">
-        <li><strong>Requested delivery</strong><span>Start here</span><small>When does the customer need the goods?</small></li>
-        <li><strong>Goods issue</strong><span>Subtract transit time</span><small>When must the goods leave?</small></li>
-        <li><strong>Loading date</strong><span>Subtract loading time</span><small>When must loading start?</small></li>
-        <li><strong>Material availability</strong><span>Subtract pick and pack time</span><small>When does ATP need the material?</small></li>
+        <li><strong>16:00 · Delivery</strong><span>Customer request</span><small>Start at the time the goods must arrive.</small></li>
+        <li><strong>14:00 · Goods issue</strong><span>Subtract 2 hours in transit</span><small>The goods must leave by 14:00.</small></li>
+        <li><strong>13:00 · Loading</strong><span>Subtract 1 hour to load</span><small>The goods must be ready to load.</small></li>
+        <li><strong>11:30 · Material availability</strong><span>Subtract 90 minutes to pick and pack</span><small>ATP needs to check availability at the start of picking.</small></li>
       </ol>
     </figure>
     <p class="ecg-caption">Transportation planning runs on a separate branch. Do not subtract its lead time a second time from the loading date to calculate material readiness.</p>
     <details class="study-answer">
-      <summary>The loading window closes. Which date should you recheck first?</summary>
+      <summary>What if loading cannot start at 13:00?</summary>
       <div class="study-answer__body">
-        <p>Keep the requested delivery date, transit time and loading duration fixed. Check whether the planned loading activity still fits the working calendar. If it moves, trace pick and pack back from the revised loading date. Compare the resulting material availability date with the date ATP actually checked.</p>
+        <p>Recheck the loading date first. Find a working window for the full loading activity. Count back 90 working minutes from the revised start and compare the result with the date ATP actually checked.</p>
         <p>If the required start is already in the past, check forward scheduling from the earliest feasible start. A closed window alone cannot tell you the new delivery date.</p>
       </div>
     </details>

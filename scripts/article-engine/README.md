@@ -1,5 +1,7 @@
 # DK Article Engine
 
+For a new page, use the [visual study authoring skill](../../agent-skills/skills/visual-study-authoring/SKILL.md) even before the page appears in the scan. Test the new section against one changed assumption. For a side-by-side decision, omit shared `name` attributes on `details.study-answer`. Keep the first answer open as the reader inspects the next one. The browser fixtures exercise the switch at 320 × 640 with a pointer and keyboard, with scripting enabled and disabled. Inspect the saved `-open-` screenshots for context and readability.
+
 The author edits structured English content. The compiler writes ordinary HTML into an existing Jekyll page. Its URL, publication metadata, semantic links, breadcrumb and site navigation stay under site control. The initial case, charts, exact values, branches and references are readable without JavaScript. Only the comparison at the top responds to the controls.
 
 ## Review the next article

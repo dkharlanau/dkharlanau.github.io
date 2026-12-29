@@ -11,6 +11,58 @@ const errors = [];
 const check = (ok, label) => { if (!ok) errors.push(label); };
 await mkdir(out, {recursive:true});
 
+// Exercise the transition that a close-then-open test misses. An exclusive
+// group can collapse several hundred pixels above the newly focused control.
+async function compareAnswers(page, prompts, item, javaScriptEnabled, input) {
+  await page.setViewportSize({width:320,height:640});
+  for (const [i, prompt] of prompts.entries()) {
+    const summary = prompt.locator('summary');
+    // Start with a visible target. Never scroll the answer into view after activation.
+    if (i===0 || input==='pointer') {
+      await summary.evaluate(el=>el.scrollIntoView({block:'center',behavior:'instant'}));
+    }
+    if (input === 'pointer') {
+      await summary.click();
+    } else {
+      if (i === 0) await summary.focus();
+      else await page.keyboard.press('Tab');
+      // Some answers contain links. Traverse them without bypassing focus order.
+      if (i>0) {
+        for (let hop = 0; hop < 20 && !(await summary.evaluate(el=>el===document.activeElement)); hop++) {
+          assert.ok(await prompts[i-1].evaluate(el=>el.contains(document.activeElement)), item.anchor+' unexpected tab stop');
+          await page.keyboard.press('Tab');
+        }
+      }
+      assert.ok(await summary.evaluate(el=>el===document.activeElement), item.anchor+' keyboard order');
+      await page.keyboard.press('Enter');
+    }
+    await page.waitForTimeout(150);
+    const state = await prompt.evaluate(d => {
+      const s = d.querySelector('summary');
+      const body = d.querySelector('.study-answer__body');
+      const first = body.querySelector('p, th, li') || body;
+      return {
+        top:s.getBoundingClientRect().top,
+        header:document.querySelector('.site-header').getBoundingClientRect().bottom,
+        line:first.getBoundingClientRect().top + parseFloat(getComputedStyle(first).lineHeight),
+        bottom:innerHeight, focused:document.activeElement===s, open:d.open,
+        overflow:Math.max(document.documentElement.scrollWidth-innerWidth,
+          ...[...d.querySelectorAll('.study-table, .study-answer__body')].map(el=>el.scrollWidth-el.clientWidth))
+      };
+    });
+    const previousOpen = i===0 || await prompts[i-1].evaluate(d=>d.open);
+    check(state.open && previousOpen && state.top>=state.header-1 &&
+      state.line<=state.bottom+1 && state.overflow<=1 && (input!=='keyboard'||state.focused),
+      [item.anchor,javaScriptEnabled,input,i,previousOpen,state]);
+    if (javaScriptEnabled && input==='keyboard') {
+      await page.screenshot({path:out+'/'+item.anchor+'-open-'+(i+1)+'.png'});
+    }
+  }
+  for (const d of [...prompts].reverse()) {
+    if (await d.evaluate(el=>el.open)) await d.locator('summary').click();
+  }
+}
+
 try {
   for (const javaScriptEnabled of [true, false]) {
     const page = await browser.newPage({javaScriptEnabled, reducedMotion:'reduce', viewport:{width:390,height:844}});
@@ -72,6 +124,11 @@ try {
         check(geometry.gap>=-1 && geometry.gap<250 && geometry.overflow.every(x=>x<=1),[url,width,geometry]);
         if (javaScriptEnabled && [1440,390,320].includes(width)) {
           await page.screenshot({path:out+'/'+item.anchor+'-'+width+'.png',animations:'disabled'});
+        }
+      }
+      if (active.length>1) {
+        for (const input of ['keyboard','pointer']) {
+          await compareAnswers(page,active,item,javaScriptEnabled,input);
         }
       }
       await page.setViewportSize({width:390,height:844});

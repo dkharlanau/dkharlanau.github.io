@@ -1,4 +1,9 @@
 # Ordered skill chains. Tool calls are optional, local and read-only.
+- id: article
+  task: Turn a technical article into a visual worked example
+  input: Reader question, article section, verified evidence and one change to explain
+  skills: [article-evidence-review, visual-study-authoring, site-layout-regression]
+  result: Connect the decision to its source, test the alternative and inspect the open answers on a narrow screen.
 - id: idoc
   task: Trace an IDoc that reached a port but has no matching business document
   input: Direction, last observed status, expected document and sanitized timestamps

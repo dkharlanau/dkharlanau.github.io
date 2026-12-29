@@ -2615,11 +2615,9 @@ SAP's current Datasphere guidance reflects this difference. For SAP HANA sources
 
 ## Federation and replication solve different constraints
 
-There is no reliable rule such as “federate small data, replicate big data.” Volume matters, but workload shape matters more.
+At 09:00, who can still use this report? Planning accepts data up to 30 minutes old. Dispatch needs an update within the last 5 minutes.
 
-A local replica can keep a report in SAP Datasphere available during a source outage. At 09:00, data current through 08:40 meets a 30-minute freshness limit and fails a 5-minute limit. Check the last included source change before using the report.
-
-  Suppose the source is offline and the report has no other live dependencies. All times are local on the same day.
+  Example with a local SAP Datasphere replica and no other live dependencies. All times are local on the same day.
 
     Replica current through 08:40
     Source goes offline 08:50
@@ -2627,15 +2625,19 @@ A local replica can keep a report in SAP Datasphere available during a source ou
     Age of data 20 min
 
 
-Which decision can use the same copy? Change only the permitted delay.
+Measure from the last change included in the copy. How much time does each team have left?
 
-  The planning team accepts a 30-minute delay
+  Planning · 30 minutes
   The replica meets that limit by ten minutes. Show the 08:40 cutoff to the team. An uncached federated read still needs the source to answer.
 
-  The dispatch team accepts a 5-minute delay
+  Dispatch · 5 minutes
   The same replica is 15 minutes too old. Opening the dashboard proves availability only. Hold the decision until a current read or a verified refresh meets the limit.
 
+A local replica can keep a report in SAP Datasphere available during a source outage. At 09:00, data current through 08:40 meets a 30-minute freshness limit and fails a 5-minute limit. Check the last included source change before using the report.
+
 Check the replication state in [Monitoring Remote Tables](https://help.sap.com/docs/SAP_DATASPHERE/be5967d099974c69b77f4549425ca4c0/4dd95d7bff1f48b399c8b55dbdd34b9e.html). Reconcile the last included source change with the report cutoff. A refresh completion time alone may tell you very little about missing changes.
+
+There is no reliable rule such as “federate small data, replicate big data.” Volume matters, but workload shape matters more.
 
 
 

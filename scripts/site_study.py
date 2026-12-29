@@ -25,6 +25,7 @@ class StudyPage(desk.Article):
         self.current = None
         self.parents = []
         self.description = []
+        self.answer_groups = Counter()
 
     def handle_starttag(self, tag, attrs):
         a = dict(attrs)
@@ -37,6 +38,9 @@ class StudyPage(desk.Article):
         if (parent and self.current and "hidden" not in a and a.get("aria-hidden") != "true"
                 and "data-nosnippet" not in a):
             signals = self.current["signals"]
+            if tag == "details" and "study-answer" in a.get("class", "").split() and a.get("name"):
+                self.answer_groups[a["name"]] += 1
+                self.current["answer_names"].add(a["name"])
             if tag in {"table", "figure", "ol", "details", "form", "select", "input", "svg"}:
                 signals.add(tag)
             signals.update(set(a.get("class", "").split()) & {
@@ -49,7 +53,7 @@ class StudyPage(desk.Article):
             if tag == "h3" and not a.get("id") and self.current:
                 return
             self.current = dict(anchor=a.get("id") or container, container=container,
-                                heading="", signals=set(), links=set())
+                                heading="", signals=set(), links=set(), answer_names=set())
             self.blocks.append(self.current)
 
     def handle_endtag(self, tag):
@@ -94,6 +98,10 @@ def inspect(html, url, paragraphs, example=None, source=None, reviews=()):
         cited = any(s["anchor"] == anchor and set(s["paragraphs"]).intersection(paragraphs.get(anchor, []))
                     for s in page.sections)
         action = suggest(block["signals"], cited)
+        if any(page.answer_groups[name] > 1 for name in block["answer_names"]):
+            action = ("VERIFY", "Switch directly between answers at 320 × 640. A shared name can hide the focused question.")
+            if example and example["anchor"] == anchor:
+                raise ValueError(f"Keep worked example answers independently open at {url}#{anchor}")
         editorial = [r for r in reviews if r["anchor"] in (anchor, block["container"])]
         if (action or editorial) and (anchor != block["container"] or
                                      not any(r["anchor"] == anchor for r in rows)):

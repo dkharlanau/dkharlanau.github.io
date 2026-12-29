@@ -1,0 +1,14 @@
+# Choose the visual by the question
+
+| Reader needs to explain | Representation | Check |
+|---|---|---|
+| When did a change become durable? | Ordered process with the interruption beside the affected step | Can the reader distinguish a saved record from a sent message? |
+| How was the input date calculated? | Backward timeline with a clock value and deduction per row | Can the reader reverse the arithmetic and identify the calendar assumption? |
+| Which source won? | Ordered fallback with eligibility at each step | Keep explicit overrides separate from master data precedence. |
+| Where did two values diverge? | Comparison table with observations, first difference and next check | Keep a legitimate difference as a counterexample. |
+| Which dependency is missing? | Short path with an explicit unknown and two possible observations | Avoid inferring the intermediate input from a saved result. |
+| Does a threshold change the decision? | Shared facts followed by two limits | Hold the facts fixed. Ask for a prediction before stating the conclusion. |
+
+Use the existing engine for typed branches, joins and routes. A numbered list implies an order. Avoid implying that parallel prerequisites run in sequence. Keep simple rules in prose when a second representation would only repeat them.
+
+For optional practice, put the question near its evidence. Keep a short answer in ordinary text for direct readers and search. A reveal can explain how to verify the result. Use independent native disclosures for comparisons so the reader can keep the first explanation in view.

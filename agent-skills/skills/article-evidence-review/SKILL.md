@@ -20,14 +20,14 @@ A route, title, skill or mechanism ID. Work from the repository root.
 In the site repository, run `python3 scripts/site_map.py <route-or-file>` first for an unfamiliar change. Use the short plan to select owner files. Keep the full map on disk.
 
 1. With the site checkout, run `python3 scripts/site_review.py find <terms>` and `python3 scripts/site_review.py brief <route>`. Use `--step ID` for the single mechanism in question. Read its source block and cited records.
-2. Compare the actual document input, master data, configuration and observable output. Check the related interview question before proposing new material.
+2. Compare the actual document input, master data, configuration and observable output. Check the related interview question before proposing new material. Record one alternative that produces the same visible result and the first observation that could distinguish it.
 3. For Pricing or Sales Order run `python3 scripts/site_review.py check <slug>`. Follow the repository's publication checks for broader changes. In a portable skill copy without the site scripts, use the supplied article and [manual method](references/method.md).
 
 ## Decision rules
 Treat the compact brief as a pointer. Verify external facts when necessary. Keep unknown results unknown. A synthetic case never establishes a customer's outcome. Send only the unresolved question and necessary public evidence to any further review.
 
 ## Output format
-Name the route, decision, evidence IDs, scope, uncertainty and next check. Keep long logs local.
+Name the route, decision, evidence IDs, scope, uncertainty and next check. When the task includes a worked example, pass those facts and the alternative to visual-study-authoring. Keep long logs local.
 
 ## Quality gates
 Require a traceable source for each changed rule. Report unexecuted checks and contradictory evidence. No publication is implied.

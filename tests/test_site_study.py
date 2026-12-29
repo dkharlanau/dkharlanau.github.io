@@ -41,6 +41,18 @@ def test_study_example_requires_same_visible_passage_source_and_schema():
         check(html, {"scope": ["Stale passage"]})
 
 
+def test_comparison_answers_can_stay_open_together():
+    answer = '<details class="study-answer" name="pair"><summary>Why?</summary></details>'
+    html = example_html().replace("<table>", answer * 2 + "<table>")
+    with pytest.raises(ValueError, match="independently open"):
+        study.inspect(html, URL, {"scope": [TEXT]}, EXAMPLE, SOURCE)
+    assert study.inspect(html, URL, {})[0]["suggestion"] == "VERIFY"
+    independent = html.replace(' name="pair"', '')
+    assert study.inspect(independent, URL, {"scope": [TEXT]}, EXAMPLE, SOURCE)[0]["desk_passage"]
+    unrelated = html.replace('class="study-answer"', 'class="faq"')
+    assert study.inspect(unrelated, URL, {"scope": [TEXT]}, EXAMPLE, SOURCE)[0]["desk_passage"]
+
+
 def test_skip_navigation_and_keep_nested_lists_in_their_section():
     html = example_html().replace("</main>", """
         <nav><h2 id="menu">Links</h2><ol></ol></nav>

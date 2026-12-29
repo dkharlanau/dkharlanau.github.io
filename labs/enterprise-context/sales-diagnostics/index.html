@@ -112,18 +112,40 @@ semantic_links:
       <h2 id="{{ page.study_example.anchor | escape }}">{{ page.study_example.name | escape }}</h2>
       <p>{{ page.study_example.description | escape }}</p>
     </header>
-    <p>Suppose a pair of deliveries combined yesterday. A comparable pair splits today. Both pairs passed the eligibility check. What would make you change the source data instead of the copy rule?</p>
+    <p>Yesterday two deliveries produced one invoice. Today a comparable pair produces two. Both pairs passed the eligibility check. What evidence would explain the split?</p>
     <details class="study-answer">
-      <summary>1. Compare the two pairs</summary>
+      <summary>1. Which field differs?</summary>
       <div class="study-answer__body">
-        <p>In this example, split analysis identifies payment terms. The earlier pair had matching terms. The new billing headers differ. You have a field to trace, but you still need to know where its values first differed.</p>
+        <p>In this example, split analysis identifies payment terms. Yesterday they matched. Today the billing headers differ. Trace both values back to the inputs supplied to billing.</p>
       </div>
     </details>
     <details class="study-answer">
-      <summary>2. The source items agree. Who investigates next?</summary>
+      <summary>2. Where did the terms first differ?</summary>
       <div class="study-answer__body">
-        <p>Compare the values supplied to billing with those on the resulting headers. If the difference first appears during transfer, ask the copy-control owner to trace how each header value was populated.</p>
-        <p>If the source values already differ, ask the field owner whether the difference is intentional. A legitimate difference may justify two invoices.</p>
+        <p>Keep the two different billing headers fixed. Change only the evidence at the source.</p>
+        <div class="table-scroll study-table study-table--stacked" role="region" aria-label="Who checks payment terms" tabindex="0">
+          <table class="study-table__table" role="table">
+            <thead role="rowgroup">
+              <tr role="row">
+                <th role="columnheader" scope="col">Terms supplied to billing</th>
+                <th role="columnheader" scope="col">First difference</th>
+                <th role="columnheader" scope="col">Next check</th>
+              </tr>
+            </thead>
+            <tbody role="rowgroup">
+              <tr role="row">
+                <th role="rowheader" scope="row">Already different</th>
+                <td role="cell" data-label="First difference">Before transfer</td>
+                <td role="cell" data-label="Next check">Ask the field owner whether both terms are intentional. Two invoices may be correct.</td>
+              </tr>
+              <tr role="row">
+                <th role="rowheader" scope="row">Still equal</th>
+                <td role="cell" data-label="First difference">During transfer</td>
+                <td role="cell" data-label="Next check">Ask the copy-control owner to trace how each billing header received its value.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
       </div>
     </details>
     <details class="study-answer">
