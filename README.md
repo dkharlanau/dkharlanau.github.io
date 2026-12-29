@@ -171,6 +171,19 @@ Start at the [AI discovery page](https://dkharlanau.github.io/ai/) or [llms.txt]
 
 Use public or synthetic material in contributions. Keep client documents, private incident details and credentials out of the repository. Validate any SAP configuration or integration proposal against the intended landscape.
 
+## Review a change locally
+
+Use the Mac or any local checkout with Python 3.12 and PyYAML. The following commands need no account, API key or model. The focused tests also use pytest and Node.
+
+```sh
+python3 scripts/site_map.py assets/css/article-engine.css
+python3 scripts/site_review.py find DET-SD-PLANT
+python3 scripts/site_review.py brief sales-order --step DET-SD-PLANT
+python3 scripts/site_review.py check sales-order
+```
+
+The [local map](PROJECT_MAP.md#local-change-review) supplies a short impact report and optional checks. The [site maintenance profile](agent-skills/profiles/site-maintenance.yml) installs just two skills. Use `python3 agent-skills/exporters/export_codex_skills.py --profile site-maintenance` or the Claude exporter in the same folder. Exporting replaces copies of those named skills in this checkout. Edit their canonical files in `agent-skills/skills/`.
+
 ## Work on the site
 
 Use the Ruby version in [`.ruby-version`](.ruby-version) and Bundler. From the repository root, build the site and serve the generated files locally.

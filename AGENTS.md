@@ -19,6 +19,10 @@ This repository builds [Dzmitryi Kharlanau’s personal site](https://dkharlanau
 | Change reading paths or typography | `_includes/knowledge-task-paths.html`, `_data/knowledge_paths.yml`, `config/ui-components.json` | Library, Atlas, Skill Hub and a long article on desktop and phone |
 | Change a lesson or its recording queue | Course source, `_data/podcast_reading_list.json` and the learning-resource contract below | Queue membership, rendered schema and any decision passages using that lesson |
 
+## Local review first
+
+Use `python3 scripts/site_map.py` for the working changes, an exact route or a file. Use `--base <local-ref>` to include committed work and `--check` for the suggested local checks. Follow the [map contract](PROJECT_MAP.md#local-change-review). Inspect the few source files identified by the plan. For a Labs question run `python3 scripts/site_review.py find <terms>` and `brief <route> --step <id>` before reading entire registers. Keep local reports, rendered HTML and full test logs out of model context. Include the failing command, relevant excerpt and evidence path when more judgment is needed. Recheck unresolved, generated and conditional dependencies directly. Targeted checks do not replace the release gates.
+
 ## Repository Purpose
 
 This is the public personal technical lab and structured knowledge system of **Dzmitryi Kharlanau**, an SAP consultant at EPAM Systems focused on SAP operations, logistics, integration, data, diagnostics, enterprise engineering, and practical AI. The site is personal and independent; it is not an EPAM Systems publication or a commercial consulting channel.

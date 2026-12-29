@@ -292,6 +292,10 @@
       "exception-strategy",
       "release-readiness"
     ],
+    "site-maintenance": [
+      "article-evidence-review",
+      "site-layout-regression"
+    ],
     "solution-architecture": [
       "enterprise-context-graph",
       "architecture-decision-record",
@@ -1616,6 +1620,48 @@
       ],
       "url": "https://raw.githubusercontent.com/dkharlanau/dkharlanau.github.io/main/agent-skills/skills/sap-mdg-domain-solution-design/SKILL.md",
       "sha256": "18ab1a0d5c4b0f870145900e91aa6a92022b57efac2de1b13bcb76f8d3f44737"
+    },
+    "article-evidence-review": {
+      "name": "article-evidence-review",
+      "title": "Article Evidence Review",
+      "category": "site-maintenance",
+      "source_page": "labs/enterprise-context/sales-order/index.html",
+      "path": "agent-skills/skills/article-evidence-review/SKILL.md",
+      "outputs": [
+        "Mechanism brief",
+        "Evidence gaps",
+        "Focused test result"
+      ],
+      "tags": [
+        "article",
+        "enterprise-context",
+        "evidence",
+        "assessment",
+        "review"
+      ],
+      "url": "https://raw.githubusercontent.com/dkharlanau/dkharlanau.github.io/main/agent-skills/skills/article-evidence-review/SKILL.md",
+      "sha256": "2afe82eb9e30973a29703c9b0b3406ee8647e98fe46df30b7096d2db635e9f64"
+    },
+    "site-layout-regression": {
+      "name": "site-layout-regression",
+      "title": "Site Layout Regression",
+      "category": "site-maintenance",
+      "source_page": "labs/enterprise-context/pricing/index.html",
+      "path": "agent-skills/skills/site-layout-regression/SKILL.md",
+      "outputs": [
+        "Rendered comparison",
+        "Layout findings",
+        "Verification limits"
+      ],
+      "tags": [
+        "jekyll",
+        "accessibility",
+        "responsive",
+        "regression",
+        "offline"
+      ],
+      "url": "https://raw.githubusercontent.com/dkharlanau/dkharlanau.github.io/main/agent-skills/skills/site-layout-regression/SKILL.md",
+      "sha256": "605aa0c1c31694ca648b5c1052f27570e377e00f69ca9d2d17ca05567e6c57f6"
     }
   }
 }

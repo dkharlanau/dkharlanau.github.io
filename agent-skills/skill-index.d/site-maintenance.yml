@@ -1,0 +1,15 @@
+skills:
+  - name: article-evidence-review
+    title: Article Evidence Review
+    category: site-maintenance
+    source_page: labs/enterprise-context/sales-order/index.html
+    path: agent-skills/skills/article-evidence-review/SKILL.md
+    outputs: [Mechanism brief, Evidence gaps, Focused test result]
+    tags: [article, enterprise-context, evidence, assessment, review]
+  - name: site-layout-regression
+    title: Site Layout Regression
+    category: site-maintenance
+    source_page: labs/enterprise-context/pricing/index.html
+    path: agent-skills/skills/site-layout-regression/SKILL.md
+    outputs: [Rendered comparison, Layout findings, Verification limits]
+    tags: [jekyll, accessibility, responsive, regression, offline]

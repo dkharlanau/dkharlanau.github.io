@@ -3,6 +3,28 @@
 Compact map of `dkharlanau.github.io`.
 Last updated: 2026-08-18.
 
+## Local change review
+
+Run from the repository root. These commands make no model calls and never push, merge, submit URLs or change publishing settings.
+
+| Question | Local command |
+|---|---|
+| What did I change, including staged, unstaged and untracked paths? | `python3 scripts/site_map.py` |
+| What does the branch change? | `python3 scripts/site_map.py --base <local-ref>` |
+| Which routes load a shared asset? | `python3 scripts/site_map.py assets/css/article-engine.css` |
+| Which file owns this page? | `python3 scripts/site_map.py /labs/enterprise-context/sales-order/` |
+| Which focused checks apply? | Append `--check` to run the suggested local commands. Inspect any unclassified paths. |
+| Where is a mechanism taught? | `python3 scripts/site_review.py find shipping point --limit 3` |
+| Which released source supports it? | `python3 scripts/site_review.py brief sales-order --step DET-SD-SHIPPING-POINT` |
+| Does a compiled article reproduce? | `python3 scripts/site_review.py check pricing` or `check sales-order` |
+| What does the reader see? | `python3 scripts/site_review.py visual sales-order` builds a fresh local `_site`, then checks desktop and narrow layouts. Other Labs routes use the standard visual smoke test with external requests blocked. |
+
+The map uses the normalized content model for Markdown and HTML sources with resolved permalinks. It follows literal data references, includes, layouts, known generator owners and component registry entries. Shared-template consumers are conservative possibilities. Actual asset consumers come from HTML in the last `_site` snapshot, which can be missing or stale. It does not evaluate Liquid branches, client-side imports, aliases, text substitutions or every generator. A removed file or an empty impact set needs manual review. A clean result from `--check` only covers the listed checks.
+
+Two disposable indexes live under `reports/local-review/`. `site-map.json` stores routes, template dependencies, incoming links and rendered resource references. `coverage.json` holds the [Labs audit](scripts/article-engine/ARCHITECTURE.md). Source content fingerprints include uncommitted changes. Built HTML uses size and nanosecond modification time. Use `--refresh` to force a scan. Checks and builds always run afresh. `impact.json` contains the latest plan and each run has separate logs. The ordinary terminal summary is usually sufficient. For a source dispute pass a single mechanism, matching evidence and missing inputs. For a visual dispute pass the actual screenshot. No token or billing estimate is inferred from file sizes.
+
+`visual` requires local Bundler dependencies, Playwright Core 1.55.0 and Chrome. It replaces the generated site in the current checkout. Keep a baseline in a separate output directory. Build the release-only downloads and structured metadata separately as described in AGENTS.md. The portable Decision Desk includes the skills and reference files. The repository scripts require the site checkout.
+
 ## Product Architecture
 
 The public repository has many physical directories, but the site is organised around six product areas. The sixth area is a non-commercial practice layer kept on legacy URLs. Do not mirror every directory in the global navigation.
