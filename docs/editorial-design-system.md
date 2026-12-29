@@ -200,11 +200,12 @@ diagrams).
 - **Atlas, scenario and skill articles** put the explanation before the optional contents and provenance material in the source order. Group related resources after the practical guidance.
 - **Research and learning directories** introduce the topics with a heading and descriptions. Reserve numbering for lessons or steps that have an actual order.
 - **Technical labs** use .lab-intro for a title, introduction and optional link in normal document flow. Place secondary object details in a native disclosure. Keep prose in one reading column. Diagrams and field matrices can use a wider measure.
-- **Home** (`focus-home`): the cutout portrait, consultant role, introduction and LinkedIn action
-  share a single reading column. Searchable tags are grouped by logistics, data and integration, and development and AI.
-  Two research questions precede the latest blog articles and the Business AI lab. The AI Engineering course links to its lessons and SAP exercise below them.
-  The archive link follows the articles. A short professional background closes the page. Links to the CV,
-  credentials and publications pair a small outline icon with a visible label.
+- **Home** (`focus-home`) opens with the author, current role, CV and LinkedIn.
+  Show the professional background before the learning material. Pair recent
+  experience from the public CV with selected credentials from the register,
+  then pair research and the Decision Library with the programmes. Use the
+  CV timeline and compact directory rows. Keep article archives, tools, topics
+  and the AI comparison accessible through native disclosures.
   The shared footer pairs copyright and research notes with a personal-profile notice, privacy, terms of use, citation and accessibility links. The primary profile link goes to the CV. The compact author page at /about/ remains the attribution target.
 - **CV and credentials**: both use the reading width and type scale in
   `assets/professional-record.css`. The CV pairs career history with references,
@@ -276,7 +277,7 @@ The homepage offers one plain-language link after the topic routes for readers
 who want to use its public knowledge with an AI assistant. Detailed setup and
 the candidate `agent-connection` component live on `/machine/#agent-setup`.
 
-The compact profile hero keeps one column through 800px. Desktop grid overrides
+The homepage profile stacks through 720px. On tablets the actions sit below the name. Desktop grid overrides
 must not restore the portrait column after the mobile reflow rule. Preserve body
 size rather than squeezing the profile copy into the remaining column.
 
@@ -284,10 +285,9 @@ Search filters use the candidate `search-filters` component: 44px native buttons
 wrapped labels, visible keyboard focus, and an `aria-pressed` selection. Result
 descriptions use normal body size. Toolkit copy controls also use 44px targets.
 
-On the English homepage, the programme collection uses explanatory vector
-diagrams rather than decorative hero imagery. Titles and outcomes stay in HTML;
-the collection stacks at narrow widths. Its scope and ownership are registered
-as `home-programme-collection`.
+On the English homepage, `home-programme-collection` uses text rows from
+`route-list`. The whole row is clickable, with a visible focus outline. Keep
+the large teaching diagrams in their courses.
 
 ## Reading layout during a stylesheet interruption
 

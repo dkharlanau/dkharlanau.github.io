@@ -61,23 +61,24 @@
       ],
       "source_files": [
         "_includes/sections/home-focus.html",
-        "assets/site-focus.css"
+        "assets/site-focus.css",
+        "assets/research-canvas.css"
       ],
       "content_signals": [
         "programme navigation",
-        "teaching diagrams"
+        "learning outcomes"
       ],
       "use_when": [
         "Peers offer genuinely different learning outcomes and each links to a canonical programme."
       ],
       "avoid_when": [
-        "Navigation only needs a compact list or the image explains nothing."
+        "A detailed teaching diagram belongs to the linked lesson or course."
       ],
       "accessibility": [
-        "Use one labelled section, a semantic list, descriptive links and useful alternative text for each diagram."
+        "Use a labelled section and a semantic list. Link each title and outcome together as one keyboard target. Keep individual exercises in the practice directory."
       ],
       "responsive": [
-        "Keep two columns while the illustrations have room; reflow to one column below 42rem without reducing type size."
+        "Use the compact route-list directory beside research on desktop. Stack the sections below 721px and keep the rows free of thumbnails."
       ],
       "examples": [
         {

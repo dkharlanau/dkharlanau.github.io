@@ -20,7 +20,36 @@ try {
     await page.waitForTimeout(300);
     await page.screenshot({fullPage: true, animations: 'disabled'});
 
-    for (const width of [320, 390, 320, 375, 320]) {
+    const headings = await page.locator('.home-pair h2').evaluateAll(nodes => nodes.map(node => node.id));
+    assert.deepEqual(headings, ['experience-title', 'credentials-title', 'research-title', 'programmes-title']);
+    const programmes = page.locator('.home-programmes__list > li');
+    assert.equal(await programmes.count(), 4);
+    assert.equal(await page.locator('.home-programmes img').count(), 0);
+    for (const item of await programmes.all()) {
+      const link = item.locator('a');
+      assert.equal(await link.count(), 1);
+      assert.ok(await link.locator('strong').innerText());
+      assert.ok(await link.locator('small').innerText());
+      assert.ok(await link.evaluate(el => el.offsetHeight >= 44 && getComputedStyle(el).textDecorationLine === 'none'));
+    }
+    // The profile and all four directories work with or without scripts.
+    const disclosures = [
+      ['#updates-title', '.home-updates__list a'],
+      ['#home-learning-links-title', '.home-learning-links a'],
+      ['#expertise-title', '.home-profile__tags a'],
+      ['#home-ai-title', '#home-ai-prompt'],
+    ];
+    for (const [summary, content] of disclosures) {
+      const control = page.locator(summary);
+      const first = page.locator(content).first();
+      assert.equal(await first.isVisible(), false);
+      await control.press('Enter');
+      assert.equal(await first.isVisible(), true);
+      assert.equal(await control.evaluate(el => el.matches(':focus-visible') && getComputedStyle(el).outlineStyle !== 'none'), true);
+    }
+    assert.equal(await page.getByRole('button', {name: 'Copy prompt'}).isVisible(), javascriptEnabled);
+
+    for (const width of [320, 390, 320, 375, 320, 360, 430, 768, 1024, 1280, 1440, 320]) {
       await page.setViewportSize({width, height: 844});
       const geometry = await page.evaluate(() => {
         const root = document.documentElement;
@@ -37,6 +66,10 @@ try {
       assert.ok(geometry.left >= 12 && geometry.right >= 12, JSON.stringify({javascriptEnabled, width, geometry}));
       assert.ok(geometry.titleLeft >= 12 && geometry.titleRight >= 12, JSON.stringify({javascriptEnabled, width, geometry}));
     }
+    for (const [summary] of disclosures) {
+      await page.locator(summary).press('Space');
+    }
+    assert.equal(await page.locator('.focus-home details[open]').count(), 0);
     assert.equal(await page.evaluate(() => matchMedia('(scripting: enabled)').matches), javascriptEnabled);
     await context.close();
   }
