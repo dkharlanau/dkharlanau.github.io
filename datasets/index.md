@@ -28,7 +28,7 @@ hide_global_cta: true
       <li><a href="/datasets/LLM-prompts/" data-open-same-tab="true"><strong>LLM prompts</strong><small>Reusable prompts with attribution and raw JSON downloads. 4 entries.</small></a></li>
     </ul>
   </section>
-<p class="library-directory__end">For programmatic access, use the <a href="/datasets/manifest.json">dataset manifest</a> and <a href="/datasets/schema.json">JSON schema</a>.</p>
+<p class="library-directory__end">Use the <a href="/datasets/triz-digital-framework/practice-template-pack/">TRIZ practice templates</a> to record a design problem. For programmatic access, use the <a href="/datasets/manifest.json">dataset manifest</a> and <a href="/datasets/schema.json">JSON schema</a>.</p>
 <section class="library-directory__section"><h2>Citation and licence</h2>
 <p><strong>Licence:</strong> <a href="https://creativecommons.org/licenses/by-nc/4.0/" target="_blank" rel="noopener noreferrer">CC BY-NC 4.0</a> — non-commercial reuse with attribution and source link.</p>
       <p><strong>Concept DOI:</strong> <a href="https://doi.org/10.5281/zenodo.18862097" target="_blank" rel="noopener noreferrer">10.5281/zenodo.18862097</a></p>

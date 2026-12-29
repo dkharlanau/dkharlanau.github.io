@@ -28,7 +28,6 @@ related:
   - /atlas/sap/sap-datasphere/
   - /labs/assessment/
 ---
-<link rel="stylesheet" href="{{ '/assets/page-faq.css' | relative_url }}" />
 <link rel="stylesheet" href="{{ '/assets/btp-handbook.css' | relative_url }}?v=20261009" />
 <script src="{{ '/assets/btp-handbook.js' | relative_url }}?v=20261009" defer></script>
 <nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/labs/">Learning Labs</a></li><li aria-current="page">BTP Architecture</li></ol></nav>

@@ -54,6 +54,7 @@ def test_regenerate_in_isolation_and_compare_every_record(tmp_path, monkeypatch)
     import html
     import re
     import shutil
+    import yaml
 
     catalog = tmp_path / "datasets"
     shutil.copytree(ROOT / "datasets", catalog, ignore=shutil.ignore_patterns("*.md"))
@@ -68,6 +69,9 @@ def test_regenerate_in_isolation_and_compare_every_record(tmp_path, monkeypatch)
     for entry in generator.load_manifest()["entries"]:
         file = catalog / "view" / entry["dataset"] / (entry["id"] + ".md")
         source = file.read_text()
+        front = yaml.safe_load(source.split("---", 2)[1])
+        for field in ("title", "description"):
+            assert html.unescape(front[field]) == front[field], (file, field)
         encoded = re.search(r'<code class="language-json">(.*?)</code>', source, re.S)
         assert html.unescape(encoded[1]) == (catalog / entry["path"]).read_text()
         assert f'href="/datasets/{entry["path"]}"' in source

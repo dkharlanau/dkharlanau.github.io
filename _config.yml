@@ -250,6 +250,7 @@ exclude:
   - config
   - data/content-maintenance
   - data/seo
+  - indexnow-report.json
   - scripts
   - tests
   - professional-radar

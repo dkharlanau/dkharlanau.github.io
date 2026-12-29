@@ -1,6 +1,6 @@
 ---
 layout: default
-title: "Agent Interfaces &amp; Contracts: How Agents Communicate Safely"
+title: "Agent Interfaces & Contracts: How Agents Communicate Safely"
 description: "Understand how agents should communicate with other agents and systems using strict contracts instead of free text."
 permalink: /datasets/view/agentic-bytes/agentic_dev_019/
 sitemap: true

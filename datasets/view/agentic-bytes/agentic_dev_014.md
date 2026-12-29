@@ -1,6 +1,6 @@
 ---
 layout: default
-title: "Prompt Injection &amp; RAG Defense: How Agents Protect Themselves"
+title: "Prompt Injection & RAG Defense: How Agents Protect Themselves"
 description: "Learn how to prevent agents from being manipulated by user input or retrieved content, especially in RAG systems."
 permalink: /datasets/view/agentic-bytes/agentic_dev_014/
 sitemap: true

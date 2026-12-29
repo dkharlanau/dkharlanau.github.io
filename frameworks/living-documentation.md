@@ -84,7 +84,7 @@ python3 scripts/living_docs_demo.py sync
 
 The sample input intentionally omits a departure zone. The pre-check reports that omission; it cannot determine the correct route. That distinction is part of the contract.
 
-Inspect the [machine-readable example manifest](https://github.com/dkharlanau/dkharlanau.github.io/blob/main/frameworks/living-documentation/tool-manifest.json), [generated human card](https://github.com/dkharlanau/dkharlanau.github.io/blob/main/frameworks/living-documentation/generated/tool-card.md), [Mermaid source](https://github.com/dkharlanau/dkharlanau.github.io/blob/main/frameworks/living-documentation/generated/change-flow.mmd), [generated SVG](https://github.com/dkharlanau/dkharlanau.github.io/blob/main/frameworks/living-documentation/generated/change-flow.svg), and [Python implementation](https://github.com/dkharlanau/dkharlanau.github.io/blob/main/scripts/living_docs_demo.py).
+Inspect the [machine-readable example manifest](https://github.com/dkharlanau/dkharlanau.github.io/blob/main/frameworks/living-documentation/tool-manifest.json), [generated human card](/frameworks/living-documentation/generated/tool-card/), [Mermaid source](https://github.com/dkharlanau/dkharlanau.github.io/blob/main/frameworks/living-documentation/generated/change-flow.mmd), [generated SVG](https://github.com/dkharlanau/dkharlanau.github.io/blob/main/frameworks/living-documentation/generated/change-flow.svg), and [Python implementation](https://github.com/dkharlanau/dkharlanau.github.io/blob/main/scripts/living_docs_demo.py).
 
 ## Rules for automatic diagrams
 

@@ -46,7 +46,7 @@ read the decision
 | 03 | [Structured Output](/labs/ai-ready/engineering/structured-output/) | How does model output become a reliable software contract? |
 | 04 | [Embeddings and Vector Search](/labs/ai-ready/engineering/embeddings-vector-search/) | How do we search by meaning, and when is lexical search better? |
 | 05 | [RAG](/labs/ai-ready/data-rag/) | How do we answer from current or private evidence? |
-| 06 | [Tool Calling](/labs/ai-ready/tools-mcp/#tool-first-protocol-second) | How does a model read current facts or call deterministic actions? |
+| 06 | [Tool Calling](/labs/ai-ready/tools-mcp/#start-with-the-capability) | How does a model read current facts or call deterministic actions? |
 | 07 | [MCP](/labs/ai-ready/tools-mcp/) | When should several AI clients share one capability contract? |
 | 08 | [Agents](/labs/ai-ready/agent-architecture/) | When should the system choose the next step from changing evidence? |
 | 09 | [Memory and State](/labs/ai-ready/engineering/memory-state/) | What must survive one request, one session, or many sessions? |

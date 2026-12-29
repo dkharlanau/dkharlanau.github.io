@@ -48,6 +48,9 @@ def test_operator_files_stay_available_to_tools_but_out_of_pages():
         assert (ROOT / path).exists()
         assert path in excluded
         assert not (ROOT / "_site" / path).exists()
+    # The local IndexNow dry run creates an ignored report beside the source.
+    assert "indexnow-report.json" in excluded
+    assert not (ROOT / "_site/indexnow-report.json").exists()
 
 
 def test_rendered_dataset_reader_loads_only_on_detail_and_protected_pages():

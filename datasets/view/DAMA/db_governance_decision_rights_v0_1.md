@@ -1,6 +1,6 @@
 ---
 layout: default
-title: "Decision Rights &amp; RACI for Master Data (Who decides what?)"
+title: "Decision Rights & RACI for Master Data (Who decides what?)"
 description: "Map a master data decision to the responsible team, approver and people who need to be consulted or informed."
 permalink: /datasets/view/DAMA/db_governance_decision_rights_v0_1/
 sitemap: true

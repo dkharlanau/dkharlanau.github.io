@@ -89,6 +89,8 @@
       "url": "https://dkharlanau.github.io/labs/interview-readiness/",
       "machineReadable": [
         "https://dkharlanau.github.io/ai/focus-map.json",
+        "https://dkharlanau.github.io/ai/rag/decisions.json",
+        "https://dkharlanau.github.io/ai/verified-pages.json",
         "https://dkharlanau.github.io/ai/page-knowledge-index.json"
       ]
     },

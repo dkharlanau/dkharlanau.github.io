@@ -1,6 +1,6 @@
 ---
 layout: default
-title: "Golden Set &amp; Evals: How to Know Your Agent Works"
+title: "Golden Set & Evals: How to Know Your Agent Works"
 description: "Learn how to evaluate agents systematically so improvements do not break existing behavior."
 permalink: /datasets/view/agentic-bytes/agentic_dev_011/
 sitemap: true

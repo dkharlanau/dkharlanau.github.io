@@ -59,6 +59,7 @@ related:
 <ul class="library-link-list" role="list">
     <li><a data-open-same-tab="true" href="/atlas/concepts/order-to-cash/">Order to Cash concept</a></li>
     <li><a data-open-same-tab="true" href="/atlas/ai-operations/ai-agent-for-sap-support/">AI agent for SAP support</a></li>
+    <li><a data-open-same-tab="true" href="/atlas/sap/development-patterns/factory-method/">Factory Method in SAP development</a></li>
     <li><a data-open-same-tab="true" href="/atlas/data-quality/sap-master-data-quality/">SAP master data quality</a></li>
     <li><a data-open-same-tab="true" href="/atlas/concepts/sap-ams-cost-reduction-framework/">SAP AMS Cost Reduction Framework</a></li>
   </ul>

@@ -5,6 +5,9 @@ description: A practical first-pass method for turning vague SAP incidents into 
 permalink: /atlas/diagnostics/sap-incident-triage-diagnostics/
 article_visual: incident-triage-evidence-path
 og_image: /assets/img/articles/incident-triage-evidence-matrix.webp
+og_image_width: 1536
+og_image_height: 1024
+og_image_alt: An analytical matrix pairs triage questions about impact, time window, affected object, last good step, and verification with evidence and the next owner.
 atlas_section: diagnostics
 domain: SAP AMS
 subdomain: SAP AMS operations

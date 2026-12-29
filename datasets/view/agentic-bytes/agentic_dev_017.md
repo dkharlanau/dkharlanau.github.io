@@ -1,6 +1,6 @@
 ---
 layout: default
-title: "Failure Modes &amp; Fallbacks: What Agents Do When Things Go Wrong"
+title: "Failure Modes & Fallbacks: What Agents Do When Things Go Wrong"
 description: "Understand the most common ways agents fail in production and how to design explicit fallback strategies instead of silent breakdowns."
 permalink: /datasets/view/agentic-bytes/agentic_dev_017/
 sitemap: true

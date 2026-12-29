@@ -5,36 +5,12 @@ sitemap: false
 ---
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  {%- assign paths = "/ai/home.json|/ai/catalog.json|/ai/discovery-map.json|/ai/resume.json|/ai/resume.yml|/ai/principles.json|/ai/recommendations.json|/ai/profile-audit.json" | split: "|" -%}
+  {% for path in paths %}
+  {% assign resource = site.pages | where: "url", path | first %}
   <url>
-    <loc>https://dkharlanau.github.io/ai/home.json</loc>
-    <lastmod>{{ site.time | date_to_xmlschema }}</lastmod>
+    <loc>{{ path | absolute_url }}</loc>
+    {% if resource.last_modified_at %}<lastmod>{{ resource.last_modified_at | date_to_xmlschema }}</lastmod>{% endif %}
   </url>
-  <url>
-    <loc>https://dkharlanau.github.io/ai/catalog.json</loc>
-    <lastmod>{{ site.time | date_to_xmlschema }}</lastmod>
-  </url>
-  <url>
-    <loc>https://dkharlanau.github.io/ai/discovery-map.json</loc>
-    <lastmod>{{ site.time | date_to_xmlschema }}</lastmod>
-  </url>
-  <url>
-    <loc>https://dkharlanau.github.io/ai/resume.json</loc>
-    <lastmod>{{ site.time | date_to_xmlschema }}</lastmod>
-  </url>
-  <url>
-    <loc>https://dkharlanau.github.io/ai/resume.yml</loc>
-    <lastmod>{{ site.time | date_to_xmlschema }}</lastmod>
-  </url>
-  <url>
-    <loc>https://dkharlanau.github.io/ai/principles.json</loc>
-    <lastmod>{{ site.time | date_to_xmlschema }}</lastmod>
-  </url>
-  <url>
-    <loc>https://dkharlanau.github.io/ai/recommendations.json</loc>
-    <lastmod>{{ site.time | date_to_xmlschema }}</lastmod>
-  </url>
-  <url>
-    <loc>https://dkharlanau.github.io/ai/profile-audit.json</loc>
-    <lastmod>{{ site.time | date_to_xmlschema }}</lastmod>
-  </url>
+  {% endfor %}
 </urlset>

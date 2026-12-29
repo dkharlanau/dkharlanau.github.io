@@ -1,6 +1,6 @@
 ---
 layout: default
-title: "Ownership, SLAs &amp; Accountability: Who Is Responsible for the Agent"
+title: "Ownership, SLAs & Accountability: Who Is Responsible for the Agent"
 description: "Understand how to assign clear ownership and service expectations so agents can be operated like real systems, not experiments."
 permalink: /datasets/view/agentic-bytes/agentic_dev_020/
 sitemap: true

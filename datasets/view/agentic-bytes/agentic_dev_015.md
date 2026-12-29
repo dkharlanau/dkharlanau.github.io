@@ -1,6 +1,6 @@
 ---
 layout: default
-title: "Cost &amp; Latency Budgeting: Designing Agents That Are Economical"
+title: "Cost & Latency Budgeting: Designing Agents That Are Economical"
 description: "Understand how to design agents with predictable cost and latency, so they are usable at scale and acceptable for business."
 permalink: /datasets/view/agentic-bytes/agentic_dev_015/
 sitemap: true

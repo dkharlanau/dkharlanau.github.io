@@ -19,7 +19,9 @@ import json
 import re
 import sys
 import xml.etree.ElementTree as ET
+from itertools import chain
 from pathlib import Path
+from urllib.parse import urlsplit
 
 
 BASE_URL = "https://dkharlanau.github.io"
@@ -133,33 +135,36 @@ def parse_simple_frontmatter(text: str) -> dict:
 def build_source_url_map(source_root: Path) -> dict[str, dict]:
     """Map canonical URL path (e.g. /atlas/foo/) -> frontmatter dict."""
     url_map: dict[str, dict] = {}
-    for md_path in source_root.rglob("*.md"):
-        rel = md_path.relative_to(source_root).as_posix()
+    for source in chain(source_root.rglob("*.md"), source_root.rglob("*.html")):
+        rel = source.relative_to(source_root).as_posix()
         # Skip generated / non-content directories
         if rel.startswith(("_site/", ".git/", "vendor/", "node_modules/")):
             continue
-        text = md_path.read_text(encoding="utf-8")
+        text = source.read_text(encoding="utf-8")
         fm = parse_simple_frontmatter(text)
         permalink = fm.get("permalink", "")
+        if not permalink and source.suffix == ".html":
+            # Includes, layouts and standalone HTML files have no declared route.
+            continue
         if not permalink:
             # Derive Jekyll default permalink from collection + slug when possible.
             # This is best-effort; explicit permalinks are preferred.
             if rel.startswith("_notes/"):
-                slug = md_path.stem.replace("_", "-")
+                slug = source.stem.replace("_", "-")
                 permalink = f"/notes/{slug}/"
             elif rel.startswith("_blog/"):
-                slug = md_path.stem.replace("_", "-")
+                slug = source.stem.replace("_", "-")
                 permalink = f"/blog/{slug}/"
             elif rel.startswith("_radar/"):
-                slug = md_path.stem.replace("_", "-")
+                slug = source.stem.replace("_", "-")
                 permalink = f"/radar/{slug}/"
             elif rel.startswith("_news/"):
-                slug = md_path.stem.replace("_", "-")
+                slug = source.stem.replace("_", "-")
                 permalink = f"/news/{slug}/"
-            elif rel.startswith("atlas/") and md_path.name == "index.md":
+            elif rel.startswith("atlas/") and source.name == "index.md":
                 permalink = "/" + rel.replace("/index.md", "/")
             elif rel.startswith("atlas/"):
-                slug = md_path.stem.replace("_", "-")
+                slug = source.stem.replace("_", "-")
                 section = rel.split("/")[1] if "/" in rel else ""
                 permalink = f"/atlas/{section}/{slug}/"
             else:
@@ -371,7 +376,14 @@ def audit_llms_files(site_root: Path, violations: list, warnings: list) -> None:
         for pattern in PRIVATE_PATH_PATTERNS:
             if pattern in text:
                 violations.append(f"{name} contains private path pattern: {pattern}")
-        if "/research/" in text:
+        # A linked publication may use /research/ on its own host. Only remove
+        # that external prefix, leaving local paths and private checks intact.
+        local_text = re.sub(
+            r"https://[a-z0-9.-]+\.[a-z]{2,}/research/",
+            lambda match: match[0] if urlsplit(match[0]).hostname == urlsplit(BASE_URL).hostname else "",
+            text, flags=re.I,
+        )
+        if "/research/" in local_text:
             violations.append(f"{name} contains research path: /research/")
         # Heuristic: noindex or draft markers
         if "noindex" in text.lower():

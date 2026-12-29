@@ -65,6 +65,20 @@
         "description": "Read first to choose Knowledge & Practice or AI & Engineering Lab."
       },
       {
+        "name": "Decision questions and source passages",
+        "url": "https://dkharlanau.github.io/ai/rag/decisions.json",
+        "mediaType": "application/json",
+        "format": "json",
+        "description": "Match a question to a reviewed article section. Only excerpt is quoted. Check its URL before citing. The exercises are fictional."
+      },
+      {
+        "name": "Reviewed source inventory",
+        "url": "https://dkharlanau.github.io/ai/verified-pages.json",
+        "mediaType": "application/json",
+        "format": "json",
+        "description": "Check the original source URL, review state and scope before using an article as evidence."
+      },
+      {
         "name": "SAP Atlas compact index",
         "url": "https://dkharlanau.github.io/ai/atlas-compact-index.json",
         "mediaType": "application/json",
