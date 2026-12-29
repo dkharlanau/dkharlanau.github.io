@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="540" viewBox="0 0 920 540" role="img" aria-labelledby="title desc">
+<title id="title">One path or two: series and parallel circuits</title>
+<desc id="desc">Paper-only ideal five volt resistor circuits. Series current about 1.67 milliamperes with voltage drops 1.67 and 3.33 volts. Parallel branches each have five volts, with currents five and 2.5 milliamperes. Total 7.5 milliamperes.</desc>
+<defs>
+<style>text{font-family:system-ui,Arial,sans-serif;fill:#183149}.title{font-size:25px;font-weight:700}.sub{font-size:15px;fill:#4c657c}.head{font-size:18px;font-weight:700}.value{font-size:16px;font-weight:700}.small{font-size:14px;fill:#37546a}.line{fill:none;stroke:#234b70;stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round}.res{fill:#e7f0f9;stroke:#234b70;stroke-width:2;rx:4}.current{stroke:#c17a24;stroke-width:2.5;fill:none;marker-end:url(#arrow)}.node{fill:#234b70}.calc{fill:#ffffff;stroke:#b1c7db;stroke-width:1.2;rx:12}</style>
+<marker id="arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0L7 3.5L0 7Z" fill="#c17a24"/></marker>
+</defs>
+<rect width="920" height="540" rx="20" fill="#f4f8fc"/>
+<text x="32" y="40" class="title">Same resistors, different paths</text><text x="32" y="65" class="sub">Paper circuit · ideal 5 V source · ordinary resistors only</text>
+<rect x="26" y="88" width="422" height="406" rx="14" fill="#fff" stroke="#b1c7db"/>
+<rect x="472" y="88" width="422" height="406" rx="14" fill="#fff" stroke="#b1c7db"/>
+<text x="48" y="119" class="head">Series · one loop</text><text x="494" y="119" class="head">Parallel · two branches</text>
+<text x="48" y="144" class="small">One current; voltage differences add.</text><text x="494" y="144" class="small">One voltage difference; currents add.</text>
+<!-- source as port pair: labels +5 V and 0 V not physical battery -->
+<circle cx="95" cy="177" r="5" class="node"/><text x="48" y="181" class="small">+5 V</text>
+<path d="M95 177H255V205 M255 261V296 M255 352V379H95" class="line"/>
+<rect x="240" y="205" width="30" height="56" class="res"/><rect x="240" y="296" width="30" height="56" class="res"/>
+<circle cx="95" cy="379" r="5" class="node"/><text x="48" y="383" class="small">0 V</text>
+<path d="M95 177V244 M95 312V379" class="line"/><rect x="79" y="244" width="32" height="68" rx="5" fill="#f0f5f9" stroke="#234b70" stroke-width="2"/><text x="86" y="266" class="value">+</text><text x="88" y="302" class="value">−</text>
+<path d="M151 177H210" class="current"/><text x="132" y="169" class="small">1.67 mA</text>
+<text x="284" y="227" class="value">1 kΩ</text><text x="284" y="248" class="small">1.67 V drop</text><text x="284" y="317" class="value">2 kΩ</text><text x="284" y="338" class="small">3.33 V drop</text>
+<rect x="48" y="408" width="378" height="66" class="calc"/><text x="65" y="435" class="value">5 V ÷ 3 kΩ ≈ 1.67 mA</text><text x="65" y="459" class="small">Same current through both resistors</text>
+<!-- parallel rails -->
+<circle cx="535" cy="177" r="5" class="node"/><text x="491" y="181" class="small">+5 V</text>
+<path d="M535 177H709H830 M535 379H709H830 M709 177V240 M709 306V379 M830 177V240 M830 306V379 M535 177V244 M535 312V379" class="line"/>
+<rect x="519" y="244" width="32" height="68" rx="5" fill="#f0f5f9" stroke="#234b70" stroke-width="2"/><text x="526" y="266" class="value">+</text><text x="528" y="302" class="value">−</text><circle cx="535" cy="379" r="5" class="node"/><text x="491" y="383" class="small">0 V</text>
+<circle cx="709" cy="177" r="5" class="node"/><circle cx="709" cy="379" r="5" class="node"/><circle cx="830" cy="177" r="5" class="node"/><circle cx="830" cy="379" r="5" class="node"/>
+<rect x="694" y="240" width="30" height="66" class="res"/><rect x="815" y="240" width="30" height="66" class="res"/>
+<path d="M583 177H654" class="current"/><text x="582" y="169" class="small">7.5 mA</text>
+<path d="M709 193V227 M830 193V227" class="current"/><text x="657" y="220" class="small">5 mA</text><text x="769" y="220" class="small">2.5 mA</text>
+<text x="648" y="266" class="value">1 kΩ</text><text x="656" y="287" class="small">5 V</text>
+<text x="769" y="266" class="value">2 kΩ</text><text x="777" y="287" class="small">5 V</text>
+<rect x="494" y="408" width="378" height="66" class="calc"/><text x="511" y="435" class="value">5 + 2.5 = 7.5 mA</text><text x="511" y="459" class="small">Both branches receive the same 5 V</text>
+<text x="32" y="522" class="sub">An actual Arduino output, driver and power supply have separate limits. This is not a wiring instruction.</text>
+</svg>

@@ -58,6 +58,16 @@ function createPricing() {
   return {base, simulate};
 }
 
+// Ordered evaluation is a presentation, not a graph. The caller supplies the
+// observed evaluation order and explicit states from its bounded model.
+function renderEvaluationPath(label,steps) {
+  const states={found:'Found',expired:'Expired',skipped:'Skipped',disabled:'Disabled',copied:'Copied',waiting:'Not run'};
+  const esc=value=>String(value).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;').replaceAll("'",'&#39;');
+  if(typeof label!=='string'||!label.trim()||!Array.isArray(steps)||!steps.length||steps.length>12)throw Error('Invalid evaluation path');
+  for(const step of steps)if(!step||typeof step.label!=='string'||!step.label.trim()||!Object.hasOwn(states,step.state)||typeof step.detail!=='string')throw Error('Invalid evaluation step');
+  return `<div class="dk-evaluation"><h4>${esc(label)}</h4><ol>${steps.map(step=>`<li data-state="${step.state}"><div><strong>${esc(step.label)}</strong><span>${states[step.state]}</span></div><small>${esc(step.detail)}</small></li>`).join('')}</ol></div>`;
+}
+
 // This module is run at build time and again in the reader. All inputs are bounded.
 function pricingTrace(api) {
   const base={...api.base,copy:'B'};
@@ -67,6 +77,19 @@ function pricingTrace(api) {
   const sections={procedure:'OVKK',steps:'V/08',access:'V/07',records:'VK12',billing:'VTFL',account:'FI-AR'};
   const routes={procedure:'procedure-determination',steps:'anatomy',access:'access',records:'records',billing:'copy-repricing',account:'boundary'};
   const labels=['Procedure','Steps','Search','Records','Billing','Receipt'];
+  function evaluationSteps(x,s){
+    if(!x)return [{label:'Lookup',state:'waiting',detail:'No billing document in this replay.'}];
+    if(x.copied)return [{label:x.source+' · Order record',state:'copied',detail:'D carries the order elements. No second lookup.'}];
+    const steps=x.trace.map(t=>({label:t.id+(t.id==='901'?' · Customer + material':' · Material'),state:t.state,
+      detail:t.state==='found'?num(x.unit)+' per EA selected':t.state==='expired'?'Valid until '+validTo(s.end):'Earlier exclusive access found a rate'}));
+    if(!s.general)steps.push({label:'902 · Material',state:'disabled',detail:'Not in the configured search.'});
+    return steps;
+  }
+  function traceCue(x,s){
+    if(!x)return 'No invoice';
+    if(x.copied)return 'D: copied '+x.source;
+    return evaluationSteps(x,s).map(t=>t.label.split(' · ')[0]+' '+t.state).join(' → ');
+  }
   function values(s){
     const r=api.simulate(s),o=r.order,b=r.bill;
     const gap=b?.valid?b.total-o.total:null;
@@ -92,13 +115,15 @@ function pricingTrace(api) {
       date2:!b?'No invoice':b.copied?'No lookup':fmtDate(s.priceMonth),net1:num(o.net),net2:num(b?.net),
       total1:num(o.total),total2:num(b?.total),change:gap==null?'Unavailable':signed(gap),parts,
       note:reasons.join(' '),fork:!!(o.valid&&b?.valid&&o.source!==b.source),gap,
-      receipt:r.difference==null?'No invoice':r.difference===0?'Amounts match':num(Math.abs(r.difference))+(r.difference>0?' short':' over')};
+      receipt:r.difference==null?'No invoice':r.difference===0?'Amounts match':num(Math.abs(r.difference))+(r.difference>0?' short':' over'),
+      inspectorPath:!o.valid?'Order: '+traceCue(o,s)+' · Billing not run':'Order: '+o.source+' · '+(!b?'Billing not run':b.copied?'D: copied '+b.source:'B: '+traceCue(b,s)),
+      inspectorDiscount:!o.valid?'No order calculation':(b?.valid?'Both: ':'Order: ')+(o.mode==='absent'?'ZK01 omitted':s.discount+'% ZK01 '+(o.mode==='stat'?'statistical':'active'))};
   }
   const output=(v,k)=>`<span data-out="${k}">${v[k]}</span>`;
   function markup(){
     const v=values(base),show=k=>output(v,k);
     const lane=i=>`<div class="dk-lane" data-lane="${i}">
-      <div><small>${i===1?'Order':'Invoice'}</small><strong>${i===1?'15 Jun':show('date2')}</strong></div>
+      <div><small>${i===1?'Order pricing date':'Billing pricing lookup'}</small><strong>${i===1?'15 Jun':show('date2')}</strong></div>
       <div class="dk-source"><small>${show('src'+i)}</small><strong>${show(i===1?'first':'second')}<i> / ea</i></strong></div>
       <div><small>Net</small><strong>${show('net'+i)}</strong></div>
       <div><small>With VAT</small><strong>${show('total'+i)}</strong></div>
@@ -110,15 +135,23 @@ function pricingTrace(api) {
       <div class="dk-comparison">
         <div class="dk-lanes">${lane(1)}${lane(2)}</div>
         <svg viewBox="0 0 46 140" preserveAspectRatio="none" aria-hidden="true" class="dk-fork"><path d="M0 35 H13 Q23 35 23 45 V95 Q23 105 33 105 H46 M23 65 V45 Q23 35 33 35 H46" fill="none" stroke="currentColor" stroke-width="1.8" vector-effect="non-scaling-stroke"/></svg>
-        <div class="dk-delta"><small>Invoice change</small><strong>${show('change')}</strong><small>${show('parts')}</small></div>
+        <div class="dk-delta"><small>Invoice minus order</small><strong>${show('change')}</strong><small>${show('parts')}</small></div>
       </div>
       <div class="dk-answer"><div aria-live="polite" aria-atomic="true">${show('note')}</div><button type="button" class="dk-action" data-js hidden data-toggle aria-expanded="false" aria-controls="dk-inspect">Inspect pricing ↓</button></div>
+      <p class="dk-fine">Illustrative item · Full delivery · 20% VAT. Each change replays both documents from the chosen inputs; it does not edit an existing SAP order. Billing is dated 5 July; B uses a separately configurable pricing date. The guide below uses the starting values. <a href="#pricing-copy-repricing">Billing rules</a></p>
       <div id="dk-inspect" hidden>
+        <div class="dk-inspector-summary">
+          <div class="dk-summary-heading"><strong>Scenario replay</strong><button type="button" data-close-inspect aria-controls="dk-inspect">Close settings</button></div>
+          <div class="dk-summary-result" role="status" aria-live="polite" aria-atomic="true">
+            <div><span>Invoice minus order</span> <strong>${show('change')}</strong></div>
+            <p>${show('inspectorPath')}</p>
+            <p>${show('inspectorDiscount')}</p>
+          </div>
+        </div>
         <nav class="dk-tabs" aria-label="Inspect settings">${Object.keys(sections).map((k,i)=>`<button type="button" data-tab="${k}" aria-controls="dk-fields" aria-pressed="false">${sections[k]}<small>${labels[i]}</small></button>`).join('')}</nav>
         <div class="dk-panel"><div id="dk-fields"></div><div id="dk-results"></div></div>
         <div class="dk-actions"><a href="#pricing-access" data-explain>Read the rule ↓</a><button type="button" data-reset>Restore example</button></div>
       </div>
-      <p class="dk-fine">Illustrative item · Full delivery · 20% VAT. Only this comparison updates. The guide below uses the starting values. <a href="#pricing-copy-repricing">Billing rules</a></p>
       <noscript><p>With D the invoice stays at €1,080. B starts a fresh lookup. The table below compares both outcomes.</p></noscript>
     </section>`;
   }
@@ -138,22 +171,22 @@ function pricingTrace(api) {
     const {order:o,bill:b}=v.r;
     const val=(x,key)=>x?.valid?num(x[key]):'—';
     const rows=[['Base',val(o,'grossBase'),val(b,'grossBase')],['ZK01',...[o,b].map(x=>!x?.valid||x.mode==='absent'?'—':x.mode==='stat'?'Stat. '+num(x.discountShown):'−'+num(x.saving))],['Net',v.net1,v.net2],['VAT',val(o,'tax'),val(b,'tax')],['Total',v.total1,v.total2]];
-    if(k==='access'||k==='records')for(const id of o.trace.map(x=>x.id).reverse()){
-      rows.unshift([id,...[o,b].map(x=>x?.copied?'Copied':x?.trace.find(a=>a.id===id)?.state||'—')]);
-    }
-    return `<div class="table-scroll study-table study-table--compact" role="region" aria-label="Live pricing calculation" tabindex="0"><table class="study-table__table"><thead><tr><th scope="col">Item</th><th scope="col">Order</th><th scope="col">Invoice</th></tr></thead><tbody>${rows.map(([key,a,b])=>`<tr><th scope="row">${key}</th><td>${a}</td><td${a!==b&&['expired','found'].includes(b)?' class="dk-evidence"':''}>${b}</td></tr>`).join('')}</tbody></table></div><p>Receipt ${num(s.received)} · <strong>${v.receipt}</strong></p>`;
+    const search=k==='access'||k==='records'?`<section class="dk-evaluation-paths" data-stage-ref="PRC-STAGE-ACCESS PRC-STAGE-RECORD" aria-label="Ordered lookup evidence"><h3>Lookup replay</h3>${renderEvaluationPath('Order · 15 June',evaluationSteps(o,s))}${renderEvaluationPath(b?.copied?'Billing · D':b?'Billing pricing date · '+fmtDate(s.priceMonth):'Billing · not run',evaluationSteps(b,s))}<p>Read the <a href="#pricing-access">access rule and evidence</a>. Only the steps reached in this fixture are evaluated.</p></section>`:'';
+    return `${search}<div class="table-scroll study-table study-table--compact" role="region" aria-label="Live pricing calculation" tabindex="0"><table class="study-table__table"><thead><tr><th scope="col">Item</th><th scope="col">Order</th><th scope="col">Invoice</th></tr></thead><tbody>${rows.map(([key,a,b])=>`<tr><th scope="row">${key}</th><td>${a}</td><td>${b}</td></tr>`).join('')}</tbody></table></div><p>Receipt ${num(s.received)} · <strong>${v.receipt}</strong></p>`;
   }
   function mount(root){
-    let s={...base},current='access';
+    let s={...base},current='access',opener=null;
     const q=t=>root.querySelector(t),each=(t,f)=>root.querySelectorAll(t).forEach(f);
     const chart=q('.dk-trace'),tray=q('#dk-inspect'),action=q('[data-toggle]');
     if(!chart||!tray||!action)return;
+    const topLive=q('.dk-answer [aria-live]');
     // Keep the amount as text until the inspector can handle activation.
     const amount=q('.dk-delta strong');
     const explain=document.createElement('button');
     explain.type='button';
     explain.className='dk-why';
     explain.setAttribute('aria-controls','dk-inspect');
+    explain.setAttribute('aria-expanded','false');
     amount.replaceWith(explain);
     explain.append(amount);
     function paint(rebuild=true){
@@ -162,7 +195,7 @@ function pricingTrace(api) {
       chart.dataset.split=v.fork?'yes':'no';
       explain.dataset.inspect=v.inspectAt;
       explain.title='Trace this result in '+sections[v.inspectAt];
-      explain.setAttribute('aria-label','Invoice change · '+v.change+'. '+explain.title);
+      explain.setAttribute('aria-label','Invoice minus order · '+v.change+'. '+explain.title);
       chart.dataset.hasInvoice=v.gap===null?'no':'yes';
       each('[data-copy]',e=>e.setAttribute('aria-pressed',String(e.dataset.copy===s.copy)));
       each('[data-tab]',e=>e.setAttribute('aria-pressed',String(e.dataset.tab===current)));
@@ -170,22 +203,35 @@ function pricingTrace(api) {
       q('#dk-results').innerHTML=result(current,s,v);
       q('[data-explain]').setAttribute('href','#pricing-'+routes[current]);
     }
-    function inspect(open){
+    function inspect(open,from=null){
+      if(open&&tray.hidden)opener=from||action;
       tray.hidden=!open;action.setAttribute('aria-expanded',String(open));
+      explain.setAttribute('aria-expanded',String(open));
+      if(topLive)topLive.setAttribute('aria-live',open?'off':'polite');
       action.textContent=open?'Close settings ↑':'Inspect pricing ↓';
+    }
+    function openAt(t,key=current){
+      current=key;inspect(true,t);paint();
+      tray.scrollIntoView({block:'start'});
+      q('[data-tab="'+key+'"]').focus({preventScroll:true});
+    }
+    function close(){
+      inspect(false);
+      const returnTo=opener?.isConnected?opener:action;
+      opener=null;
+      returnTo.scrollIntoView({block:'center'});
+      returnTo.focus({preventScroll:true});
     }
     root.addEventListener('click',e=>{
       const t=e.target.closest('button');if(!t||!root.contains(t))return;
-      if(t.hasAttribute('data-toggle')){inspect(tray.hidden);return}
+      if(t.hasAttribute('data-toggle')){if(tray.hidden)openAt(t);else close();return}
+      if(t.hasAttribute('data-close-inspect')){close();return}
       if(t.dataset.copy){s.copy=t.dataset.copy;paint();return}
       if(t.hasAttribute('data-reset')){s={...base};paint();return}
       const key=t.dataset.tab||t.dataset.inspect;
       if(Object.hasOwn(sections,key)){
-        current=key;inspect(true);paint();
-        if(t.dataset.inspect){
-          tray.scrollIntoView({block:'start'});
-          q('[data-tab="'+key+'"]').focus({preventScroll:true});
-        }
+        if(t.dataset.inspect)openAt(t,key);
+        else {current=key;inspect(true,t);paint()}
       }
     });
     function update(t,redraw){
@@ -198,10 +244,10 @@ function pricingTrace(api) {
     }
     root.addEventListener('input',e=>{if(['range','number'].includes(e.target.type))update(e.target,false)});
     root.addEventListener('change',e=>{if(e.target.tagName==='SELECT'||['checkbox','number'].includes(e.target.type))update(e.target,true)});
-    root.addEventListener('keydown',e=>{if(e.key==='Escape'&&!tray.hidden){inspect(false);action.focus()}});
+    root.addEventListener('keydown',e=>{if(e.key==='Escape'&&!tray.hidden){e.preventDefault();close()}});
     paint();each('[data-js]',e=>e.hidden=false);
   }
-  return {base,markup,values,mount,fields,result};
+  return {base,markup,values,mount,fields,result,evaluationSteps};
 }
 
 // All key text, links and values already exist before this enhancement runs.
@@ -238,6 +284,6 @@ function startReader(root){
   window.addEventListener('afterprint',()=>closed.forEach(el=>el.open=false));
   if(root.querySelector('.dk-trace'))pricingTrace(createPricing()).mount(root);
 }
-if(typeof module!=='undefined' && module.exports) module.exports={createPricing,pricingTrace,startReader};
+if(typeof module!=='undefined' && module.exports) module.exports={createPricing,pricingTrace,startReader,renderEvaluationPath};
 else document.querySelectorAll('[data-dk-reader]').forEach(startReader);
 })();

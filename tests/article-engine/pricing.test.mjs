@@ -77,3 +77,57 @@ test('the amount leads to the setting that explains the current outcome',()=>{
   assert.equal(destination({pgi:false}),'billing');
   assert.equal(destination({end:5,general:false}),'records');
 });
+
+test('local inspector summary preserves the active path even for equal totals',()=>{
+  const trace=api.pricingTrace(api.createPricing());
+  const values=patch=>trace.values({...trace.base,...patch});
+  assert.equal(values({}).inspectorPath,'Order: 901 · B: 901 expired → 902 found');
+  assert.equal(values({end:7}).inspectorPath,'Order: 901 · B: 901 found → 902 skipped');
+  assert.equal(values({end:7}).change,'€0');
+  assert.equal(values({copy:'D'}).inspectorPath,'Order: 901 · D: copied 901');
+  assert.equal(values({copy:'D'}).change,'€0');
+  assert.equal(values({general:false}).inspectorPath,'Order: 901 · B: 901 expired → 902 disabled');
+  assert.equal(values({general:false}).change,'Unavailable');
+  assert.equal(values({pgi:false}).inspectorPath,'Order: 901 · Billing not run');
+  assert.equal(values({end:5,general:false}).inspectorPath,'Order: 901 expired → 902 disabled · Billing not run');
+  assert.equal(values({keyOrder:'generic'}).inspectorPath,'Order: 902 · B: 902 found → 901 skipped');
+  assert.equal(values({generalPrice:100}).change,'€0');
+  assert.match(values({generalPrice:100}).inspectorPath,/901 expired → 902 found/);
+  assert.equal(values({}).inspectorDiscount,'Both: 10% ZK01 active');
+  assert.equal(values({general:false}).inspectorDiscount,'Order: 10% ZK01 active');
+  assert.equal(values({ZSTD:'stat'}).inspectorDiscount,'Both: 10% ZK01 statistical');
+  assert.equal(values({ZSTD:'absent'}).inspectorDiscount,'Both: ZK01 omitted');
+});
+
+test('ordered lookup projection distinguishes observed, unvisited and absent steps',()=>{
+  const trace=api.pricingTrace(api.createPricing());
+  const result=patch=>{const s={...trace.base,...patch};return trace.result('access',s,trace.values(s))};
+  const baseline=result({});
+  assert.match(baseline,/data-stage-ref="PRC-STAGE-ACCESS PRC-STAGE-RECORD"/);
+  assert.match(baseline,/901 · Customer \+ material[\s\S]*?Found[\s\S]*?902 · Material[\s\S]*?Skipped[\s\S]*?901 · Customer \+ material[\s\S]*?Expired[\s\S]*?902 · Material[\s\S]*?Found/);
+  assert.match(result({general:false}),/902 · Material[\s\S]*?Disabled[\s\S]*?Not in the configured search/);
+  assert.match(result({copy:'D'}),/Billing · D[\s\S]*?Copied[\s\S]*?No second lookup/);
+  assert.match(result({pgi:false}),/Billing · not run[\s\S]*?Not run/);
+  assert.match(result({keyOrder:'generic'}),/902 · Material[\s\S]*?Found[\s\S]*?901 · Customer \+ material[\s\S]*?Skipped/);
+  assert.match(result({}),/Live pricing calculation/);
+});
+
+test('ordered evaluation template escapes labels and rejects unsupported states',()=>{
+  const path=api.renderEvaluationPath('<title>',[{label:'<script>',state:'found',detail:'"value" & source'}]);
+  assert.match(path,/&lt;title&gt;/);
+  assert.match(path,/&lt;script&gt;/);
+  assert.match(path,/&quot;value&quot; &amp; source/);
+  assert.doesNotMatch(path,/<script>/);
+  assert.throws(()=>api.renderEvaluationPath('trace',[{label:'a',state:'maybe',detail:'value'}]));
+  assert.throws(()=>api.renderEvaluationPath('trace',[]));
+  assert.throws(()=>api.renderEvaluationPath('trace',[{label:'a',state:'found'}]));
+});
+
+
+test('replay scope and comparison baseline are visible before opening the inspector',()=>{
+  const html=api.pricingTrace(api.createPricing()).markup();
+  assert.equal((html.match(/Invoice minus order/g)||[]).length,2);
+  const scope=html.indexOf('Each change replays both documents from the chosen inputs');
+  assert.ok(scope>0 && scope<html.indexOf('id="dk-inspect"'));
+  assert.match(html,/does not edit an existing SAP order/);
+});

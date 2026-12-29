@@ -35,4 +35,25 @@ For another Enterprise Context topic, use a matching filename and route, its own
 - `assets/css/article-engine.css` is loaded only by participating pages. The site provides typography, study tables and related routes. The comparison and diagnosis replace the automatic case, practice and FAQ appendices on these pages.
 - Enterprise Context remains the owner of relationships. Visual Workbench supports larger graph projections, Process as Code represents governed workflows and Transformation Graph covers cross-system dependencies. The local figure renderer handles the small static examples. The calculator compares two document contexts.
 
+### Ordered evaluation and local feedback
+
+An interactive segment may project its model's actual lookup order through
+`renderEvaluationPath(label, steps)`, an ordinary ordered HTML list. Each step
+provides a label, explicit state (found, expired, skipped, disabled, copied or
+waiting) and a short evidence description. A disabled/skipped access is not an
+evaluated condition. A copied result or absent document has no second lookup.
+This is a presentation of a bounded replay, not a general-purpose graph, and
+no new graph identities are created. The Pricing projection references the
+existing `PRC-STAGE-ACCESS` and `PRC-STAGE-RECORD` stages. Preserve the complete
+source-backed static section and exact amounts table.
+
+In the inspector, the compact sticky result and close control stay within the
+replay rather than covering the entire page. The monetary result is invoice minus order. Each interaction replays both
+documents from the selected illustrative inputs; it does not modify an
+existing saved order or model a change to an already-created document. Equal amounts do not imply the same evaluation path. Screen
+readers receive one active result announcement; users can leave with Close
+or Escape and return to the opener. At very short viewport heights the
+summary remains in normal flow. Other topics need not use this visual;
+select the representation that fits each local mechanism.
+
 Check editorial accuracy and release scope separately before merging. Keep the generated HTML and source changes in one pull request.

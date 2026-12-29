@@ -4,6 +4,8 @@ import re
 import subprocess
 import sys
 
+import yaml
+
 ROOT = Path(__file__).resolve().parents[1]
 PAGE = ROOT / "labs/enterprise-context/pricing/index.html"
 
@@ -29,3 +31,12 @@ def test_pricing_article_is_current():
 def test_article_engine_and_pricing_rules():
     tests = sorted((ROOT / "tests/article-engine").glob("*.test.mjs"))
     subprocess.run(["node", "--test", *tests], cwd=ROOT, check=True)
+
+
+def test_lookup_projection_refers_to_existing_pricing_stages():
+    graph = yaml.safe_load((ROOT / "_data/labs/enterprise_context/graphs/pricing.yml").read_text(encoding="utf-8"))
+    stages = {s["id"] for s in graph["pricing_pipeline"]}
+    engine = (ROOT / "assets/js/article-engine.js").read_text(encoding="utf-8")
+    refs, = re.findall(r'data-stage-ref="([^"]+)"', engine)
+    assert set(refs.split()) == {"PRC-STAGE-ACCESS", "PRC-STAGE-RECORD"}
+    assert set(refs.split()) <= stages

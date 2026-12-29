@@ -403,3 +403,53 @@ figure.dkv{
   .dkv .dkv-flow .dkv-flow-more > summary {display:none}
   .dkv .dkv-flow .dkv-flow-more::details-content {display:block; content-visibility:visible}
 }
+
+/* Keep the replay result and a real close control visible while a reader
+   changes settings. The surrounding inspector and article stay in normal flow. */
+[data-dk-reader] #dk-inspect {
+  scroll-margin-block-start: calc(var(--header-height,4rem) + .75rem);
+}
+[data-dk-reader] .dk-inspector-summary {
+  position:sticky;top:calc(var(--header-height,4rem) + .5rem);z-index:3;
+  margin-top:16px;padding:8px 12px 10px;border:1px solid var(--dk-rule);
+  border-radius:8px;background:var(--dk-paper);box-shadow:0 2px 8px #0000000b;
+}
+[data-dk-reader] .dk-summary-heading {
+  display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;
+  gap:4px 8px;font-size:14px;color:var(--dk-sub);
+}
+[data-dk-reader] .dk-summary-heading button {font-size:14px;min-height:44px;padding:7px 12px}
+[data-dk-reader] .dk-summary-result {font:400 14px/1.4 var(--dk-body);min-width:0}
+[data-dk-reader] .dk-summary-result>div {display:flex;align-items:baseline;flex-wrap:wrap;gap:6px 12px}
+[data-dk-reader] .dk-summary-result>div strong {font-size:22px;color:var(--dk-accent);font-weight:650}
+[data-dk-reader] .dk-summary-result p {margin:4px 0 0;overflow-wrap:anywhere}
+[data-dk-reader] .dk-summary-result p:last-child {color:var(--dk-sub)}
+[data-dk-reader] .dk-tabs {margin-top:12px}
+/* Narrow-screen sequence of evaluated steps, shared by lookup-style examples.
+   State is always spelled out, never encoded by color alone. */
+[data-dk-reader] .dk-evaluation-paths {margin:0 0 18px;min-width:0}
+[data-dk-reader] .dk-evaluation h4 {font:600 15px/1.4 var(--dk-body);margin:12px 0 6px}
+[data-dk-reader] .dk-evaluation ol {
+  display:grid;grid-template-columns:minmax(0,1fr);gap:6px;margin:0;padding:0;list-style:none;
+}
+[data-dk-reader] .dk-evaluation li {
+  position:relative;min-width:0;margin:0;padding:7px 9px 7px 14px;
+  border:1px solid var(--dk-rule);border-inline-start:3px solid var(--dk-rule);
+  border-radius:5px;background:var(--dk-light);overflow-wrap:anywhere;
+}
+[data-dk-reader] .dk-evaluation li>div {display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:2px 6px}
+[data-dk-reader] .dk-evaluation li strong,
+[data-dk-reader] .dk-evaluation li span {font-size:14px}
+[data-dk-reader] .dk-evaluation li span {font-weight:600;color:var(--dk-sub)}
+[data-dk-reader] .dk-evaluation li small {display:block;font:400 13px/1.4 var(--dk-body);margin-top:3px;color:var(--dk-sub)}
+[data-dk-reader] .dk-evaluation li[data-state=found] {border-inline-start-color:var(--dk-accent);background:var(--dk-wash)}
+[data-dk-reader] .dk-evaluation li[data-state=found] span {color:var(--dk-accent)}
+[data-dk-reader] .dk-evaluation li:is([data-state=skipped],[data-state=disabled],[data-state=waiting]) {border-style:dashed}
+[data-dk-reader] .dk-evaluation li[data-state=expired] {border-inline-start-color:var(--dk-sub)}
+[data-dk-reader] .dk-evaluation-paths>p {font-size:14px;margin:8px 0 0}
+@media(max-height:420px) {
+ [data-dk-reader] .dk-inspector-summary {position:static}
+}
+@media print {
+ [data-dk-reader] .dk-inspector-summary {position:static;box-shadow:none}
+}

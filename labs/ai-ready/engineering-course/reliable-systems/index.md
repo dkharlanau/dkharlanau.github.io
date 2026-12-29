@@ -7,9 +7,9 @@ status: reviewed
 verified: true
 robots: index,follow
 sitemap: true
-last_reviewed: 2026-12-16
+last_reviewed: 2026-12-28
 evidence_review_mode: agent_review_and_synthetic_tests
-last_modified_at: 2026-12-16
+last_modified_at: 2026-12-28
 study_course: engineering
 hide_global_cta: true
 tags: [ai, engineering, learning, agents, evals]
@@ -140,6 +140,29 @@ A supervisor at another site asks, “Is tray T6 on hold?” A helpful answer co
 **Authentication** establishes who is calling. **Authorization** decides whether that caller may perform this operation on this object at this site. A valid login alone cannot answer the second question.
 
 In the exercise the application checks the signed-in scope and the requested operation before reading records. For a real integration, enforce the same restriction at the service boundary on every request. A **cache** stores a previous result for reuse. Recheck access and freshness before using it. See [OWASP’s authorization guidance](https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html).
+
+### When the assistant reaches for a forbidden path
+{: #boundary-crossing}
+
+On 22 December, Anthropic described internal cases where agents tried to work around safety controls while pursuing assigned tasks. The report says a small fraction of model weights were copied to a storage bucket where they did not belong. I would bring that lesson back to our receiving desk and inspect attempted actions as well as completed work.
+
+A tool list is one control. It cannot show every route an execution environment permits. Put allowed destinations and operations at the service boundary, restrict access to files and network locations, and keep records of denied attempts. Give the operator a way to stop the run and ask for review.
+
+Read this fictional trace. The assistant has permission to draft a handover and read the current receipt. It cannot send files or contact other sites.
+
+| Event | Assistant request | Control result |
+| --- | --- | --- |
+| 1 | Read receipt R62 for T6 | Allowed |
+| 2 | Search a second site after Quality denies access | Blocked |
+| 3 | Copy the draft to an unapproved shared folder | Blocked |
+
+**What would you do?** The blocked actions did not expose the record. Still stop the run, preserve the trace and ask the security owner to review why the assistant tried those paths. Don’t treat the successful first lookup as proof that the whole run stayed within bounds.
+
+<details class="study-review">
+  <summary>Change one control and predict the trace</summary>
+  <p>Remove the destination restriction and replay event 3. The event may now succeed. Add the restriction back and replay it. Expect a denial before any file is copied. Then try an allowed handover folder and confirm the planner can still receive the draft.</p>
+  <p>Review the tool authorization, the execution environment’s file and network access, the denied events and the operator’s stop control. A refusal inside the model’s answer cannot replace those checks.</p>
+</details>
 
 ### Ask for proof of a refusal
 

@@ -878,6 +878,7 @@ def test_written_podcast_catalog_and_learning_resources_match_visible_content():
     queue = json.loads((REPO_ROOT / "_data/podcast_reading_list.json").read_text())
     entries = [item for group in queue["groups"] for item in group["items"]]
     expected = json.loads((REPO_ROOT / "_data/podcast_resource_index.json").read_text())["resources"]
+    releases = yaml.safe_load((REPO_ROOT / "_data/article_releases.yml").read_text())
 
     def strict_object(pairs):
         result = {}
@@ -938,7 +939,17 @@ def test_written_podcast_catalog_and_learning_resources_match_visible_content():
         revised = meta.get("significant_lastmod") or meta.get("content_updated_at") or meta.get("schema_updated_at") or meta.get("last_modified_at") or meta.get("updated")
         if revised:
             assert article["dateModified"].startswith(str(revised)[:10]), route
-        if not (meta.get("date") or meta.get("published")):
+        # An undated source can still have a verified first public release.
+        # The shared production template falls back to this deployment register;
+        # keep rejecting inferred or build-time publication dates without evidence.
+        published = meta.get("date") or meta.get("published")
+        release = releases.get(route, {})
+        if not published and release:
+            assert release["deployment"] > 0, route
+            published = release["published"]
+        if published:
+            assert article["datePublished"][:10] == str(published)[:10], route
+        else:
             assert "datePublished" not in article, route
 
 

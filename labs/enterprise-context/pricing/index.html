@@ -100,26 +100,34 @@ source_links:
       </div>
       <div class="dk-comparison">
         <div class="dk-lanes"><div class="dk-lane" data-lane="1">
-      <div><small>Order</small><strong>15 Jun</strong></div>
+      <div><small>Order pricing date</small><strong>15 Jun</strong></div>
       <div class="dk-source"><small><span data-out="src1">901 · customer</span></small><strong><span data-out="first">€100</span><i> / ea</i></strong></div>
       <div><small>Net</small><strong><span data-out="net1">€900</span></strong></div>
       <div><small>With VAT</small><strong><span data-out="total1">€1,080</span></strong></div>
     </div><div class="dk-lane" data-lane="2">
-      <div><small>Invoice</small><strong><span data-out="date2">5 Jul</span></strong></div>
+      <div><small>Billing pricing lookup</small><strong><span data-out="date2">5 Jul</span></strong></div>
       <div class="dk-source"><small><span data-out="src2">902 · material</span></small><strong><span data-out="second">€120</span><i> / ea</i></strong></div>
       <div><small>Net</small><strong><span data-out="net2">€1,080</span></strong></div>
       <div><small>With VAT</small><strong><span data-out="total2">€1,296</span></strong></div>
     </div></div>
         <svg viewBox="0 0 46 140" preserveAspectRatio="none" aria-hidden="true" class="dk-fork"><path d="M0 35 H13 Q23 35 23 45 V95 Q23 105 33 105 H46 M23 65 V45 Q23 35 33 35 H46" fill="none" stroke="currentColor" stroke-width="1.8" vector-effect="non-scaling-stroke"/></svg>
-        <div class="dk-delta"><small>Invoice change</small><strong><span data-out="change">+€216</span></strong><small><span data-out="parts">+€180 net · +€36 VAT</span></small></div>
+        <div class="dk-delta"><small>Invoice minus order</small><strong><span data-out="change">+€216</span></strong><small><span data-out="parts">+€180 net · +€36 VAT</span></small></div>
       </div>
       <div class="dk-answer"><div aria-live="polite" aria-atomic="true"><span data-out="note">On 5 July the customer rate has expired. The search moves from 901 to 902.</span></div><button type="button" class="dk-action" data-js hidden data-toggle aria-expanded="false" aria-controls="dk-inspect">Inspect pricing ↓</button></div>
+      <p class="dk-fine">Illustrative item · Full delivery · 20% VAT. Each change replays both documents from the chosen inputs; it does not edit an existing SAP order. Billing is dated 5 July; B uses a separately configurable pricing date. The guide below uses the starting values. <a href="#pricing-copy-repricing">Billing rules</a></p>
       <div id="dk-inspect" hidden>
+        <div class="dk-inspector-summary">
+          <div class="dk-summary-heading"><strong>Scenario replay</strong><button type="button" data-close-inspect aria-controls="dk-inspect">Close settings</button></div>
+          <div class="dk-summary-result" role="status" aria-live="polite" aria-atomic="true">
+            <div><span>Invoice minus order</span> <strong><span data-out="change">+€216</span></strong></div>
+            <p><span data-out="inspectorPath">Order: 901 · B: 901 expired → 902 found</span></p>
+            <p><span data-out="inspectorDiscount">Both: 10% ZK01 active</span></p>
+          </div>
+        </div>
         <nav class="dk-tabs" aria-label="Inspect settings"><button type="button" data-tab="procedure" aria-controls="dk-fields" aria-pressed="false">OVKK<small>Procedure</small></button><button type="button" data-tab="steps" aria-controls="dk-fields" aria-pressed="false">V/08<small>Steps</small></button><button type="button" data-tab="access" aria-controls="dk-fields" aria-pressed="false">V/07<small>Search</small></button><button type="button" data-tab="records" aria-controls="dk-fields" aria-pressed="false">VK12<small>Records</small></button><button type="button" data-tab="billing" aria-controls="dk-fields" aria-pressed="false">VTFL<small>Billing</small></button><button type="button" data-tab="account" aria-controls="dk-fields" aria-pressed="false">FI-AR<small>Receipt</small></button></nav>
         <div class="dk-panel"><div id="dk-fields"></div><div id="dk-results"></div></div>
         <div class="dk-actions"><a href="#pricing-access" data-explain>Read the rule ↓</a><button type="button" data-reset>Restore example</button></div>
       </div>
-      <p class="dk-fine">Illustrative item · Full delivery · 20% VAT. Only this comparison updates. The guide below uses the starting values. <a href="#pricing-copy-repricing">Billing rules</a></p>
       <noscript><p>With D the invoice stays at €1,080. B starts a fresh lookup. The table below compares both outcomes.</p></noscript>
     </section>
     <p class="dk-take">The €100 customer price expires on 30 June. On 5 July, a new search finds the €120 material price. For ten units, the extra €200 becomes €180 after discount and €216 with VAT.</p>

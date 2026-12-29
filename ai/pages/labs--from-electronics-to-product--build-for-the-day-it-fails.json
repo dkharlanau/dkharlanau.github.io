@@ -14,14 +14,14 @@
     "status": "reviewed",
     "verified": true,
     "last_reviewed": "2026-12-26",
-    "last_modified_at": "2026-12-26",
-    "evidence_review_mode": "Editorial and primary source review, original paper recovery checks and a temporary SQLite ledger replay, rollback and reopen exercise executed in Python; existing diagram inspected. No physical power cut, firmware, sensor, storage durability or network test.",
+    "last_modified_at": "2026-12-27",
+    "evidence_review_mode": "Editorial and primary source review, original paper recovery checks and temporary SQLite receiver and sender journal replay, rollback and reopen exercises executed in Python; diagrams inspected. No physical power cut, firmware, sensor, storage durability or network test.",
     "publication_wave": null,
     "date_published": null,
-    "content_updated_at": "2026-12-26",
+    "content_updated_at": "2026-12-27",
     "last_reviewed_at": "2026-12-26",
     "schema_updated_at": null,
-    "significant_lastmod": "2026-12-26"
+    "significant_lastmod": "2026-12-27"
   },
   "search": {
     "intent": "how to design a beginner connected device for power loss restart and repair",
@@ -68,6 +68,10 @@
     {
       "title": "Espressif: Arduino ESP32 Preferences library",
       "url": "https://docs.espressif.com/projects/arduino-esp32/en/latest/api/preferences.html"
+    },
+    {
+      "title": "Espressif: ESP-IDF Non-Volatile Storage library",
+      "url": "https://docs.espressif.com/projects/esp-idf/en/latest/esp32/api-reference/storage/nvs_flash.html"
     },
     {
       "title": "CloudEvents v1.0.2 specification",
