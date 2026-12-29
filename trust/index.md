@@ -12,6 +12,8 @@ tags: [provenance, citation, evidence]
 
 Use this page when deciding whether a statement can be cited, whether reuse is within scope, or whether a correction changes an earlier answer. Its goal is to connect those decisions to the site's actual identity, evidence and policy records. Machine-readable completeness alone does not establish that a claim is correct.
 
+For example, before quoting a benchmark, check its stated dataset and date against the original report. Then look for a correction to that specific result.
+
 ## Identity and source of record
 
 - Canonical site: <https://dkharlanau.github.io/>

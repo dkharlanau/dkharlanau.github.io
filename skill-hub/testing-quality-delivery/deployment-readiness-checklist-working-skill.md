@@ -6,6 +6,7 @@ permalink: /skill-hub/testing-quality-delivery/deployment-readiness-checklist-wo
 last_modified_at: 2026-06-12
 status: reviewed
 verified: true
+evidence_urls: ["/scenarios/custom-extensions-driving-sap-change-cost/"]
 ---
 
 <nav class="breadcrumbs" aria-label="Breadcrumb">
@@ -21,6 +22,7 @@ verified: true
   <p class="eyebrow">Skill Hub — Testing, QA, and Delivery Validation</p>
   <h1>Deployment Readiness Checklist Working Skill</h1>
   <p class="lead">Produce a Deployment Readiness Checklist that verifies every technical, procedural, and stakeholder prerequisite for safe deployment is complete before the release moves to production.</p>
+  <p><strong>Example</strong> · For the <a href="{{ page.evidence_urls.first | escape }}">extension review</a>, require evidence that a critical consumer still works after the change and that the team can restore the prior behavior.</p>
 
   <section>
     <h2>What this skill is for</h2>

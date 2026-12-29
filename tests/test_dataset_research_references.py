@@ -29,3 +29,14 @@ def test_references_escape_text_deduplicate_and_reject_unsafe_urls():
     assert result.count('<li>') == 1
     assert 'href="https://example.org/a?x=1&amp;y=2"' in result
     assert 'javascript:' not in result and 'password' not in result
+
+
+def test_entry_lead_preserves_intent_and_quotes_decision_as_text():
+    lead = generator.entry_lead("demo", "a", "Compare A & B", '{"intent":"Compare A & B"}')
+    assert "<strong>Purpose</strong>" in lead and lead.count("Compare A &amp; B") == 1
+    question = generator.entry_lead("ams", "a", "Review", '{"design_question":["What <fails>?"]}')
+    assert "Review" in question and "What &lt;fails&gt;?" in question
+    assert "What <fails>" not in question
+    for raw in ("invalid", "null", "[]", '{"intent":"other"}', '{"design_question":["one","two"]}'):
+        assert generator.entry_lead("demo", "a", "X", raw) == '<div class="neub-card dataset-entry-lead">X</div>\n\n'
+    assert generator.entry_lead("demo", "a", "", "{}") == ""

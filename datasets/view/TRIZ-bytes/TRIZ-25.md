@@ -22,7 +22,7 @@ dataset_detail_page: true
   </div>
 </div>
 
-<div class="neub-card dataset-entry-lead">Reduce coordination cost and delays by letting a system or user perform needed actions independently.</div>
+<div class="neub-card dataset-entry-lead"><strong>Purpose</strong> · <span data-record-field="intent">Reduce coordination cost and delays by letting a system or user perform needed actions independently.</span></div>
 
 <div class="dataset-grid dataset-grid--wide">
   <div class="neub-card">

@@ -129,6 +129,8 @@ This is easier to test, recover, and audit than asking a model to infer the curr
 - Agent state disappears after process restart.
 - A cached fact has no freshness rule.
 
+Check a revoked permission against a previously saved answer. The authorization boundary must still hold when an older session resumes.
+
 ## Practice
 
 Take a support assistant. List every value it may keep and place each into one of the layers above. If a value has no clear owner, lifetime, or delete rule, its storage design is unfinished.

@@ -10,6 +10,8 @@ last_modified_at: 2026-06-13
 
 This page documents the crawler policy for `dkharlanau.github.io`. It explains which automated agents are allowed to access the site and why.
 
+For example, to check access for a specific path, compare the named crawler and path with the [published rules](https://dkharlanau.github.io/robots.txt). An access rule alone cannot tell you whether the page was fetched.
+
 ## Allowed: search and retrieval bots
 
 The following crawlers are allowed because they use site content for search indexing, citation, or user-directed retrieval:

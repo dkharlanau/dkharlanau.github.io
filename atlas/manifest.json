@@ -344,8 +344,8 @@
       }
     },
     {
-      "title": "Context Graphs for Enterprise Agents: Live, Synced, and Traceable Context",
-      "description": "A practical context-graph architecture: route between live MCP/API reads and synced data, preserve authorization and provenance, and evaluate retrieval with an SAP example.",
+      "title": "Context Graphs for Enterprise Agents with Live and Synced Data",
+      "description": "Choose between live API reads and synced records for an SAP agent. Trace permissions, provenance and retrieval quality through a worked case.",
       "url": "https://dkharlanau.github.io/atlas/ai-operations/prompts-agents-graphs/context-graph-runtime/",
       "atlas_section": "ai-operations",
       "domain": "Enterprise AI architecture",

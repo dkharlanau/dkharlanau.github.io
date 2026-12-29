@@ -6,6 +6,7 @@ permalink: /skill-hub/work-documentation-handover/runbook-writing-working-skill/
 last_modified_at: 2026-06-12
 status: reviewed
 verified: true
+evidence_urls: ["/atlas/diagnostics/idoc-aif-integration-diagnostics/"]
 ---
 
 <nav class="breadcrumbs" aria-label="Breadcrumb">
@@ -21,6 +22,7 @@ verified: true
   <p class="eyebrow">Skill Hub — Work Documentation and Handover</p>
   <h1>Runbook Writing Working Skill</h1>
   <p class="lead">Write a step-by-step operational runbook that an on-call engineer can follow safely without knowing the system history.</p>
+  <p><strong>Example</strong> · Turn the <a href="{{ page.evidence_urls.first | escape }}">message trace</a> into a recovery procedure. Put the duplicate check before the retry and define the confirmation needed to close the incident.</p>
 
   <section>
     <h2>What this skill is for</h2>

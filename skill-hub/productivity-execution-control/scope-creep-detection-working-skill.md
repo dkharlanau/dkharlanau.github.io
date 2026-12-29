@@ -6,6 +6,7 @@ permalink: /skill-hub/productivity-execution-control/scope-creep-detection-worki
 last_modified_at: 2026-06-12
 status: reviewed
 verified: true
+evidence_urls: ["/scenarios/ai-pilots-for-sap-support-fail-before-value/"]
 ---
 
 <nav class="breadcrumbs" aria-label="Breadcrumb">
@@ -21,6 +22,7 @@ verified: true
   <p class="eyebrow">Skill Hub — Productivity and Execution Control</p>
   <h1>Scope Creep Detection Working Skill</h1>
   <p class="lead">Detect, document, and challenge scope expansion before it consumes budget and schedule without changing the project charter or approval chain.</p>
+  <p><strong>Example</strong> · If the <a href="{{ page.evidence_urls.first | escape }}">support pilot</a> moves from drafting a recommendation to executing it, reopen the decision on authority, approval and recovery.</p>
 
   <section>
     <h2>What this skill is for</h2>

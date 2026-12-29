@@ -22,7 +22,7 @@ dataset_detail_page: true
   </div>
 </div>
 
-<div class="neub-card dataset-entry-lead">Exploit expansion, contraction, or elasticity effects to adapt to changing conditions without redesign.</div>
+<div class="neub-card dataset-entry-lead"><strong>Purpose</strong> · <span data-record-field="intent">Exploit expansion, contraction, or elasticity effects to adapt to changing conditions without redesign.</span></div>
 
 <div class="dataset-grid dataset-grid--wide">
   <div class="neub-card">

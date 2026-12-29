@@ -23,7 +23,7 @@ dataset_detail_page: true
   </div>
 </div>
 
-<div class="neub-card dataset-entry-lead">Learn why agents must separate planning from execution to stay controllable, debuggable, and safe.</div>
+<div class="neub-card dataset-entry-lead"><strong>Purpose</strong> · <span data-record-field="intent">Learn why agents must separate planning from execution to stay controllable, debuggable, and safe.</span></div>
 
 <div class="dataset-grid dataset-grid--wide">
   <div class="neub-card">

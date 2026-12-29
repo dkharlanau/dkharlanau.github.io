@@ -5,5 +5,6 @@ description: "Canonical AI routing page for SAP support knowledge, structured ha
 permalink: /ai/operational-continuity/
 intent_id: operational-continuity
 last_modified_at: 2026-04-20
+content_model: "landing_page"
 ---
 {% include ai-intent-page.html %}

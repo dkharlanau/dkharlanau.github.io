@@ -22,7 +22,7 @@ dataset_detail_page: true
   </div>
 </div>
 
-<div class="neub-card dataset-entry-lead">Improve performance by introducing controlled oscillation, iteration, or repetition instead of static operation.</div>
+<div class="neub-card dataset-entry-lead"><strong>Purpose</strong> · <span data-record-field="intent">Improve performance by introducing controlled oscillation, iteration, or repetition instead of static operation.</span></div>
 
 <div class="dataset-grid dataset-grid--wide">
   <div class="neub-card">

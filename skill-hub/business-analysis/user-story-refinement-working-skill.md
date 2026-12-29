@@ -6,6 +6,7 @@ permalink: /skill-hub/business-analysis/user-story-refinement-working-skill/
 last_modified_at: 2026-06-12
 status: reviewed
 verified: true
+evidence_urls: ["/scenarios/master-data-issues-blocking-sales-orders/"]
 ---
 
 <nav class="breadcrumbs" aria-label="Breadcrumb">
@@ -21,6 +22,7 @@ verified: true
   <p class="eyebrow">Skill Hub — Business Analysis</p>
   <h1>User Story Refinement Working Skill</h1>
   <p class="lead">Turn backlog items that are too large, vague, or unbounded into sprint-ready stories with acceptance criteria, boundaries, and dependencies.</p>
+  <p><strong>Example</strong> · Narrow “fix customer data” in the <a href="{{ page.evidence_urls.first | escape }}">blocked sales order</a> to one seller, one sales area and the message that should identify a missing prerequisite.</p>
 
   <section>
     <h2>What this skill is for</h2>

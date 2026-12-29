@@ -28,6 +28,8 @@ This project compares three retrievers against the same relevance labels:
 
 The semantic vector is deliberately a toy. It makes cosine similarity visible without an API key or a hidden embedding SDK.
 
+Check the rank of the expected passage for one exact term and one paraphrase. The comparison depends on keeping the relevance labels fixed.
+
 ## Run it
 
 ```bash

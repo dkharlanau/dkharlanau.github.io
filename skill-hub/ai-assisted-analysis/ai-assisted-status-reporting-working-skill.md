@@ -6,6 +6,7 @@ permalink: /skill-hub/ai-assisted-analysis/ai-assisted-status-reporting-working-
 last_modified_at: 2026-06-12
 status: reviewed
 verified: true
+evidence_urls: ["/scenarios/invoice-verification-three-way-match-delays/"]
 ---
 
 <nav class="breadcrumbs" aria-label="Breadcrumb">
@@ -21,6 +22,7 @@ verified: true
   <p class="eyebrow">Skill Hub — AI-Assisted Analysis</p>
   <h1>AI-Assisted Status Reporting</h1>
   <p class="lead">Draft a structured project status update using AI to synthesize inputs, then review and correct it before sending it to stakeholders.</p>
+  <p><strong>Example</strong> · For the <a href="{{ page.evidence_urls.first | escape }}">blocked invoice</a>, report the mismatch and who is checking the receipt. Keep a proposed release date out of the confirmed facts.</p>
 
   <section>
     <h2>What this skill is for</h2>

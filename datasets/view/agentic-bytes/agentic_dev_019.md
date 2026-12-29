@@ -23,7 +23,7 @@ dataset_detail_page: true
   </div>
 </div>
 
-<div class="neub-card dataset-entry-lead">Understand how agents should communicate with other agents and systems using strict contracts instead of free text.</div>
+<div class="neub-card dataset-entry-lead"><strong>Purpose</strong> · <span data-record-field="intent">Understand how agents should communicate with other agents and systems using strict contracts instead of free text.</span></div>
 
 <div class="dataset-grid dataset-grid--wide">
   <div class="neub-card">

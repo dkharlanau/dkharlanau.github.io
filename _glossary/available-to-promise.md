@@ -35,6 +35,7 @@ sitemap: false
 
     <h2>Why it matters</h2>
     <p>ATP is often mistaken for inventory on hand. In SAP, ATP checks rules-based availability that may exclude blocked stock, include inbounds, or respect allocations.</p>
+    <p>A confirmation depends on the check context. Compare the plant, requested date and quantity before treating two results as equivalent.</p>
 
     <h2>Related terms</h2>
     <ul>

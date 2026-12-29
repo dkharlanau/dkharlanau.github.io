@@ -22,7 +22,7 @@ dataset_detail_page: true
   </div>
 </div>
 
-<div class="neub-card dataset-entry-lead">Replace rigid, manual, or mechanical approaches with more flexible, informational, or automated ones.</div>
+<div class="neub-card dataset-entry-lead"><strong>Purpose</strong> · <span data-record-field="intent">Replace rigid, manual, or mechanical approaches with more flexible, informational, or automated ones.</span></div>
 
 <div class="dataset-grid dataset-grid--wide">
   <div class="neub-card">

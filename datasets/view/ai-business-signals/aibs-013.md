@@ -23,7 +23,7 @@ dataset_detail_page: true
   </div>
 </div>
 
-<div class="neub-card dataset-entry-lead">Show that modular AI architecture is emerging as an explicit enterprise design principle, not just an engineering preference.</div>
+<div class="neub-card dataset-entry-lead"><strong>Purpose</strong> · <span data-record-field="intent">Show that modular AI architecture is emerging as an explicit enterprise design principle, not just an engineering preference.</span></div>
 
 <div class="dataset-grid dataset-grid--wide">
   <div class="neub-card">

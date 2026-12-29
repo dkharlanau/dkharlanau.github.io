@@ -22,7 +22,7 @@ dataset_detail_page: true
   </div>
 </div>
 
-<div class="neub-card dataset-entry-lead">Turn a messy situation into a solvable TRIZ problem by expressing it as a trade-off between two parameters.</div>
+<div class="neub-card dataset-entry-lead"><strong>Purpose</strong> · <span data-record-field="intent">Turn a messy situation into a solvable TRIZ problem by expressing it as a trade-off between two parameters.</span></div>
 
 <div class="dataset-grid dataset-grid--wide">
   <div class="neub-card">

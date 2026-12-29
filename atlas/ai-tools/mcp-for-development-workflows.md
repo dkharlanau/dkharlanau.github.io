@@ -52,6 +52,7 @@ related:
 </header>
 
 <div class="note-body">
+    <p>The practical boundary is what the server can do with its credentials. Compare a request to list files with a request to replace one.</p>
 <h2>Separate the connection from the authority</h2>
 <p>The Model Context Protocol (MCP) gives an application a common way to discover and invoke tools and access context from a server. That connection does not decide whether a particular user may read a repository, open a pull request or deploy a change. The host, server and underlying service each have controls to enforce.</p>
 <p>The MCP 2026-07-28 specification describes transport-level authorization for HTTP servers when authorization is supported, and recommends human visibility and the ability to deny tool calls. It does not make authorization mandatory for every implementation or guarantee that a client has enabled an approval prompt. Check the actual host configuration, server behavior and backend permissions.</p>

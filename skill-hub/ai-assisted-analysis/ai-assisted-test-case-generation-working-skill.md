@@ -6,6 +6,7 @@ permalink: /skill-hub/ai-assisted-analysis/ai-assisted-test-case-generation-work
 last_modified_at: 2026-06-12
 status: reviewed
 verified: true
+evidence_urls: ["/scenarios/master-data-issues-blocking-sales-orders/"]
 ---
 
 <nav class="breadcrumbs" aria-label="Breadcrumb">
@@ -21,6 +22,7 @@ verified: true
   <p class="eyebrow">Skill Hub — AI-Assisted Analysis</p>
   <h1>AI-Assisted Test Case Generation</h1>
   <p class="lead">Generate structured test cases with AI assistance, then validate coverage, edge cases, and traceability before adding them to a test plan.</p>
+  <p><strong>Example</strong> · Turn the <a href="{{ page.evidence_urls.first | escape }}">blocked sales order</a> into a pair of tests. Hold the customer constant, vary the sales area and specify the evidence expected in each run.</p>
 
   <section>
     <h2>What this skill is for</h2>

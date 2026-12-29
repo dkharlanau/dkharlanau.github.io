@@ -36,6 +36,7 @@ sitemap: false
 
     <h2>Why it matters</h2>
     <p>AMS is where operational memory is built or lost. Stable support depends on clean documentation, repeatable diagnostics, and controlled change processes.</p>
+    <p>For a recurring ticket, check who restores service, who owns the cause and who can approve a permanent change. The split depends on the support agreement.</p>
 
     <h2>Related terms</h2>
     <ul>

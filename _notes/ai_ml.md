@@ -17,11 +17,14 @@ further_reading:
     url: "/notes/composable-erp/"
   - label: "Deliver SAP mini apps that close process gaps fast"
     url: "/notes/tools-mini-apps/"
+evidence_urls: ["/atlas/ai-operations/ai-ml-sidecars-for-sap/"]
 ---
 
 Enterprise systems like SAP were designed as **deterministic machines**. Their strength is predictability: every transaction posts the same way, every document follows strict rules. But the world is shifting — demand forecasts, delivery risks, and customer churn are not rules, they are **probabilities**. And this is where AI and ML come in.
 
 This difference — rules vs. probabilities — explains why we cannot just “drop” AI into the ERP core. **Determinism does not tolerate uncertainty.** 
+
+For example, a suggestion to route an incident to a queue and permission to change the incident are separate decisions. The [sidecar design guide]({{ page.evidence_urls.first | escape }}) shows where to keep that boundary.
 
 ## Is It Worth It? When AI/ML Makes Sense (and When It Doesn’t)
 

@@ -22,7 +22,7 @@ dataset_detail_page: true
   </div>
 </div>
 
-<div class="neub-card dataset-entry-lead">Force breakthrough ideas by pushing a system parameter to an extreme and observing what must change to make it work.</div>
+<div class="neub-card dataset-entry-lead"><strong>Purpose</strong> · <span data-record-field="intent">Force breakthrough ideas by pushing a system parameter to an extreme and observing what must change to make it work.</span></div>
 
 <div class="dataset-grid dataset-grid--wide">
   <div class="neub-card">

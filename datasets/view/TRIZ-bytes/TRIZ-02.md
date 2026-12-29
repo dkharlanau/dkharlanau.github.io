@@ -22,7 +22,7 @@ dataset_detail_page: true
   </div>
 </div>
 
-<div class="neub-card dataset-entry-lead">Remove or isolate a problematic or volatile part so the rest of the system can stay stable and simple.</div>
+<div class="neub-card dataset-entry-lead"><strong>Purpose</strong> · <span data-record-field="intent">Remove or isolate a problematic or volatile part so the rest of the system can stay stable and simple.</span></div>
 
 <div class="dataset-grid dataset-grid--wide">
   <div class="neub-card">

@@ -6,6 +6,7 @@ permalink: /skill-hub/dama-dmbok/master-data-management-working-skill/
 last_modified_at: 2026-06-09
 status: reviewed
 verified: true
+evidence_urls: ["/scenarios/vendor-supplier-master-data-procurement-issues/"]
 ---
 
 <nav class="breadcrumbs" aria-label="Breadcrumb">
@@ -21,6 +22,7 @@ verified: true
   <p class="eyebrow">Skill Hub — DAMA / Data</p>
   <h1>Master Data Management Working Skill</h1>
   <p class="lead">Map master data domains, identify duplication and fragmentation, define golden record logic, and design replication governance.</p>
+  <p><strong>Example</strong> · Use the <a href="{{ page.evidence_urls.first | escape }}">supplier case</a> to assign ownership of the general record and its purchasing organization data. Identify who confirms that the buyer can use it.</p>
 
   <section>
     <h2>What this skill is for</h2>

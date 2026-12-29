@@ -22,7 +22,7 @@ dataset_detail_page: true
   </div>
 </div>
 
-<div class="neub-card dataset-entry-lead">Offset negative forces or constraints by introducing compensating mechanisms instead of fighting them directly.</div>
+<div class="neub-card dataset-entry-lead"><strong>Purpose</strong> · <span data-record-field="intent">Offset negative forces or constraints by introducing compensating mechanisms instead of fighting them directly.</span></div>
 
 <div class="dataset-grid dataset-grid--wide">
   <div class="neub-card">

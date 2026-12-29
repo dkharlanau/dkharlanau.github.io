@@ -7,6 +7,7 @@ permalink: /skill-hub/productivity-execution-control/
 last_modified_at: 2026-09-10
 status: reviewed
 verified: true
+content_model: "landing_page"
 ---
 
 <nav class="breadcrumbs" aria-label="Breadcrumb">

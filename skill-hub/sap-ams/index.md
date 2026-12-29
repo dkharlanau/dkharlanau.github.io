@@ -7,6 +7,7 @@ permalink: /skill-hub/sap-ams/
 last_modified_at: 2026-08-16
 status: reviewed
 verified: true
+content_model: "landing_page"
 ---
 
 <nav class="breadcrumbs" aria-label="Breadcrumb">

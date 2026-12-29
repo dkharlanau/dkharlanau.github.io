@@ -138,6 +138,8 @@ Test chunking against retrieval evals rather than copying a fixed token number f
 
 **Do not use a vector database when:** a small exact dataset, SQL query, key-value lookup, or normal search already solves the task.
 
+Check one failed query against the original paragraph. If the answer crosses a chunk boundary, repeat the search with that paragraph intact.
+
 ## Practice
 
 Create ten short documents. Ask five exact-term questions and five paraphrase questions. Record which cases lexical search solves. Only then add semantic similarity and compare the delta.

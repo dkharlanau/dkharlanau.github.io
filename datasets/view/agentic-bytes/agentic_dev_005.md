@@ -23,7 +23,7 @@ dataset_detail_page: true
   </div>
 </div>
 
-<div class="neub-card dataset-entry-lead">Understand how metadata turns raw text chunks into navigable, filterable, and trustworthy knowledge for agents.</div>
+<div class="neub-card dataset-entry-lead"><strong>Purpose</strong> · <span data-record-field="intent">Understand how metadata turns raw text chunks into navigable, filterable, and trustworthy knowledge for agents.</span></div>
 
 <div class="dataset-grid dataset-grid--wide">
   <div class="neub-card">

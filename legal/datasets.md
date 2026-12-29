@@ -25,6 +25,8 @@ That means:
 - ✅ Attribution must include a **source link** to the canonical dataset URL
 - ❌ You cannot use the datasets for **commercial** purposes without permission
 
+For example, if you used one record from a collection, check its individual page for the title, creator and applicable limitations before preparing the citation.
+
 ## How to cite
 
 **An individual dataset on this site:** Give the author, the title, a link to the specific dataset page or raw file you used, and the license. If you relied on particular bytes, include a version or commit when available. Do not use the collection or archive DOI as the identifier of a live item.

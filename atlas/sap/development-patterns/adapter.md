@@ -72,7 +72,12 @@ If a provider uses internal commits or returns data with different meaning, an a
 
 ## Short technical specification
 
-> Pattern: Adapter | Port: ZIF_BP_GATEWAY | Provider: legacy FM OR released API | Input/Output: stable DTO | Failures: mapped explicitly | Transaction: explicitly agreed for each provider and caller.
+- **Pattern** · Adapter
+- **Port** · `ZIF_BP_GATEWAY`
+- **Provider** · legacy FM OR released API
+- **Input/Output** · stable DTO
+- **Failures** · mapped explicitly
+- **Transaction** · explicitly agreed for each provider and caller.
 
 **Where it fits:** ABAP Cloud: a wrapper does not magically make an unreleased SAP object permitted. Verify released APIs and the deployment model. For a RAP business object, evaluate the supported consumption interface and its behavior and transaction rules rather than assuming direct table access is equivalent.
 

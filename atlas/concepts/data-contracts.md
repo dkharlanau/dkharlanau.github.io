@@ -1,7 +1,7 @@
 ---
 layout: default
 title: "Data Contracts"
-description: "A data contract defines the data a producer promises to provide, what it means, how reliable it should be, and how consumers can depend on it as the interface evolves."
+description: "Set expectations for data meaning, reliability and change. See what producers promise and how consumers can detect a broken contract."
 tags:
   - concept
   - sap-master-data

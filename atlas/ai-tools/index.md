@@ -17,6 +17,7 @@ related:
   - /atlas/ai-tools/ai-coding-agents-landscape/
   - /atlas/ai-tools/mcp-for-development-workflows/
   - /skill-hub/ai-assisted-development/
+content_model: "landing_page"
 ---
 
 <nav class="breadcrumbs" aria-label="Breadcrumb">

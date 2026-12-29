@@ -23,7 +23,7 @@ dataset_detail_page: true
   </div>
 </div>
 
-<div class="neub-card dataset-entry-lead">Use current enterprise survey data to anchor conversations about AI rollout, skills gaps, and data readiness in large organizations.</div>
+<div class="neub-card dataset-entry-lead"><strong>Purpose</strong> · <span data-record-field="intent">Use current enterprise survey data to anchor conversations about AI rollout, skills gaps, and data readiness in large organizations.</span></div>
 
 <div class="dataset-grid dataset-grid--wide">
   <div class="neub-card">

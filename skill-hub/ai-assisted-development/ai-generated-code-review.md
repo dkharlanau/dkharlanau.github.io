@@ -6,6 +6,7 @@ permalink: /skill-hub/ai-assisted-development/ai-generated-code-review/
 last_modified_at: 2026-06-13
 status: reviewed
 verified: true
+evidence_urls: ["/atlas/ai-tools/ai-code-review-agents/"]
 ---
 
 <nav class="breadcrumbs" aria-label="Breadcrumb">
@@ -21,6 +22,7 @@ verified: true
   <p class="eyebrow">Skill Hub — AI-Assisted Development</p>
   <h1>AI-generated code review</h1>
   <p class="lead">Review AI-authored changes before merge: diff inspection, tests, security checks, public/private boundaries, architecture drift, and final merge checklist.</p>
+  <p><strong>Example</strong> · Apply the <a href="{{ page.evidence_urls.first | escape }}">code review guide</a> to a patch that changes access rules. Request a failing test for an unauthorized caller and rerun it against the patch.</p>
 
   <section>
     <h2>What this skill is for</h2>

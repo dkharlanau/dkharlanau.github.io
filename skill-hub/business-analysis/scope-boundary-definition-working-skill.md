@@ -6,6 +6,7 @@ permalink: /skill-hub/business-analysis/scope-boundary-definition-working-skill/
 last_modified_at: 2026-06-12
 status: reviewed
 verified: true
+evidence_urls: ["/scenarios/invoice-verification-three-way-match-delays/"]
 ---
 
 <nav class="breadcrumbs" aria-label="Breadcrumb">
@@ -21,6 +22,7 @@ verified: true
   <p class="eyebrow">Skill Hub — Business Analysis</p>
   <h1>Scope Boundary Definition Working Skill</h1>
   <p class="lead">Define what is in scope, what is out of scope, and what sits at the boundary so that projects do not drift into adjacent problems.</p>
+  <p><strong>Example</strong> · In the <a href="{{ page.evidence_urls.first | escape }}">blocked invoice</a>, agree whether the team is explaining a block, correcting a receipt or authorizing payment. Name a separate owner for each decision.</p>
 
   <section>
     <h2>What this skill is for</h2>

@@ -36,6 +36,8 @@ cases
 
 The dataset mixes classification, extraction, no-evidence behavior, routing, and permission handling.
 
+Check one recorded response against its expected decision by hand. Then raise the quality floor and identify the first profile it rules out.
+
 ## Run it
 
 ```bash

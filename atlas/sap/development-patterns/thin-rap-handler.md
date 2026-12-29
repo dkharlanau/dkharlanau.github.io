@@ -74,7 +74,12 @@ For a hypothetical travel request with an invalid customer, the pure policy retu
 
 ## Short technical specification
 
-> Pattern: Thin RAP Handler | Entry: behavior pool | Delegate: testable pure policy | Failure: FAILED/REPORTED | Transaction owner: RAP | Forbidden operations: no EML MODIFY in validation, no COMMIT in handler.
+- **Pattern** · Thin RAP Handler
+- **Entry** · behavior pool
+- **Delegate** · testable pure policy
+- **Failure** · FAILED/REPORTED
+- **Transaction owner** · RAP
+- **Forbidden operations** · no EML MODIFY in validation, no COMMIT in handler.
 
 **Where it fits:** SAP provides RAP behavior contracts and ABP auxiliary classes for appropriate reuse. The exact available implementation types and support vary by edition/release. CAP hooks have different execution semantics and must not be treated as identical to RAP determinations and validations.
 

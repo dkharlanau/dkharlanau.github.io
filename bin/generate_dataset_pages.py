@@ -62,6 +62,42 @@ def esc(s: Any) -> str:
     return html.escape("" if s is None else str(s), quote=True)
 
 
+def entry_lead(dataset: str, entry_id: str, summary: str, raw_json: str) -> str:
+    """Expose the record's own intent or decision before the interactive reader."""
+    try:
+        record = json.loads(raw_json)
+    except ValueError:
+        record = {}
+    record = record if isinstance(record, dict) else {}
+    question = record.get("decision_question")
+    questions = record.get("design_question")
+    if isinstance(questions, list) and len(questions) == 1:
+        question = questions[0]
+
+    lead = esc(summary)
+    if summary and record.get("intent") == summary:
+        lead = f'<strong>Purpose</strong> · <span data-record-field="intent">{lead}</span>'
+    elif isinstance(question, str) and question.strip():
+        prompt = "Use this question to review the design" if dataset == "ams" else "Use this question to frame the decision"
+        if summary == record.get("hook"):
+            lead = f'<span data-record-field="hook">{lead}</span>'
+        key = "decision_question" if question == record.get("decision_question") else "design_question"
+        lead += f'<p><strong>{prompt}</strong></p><p data-record-field="{key}">{esc(question)}</p>'
+    else:
+        purpose = {
+            ("ams", "ams-001"): "Use this chat template to collect the facts needed to open a support ticket.",
+            ("ams", "ams-002"): "Use this metric set to agree which decision each indicator should trigger.",
+            ("ams", "ams-003"): "Use this model to decide which changes belong in the SAP core and which can evolve separately.",
+            ("ams", "ams-005"): "Use this review to pick a recurring support task to eliminate and measure the work saved.",
+            ("DAMA", "mdg_ai_reasoning_prompt_schema_v0_1"): "Use this schema to check whether a proposed decision follows the supplied governance rules.",
+            ("DAMA", "mdg_migration_sequence_playbook_v0_1"): "Use this playbook to plan the move to MDG and S/4HANA and check for drift after cutover.",
+            ("TRIZ-bytes", "TRIZ-XX"): "Use this blank template to record a contradiction, a proposed solution and a case where it would fail.",
+        }.get((dataset, entry_id))
+        if purpose:
+            lead = esc(purpose)
+    return f'<div class="neub-card dataset-entry-lead">{lead}</div>\n\n' if lead else ""
+
+
 def research_references(raw_json_text: str) -> str:
     """Render explicit research sources as links, preserving their evidence boundary."""
     try:
@@ -314,7 +350,7 @@ def main(*, preserve_landing: bool = False) -> int:
         "<div class=\"dataset-hero\">\n"
         "  <p class=\"eyebrow\">Datasets</p>\n"
         "  <h1 class=\"dataset-hero__title\">Search all bytes</h1>\n"
-        "  <p class=\"lead\">Fast client-side search across all collections. Filter by dataset and entity type.</p>\n"
+        "  <p class=\"lead\">Use this search to find a record by ID, title or tag. Filter by collection and entity type.</p>\n"
         "  <div class=\"dataset-actions\">\n"
         "    <a class=\"button\" href=\"/datasets/\">All datasets</a>\n"
         "    <a class=\"button button--secondary\" href=\"/datasets/types/\">Browse by type</a>\n"
@@ -451,7 +487,7 @@ def main(*, preserve_landing: bool = False) -> int:
         "<div class=\"dataset-hero\">\n"
         "  <p class=\"eyebrow\">Datasets</p>\n"
         "  <h1 class=\"dataset-hero__title\">Browse by type</h1>\n"
-        "  <p class=\"lead\">Entity types are normalized so tools and readers can navigate across collections.</p>\n"
+        "  <p class=\"lead\">Use this directory to find records with the same structure across collections.</p>\n"
         "  <div class=\"dataset-actions\">\n"
         "    <a class=\"button\" href=\"/datasets/\">All datasets</a>\n"
         "    <a class=\"button button--secondary\" href=\"/datasets/search/\">Search all</a>\n"
@@ -497,7 +533,7 @@ def main(*, preserve_landing: bool = False) -> int:
             "<div class=\"dataset-hero\">\n"
             "  <p class=\"eyebrow\">Type</p>\n"
             f"  <h1 class=\"dataset-hero__title\">{esc(t_name)}</h1>\n"
-            f"  <p class=\"lead\">{len(t_sorted)} entries across multiple collections.</p>\n"
+            f"  <p class=\"lead\">Use this list to compare {len(t_sorted)} records of the same type. Open a record to inspect its JSON.</p>\n"
             "  <div class=\"dataset-actions\">\n"
             "    <a class=\"button\" href=\"/datasets/types/\">All types</a>\n"
             "    <a class=\"button button--secondary\" href=\"/datasets/search/\">Search all</a>\n"
@@ -668,7 +704,7 @@ def main(*, preserve_landing: bool = False) -> int:
                 f"    <a class=\"button button--secondary\" href=\"/datasets/{esc(dataset_name)}/\">Back to list</a>\n"
                 "  </div>\n"
                 "</div>\n\n"
-                + (f"<div class=\"neub-card dataset-entry-lead\">{esc(summary)}</div>\n\n" if summary else "")
+                + entry_lead(dataset_name, entry_id, summary, raw_json_text)
                 + "<div class=\"dataset-grid dataset-grid--wide\">\n"
                 "  <div class=\"neub-card\">\n"
                 "    <h2>License &amp; citation</h2>\n"

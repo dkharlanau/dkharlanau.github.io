@@ -8,6 +8,7 @@ verified: false
 robots: noindex,follow
 sitemap: false
 hide_global_cta: true
+tags: ["SAP credit management", "credit risk", "solution architecture"]
 ---
 <style>@media(max-width:600px){.credit-notes table,.credit-notes tbody,.credit-notes tr,.credit-notes th,.credit-notes td{min-width:0!important;max-width:100%;box-sizing:border-box;overflow-wrap:anywhere}.credit-notes .table-scroll{overflow:visible}.credit-notes table,.credit-notes tbody,.credit-notes tr,.credit-notes th,.credit-notes td{display:block;width:100%}.credit-notes thead{display:none}.credit-notes tr{margin:1rem 0;border:1px solid #dce1e8;border-radius:.5rem}.credit-notes td[data-label]::before{content:attr(data-label);display:block;font-weight:600;margin-bottom:.25rem}.credit-notes td,.credit-notes th{padding:.75rem!important;white-space:normal}}</style>
 {% assign graph = site.data.labs.enterprise_context.graphs.credit %}
@@ -76,7 +77,7 @@ hide_global_cta: true
     <header><p class="research-canvas__eyebrow">Test / operate / explain</p><h2>Prove the design against cross-branch and cross-system failures.</h2><p>For every test, record expected credit account, segment, check step, exposure source, response, document status and audit evidence. Use synthetic data in public examples.</p></header>
     <ol>{% for case in graph.business_architecture.acceptance_tests %}<li>{{ case }}</li>{% endfor %}</ol>
 <p><strong>Operational KPIs:</strong> blocked-order value and age; time to resolve a documented credit decision; manual releases by reason; exposure mismatches; delayed or duplicate commitments; credit losses; and order flow. A lower number of blocked orders is not evidence of a better policy if risk or uncontrolled overrides increase.</p>
-<div class="research-canvas__boundary"><span class="material-symbols-outlined" aria-hidden="true">record_voice_over</span><p><strong>60-second architect answer:</strong> I would first identify who owns the credit risk across the legal entities and branches. Then I would compare one shared segment, independent regional limits and a hybrid main-and-subsegment model. For a buyer group, I would also examine credit-account relationships. Next, I would design the SD, FI-AR, BP and external-channel integrations and agree who may approve exceptions. Finally, I would test group-limit breaches, payments, retries and outages. My goal is to support valid sales without exposing the business to unapproved credit risk.</p></div>
+<div class="research-canvas__boundary"><span class="material-symbols-outlined" aria-hidden="true">record_voice_over</span><p><strong>60-second architect answer:</strong> I would first identify who owns the credit risk across the legal entities and branches. Then I would compare one shared segment, independent regional limits and a hybrid main-and-subsegment model. For a buyer group, I would also examine credit-account relationships. Next, I would design the SD, FI-AR, BP and external-channel integrations and agree who may approve exceptions. Finally, I would test group-limit breaches, payments, retries and outages. The practical conclusion is to test who can release a blocked order when an exposure update is late. My goal is to support valid sales without exposing the business to unapproved credit risk.</p></div>
   </section>
 
 

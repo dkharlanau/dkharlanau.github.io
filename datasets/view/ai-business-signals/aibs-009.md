@@ -23,7 +23,7 @@ dataset_detail_page: true
   </div>
 </div>
 
-<div class="neub-card dataset-entry-lead">Separate durable agentic AI signals from hype and show where enterprise teams should be selective.</div>
+<div class="neub-card dataset-entry-lead"><strong>Purpose</strong> · <span data-record-field="intent">Separate durable agentic AI signals from hype and show where enterprise teams should be selective.</span></div>
 
 <div class="dataset-grid dataset-grid--wide">
   <div class="neub-card">

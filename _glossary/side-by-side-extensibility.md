@@ -35,6 +35,7 @@ sitemap: false
 
     <h2>Why it matters</h2>
     <p>Side-by-side extensions can be upgraded, replaced, and scaled independently of the core ERP. They rely on stable APIs and clear data contracts.</p>
+    <p>Check what happens if the external service fails after SAP saves a document. Define the retry owner and the transaction boundary before choosing the extension.</p>
 
     <h2>Related terms</h2>
     <ul>

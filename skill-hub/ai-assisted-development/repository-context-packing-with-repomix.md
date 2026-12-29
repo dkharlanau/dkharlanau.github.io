@@ -6,6 +6,7 @@ permalink: /skill-hub/ai-assisted-development/repository-context-packing-with-re
 last_modified_at: 2026-06-13
 status: reviewed
 verified: true
+evidence_urls: ["/atlas/ai-tools/repomix-for-ai-codebase-analysis/"]
 ---
 
 <nav class="breadcrumbs" aria-label="Breadcrumb">
@@ -21,6 +22,7 @@ verified: true
   <p class="eyebrow">Skill Hub — AI-Assisted Development</p>
   <h1>Repository context packing with Repomix</h1>
   <p class="lead">Package selected repo context, analyze architecture, discover weak spots, and generate a safe implementation plan.</p>
+  <p><strong>Example</strong> · Follow the <a href="{{ page.evidence_urls.first | escape }}">Repomix walkthrough</a> with a single failing test. Inspect the file list for the caller, its contract and the fixture before sharing the snapshot.</p>
 
   <section>
     <h2>What this skill is for</h2>

@@ -35,7 +35,7 @@ author: Dzmitryi Kharlanau
     <p class="note-subtitle">The process map, checkpoint table, diagnostic method, and evidence checklist now live on one canonical Order-to-Cash page.</p>
   </header>
   <div class="note-body">
-    <p>This route is kept so old links do not break. Continue with <a href="/atlas/concepts/order-to-cash/"><strong>SAP Order-to-Cash Process</strong></a>. Keeping the explanation and map together removes duplicate reading and gives one place to maintain the process chain.</p>
+    <p>This legacy page is not a separate version of the map. Continue with <a href="/atlas/concepts/order-to-cash/"><strong>SAP Order-to-Cash Process</strong></a>. Keeping the explanation and map together removes duplicate reading and gives one place to maintain the process chain.</p>
   </div>
   {% include atlas/author-block.html %}
   {% include atlas/disclaimer.html %}

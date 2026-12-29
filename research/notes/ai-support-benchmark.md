@@ -8,6 +8,7 @@ verified: false
 robots: noindex,follow
 sitemap: false
 hide_global_cta: true
+tags: ["SAP support", "AI evaluation", "benchmarks"]
 ---
 
 <article class="section note-detail atlas-page">

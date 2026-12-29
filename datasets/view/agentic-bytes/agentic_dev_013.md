@@ -23,7 +23,7 @@ dataset_detail_page: true
   </div>
 </div>
 
-<div class="neub-card dataset-entry-lead">Understand different types of agent memory and how to use them without creating confusion, drift, or privacy risks.</div>
+<div class="neub-card dataset-entry-lead"><strong>Purpose</strong> · <span data-record-field="intent">Understand different types of agent memory and how to use them without creating confusion, drift, or privacy risks.</span></div>
 
 <div class="dataset-grid dataset-grid--wide">
   <div class="neub-card">

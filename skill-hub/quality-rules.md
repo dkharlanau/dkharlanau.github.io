@@ -6,6 +6,7 @@ permalink: /skill-hub/quality-rules/
 last_modified_at: 2026-06-09
 status: reviewed
 verified: true
+evidence_urls: ["/scenarios/master-data-issues-blocking-sales-orders/"]
 ---
 
 <nav class="breadcrumbs" aria-label="Breadcrumb">
@@ -20,6 +21,7 @@ verified: true
   <p class="eyebrow">Skill Hub — Foundation</p>
   <h1>Quality Rules</h1>
   <p class="lead">What makes a Skill Hub page good or bad. Use these rules when creating, reviewing, or editing skill pages.</p>
+  <p><strong>Example</strong> · Test a draft skill against the <a href="{{ page.evidence_urls.first | escape }}">blocked sales order</a>. A reader should be able to identify the missing observation and explain why a change would be premature.</p>
 
   <section>
     <h2>Good page criteria</h2>

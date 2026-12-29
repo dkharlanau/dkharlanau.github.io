@@ -22,7 +22,7 @@ dataset_detail_page: true
   </div>
 </div>
 
-<div class="neub-card dataset-entry-lead">Absorb shocks and uncertainty by building safety buffers into the system before failures occur.</div>
+<div class="neub-card dataset-entry-lead"><strong>Purpose</strong> · <span data-record-field="intent">Absorb shocks and uncertainty by building safety buffers into the system before failures occur.</span></div>
 
 <div class="dataset-grid dataset-grid--wide">
   <div class="neub-card">

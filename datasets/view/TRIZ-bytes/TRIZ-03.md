@@ -22,7 +22,7 @@ dataset_detail_page: true
   </div>
 </div>
 
-<div class="neub-card dataset-entry-lead">Allow different parts of a system to have different properties instead of forcing uniformity everywhere.</div>
+<div class="neub-card dataset-entry-lead"><strong>Purpose</strong> · <span data-record-field="intent">Allow different parts of a system to have different properties instead of forcing uniformity everywhere.</span></div>
 
 <div class="dataset-grid dataset-grid--wide">
   <div class="neub-card">

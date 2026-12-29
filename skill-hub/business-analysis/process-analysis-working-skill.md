@@ -6,6 +6,7 @@ permalink: /skill-hub/business-analysis/process-analysis-working-skill/
 last_modified_at: 2026-06-09
 status: reviewed
 verified: true
+evidence_urls: ["/scenarios/invoice-verification-three-way-match-delays/"]
 ---
 
 <nav class="breadcrumbs" aria-label="Breadcrumb">
@@ -21,6 +22,7 @@ verified: true
   <p class="eyebrow">Skill Hub — Business Analysis</p>
   <h1>Process Analysis Working Skill</h1>
   <p class="lead">Map how work actually happens, where it breaks, and who owns each step — so improvements fix reality, not documentation.</p>
+  <p><strong>Example</strong> · Trace the <a href="{{ page.evidence_urls.first | escape }}">blocked invoice</a> from order to receipt to invoice. Mark where the discrepancy appeared separately from where the block became visible.</p>
 
   <section>
     <h2>What this skill is for</h2>

@@ -6,6 +6,7 @@ permalink: /skill-hub/dama-dmbok/reference-data-management-working-skill/
 last_modified_at: 2026-06-09
 status: reviewed
 verified: true
+evidence_urls: ["/atlas/ai-operations/prompts-agents-graphs/sap-business-partner-change-case/"]
 ---
 
 <nav class="breadcrumbs" aria-label="Breadcrumb">
@@ -21,6 +22,7 @@ verified: true
   <p class="eyebrow">Skill Hub — DAMA / Data</p>
   <h1>Reference Data Management Working Skill</h1>
   <p class="lead">Manage code lists, status values, and classification schemes. Prevent drift between systems. Design distribution and change control for reference data.</p>
+  <p><strong>Example</strong> · In the <a href="{{ page.evidence_urls.first | escape }}">Business Partner change</a>, test whether both systems interpret a changed code the same way on the effective date. Record the mapping owner.</p>
 
   <section>
     <h2>What this skill is for</h2>

@@ -6,6 +6,7 @@ permalink: /skill-hub/work-documentation-handover/status-update-writing-working-
 last_modified_at: 2026-06-12
 status: reviewed
 verified: true
+evidence_urls: ["/scenarios/idoc-api-integration-failures-ownership/"]
 ---
 
 <nav class="breadcrumbs" aria-label="Breadcrumb">
@@ -21,6 +22,7 @@ verified: true
   <p class="eyebrow">Skill Hub — Work Documentation and Handover</p>
   <h1>Status Update Writing Working Skill</h1>
   <p class="lead">Write a project status update that tells the truth about progress, risks, blockers, and next steps without hiding bad news.</p>
+  <p><strong>Example</strong> · For the <a href="{{ page.evidence_urls.first | escape }}">integration incident</a>, report the business impact, the last confirmed event and the time of the next update. Leave the restoration estimate open until an owner can support it.</p>
 
   <section>
     <h2>What this skill is for</h2>

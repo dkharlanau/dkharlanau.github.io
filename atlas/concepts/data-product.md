@@ -1,7 +1,7 @@
 ---
 layout: default
 title: "Data Product"
-description: "A data product is a managed data offering built for repeated consumption, with a clear purpose, interface, semantics, ownership, quality expectations, and lifecycle."
+description: "Define who owns a reusable data product, how consumers access it, what the fields mean and how to handle quality and lifecycle changes."
 tags:
   - concept
   - sap-master-data

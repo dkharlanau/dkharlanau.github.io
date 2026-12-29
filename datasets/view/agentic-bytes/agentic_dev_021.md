@@ -23,7 +23,7 @@ dataset_detail_page: true
   </div>
 </div>
 
-<div class="neub-card dataset-entry-lead">Learn to identify use cases where agents generate measurable business value, and avoid areas where they add complexity without payoff.</div>
+<div class="neub-card dataset-entry-lead"><strong>Purpose</strong> · <span data-record-field="intent">Learn to identify use cases where agents generate measurable business value, and avoid areas where they add complexity without payoff.</span></div>
 
 <div class="dataset-grid dataset-grid--wide">
   <div class="neub-card">

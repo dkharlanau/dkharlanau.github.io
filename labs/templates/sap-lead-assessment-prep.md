@@ -58,6 +58,8 @@ The workbook is generated and validated by the site build process before publica
 
 The workbook uses the current `_data/career/assessment_requirements.yml`, `_data/career/roadmap.yml`, and `/ai/career-factory.json`. Preparation status stays in the downloaded workbook; it is not uploaded to the site.
 
+One limitation of a coverage count is that it cannot show whether you can explain a decision. Pick a case, hide the answer and name the observation that would change your diagnosis.
+
 ## How to prepare
 
 1. Open **Required Topics** and filter to **P1**.

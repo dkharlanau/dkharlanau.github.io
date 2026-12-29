@@ -70,6 +70,16 @@ async function inspect(width,js,scheme){
   await settle(page);
   if(js&&scheme==='light')await snap('entry');
   if(!before){
+    const links=await page.locator('.ecg-decision-columns > div > p > a:only-child').evaluateAll(items=>
+      items.map(a=>{
+        const box=a.getBoundingClientRect(), previous=a.parentElement.previousElementSibling?.getBoundingClientRect();
+        return {path:a.pathname, size:parseFloat(getComputedStyle(a).fontSize),
+          inFlow:box.left>=0&&box.right<=innerWidth+1&&(!previous||box.top>=previous.bottom-1)};
+      }));
+    for(const key of ['pricing','credit','billing']){
+      const link=links.find(item=>item.path===hub+key+'/');
+      verify(link&&link.size>=14&&link.inFlow,tag,'visible decision destination',key,link);
+    }
     await page.locator('a[href="'+anchor+'"]').first().click();
     await page.waitForURL(baseUrl+route+anchor);
     await check(page,tag+'-link-click');

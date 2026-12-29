@@ -22,7 +22,7 @@ dataset_detail_page: true
   </div>
 </div>
 
-<div class="neub-card dataset-entry-lead">Maximize value creation by ensuring the system is always performing useful work instead of waiting or idling.</div>
+<div class="neub-card dataset-entry-lead"><strong>Purpose</strong> · <span data-record-field="intent">Maximize value creation by ensuring the system is always performing useful work instead of waiting or idling.</span></div>
 
 <div class="dataset-grid dataset-grid--wide">
   <div class="neub-card">

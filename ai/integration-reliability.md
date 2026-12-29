@@ -5,5 +5,6 @@ description: "Canonical AI routing page for SAP integration reliability, AIF, ID
 permalink: /ai/integration-reliability/
 intent_id: integration-reliability
 last_modified_at: 2026-04-20
+content_model: "landing_page"
 ---
 {% include ai-intent-page.html %}

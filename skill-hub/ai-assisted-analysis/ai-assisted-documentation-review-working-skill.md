@@ -6,6 +6,7 @@ permalink: /skill-hub/ai-assisted-analysis/ai-assisted-documentation-review-work
 last_modified_at: 2026-06-12
 status: reviewed
 verified: true
+evidence_urls: ["/atlas/ai-operations/ai-ready-process-documentation/"]
 ---
 
 <nav class="breadcrumbs" aria-label="Breadcrumb">
@@ -21,6 +22,7 @@ verified: true
   <p class="eyebrow">Skill Hub — AI-Assisted Analysis</p>
   <h1>AI-Assisted Documentation Review</h1>
   <p class="lead">Use AI to accelerate documentation review while keeping human judgment in control of every finding, producing a structured review report.</p>
+  <p><strong>Example</strong> · Apply the <a href="{{ page.evidence_urls.first | escape }}">process documentation guide</a> to a draft runbook. Highlight any instruction to retry a message that omits the check for prior processing.</p>
 
   <section>
     <h2>What this skill is for</h2>

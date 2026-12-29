@@ -22,7 +22,7 @@ dataset_detail_page: true
   </div>
 </div>
 
-<div class="neub-card dataset-entry-lead">Mdg Ai Reasoning Prompt Schema V0 1</div>
+<div class="neub-card dataset-entry-lead">Use this schema to check whether a proposed decision follows the supplied governance rules.</div>
 
 <div class="dataset-grid dataset-grid--wide">
   <div class="neub-card">

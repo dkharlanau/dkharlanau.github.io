@@ -15,6 +15,7 @@ related:
   - /atlas/
   - /atlas/ai-operations/
   - /atlas/data-quality/
+content_model: "landing_page"
 ---
 
 <nav class="breadcrumbs" aria-label="Breadcrumb">

@@ -6,6 +6,7 @@ permalink: /skill-hub/productivity-execution-control/blocker-escalation-working-
 last_modified_at: 2026-06-12
 status: reviewed
 verified: true
+evidence_urls: ["/scenarios/invoice-verification-three-way-match-delays/"]
 ---
 
 <nav class="breadcrumbs" aria-label="Breadcrumb">
@@ -21,6 +22,7 @@ verified: true
   <p class="eyebrow">Skill Hub — Productivity and Execution Control</p>
   <h1>Blocker Escalation Working Skill</h1>
   <p class="lead">Escalate a blocked task to the right person with the right context so the blocker is removed quickly, without blame, and without the recipient having to ask for information that was already available.</p>
+  <p><strong>Example</strong> · Escalate the <a href="{{ page.evidence_urls.first | escape }}">blocked invoice</a> with the disputed quantity, the payment deadline and the receiving team’s specific decision. Avoid guessing whether payment will be released.</p>
 
   <section>
     <h2>What this skill is for</h2>

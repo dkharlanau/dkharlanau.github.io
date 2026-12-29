@@ -10,6 +10,8 @@ last_modified_at: 2026-10-05
 
 This personal lab uses AI for learning, analysis, retrieval, coding support, comparison, drafting, testing, and small technical experiments.
 
+For example, an assistant can draft a proposed correction to a synthetic order. Check the supporting record and require a person to decide whether the change should proceed.
+
 ## Guiding principles
 
 - **Human accountability:** AI output is input to a decision, not the owner of the decision.

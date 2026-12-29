@@ -45,6 +45,7 @@ sitemap: false
     <p><strong>Editorial review pending:</strong> this revision needs human SAP and tax-process review. The examples are synthetic.</p>
 
     <h2>Find the first wrong tax decision</h2>
+    <p>Describe the symptom at item level. Did the expected tax line disappear, did the rate differ, or did the amount change with the base? Compare against a known case before changing settings.</p>
     <p>A sales invoice has the wrong tax amount. A purchase order has no tax code. A billing document has the correct amount but cannot reach accounting. These are three different failures. Do not start by changing the tax rate.</p>
     <p>First identify the document, item, process and the point at which the result first becomes wrong. Compare the approved tax treatment with the actual document values, not just today's master data. The tax owner confirms the expected treatment; SAP records show what the system actually did.</p>
 

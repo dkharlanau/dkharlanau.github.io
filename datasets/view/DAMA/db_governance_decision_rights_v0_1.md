@@ -23,7 +23,7 @@ dataset_detail_page: true
   </div>
 </div>
 
-<div class="neub-card dataset-entry-lead">Decision Rights &amp; RACI for Master Data (Who decides what?)</div>
+<div class="neub-card dataset-entry-lead">Decision Rights &amp; RACI for Master Data (Who decides what?)<p><strong>Use this question to frame the decision</strong></p><p data-record-field="decision_question">How do we assign decision rights and responsibilities for master data changes so governance is enforceable and does not drift into bypass/shadow processes?</p></div>
 
 <div class="dataset-grid dataset-grid--wide">
   <div class="neub-card">

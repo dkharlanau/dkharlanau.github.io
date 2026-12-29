@@ -23,7 +23,7 @@ dataset_detail_page: true
   </div>
 </div>
 
-<div class="neub-card dataset-entry-lead">Learn how to prevent agents from being manipulated by user input or retrieved content, especially in RAG systems.</div>
+<div class="neub-card dataset-entry-lead"><strong>Purpose</strong> · <span data-record-field="intent">Learn how to prevent agents from being manipulated by user input or retrieved content, especially in RAG systems.</span></div>
 
 <div class="dataset-grid dataset-grid--wide">
   <div class="neub-card">

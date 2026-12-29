@@ -22,7 +22,7 @@ dataset_detail_page: true
   </div>
 </div>
 
-<div class="neub-card dataset-entry-lead">Accelerate execution by preparing critical elements in advance so the main action becomes simple and fast.</div>
+<div class="neub-card dataset-entry-lead"><strong>Purpose</strong> · <span data-record-field="intent">Accelerate execution by preparing critical elements in advance so the main action becomes simple and fast.</span></div>
 
 <div class="dataset-grid dataset-grid--wide">
   <div class="neub-card">

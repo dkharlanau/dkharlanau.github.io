@@ -6,6 +6,7 @@ permalink: /skill-hub/sap-ams/root-cause-analysis-working-skill/
 last_modified_at: 2026-06-09
 status: reviewed
 verified: true
+evidence_urls: ["/atlas/ai-operations/prompts-agents-graphs/sap-business-partner-change-case/"]
 ---
 
 <nav class="breadcrumbs" aria-label="Breadcrumb">
@@ -21,6 +22,7 @@ verified: true
   <p class="eyebrow">Skill Hub — SAP AMS / Operations</p>
   <h1>Root Cause Analysis</h1>
   <p class="lead">Separate symptoms from causes, trace defects to their entry point, and produce a correction and prevention plan.</p>
+  <p><strong>Example</strong> · Use the <a href="{{ page.evidence_urls.first | escape }}">Business Partner change</a> to test two explanations for stale data. What evidence distinguishes a missed delivery from a later overwrite?</p>
 
   <section>
     <h2>What this skill is for</h2>

@@ -22,7 +22,7 @@ dataset_detail_page: true
   </div>
 </div>
 
-<div class="neub-card dataset-entry-lead">Protect core elements while keeping the system lightweight and adaptable by adding flexible, minimal protective layers.</div>
+<div class="neub-card dataset-entry-lead"><strong>Purpose</strong> · <span data-record-field="intent">Protect core elements while keeping the system lightweight and adaptable by adding flexible, minimal protective layers.</span></div>
 
 <div class="dataset-grid dataset-grid--wide">
   <div class="neub-card">

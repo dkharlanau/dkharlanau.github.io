@@ -41,6 +41,7 @@ related:
   </header>
 
   <div class="note-body">
+    <p>If a support agent selects the wrong action, first locate the problem. Did it follow the wrong execution step, retrieve the wrong evidence or misunderstand a relationship in the business data?</p>
     <h2>The word is overloaded</h2>
     <p>A graph represents things and relationships. In a system design, first identify what each node and edge means: a permitted workflow transition, a business relationship, or evidence about a past event. These are different questions even when one underlying store supports all three views.</p>
     <div class="decision-table"><table><thead><tr><th>Graph</th><th>Nodes represent</th><th>Edges represent</th><th>Main question</th></tr></thead><tbody>

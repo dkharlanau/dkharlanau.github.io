@@ -6,9 +6,12 @@ permalink: /ai/certifications/
 sitemap: true
 last_modified_at: 2026-11-15
 hide_global_cta: true
+content_model: "dataset"
 ---
 
 # Certifications Dataset
+
+Use this table to check the issuer and date of a public credential. For example, compare the issue date with the course timeline before citing a certificate. The verification field links to the issuer where available. A missing date is a limitation of the public record. For course context, see the [learning timeline](/education/).
 
 Source: {{ site.data.certifications.source }}
 

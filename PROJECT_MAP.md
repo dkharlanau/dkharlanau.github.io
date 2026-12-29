@@ -9,6 +9,8 @@ Run from the repository root. These commands make no model calls and never push,
 
 | Question | Local command |
 |---|---|
+| Which publication warnings need work? | `scripts/site warnings --refresh` audits the current production build. Use `scripts/site warnings` to read the last snapshot. |
+| Where does a generated dataset page come from? | `scripts/site map /datasets/view/ams/ams-050/` identifies the record, manifest and generator. |
 | What did I change, including staged, unstaged and untracked paths? | `python3 scripts/site_map.py` |
 | What does the branch change? | `python3 scripts/site_map.py --base <local-ref>` |
 | Which routes load a shared asset? | `python3 scripts/site_map.py assets/css/article-engine.css` |
@@ -24,6 +26,14 @@ The map uses the normalized content model for Markdown and HTML sources with res
 Two disposable indexes live under `reports/local-review/`. `site-map.json` stores routes, template dependencies, incoming links and rendered resource references. `coverage.json` holds the Labs audit described in the repository at `scripts/article-engine/ARCHITECTURE.md`. Source content fingerprints include uncommitted changes. Built HTML uses size and nanosecond modification time. Use `--refresh` to force a scan. Checks and builds always run afresh. `impact.json` contains the latest plan and each run has separate logs. The ordinary terminal summary is usually sufficient. For a source dispute pass a single mechanism, matching evidence and missing inputs. For a visual dispute pass the actual screenshot. No token or billing estimate is inferred from file sizes.
 
 `visual` requires local Bundler dependencies, Playwright Core 1.55.0 and Chrome. It replaces the generated site in the current checkout. Keep a baseline in a separate output directory. Build the release-only downloads and structured metadata separately as described in AGENTS.md. The portable Decision Desk includes the skills and reference files. The repository scripts require the site checkout.
+
+### Review warnings on the Mac
+
+1. Build the checkout and run `scripts/site warnings --refresh`. The command requires a built `_site`. It never rebuilds the site or changes the baseline. An outstanding warning gives a nonzero exit and still produces a report.
+2. Save `reports/content-quality.json` outside the build, for example with `cp reports/content-quality.json reports/local-review/before.json`. Grouping uses the native rule, content model and owning directory. Use `--historical` for the older backlog. Use `--limit 5` to keep output short.
+3. Use `scripts/site map` on one representative path. Check the template and data first. A directory needs working destinations, a table needs field and usage guidance, and a worked example needs a relevant source. Preserve review and indexing flags. An illustrative case cannot verify a product claim.
+4. After a dataset change run `python3 bin/generate_dataset_pages.py --preserve-landing` and inspect the diff. After rebuilding, run `node tests/dataset_reader.browser.mjs _site` for the narrow header, structured fields, keyboard navigation and raw JSON fallback.
+5. Run `scripts/site warnings --refresh --before reports/local-review/before.json`. Review `reports/local-review/warnings.json` for resolved and introduced findings, missing pages, model changes and publication drift. The comparison uses the current baseline for both reports. Use the same baseline and quality configuration throughout. A changed model still needs a reader-task review. Compare the actual rendered output and run the normal publication gates separately.
 
 ## Product Architecture
 

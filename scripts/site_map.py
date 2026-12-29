@@ -111,6 +111,17 @@ def closure(initial, shared):
     return found
 
 
+def dataset_owners(path):
+    # The curated /datasets/ landing page is excluded by --preserve-landing.
+    match = re.fullmatch(r"datasets/view/([\w-]+)/([\w.-]+)\.md", path)
+    if not match and not re.fullmatch(r"datasets/(?:search|types/(?:[\w-]+/)?index)\.md", path):
+        return ()
+    owners = ("bin/generate_dataset_pages.py", "datasets/manifest.json")
+    if match:
+        owners += (f"datasets/{match[1]}/{match[2]}.json",)
+    return owners
+
+
 def collect(files, built):
     data = {p.relative_to(ROOT/"_data").with_suffix("").as_posix(): p.relative_to(ROOT).as_posix()
             for p in files if p.is_relative_to(ROOT/"_data")}
@@ -137,6 +148,10 @@ def collect(files, built):
         if page.permalink in pages:
             raise ValueError("Check duplicate permalink " + page.permalink)
         deps = refs(body, data)
+        deps.update(dataset_owners(rel))
+        links = {url for url, _ in quality.extract_links(page)}
+        if "page.evidence_urls.first" in body:
+            links.update(page.evidence_urls[:1])
         layout = page.frontmatter.get("layout")
         if layout:
             deps.add("_layouts/" + str(layout) + ".html")
@@ -147,7 +162,7 @@ def collect(files, built):
             if slug == "sales-order":
                 deps.update({"scripts/sales_order_projection.py", "scripts/article-engine/order.js"})
         pages[page.permalink] = dict(source=rel, title=page.title, status=page.status, layout=layout,
-                                     deps=deps, links=sorted({url for url, _ in quality.extract_links(page)
+                                     deps=deps, links=sorted({url for url in links
                                                             if url.startswith("/") and not url.startswith("//")}))
     affected, incoming, observed = defaultdict(list), defaultdict(list), defaultdict(list)
     for route, page in pages.items():
@@ -214,6 +229,9 @@ def checks(paths, routes):
     if any(p.startswith("labs/assessment/data/") for p in paths):
         commands["readiness"] = [sys.executable, "scripts/audit_assessment_promotion_readiness.py", "--check"]
         commands["evidence"] = [sys.executable, "scripts/generate_assessment_evidence_coverage.py", "--check"]
+    if any(p.startswith(("datasets/", "bin/generate_dataset_pages.py", "scripts/site_warnings.py")) for p in paths):
+        commands["content-tests"] = [sys.executable, "-m", "pytest", "-q", "tests/test_site_warnings.py",
+                                     "tests/test_dataset_research_references.py"]
     if routes:
         commands["publication"] = [sys.executable, "scripts/knowledge_publication_loop.py", "--check"]
     return commands
@@ -239,6 +257,8 @@ def impact(index, targets):
         inherited.update(r for t in indirect for r in index["source_users"].get(t, []))
         if target in GENERATORS:
             owners[target] = GENERATORS[target]
+        elif dataset := dataset_owners(target):
+            owners[target] = (dataset[-1], dataset[0])
         if not direct and not snapshot and not indirect and target not in owners:
             unknown.append(target)
     routes = consumers | rendered_routes
@@ -258,13 +278,13 @@ def impact(index, targets):
                 components=sorted({c for p in files for c in index["components"].get(p, [])}))
 
 
-def main():
+def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("targets", nargs="*", help="Repository paths or exact site routes. Defaults to the worktree diff.")
     parser.add_argument("--base", help="Include changes since the merge base of a local Git revision.")
     parser.add_argument("--refresh", action="store_true")
     parser.add_argument("--check", action="store_true", help="Run the suggested focused local checks.")
-    args = parser.parse_args()
+    args = parser.parse_args(argv)
     targets = set(args.targets)
     if args.base or not targets:
         targets.update(changes(args.base))
@@ -283,7 +303,10 @@ def main():
           len(plan["snapshot_routes"]), "rendered consumers in the last build")
     if plan["conditional"]:
         print(len(plan["conditional"]), "other potential consumers via shared templates. Confirm with a build.")
-    for output, (source, generator) in plan["generated_by"].items():
+    generated = list(plan["generated_by"].items())
+    if len(generated) > 6:
+        print(len(generated), "generated files. Showing six owners.")
+    for output, (source, generator) in generated[:6]:
         print("Generated", output, "←", generator, "· start with", source)
     for key in ("files", "instructions", "components", "affected", "controls", "unresolved", "checks"):
         values = plan[key]
@@ -294,7 +317,7 @@ def main():
         page = index["pages"][route]
         incoming = index["incoming"].get(route, [])
         print("layout", page["layout"], "·", len(incoming), "incoming source links", *incoming[:3])
-        direct = [d for d in page["deps"] if d.startswith(("scripts/", "_data/"))]
+        direct = [d for d in page["deps"] if d.startswith(("scripts/", "_data/", "bin/", "datasets/"))]
         if direct:
             print("direct data and authoring files", *direct[:8])
     print("Full plan in reports/local-review/impact.json. Dynamic references may be missing.")

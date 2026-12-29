@@ -6,6 +6,7 @@ permalink: /skill-hub/work-documentation-handover/lessons-learned-capture-workin
 last_modified_at: 2026-06-12
 status: reviewed
 verified: true
+evidence_urls: ["/atlas/ai-operations/prompts-agents-graphs/sap-business-partner-change-case/"]
 ---
 
 <nav class="breadcrumbs" aria-label="Breadcrumb">
@@ -21,6 +22,7 @@ verified: true
   <p class="eyebrow">Skill Hub — Work Documentation and Handover</p>
   <h1>Lessons Learned Capture Working Skill</h1>
   <p class="lead">Capture what worked, what failed, and what to change after a project phase or incident so the organization learns instead of repeating.</p>
+  <p><strong>Example</strong> · Revisit the <a href="{{ page.evidence_urls.first | escape }}">Business Partner change</a> after diagnosis. Which timestamp would have separated the two plausible causes earlier, and who can make it available next time?</p>
 
   <section>
     <h2>What this skill is for</h2>

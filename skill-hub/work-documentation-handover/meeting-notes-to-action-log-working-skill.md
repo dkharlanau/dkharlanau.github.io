@@ -6,6 +6,7 @@ permalink: /skill-hub/work-documentation-handover/meeting-notes-to-action-log-wo
 last_modified_at: 2026-06-12
 status: reviewed
 verified: true
+evidence_urls: ["/scenarios/invoice-verification-three-way-match-delays/"]
 ---
 
 <nav class="breadcrumbs" aria-label="Breadcrumb">
@@ -21,6 +22,7 @@ verified: true
   <p class="eyebrow">Skill Hub — Work Documentation and Handover</p>
   <h1>Meeting Notes to Action Log Working Skill</h1>
   <p class="lead">Convert raw meeting notes into a structured action log with owners, deadlines, and dependencies so decisions become executable tasks.</p>
+  <p><strong>Example</strong> · For the <a href="{{ page.evidence_urls.first | escape }}">blocked invoice</a>, convert “check with receiving” into an action to reconcile a specific receipt quantity, with an owner and due date.</p>
 
   <section>
     <h2>What this skill is for</h2>

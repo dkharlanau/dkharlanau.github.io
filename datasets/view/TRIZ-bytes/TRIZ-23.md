@@ -22,7 +22,7 @@ dataset_detail_page: true
   </div>
 </div>
 
-<div class="neub-card dataset-entry-lead">Improve control and outcomes by continuously feeding results back into the system to adjust behavior.</div>
+<div class="neub-card dataset-entry-lead"><strong>Purpose</strong> · <span data-record-field="intent">Improve control and outcomes by continuously feeding results back into the system to adjust behavior.</span></div>
 
 <div class="dataset-grid dataset-grid--wide">
   <div class="neub-card">

@@ -23,7 +23,7 @@ dataset_detail_page: true
   </div>
 </div>
 
-<div class="neub-card dataset-entry-lead">Understand how to design agents with predictable cost and latency, so they are usable at scale and acceptable for business.</div>
+<div class="neub-card dataset-entry-lead"><strong>Purpose</strong> · <span data-record-field="intent">Understand how to design agents with predictable cost and latency, so they are usable at scale and acceptable for business.</span></div>
 
 <div class="dataset-grid dataset-grid--wide">
   <div class="neub-card">

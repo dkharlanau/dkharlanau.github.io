@@ -6,6 +6,7 @@ permalink: /skill-hub/systems-analysis/state-lifecycle-analysis-working-skill/
 last_modified_at: 2026-06-12
 status: reviewed
 verified: true
+evidence_urls: ["/atlas/ai-operations/prompts-agents-graphs/sap-business-partner-change-case/"]
 ---
 
 <nav class="breadcrumbs" aria-label="Breadcrumb">
@@ -21,6 +22,7 @@ verified: true
   <p class="eyebrow">Skill Hub — Systems Analysis</p>
   <h1>State and Lifecycle Analysis</h1>
   <p class="lead">Map the states an entity passes through, the events that trigger transitions, and the conditions that must hold at each stage so that no invalid state reaches production.</p>
+  <p><strong>Example</strong> · Model the <a href="{{ page.evidence_urls.first | escape }}">Business Partner change</a> with separate states for approval, transmission and target update. Identify the evidence needed to advance each state.</p>
 
   <section>
     <h2>What this skill is for</h2>

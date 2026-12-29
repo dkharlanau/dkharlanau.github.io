@@ -23,7 +23,7 @@ dataset_detail_page: true
   </div>
 </div>
 
-<div class="neub-card dataset-entry-lead">Understand how to add an explicit self-check step so agents catch their own mistakes before users do.</div>
+<div class="neub-card dataset-entry-lead"><strong>Purpose</strong> · <span data-record-field="intent">Understand how to add an explicit self-check step so agents catch their own mistakes before users do.</span></div>
 
 <div class="dataset-grid dataset-grid--wide">
   <div class="neub-card">

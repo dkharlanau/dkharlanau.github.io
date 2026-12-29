@@ -22,7 +22,7 @@ dataset_detail_page: true
   </div>
 </div>
 
-<div class="neub-card dataset-entry-lead">Break a deadlock where the same parameter must be simultaneously high and low by separating requirements across conditions.</div>
+<div class="neub-card dataset-entry-lead"><strong>Purpose</strong> · <span data-record-field="intent">Break a deadlock where the same parameter must be simultaneously high and low by separating requirements across conditions.</span></div>
 
 <div class="dataset-grid dataset-grid--wide">
   <div class="neub-card">

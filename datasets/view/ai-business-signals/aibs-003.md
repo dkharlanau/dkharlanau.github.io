@@ -23,7 +23,7 @@ dataset_detail_page: true
   </div>
 </div>
 
-<div class="neub-card dataset-entry-lead">Show that AI investment alone does not create operational value without employee readiness and digital adoption.</div>
+<div class="neub-card dataset-entry-lead"><strong>Purpose</strong> · <span data-record-field="intent">Show that AI investment alone does not create operational value without employee readiness and digital adoption.</span></div>
 
 <div class="dataset-grid dataset-grid--wide">
   <div class="neub-card">

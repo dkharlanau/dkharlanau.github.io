@@ -5,5 +5,6 @@ description: "Canonical AI routing page for SAP AMS improvement, prevention-driv
 permalink: /ai/sap-ams-improvement/
 intent_id: sap-ams-improvement
 last_modified_at: 2026-04-20
+content_model: "landing_page"
 ---
 {% include ai-intent-page.html %}

@@ -36,6 +36,7 @@ sitemap: false
 
     <h2>Why it matters</h2>
     <p>P2P touches procurement, inventory, finance, and vendor master data. Master-data inconsistencies or approval bottlenecks often produce repeated support incidents.</p>
+    <p>For a blocked invoice, check the order item and recorded receipts first. The relevant evidence depends on whether the purchase covers goods or services.</p>
 
     <h2>Related terms</h2>
     <ul>

@@ -6,6 +6,7 @@ permalink: /skill-hub/testing-quality-delivery/qa-review-sign-off-working-skill/
 last_modified_at: 2026-06-12
 status: reviewed
 verified: true
+evidence_urls: ["/atlas/ai-tools/ai-assisted-testing-and-quality/"]
 ---
 
 <nav class="breadcrumbs" aria-label="Breadcrumb">
@@ -21,6 +22,7 @@ verified: true
   <p class="eyebrow">Skill Hub — Testing, QA, and Delivery Validation</p>
   <h1>QA Review and Sign-Off Working Skill</h1>
   <p class="lead">Produce a QA Sign-Off Memo that confirms whether the release meets quality gate criteria, documents open risks, and gives a go, conditional go, or no-go recommendation.</p>
+  <p><strong>Example</strong> · Use the <a href="{{ page.evidence_urls.first | escape }}">test design guide</a> to challenge a green test run. Record the untested branch and who accepts the remaining risk before signing off.</p>
 
   <section>
     <h2>What this skill is for</h2>

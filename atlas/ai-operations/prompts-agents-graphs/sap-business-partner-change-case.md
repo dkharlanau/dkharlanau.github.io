@@ -40,7 +40,7 @@ related:
   </header>
 
   <div class="note-body">
-    <p><strong>Boundary:</strong> this is a fictional architecture case, not a customer incident or a tested SAP configuration. It assumes a separate MDG hub, an S/4 target, an approved and activated change, configured outbound replication and accessible target change records. Approval alone does not prove activation, delivery or target update; confirm each step in the actual release and landscape.</p>
+    <p><strong>Boundary:</strong> this worked example uses fictional records. No customer incident or tested SAP configuration is represented. It assumes a separate MDG hub, an S/4 target, an approved and activated change, configured outbound replication and accessible target change records. Approval alone does not prove activation, delivery or target update; confirm each step in the actual release and landscape.</p>
 
     <h2>The incident</h2>
     <p>A customer email is changed through SAP MDG. The change is approved. Later, a user notices that MDG shows the new email while S/4 shows the old one.</p>

@@ -22,7 +22,7 @@ dataset_detail_page: true
   </div>
 </div>
 
-<div class="neub-card dataset-entry-lead">Transmit force, control, or influence indirectly through flexible, buffered media instead of rigid connections.</div>
+<div class="neub-card dataset-entry-lead"><strong>Purpose</strong> · <span data-record-field="intent">Transmit force, control, or influence indirectly through flexible, buffered media instead of rigid connections.</span></div>
 
 <div class="dataset-grid dataset-grid--wide">
   <div class="neub-card">

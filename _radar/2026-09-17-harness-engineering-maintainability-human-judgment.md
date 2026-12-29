@@ -52,5 +52,11 @@ This gives a practical operating rule:
 
 The talk is based on direct engineering experience and a real failure case, but it is not a controlled benchmark. The broader claim that this pattern will apply equally to every team or codebase still needs local evidence. The safest interpretation is a workflow signal: test whether earlier design and smaller review slices reduce rework in our own repository.
 
+**Review question** — How much of a second change must be rewritten after the first patch passes?
+
+**Scope** — Review two small changes to the same component. Track the files and dependencies touched by the second change.
+
+**Practical takeaway** — Treat spreading edits as a reason to review ownership and boundaries before increasing automation.
+
 **Primary source:** [Harness Engineering is not Enough: Why Software Factories Fail](https://www.youtube.com/watch?v=Ib5GBkD555M), Dex Horthy, HumanLayer, AI Engineer World's Fair 2026.  
 **Transcript / talk notes:** [AI Engineer](https://www.ai.engineer/talks/Ib5GBkD555M-harness-engineering-is-not-enough-why-software)

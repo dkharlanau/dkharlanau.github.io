@@ -22,7 +22,7 @@ dataset_detail_page: true
   </div>
 </div>
 
-<div class="neub-card dataset-entry-lead">Reduce risk and cost by performing preventive actions before a problem fully manifests.</div>
+<div class="neub-card dataset-entry-lead"><strong>Purpose</strong> · <span data-record-field="intent">Reduce risk and cost by performing preventive actions before a problem fully manifests.</span></div>
 
 <div class="dataset-grid dataset-grid--wide">
   <div class="neub-card">

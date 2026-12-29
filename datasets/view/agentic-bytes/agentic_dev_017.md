@@ -23,7 +23,7 @@ dataset_detail_page: true
   </div>
 </div>
 
-<div class="neub-card dataset-entry-lead">Understand the most common ways agents fail in production and how to design explicit fallback strategies instead of silent breakdowns.</div>
+<div class="neub-card dataset-entry-lead"><strong>Purpose</strong> · <span data-record-field="intent">Understand the most common ways agents fail in production and how to design explicit fallback strategies instead of silent breakdowns.</span></div>
 
 <div class="dataset-grid dataset-grid--wide">
   <div class="neub-card">

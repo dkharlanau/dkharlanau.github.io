@@ -25,6 +25,8 @@ More context is not automatically better context. This project compares two deli
 
 The experiment measures evidence recall, evidence precision, context size, no-evidence behavior, and exposure to untrusted text.
 
+Keep the question fixed and check which fact each strategy drops. The result depends on the available context budget, so record it with each run.
+
 ## Run it
 
 ```bash

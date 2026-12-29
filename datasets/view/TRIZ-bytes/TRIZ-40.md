@@ -22,7 +22,7 @@ dataset_detail_page: true
   </div>
 </div>
 
-<div class="neub-card dataset-entry-lead">Combine different elements to achieve properties that none of them provide alone.</div>
+<div class="neub-card dataset-entry-lead"><strong>Purpose</strong> · <span data-record-field="intent">Combine different elements to achieve properties that none of them provide alone.</span></div>
 
 <div class="dataset-grid dataset-grid--wide">
   <div class="neub-card">

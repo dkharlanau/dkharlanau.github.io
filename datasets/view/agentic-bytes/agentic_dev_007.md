@@ -23,7 +23,7 @@ dataset_detail_page: true
   </div>
 </div>
 
-<div class="neub-card dataset-entry-lead">Learn how to define hard boundaries so an agent behaves safely, predictably, and does not overstep its authority.</div>
+<div class="neub-card dataset-entry-lead"><strong>Purpose</strong> · <span data-record-field="intent">Learn how to define hard boundaries so an agent behaves safely, predictably, and does not overstep its authority.</span></div>
 
 <div class="dataset-grid dataset-grid--wide">
   <div class="neub-card">

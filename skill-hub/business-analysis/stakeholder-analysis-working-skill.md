@@ -6,6 +6,7 @@ permalink: /skill-hub/business-analysis/stakeholder-analysis-working-skill/
 last_modified_at: 2026-06-09
 status: reviewed
 verified: true
+evidence_urls: ["/scenarios/idoc-api-integration-failures-ownership/"]
 ---
 
 <nav class="breadcrumbs" aria-label="Breadcrumb">
@@ -21,6 +22,7 @@ verified: true
   <p class="eyebrow">Skill Hub — Business Analysis</p>
   <h1>Stakeholder Analysis Working Skill</h1>
   <p class="lead">Map who matters, what they control, and how to get reliable information from them — before you waste time interviewing the wrong people.</p>
+  <p><strong>Example</strong> · Map the <a href="{{ page.evidence_urls.first | escape }}">integration incident</a> to three roles. Who sees the disruption, who can inspect the missing message and who decides whether service has recovered?</p>
 
   <section>
     <h2>What this skill is for</h2>

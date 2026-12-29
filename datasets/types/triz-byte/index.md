@@ -11,7 +11,7 @@ data_catalog_page: true
 <div class="dataset-hero">
   <p class="eyebrow">Type</p>
   <h1 class="dataset-hero__title">triz_byte</h1>
-  <p class="lead">41 entries across multiple collections.</p>
+  <p class="lead">Use this list to compare 41 records of the same type. Open a record to inspect its JSON.</p>
   <div class="dataset-actions">
     <a class="button" href="/datasets/types/">All types</a>
     <a class="button button--secondary" href="/datasets/search/">Search all</a>

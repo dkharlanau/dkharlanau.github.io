@@ -6,6 +6,7 @@ permalink: /skill-hub/testing-quality-delivery/uat-preparation-working-skill/
 last_modified_at: 2026-06-12
 status: reviewed
 verified: true
+evidence_urls: ["/scenarios/invoice-verification-three-way-match-delays/"]
 ---
 
 <nav class="breadcrumbs" aria-label="Breadcrumb">
@@ -21,6 +22,7 @@ verified: true
   <p class="eyebrow">Skill Hub — Testing, QA, and Delivery Validation</p>
   <h1>UAT Preparation Working Skill</h1>
   <p class="lead">Produce a UAT Preparation Pack that gives business testers everything they need to execute acceptance tests, report defects, and produce a valid sign-off without relying on the development team for daily support.</p>
+  <p><strong>Example</strong> · Ask the buyer and invoice processor to walk through the <a href="{{ page.evidence_urls.first | escape }}">blocked invoice</a>. Have each participant identify the record they trust and the action they can authorize.</p>
 
   <section>
     <h2>What this skill is for</h2>

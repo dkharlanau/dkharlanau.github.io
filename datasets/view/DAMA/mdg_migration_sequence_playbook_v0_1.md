@@ -22,7 +22,7 @@ dataset_detail_page: true
   </div>
 </div>
 
-<div class="neub-card dataset-entry-lead">Mdg Migration Sequence Playbook V0 1</div>
+<div class="neub-card dataset-entry-lead">Use this playbook to plan the move to MDG and S/4HANA and check for drift after cutover.</div>
 
 <div class="dataset-grid dataset-grid--wide">
   <div class="neub-card">

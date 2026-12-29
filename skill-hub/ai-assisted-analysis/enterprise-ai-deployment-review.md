@@ -1,7 +1,7 @@
 ---
 layout: default
 title: "Enterprise AI Deployment Review — Working Skill"
-description: "Run a vendor-neutral enterprise AI architecture workshop and produce a rollout decision register, authority matrix, cost model, evaluation plan and go-live recommendation."
+description: "Run an enterprise AI review covering decision ownership, agent authority, cost, evaluation and the evidence needed for a rollout."
 permalink: /skill-hub/ai-assisted-analysis/enterprise-ai-deployment-review/
 author: "Dzmitryi Kharlanau"
 last_modified_at: 2026-11-25
@@ -9,6 +9,7 @@ status: needs_verification
 verified: false
 robots: noindex,follow
 sitemap: false
+tags: ["enterprise AI", "agent permissions", "deployment review"]
 ---
 
 # Enterprise AI Deployment Review
@@ -49,6 +50,8 @@ Rollback or stop mechanism:
 Status: proposed / accepted / deferred / rejected
 Review trigger and date:
 ```
+
+Check one proposed action against the authority matrix. If no named role can stop it or reverse its effects, record that gap before recommending rollout.
 
 ## Launch gate
 

@@ -16,7 +16,7 @@ last_modified_at: 2026-10-05
       <p class="note-subtitle">Build lightweight tools that remove repetitive manual work without starting a heavyweight programme.</p>
     </header>
     <div class="note-body">
-      <p>This playbook explores small utilities and edge apps for cases that need safer retries, easier diagnostics, lightweight reconciliation, or a better operator workflow: safer retries, easier diagnostics, lightweight reconciliation, or a better operator workflow than a fragile spreadsheet plus transaction code routine.</p>
+      <p>For teams reconciling the same exceptions by hand, start with one decision. A retry assistant, for example, should show the failed message, the evidence of prior processing and the reason a retry is safe. If the business outcome is unknown, send the case to the owner for review.</p>
 
       <h2>Examples</h2>
       <ul>

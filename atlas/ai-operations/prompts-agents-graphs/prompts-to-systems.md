@@ -45,6 +45,7 @@ related:
   </header>
 
   <div class="note-body">
+    <p>Consider a refund request that needs approval. The problem is where the approval is enforced if the model ignores an instruction.</p>
     <h2>What instructions can and cannot establish</h2>
     <p>A prompt can ask for a task, define a format and describe how to handle missing information. It can improve clarity, but it cannot by itself authenticate a user, ensure that retrieved data is current, prove a tool action succeeded or prevent a duplicate write. Treat output format, access policy and state transitions as application responsibilities as well as instructions to a model.</p>
     <p>External documents and tool results are data, not a source of authority to change the application's rules. Labels and delimiters help communicate boundaries but do not guarantee that the model will ignore a malicious instruction. Enforce permissions at the tool and service boundary and test what happens when untrusted content attempts to redirect the model.</p>

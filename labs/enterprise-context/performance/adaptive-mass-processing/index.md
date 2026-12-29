@@ -1,7 +1,7 @@
 ---
 layout: default
 title: "SAP S/4HANA Adaptive Mass Processing — Millions of Material Updates"
-description: "Choose MDG Mass Processing, material APIs, AIF, bgPF or parallel ABAP; design resource-aware concurrency, restartable packages and end-to-end reconciliation for large SAP material changes."
+description: "Compare SAP options for large material updates. Plan concurrency limits, restartable packages and reconciliation in S/4HANA."
 permalink: /labs/enterprise-context/performance/adaptive-mass-processing/
 status: needs_verification
 verified: false
@@ -69,6 +69,8 @@ source_links:
 Changing two million material records is not simply a larger version of changing two thousand. More parallel workers can make the load slower by competing for enqueue locks, database resources, update work processes and replication capacity. The objective is the highest **sustainable rate of correctly committed and reconciled business objects**, within an agreed production-service budget.
 
 This is an independent engineering study, not an SAP benchmark or a customer case report. Product facts refer to the linked SAP documentation; the workload-control design and example measurements below are proposed patterns to test, not SAP defaults.
+
+The practical constraint is how much work can finish and reconcile inside the window while normal business traffic continues. Measure both under the same load.
 
 ## Choose the business write path before the execution engine
 

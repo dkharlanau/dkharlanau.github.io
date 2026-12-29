@@ -102,6 +102,8 @@ Select a base model first. Fine-tuning can make sense for a stable behavior patt
 
 **Do not change the model when:** the real problem is stale data, weak retrieval, vague tool schemas, missing validation, or a broken workflow.
 
+Check the same difficult input against each candidate. Record failures before comparing cost, since the choice depends on which mistakes the task can tolerate.
+
 ## Practice
 
 Take 20 eval cases. Define two imaginary profiles: `fast` and `reasoning`. Mark which cases really need deeper reasoning before you run anything. This forces task decomposition before benchmark shopping.

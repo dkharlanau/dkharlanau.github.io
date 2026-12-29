@@ -22,7 +22,7 @@ dataset_detail_page: true
   </div>
 </div>
 
-<div class="neub-card dataset-entry-lead">Achieve step-change improvements by moving the system into a different operating state instead of incremental optimization.</div>
+<div class="neub-card dataset-entry-lead"><strong>Purpose</strong> · <span data-record-field="intent">Achieve step-change improvements by moving the system into a different operating state instead of incremental optimization.</span></div>
 
 <div class="dataset-grid dataset-grid--wide">
   <div class="neub-card">

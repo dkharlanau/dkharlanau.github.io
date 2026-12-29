@@ -2,7 +2,7 @@
 layout: blog
 title: "Enterprise AI Deployment: From Access to Accountability"
 subtitle: "A practical decision map for architects, platform teams and business owners"
-description: "A vendor-independent framework for rolling out enterprise AI: business value, identity boundaries, agent authority, governance, cost, observability and safe scaling, with a synthetic SAP example."
+description: "Plan an enterprise AI rollout with a synthetic SAP case covering identity, agent permissions, cost, monitoring and the decision to scale."
 summary: "I propose a six-part decision map for enterprise AI deployment, from selecting a useful business job to proving that AI remains within its authority as the rollout grows."
 slug: enterprise-ai-deployment-decision-map
 permalink: /blog/enterprise-ai-deployment-decision-map/

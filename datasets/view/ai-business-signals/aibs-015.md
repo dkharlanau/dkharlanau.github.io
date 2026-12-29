@@ -23,7 +23,7 @@ dataset_detail_page: true
   </div>
 </div>
 
-<div class="neub-card dataset-entry-lead">Support a build-versus-buy strategy centered on composability rather than proprietary platform dependence.</div>
+<div class="neub-card dataset-entry-lead"><strong>Purpose</strong> · <span data-record-field="intent">Support a build-versus-buy strategy centered on composability rather than proprietary platform dependence.</span></div>
 
 <div class="dataset-grid dataset-grid--wide">
   <div class="neub-card">

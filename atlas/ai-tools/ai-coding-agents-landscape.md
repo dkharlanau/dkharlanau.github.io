@@ -56,6 +56,7 @@ related:
 </header>
 
 <div class="note-body">
+    <p>Locating a call site and applying a migration require different permissions. Define the smallest useful goal before granting a tool access to the repository.</p>
 <h2>Choose the workflow, not a label</h2>
 <p>A coding agent may inspect source, propose edits and use tools within the access it receives. Choosing one requires more than a claim that it is a “terminal agent” or an “autonomous engineer”: the same product can have local, editor and remote interfaces with different permissions and data paths.</p>
 <p>Start with a task you can review. Identify where code and commands execute, which data may leave the environment, who can approve a change, and how success will be checked. An agent that fits a team’s editor but cannot access the required test environment may not fit the task.</p>

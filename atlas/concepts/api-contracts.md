@@ -1,7 +1,7 @@
 ---
 layout: default
 title: "API Contracts"
-description: "An API contract defines the interface that producers promise and consumers build against: structure, semantics, errors, security expectations, and lifecycle rules."
+description: "Define the structure, meaning, errors and security expectations of an API so consumers can plan for compatible changes."
 tags:
   - concept
   - sap-integration

@@ -115,6 +115,8 @@ write service down -> investigation remains read-only
 
 A degraded service that tells the truth is more useful than a “smart” service that invents completion.
 
+Rollback depends on a known working version. Record its identifier and a request that should succeed after restoration.
+
 ## Step 8: rollback drill
 
 Practice rolling back code version, prompt bundle, model profile, retrieval index, tool/MCP server, and policy configuration.

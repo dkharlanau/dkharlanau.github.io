@@ -52,6 +52,7 @@ sitemap: false
   </aside>
 
   <div class="note-body">
+    <p>Keep the scope to one document, one expected recipient and one processing attempt. A correct determination and a failed delivery can occur together.</p>
     <section class="oc-memory" aria-label="Output Control memory model">
       <p class="oc-kicker">Memory model</p>
       <div class="oc-flow">

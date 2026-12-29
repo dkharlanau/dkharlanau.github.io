@@ -23,7 +23,7 @@ dataset_detail_page: true
   </div>
 </div>
 
-<div class="neub-card dataset-entry-lead">Anchor agent integration strategy in an open standard that reduces connector rework and vendor dependency.</div>
+<div class="neub-card dataset-entry-lead"><strong>Purpose</strong> · <span data-record-field="intent">Anchor agent integration strategy in an open standard that reduces connector rework and vendor dependency.</span></div>
 
 <div class="dataset-grid dataset-grid--wide">
   <div class="neub-card">

@@ -6,6 +6,7 @@ permalink: /skill-hub/testing-quality-delivery/test-case-design-working-skill/
 last_modified_at: 2026-06-12
 status: reviewed
 verified: true
+evidence_urls: ["/scenarios/vendor-supplier-master-data-procurement-issues/"]
 ---
 
 <nav class="breadcrumbs" aria-label="Breadcrumb">
@@ -21,6 +22,7 @@ verified: true
   <p class="eyebrow">Skill Hub — Testing, QA, and Delivery Validation</p>
   <h1>Test Case Design Working Skill</h1>
   <p class="lead">Produce a step-by-step Test Case Document that testers can execute without system-internal knowledge, with each case tracing to a requirement and covering positive, negative, and boundary paths.</p>
+  <p><strong>Example</strong> · Build a paired test from the <a href="{{ page.evidence_urls.first | escape }}">supplier case</a>. Keep the supplier fixed and vary only the purchasing organization. Capture the message and resulting order state.</p>
 
   <section>
     <h2>What this skill is for</h2>

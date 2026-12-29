@@ -6,6 +6,7 @@ permalink: /skill-hub/productivity-execution-control/priority-triage-working-ski
 last_modified_at: 2026-06-12
 status: reviewed
 verified: true
+evidence_urls: ["/scenarios/sap-support-costs-growing-without-ticket-growth/"]
 ---
 
 <nav class="breadcrumbs" aria-label="Breadcrumb">
@@ -21,6 +22,7 @@ verified: true
   <p class="eyebrow">Skill Hub — Productivity and Execution Control</p>
   <h1>Priority Triage Working Skill</h1>
   <p class="lead">Compare tasks by business impact, urgency, and effort to produce a defensible priority decision that tells the team what to do now, what to do next, and what to decline or defer.</p>
+  <p><strong>Example</strong> · In the <a href="{{ page.evidence_urls.first | escape }}">support cost investigation</a>, compare the time consumed by a frequent correction with the impact of a rare interruption. State which loss drives the priority.</p>
 
   <section>
     <h2>What this skill is for</h2>

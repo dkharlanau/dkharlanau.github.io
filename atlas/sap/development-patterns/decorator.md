@@ -74,7 +74,12 @@ A legally required audit record can have a different failure policy. If the busi
 
 ## Short technical specification
 
-> Pattern: Decorator | Interface: ZIF_BP_GATEWAY | Wrapped service: immutable dependency | Extra behavior: redacted tracing | Errors: preserved | Transaction: depends on wrapped service and documented trace policy.
+- **Pattern** · Decorator
+- **Interface** · `ZIF_BP_GATEWAY`
+- **Wrapped service** · immutable dependency
+- **Extra behavior** · redacted tracing
+- **Errors** · preserved
+- **Transaction** · depends on wrapped service and documented trace policy.
 
 **Where it fits:** ABAP: one wrapper per cross-cutting concern, injected around the gateway. RAP/CAP: keep framework transaction and error semantics intact; do not use a decorator as a secret second writer.
 

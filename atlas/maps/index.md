@@ -15,6 +15,7 @@ related:
   - /atlas/maps/order-to-cash-map/
   - /atlas/maps/procure-to-pay-map/
   - /atlas/concepts/order-to-cash/
+content_model: "landing_page"
 ---
 
 <nav class="breadcrumbs" aria-label="Breadcrumb">

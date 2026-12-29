@@ -72,7 +72,12 @@ CAP Node.js documents automatic transaction handling for service requests, but a
 
 ## Short technical specification
 
-> Pattern: Unit of Work | Scope: one local transaction | Coordinator: named runtime owner | Failure atomicity: documented | RAP: no manual commit in handler | Cross-system: not atomic.
+- **Pattern** · Unit of Work
+- **Scope** · one local transaction
+- **Coordinator** · named runtime owner
+- **Failure atomicity** · documented
+- **RAP** · no manual commit in handler
+- **Cross-system** · not atomic.
 
 **Where it fits:** RAP's BO implementation contract forbids COMMIT WORK, ROLLBACK WORK, EML COMMIT ENTITIES and EML ROLLBACK ENTITIES in handler methods. CAP also manages request transactions; use its transaction facilities rather than ad hoc nested commits.
 

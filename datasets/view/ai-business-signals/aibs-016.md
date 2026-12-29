@@ -23,7 +23,7 @@ dataset_detail_page: true
   </div>
 </div>
 
-<div class="neub-card dataset-entry-lead">Ground side-by-side modernization and AMS cost reduction in SAP’s own clean-core position.</div>
+<div class="neub-card dataset-entry-lead"><strong>Purpose</strong> · <span data-record-field="intent">Ground side-by-side modernization and AMS cost reduction in SAP’s own clean-core position.</span></div>
 
 <div class="dataset-grid dataset-grid--wide">
   <div class="neub-card">

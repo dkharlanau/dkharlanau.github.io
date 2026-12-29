@@ -6,6 +6,7 @@ permalink: /skill-hub/architecture/capability-mapping-working-skill/
 last_modified_at: 2026-09-26
 status: reviewed
 verified: true
+evidence_urls: ["/scenarios/invoice-verification-three-way-match-delays/"]
 ---
 
 <nav class="breadcrumbs" aria-label="Breadcrumb">
@@ -21,6 +22,7 @@ verified: true
   <p class="eyebrow">Skill Hub — Architecture</p>
   <h1>Capability Mapping</h1>
   <p class="lead">Map what the organization does, what systems support it, and where gaps exist between business functions and technical enablement.</p>
+  <p><strong>Example</strong> · Map the <a href="{{ page.evidence_urls.first | escape }}">blocked invoice</a> to purchasing, receiving and invoice verification. Identify the team that can correct each record before assigning an application owner.</p>
 
   <section>
     <h2>What this skill is for</h2>

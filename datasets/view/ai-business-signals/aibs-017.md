@@ -23,7 +23,7 @@ dataset_detail_page: true
   </div>
 </div>
 
-<div class="neub-card dataset-entry-lead">Capture the enterprise shift toward agent ecosystems that allow framework choice rather than a single mandated builder.</div>
+<div class="neub-card dataset-entry-lead"><strong>Purpose</strong> · <span data-record-field="intent">Capture the enterprise shift toward agent ecosystems that allow framework choice rather than a single mandated builder.</span></div>
 
 <div class="dataset-grid dataset-grid--wide">
   <div class="neub-card">

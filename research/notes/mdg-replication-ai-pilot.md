@@ -8,11 +8,13 @@ verified: false
 robots: noindex,follow
 sitemap: false
 hide_global_cta: true
+tags: ["SAP MDG", "business partner replication", "AI evaluation"]
 ---
 
 <article class="section note-detail atlas-page">
   <header class="note-header"><h1>MDG replication: a read-only AI pilot</h1><p class="note-subtitle">A proposed experiment, pending technical and editorial review.</p></header>
   <div class="note-body">
+  <p>The test question is whether an assistant can distinguish delivery of a message from usability in the requested sales area. The pilot should withhold a conclusion about usability when the target evidence is absent.</p>
   <h2>AI experiment: distinguish replication from an unusable business partner</h2>
   <p><strong>Synthetic diagnostic scenario — not a production finding:</strong> an MDG Business Partner change is activated in the hub, and an outbound replication message is reported as sent. The target may still lack the customer role or sales-area extension required for a sales process. Distinguish (1) source activation, (2) outbound transmission, (3) target inbound application, (4) the relevant BP/customer role, and (5) the intended organisational extension. A successful outbound status alone cannot establish target usability; an extension that was never in the approved scope is not automatically a replication defect.</p>
   <p>Collect a <strong>read-only, time-stamped evidence snapshot</strong> from authorised sources. This JSON is a proposed diagnostic schema with entirely synthetic identifiers, <em>not</em> an SAP API response or evidence from a customer system:</p>

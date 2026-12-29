@@ -6,6 +6,7 @@ permalink: /skill-hub/business-analysis/requirements-elicitation-working-skill/
 last_modified_at: 2026-06-09
 status: reviewed
 verified: true
+evidence_urls: ["/scenarios/pricing-account-determination-billing-failures/"]
 ---
 
 <nav class="breadcrumbs" aria-label="Breadcrumb">
@@ -21,6 +22,7 @@ verified: true
   <p class="eyebrow">Skill Hub — Business Analysis</p>
   <h1>Requirements Elicitation Working Skill</h1>
   <p class="lead">Turn vague stakeholder complaints into requirements, assumptions, risks, and acceptance criteria that a developer, tester, or AI agent can act on.</p>
+  <p><strong>Example</strong> · Use the <a href="{{ page.evidence_urls.first | escape }}">billing failure</a> to ask which document the user could create and which subsequent posting they expected to see.</p>
 
   <section>
     <h2>What this skill is for</h2>

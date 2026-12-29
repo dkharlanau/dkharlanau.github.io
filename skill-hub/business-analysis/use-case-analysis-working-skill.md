@@ -6,6 +6,7 @@ permalink: /skill-hub/business-analysis/use-case-analysis-working-skill/
 last_modified_at: 2026-06-12
 status: reviewed
 verified: true
+evidence_urls: ["/scenarios/vendor-supplier-master-data-procurement-issues/"]
 ---
 
 <nav class="breadcrumbs" aria-label="Breadcrumb">
@@ -21,6 +22,7 @@ verified: true
   <p class="eyebrow">Skill Hub — Business Analysis</p>
   <h1>Use Case Analysis Working Skill</h1>
   <p class="lead">Identify actors, goals, and system interactions to produce structured use cases that reveal missing requirements and boundary conditions.</p>
+  <p><strong>Example</strong> · In the <a href="{{ page.evidence_urls.first | escape }}">supplier case</a>, follow the buyer through supplier selection, a failed check and the return to the order after the missing data is resolved.</p>
 
   <section>
     <h2>What this skill is for</h2>

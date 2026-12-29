@@ -1,6 +1,6 @@
 ---
 layout: note
-title: SAP Business AI Q1 2026
+title: "What to Check Before Introducing Joule to an SAP Workflow"
 date: 2026-04-14
 source: SAP S/4HANA What's New
 source_url: https://help.sap.com/docs/SAP_S4HANA_CLOUD
@@ -22,6 +22,12 @@ SAP Business AI updates for Q1 2026 focus on tighter integration between Joule a
 **Practical impact:**
 
 The integration pattern matters more than individual features. Joule is becoming a consistent interaction layer across SAP applications, which changes how users engage with system data. For implementation teams, this means preparing for a shift in user training and support models.
+
+**Review question** — Which task would a user actually perform differently with Joule?
+
+**Scope** — The Q1 signal concerns user interaction in S/4HANA Cloud. The source summary does not establish availability for a particular tenant.
+
+**Practical takeaway** — Test one transaction with the intended role. The boundary for training is what that user can see and complete.
 
 *Source: [SAP S/4HANA What's New](https://help.sap.com/docs/SAP_S4HANA_CLOUD)*
 

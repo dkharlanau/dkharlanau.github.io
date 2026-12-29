@@ -6,6 +6,7 @@ permalink: /skill-hub/productivity-execution-control/task-clarification-working-
 last_modified_at: 2026-06-12
 status: reviewed
 verified: true
+evidence_urls: ["/scenarios/pricing-account-determination-billing-failures/"]
 ---
 
 <nav class="breadcrumbs" aria-label="Breadcrumb">
@@ -21,6 +22,7 @@ verified: true
   <p class="eyebrow">Skill Hub — Productivity and Execution Control</p>
   <h1>Task Clarification Working Skill</h1>
   <p class="lead">Turn a vague or ambiguous task into a clear, actionable work item with defined inputs, outputs, success criteria, and ownership so the assignee can start immediately and finish with confidence.</p>
+  <p><strong>Example</strong> · When asked to “fix billing”, use the <a href="{{ page.evidence_urls.first | escape }}">billing failure</a> to clarify whether the expected result is a corrected price or a successful accounting transfer.</p>
 
   <section>
     <h2>What this skill is for</h2>

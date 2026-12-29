@@ -1,7 +1,7 @@
 ---
 layout: default
 title: "Changelog | Dzmitryi Kharlanau"
-description: "Release log for the CV AI site and data catalog — design tweaks, structured datasets, and content updates for SAP consulting readers and copilots."
+description: "Check the launch date and context of the AI-ready CV, including the first public exports. This snapshot covers the launch and its limitations."
 permalink: /changelog/
 sections:
   - changelog

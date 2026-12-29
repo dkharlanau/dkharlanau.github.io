@@ -6,6 +6,7 @@ permalink: /skill-hub/testing-quality-delivery/regression-test-planning-working-
 last_modified_at: 2026-06-12
 status: reviewed
 verified: true
+evidence_urls: ["/scenarios/master-data-issues-blocking-sales-orders/"]
 ---
 
 <nav class="breadcrumbs" aria-label="Breadcrumb">
@@ -21,6 +22,7 @@ verified: true
   <p class="eyebrow">Skill Hub — Testing, QA, and Delivery Validation</p>
   <h1>Regression Test Planning Working Skill</h1>
   <p class="lead">Produce a Regression Test Plan with risk scores that selects which existing functionality must be retested after a change, so the team does not retest everything and does not miss the parts that break.</p>
+  <p><strong>Example</strong> · Keep the working sales area from the <a href="{{ page.evidence_urls.first | escape }}">blocked sales order</a> as a control. A fix for the failing area must preserve the original successful path.</p>
 
   <section>
     <h2>What this skill is for</h2>

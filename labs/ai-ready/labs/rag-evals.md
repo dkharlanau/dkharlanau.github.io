@@ -114,6 +114,8 @@ Only after retrieval is acceptable should you judge answer quality.
 
 Give the model selected evidence with stable source IDs. Require the answer to include supporting IDs or links. If evidence is not enough, return an explicit `insufficient_evidence` state.
 
+The evidence boundary is the retrieved passage. Remove the only supporting passage and record whether the answer still claims certainty.
+
 ## Step 7: break it deliberately
 
 Change one thing at a time: chunk size, metadata filter, embedding model, top K, reranker, prompt, or model. Run the same eval set and record quality, latency, and cost.

@@ -6,6 +6,7 @@ permalink: /skill-hub/work-documentation-handover/decision-summary-writing-worki
 last_modified_at: 2026-06-12
 status: reviewed
 verified: true
+evidence_urls: ["/scenarios/custom-extensions-driving-sap-change-cost/"]
 ---
 
 <nav class="breadcrumbs" aria-label="Breadcrumb">
@@ -21,6 +22,7 @@ verified: true
   <p class="eyebrow">Skill Hub — Work Documentation and Handover</p>
   <h1>Decision Summary Writing Working Skill</h1>
   <p class="lead">Document what was decided, what alternatives were rejected, why, and what the consequences are so future teams do not re-open closed decisions.</p>
+  <p><strong>Example</strong> · Summarize the <a href="{{ page.evidence_urls.first | escape }}">extension review</a> in three lines. State which option you would keep, what it costs to maintain and which future event would reopen the decision.</p>
 
   <section>
     <h2>What this skill is for</h2>

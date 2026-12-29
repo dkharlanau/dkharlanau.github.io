@@ -23,7 +23,7 @@ dataset_detail_page: true
   </div>
 </div>
 
-<div class="neub-card dataset-entry-lead">Anchor anti-lock-in and side-by-side architecture arguments in recent organizational research rather than opinion.</div>
+<div class="neub-card dataset-entry-lead"><strong>Purpose</strong> · <span data-record-field="intent">Anchor anti-lock-in and side-by-side architecture arguments in recent organizational research rather than opinion.</span></div>
 
 <div class="dataset-grid dataset-grid--wide">
   <div class="neub-card">

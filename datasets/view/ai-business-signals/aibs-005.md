@@ -23,7 +23,7 @@ dataset_detail_page: true
   </div>
 </div>
 
-<div class="neub-card dataset-entry-lead">Show an operational example of AI moving beyond demos into high-volume support workflows.</div>
+<div class="neub-card dataset-entry-lead"><strong>Purpose</strong> · <span data-record-field="intent">Show an operational example of AI moving beyond demos into high-volume support workflows.</span></div>
 
 <div class="dataset-grid dataset-grid--wide">
   <div class="neub-card">

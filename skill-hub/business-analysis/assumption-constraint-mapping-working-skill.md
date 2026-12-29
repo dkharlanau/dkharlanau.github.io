@@ -6,6 +6,7 @@ permalink: /skill-hub/business-analysis/assumption-constraint-mapping-working-sk
 last_modified_at: 2026-06-12
 status: reviewed
 verified: true
+evidence_urls: ["/scenarios/vendor-supplier-master-data-procurement-issues/"]
 ---
 
 <nav class="breadcrumbs" aria-label="Breadcrumb">
@@ -21,6 +22,7 @@ verified: true
   <p class="eyebrow">Skill Hub — Business Analysis</p>
   <h1>Assumption and Constraint Mapping Working Skill</h1>
   <p class="lead">Surface hidden assumptions, separate them from known constraints, and map the risk of each assumption being wrong before it breaks the project.</p>
+  <p><strong>Example</strong> · In the <a href="{{ page.evidence_urls.first | escape }}">supplier case</a>, distinguish the known purchasing organization from the assumption that an existing supplier can be used there.</p>
 
   <section>
     <h2>What this skill is for</h2>

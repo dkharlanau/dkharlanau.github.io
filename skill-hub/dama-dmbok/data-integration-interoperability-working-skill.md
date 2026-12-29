@@ -6,6 +6,7 @@ permalink: /skill-hub/dama-dmbok/data-integration-interoperability-working-skill
 last_modified_at: 2026-06-09
 status: reviewed
 verified: true
+evidence_urls: ["/atlas/ai-operations/prompts-agents-graphs/sap-business-partner-change-case/"]
 ---
 
 <nav class="breadcrumbs" aria-label="Breadcrumb">
@@ -21,6 +22,7 @@ verified: true
   <p class="eyebrow">Skill Hub — DAMA / Data</p>
   <h1>Data Integration &amp; Interoperability Working Skill</h1>
   <p class="lead">Diagnose integration failures caused by data mismatch, schema drift, or mapping errors. Define data contracts and validation rules at interface boundaries.</p>
+  <p><strong>Example</strong> · Trace one field through the <a href="{{ page.evidence_urls.first | escape }}">Business Partner change</a>. Compare its source meaning, message representation and final value before blaming the interface.</p>
 
   <section>
     <h2>What this skill is for</h2>

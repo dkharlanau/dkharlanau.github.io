@@ -22,7 +22,7 @@ dataset_detail_page: true
   </div>
 </div>
 
-<div class="neub-card dataset-entry-lead">Break false symmetry to reduce complexity, cost, or risk by assigning different roles or properties to similar-looking parts.</div>
+<div class="neub-card dataset-entry-lead"><strong>Purpose</strong> · <span data-record-field="intent">Break false symmetry to reduce complexity, cost, or risk by assigning different roles or properties to similar-looking parts.</span></div>
 
 <div class="dataset-grid dataset-grid--wide">
   <div class="neub-card">

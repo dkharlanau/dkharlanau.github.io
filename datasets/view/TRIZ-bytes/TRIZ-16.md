@@ -22,7 +22,7 @@ dataset_detail_page: true
   </div>
 </div>
 
-<div class="neub-card dataset-entry-lead">Achieve better results by deliberately doing less or more than the nominal requirement instead of aiming for exactness.</div>
+<div class="neub-card dataset-entry-lead"><strong>Purpose</strong> · <span data-record-field="intent">Achieve better results by deliberately doing less or more than the nominal requirement instead of aiming for exactness.</span></div>
 
 <div class="dataset-grid dataset-grid--wide">
   <div class="neub-card">

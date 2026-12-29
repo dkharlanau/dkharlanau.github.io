@@ -6,6 +6,7 @@ permalink: /skill-hub/work-documentation-handover/handover-note-writing-working-
 last_modified_at: 2026-06-12
 status: reviewed
 verified: true
+evidence_urls: ["/scenarios/idoc-api-integration-failures-ownership/"]
 ---
 
 <nav class="breadcrumbs" aria-label="Breadcrumb">
@@ -21,6 +22,7 @@ verified: true
   <p class="eyebrow">Skill Hub — Work Documentation and Handover</p>
   <h1>Handover Note Writing Working Skill</h1>
   <p class="lead">Produce a handover package that transfers context, decisions, risks, and open items so the receiving team can continue without starting from scratch.</p>
+  <p><strong>Example</strong> · Hand over the <a href="{{ page.evidence_urls.first | escape }}">integration incident</a> with its last confirmed event, the missing response and the person authorized to decide on a retry.</p>
 
   <section>
     <h2>What this skill is for</h2>

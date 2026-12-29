@@ -23,7 +23,7 @@ dataset_detail_page: true
   </div>
 </div>
 
-<div class="neub-card dataset-entry-lead">Learn how to evaluate agents systematically so improvements do not break existing behavior.</div>
+<div class="neub-card dataset-entry-lead"><strong>Purpose</strong> · <span data-record-field="intent">Learn how to evaluate agents systematically so improvements do not break existing behavior.</span></div>
 
 <div class="dataset-grid dataset-grid--wide">
   <div class="neub-card">

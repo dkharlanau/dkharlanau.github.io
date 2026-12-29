@@ -23,7 +23,7 @@ dataset_detail_page: true
   </div>
 </div>
 
-<div class="neub-card dataset-entry-lead">Capture the shift from AI experimentation to operating-model rewiring.</div>
+<div class="neub-card dataset-entry-lead"><strong>Purpose</strong> · <span data-record-field="intent">Capture the shift from AI experimentation to operating-model rewiring.</span></div>
 
 <div class="dataset-grid dataset-grid--wide">
   <div class="neub-card">

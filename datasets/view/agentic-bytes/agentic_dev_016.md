@@ -23,7 +23,7 @@ dataset_detail_page: true
   </div>
 </div>
 
-<div class="neub-card dataset-entry-lead">Learn how to change agents, prompts, and knowledge without breaking existing behavior or trust.</div>
+<div class="neub-card dataset-entry-lead"><strong>Purpose</strong> · <span data-record-field="intent">Learn how to change agents, prompts, and knowledge without breaking existing behavior or trust.</span></div>
 
 <div class="dataset-grid dataset-grid--wide">
   <div class="neub-card">

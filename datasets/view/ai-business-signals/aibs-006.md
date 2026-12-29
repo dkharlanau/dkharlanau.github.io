@@ -23,7 +23,7 @@ dataset_detail_page: true
   </div>
 </div>
 
-<div class="neub-card dataset-entry-lead">Document how AI is entering executive decision loops in large enterprises.</div>
+<div class="neub-card dataset-entry-lead"><strong>Purpose</strong> · <span data-record-field="intent">Document how AI is entering executive decision loops in large enterprises.</span></div>
 
 <div class="dataset-grid dataset-grid--wide">
   <div class="neub-card">

@@ -79,6 +79,8 @@ Trace Material and warehouse-relevant data through replication and local identit
 
 Trace the changed quality-related value by plant, rule owner, approval, activation and inspection execution. Test that the change affects the intended plant and does not leak into another organizational slice.
 
+The conclusion depends on the downstream task. Record the target system and organizational level where the master data must work before deciding a case is closed.
+
 ## Lead diagnostic questions
 
 1. Which exact grain drives the failed business decision?

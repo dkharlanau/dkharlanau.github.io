@@ -52,6 +52,7 @@ related:
 </header>
 
 <div class="note-body">
+    <p>A review tool that flags every change creates a second triage problem. Its value depends on which findings a reviewer can reproduce and which failures it misses.</p>
 <h2>What an automated review can contribute</h2>
 <p>An AI reviewer can summarize a diff and propose findings or changes. A team can use those comments to direct investigation, but the output can be wrong, incomplete or based on missing context. A quiet review is not evidence that the change has no security, compatibility or business defects.</p>
 <p>Use deterministic tools for checks they can perform reliably, such as formatting and known static-analysis rules. Reviewers then assess the intended behavior, relevant contracts, evidence and remaining uncertainty. An AI comment can suggest an architectural or domain issue too; whether it is correct must be checked against the actual system and requirements.</p>

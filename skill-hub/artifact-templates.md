@@ -6,6 +6,7 @@ permalink: /skill-hub/artifact-templates/
 last_modified_at: 2026-06-09
 status: reviewed
 verified: true
+evidence_urls: ["/scenarios/idoc-api-integration-failures-ownership/"]
 ---
 
 <nav class="breadcrumbs" aria-label="Breadcrumb">
@@ -20,6 +21,7 @@ verified: true
   <p class="eyebrow">Skill Hub — Foundation</p>
   <h1>Artifact Templates</h1>
   <p class="lead">Reusable templates that Skill Hub skills reference. Copy, fill, and use directly in tickets, documents, wikis, or agent outputs.</p>
+  <p><strong>Example</strong> · Fill the handover template with the <a href="{{ page.evidence_urls.first | escape }}">integration incident</a>. Record the last confirmed message, its timestamp and the next owner. Leave the cause open until the receiving side responds.</p>
 
   <section>
     <h2>Data Quality Rule</h2>

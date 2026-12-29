@@ -517,6 +517,7 @@ Home
 
 
 
+    A queue recommendation and a suggested fix solve different problems. A routing error costs time. A wrong fix can change business data. Decide which consequence the proposed tool can cause.
     Start with a support decision
     An SAP support team may want to find a relevant runbook, suggest the next queue for an incident, or identify likely duplicate tickets. These are different jobs: retrieval finds evidence, classification proposes a category, and similarity search offers candidates for a person to compare. None establishes the root cause by itself.
     Choose one decision and compare it with the current workflow. A stable interface-to-queue table may be cheaper and easier to maintain than a model. If the text varies and a model is considered, keep the existing route available as a baseline and fallback.
@@ -660,7 +661,7 @@ Related evidence:
 
 ==================================================
 
-PAGE: Context Graphs for Enterprise Agents: Live, Synced, and Traceable Context
+PAGE: Context Graphs for Enterprise Agents with Live and Synced Data
 URL: https://dkharlanau.github.io/atlas/ai-operations/prompts-agents-graphs/context-graph-runtime/
 SECTION: ai-operations
 DOMAIN: Enterprise AI architecture
@@ -854,7 +855,7 @@ HomeKnowledge AtlasAI OperationsPrompts → Agents → GraphsSAP Business Partne
 
 
 
-    Boundary: this is a fictional architecture case, not a customer incident or a tested SAP configuration. It assumes a separate MDG hub, an S/4 target, an approved and activated change, configured outbound replication and accessible target change records. Approval alone does not prove activation, delivery or target update; confirm each step in the actual release and landscape.
+    Boundary: this worked example uses fictional records. No customer incident or tested SAP configuration is represented. It assumes a separate MDG hub, an S/4 target, an approved and activated change, configured outbound replication and accessible target change records. Approval alone does not prove activation, delivery or target update; confirm each step in the actual release and landscape.
 
     The incident
     A customer email is changed through SAP MDG. The change is approved. Later, a user notices that MDG shows the new email while S/4 shows the old one.
@@ -1075,6 +1076,7 @@ Home
 
 
 
+    For a repeated classification task, the design question is whether a faster first pass can meet the same error budget. Set that goal before comparing model labels.
     What Jev is intended to do
     TypeSafe announced Jev on 15 September 2026 as its first public “System One” model, initially in early access. The vendor describes an interface in which an application supplies state and typed questions and receives bounded judgments. Product availability, limits and prices can change; check the current terms before planning an integration.
     The architectural question is whether a small classification or scoring decision belongs inside an otherwise conventional workflow. A typed output can simplify integration, but it does not make the decision correct. Rules, standard classifiers and language models with structured output are also candidates; compare them on the task.
@@ -1159,6 +1161,7 @@ HomeKnowledge AtlasAI OperationsPrompts → Agents → GraphsThree graph types
 
 
 
+    If a support agent selects the wrong action, first locate the problem. Did it follow the wrong execution step, retrieve the wrong evidence or misunderstand a relationship in the business data?
     The word is overloaded
     A graph represents things and relationships. In a system design, first identify what each node and edge means: a permitted workflow transition, a business relationship, or evidence about a past event. These are different questions even when one underlying store supports all three views.
     GraphNodes representEdges representMain question
@@ -1320,6 +1323,7 @@ Home
   AI can draft tests, propose assertions, and run repair loops. The human still owns coverage, edge cases, and whether the tests prove what matters.
 
 
+    A test generated from the implementation can repeat the same defect. Start with the symptom a user could observe and write the expected outcome independently.
 Start with the behavior, then ask for tests
 An assistant can suggest test cases, fixtures and assertions. The reviewer still needs an independent source for expected behavior: an agreed requirement, protocol contract, observed defect or domain decision. A test copied from the implementation can repeat its mistake and pass while the product is wrong.
 GitHub's Copilot documentation describes generating tests and warns that generated cases may be incomplete. That is a capability of the documented product, not a guarantee about every assistant or framework. Whether an agent can execute a test depends on its configured tools and permissions.
@@ -1397,6 +1401,7 @@ Home
   Treat automated review comments as leads to investigate, not proof that a change is safe.
 
 
+    A review tool that flags every change creates a second triage problem. Its value depends on which findings a reviewer can reproduce and which failures it misses.
 What an automated review can contribute
 An AI reviewer can summarize a diff and propose findings or changes. A team can use those comments to direct investigation, but the output can be wrong, incomplete or based on missing context. A quiet review is not evidence that the change has no security, compatibility or business defects.
 Use deterministic tools for checks they can perform reliably, such as formatting and known static-analysis rules. Reviewers then assess the intended behavior, relevant contracts, evidence and remaining uncertainty. An AI comment can suggest an architectural or domain issue too; whether it is correct must be checked against the actual system and requirements.
@@ -1472,6 +1477,7 @@ Home
   The right agent depends on where you work, how much context you can share, and how much autonomy you are willing to delegate.
 
 
+    Locating a call site and applying a migration require different permissions. Define the smallest useful goal before granting a tool access to the repository.
 Choose the workflow, not a label
 A coding agent may inspect source, propose edits and use tools within the access it receives. Choosing one requires more than a claim that it is a “terminal agent” or an “autonomous engineer”: the same product can have local, editor and remote interfaces with different permissions and data paths.
 Start with a task you can review. Identify where code and commands execute, which data may leave the environment, who can approve a change, and how success will be checked. An agent that fits a team’s editor but cannot access the required test environment may not fit the task.
@@ -1552,6 +1558,7 @@ Home
   AI-assisted development can increase code review demand. Security must keep pace with changes without weakening the evidence required to verify a fix.
 
 
+    A patch may fix the reported symptom while opening a second path around an access check. Test the same request from both sides of the permission boundary.
 Review the change and its evidence
 AI can propose a patch quickly, but a convincing explanation or a passing scanner does not establish that the vulnerability is fixed. The review needs an affected asset, an authorized test, a change owner and evidence that the relevant security condition holds after deployment. Apply the same standard to human-authored changes.
 
@@ -1633,6 +1640,7 @@ Home
   The Model Context Protocol connects agents to tools. The security model is not automatic: you must decide what each server is allowed to read and write.
 
 
+    The practical boundary is what the server can do with its credentials. Compare a request to list files with a request to replace one.
 Separate the connection from the authority
 The Model Context Protocol (MCP) gives an application a common way to discover and invoke tools and access context from a server. That connection does not decide whether a particular user may read a repository, open a pull request or deploy a change. The host, server and underlying service each have controls to enforce.
 The MCP 2026-07-28 specification describes transport-level authorization for HTTP servers when authorization is supported, and recommends human visibility and the ability to deny tool calls. It does not make authorization mandatory for every implementation or guarantee that a client has enabled an approval prompt. Check the actual host configuration, server behavior and backend permissions.
@@ -1706,6 +1714,7 @@ Home
   Create a focused source snapshot, inspect what it contains, and keep sensitive data within its approved boundary.
 
 
+    A reviewer needs enough context to trace a defect without receiving the entire repository. The first problem is deciding which files the analysis actually needs.
 What the tool does
 Repomix assembles selected repository files and paths into a text artifact that can be supplied to another tool. It can report size estimates and apply configurable inclusion, ignore and security checks. It does not verify an architectural claim or guarantee that a pack contains no confidential material.
 Use a focused pack when a reviewer needs a fixed snapshot and cannot inspect the repository directly. If the task concerns one known file and its test, direct access may be simpler. Decide what the recipient is permitted to see before creating or sharing the artifact.
@@ -1782,6 +1791,7 @@ Home
   AI analysis of a codebase starts with the right context. Packaging too little hides structure; packaging too much wastes tokens and risks leaking what should stay private.
 
 
+    If a model can see the caller but misses the contract it relies on, it may propose a plausible change in the wrong place. The goal is to preserve that dependency in the snapshot.
 Choose the evidence for the question
 A repository pack is a selected snapshot of source files and their paths for an analysis task. It can make a review reproducible when a model cannot explore the repository directly. It can also omit the file that explains the behavior, include material the recipient should not see, or become stale after a commit.
 Start with the question and the recipient's authorized data scope. For a small change, the relevant source, its tests and the contract may be enough. For an architecture review, include a map of components and selected entry points, then expand to dependencies when a question requires them. More text is not automatically better evidence.
@@ -1932,6 +1942,7 @@ Home
 
 
 
+    Suppose an operator must compare two lists before retrying a message. The first goal is to make that comparison reliable, even if retry stays manual.
     Pick a small decision, not just a small interface
     A useful support utility helps someone perform a defined task: compare two authorized records, find messages waiting beyond a threshold, or check a file against agreed input rules. A dashboard or retry button is not automatically an improvement. Name the user, the decision, the evidence and the action that follows before choosing a technology.
     A separate application can have its own runtime and lifecycle, but an external location does not make it secure or compatible by itself. SAP describes on-stack and side-by-side extensibility choices; check that the required API or event is released for the specific product and version. A utility can also be read-only or run offline on approved synthetic data.

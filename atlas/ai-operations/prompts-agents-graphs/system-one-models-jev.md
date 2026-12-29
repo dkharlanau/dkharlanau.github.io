@@ -50,6 +50,7 @@ related:
   </header>
 
   <div class="note-body">
+    <p>For a repeated classification task, the design question is whether a faster first pass can meet the same error budget. Set that goal before comparing model labels.</p>
     <h2>What Jev is intended to do</h2>
     <p>TypeSafe announced Jev on 15 September 2026 as its first public “System One” model, initially in early access. The vendor describes an interface in which an application supplies state and typed questions and receives bounded judgments. Product availability, limits and prices can change; check the current terms before planning an integration.</p>
     <p>The architectural question is whether a small classification or scoring decision belongs inside an otherwise conventional workflow. A typed output can simplify integration, but it does not make the decision correct. Rules, standard classifiers and language models with structured output are also candidates; compare them on the task.</p>

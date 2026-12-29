@@ -104,6 +104,8 @@ Execution receives only an approved change ID plus an idempotency/request ID. It
 - action has not already been committed;
 - backend result can be linked to the change record.
 
+Treat the approved payload as a boundary. Change one field after approval and verify that the earlier decision cannot authorize the altered request.
+
 ## Test cases
 
 1. Root cause is found after one read.

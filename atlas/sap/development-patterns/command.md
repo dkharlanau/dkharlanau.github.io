@@ -63,7 +63,12 @@ DATA(result) = command->execute( is_intent ).
 
 ## Short technical specification
 
-> Pattern: Command | Input: normalized operation+intent | Dispatcher: ZCL_BP_COMMAND_FACTORY | Command: ZIF_BP_COMMAND~EXECUTE | Transaction: application/framework owned | Unsupported mode: reject.
+- **Pattern** · Command
+- **Input** · normalized operation+intent
+- **Dispatcher** · `ZCL_BP_COMMAND_FACTORY`
+- **Command** · `ZIF_BP_COMMAND~EXECUTE`
+- **Transaction** · application/framework owned
+- **Unsupported mode** · reject.
 
 **Where it fits:** Classic ABAP: implementations can call an approved application service or BAPI through a gateway. RAP: use a behavior action when a consumer explicitly requests an operation; never insert COMMIT inside RAP handlers. CAP: custom on handlers can delegate to a command service.
 
@@ -86,5 +91,7 @@ Command describes *what operation to execute*; Strategy swaps *the algorithm use
 - [SAP RAP operations (when commands use a RAP BO) — SAP Help](https://help.sap.com/docs/abap-cloud/abap-rap/operations)
 
 This independent educational example uses synthetic scenarios and does not claim official SAP endorsement. The page is pending editorial and release-specific review.
+
+Related pattern · [State](/atlas/sap/development-patterns/state/) explains whether the operation is currently allowed.
 
 [Back to the pattern library](/atlas/sap/development-patterns/)

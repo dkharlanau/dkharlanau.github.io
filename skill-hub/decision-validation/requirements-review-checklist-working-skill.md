@@ -6,6 +6,7 @@ permalink: /skill-hub/decision-validation/requirements-review-checklist-working-
 last_modified_at: 2026-06-12
 status: reviewed
 verified: true
+evidence_urls: ["/scenarios/master-data-issues-blocking-sales-orders/"]
 ---
 
 <nav class="breadcrumbs" aria-label="Breadcrumb">
@@ -21,6 +22,7 @@ verified: true
   <p class="eyebrow">Skill Hub — Decision & Validation</p>
   <h1>Requirements Review Checklist Working Skill</h1>
   <p class="lead">Catch gaps, contradictions, and untestable requirements before they enter implementation, so that rework and production failures are prevented at the source.</p>
+  <p><strong>Example</strong> · Test the proposed requirement against the <a href="{{ page.evidence_urls.first | escape }}">blocked sales order</a>. Does it identify the sales area, the visible failure and the outcome after correction?</p>
 
   <section>
     <h2>What this skill is for</h2>

@@ -6,6 +6,7 @@ permalink: /skill-hub/ai-assisted-analysis/ai-output-review-working-skill/
 last_modified_at: 2026-06-12
 status: reviewed
 verified: true
+evidence_urls: ["/scenarios/pricing-account-determination-billing-failures/"]
 ---
 
 <nav class="breadcrumbs" aria-label="Breadcrumb">
@@ -21,6 +22,7 @@ verified: true
   <p class="eyebrow">Skill Hub — AI-Assisted Analysis</p>
   <h1>AI Output Review</h1>
   <p class="lead">Review any AI-generated output for hallucinations, inconsistency, and hidden assumptions before using it for work decisions.</p>
+  <p><strong>Example</strong> · If a draft blames pricing for the <a href="{{ page.evidence_urls.first | escape }}">billing failure</a>, ask which observation rules out a later accounting transfer failure.</p>
 
   <section>
     <h2>What this skill is for</h2>

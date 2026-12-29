@@ -22,7 +22,7 @@ dataset_detail_page: true
   </div>
 </div>
 
-<div class="neub-card dataset-entry-lead">Reduce cost, risk, or complexity by using copies, templates, or simplified representations instead of originals.</div>
+<div class="neub-card dataset-entry-lead"><strong>Purpose</strong> · <span data-record-field="intent">Reduce cost, risk, or complexity by using copies, templates, or simplified representations instead of originals.</span></div>
 
 <div class="dataset-grid dataset-grid--wide">
   <div class="neub-card">

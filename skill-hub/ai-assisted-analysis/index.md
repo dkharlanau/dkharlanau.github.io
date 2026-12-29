@@ -7,6 +7,7 @@ permalink: /skill-hub/ai-assisted-analysis/
 last_modified_at: 2026-11-22
 status: reviewed
 verified: true
+content_model: "landing_page"
 ---
 
 <nav class="breadcrumbs" aria-label="Breadcrumb">

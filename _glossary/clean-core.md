@@ -35,6 +35,7 @@ sitemap: false
 
     <h2>Why it matters</h2>
     <p>A clean core reduces upgrade risk and makes side-by-side extensions, AI agents, and cloud integrations easier to adopt and maintain.</p>
+    <p>Before extending an order, check which supported interface covers the change. The choice depends on the deployed release and the required transaction boundary.</p>
 
     <h2>Related terms</h2>
     <ul>

@@ -11,7 +11,7 @@ data_catalog_page: true
 <div class="dataset-hero">
   <p class="eyebrow">Datasets</p>
   <h1 class="dataset-hero__title">Search all bytes</h1>
-  <p class="lead">Fast client-side search across all collections. Filter by dataset and entity type.</p>
+  <p class="lead">Use this search to find a record by ID, title or tag. Filter by collection and entity type.</p>
   <div class="dataset-actions">
     <a class="button" href="/datasets/">All datasets</a>
     <a class="button button--secondary" href="/datasets/types/">Browse by type</a>

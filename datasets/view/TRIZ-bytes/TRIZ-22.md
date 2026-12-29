@@ -22,7 +22,7 @@ dataset_detail_page: true
   </div>
 </div>
 
-<div class="neub-card dataset-entry-lead">Turn a harmful effect or constraint into a useful feature instead of eliminating it.</div>
+<div class="neub-card dataset-entry-lead"><strong>Purpose</strong> · <span data-record-field="intent">Turn a harmful effect or constraint into a useful feature instead of eliminating it.</span></div>
 
 <div class="dataset-grid dataset-grid--wide">
   <div class="neub-card">

@@ -22,7 +22,7 @@ dataset_detail_page: true
   </div>
 </div>
 
-<div class="neub-card dataset-entry-lead">Increase adaptability and robustness by replacing rigid, linear structures with flexible, curved, or adaptive ones.</div>
+<div class="neub-card dataset-entry-lead"><strong>Purpose</strong> · <span data-record-field="intent">Increase adaptability and robustness by replacing rigid, linear structures with flexible, curved, or adaptive ones.</span></div>
 
 <div class="dataset-grid dataset-grid--wide">
   <div class="neub-card">

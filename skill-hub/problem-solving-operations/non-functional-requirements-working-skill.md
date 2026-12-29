@@ -30,6 +30,8 @@ It converts quality expectations into measurable conditions that architecture, t
 9. Link the requirement to architecture decisions, tests, monitoring, and release gates.
 10. Review conflicts between attributes, such as stronger consistency versus availability or deeper logging versus privacy/cost.
 
+Check each target against a named workload and a failure condition. A response-time constraint needs a measurement point and a load level before it can guide a design.
+
 ## Output
 A **Non-Functional Requirement Set** should state the scenario, metric, target, tolerance, measurement point, verification method, owner, and related trade-off.
 

@@ -1,7 +1,7 @@
 ---
 layout: default
 title: "Enterprise AI Experiment Design for ERP — Documents, Agents, Controls"
-description: "Personal Enterprise AI experiment design for ERP and document workflows, covering architecture, controls, evaluation, integration, and safe production boundaries."
+description: "Design an ERP document experiment with AI agents, explicit controls, evaluation criteria and a clear boundary for production access."
 permalink: /services/enterprise-ai-pilot-design/
 last_modified_at: 2026-10-05
 ---

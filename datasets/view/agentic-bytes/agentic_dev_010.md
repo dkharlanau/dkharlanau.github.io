@@ -23,7 +23,7 @@ dataset_detail_page: true
   </div>
 </div>
 
-<div class="neub-card dataset-entry-lead">Understand where and why an agent must defer to a human, and how to design clear handoff points.</div>
+<div class="neub-card dataset-entry-lead"><strong>Purpose</strong> · <span data-record-field="intent">Understand where and why an agent must defer to a human, and how to design clear handoff points.</span></div>
 
 <div class="dataset-grid dataset-grid--wide">
   <div class="neub-card">

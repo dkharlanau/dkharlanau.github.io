@@ -6,6 +6,7 @@ permalink: /skill-hub/skill-page-template/
 last_modified_at: 2026-06-09
 status: reviewed
 verified: true
+evidence_urls: ["/scenarios/invoice-verification-three-way-match-delays/"]
 ---
 
 <nav class="breadcrumbs" aria-label="Breadcrumb">
@@ -20,6 +21,7 @@ verified: true
   <p class="eyebrow">Skill Hub — Foundation</p>
   <h1>Skill Page Template</h1>
   <p class="lead">The standard structure for every Skill Hub page. All skill pages must follow this template. Reviewers use this to judge completeness.</p>
+  <p><strong>Example</strong> · Draft a skill for the <a href="{{ page.evidence_urls.first | escape }}">blocked invoice</a>. Give the reader one discrepancy to investigate, the source records to compare and a clear point to stop before authorizing payment.</p>
 
   <section>
     <h2>Template structure</h2>

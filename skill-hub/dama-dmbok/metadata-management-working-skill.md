@@ -6,6 +6,7 @@ permalink: /skill-hub/dama-dmbok/metadata-management-working-skill/
 last_modified_at: 2026-06-09
 status: reviewed
 verified: true
+evidence_urls: ["/atlas/concepts/event-contracts/"]
 ---
 
 <nav class="breadcrumbs" aria-label="Breadcrumb">
@@ -21,6 +22,7 @@ verified: true
   <p class="eyebrow">Skill Hub — DAMA / Data</p>
   <h1>Metadata Management Working Skill</h1>
   <p class="lead">Catalog business, technical, and operational metadata. Identify gaps that block reporting, integration, or AI readiness. Produce a metadata inventory with ownership.</p>
+  <p><strong>Example</strong> · Using the <a href="{{ page.evidence_urls.first | escape }}">event contract guide</a>, document the owner, unit and effective date of a quantity field before a second consumer adopts it.</p>
 
   <section>
     <h2>What this skill is for</h2>

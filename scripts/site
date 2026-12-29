@@ -10,9 +10,11 @@ elif [ -x .venv/bin/python ]; then
 fi
 export PYTHONDONTWRITEBYTECODE=1
 case "${1:-}" in
+    warnings) shift; exec "$python" scripts/site_warnings.py "$@" ;;
     map) shift; exec "$python" scripts/site_map.py "$@" ;;
     find|brief|check|visual) exec "$python" scripts/site_review.py "$@" ;;
     *) printf '%s\n' 'scripts/site map [route | path | --base ref] [--check]' \
+          'scripts/site warnings [--refresh] [--before saved-audit.json] [--historical]' \
           'scripts/site find <terms>' 'scripts/site brief <route> [--step ID]' \
           'scripts/site check sales-order|pricing' 'scripts/site visual <Labs route>'
        [ "$#" = 0 ] || [ "$1" = '--help' ] ;;

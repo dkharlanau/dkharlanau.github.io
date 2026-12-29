@@ -23,7 +23,7 @@ dataset_detail_page: true
   </div>
 </div>
 
-<div class="neub-card dataset-entry-lead">MDG Governance Maturity Model: assess current level and choose the next upgrade (Level 1–5)</div>
+<div class="neub-card dataset-entry-lead">MDG Governance Maturity Model: assess current level and choose the next upgrade (Level 1–5)<p><strong>Use this question to frame the decision</strong></p><p data-record-field="decision_question">What is our current MDG governance maturity level, what is the main bottleneck, and what exact upgrades should we implement next to move one level up without over-engineering?</p></div>
 
 <div class="dataset-grid dataset-grid--wide">
   <div class="neub-card">

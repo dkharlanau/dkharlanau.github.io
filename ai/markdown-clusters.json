@@ -10,9 +10,9 @@
     "indexable_pages": 741,
     "reviewed_retrieval_pages": 527,
     "routing_pages": 7,
-    "ready_pages": 734,
+    "ready_pages": 735,
     "needs_metadata": 1,
-    "needs_depth": 6,
+    "needs_depth": 5,
     "deferred_pages": 400
   },
   "clusters": [
@@ -22,7 +22,7 @@
       "page_count": 10,
       "indexable_count": 10,
       "retrieval_count": 0,
-      "ready_count": 8,
+      "ready_count": 9,
       "urls": [
         "https://dkharlanau.github.io/ai/ai-assisted-development/",
         "https://dkharlanau.github.io/ai/certifications/",
@@ -251,10 +251,10 @@
     {
       "id": "sap-integration",
       "label": "SAP integration and interoperability",
-      "page_count": 280,
-      "indexable_count": 181,
+      "page_count": 281,
+      "indexable_count": 180,
       "retrieval_count": 163,
-      "ready_count": 177,
+      "ready_count": 176,
       "urls": [
         "https://dkharlanau.github.io/blog/build-a-sap-aif-fiori-mass-validation-workbench/",
         "https://dkharlanau.github.io/blog/centralized-or-federated-sap-integration-architecture-how-to-divide/",
@@ -280,7 +280,9 @@
         "https://dkharlanau.github.io/notes/composable-erp/",
         "https://dkharlanau.github.io/notes/process-audit/",
         "https://dkharlanau.github.io/notes/system-architecture/",
+        "https://dkharlanau.github.io/radar/finding-the-needle-ai-assisted-debugging/",
         "https://dkharlanau.github.io/radar/mulesoft-developer-hub-serves-humans-and-ai-agents/",
+        "https://dkharlanau.github.io/radar/sap-ai-native-north-star-architecture/",
         "https://dkharlanau.github.io/about/",
         "https://dkharlanau.github.io/agent-tools/integration/",
         "https://dkharlanau.github.io/ai/integration-reliability/",
@@ -493,7 +495,6 @@
         "https://dkharlanau.github.io/scenarios/",
         "https://dkharlanau.github.io/scenarios/integration-monitoring-gaps-sap-middleware/",
         "https://dkharlanau.github.io/services/ams-cost-center-catalyst/",
-        "https://dkharlanau.github.io/services/enterprise-ai-pilot-design/",
         "https://dkharlanau.github.io/services/",
         "https://dkharlanau.github.io/services/sap-integration-architecture/",
         "https://dkharlanau.github.io/services/sap-integration-reliability-assessment/",
@@ -830,7 +831,7 @@
     {
       "id": "ai-agents",
       "label": "AI agents, MCP, and agent workflows",
-      "page_count": 158,
+      "page_count": 159,
       "indexable_count": 93,
       "retrieval_count": 58,
       "ready_count": 93,
@@ -981,6 +982,7 @@
         "https://dkharlanau.github.io/services/enterprise-ai-pilot-design/",
         "https://dkharlanau.github.io/skill-hub/agent-usage-guide/",
         "https://dkharlanau.github.io/skill-hub/ai-assisted-analysis/ai-agent-authority-design-working-skill/",
+        "https://dkharlanau.github.io/skill-hub/ai-assisted-analysis/enterprise-ai-deployment-review/",
         "https://dkharlanau.github.io/skill-hub/ai-assisted-development/ai-coding-agent-task-design/",
         "https://dkharlanau.github.io/skill-hub/ai-assisted-development/",
         "https://dkharlanau.github.io/skill-hub/ai-assisted-development/mcp-development-workflow/",
@@ -2089,7 +2091,7 @@
       "source_file": "_blog/2026-11-25-enterprise-ai-deployment-decision-map.md",
       "canonical_url": "https://dkharlanau.github.io/blog/enterprise-ai-deployment-decision-map/",
       "title": "Enterprise AI Deployment: From Access to Accountability",
-      "description": "A vendor-independent framework for rolling out enterprise AI: business value, identity boundaries, agent authority, governance, cost, observability and safe scaling, with a synthetic SAP example.",
+      "description": "Plan an enterprise AI rollout with a synthetic SAP case covering identity, agent permissions, cost, monitoring and the decision to scale.",
       "content_type": "_blog",
       "section": "2026-11-25-enterprise-ai-deployment-decision-map.md",
       "clusters": [
@@ -2142,8 +2144,8 @@
     {
       "source_file": "_blog/build-a-sap-aif-fiori-mass-validation-workbench.md",
       "canonical_url": "https://dkharlanau.github.io/blog/build-a-sap-aif-fiori-mass-validation-workbench/",
-      "title": "Build a SAP AIF Mass Validation Workbench: From Fiori File Upload to ABAP Actions",
-      "description": "A step-by-step S/4HANA implementation pattern for CSV uploads, AIF XML or structured persistence, validation actions, BAPI simulations, error monitoring, and safe retries.",
+      "title": "SAP AIF Mass Validation from Fiori Upload to ABAP Actions",
+      "description": "Follow a CSV upload from Fiori to SAP AIF in S/4HANA, with ABAP validation, BAPI simulation, error monitoring and safe retries.",
       "content_type": "_blog",
       "section": "build-a-sap-aif-fiori-mass-validation-workbench.md",
       "clusters": [
@@ -5098,7 +5100,7 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 715,
+        "body_characters": 874,
         "heading_count": 2,
         "headings": [
           "Why it matters",
@@ -5135,7 +5137,7 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 633,
+        "body_characters": 772,
         "heading_count": 2,
         "headings": [
           "Why it matters",
@@ -5211,7 +5213,7 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 531,
+        "body_characters": 695,
         "heading_count": 2,
         "headings": [
           "Why it matters",
@@ -5284,7 +5286,7 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 687,
+        "body_characters": 860,
         "heading_count": 2,
         "headings": [
           "Why it matters",
@@ -5321,7 +5323,7 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 715,
+        "body_characters": 879,
         "heading_count": 2,
         "headings": [
           "Why it matters",
@@ -5358,7 +5360,7 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 582,
+        "body_characters": 739,
         "heading_count": 2,
         "headings": [
           "Why it matters",
@@ -5395,7 +5397,7 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 577,
+        "body_characters": 741,
         "heading_count": 2,
         "headings": [
           "Why it matters",
@@ -5432,7 +5434,7 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 783,
+        "body_characters": 937,
         "heading_count": 0,
         "headings": [],
         "internal_link_count": 0,
@@ -5501,7 +5503,7 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 701,
+        "body_characters": 834,
         "heading_count": 0,
         "headings": [],
         "internal_link_count": 0,
@@ -5540,7 +5542,7 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 8168,
+        "body_characters": 8353,
         "heading_count": 4,
         "headings": [
           "Is It Worth It? When AI/ML Makes Sense (and When It Doesn’t)",
@@ -5786,7 +5788,7 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 632,
+        "body_characters": 857,
         "heading_count": 0,
         "headings": [],
         "internal_link_count": 0,
@@ -5824,7 +5826,7 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 3403,
+        "body_characters": 3519,
         "heading_count": 8,
         "headings": [
           "What I build",
@@ -5847,7 +5849,7 @@
     {
       "source_file": "_radar/2026-04-14-sap-business-ai-q1-2026.md",
       "canonical_url": "https://dkharlanau.github.io/radar/sap-business-ai-q1-2026/",
-      "title": "SAP Business AI Q1 2026",
+      "title": "What to Check Before Introducing Joule to an SAP Workflow",
       "description": "",
       "content_type": "_radar",
       "section": "2026-04-14-sap-business-ai-q1-2026.md",
@@ -5867,7 +5869,7 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 783,
+        "body_characters": 1155,
         "heading_count": 0,
         "headings": [],
         "internal_link_count": 0,
@@ -5939,7 +5941,7 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 874,
+        "body_characters": 1142,
         "heading_count": 0,
         "headings": [],
         "internal_link_count": 0,
@@ -5953,12 +5955,13 @@
     {
       "source_file": "_radar/2026-05-30-finding-the-needle-ai-assisted-debugging.md",
       "canonical_url": "https://dkharlanau.github.io/radar/finding-the-needle-ai-assisted-debugging/",
-      "title": "Finding the Needle — AI-Assisted Debugging Across Thousands of Lines and Megabytes of Logs",
+      "title": "AI-Assisted Debugging Across Cloud API Logs",
       "description": "",
       "content_type": "_radar",
       "section": "2026-05-30-finding-the-needle-ai-assisted-debugging.md",
       "clusters": [
-        "radar"
+        "radar",
+        "sap-integration"
       ],
       "primary_cluster": "radar",
       "tags": [],
@@ -5973,7 +5976,7 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 1060,
+        "body_characters": 1448,
         "heading_count": 0,
         "headings": [],
         "internal_link_count": 0,
@@ -6015,7 +6018,7 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 1413,
+        "body_characters": 1773,
         "heading_count": 0,
         "headings": [],
         "internal_link_count": 0,
@@ -6029,12 +6032,13 @@
     {
       "source_file": "_radar/2026-06-09-sap-ai-native-north-star-architecture.md",
       "canonical_url": "https://dkharlanau.github.io/radar/sap-ai-native-north-star-architecture/",
-      "title": "SAP AI-Native North Star Architecture: The Technical Backbone for the Autonomous Enterprise",
+      "title": "SAP AI-Native North Star Architecture for Existing Integrations",
       "description": "",
       "content_type": "_radar",
       "section": "2026-06-09-sap-ai-native-north-star-architecture.md",
       "clusters": [
-        "radar"
+        "radar",
+        "sap-integration"
       ],
       "primary_cluster": "radar",
       "tags": [
@@ -6055,7 +6059,7 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 786,
+        "body_characters": 1286,
         "heading_count": 0,
         "headings": [],
         "internal_link_count": 0,
@@ -6069,7 +6073,7 @@
     {
       "source_file": "_radar/2026-06-09-sap-autonomous-supply-chain.md",
       "canonical_url": "https://dkharlanau.github.io/radar/sap-autonomous-supply-chain/",
-      "title": "Autonomous Supply Chain: Why Agentic AI Is Rewriting the Operating Model",
+      "title": "Where Should Supply Chain Agents Stop and Ask for Approval?",
       "description": "",
       "content_type": "_radar",
       "section": "2026-06-09-sap-autonomous-supply-chain.md",
@@ -6096,7 +6100,7 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 764,
+        "body_characters": 1299,
         "heading_count": 0,
         "headings": [],
         "internal_link_count": 0,
@@ -6131,7 +6135,7 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 4359,
+        "body_characters": 4685,
         "heading_count": 5,
         "headings": [
           "The useful idea",
@@ -6171,7 +6175,7 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 3389,
+        "body_characters": 3737,
         "heading_count": 4,
         "headings": [
           "The useful idea",
@@ -6388,7 +6392,7 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 630,
+        "body_characters": 799,
         "heading_count": 0,
         "headings": [],
         "internal_link_count": 0,
@@ -6424,7 +6428,7 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 655,
+        "body_characters": 830,
         "heading_count": 0,
         "headings": [],
         "internal_link_count": 1,
@@ -6459,7 +6463,7 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 634,
+        "body_characters": 791,
         "heading_count": 0,
         "headings": [],
         "internal_link_count": 4,
@@ -6494,7 +6498,7 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 605,
+        "body_characters": 788,
         "heading_count": 0,
         "headings": [],
         "internal_link_count": 0,
@@ -6529,7 +6533,7 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 646,
+        "body_characters": 751,
         "heading_count": 0,
         "headings": [],
         "internal_link_count": 0,
@@ -6599,7 +6603,7 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 616,
+        "body_characters": 780,
         "heading_count": 0,
         "headings": [],
         "internal_link_count": 1,
@@ -6634,7 +6638,7 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 655,
+        "body_characters": 819,
         "heading_count": 0,
         "headings": [],
         "internal_link_count": 0,
@@ -6795,7 +6799,7 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 799,
+        "body_characters": 909,
         "heading_count": 0,
         "headings": [],
         "internal_link_count": 0,
@@ -6830,7 +6834,7 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 617,
+        "body_characters": 771,
         "heading_count": 0,
         "headings": [],
         "internal_link_count": 0,
@@ -6900,7 +6904,7 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 939,
+        "body_characters": 1064,
         "heading_count": 0,
         "headings": [],
         "internal_link_count": 0,
@@ -6935,7 +6939,7 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 702,
+        "body_characters": 808,
         "heading_count": 0,
         "headings": [],
         "internal_link_count": 0,
@@ -7004,13 +7008,13 @@
         "description_present": true,
         "permalink_present": true,
         "h1_present": true,
-        "substantive": false,
-        "body_characters": 396,
+        "substantive": true,
+        "body_characters": 730,
         "heading_count": 0,
         "headings": [],
-        "internal_link_count": 0,
-        "decision": "needs_depth",
-        "reason": "The page has basic metadata but needs more substantive, decision-useful Markdown content.",
+        "internal_link_count": 1,
+        "decision": "ready",
+        "reason": "Markdown has the minimum title, description, permalink, heading, and substantive-content signals.",
         "indexable": true,
         "reviewed_retrieval_eligible": false,
         "routing_eligible": false
@@ -7256,7 +7260,7 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": false,
-        "body_characters": 303,
+        "body_characters": 587,
         "heading_count": 0,
         "headings": [],
         "internal_link_count": 0,
@@ -7631,7 +7635,7 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 4599,
+        "body_characters": 4792,
         "heading_count": 6,
         "headings": [
           "Start with a support decision",
@@ -7824,8 +7828,8 @@
     {
       "source_file": "atlas/ai-operations/prompts-agents-graphs/context-graph-runtime.md",
       "canonical_url": "https://dkharlanau.github.io/atlas/ai-operations/prompts-agents-graphs/context-graph-runtime/",
-      "title": "Context Graphs for Enterprise Agents: Live, Synced, and Traceable Context",
-      "description": "A practical context-graph architecture: route between live MCP/API reads and synced data, preserve authorization and provenance, and evaluate retrieval with an SAP example.",
+      "title": "Context Graphs for Enterprise Agents with Live and Synced Data",
+      "description": "Choose between live API reads and synced records for an SAP agent. Trace permissions, provenance and retrieval quality through a worked case.",
       "content_type": "atlas",
       "section": "ai-operations",
       "clusters": [
@@ -7976,7 +7980,7 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 3287,
+        "body_characters": 3421,
         "heading_count": 5,
         "headings": [
           "What instructions can and cannot establish",
@@ -8028,7 +8032,7 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 10640,
+        "body_characters": 10655,
         "heading_count": 14,
         "headings": [
           "The incident",
@@ -8088,7 +8092,7 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 8809,
+        "body_characters": 8962,
         "heading_count": 13,
         "headings": [
           "“Memory” is another word that became too broad",
@@ -8149,7 +8153,7 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 5881,
+        "body_characters": 6049,
         "heading_count": 8,
         "headings": [
           "What Jev is intended to do",
@@ -8204,7 +8208,7 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 10468,
+        "body_characters": 10665,
         "heading_count": 14,
         "headings": [
           "The word is overloaded",
@@ -8266,7 +8270,7 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 5036,
+        "body_characters": 5199,
         "heading_count": 7,
         "headings": [
           "Start with the behavior, then ask for tests",
@@ -8322,7 +8326,7 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 4948,
+        "body_characters": 5114,
         "heading_count": 6,
         "headings": [
           "What an automated review can contribute",
@@ -8381,7 +8385,7 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 5002,
+        "body_characters": 5164,
         "heading_count": 6,
         "headings": [
           "Choose the workflow, not a label",
@@ -8436,7 +8440,7 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 6030,
+        "body_characters": 6189,
         "heading_count": 7,
         "headings": [
           "Review the change and its evidence",
@@ -8552,7 +8556,7 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 5183,
+        "body_characters": 5321,
         "heading_count": 6,
         "headings": [
           "Separate the connection from the authority",
@@ -8605,7 +8609,7 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 4114,
+        "body_characters": 4280,
         "heading_count": 5,
         "headings": [
           "What the tool does",
@@ -8657,7 +8661,7 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 5032,
+        "body_characters": 5215,
         "heading_count": 6,
         "headings": [
           "Choose the evidence for the question",
@@ -8801,7 +8805,7 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 5660,
+        "body_characters": 5814,
         "heading_count": 7,
         "headings": [
           "Pick a small decision, not just a small interface",
@@ -9113,7 +9117,7 @@
       "source_file": "atlas/concepts/api-contracts.md",
       "canonical_url": "https://dkharlanau.github.io/atlas/concepts/api-contracts/",
       "title": "API Contracts",
-      "description": "An API contract defines the interface that producers promise and consumers build against: structure, semantics, errors, security expectations, and lifecycle rules.",
+      "description": "Define the structure, meaning, errors and security expectations of an API so consumers can plan for compatible changes.",
       "content_type": "atlas",
       "section": "concepts",
       "clusters": [
@@ -9398,7 +9402,7 @@
       "source_file": "atlas/concepts/data-contracts.md",
       "canonical_url": "https://dkharlanau.github.io/atlas/concepts/data-contracts/",
       "title": "Data Contracts",
-      "description": "A data contract defines the data a producer promises to provide, what it means, how reliable it should be, and how consumers can depend on it as the interface evolves.",
+      "description": "Set expectations for data meaning, reliability and change. See what producers promise and how consumers can detect a broken contract.",
       "content_type": "atlas",
       "section": "concepts",
       "clusters": [
@@ -9521,7 +9525,7 @@
       "source_file": "atlas/concepts/data-file-formats.md",
       "canonical_url": "https://dkharlanau.github.io/atlas/concepts/data-file-formats/",
       "title": "Data File Formats: CSV, JSON, Parquet, ORC, Avro and Beyond",
-      "description": "A practical guide to choosing data file formats for SAP exports, APIs, S3 data lakes, analytics, dbt and AI: comparisons, design trade-offs, and a runnable DuckDB lab.",
+      "description": "Compare CSV, JSON, Parquet, ORC and Avro for SAP exports, APIs and analytics, then test format choices in a runnable DuckDB lab.",
       "content_type": "atlas",
       "section": "concepts",
       "clusters": [
@@ -9700,7 +9704,7 @@
       "source_file": "atlas/concepts/data-product.md",
       "canonical_url": "https://dkharlanau.github.io/atlas/concepts/data-product/",
       "title": "Data Product",
-      "description": "A data product is a managed data offering built for repeated consumption, with a clear purpose, interface, semantics, ownership, quality expectations, and lifecycle.",
+      "description": "Define who owns a reusable data product, how consumers access it, what the fields mean and how to handle quality and lifecycle changes.",
       "content_type": "atlas",
       "section": "concepts",
       "clusters": [
@@ -16926,7 +16930,7 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 10559,
+        "body_characters": 10752,
         "heading_count": 11,
         "headings": [
           "Find the first wrong tax decision",
@@ -17950,7 +17954,7 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": false,
-        "body_characters": 460,
+        "body_characters": 469,
         "heading_count": 0,
         "headings": [],
         "internal_link_count": 3,
@@ -19164,7 +19168,7 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 4438,
+        "body_characters": 4470,
         "heading_count": 10,
         "headings": [
           "The situation",
@@ -19387,7 +19391,7 @@
     {
       "source_file": "atlas/sap/development-patterns/chain-of-responsibility.md",
       "canonical_url": "https://dkharlanau.github.io/atlas/sap/development-patterns/chain-of-responsibility/",
-      "title": "Chain of Responsibility Pattern for ABAP, RAP and CAP | Implementation Guide",
+      "title": "Chain of Responsibility in ABAP, RAP and CAP",
       "description": "Chain of Responsibility programming pattern with an SAP case, interface/class contract, clear method responsibilities, code sketch, test checks and trade-offs.",
       "content_type": "atlas",
       "section": "sap",
@@ -19418,7 +19422,7 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 3180,
+        "body_characters": 3207,
         "heading_count": 8,
         "headings": [
           "The situation",
@@ -19472,7 +19476,7 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 3309,
+        "body_characters": 3463,
         "heading_count": 8,
         "headings": [
           "The situation",
@@ -19484,7 +19488,7 @@
           "Distinguish it from similar patterns",
           "Sources and constraints"
         ],
-        "internal_link_count": 4,
+        "internal_link_count": 5,
         "decision": "deferred",
         "reason": "Noindex or sitemap-disabled content is not exposed as a retrieval candidate.",
         "indexable": false,
@@ -19574,7 +19578,7 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 4026,
+        "body_characters": 4058,
         "heading_count": 10,
         "headings": [
           "The situation",
@@ -19783,7 +19787,7 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 4133,
+        "body_characters": 4162,
         "heading_count": 9,
         "headings": [
           "The situation",
@@ -19890,7 +19894,7 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 10299,
+        "body_characters": 10308,
         "heading_count": 6,
         "headings": [
           "Which problem do you actually have?",
@@ -20140,7 +20144,7 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 4243,
+        "body_characters": 4284,
         "heading_count": 9,
         "headings": [
           "The situation",
@@ -20195,7 +20199,7 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 2964,
+        "body_characters": 3116,
         "heading_count": 8,
         "headings": [
           "The situation",
@@ -20207,7 +20211,7 @@
           "Distinguish it from similar patterns",
           "Sources and constraints"
         ],
-        "internal_link_count": 4,
+        "internal_link_count": 5,
         "decision": "deferred",
         "reason": "Noindex or sitemap-disabled content is not exposed as a retrieval candidate.",
         "indexable": false,
@@ -20298,7 +20302,7 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 3786,
+        "body_characters": 3811,
         "heading_count": 9,
         "headings": [
           "The situation",
@@ -20400,7 +20404,7 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 5375,
+        "body_characters": 5405,
         "heading_count": 10,
         "headings": [
           "The situation",
@@ -20505,7 +20509,7 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 4665,
+        "body_characters": 4695,
         "heading_count": 10,
         "headings": [
           "The situation",
@@ -21587,7 +21591,7 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 12841,
+        "body_characters": 12994,
         "heading_count": 16,
         "headings": [
           "Start with the business question",
@@ -22173,7 +22177,7 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 1187,
+        "body_characters": 1249,
         "heading_count": 0,
         "headings": [],
         "internal_link_count": 6,
@@ -24563,7 +24567,7 @@
       "source_file": "changelog.md",
       "canonical_url": "https://dkharlanau.github.io/changelog/",
       "title": "Changelog | Dzmitryi Kharlanau",
-      "description": "Release log for the CV AI site and data catalog — design tweaks, structured datasets, and content updates for SAP consulting readers and copilots.",
+      "description": "Check the launch date and context of the AI-ready CV, including the first public exports. This snapshot covers the launch and its limitations.",
       "content_type": "changelog.md",
       "section": "",
       "clusters": [
@@ -24620,7 +24624,7 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 1550,
+        "body_characters": 1743,
         "heading_count": 0,
         "headings": [],
         "internal_link_count": 2,
@@ -25031,7 +25035,7 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 3001,
+        "body_characters": 3010,
         "heading_count": 0,
         "headings": [],
         "internal_link_count": 4,
@@ -25066,7 +25070,7 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 8076,
+        "body_characters": 8125,
         "heading_count": 16,
         "headings": [
           "The Agent Loop: Observe → Plan → Act → Verify",
@@ -25117,7 +25121,7 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 6597,
+        "body_characters": 6646,
         "heading_count": 16,
         "headings": [
           "Enterprise AI Deployment Is Real, but Data Complexity Still Blocks Scale",
@@ -25169,7 +25173,7 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 12406,
+        "body_characters": 12455,
         "heading_count": 16,
         "headings": [
           "Chat-First AMS: One Conversation, One Trace",
@@ -25220,7 +25224,7 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 2557,
+        "body_characters": 2606,
         "heading_count": 4,
         "headings": [
           "Decision Rights &amp; RACI for Master Data (Who decides what?)",
@@ -25259,7 +25263,7 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 864,
+        "body_characters": 861,
         "heading_count": 8,
         "headings": [
           "agentic_byte",
@@ -25302,7 +25306,7 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 2505,
+        "body_characters": 2554,
         "heading_count": 5,
         "headings": [
           "Context Engineering is a Discipline, Not a Prompt Trick",
@@ -25343,7 +25347,7 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 2904,
+        "body_characters": 2953,
         "heading_count": 8,
         "headings": [
           "Mdg Ai Reasoning Prompt Schema V0 1",
@@ -25386,7 +25390,7 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 8514,
+        "body_characters": 8563,
         "heading_count": 16,
         "headings": [
           "Segmentation",
@@ -25437,7 +25441,7 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 2509,
+        "body_characters": 2558,
         "heading_count": 5,
         "headings": [
           "Contradiction Formulation (Engineering Contradiction)",
@@ -25478,7 +25482,7 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 12221,
+        "body_characters": 12415,
         "heading_count": 1,
         "headings": [
           "License &amp; citation"
@@ -25514,7 +25518,7 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 16931,
+        "body_characters": 17111,
         "heading_count": 1,
         "headings": [
           "License &amp; citation"
@@ -25551,7 +25555,7 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 17204,
+        "body_characters": 17418,
         "heading_count": 1,
         "headings": [
           "License &amp; citation"
@@ -25588,7 +25592,7 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 9530,
+        "body_characters": 9586,
         "heading_count": 1,
         "headings": [
           "License &amp; citation"
@@ -25773,7 +25777,7 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 12947,
+        "body_characters": 12999,
         "heading_count": 1,
         "headings": [
           "License &amp; citation"
@@ -25994,7 +25998,7 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 6539,
+        "body_characters": 6549,
         "heading_count": 1,
         "headings": [
           "License &amp; citation"
@@ -26030,7 +26034,7 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 7888,
+        "body_characters": 7898,
         "heading_count": 1,
         "headings": [
           "License &amp; citation"
@@ -26066,7 +26070,7 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 7435,
+        "body_characters": 7445,
         "heading_count": 1,
         "headings": [
           "License &amp; citation"
@@ -26102,7 +26106,7 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 6993,
+        "body_characters": 7003,
         "heading_count": 1,
         "headings": [
           "License &amp; citation"
@@ -26138,7 +26142,7 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 7067,
+        "body_characters": 7077,
         "heading_count": 1,
         "headings": [
           "License &amp; citation"
@@ -26174,7 +26178,7 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 7314,
+        "body_characters": 7324,
         "heading_count": 1,
         "headings": [
           "License &amp; citation"
@@ -26210,7 +26214,7 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 6985,
+        "body_characters": 6995,
         "heading_count": 1,
         "headings": [
           "License &amp; citation"
@@ -26246,7 +26250,7 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 7151,
+        "body_characters": 7161,
         "heading_count": 1,
         "headings": [
           "License &amp; citation"
@@ -26282,7 +26286,7 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 6641,
+        "body_characters": 6651,
         "heading_count": 1,
         "headings": [
           "License &amp; citation"
@@ -26318,7 +26322,7 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 6731,
+        "body_characters": 6741,
         "heading_count": 1,
         "headings": [
           "License &amp; citation"
@@ -26354,7 +26358,7 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 6573,
+        "body_characters": 6583,
         "heading_count": 1,
         "headings": [
           "License &amp; citation"
@@ -26390,7 +26394,7 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 6909,
+        "body_characters": 6919,
         "heading_count": 1,
         "headings": [
           "License &amp; citation"
@@ -26426,7 +26430,7 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 7078,
+        "body_characters": 7088,
         "heading_count": 1,
         "headings": [
           "License &amp; citation"
@@ -26462,7 +26466,7 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 6840,
+        "body_characters": 6850,
         "heading_count": 1,
         "headings": [
           "License &amp; citation"
@@ -26498,7 +26502,7 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 6743,
+        "body_characters": 6753,
         "heading_count": 1,
         "headings": [
           "License &amp; citation"
@@ -26534,7 +26538,7 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 7003,
+        "body_characters": 7013,
         "heading_count": 1,
         "headings": [
           "License &amp; citation"
@@ -26570,7 +26574,7 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 7042,
+        "body_characters": 7052,
         "heading_count": 1,
         "headings": [
           "License &amp; citation"
@@ -26606,7 +26610,7 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 6644,
+        "body_characters": 6654,
         "heading_count": 1,
         "headings": [
           "License &amp; citation"
@@ -26642,7 +26646,7 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 6694,
+        "body_characters": 6704,
         "heading_count": 1,
         "headings": [
           "License &amp; citation"
@@ -26678,7 +26682,7 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 6795,
+        "body_characters": 6805,
         "heading_count": 1,
         "headings": [
           "License &amp; citation"
@@ -26714,7 +26718,7 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 7015,
+        "body_characters": 7025,
         "heading_count": 1,
         "headings": [
           "License &amp; citation"
@@ -26750,7 +26754,7 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 6768,
+        "body_characters": 6778,
         "heading_count": 1,
         "headings": [
           "License &amp; citation"
@@ -26786,7 +26790,7 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 6505,
+        "body_characters": 6515,
         "heading_count": 1,
         "headings": [
           "License &amp; citation"
@@ -26822,7 +26826,7 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 6701,
+        "body_characters": 6711,
         "heading_count": 1,
         "headings": [
           "License &amp; citation"
@@ -26858,7 +26862,7 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 6530,
+        "body_characters": 6540,
         "heading_count": 1,
         "headings": [
           "License &amp; citation"
@@ -26894,7 +26898,7 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 6608,
+        "body_characters": 6618,
         "heading_count": 1,
         "headings": [
           "License &amp; citation"
@@ -26930,7 +26934,7 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 6803,
+        "body_characters": 6813,
         "heading_count": 1,
         "headings": [
           "License &amp; citation"
@@ -26966,7 +26970,7 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 6736,
+        "body_characters": 6746,
         "heading_count": 1,
         "headings": [
           "License &amp; citation"
@@ -27002,7 +27006,7 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 6714,
+        "body_characters": 6724,
         "heading_count": 1,
         "headings": [
           "License &amp; citation"
@@ -27038,7 +27042,7 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 7009,
+        "body_characters": 7019,
         "heading_count": 1,
         "headings": [
           "License &amp; citation"
@@ -27074,7 +27078,7 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 6799,
+        "body_characters": 6809,
         "heading_count": 1,
         "headings": [
           "License &amp; citation"
@@ -27110,7 +27114,7 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 6587,
+        "body_characters": 6597,
         "heading_count": 1,
         "headings": [
           "License &amp; citation"
@@ -27146,7 +27150,7 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 6569,
+        "body_characters": 6579,
         "heading_count": 1,
         "headings": [
           "License &amp; citation"
@@ -27182,7 +27186,7 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 6884,
+        "body_characters": 6894,
         "heading_count": 1,
         "headings": [
           "License &amp; citation"
@@ -27218,7 +27222,7 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 6678,
+        "body_characters": 6688,
         "heading_count": 1,
         "headings": [
           "License &amp; citation"
@@ -27254,7 +27258,7 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 6937,
+        "body_characters": 6947,
         "heading_count": 1,
         "headings": [
           "License &amp; citation"
@@ -27290,7 +27294,7 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 6442,
+        "body_characters": 6452,
         "heading_count": 1,
         "headings": [
           "License &amp; citation"
@@ -27326,7 +27330,7 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 6952,
+        "body_characters": 6962,
         "heading_count": 1,
         "headings": [
           "License &amp; citation"
@@ -27362,7 +27366,7 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 6565,
+        "body_characters": 6575,
         "heading_count": 1,
         "headings": [
           "License &amp; citation"
@@ -27398,7 +27402,7 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 6509,
+        "body_characters": 6519,
         "heading_count": 1,
         "headings": [
           "License &amp; citation"
@@ -27434,7 +27438,7 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 6344,
+        "body_characters": 6354,
         "heading_count": 1,
         "headings": [
           "License &amp; citation"
@@ -27470,7 +27474,7 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 6489,
+        "body_characters": 6499,
         "heading_count": 1,
         "headings": [
           "License &amp; citation"
@@ -27506,7 +27510,7 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 6290,
+        "body_characters": 6300,
         "heading_count": 1,
         "headings": [
           "License &amp; citation"
@@ -27542,7 +27546,7 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 5971,
+        "body_characters": 5981,
         "heading_count": 1,
         "headings": [
           "License &amp; citation"
@@ -27578,7 +27582,7 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 4202,
+        "body_characters": 4286,
         "heading_count": 1,
         "headings": [
           "License &amp; citation"
@@ -27615,7 +27619,7 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 9716,
+        "body_characters": 9726,
         "heading_count": 1,
         "headings": [
           "License &amp; citation"
@@ -27652,7 +27656,7 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 8443,
+        "body_characters": 8453,
         "heading_count": 1,
         "headings": [
           "License &amp; citation"
@@ -27689,7 +27693,7 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 7976,
+        "body_characters": 7986,
         "heading_count": 1,
         "headings": [
           "License &amp; citation"
@@ -27726,7 +27730,7 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 7350,
+        "body_characters": 7360,
         "heading_count": 1,
         "headings": [
           "License &amp; citation"
@@ -27763,7 +27767,7 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 7543,
+        "body_characters": 7553,
         "heading_count": 1,
         "headings": [
           "License &amp; citation"
@@ -27800,7 +27804,7 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 8115,
+        "body_characters": 8125,
         "heading_count": 1,
         "headings": [
           "License &amp; citation"
@@ -27837,7 +27841,7 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 7783,
+        "body_characters": 7793,
         "heading_count": 1,
         "headings": [
           "License &amp; citation"
@@ -27874,7 +27878,7 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 7381,
+        "body_characters": 7391,
         "heading_count": 1,
         "headings": [
           "License &amp; citation"
@@ -27911,7 +27915,7 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 6972,
+        "body_characters": 6982,
         "heading_count": 1,
         "headings": [
           "License &amp; citation"
@@ -27948,7 +27952,7 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 7038,
+        "body_characters": 7048,
         "heading_count": 1,
         "headings": [
           "License &amp; citation"
@@ -27985,7 +27989,7 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 7478,
+        "body_characters": 7488,
         "heading_count": 1,
         "headings": [
           "License &amp; citation"
@@ -28022,7 +28026,7 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 7425,
+        "body_characters": 7435,
         "heading_count": 1,
         "headings": [
           "License &amp; citation"
@@ -28059,7 +28063,7 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 7541,
+        "body_characters": 7551,
         "heading_count": 1,
         "headings": [
           "License &amp; citation"
@@ -28096,7 +28100,7 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 7661,
+        "body_characters": 7671,
         "heading_count": 1,
         "headings": [
           "License &amp; citation"
@@ -28133,7 +28137,7 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 7557,
+        "body_characters": 7567,
         "heading_count": 1,
         "headings": [
           "License &amp; citation"
@@ -28170,7 +28174,7 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 6969,
+        "body_characters": 6979,
         "heading_count": 1,
         "headings": [
           "License &amp; citation"
@@ -28207,7 +28211,7 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 7669,
+        "body_characters": 7679,
         "heading_count": 1,
         "headings": [
           "License &amp; citation"
@@ -28244,7 +28248,7 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 7554,
+        "body_characters": 7564,
         "heading_count": 1,
         "headings": [
           "License &amp; citation"
@@ -28282,7 +28286,7 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 7044,
+        "body_characters": 7054,
         "heading_count": 1,
         "headings": [
           "License &amp; citation"
@@ -28319,7 +28323,7 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 7438,
+        "body_characters": 7448,
         "heading_count": 1,
         "headings": [
           "License &amp; citation"
@@ -28356,7 +28360,7 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 7817,
+        "body_characters": 7827,
         "heading_count": 1,
         "headings": [
           "License &amp; citation"
@@ -28393,7 +28397,7 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 7719,
+        "body_characters": 7729,
         "heading_count": 1,
         "headings": [
           "License &amp; citation"
@@ -28430,7 +28434,7 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 7556,
+        "body_characters": 7566,
         "heading_count": 1,
         "headings": [
           "License &amp; citation"
@@ -28466,7 +28470,7 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 6724,
+        "body_characters": 6734,
         "heading_count": 1,
         "headings": [
           "License &amp; citation"
@@ -28502,7 +28506,7 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 6190,
+        "body_characters": 6200,
         "heading_count": 1,
         "headings": [
           "License &amp; citation"
@@ -28538,7 +28542,7 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 6366,
+        "body_characters": 6376,
         "heading_count": 1,
         "headings": [
           "License &amp; citation"
@@ -28574,7 +28578,7 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 6169,
+        "body_characters": 6179,
         "heading_count": 1,
         "headings": [
           "License &amp; citation"
@@ -28610,7 +28614,7 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 6062,
+        "body_characters": 6072,
         "heading_count": 1,
         "headings": [
           "License &amp; citation"
@@ -28646,7 +28650,7 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 6114,
+        "body_characters": 6124,
         "heading_count": 1,
         "headings": [
           "License &amp; citation"
@@ -28682,7 +28686,7 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 6233,
+        "body_characters": 6243,
         "heading_count": 1,
         "headings": [
           "License &amp; citation"
@@ -28718,7 +28722,7 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 6367,
+        "body_characters": 6377,
         "heading_count": 1,
         "headings": [
           "License &amp; citation"
@@ -28755,7 +28759,7 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 6660,
+        "body_characters": 6670,
         "heading_count": 1,
         "headings": [
           "License &amp; citation"
@@ -28792,7 +28796,7 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 6533,
+        "body_characters": 6543,
         "heading_count": 1,
         "headings": [
           "License &amp; citation"
@@ -28828,7 +28832,7 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 6693,
+        "body_characters": 6703,
         "heading_count": 1,
         "headings": [
           "License &amp; citation"
@@ -28865,7 +28869,7 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 6628,
+        "body_characters": 6638,
         "heading_count": 1,
         "headings": [
           "License &amp; citation"
@@ -28901,7 +28905,7 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 6788,
+        "body_characters": 6798,
         "heading_count": 1,
         "headings": [
           "License &amp; citation"
@@ -28940,7 +28944,7 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 6557,
+        "body_characters": 6567,
         "heading_count": 1,
         "headings": [
           "License &amp; citation"
@@ -28976,7 +28980,7 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 6648,
+        "body_characters": 6658,
         "heading_count": 1,
         "headings": [
           "License &amp; citation"
@@ -29012,7 +29016,7 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 6362,
+        "body_characters": 6372,
         "heading_count": 1,
         "headings": [
           "License &amp; citation"
@@ -29049,7 +29053,7 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 6529,
+        "body_characters": 6539,
         "heading_count": 1,
         "headings": [
           "License &amp; citation"
@@ -29086,7 +29090,7 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 6867,
+        "body_characters": 6818,
         "heading_count": 1,
         "headings": [
           "License &amp; citation"
@@ -29123,7 +29127,7 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 7395,
+        "body_characters": 7339,
         "heading_count": 1,
         "headings": [
           "License &amp; citation"
@@ -29160,7 +29164,7 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 6976,
+        "body_characters": 6941,
         "heading_count": 1,
         "headings": [
           "License &amp; citation"
@@ -29198,7 +29202,7 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 6362,
+        "body_characters": 6462,
         "heading_count": 1,
         "headings": [
           "License &amp; citation"
@@ -29235,7 +29239,7 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 6459,
+        "body_characters": 6461,
         "heading_count": 1,
         "headings": [
           "License &amp; citation"
@@ -29272,7 +29276,7 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 6932,
+        "body_characters": 7032,
         "heading_count": 1,
         "headings": [
           "License &amp; citation"
@@ -29309,7 +29313,7 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 6315,
+        "body_characters": 6407,
         "heading_count": 1,
         "headings": [
           "License &amp; citation"
@@ -29346,7 +29350,7 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 6436,
+        "body_characters": 6542,
         "heading_count": 1,
         "headings": [
           "License &amp; citation"
@@ -29383,7 +29387,7 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 7489,
+        "body_characters": 7597,
         "heading_count": 1,
         "headings": [
           "License &amp; citation"
@@ -29420,7 +29424,7 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 10463,
+        "body_characters": 10579,
         "heading_count": 1,
         "headings": [
           "License &amp; citation"
@@ -29457,7 +29461,7 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 8932,
+        "body_characters": 9043,
         "heading_count": 1,
         "headings": [
           "License &amp; citation"
@@ -29494,7 +29498,7 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 7057,
+        "body_characters": 7162,
         "heading_count": 1,
         "headings": [
           "License &amp; citation"
@@ -29531,7 +29535,7 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 7239,
+        "body_characters": 7338,
         "heading_count": 1,
         "headings": [
           "License &amp; citation"
@@ -29568,7 +29572,7 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 7056,
+        "body_characters": 7154,
         "heading_count": 1,
         "headings": [
           "License &amp; citation"
@@ -29605,7 +29609,7 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 6946,
+        "body_characters": 7053,
         "heading_count": 1,
         "headings": [
           "License &amp; citation"
@@ -29642,7 +29646,7 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 7212,
+        "body_characters": 7327,
         "heading_count": 1,
         "headings": [
           "License &amp; citation"
@@ -29679,7 +29683,7 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 7610,
+        "body_characters": 7704,
         "heading_count": 1,
         "headings": [
           "License &amp; citation"
@@ -29716,7 +29720,7 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 7044,
+        "body_characters": 7151,
         "heading_count": 1,
         "headings": [
           "License &amp; citation"
@@ -29753,7 +29757,7 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 6929,
+        "body_characters": 7022,
         "heading_count": 1,
         "headings": [
           "License &amp; citation"
@@ -29790,7 +29794,7 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 7213,
+        "body_characters": 7320,
         "heading_count": 1,
         "headings": [
           "License &amp; citation"
@@ -29827,7 +29831,7 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 7680,
+        "body_characters": 7783,
         "heading_count": 1,
         "headings": [
           "License &amp; citation"
@@ -29864,7 +29868,7 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 6464,
+        "body_characters": 6561,
         "heading_count": 1,
         "headings": [
           "License &amp; citation"
@@ -29901,7 +29905,7 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 7180,
+        "body_characters": 7285,
         "heading_count": 1,
         "headings": [
           "License &amp; citation"
@@ -29939,7 +29943,7 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 6684,
+        "body_characters": 6785,
         "heading_count": 1,
         "headings": [
           "License &amp; citation"
@@ -29976,7 +29980,7 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 6662,
+        "body_characters": 6790,
         "heading_count": 1,
         "headings": [
           "License &amp; citation"
@@ -30013,7 +30017,7 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 11191,
+        "body_characters": 11288,
         "heading_count": 1,
         "headings": [
           "License &amp; citation"
@@ -30050,7 +30054,7 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 8030,
+        "body_characters": 8151,
         "heading_count": 1,
         "headings": [
           "License &amp; citation"
@@ -30087,7 +30091,7 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 6920,
+        "body_characters": 7042,
         "heading_count": 1,
         "headings": [
           "License &amp; citation"
@@ -30124,7 +30128,7 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 7455,
+        "body_characters": 7557,
         "heading_count": 1,
         "headings": [
           "License &amp; citation"
@@ -30161,7 +30165,7 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 7543,
+        "body_characters": 7636,
         "heading_count": 1,
         "headings": [
           "License &amp; citation"
@@ -30198,7 +30202,7 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 7858,
+        "body_characters": 7962,
         "heading_count": 1,
         "headings": [
           "License &amp; citation"
@@ -30235,7 +30239,7 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 7526,
+        "body_characters": 7624,
         "heading_count": 1,
         "headings": [
           "License &amp; citation"
@@ -30272,7 +30276,7 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 8050,
+        "body_characters": 8143,
         "heading_count": 1,
         "headings": [
           "License &amp; citation"
@@ -30309,7 +30313,7 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 8293,
+        "body_characters": 8407,
         "heading_count": 1,
         "headings": [
           "License &amp; citation"
@@ -30347,7 +30351,7 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 8391,
+        "body_characters": 8503,
         "heading_count": 1,
         "headings": [
           "License &amp; citation"
@@ -30384,7 +30388,7 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 7214,
+        "body_characters": 7335,
         "heading_count": 1,
         "headings": [
           "License &amp; citation"
@@ -30421,7 +30425,7 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 9777,
+        "body_characters": 9910,
         "heading_count": 1,
         "headings": [
           "License &amp; citation"
@@ -30458,7 +30462,7 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 7430,
+        "body_characters": 7536,
         "heading_count": 1,
         "headings": [
           "License &amp; citation"
@@ -30496,7 +30500,7 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 7631,
+        "body_characters": 7730,
         "heading_count": 1,
         "headings": [
           "License &amp; citation"
@@ -30533,7 +30537,7 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 7330,
+        "body_characters": 7430,
         "heading_count": 1,
         "headings": [
           "License &amp; citation"
@@ -30570,7 +30574,7 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 8002,
+        "body_characters": 8114,
         "heading_count": 1,
         "headings": [
           "License &amp; citation"
@@ -30607,7 +30611,7 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 7295,
+        "body_characters": 7410,
         "heading_count": 1,
         "headings": [
           "License &amp; citation"
@@ -30644,7 +30648,7 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 8942,
+        "body_characters": 9047,
         "heading_count": 1,
         "headings": [
           "License &amp; citation"
@@ -30681,7 +30685,7 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 8858,
+        "body_characters": 8969,
         "heading_count": 1,
         "headings": [
           "License &amp; citation"
@@ -30718,7 +30722,7 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 9269,
+        "body_characters": 9420,
         "heading_count": 1,
         "headings": [
           "License &amp; citation"
@@ -30755,7 +30759,7 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 8985,
+        "body_characters": 9141,
         "heading_count": 1,
         "headings": [
           "License &amp; citation"
@@ -30792,7 +30796,7 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 9486,
+        "body_characters": 9618,
         "heading_count": 1,
         "headings": [
           "License &amp; citation"
@@ -30829,7 +30833,7 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 8844,
+        "body_characters": 8948,
         "heading_count": 1,
         "headings": [
           "License &amp; citation"
@@ -30866,7 +30870,7 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 8346,
+        "body_characters": 8471,
         "heading_count": 1,
         "headings": [
           "License &amp; citation"
@@ -30903,7 +30907,7 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 9275,
+        "body_characters": 9437,
         "heading_count": 1,
         "headings": [
           "License &amp; citation"
@@ -30940,7 +30944,7 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 8797,
+        "body_characters": 8908,
         "heading_count": 1,
         "headings": [
           "License &amp; citation"
@@ -30995,7 +30999,7 @@
       "source_file": "education.md",
       "canonical_url": "https://dkharlanau.github.io/education/",
       "title": "Learning Timeline | Dzmitryi Kharlanau",
-      "description": "Interactive education timeline covering formal study, SAP coursework, and recent AI certifications for Dzmitryi Kharlanau.",
+      "description": "Review the scope of my SAP and AI learning. This profile links formal study, courses and public credentials to their source records.",
       "content_type": "education.md",
       "section": "",
       "clusters": [
@@ -32124,7 +32128,7 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 3457,
+        "body_characters": 3599,
         "heading_count": 9,
         "headings": [
           "The basic flow",
@@ -32387,7 +32391,7 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 3684,
+        "body_characters": 3821,
         "heading_count": 9,
         "headings": [
           "Six useful layers",
@@ -32438,7 +32442,7 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 3526,
+        "body_characters": 3687,
         "heading_count": 8,
         "headings": [
           "Think in model profiles",
@@ -33128,7 +33132,7 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 3600,
+        "body_characters": 3750,
         "heading_count": 10,
         "headings": [
           "Problem",
@@ -33182,7 +33186,7 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 2790,
+        "body_characters": 2926,
         "heading_count": 9,
         "headings": [
           "Context",
@@ -33233,7 +33237,7 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 3143,
+        "body_characters": 3264,
         "heading_count": 11,
         "headings": [
           "Starting point",
@@ -33285,7 +33289,7 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 3670,
+        "body_characters": 3808,
         "heading_count": 11,
         "headings": [
           "Problem",
@@ -33402,7 +33406,7 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 1693,
+        "body_characters": 1840,
         "heading_count": 3,
         "headings": [
           "Run it",
@@ -33543,7 +33547,7 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 1828,
+        "body_characters": 1970,
         "heading_count": 4,
         "headings": [
           "What you build",
@@ -33590,7 +33594,7 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 1594,
+        "body_characters": 1735,
         "heading_count": 3,
         "headings": [
           "Run it",
@@ -37827,7 +37831,7 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 23157,
+        "body_characters": 23297,
         "heading_count": 16,
         "headings": [
           "First, understand five everyday accounting words",
@@ -39537,7 +39541,7 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 2892,
+        "body_characters": 3056,
         "heading_count": 7,
         "headings": [
           "Case 1: New Material for Order-to-Cash",
@@ -40392,7 +40396,7 @@
       "source_file": "labs/enterprise-context/performance/adaptive-mass-processing/index.md",
       "canonical_url": "https://dkharlanau.github.io/labs/enterprise-context/performance/adaptive-mass-processing/",
       "title": "SAP S/4HANA Adaptive Mass Processing — Millions of Material Updates",
-      "description": "Choose MDG Mass Processing, material APIs, AIF, bgPF or parallel ABAP; design resource-aware concurrency, restartable packages and end-to-end reconciliation for large SAP material changes.",
+      "description": "Compare SAP options for large material updates. Plan concurrency limits, restartable packages and reconciliation in S/4HANA.",
       "content_type": "labs",
       "section": "enterprise-context",
       "clusters": [
@@ -40424,7 +40428,7 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 20234,
+        "body_characters": 20395,
         "heading_count": 14,
         "headings": [
           "Choose the business write path before the execution engine",
@@ -45604,7 +45608,7 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 4448,
+        "body_characters": 4631,
         "heading_count": 2,
         "headings": [
           "What is inside",
@@ -45857,7 +45861,7 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 2557,
+        "body_characters": 2779,
         "heading_count": 6,
         "headings": [
           "Allowed: search and retrieval bots",
@@ -45938,7 +45942,7 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 2112,
+        "body_characters": 2275,
         "heading_count": 5,
         "headings": [
           "License",
@@ -46105,7 +46109,7 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 1754,
+        "body_characters": 1929,
         "heading_count": 3,
         "headings": [
           "Guiding principles",
@@ -47161,7 +47165,11 @@
         "research"
       ],
       "primary_cluster": "research",
-      "tags": [],
+      "tags": [
+        "SAP support",
+        "AI evaluation",
+        "benchmarks"
+      ],
       "related_urls": [],
       "permalink": "/research/notes/ai-support-benchmark/",
       "status": "needs_verification",
@@ -47253,7 +47261,11 @@
         "sap-integration"
       ],
       "primary_cluster": "research",
-      "tags": [],
+      "tags": [
+        "SAP credit management",
+        "credit risk",
+        "solution architecture"
+      ],
       "related_urls": [],
       "permalink": "/research/notes/credit-management-architecture/",
       "status": "needs_verification",
@@ -47265,7 +47277,7 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 8959,
+        "body_characters": 9060,
         "heading_count": 2,
         "headings": [
           "Architecture decision record",
@@ -47291,7 +47303,11 @@
         "sap-master-data"
       ],
       "primary_cluster": "research",
-      "tags": [],
+      "tags": [
+        "SAP MDG",
+        "business partner replication",
+        "AI evaluation"
+      ],
       "related_urls": [],
       "permalink": "/research/notes/mdg-replication-ai-pilot/",
       "status": "needs_verification",
@@ -47303,7 +47319,7 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 3722,
+        "body_characters": 3939,
         "heading_count": 1,
         "headings": [
           "AI experiment: distinguish replication from an unusable business partner"
@@ -47327,7 +47343,11 @@
         "research"
       ],
       "primary_cluster": "research",
-      "tags": [],
+      "tags": [
+        "SAP procurement",
+        "flexible workflow",
+        "Situation Handling"
+      ],
       "related_urls": [],
       "permalink": "/research/notes/procurement-approvals/",
       "status": "needs_verification",
@@ -47339,7 +47359,7 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 10608,
+        "body_characters": 10720,
         "heading_count": 8,
         "headings": [
           "Approval, Situation Handling, and output solve different problems.",
@@ -47370,7 +47390,11 @@
         "research"
       ],
       "primary_cluster": "research",
-      "tags": [],
+      "tags": [
+        "stock transfers",
+        "goods movements",
+        "SAP diagnostics"
+      ],
       "related_urls": [],
       "permalink": "/research/notes/stock-transfer-diagnostics/",
       "status": "needs_verification",
@@ -47382,7 +47406,7 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 9626,
+        "body_characters": 9699,
         "heading_count": 9,
         "headings": [
           "The decision: where did the quantity stop?",
@@ -49908,13 +49932,12 @@
       "source_file": "services/enterprise-ai-pilot-design.md",
       "canonical_url": "https://dkharlanau.github.io/services/enterprise-ai-pilot-design/",
       "title": "Enterprise AI Experiment Design for ERP — Documents, Agents, Controls",
-      "description": "Personal Enterprise AI experiment design for ERP and document workflows, covering architecture, controls, evaluation, integration, and safe production boundaries.",
+      "description": "Design an ERP document experiment with AI agents, explicit controls, evaluation criteria and a clear boundary for production access.",
       "content_type": "services",
       "section": "enterprise-ai-pilot-design.md",
       "clusters": [
         "services",
-        "ai-agents",
-        "sap-integration"
+        "ai-agents"
       ],
       "primary_cluster": "services",
       "tags": [],
@@ -50243,7 +50266,7 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 1891,
+        "body_characters": 1853,
         "heading_count": 3,
         "headings": [
           "Examples",
@@ -50373,7 +50396,7 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 7466,
+        "body_characters": 7618,
         "heading_count": 10,
         "headings": [
           "How to choose a skill",
@@ -50418,7 +50441,7 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 14147,
+        "body_characters": 14294,
         "heading_count": 16,
         "headings": [
           "What this skill is for",
@@ -50512,7 +50535,7 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 14735,
+        "body_characters": 14893,
         "heading_count": 16,
         "headings": [
           "What this skill is for",
@@ -50563,7 +50586,7 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 15788,
+        "body_characters": 15980,
         "heading_count": 16,
         "headings": [
           "What this skill is for",
@@ -50614,7 +50637,7 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 15922,
+        "body_characters": 16069,
         "heading_count": 16,
         "headings": [
           "What this skill is for",
@@ -50665,7 +50688,7 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 15555,
+        "body_characters": 15713,
         "heading_count": 16,
         "headings": [
           "What this skill is for",
@@ -50776,7 +50799,7 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 13896,
+        "body_characters": 14028,
         "heading_count": 16,
         "headings": [
           "What this skill is for",
@@ -50827,7 +50850,7 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 16954,
+        "body_characters": 17138,
         "heading_count": 16,
         "headings": [
           "What this skill is for",
@@ -50878,7 +50901,7 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 13222,
+        "body_characters": 13383,
         "heading_count": 16,
         "headings": [
           "What this skill is for",
@@ -50929,7 +50952,7 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 12748,
+        "body_characters": 12912,
         "heading_count": 16,
         "headings": [
           "What this skill is for",
@@ -50961,14 +50984,19 @@
       "source_file": "skill-hub/ai-assisted-analysis/enterprise-ai-deployment-review.md",
       "canonical_url": "https://dkharlanau.github.io/skill-hub/ai-assisted-analysis/enterprise-ai-deployment-review/",
       "title": "Enterprise AI Deployment Review — Working Skill",
-      "description": "Run a vendor-neutral enterprise AI architecture workshop and produce a rollout decision register, authority matrix, cost model, evaluation plan and go-live recommendation.",
+      "description": "Run an enterprise AI review covering decision ownership, agent authority, cost, evaluation and the evidence needed for a rollout.",
       "content_type": "skill-hub",
       "section": "ai-assisted-analysis",
       "clusters": [
-        "skill-hub"
+        "skill-hub",
+        "ai-agents"
       ],
       "primary_cluster": "skill-hub",
-      "tags": [],
+      "tags": [
+        "enterprise AI",
+        "agent permissions",
+        "deployment review"
+      ],
       "related_urls": [],
       "permalink": "/skill-hub/ai-assisted-analysis/enterprise-ai-deployment-review/",
       "status": "needs_verification",
@@ -50980,7 +51008,7 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 3925,
+        "body_characters": 4080,
         "heading_count": 5,
         "headings": [
           "Run a discovery workshop",
@@ -51123,7 +51151,7 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 6630,
+        "body_characters": 6793,
         "heading_count": 16,
         "headings": [
           "What this skill is for",
@@ -51174,7 +51202,7 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 6614,
+        "body_characters": 6774,
         "heading_count": 16,
         "headings": [
           "What this skill is for",
@@ -51377,7 +51405,7 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 7375,
+        "body_characters": 7542,
         "heading_count": 16,
         "headings": [
           "What this skill is for",
@@ -51483,7 +51511,7 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 14555,
+        "body_characters": 14728,
         "heading_count": 16,
         "headings": [
           "What this skill is for",
@@ -51688,7 +51716,7 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 14892,
+        "body_characters": 15063,
         "heading_count": 16,
         "headings": [
           "What this skill is for",
@@ -51791,7 +51819,7 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 6714,
+        "body_characters": 6909,
         "heading_count": 16,
         "headings": [
           "Data Quality Rule",
@@ -51842,7 +51870,7 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 11003,
+        "body_characters": 11146,
         "heading_count": 16,
         "headings": [
           "What this skill is for",
@@ -51893,7 +51921,7 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 16018,
+        "body_characters": 16163,
         "heading_count": 16,
         "headings": [
           "What this skill is for",
@@ -51995,7 +52023,7 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 10483,
+        "body_characters": 10640,
         "heading_count": 16,
         "headings": [
           "What this skill is for",
@@ -52093,7 +52121,7 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 10609,
+        "body_characters": 10765,
         "heading_count": 16,
         "headings": [
           "What this skill is for",
@@ -52144,7 +52172,7 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 11304,
+        "body_characters": 11435,
         "heading_count": 16,
         "headings": [
           "What this skill is for",
@@ -52195,7 +52223,7 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 17021,
+        "body_characters": 17189,
         "heading_count": 16,
         "headings": [
           "What this skill is for",
@@ -52246,7 +52274,7 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 11106,
+        "body_characters": 11271,
         "heading_count": 16,
         "headings": [
           "What this skill is for",
@@ -52297,7 +52325,7 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 18766,
+        "body_characters": 18924,
         "heading_count": 16,
         "headings": [
           "What this skill is for",
@@ -52348,7 +52376,7 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 15616,
+        "body_characters": 15773,
         "heading_count": 16,
         "headings": [
           "What this skill is for",
@@ -52451,7 +52479,7 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 13673,
+        "body_characters": 13835,
         "heading_count": 16,
         "headings": [
           "What this skill is for",
@@ -52502,7 +52530,7 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 12134,
+        "body_characters": 12297,
         "heading_count": 16,
         "headings": [
           "What this skill is for",
@@ -52553,7 +52581,7 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 13074,
+        "body_characters": 13216,
         "heading_count": 16,
         "headings": [
           "What this skill is for",
@@ -52658,7 +52686,7 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 12494,
+        "body_characters": 12657,
         "heading_count": 16,
         "headings": [
           "What this skill is for",
@@ -52710,7 +52738,7 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 12254,
+        "body_characters": 12398,
         "heading_count": 16,
         "headings": [
           "What this skill is for",
@@ -52761,7 +52789,7 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 12798,
+        "body_characters": 12955,
         "heading_count": 16,
         "headings": [
           "What this skill is for",
@@ -52868,7 +52896,7 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 17565,
+        "body_characters": 17716,
         "heading_count": 16,
         "headings": [
           "What this skill is for",
@@ -52967,7 +52995,7 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 15501,
+        "body_characters": 15671,
         "heading_count": 16,
         "headings": [
           "What this skill is for",
@@ -53018,7 +53046,7 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 15857,
+        "body_characters": 16019,
         "heading_count": 16,
         "headings": [
           "What this skill is for",
@@ -53069,7 +53097,7 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 15671,
+        "body_characters": 15824,
         "heading_count": 16,
         "headings": [
           "What this skill is for",
@@ -53275,7 +53303,7 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 21566,
+        "body_characters": 21716,
         "heading_count": 13,
         "headings": [
           "DAMA-DMBOK",
@@ -53378,7 +53406,7 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 20978,
+        "body_characters": 21106,
         "heading_count": 16,
         "headings": [
           "What this skill is for",
@@ -53430,7 +53458,7 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 9942,
+        "body_characters": 10139,
         "heading_count": 16,
         "headings": [
           "What this skill is for",
@@ -53482,7 +53510,7 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 12016,
+        "body_characters": 12168,
         "heading_count": 16,
         "headings": [
           "What this skill is for",
@@ -53635,7 +53663,7 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 11745,
+        "body_characters": 11878,
         "heading_count": 16,
         "headings": [
           "What this skill is for",
@@ -53675,7 +53703,11 @@
         "sap-integration"
       ],
       "primary_cluster": "skill-hub",
-      "tags": [],
+      "tags": [
+        "integration",
+        "service levels",
+        "monitoring"
+      ],
       "related_urls": [],
       "permalink": "/skill-hub/integration-architecture/integration-sla-working-skill/",
       "status": "reviewed",
@@ -53687,7 +53719,7 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 22503,
+        "body_characters": 22681,
         "heading_count": 16,
         "headings": [
           "What this skill is for",
@@ -54665,7 +54697,7 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 1563,
+        "body_characters": 1732,
         "heading_count": 4,
         "headings": [
           "What this skill does",
@@ -54823,7 +54855,7 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 2919,
+        "body_characters": 3056,
         "heading_count": 7,
         "headings": [
           "Use when",
@@ -55085,7 +55117,7 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 19234,
+        "body_characters": 19417,
         "heading_count": 16,
         "headings": [
           "What this skill is for",
@@ -55136,7 +55168,7 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 17242,
+        "body_characters": 17392,
         "heading_count": 16,
         "headings": [
           "What this skill is for",
@@ -55238,7 +55270,7 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 18701,
+        "body_characters": 18877,
         "heading_count": 16,
         "headings": [
           "What this skill is for",
@@ -55339,7 +55371,7 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 17591,
+        "body_characters": 17767,
         "heading_count": 16,
         "headings": [
           "What this skill is for",
@@ -55390,7 +55422,7 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 19533,
+        "body_characters": 19677,
         "heading_count": 16,
         "headings": [
           "What this skill is for",
@@ -55441,7 +55473,7 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 16162,
+        "body_characters": 16324,
         "heading_count": 16,
         "headings": [
           "What this skill is for",
@@ -55544,7 +55576,7 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 6475,
+        "body_characters": 6644,
         "heading_count": 8,
         "headings": [
           "Good page criteria",
@@ -55590,7 +55622,7 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 13306,
+        "body_characters": 13468,
         "heading_count": 16,
         "headings": [
           "What this skill is for",
@@ -55694,7 +55726,7 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 11793,
+        "body_characters": 11946,
         "heading_count": 16,
         "headings": [
           "What this skill is for",
@@ -55796,7 +55828,7 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 13380,
+        "body_characters": 13534,
         "heading_count": 16,
         "headings": [
           "What this skill is for",
@@ -55848,7 +55880,7 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 13693,
+        "body_characters": 13846,
         "heading_count": 16,
         "headings": [
           "What this skill is for",
@@ -55900,7 +55932,7 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 13463,
+        "body_characters": 13618,
         "heading_count": 16,
         "headings": [
           "What this skill is for",
@@ -55951,7 +55983,7 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 6040,
+        "body_characters": 6223,
         "heading_count": 16,
         "headings": [
           "Template structure",
@@ -56092,7 +56124,7 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 19533,
+        "body_characters": 19689,
         "heading_count": 16,
         "headings": [
           "What this skill is for",
@@ -56143,7 +56175,7 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 16766,
+        "body_characters": 16931,
         "heading_count": 16,
         "headings": [
           "What this skill is for",
@@ -56194,7 +56226,7 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 17037,
+        "body_characters": 17207,
         "heading_count": 16,
         "headings": [
           "What this skill is for",
@@ -56245,7 +56277,7 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 17541,
+        "body_characters": 17700,
         "heading_count": 16,
         "headings": [
           "What this skill is for",
@@ -56345,7 +56377,7 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 17006,
+        "body_characters": 17157,
         "heading_count": 16,
         "headings": [
           "What this skill is for",
@@ -56396,7 +56428,7 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 17503,
+        "body_characters": 17657,
         "heading_count": 16,
         "headings": [
           "What this skill is for",
@@ -56447,7 +56479,7 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 18691,
+        "body_characters": 18846,
         "heading_count": 16,
         "headings": [
           "What this skill is for",
@@ -56498,7 +56530,7 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 17128,
+        "body_characters": 17298,
         "heading_count": 16,
         "headings": [
           "What this skill is for",
@@ -56600,7 +56632,7 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 19675,
+        "body_characters": 19848,
         "heading_count": 16,
         "headings": [
           "What this skill is for",
@@ -56651,7 +56683,7 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 17750,
+        "body_characters": 17920,
         "heading_count": 16,
         "headings": [
           "What this skill is for",
@@ -56702,7 +56734,7 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 18686,
+        "body_characters": 18833,
         "heading_count": 16,
         "headings": [
           "What this skill is for",
@@ -56753,7 +56785,7 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 19839,
+        "body_characters": 19995,
         "heading_count": 16,
         "headings": [
           "What this skill is for",
@@ -56854,7 +56886,7 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 18130,
+        "body_characters": 18301,
         "heading_count": 16,
         "headings": [
           "What this skill is for",
@@ -56905,7 +56937,7 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 19371,
+        "body_characters": 19548,
         "heading_count": 16,
         "headings": [
           "What this skill is for",
@@ -56956,7 +56988,7 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 16016,
+        "body_characters": 16169,
         "heading_count": 16,
         "headings": [
           "What this skill is for",
@@ -57007,7 +57039,7 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 18993,
+        "body_characters": 19155,
         "heading_count": 16,
         "headings": [
           "What this skill is for",
@@ -57058,7 +57090,7 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 20010,
+        "body_characters": 20171,
         "heading_count": 16,
         "headings": [
           "What this skill is for",
@@ -57109,7 +57141,7 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 18898,
+        "body_characters": 19093,
         "heading_count": 16,
         "headings": [
           "What this skill is for",
@@ -57210,7 +57242,7 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 3515,
+        "body_characters": 3655,
         "heading_count": 0,
         "headings": [],
         "internal_link_count": 6,
@@ -57737,7 +57769,7 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 1310,
+        "body_characters": 1475,
         "heading_count": 3,
         "headings": [
           "What belongs in the ledger",
@@ -57779,7 +57811,7 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 3249,
+        "body_characters": 3406,
         "heading_count": 7,
         "headings": [
           "Identity and source of record",

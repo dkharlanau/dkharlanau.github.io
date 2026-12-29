@@ -1,6 +1,6 @@
 ---
 layout: note
-title: Finding the Needle — AI-Assisted Debugging Across Thousands of Lines and Megabytes of Logs
+title: "AI-Assisted Debugging Across Cloud API Logs"
 date: 2026-05-30
 source: SAP Architecture Center
 source_url: https://architecture.learning.sap.com/news/2026/04/23/finding-the-needle-ai-assisted-debugging
@@ -22,6 +22,12 @@ SAP Architecture Center reports on using AI assistants (Claude) to trace a hidde
 **Practical impact:**
 
 For AMS teams managing complex integration landscapes, this is a concrete use case for AI-assisted troubleshooting. The speed claim (under 60 minutes) is significant if reproducible, but the article is a case study rather than a controlled benchmark. Teams should treat this as a signal to experiment with AI tools for log analysis, not as a proven productivity multiplier.
+
+**Review question** — Can a reviewer reproduce the failure chain from the cited log events?
+
+**Scope** — This is one reported credential incident. A time comparison would need the same sanitized logs, the same starting facts and a manual trace.
+
+**Practical takeaway** — Ask a second reviewer to locate the first divergent event. A fast answer with an untraceable cause fails that test.
 
 *Source: [SAP Architecture Center](https://architecture.learning.sap.com/news/2026/04/23/finding-the-needle-ai-assisted-debugging)*
 

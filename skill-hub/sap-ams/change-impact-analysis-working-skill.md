@@ -6,6 +6,7 @@ permalink: /skill-hub/sap-ams/change-impact-analysis-working-skill/
 last_modified_at: 2026-06-09
 status: reviewed
 verified: true
+evidence_urls: ["/scenarios/custom-extensions-driving-sap-change-cost/"]
 ---
 
 <nav class="breadcrumbs" aria-label="Breadcrumb">
@@ -21,6 +22,7 @@ verified: true
   <p class="eyebrow">Skill Hub — SAP AMS / Operations</p>
   <h1>Change Impact Analysis</h1>
   <p class="lead">Before applying a transport, configuration change, or master data update, know which processes, interfaces, and stakeholders are affected.</p>
+  <p><strong>Example</strong> · Use the <a href="{{ page.evidence_urls.first | escape }}">extension review</a> to locate each consumer of a shared enhancement. Name one regression check and one rollback owner for each affected process.</p>
 
   <section>
     <h2>What this skill is for</h2>
