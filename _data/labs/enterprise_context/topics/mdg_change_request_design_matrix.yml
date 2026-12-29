@@ -145,3 +145,5 @@ relations:
     object: TOPIC-MDG-BUSINESS-PARTNER-DOMAIN
     evidence_type: reasoned_interpretation
     confidence: high
+
+tags: [sap, mdg, change-request, workflow]

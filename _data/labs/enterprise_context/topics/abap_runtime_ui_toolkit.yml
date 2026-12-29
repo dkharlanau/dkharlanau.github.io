@@ -376,3 +376,5 @@ sources:
     title: "SAT, ST05 and SQL performance tools"
     publisher: "Existing Lab toolbox reference"
     supports: "ABAP runtime and SQL diagnostics already modeled in Development Toolbox."
+
+tags: [sap, abap, user-interface, fiori]

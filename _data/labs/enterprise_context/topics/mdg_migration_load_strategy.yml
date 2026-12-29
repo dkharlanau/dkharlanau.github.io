@@ -72,3 +72,5 @@ relations:
     object: TOPIC-MDG-DATA-MODEL-ENGINEERING
     evidence_type: reasoned_interpretation
     confidence: high
+
+tags: [sap, mdg, migration, master-data]

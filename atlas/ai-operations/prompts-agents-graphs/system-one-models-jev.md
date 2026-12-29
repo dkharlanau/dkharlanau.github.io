@@ -44,7 +44,7 @@ related:
 <article class="section note-detail atlas-page">
   <header class="note-header">
     <p class="eyebrow">Emerging AI architecture · Checked 12 Dec 2026</p>
-    <h1>Jev and System One Models: AI for decisions inside software</h1>
+    <h1>Jev and System One Models: Fast Decisions Inside Software</h1>
     <p class="note-subtitle">A typed response can simplify a workflow contract. It still needs validation, domain evaluation and an owner for the decision.</p>
     <div class="atlas-pill-row">{% include atlas/status-badge.html %}</div>
   </header>

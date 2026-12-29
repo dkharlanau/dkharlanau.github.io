@@ -39,7 +39,7 @@ related:
 <article class="section note-detail atlas-page">
   <header class="note-header">
     <p class="eyebrow">Architecture decision · Enterprise agent context</p>
-    <h1>Context graphs: selecting evidence for an enterprise agent</h1>
+    <h1>Context Graphs for Enterprise Agents with Live and Synced Data</h1>
     <p class="note-subtitle">Connecting an agent to ten systems does not give it ten systems' worth of understanding. The hard part is choosing the right evidence, under the right identity, before the answer becomes too slow, stale, expensive, or unsafe.</p>
     <div class="atlas-pill-row">{% include atlas/status-badge.html %}</div>
   </header>

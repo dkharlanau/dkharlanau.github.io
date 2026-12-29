@@ -17,6 +17,7 @@ import json
 import re
 import sys
 from dataclasses import dataclass, field
+from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import urlparse
 
@@ -285,15 +286,63 @@ def has_visible_author(page: Page) -> bool:
     return EXPECTED_AUTHOR.lower() in text_lower
 
 
+class IntroParagraphParser(HTMLParser):
+    """Find an opening paragraph after the main H1, optionally under one H2."""
+
+    def __init__(self) -> None:
+        super().__init__(convert_charrefs=True)
+        self.main = False
+        self.after_h1 = False
+        self.finished = False
+        self.suppressed = 0
+        self.paragraph = None
+        self.section_count = 0
+        self.found = False
+
+    def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
+        attributes = dict(attrs)
+        if tag == "main":
+            self.main = True
+        if not self.main or self.finished:
+            return
+        if tag in {"area", "base", "br", "col", "embed", "hr", "img", "input", "link", "meta", "param", "source", "track", "wbr"}:
+            return
+        if tag in {"nav", "aside", "script", "style", "template"} or "hidden" in attributes or attributes.get("aria-hidden") == "true":
+            self.suppressed += 1
+        elif self.suppressed:
+            self.suppressed += 1
+        elif tag == "h2" and self.after_h1:
+            self.section_count += 1
+            self.finished = self.section_count > 1
+        elif tag == "p" and self.after_h1:
+            self.paragraph = []
+
+    def handle_endtag(self, tag: str) -> None:
+        if not self.main:
+            return
+        if self.suppressed:
+            self.suppressed -= 1
+            return
+        if tag == "h1":
+            self.after_h1 = True
+        elif tag == "p" and self.paragraph is not None:
+            self.found |= len(" ".join("".join(self.paragraph).split())) >= 40
+            self.paragraph = None
+        elif tag == "main":
+            self.finished = True
+
+    def handle_data(self, data: str) -> None:
+        if self.paragraph is not None and not self.suppressed and not self.finished:
+            self.paragraph.append(data)
+
+
 def has_lead_or_summary(page: Page) -> bool:
     # Look for common lead/summary/subtitle classes or a strong intro paragraph
     if re.search(r'class=["\']([^"\']*\b)(lead|subtitle|summary|intro|abstract|description)(\b[^"\']*)["\']', page.content, re.IGNORECASE):
         return True
-    # First non-empty visible text snippet is long enough to be a summary
-    snippets = [s.strip() for s in page.visible_text.split(".") if s.strip()]
-    if snippets and len(snippets[0]) >= 40:
-        return True
-    return False
+    parser = IntroParagraphParser()
+    parser.feed(page.content)
+    return parser.found
 
 
 def article_jsonld(page: Page) -> dict | None:

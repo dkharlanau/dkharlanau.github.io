@@ -1,6 +1,6 @@
 ---
 layout: default
-title: "Thin RAP Validation Handler: ABAP Design Pattern"
+title: "Thin RAP Handler: ABAP Validation Design Pattern"
 description: "Keep RAP validation handlers focused on framework duties while testing reusable business rules separately."
 permalink: /atlas/sap/development-patterns/thin-rap-handler/
 author: "Dzmitryi Kharlanau"

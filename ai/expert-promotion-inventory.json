@@ -3291,7 +3291,7 @@
       "indexable": true,
       "verified": true,
       "status": "reviewed",
-      "title": "Thin RAP Validation Handler: ABAP Design Pattern",
+      "title": "Thin RAP Handler: ABAP Validation Design Pattern",
       "expert_domain": "sap-architecture",
       "decision": "enabled",
       "reason": "Reviewed, verified, indexable, public-safe, and substantial enough to serve as professional evidence."

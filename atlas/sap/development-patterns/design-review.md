@@ -23,7 +23,7 @@ tags:
 
 <nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/atlas/">Atlas</a></li><li><a href="/atlas/sap/development-patterns/">Development Patterns</a></li><li aria-current="page">Design Review</li></ol></nav>
 <article class="section note-detail atlas-page">
-<header class="note-header"><p class="eyebrow">SAP Development Pattern Library · Working agreement</p><h1>Architectural vocabulary for code reviews</h1><p class="note-subtitle">A pattern name should speed up reasoning, not replace it.</p><div class="atlas-pill-row">{% include atlas/status-badge.html %}</div></header>
+<header class="note-header"><p class="eyebrow">SAP Development Pattern Library · Working agreement</p><h1>Architecture Design Review — SAP Pattern Vocabulary</h1><p class="note-subtitle">A pattern name should speed up reasoning, not replace it.</p><div class="atlas-pill-row">{% include atlas/status-badge.html %}</div></header>
 <div class="note-body">
 <h2>A useful review comment</h2>
 <blockquote><p>"Use <strong>SDP-05 Delta-Aware Merge</strong> at the inbound boundary. For this IDoc contract, unchanged fields may be suppressed, so raw structure assignment risks overwriting valid target data. First normalize keys, interpret MSGFN where present under this message type’s rules, and write only explicitly allowed fields. Reject unrecognized message operations. Test changed, unchanged-carrier, delete and replay scenarios."</p></blockquote>

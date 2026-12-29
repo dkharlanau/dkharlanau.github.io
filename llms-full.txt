@@ -675,7 +675,7 @@ HomeKnowledge AtlasAI OperationsEnterprise AI architectureContext graphs
 
 
     Architecture decision · Enterprise agent context
-    Context graphs: selecting evidence for an enterprise agent
+    Context Graphs for Enterprise Agents with Live and Synced Data
     Connecting an agent to ten systems does not give it ten systems' worth of understanding. The hard part is choosing the right evidence, under the right identity, before the answer becomes too slow, stale, expensive, or unsafe.
 
 
@@ -1070,7 +1070,7 @@ Home
 
 
     Emerging AI architecture · Checked 12 Dec 2026
-    Jev and System One Models: AI for decisions inside software
+    Jev and System One Models: Fast Decisions Inside Software
     A typed response can simplify a workflow contract. It still needs validation, domain evaluation and an owner for the decision.
 
 

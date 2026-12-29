@@ -374,3 +374,5 @@ source_refs:
   - SRC-TBX-BTP-CLI
   - SRC-TBX-BTP-TOOLS
   - SRC-TBX-TERRAFORM-BTP
+
+tags: [sap, abap, development-tools]

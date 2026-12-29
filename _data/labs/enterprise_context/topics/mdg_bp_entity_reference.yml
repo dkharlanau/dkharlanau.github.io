@@ -102,3 +102,5 @@ relations:
     object: TOPIC-MDG-GOVERNANCE-PROCESS-ENGINE
     evidence_type: reasoned_interpretation
     confidence: high
+
+tags: [sap, mdg, business-partner, data-model]

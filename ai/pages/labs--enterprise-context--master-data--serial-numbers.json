@@ -2,8 +2,8 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "id": "https://dkharlanau.github.io/labs/enterprise-context/master-data/serial-numbers/#knowledge",
   "url": "https://dkharlanau.github.io/labs/enterprise-context/master-data/serial-numbers/",
-  "title": "SAP S/4HANA Serial Numbers — Profiles, Logistics Flow, EWM and Equipment",
-  "description": "A practical SAP S/4HANA guide to Serial Number Management: identity, OIS2 profiles and procedures, MM/SD/PP/EWM flow, equipment linkage, APIs, diagnostics, and Lead-level design decisions.",
+  "title": "SAP S/4HANA Serial Numbers — Profiles, Logistics and Equipment",
+  "description": "A guide to SAP S/4HANA serial numbers, covering profiles, logistics flows, EWM, equipment, APIs and diagnostic decisions.",
   "language": "en",
   "author": {
     "id": "https://dkharlanau.github.io/#dkharlanau",

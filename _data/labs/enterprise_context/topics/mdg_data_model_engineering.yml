@@ -121,3 +121,5 @@ source_refs:
   - SRC-SAP-MDG-DATA-MODELING-CONCEPT-2025-R2
   - SRC-SAP-MDG-VALIDATION-DERIVATION-2025
   - SRC-SAP-MDG-CHANGE-DOCUMENTS-2025
+
+tags: [sap, mdg, data-model, master-data]

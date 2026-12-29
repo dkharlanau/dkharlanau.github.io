@@ -70,3 +70,5 @@ source_refs:
   - SRC-SAP-CCM-SUPPLIER-APPS
   - SRC-SAP-CCM-SETTLEMENT-TCODES
   - SRC-SAP-CCM-CUSTOMIZING
+
+tags: [sap, condition-contract, settlement, procurement, sales]

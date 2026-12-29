@@ -7873,7 +7873,7 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 14926,
+        "body_characters": 14930,
         "heading_count": 15,
         "headings": [
           "Start with the query that breaks a tool-only agent",
@@ -8160,7 +8160,7 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 6049,
+        "body_characters": 6047,
         "heading_count": 8,
         "headings": [
           "What Jev is intended to do",
@@ -19694,7 +19694,7 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 4097,
+        "body_characters": 4107,
         "heading_count": 8,
         "headings": [
           "A useful review comment",
@@ -20384,7 +20384,7 @@
     {
       "source_file": "atlas/sap/development-patterns/thin-rap-handler.md",
       "canonical_url": "https://dkharlanau.github.io/atlas/sap/development-patterns/thin-rap-handler/",
-      "title": "Thin RAP Validation Handler: ABAP Design Pattern",
+      "title": "Thin RAP Handler: ABAP Validation Design Pattern",
       "description": "Keep RAP validation handlers focused on framework duties while testing reusable business rules separately.",
       "content_type": "atlas",
       "section": "sap",

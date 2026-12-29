@@ -1580,7 +1580,7 @@
           "url_path": "/atlas/sap/development-patterns/thin-entry-point/"
         },
         {
-          "title": "Thin RAP Validation Handler: ABAP Design Pattern",
+          "title": "Thin RAP Handler: ABAP Validation Design Pattern",
           "canonical_url": "https://dkharlanau.github.io/atlas/sap/development-patterns/thin-rap-handler/",
           "content_type": "atlas",
           "verification_status": "reviewed",

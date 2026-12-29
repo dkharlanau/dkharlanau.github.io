@@ -184,3 +184,5 @@ source_refs:
   - SRC-SAP-MDG-CHANGE-DOCUMENTS-2025
   - SRC-SAP-MDG-KEY-MAPPING-2025-R2
   - SRC-SAP-MDG-DQM-2025
+
+tags: [sap, mdg, runtime, data-model]

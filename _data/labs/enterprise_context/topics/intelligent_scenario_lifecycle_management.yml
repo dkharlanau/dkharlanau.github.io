@@ -405,3 +405,5 @@ source_refs:
   - SRC-SAP-ISLM-DELIVERED-SCENARIOS
   - SRC-SAP-ISLM-PUBLIC-CLOUD
   - SRC-SAP-ISLM-LIMITATIONS
+
+tags: [sap, machine-learning, lifecycle-management]

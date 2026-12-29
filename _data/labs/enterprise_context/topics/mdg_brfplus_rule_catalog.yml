@@ -151,3 +151,5 @@ relations:
     object: TOPIC-MDG-CHANGE-REQUEST-DESIGN
     evidence_type: reasoned_interpretation
     confidence: high
+
+tags: [sap, mdg, brfplus, business-rules]
