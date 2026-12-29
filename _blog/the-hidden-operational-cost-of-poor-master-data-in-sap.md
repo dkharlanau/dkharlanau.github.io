@@ -14,7 +14,7 @@ tags:
 canonical_url: https://dkharlanau.github.io/blog/the-hidden-operational-cost-of-poor-master-data-in-sap/
 status: reviewed
 verified: true
-last_modified_at: 2026-12-03
+last_modified_at: 2026-12-29
 last_reviewed: 2026-12-03
 robots: index,follow
 sitemap: true
@@ -30,29 +30,48 @@ reading_sections:
   - {label: "Measuring the real cost", id: "measuring-the-real-cost"}
   - {label: "SAP master data operations checklist", id: "sap-master-data-operations-checklist"}
   - {label: "Product documentation", id: "sources-and-further-reading"}
+study_example:
+  comparison: true
+  anchor: address-rework
+  name: How much rework can one stale ship-to address create?
+  description: A dispatcher spends six minutes correcting the same ship-to address on each affected delivery. One ticket
+    covers a week of 40 deliveries. In this example a source correction prevents repeat work on future deliveries. Count
+    the deliveries already corrected by hand to see how much time the ticket count hides.
+  citation: https://help.sap.com/docs/master-data-governance
+  reference: SAP Master Data Governance
+  prompt: When did the corrected address reach dispatch?
+  mode: measure
+  maximum: 240
+  unit: minutes spent
+  remainder: minutes saved
+  cases:
+  - label: After all 40
+    value: 240
+    finding: The dispatcher spent four hours on one repeated correction.
+    summary: What supports the estimate?
+    detail: Match the change history to distinct deliveries and sample the time for one correction. Exclude unrelated
+      edits and avoid counting the same delivery twice.
+  - label: After 10
+    value: 60
+    finding: The team avoided 30 corrections.
+    summary: Where did the other three hours go?
+    detail: Thirty deliveries used the corrected address on the first attempt. At six minutes each, that frees 180 minutes
+      for other work. It does not establish a payroll saving.
+  - label: Before any
+    value: 0
+    finding: All 40 deliveries used the corrected address.
+    summary: Which costs remain outside this calculation?
+    detail: Allow for investigation, approval, replication and verification. Check documents created earlier separately.
+      A source change may leave a copied address on an existing document.
+  related_example: /blog/15-sap-ams-tasks-that-should-be-automated-and-10-that-should-not/#reconciliation-keys
+  related_label: See how a batch total can hide two document errors
 ---
 
-A customer order is blocked because the ship-to address is incomplete.
+A dispatcher corrects an address on a delivery. Tomorrow the same customer places another order and the old address appears again. Closing the first ticket recorded a successful delivery. It left the next dispatcher with the same job.
 
-A supplier invoice cannot be posted because the company code data is missing.
+Follow the address back through the order to the ship-to record. Find where it first differs from the approved value and which existing documents already contain a copy. Count the work on those documents separately from the cost of fixing the source.
 
-A delivery reaches the wrong location because an old partner relationship is still active.
-
-A new supplier is approved, but purchasing cannot use it in the required organization.
-
-These incidents are usually solved one by one.
-
-A consultant checks the document. A master data specialist corrects the record. The transaction is restarted. The ticket is closed.
-
-The company records another SAP incident.
-
-It rarely records the real cause as a master data cost.
-
-Poor master data does not remain inside a master data system. It spreads into sales, procurement, logistics, finance, reporting, compliance and customer service.
-
-The visible error may appear at the end of a process.
-
-The weak data often entered the landscape much earlier.
+Missing company code data, obsolete partner relationships and incomplete supplier extensions create similar costs. The team that absorbs the work may be several steps away from the person who can prevent it.
 
 ## Master data is operational infrastructure
 
@@ -83,13 +102,7 @@ This means that master data quality is not only a data-management topic. It is a
 
 ## The error appears far from its source
 
-One reason master data problems remain underestimated is distance.
-
-The record may be created today.
-
-The business failure may appear several weeks later.
-
-For example:
+A gap can go unnoticed for weeks if the first process to require the value runs at month end. Consider a customer record used for both order entry and billing.
 
 1. A customer is created without complete tax information.
 2. The customer is replicated successfully.
@@ -107,6 +120,8 @@ This distance creates two problems.
 First, the team fixing the process may not control the data-creation step.
 
 Second, the cost is recorded in the team where the failure appears, not where it started.
+
+{% include study-comparison.html %}
 
 ## Poor master data creates several types of cost
 

@@ -14,7 +14,7 @@ tags:
 canonical_url: https://dkharlanau.github.io/blog/why-an-api-first-sap-strategy-can-still-create-a-point-to-point/
 status: reviewed
 verified: true
-last_modified_at: 2026-12-03
+last_modified_at: 2026-12-29
 last_reviewed: 2026-12-03
 robots: index,follow
 sitemap: true
@@ -30,43 +30,46 @@ reading_sections:
   - {label: "Example: designing a supplier API", id: "example-designing-a-supplier-api"}
   - {label: "API-first SAP integration checklist", id: "api-first-sap-integration-checklist"}
   - {label: "Product documentation", id: "sources-and-further-reading"}
+study_example:
+  comparison: true
+  anchor: document-type-coupling
+  name: How many API consumers must change with an SAP document type?
+  description: Four applications submit standard orders through one API. In this example SAP replaces an internal document
+    type code without changing the commercial meaning. A consumer that sends the old code must update its mapping. A consumer
+    that sends the stable business intent can rely on an updated provider mapping.
+  citation: https://help.sap.com/docs/integration-suite/sap-integration-suite/sap-integration-solution-advisory-methodology
+  reference: SAP Integration Solution Advisory Methodology
+  prompt: Which clients send the internal code?
+  mode: measure
+  maximum: 4
+  unit: need edits
+  remainder: keep their code
+  cases:
+  - label: All four
+    value: 4
+    finding: Every client carries a copy of the rule.
+    summary: Why did the shared endpoint fail to isolate the change?
+    detail: The request still requires the internal code. Compare the four outgoing requests and find where each application
+      chooses the value.
+  - label: Two of four
+    value: 2
+    finding: Only the two legacy clients need a mapping change.
+    summary: What did the other two clients gain?
+    detail: They request a standard order in business terms. The provider translates that request. Test both contracts during
+      the transition and compare the resulting document types.
+  - label: None
+    value: 0
+    finding: The provider can update the rule in one place.
+    summary: When would clients still need to change?
+    detail: A new approval obligation could change what the buyer must supply. Check the business meaning with sales and test
+      the resulting order before promising compatibility.
+  related_example: /blog/modern-sap-integrations-how-to-choose-between-apis-events-files-queues/#stock-interaction
+  related_label: Separate a request for information from a request to reserve stock
 ---
 
-A company decides to modernize its SAP integrations.
+An order API serves four applications. Sales changes an internal document type and all four teams have to release new code. One endpoint now connects the applications, but each still knows how SAP represents the order.
 
-The architecture principle is clear:
-
-> All new integrations must use APIs.
-
-Old files, RFC connections, IDocs and direct database access should gradually disappear.
-
-The programme begins well.
-
-A customer portal receives an order API. A warehouse application receives a delivery API. A procurement platform receives a supplier API. A new mobile application gets several lightweight services.
-
-Two years later, the landscape contains hundreds of endpoints.
-
-Many of them expose similar data in different structures. Each consumer uses its own authentication, custom fields, error handling and retry logic. One application needs five API calls to create one business transaction. Another application knows internal SAP document types and organizational codes.
-
-The protocols are modern.
-
-The architecture is still point to point.
-
-This is the main weakness of many API-first programmes.
-
-Replacing an IDoc or file with a REST endpoint does not automatically reduce coupling.
-
-An API creates value when it exposes a stable business capability with clear ownership, controlled lifecycle and predictable behaviour.
-
-It creates another integration problem when it is only a technical wrapper around one application’s internal structure.
-
-The correct objective is not:
-
-> Build APIs for everything.
-
-It is:
-
-> Provide governed business capabilities that applications, partners and agents can use without becoming dependent on SAP implementation details.
+Follow one request from the buyer’s choice to the value SAP records. Who translates the commercial intent? Who owns that rule when the sales process changes? The same dependency can survive a move from files or IDocs to REST.
 
 ## API-first is a design principle, not a protocol policy
 
@@ -120,9 +123,7 @@ But the payload requires:
 
 A consumer must understand the internal SAP sales model before it can call the service.
 
-The API has not reduced coupling.
-
-It has published SAP internals through HTTP.
+A change to one internal code can therefore force a release in every application that supplies it.
 
 A business-oriented order API might instead accept:
 
@@ -136,9 +137,9 @@ A business-oriented order API might instead accept:
 
 SAP or a governed sales-domain service can then determine target-specific values.
 
-This does not mean every API must hide all complexity.
+Keep distinctions the buyer actually controls. A request for a return carries a different commercial intent from a request for a new sale, even if both happen to use the same endpoint.
 
-It means consumers should not need implementation details that do not belong to their business purpose.
+{% include study-comparison.html %}
 
 ## APIs should expose capabilities, not tables
 

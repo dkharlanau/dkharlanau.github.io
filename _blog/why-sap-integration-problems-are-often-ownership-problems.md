@@ -14,7 +14,7 @@ tags:
 canonical_url: https://dkharlanau.github.io/blog/why-sap-integration-problems-are-often-ownership-problems/
 status: reviewed
 verified: true
-last_modified_at: 2026-12-03
+last_modified_at: 2026-12-29
 last_reviewed: 2026-12-03
 robots: index,follow
 sitemap: true
@@ -30,27 +30,44 @@ reading_sections:
   - {label: "Reconciliation failures", id: "reconciliation-failures"}
   - {label: "SAP integration ownership checklist", id: "sap-integration-ownership-checklist"}
   - {label: "Product documentation", id: "sources-and-further-reading"}
+study_example:
+  comparison: true
+  anchor: unit-handoff
+  name: Who investigates when five cases arrive as five pieces?
+  description: A buyer orders five cases, each containing twelve pieces. The warehouse sees five pieces instead of sixty.
+    In this example the sender must publish five cases and the mapping must convert them to sixty pieces. Compare the original
+    order, the outgoing message, the mapped message and the warehouse record. Find the first discrepancy.
+  citation: https://help.sap.com/docs/sap-btp-guidance-framework/integration-architecture-guide/end-to-end-integration-monitoring
+  reference: End-to-end integration monitoring
+  prompt: Where do five pieces first appear?
+  mode: trace
+  stages: Source|Mapping|Warehouse
+  cases:
+  - label: Export
+    at: 0
+    finding: The source team should check how the order was exported.
+    summary: Which two records distinguish entry from export?
+    detail: Compare the saved sales item with the outgoing message. If both show five pieces, take the buyer’s request to
+      order entry. If the item shows cases, inspect the export rule.
+  - label: Mapped
+    at: 1
+    finding: The integration team should trace the conversion.
+    summary: Who owns the pack size?
+    detail: The sender supplied five cases. Ask the product data owner to confirm twelve pieces per case for this item, then
+      trace the factor the mapping actually used.
+  - label: Saved
+    at: 2
+    finding: The warehouse team should compare receipt and posting.
+    summary: When can the service owner close the incident?
+    detail: The mapped message contained sixty pieces. Match it to the warehouse receipt and verify the corrected picking
+      quantity against the buyer’s order. Check for duplicate work before releasing the pick.
+  related_example: /blog/why-one-technical-user-can-defeat-your-entire-sap-integration-security/#payment-terms-approval
+  related_label: Trace a disputed change back to its approval
 ---
 
-An order leaves one system but never reaches the warehouse.
+The warehouse receives an order for five pieces. Sales expected five cases. Both systems show a successful transfer, and the carrier leaves in an hour.
 
-The source team confirms that the message was created. The middleware team confirms that the interface worked. The target team says that the data was rejected. The master data team says that replication completed successfully.
-
-Every technical team can prove that its own component behaved as expected.
-
-The business process is still broken.
-
-This is why many SAP integration incidents are not mainly technology problems. They are ownership problems expressed through technology.
-
-The difficult question is often not:
-
-> Why did the message fail?
-
-It is:
-
-> Who is responsible for the business result when several systems, providers and teams are involved?
-
-When this question has no clear answer, integration support becomes a long sequence of transfers, screenshots and partial confirmations.
+Keep one person responsible for getting the right quantity to the dock. Give the technical investigation to the team that can explain where the unit first changed. Those responsibilities can sit with different people even when there is only one incident.
 
 ## Integration is part of the business process
 
@@ -95,9 +112,7 @@ A message may be delivered correctly but contain:
 - an unsupported status;
 - inconsistent organizational data.
 
-The integration platform may complete its work successfully.
-
-The process may fail later.
+Start with the disputed order line. Match its reference across systems, then compare the value and unit together. A change from five cases to sixty pieces can preserve the order exactly.
 
 ## Modern integration creates more ownership boundaries
 
@@ -202,7 +217,9 @@ A useful integration design therefore needs two confirmations:
 1. technical delivery;
 2. business completion.
 
-Without the second confirmation, the organization knows that data moved. It does not know that the process succeeded.
+Agree on the second confirmation before assigning the incident. For a warehouse order, the receiver may need to show the correct quantity released for picking before the service owner can confirm recovery.
+
+{% include study-comparison.html %}
 
 ## The main ownership gaps
 

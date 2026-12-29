@@ -14,7 +14,7 @@ tags:
 canonical_url: https://dkharlanau.github.io/blog/how-to-reduce-logistics-costs-in-sap-without-moving-the-problem/
 status: reviewed
 verified: true
-last_modified_at: 2026-12-03
+last_modified_at: 2026-12-29
 last_reviewed: 2026-12-03
 robots: index,follow
 sitemap: true
@@ -30,69 +30,56 @@ reading_sections:
   - {label: "Create a logistics KPI tree", id: "create-a-logistics-kpi-tree"}
   - {label: "Logistics optimization checklist for managers", id: "logistics-optimization-checklist-for-managers"}
   - {label: "Product documentation", id: "sources-and-further-reading"}
+study_example:
+  comparison: true
+  anchor: freight-break-even
+  name: When does express freight erase the picking saving?
+  description: In this example a larger picking batch cuts handling costs from €480 to €360 per shift. Each order that
+    misses the truck costs an extra €45 to send by express. With the same orders delivered on time and all other costs
+    fixed, add the express surcharges to €360 and compare the result with €480.
+  citation: https://learning.sap.com/learning-journeys/implementing-transportation-management-in-sap-s-4hana-cloud
+  reference: Transportation management in SAP S/4HANA
+  prompt: How many orders need express delivery?
+  mode: measure
+  benchmark: 480
+  benchmark_label: Before
+  maximum: 500
+  unit: EUR per shift
+  cases:
+  - label: None
+    value: 360
+    finding: The full €120 saving survives.
+    summary: Can I count the labour saving?
+    detail: Check the hours actually paid. If the same team worked the same shift, the change frees up capacity. A cash
+      saving requires an actual reduction in costs.
+  - label: Two
+    value: 450
+    finding: The shift still costs €30 less.
+    summary: What would prove the €90 increase?
+    detail: Match both shipments to the orders that missed the cut-off. Compare the settled freight charges with the
+      regular rate to isolate the premium.
+  - label: Three
+    value: 495
+    finding: The shift now costs €15 more than before.
+    summary: Would a smaller batch work better?
+    detail: Find the last release time that lets the third order catch the regular truck. Spending under €45 more to
+      release it earlier would still lower the new total.
+  related_example: /blog/sap-for-automotive-explained-the-complete-architecture-from-engineering/#jis-seat-sequence
+  related_label: See what an on-time delivery can still get wrong
 ---
 
-A warehouse manager reduces picking cost by increasing batch sizes.
+A warehouse saves two hours of picking time by releasing larger batches. Three orders now miss the regular truck. Sales keeps the delivery promise by paying for express freight. Did the change save money?
 
-Warehouse productivity improves.
+Follow those same orders from release to delivery. Put the picking time saved next to the extra freight, the time spent arranging it and any stock the team added to protect the service level. The warehouse can pick more lines per hour while the company spends more per delivered order.
 
-Orders now wait longer before release.
+The links are worth checking individually.
 
-Sales begins requesting more urgent shipments.
+- The promised date determines how long an order can wait for a wave.
+- Stock location and order size determine how much work a picker can combine.
+- Packaging changes how much fits on a truck.
+- Master data and exception rules determine which deviations need manual handling.
 
-Transportation cost rises because consolidated routes are replaced by premium deliveries.
-
-Customer service receives more complaints.
-
-Inventory is increased to protect service levels.
-
-The warehouse reports a successful optimization.
-
-The company spends more money.
-
-This is the recurring problem with logistics programmes: a local improvement creates a larger cost elsewhere.
-
-Logistics is not a collection of separate departments.
-
-It is a connected system of promises, inventory, capacity, physical movement and exceptions.
-
-A decision made in one area changes the load in another:
-
-- sales promises determine warehouse urgency;
-- inventory policy determines available fulfilment options;
-- order profile determines picking productivity;
-- packaging determines transport utilization;
-- planning quality determines expediting;
-- master data determines whether automation works;
-- exception rules determine how much manual labour remains.
-
-The management objective should therefore not be:
-
-> Reduce warehouse cost.
-
-Or:
-
-> Reduce freight cost.
-
-Or:
-
-> Reduce inventory.
-
-It should be:
-
-> Deliver the required customer service at the lowest sustainable total cost to serve.
-
-That is a different problem.
-
-It requires an end-to-end view across SAP SD, MM, planning, warehouse execution, transportation, finance, master data and integration.
-
-My position is simple:
-
-> A logistics optimization project should not begin with software configuration. It should begin with the economic behaviour of the network.
-
-SAP can provide powerful planning and execution capabilities. SAP IBP currently combines demand, supply, inventory and S&OP planning with simulations, alerts and advanced planning. SAP EWM supports high-volume warehouse processes, warehouse automation, slotting, stock visibility and resource control. SAP TM supports transportation planning, freight tendering, settlement, shipment visibility and resource optimization.
-
-None of these products can decide what the company is actually optimizing unless management makes the trade-offs explicit.
+SAP IBP helps planning teams compare demand, supply and inventory. SAP EWM records the work in the warehouse. In SAP TM, follow the transport plan through to the freight settlement. The customer promise and the group of orders under review must stay the same across all three views.
 
 ## Logistics optimization is a trade-off, not a technical feature
 
@@ -320,6 +307,8 @@ It needs enough accuracy to expose the main cost drivers.
 - exception category.
 
 Managers can then see where cost is created rather than debating which department appears inefficient.
+
+{% include study-comparison.html %}
 
 ## The first optimization is often removing avoidable demand for logistics
 

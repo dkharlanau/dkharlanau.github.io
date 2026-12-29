@@ -15,7 +15,7 @@ tags:
 canonical_url: https://dkharlanau.github.io/blog/why-sap-car-becomes-the-most-important-retail-system-nobody-can-clearly/
 status: reviewed
 verified: true
-last_modified_at: 2026-12-03
+last_modified_at: 2026-12-29
 last_reviewed: 2026-12-03
 robots: index,follow
 sitemap: true
@@ -31,57 +31,46 @@ reading_sections:
   - {label: "CAR and SAP Commerce Cloud", id: "car-and-sap-commerce-cloud"}
   - {label: "Step 6: Measure reconciliation", id: "step-6-measure-reconciliation"}
   - {label: "Product documentation", id: "sources-and-further-reading"}
+study_example:
+  comparison: true
+  anchor: receipt-reconciliation
+  name: Why is a €15 receipt missing from the ERP sales total?
+  description: A store reports €100 in sales but ERP shows €85 for the same business day. In this example a €15 receipt
+    accounts for the gap. Trace its store, till and receipt number through SAP CAR intake, POS audit and the posting
+    batch. A receipt visible in CAR can still be absent from the total sent to ERP.
+  citation: https://help.sap.com/docs/SAP_CUSTOMER_ACTIVITY_REPOSITORY
+  reference: SAP Customer Activity Repository
+  prompt: How far can you trace the receipt?
+  mode: trace
+  stages: Intake|Audit|Batch
+  cases:
+  - label: Received
+    at: 0
+    finding: CAR received the sale. The audit result is unknown.
+    summary: Should the store send the receipt again?
+    detail: First look for its audit status under the same business date. A second copy could create a duplicate while
+      the original is waiting for validation.
+  - label: Audit hold
+    at: 1
+    finding: The audit excluded the €15 sale from this batch.
+    summary: How can the batch still balance?
+    detail: The accepted receipts total €85. Check the reason for the hold and who can resolve it, then confirm which
+      later batch includes the released receipt.
+  - label: In batch
+    at: 2
+    finding: The outgoing batch totals €100. The gap is downstream.
+    summary: Which ERP record belongs to this batch?
+    detail: Match the batch reference to the posting result. Check for a pending or rejected part and confirm that the
+      ERP report uses the same store, business date and tax basis.
+  related_example: /blog/15-sap-ams-tasks-that-should-be-automated-and-10-that-should-not/#reconciliation-keys
+  related_label: Find the missing reference even when batch totals agree
 ---
 
-A retailer has hundreds of stores, an e-commerce platform, several point-of-sale solutions and one central SAP ERP.
+A store closes its tills at €100. Finance sees €85 in ERP. The missing €15 receipt appears in SAP Customer Activity Repository (CAR). Has the store sent everything finance needs?
 
-Every day, the company generates millions of sales lines.
+Ask the team to show the receipt at each handover. The POS feed can deliver it, the audit can hold it, and a sales total can reach ERP without it. A support analyst needs to know which of those things happened before deciding whether to request another transfer.
 
-The ERP needs financially correct store sales.
-
-Demand planning needs detailed transaction history.
-
-Replenishment needs recent demand signals.
-
-Merchandising needs performance by product, store, season and promotion.
-
-E-commerce needs current price and inventory information.
-
-Marketing wants customer purchase history.
-
-Management asks for one view of the retail business.
-
-The company implements SAP Customer Activity Repository.
-
-Several years later, nobody can clearly explain what CAR owns.
-
-One team calls it a POS integration platform.
-
-Another calls it the retail data warehouse.
-
-Planning considers it the demand engine.
-
-E-commerce uses it for inventory availability.
-
-Finance sees it as a staging system before ERP posting.
-
-Developers store additional retail logic inside it because the data is already there.
-
-The system becomes central to almost every retail process.
-
-It also becomes difficult to change.
-
-This is the paradox of SAP CAR:
-
-> SAP CAR can create a strong operational retail foundation, but only when the company understands that it is a collection of connected capabilities rather than one universal source of truth.
-
-SAP currently presents the SAP Customer Activity Repository applications bundle as a retail platform that provides a unified view of customer activity across channels, powers planning applications and supports omnichannel order management. The current offering includes multichannel sales collection, demand forecasting, replenishment, assortment planning, allocation, promotion management and omnichannel pricing capabilities.
-
-That scope is broad.
-
-It is also the source of confusion.
-
-The right way to understand SAP CAR is to separate its responsibilities.
+The same receipt serves several teams. Replenishment needs a timely demand signal. Merchandising needs the product, store and promotion. Finance needs a reconciled total for the business day. Each team can use CAR while relying on different evidence that its part of the process is complete.
 
 ## What SAP CAR actually is
 
@@ -496,6 +485,8 @@ The design must preserve enough information for:
 Excessive aggregation destroys traceability.
 
 Insufficient aggregation may overload ERP posting.
+
+{% include study-comparison.html %}
 
 ## The audit process is not optional housekeeping
 

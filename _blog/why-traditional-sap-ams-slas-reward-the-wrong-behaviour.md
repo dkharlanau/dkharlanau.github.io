@@ -14,7 +14,7 @@ tags:
 canonical_url: https://dkharlanau.github.io/blog/why-traditional-sap-ams-slas-reward-the-wrong-behaviour/
 status: reviewed
 verified: true
-last_modified_at: 2026-12-03
+last_modified_at: 2026-12-29
 last_reviewed: 2026-12-03
 robots: index,follow
 sitemap: true
@@ -30,29 +30,46 @@ reading_sections:
   - {label: "A balanced monthly scorecard", id: "a-balanced-monthly-scorecard"}
   - {label: "SAP AMS SLA review checklist", id: "sap-ams-sla-review-checklist"}
   - {label: "Product documentation", id: "sources-and-further-reading"}
+study_example:
+  comparison: true
+  anchor: response-clock
+  name: How can a 15-minute response SLA hide nine hours of disruption?
+  description: A warehouse disruption can last nine hours before the response SLA clock even starts. In this example
+    an order interface fails at midnight, monitoring raises an alert at 08:00 and a user opens a ticket at 09:00. Support
+    replies at 09:15. A 15-minute response meets the target while the warehouse has already lost 555 minutes of order
+    processing.
+  citation: https://help.sap.com/docs/cloud-alm/applicationhelp/business-process-monitoring
+  reference: Business process monitoring in SAP Cloud ALM
+  prompt: Where does the clock start?
+  mode: measure
+  maximum: 555
+  unit: min to reply
+  cases:
+  - label: Ticket
+    value: 15
+    finding: The provider meets the 15-minute response target.
+    summary: Which delay is missing?
+    detail: The ticket opened nine hours after the failure. The response target covers only the interval from 09:00 to
+      09:15.
+  - label: Alert
+    value: 75
+    finding: An hour passed between the alert and the ticket.
+    summary: Did anyone act during that hour?
+    detail: Check the alert history for acknowledgement and assignment. A delayed ticket can reflect a missed handoff
+      or work that started before the user called.
+  - label: Failure
+    value: 555
+    finding: The warehouse had waited nine hours and fifteen minutes by the first reply.
+    summary: When did the disruption end?
+    detail: The reply gives no recovery time. Find the first order the warehouse could process again, then check how
+      long it took to clear the orders that had accumulated.
+  related_example: /blog/how-to-design-resilience-and-disaster-recovery-for-sap-integrations/#backlog-clearance
+  related_label: Estimate how long recovery takes once the receiver restarts
 ---
 
-The monthly SAP AMS report looks healthy.
+A user opens a ticket at nine in the morning. Support replies within fifteen minutes. The warehouse has been waiting for orders since midnight. Both the service manager and the warehouse supervisor have measured the incident correctly.
 
-Ninety-eight percent of incidents met the agreed SLA. Priority-one tickets received a response within fifteen minutes. The backlog is under control. Average resolution time has improved.
-
-Business users are still dissatisfied.
-
-The same problems return. Tickets move between teams. Important processes depend on manual workarounds. Users report failures before monitoring detects them.
-
-Both views can be true.
-
-The provider can meet the contract while the SAP operating model becomes more expensive and less reliable.
-
-This happens when the service-level agreement measures ticket processing but not business outcomes.
-
-The SLA does not only describe performance. It influences behaviour.
-
-Teams learn what is measured, what creates penalties and what management reviews. They then organize their work around those signals.
-
-If the contract rewards fast ticket closure, the service will become better at closing tickets.
-
-It may not become better at reducing incidents.
+Ask each of them to mark the start and end of the delay on the same timeline. You can then see where the service-level agreement (SLA) gives the provider an incentive to act and where the business is waiting without an owner.
 
 ## An SLA is not automatically a measure of value
 
@@ -266,30 +283,16 @@ The loudest incident is not always the most important incident.
 
 ## The SLA begins too late
 
-Most incident SLAs begin when a ticket is created.
+If the response clock starts when a user opens a ticket, the monthly report can hide a long delay before anyone detects a failure. Trace one affected order from the first missed transfer to the moment the warehouse can process it again.
 
-But business disruption may start earlier.
+Record four intervals separately.
 
-An interface may fail at midnight.
+- Failure to detection tells you what monitoring missed.
+- Detection to ownership shows whether the alert reached someone who could act.
+- Ownership to restoration covers the work needed to restart the flow.
+- Restoration to recovery includes the backlog and reconciliation.
 
-The user creates a ticket at 09:00.
-
-The provider responds at 09:15 and meets its fifteen-minute SLA.
-
-The business process has already been unavailable for more than nine hours.
-
-From the contract perspective, performance is good.
-
-From the business perspective, detection was weak.
-
-A modern operating model should measure:
-
-- time from failure to detection;
-- time from detection to ownership;
-- time from ownership to restoration;
-- time from restoration to complete recovery.
-
-This makes monitoring and operational readiness part of the service.
+{% include study-comparison.html %}
 
 ## Availability can be technically correct and operationally misleading
 

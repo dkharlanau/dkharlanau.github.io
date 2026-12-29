@@ -2066,7 +2066,7 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 33856,
+        "body_characters": 33973,
         "heading_count": 16,
         "headings": [
           "The basic rule",
@@ -2619,7 +2619,7 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 37763,
+        "body_characters": 37103,
         "heading_count": 16,
         "headings": [
           "Master data exceptions are operational incidents",
@@ -2783,7 +2783,7 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 44822,
+        "body_characters": 44016,
         "heading_count": 16,
         "headings": [
           "What is an AI workflow?",
@@ -3059,7 +3059,7 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 44656,
+        "body_characters": 44748,
         "heading_count": 16,
         "headings": [
           "Availability is not the same as resilience",
@@ -3170,7 +3170,7 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 36061,
+        "body_characters": 34914,
         "heading_count": 16,
         "headings": [
           "Logistics optimization is a trade-off, not a technical feature",
@@ -3335,7 +3335,7 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 39975,
+        "body_characters": 39946,
         "heading_count": 16,
         "headings": [
           "Integration is a business contract between systems",
@@ -3390,7 +3390,7 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 22861,
+        "body_characters": 22442,
         "heading_count": 16,
         "headings": [
           "What is a ticket factory?",
@@ -3446,7 +3446,7 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 50205,
+        "body_characters": 49425,
         "heading_count": 16,
         "headings": [
           "What SAP Business Data Cloud is",
@@ -3560,7 +3560,7 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 54634,
+        "body_characters": 54870,
         "heading_count": 16,
         "headings": [
           "There is no single SAP Automotive architecture",
@@ -3785,7 +3785,7 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 28997,
+        "body_characters": 28798,
         "heading_count": 16,
         "headings": [
           "Master data is operational infrastructure",
@@ -4160,7 +4160,7 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 30378,
+        "body_characters": 30537,
         "heading_count": 16,
         "headings": [
           "SAP SD automation should follow the sales document lifecycle",
@@ -4270,7 +4270,7 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 42825,
+        "body_characters": 41813,
         "heading_count": 16,
         "headings": [
           "API-first is a design principle, not a protocol policy",
@@ -4610,7 +4610,7 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 41659,
+        "body_characters": 41598,
         "heading_count": 16,
         "headings": [
           "Integration security starts with business authority",
@@ -4665,7 +4665,7 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 23387,
+        "body_characters": 23057,
         "heading_count": 16,
         "headings": [
           "Ticket volume is a weak measure of support demand",
@@ -4721,7 +4721,7 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 52973,
+        "body_characters": 51824,
         "heading_count": 16,
         "headings": [
           "What SAP CAR actually is",
@@ -4777,7 +4777,7 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 30951,
+        "body_characters": 30688,
         "heading_count": 16,
         "headings": [
           "Integration is part of the business process",
@@ -4833,7 +4833,7 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 32138,
+        "body_characters": 31558,
         "heading_count": 16,
         "headings": [
           "Knowledge transfer is often treated as an event",
@@ -4890,7 +4890,7 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 59504,
+        "body_characters": 58398,
         "heading_count": 16,
         "headings": [
           "What “SAP for Retail” means today",
@@ -4947,7 +4947,7 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 16272,
+        "body_characters": 16423,
         "heading_count": 16,
         "headings": [
           "Incident resolution and problem elimination are different jobs",
@@ -5002,7 +5002,7 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 31873,
+        "body_characters": 31187,
         "heading_count": 16,
         "headings": [
           "An SLA is not automatically a measure of value",

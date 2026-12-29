@@ -15,7 +15,7 @@ tags:
 canonical_url: https://dkharlanau.github.io/blog/where-automation-actually-makes-sense-in-sap-sd-sales-order-processing/
 status: reviewed
 verified: true
-last_modified_at: 2026-12-03
+last_modified_at: 2026-12-29
 last_reviewed: 2026-12-03
 robots: index,follow
 sitemap: true
@@ -31,15 +31,50 @@ reading_sections:
   - {label: "Build an SAP SD exception catalogue", id: "build-an-sap-sd-exception-catalogue"}
   - {label: "SAP SD automation checklist", id: "sap-sd-automation-checklist"}
   - {label: "Product documentation", id: "source-note"}
+study_example:
+  comparison: true
+  anchor: case-quantity
+  name: How many pieces should the warehouse pick for five cases?
+  description: A customer orders five cases. The order interface expects pieces. In this example the approved pack
+    size for the customer material changed from 10 to 12 pieces per case before the order date. Reading the number
+    five correctly still leaves the sales order short if the conversion uses the old pack size.
+  citation: https://help.sap.com/docs/SAP_S4HANA_CLOUD/a376cd9ea00d476b96f18dea1247e6a5/3d3612b918354d6993bb20caddf7750d.html?q=sales+billing
+  reference: Sales order processing options in SAP S/4HANA
+  prompt: Which conversion does order intake use?
+  mode: measure
+  maximum: 60
+  unit: pieces entered
+  remainder: pieces short
+  cases:
+  - label: As read
+    value: 5
+    finding: The order carries the case count as pieces.
+    summary: Where did the unit disappear?
+    detail: Compare the original order line with the extracted number and unit. If extraction retained both, inspect
+      the mapping into the interface. Hold an ambiguous line for review.
+  - label: Old pack
+    value: 50
+    finding: Each case is two pieces short.
+    summary: How can a valid conversion be wrong?
+    detail: Five times the former pack size gives 50 pieces. Check the customer material, packaging agreement and effective
+      date behind the mapping. The new agreement requires 10 more pieces.
+  - label: New pack
+    value: 60
+    finding: The saved quantity matches five cases of 12 pieces.
+    summary: Can the order now be promised?
+    detail: Verify the material and unit on the saved line, then check the confirmed quantity and date. A correct order
+      quantity establishes the demand only.
+  related_example: /blog/why-sap-integration-problems-are-often-ownership-problems/#unit-handoff
+  related_label: Trace the same five cases from sales to the warehouse
 ---
 
-A sales order is blocked. A routine can collect the order status, relevant records and message text, then send that evidence to the right person. Releasing the block may also commit stock, extend credit or change a customer promise. Those two jobs need different authority even when they begin with the same document.
+A sales order can be perfectly legible and still be wrong. If a customer orders five cases and the interface passes five pieces, the number survives every step. The unit changes what the warehouse will pick.
 
-Follow an order from intake to fulfilment. For each proposed automation, write down what it may read, what it may change and which exception should go to the order owner.
+Trace the customer request through extraction, master data matching, order creation and confirmation. At each handoff decide what the routine may read, what it may change and what evidence should stop it. Collecting a block reason is straightforward. Releasing that block can commit stock, extend credit or change the promise to the customer.
 
 ## SAP SD automation should follow the sales document lifecycle
 
-A useful automation model should follow the complete process:
+For each step below, record the input and the first document that proves the step succeeded. A field can be wrong long before the first error message appears.
 
 1. customer demand arrives;
 2. quotation or order is created;
@@ -957,6 +992,8 @@ Confirm:
 Send only the unresolved question to the correct owner.
 
 The reviewer should not need to re-enter the complete order.
+
+{% include study-comparison.html %}
 
 ## Use AI for interpretation, not uncontrolled commercial execution
 

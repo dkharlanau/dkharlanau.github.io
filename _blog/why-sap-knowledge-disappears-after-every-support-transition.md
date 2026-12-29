@@ -14,7 +14,7 @@ tags:
 canonical_url: https://dkharlanau.github.io/blog/why-sap-knowledge-disappears-after-every-support-transition/
 status: reviewed
 verified: true
-last_modified_at: 2026-12-03
+last_modified_at: 2026-12-29
 last_reviewed: 2026-12-03
 robots: index,follow
 sitemap: true
@@ -30,35 +30,44 @@ reading_sections:
   - {label: "Reverse shadowing is more valuable than passive shadowing", id: "reverse-shadowing-is-more-valuable-than-passive-shadowing"}
   - {label: "SAP support-transition checklist", id: "sap-support-transition-checklist"}
   - {label: "Product documentation", id: "sources-and-further-reading"}
+study_example:
+  comparison: true
+  anchor: handover-invoice
+  name: Can the incoming team explain a blocked invoice?
+  description: In a reverse shadowing exercise, a supplier invoices 50 units. The local policy requires a matching receipt
+    for the full quantity before approval. The incoming SAP support team must find the rule, reconcile the receipt and explain
+    who can resolve a shortfall. Stop the handover test at the last step the team can demonstrate unaided.
+  citation: https://support.sap.com/en/alm/sap-cloud-alm/implementation.html
+  reference: SAP Cloud ALM for Implementation
+  prompt: What can the incoming team identify unaided?
+  mode: trace
+  stages: Rule|Match|Handoff
+  cases:
+  - label: Policy
+    at: 0
+    finding: The team knows which rule applies.
+    summary: Which part of the handover is still untested?
+    detail: Ask the consultant to find the receipt for this purchase order item. An example screenshot from a different order
+      cannot establish the quantity received here.
+  - label: Receipt
+    at: 1
+    finding: The receipt covers 40 units, leaving ten unmatched.
+    summary: What could explain the gap?
+    detail: The supplier may have sent only 40 units, or the warehouse may have received 50 and recorded 40. Ask for the receiving
+      record before proposing any correction.
+  - label: Owner
+    at: 2
+    finding: The team can take the ten-unit gap to the receiving supervisor.
+    summary: What counts as a successful handover?
+    detail: In this exercise the supervisor owns the physical count. The team sends the order item, receipt and ten-unit difference,
+      then explains which evidence would let accounts payable review the block.
+  related_example: /blog/why-sap-ams-costs-keep-growing-even-when-ticket-volumes-fall/#hidden-support-hours
+  related_label: Count the review effort that moves to another team
 ---
 
-A project team spends two years designing and implementing an SAP solution.
+During a support handover, ask the incoming consultant to investigate a blocked invoice. Let the outgoing team observe. The most useful moment is often the first time the consultant has to turn around and ask somebody what to do next.
 
-It makes hundreds of decisions about processes, configuration, master data, integrations, custom code, controls and local exceptions.
-
-After go-live, the project closes.
-
-Several months later, a production incident appears.
-
-The AMS team asks:
-
-> Why was the process designed this way?
-
-Nobody knows.
-
-The document says what was configured. It does not explain the reason.
-
-The project consultant has moved to another client. The business expert has changed roles. The integration design is stored in a private folder. The test case covers the normal scenario but not the exception now failing in production.
-
-The company has received the system.
-
-It has not received the knowledge needed to operate it.
-
-This is why SAP knowledge often disappears after projects, organizational changes and AMS-provider transitions.
-
-The problem is rarely a complete absence of documentation.
-
-The problem is that information exists without becoming operational memory.
+Write down the missing piece while it is visible. An old configuration decision, a local exception or the name of the person authorised to act can matter more on the next shift than another screenshot of the block.
 
 ## Knowledge transfer is often treated as an event
 
@@ -388,6 +397,8 @@ Observers should note:
 - which steps depended on the old team.
 
 This produces a much more honest readiness assessment than attendance records.
+
+{% include study-comparison.html %}
 
 ## Hypercare knowledge is often lost
 

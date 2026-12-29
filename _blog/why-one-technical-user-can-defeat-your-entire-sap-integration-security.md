@@ -15,7 +15,7 @@ tags:
 canonical_url: https://dkharlanau.github.io/blog/why-one-technical-user-can-defeat-your-entire-sap-integration-security/
 status: reviewed
 verified: true
-last_modified_at: 2026-12-03
+last_modified_at: 2026-12-29
 last_reviewed: 2026-12-03
 robots: index,follow
 sitemap: true
@@ -31,11 +31,44 @@ reading_sections:
   - {label: "Example: secure supplier bank-change process", id: "example-secure-supplier-bank-change-process"}
   - {label: "Example: secure agent-assisted credit review", id: "example-secure-agent-assisted-credit-review"}
   - {label: "Product documentation", id: "sources-and-further-reading"}
+study_example:
+  comparison: true
+  anchor: payment-terms-approval
+  name: Who approved the change to payment terms?
+  description: A customer’s payment terms change from 30 to 60 days. In this example a reviewer needs approval for that exact
+    change. The SAP log names a shared technical user. A matched request identifies the service. A linked decision covering
+    this customer and these terms identifies who approved the change.
+  citation: https://help.sap.com/docs/integration-suite/sap-integration-suite/security-policies
+  reference: Security policies in SAP Integration Suite
+  prompt: How far back can you trace the change?
+  mode: trace
+  stages: SAP|Request|Decision
+  cases:
+  - label: SAP log
+    at: 0
+    finding: The log identifies the executing account.
+    summary: Why does the account leave the origin open?
+    detail: Several services use the account. Find a reference that links this change to a particular request. A matching
+      time is weak evidence when several requests ran together.
+  - label: Request
+    at: 1
+    finding: The request identifies the calling service.
+    summary: Can the reviewer name the approver yet?
+    detail: The service submitted the change. The person who requested it may also be different from the person who approved
+      it. Look for the decision tied to this request.
+  - label: Approval
+    at: 2
+    finding: The decision records who approved the move to 60 days.
+    summary: What would break the link?
+    detail: An approval for 45 days would leave the saved terms unexplained, even for the same customer. Compare the request
+      version, approved values and saved result.
+  related_example: /blog/why-an-api-first-sap-strategy-can-still-create-a-point-to-point/#document-type-coupling
+  related_label: Find which API clients depend on an internal document type
 ---
 
-Look at the change history for a customer whose payment terms were amended. If the same SAP technical user appears on orders, supplier updates and finance requests, that name alone tells you little about which workload made the change or who authorised it.
+A customer disputes a change to payment terms. The SAP change history names the same technical user that submits orders and updates supplier records. Can the reviewer tell which service made this change and who approved it?
 
-Use a representative transaction from each integration to review the permissions it actually needs, the business approval and the identifiers retained at both ends. These records also give support a way to trace a disputed change back to its origin.
+Start with the saved change and work backwards. Check the workload’s permitted operations, then look for the request and the decision that authorised it. Each record answers a different question about responsibility.
 
 ## Integration security starts with business authority
 
@@ -504,9 +537,11 @@ The audit evidence should distinguish:
 - backend execution identity;
 - approval where relevant.
 
-Recording only the SAP technical user loses the chain.
+A shared SAP account alone leaves several possible callers.
 
 Recording only the human user hides which application and automation executed the action.
+
+{% include study-comparison.html %}
 
 ## Service identity and user identity should not be confused
 

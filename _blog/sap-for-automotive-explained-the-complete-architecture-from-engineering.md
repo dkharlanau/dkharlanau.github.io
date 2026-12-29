@@ -17,7 +17,7 @@ tags:
 canonical_url: https://dkharlanau.github.io/blog/sap-for-automotive-explained-the-complete-architecture-from-engineering/
 status: reviewed
 verified: true
-last_modified_at: 2026-12-03
+last_modified_at: 2026-12-29
 last_reviewed: 2026-12-03
 robots: index,follow
 sitemap: true
@@ -33,9 +33,44 @@ reading_sections:
   - {label: "Warehouse supply versus JIT supply", id: "warehouse-supply-versus-jit-supply"}
   - {label: "Exchanging data with Catena-X", id: "part-xiv-catena-x-and-sap-industry-network-for-automotive"}
   - {label: "Product documentation", id: "sources-and-further-reading"}
+study_example:
+  comparison: true
+  anchor: jis-seat-sequence
+  name: Where did the seat sequence change on a JIS rack?
+  description: In this JIS example the assembly line expects black then grey for two consecutive vehicles. The rack presents
+    grey then black. Trace the first reversed pair from the sequenced call to the packing list and the physical rack.
+    Compare the same call revision and read the rack in unloading order.
+  citation: https://learning.sap.com/courses/describing-sap-for-automotive-supply-chain-and-manufacturing/operating-supply-to-customer-processes-in-sap-solutions-just-in-time-just-in-sequence_ffa985cf-33e4-477e-a5e1-09608dcf5ed2
+  reference: Just-in-time and just-in-sequence supply
+  prompt: Where do you first see grey before black?
+  mode: trace
+  stages: Call|List|Rack
+  cases:
+  - label: JIS call
+    at: 0
+    finding: The supplier received the reversed sequence.
+    summary: Who should compare the revisions?
+    detail: Ask the assembly planner to match the two vehicle positions in the released call with the line sequence.
+      A later change to the build order could explain the difference.
+  - label: Packing list
+    at: 1
+    finding: The call agrees with the line. The packing list reverses the seats.
+    summary: What could change between the two?
+    detail: Check which revision the supplier used to create the list and how vehicle positions map to rack slots. A
+      stale list and a sorting error need different corrections.
+  - label: Rack
+    at: 2
+    finding: The paperwork agrees with the line. The rack presents grey first.
+    summary: Does that prove a packing error?
+    detail: Check the slot scans against the list and the direction from which the operator unloads. A rack loaded correctly
+      can still be presented from the wrong end.
+  related_example: /blog/why-sap-knowledge-disappears-after-every-support-transition/#handover-invoice
+  related_label: Test a shift handover with a short receipt
 ---
 
-A supplier receives a forecast on Monday and a sequenced call for a particular assembly slot on Thursday. Match the part, quantity and delivery point on both messages. Then ask which call the warehouse used to pick the parts. A shipment can contain the right quantity and still reach the line in the wrong sequence.
+The rack reaches the assembly line on time. It contains one black seat and one grey seat, just as the customer ordered. The first car needs the black seat. The grey one comes off the rack first.
+
+A quantity check passes. Monday’s forecast tells the supplier how many seats to plan for. To find the sequence error, compare Thursday’s sequenced call with the version that the supplier actually used for packing. Match the part, quantity and delivery point before comparing the vehicle positions. A change to one position can affect the next car as well.
 
 ## There is no single SAP Automotive architecture
 
@@ -641,6 +676,8 @@ The process may identify demand by:
 - sequence number.
 
 Every participant must understand the same sequence identity.
+
+{% include study-comparison.html %}
 
 ## JIS is fragile by design
 

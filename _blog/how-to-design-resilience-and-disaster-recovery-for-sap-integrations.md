@@ -14,7 +14,7 @@ tags:
 canonical_url: https://dkharlanau.github.io/blog/how-to-design-resilience-and-disaster-recovery-for-sap-integrations/
 status: reviewed
 verified: true
-last_modified_at: 2026-12-03
+last_modified_at: 2026-12-29
 last_reviewed: 2026-12-03
 robots: index,follow
 sitemap: true
@@ -30,11 +30,45 @@ reading_sections:
   - {label: "Example: resilient customer-order integration", id: "example-resilient-customer-order-integration"}
   - {label: "Example: resilient payment integration", id: "example-resilient-payment-integration"}
   - {label: "Product documentation", id: "sources-and-further-reading"}
+study_example:
+  comparison: true
+  anchor: backlog-clearance
+  name: Why can a busy receiver leave the queue unchanged?
+  description: Suppose 600 orders are waiting when the receiver restarts. Another 40 arrive each minute for ten minutes. How
+    many orders are still waiting at the dispatch cut-off? Add the 400 arrivals to the backlog, then subtract completed orders.
+    Assume steady rates, one message per order and no retries.
+  citation: https://help.sap.com/docs/integration-suite/isuite-integrations-and-apis/guidelines-to-design-enterprise-grade-integration-flows
+  reference: Design guidelines for SAP integration flows
+  prompt: How many orders finish each minute?
+  mode: measure
+  maximum: 600
+  unit: orders waiting
+  cases:
+  - label: '40'
+    value: 600
+    finding: New arrivals replace every completed order.
+    summary: How can the queue stay the same size?
+    detail: The receiver finishes 400 orders while another 400 arrive. Check the oldest waiting order and the completion log
+      before declaring the receiver stuck.
+  - label: '70'
+    value: 300
+    finding: The queue shrinks by 30 orders a minute.
+    summary: When would the queue empty?
+    detail: At 70 completions and 40 arrivals per minute, the original gap of 600 takes 20 minutes to close. Dispatch needs
+      a list of the orders due in the first ten.
+  - label: '100'
+    value: 0
+    finding: The receiver catches up exactly at the cut-off.
+    summary: Is the truck ready to leave?
+    detail: The receiver completes all 1,000 orders in the model. Dispatch still needs evidence of picking and loading. Even
+      a short interruption would leave work in the queue.
+  related_example: /blog/sap-ams-is-not-a-ticket-factory-what-a-better-operating-model-looks-like/#dispatch-priority
+  related_label: Check which deliveries still risk missing the truck
 ---
 
-After a two-hour integration outage, SAP has orders to create, warehouse confirmations to receive and payments to post. Some requests reached their targets before the outage but lost their acknowledgements. Replaying the entire backlog could create a second order or post a payment twice.
+After an outage, SAP starts accepting orders again. The queue still holds the same number of messages it held ten minutes ago. Has the receiver stalled, or is it processing orders exactly as fast as new ones arrive?
 
-Start the recovery exercise with one such request. Find the original business key, check the target document and establish which message came last. The recovery plan needs an answer for transactions that completed, failed or are still uncertain.
+Before adding capacity, reconcile a request that lost its acknowledgement. Match the original business key to the target document and check the sequence of changes. Replaying a completed request can create a second order or post a payment twice. Only then can you estimate how much work remains and whether it will clear before dispatch.
 
 ## Availability is not the same as resilience
 
@@ -534,13 +568,7 @@ They can:
 
 SAP describes its event-driven integration capabilities as supporting reliable asynchronous communication, distributed event delivery and visibility across event flows.
 
-But a queue can hide a business outage.
-
-The source continues accepting transactions.
-
-The target processes nothing.
-
-The backlog grows silently.
+A queue can also hide a business outage. The sender keeps accepting transactions while the receiver stops completing them. Compare the arrival and completion rates over the same interval before deciding how to recover.
 
 ### Monitor age, not only count
 
@@ -576,6 +604,8 @@ Sometimes the company should:
 Unlimited buffering can move the outage from one system to another.
 
 It can also create a recovery peak too large for the target to clear.
+
+{% include study-comparison.html %}
 
 ## Backpressure is a business decision
 

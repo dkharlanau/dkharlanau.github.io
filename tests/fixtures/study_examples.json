@@ -55,6 +55,10 @@
     "answers": [
       "The replica reaches 55 when it applies change 101.",
       "Change 101 falls into the gap."
+    ],
+    "plots": [
+      "Replica",
+      "Change"
     ]
   },
   {
@@ -64,6 +68,10 @@
     "answers": [
       "Trace the 80 back to the cost record.",
       "Find reports that depend on the cost field."
+    ],
+    "plots": [
+      "Cost",
+      "Report"
     ]
   },
   {
@@ -73,6 +81,10 @@
     "answers": [
       "Five fewer records fail across the original population.",
       "Three divided by 30 gives one failure in ten."
+    ],
+    "plots": [
+      30,
+      100
     ]
   },
   {
@@ -82,6 +94,10 @@
     "answers": [
       "Subtract delivered value from the order value.",
       "Subtract billed value from delivered value."
+    ],
+    "plots": [
+      40,
+      20
     ]
   },
   {
@@ -91,6 +107,10 @@
     "answers": [
       "The mapping still rejects this unit.",
       "An order already exists for the business key."
+    ],
+    "plots": [
+      "Mapping",
+      "Order"
     ]
   },
   {
@@ -100,6 +120,10 @@
     "answers": [
       "The order survives without a pending event.",
       "The pending outbox entry survives the crash."
+    ],
+    "plots": [
+      "Order",
+      "Outbox"
     ]
   },
   {
@@ -109,6 +133,10 @@
     "answers": [
       "The same intent matches the saved result.",
       "The quantity conflicts with the saved intent."
+    ],
+    "plots": [
+      "Result",
+      "Intent"
     ]
   },
   {
@@ -118,6 +146,10 @@
     "answers": [
       "One incoming request starts one set of four attempts.",
       "Four caller attempts each start a fresh set of four."
+    ],
+    "plots": [
+      25,
+      100
     ]
   },
   {
@@ -128,6 +160,11 @@
       "The event reached the subscription.",
       "The consumer created the expected notice.",
       "There is no matched record to place on the path."
+    ],
+    "plots": [
+      "Queue",
+      "Notice",
+      null
     ]
   },
   {
@@ -137,6 +174,10 @@
     "answers": [
       "The final line results are still unknown.",
       "One posted line needs protection from a second create."
+    ],
+    "plots": [
+      "Accept",
+      "Result"
     ]
   },
   {
@@ -147,6 +188,11 @@
       "The sender handed the data to the port.",
       "The inbound record shows an application error.",
       "The receiving application reports a posted document."
+    ],
+    "plots": [
+      "Port",
+      "Inbound",
+      "Posting"
     ]
   },
   {
@@ -156,6 +202,10 @@
     "answers": [
       "Approval is the last confirmed checkpoint.",
       "The hub already holds the requested change."
+    ],
+    "plots": [
+      "Approval",
+      "Hub"
     ]
   },
   {
@@ -165,6 +215,10 @@
     "answers": [
       "The adapter can map a confirmed absence.",
       "The call started but absence remains unproven."
+    ],
+    "plots": [
+      "Mapping",
+      "Call"
     ]
   },
   {
@@ -174,6 +228,10 @@
     "answers": [
       "The caller has no confirmed receipt.",
       "The receipt already exists when logging fails."
+    ],
+    "plots": [
+      "Send",
+      "Trace"
     ]
   },
   {
@@ -184,6 +242,11 @@
       "The status condition fails even with permission.",
       "An active partner can still be marked for deletion.",
       "Permission for one organisation does not cover another."
+    ],
+    "plots": [
+      "Status",
+      "Flag",
+      "Scope"
     ]
   },
   {
@@ -194,6 +257,11 @@
       "The rule detects the violation in B.",
       "The handler marks A even though B broke the rule.",
       "Both the failure and the message identify B."
+    ],
+    "plots": [
+      "Rule",
+      "Key",
+      "Message"
     ]
   },
   {
@@ -203,6 +271,10 @@
     "answers": [
       "The audit failure prevents the commit and the send.",
       "The notification escaped before the rollback."
+    ],
+    "plots": [
+      "Prepare",
+      "Send"
     ]
   },
   {
@@ -213,6 +285,11 @@
       "The event type is documented.",
       "The producer recorded a publication attempt.",
       "The test invoice reached the subscribed queue."
+    ],
+    "plots": [
+      "Catalog",
+      "Publish",
+      "Queue"
     ]
   },
   {
@@ -223,6 +300,11 @@
       "The order exists in SAP.",
       "The broker accepted the event but picking remains unconfirmed.",
       "After repair the warehouse released both lines for picking."
+    ],
+    "plots": [
+      "Order",
+      "Broker",
+      "Picking"
     ]
   },
   {
@@ -232,6 +314,10 @@
     "answers": [
       "One application is still on the old version.",
       "All three now show the intended version."
+    ],
+    "plots": [
+      67,
+      100
     ]
   },
   {
@@ -242,6 +328,11 @@
       "The earlier incident suggests a question to ask.",
       "The connection error is a candidate explanation.",
       "The error belongs to this delivery attempt."
+    ],
+    "plots": [
+      "History",
+      "Log",
+      "Request"
     ]
   },
   {
@@ -252,6 +343,11 @@
       "The first attempt can still finish.",
       "The receiver has already created an order.",
       "The receiver outcome is unknown."
+    ],
+    "plots": [
+      "In flight",
+      "Order",
+      null
     ]
   },
   {
@@ -261,6 +357,10 @@
     "answers": [
       "Only one of four organisations has a checked delivery.",
       "Each organisation has a checked delivery."
+    ],
+    "plots": [
+      25,
+      100
     ]
   },
   {
@@ -271,6 +371,11 @@
       "The transport arrived in the expected system.",
       "The outbound step ran for this order.",
       "The warehouse has work for the test order."
+    ],
+    "plots": [
+      "Import",
+      "Send",
+      "Task"
     ]
   },
   {
@@ -280,6 +385,10 @@
     "answers": [
       "The first period contributes all 20 excess units.",
       "The first period now contributes 50 excess units."
+    ],
+    "plots": [
+      83,
+      58
     ]
   },
   {
@@ -290,6 +399,11 @@
       "The original invoice remains with the ECC team.",
       "A copied invoice has no confirmed handover yet.",
       "The agreed handover makes S/4HANA the owner."
+    ],
+    "plots": [
+      "ECC",
+      "Transfer",
+      "S/4"
     ]
   },
   {
@@ -299,6 +413,10 @@
     "answers": [
       "The older snapshot puts all ten units back on the pick list.",
       "Revision 8 keeps six units on the pick list."
+    ],
+    "plots": [
+      100,
+      60
     ]
   },
   {
@@ -309,6 +427,11 @@
       "The sender has evidence of dispatch.",
       "The receiver already holds PO-81.",
       "The sender can link the receiver order to the original request."
+    ],
+    "plots": [
+      "Sender",
+      "Receiver",
+      "Receipt"
     ]
   },
   {
@@ -319,6 +442,11 @@
       "Loading can finish at 15:30, leaving 30 minutes of slack.",
       "Loading uses all 30 remaining minutes.",
       "Only 15 minutes remain for a 30-minute load."
+    ],
+    "plots": [
+      50,
+      75,
+      88
     ]
   },
   {
@@ -328,6 +456,10 @@
     "answers": [
       "Twenty picked orders still need packing.",
       "Fifteen more orders can reach the dock."
+    ],
+    "plots": [
+      80,
+      95
     ]
   },
   {
@@ -338,6 +470,11 @@
       "The picking task is complete.",
       "The handling unit reached staging.",
       "The delivery has a goods issue record."
+    ],
+    "plots": [
+      "Pick",
+      "Stage",
+      "Issue"
     ]
   },
   {
@@ -348,6 +485,11 @@
       "The order is one unit below the break.",
       "The new rate applies to all 100 units.",
       "The next unit adds €9 to the total."
+    ],
+    "plots": [
+      99,
+      90,
+      91
     ]
   },
   {
@@ -358,6 +500,11 @@
       "All 100 units are still in inspection in this example.",
       "Twenty units remain in inspection.",
       "All units reached unrestricted stock."
+    ],
+    "plots": [
+      0,
+      80,
+      100
     ]
   },
   {
@@ -367,6 +514,10 @@
     "answers": [
       "The second copy contributes no new consumption.",
       "Both 20-unit readings represent real consumption."
+    ],
+    "plots": [
+      71,
+      100
     ]
   },
   {
@@ -377,6 +528,11 @@
       "The source already calls the customer retail.",
       "The mapping changes the spelling of the same classification.",
       "The derived flag depends on a second fact."
+    ],
+    "plots": [
+      "Source",
+      "Code",
+      "Rule"
     ]
   },
   {
@@ -386,6 +542,10 @@
     "answers": [
       "The buffer covers all three days.",
       "The site runs short on the second day."
+    ],
+    "plots": [
+      100,
+      33
     ]
   },
   {
@@ -396,6 +556,11 @@
       "The request authorised the supplier for P1 only.",
       "P2 was approved but the payload contains only P1.",
       "The payload contains P2 but the active target record does not."
+    ],
+    "plots": [
+      "Scope",
+      "Payload",
+      "Target"
     ]
   },
   {
@@ -405,6 +570,10 @@
     "answers": [
       "The team has 45 minutes to recover.",
       "Only ten minutes remain before the cut-off."
+    ],
+    "plots": [
+      25,
+      83
     ]
   },
   {
@@ -414,6 +583,10 @@
     "answers": [
       "The line can produce 120 units at the assumed rate.",
       "The remaining 40 units need two more productive hours."
+    ],
+    "plots": [
+      100,
+      67
     ]
   },
   {
@@ -423,6 +596,322 @@
     "answers": [
       "The 600 free units and the receipt cover the request.",
       "Four hundred units fall outside the required window."
+    ],
+    "plots": [
+      100,
+      60
+    ]
+  },
+  {
+    "file": "_blog/15-sap-ams-tasks-that-should-be-automated-and-10-that-should-not.md",
+    "anchor": "reconciliation-keys",
+    "question": "How can a duplicate hide a missing posting when batch totals match?",
+    "answers": [
+      "Every reference has one row.",
+      "B appears twice and C is absent.",
+      "C is missing and X is unexpected."
+    ],
+    "plots": [
+      100,
+      50,
+      75
+    ]
+  },
+  {
+    "file": "_blog/how-to-automate-sap-master-data-exception-handling-without-automating.md",
+    "anchor": "supplier-identity",
+    "question": "Can I merge duplicate supplier records with the same name and address?",
+    "answers": [
+      "The address identifies a candidate pair.",
+      "Both records point to one registered company.",
+      "The steward has documented why both records must stay."
+    ],
+    "plots": [
+      "Match",
+      "Identity",
+      "Decision"
+    ]
+  },
+  {
+    "file": "_blog/how-to-build-ai-workflows-around-sap-without-creating-a-second.md",
+    "anchor": "approval-version",
+    "question": "Can an AI workflow use an old approval after the order quantity changes?",
+    "answers": [
+      "The planner needs a proposal for the revised quantity.",
+      "The approval still applies. The write is pending.",
+      "The saved order shows the approved date and quantity."
+    ],
+    "plots": [
+      "Propose",
+      "Approve",
+      "Verify"
+    ]
+  },
+  {
+    "file": "_blog/the-hidden-operational-cost-of-poor-master-data-in-sap.md",
+    "anchor": "address-rework",
+    "question": "How much manual rework can one wrong ship-to address cause?",
+    "answers": [
+      "The dispatcher spent four hours on one repeated correction.",
+      "The team avoided 30 corrections.",
+      "All 40 deliveries used the corrected address."
+    ],
+    "plots": [
+      100,
+      25,
+      0
+    ]
+  },
+  {
+    "file": "_blog/where-automation-actually-makes-sense-in-sap-sd-sales-order-processing.md",
+    "anchor": "case-quantity",
+    "question": "Why is the sales order quantity wrong when converting cases into pieces?",
+    "answers": [
+      "The order carries the case count as pieces.",
+      "Each case is two pieces short.",
+      "The saved quantity matches five cases of 12 pieces."
+    ],
+    "plots": [
+      8,
+      83,
+      100
+    ]
+  },
+  {
+    "file": "_blog/how-to-design-resilience-and-disaster-recovery-for-sap-integrations.md",
+    "anchor": "backlog-clearance",
+    "question": "How many orders are still waiting ten minutes after the receiver restarts?",
+    "answers": [
+      "New arrivals replace every completed order.",
+      "The queue shrinks by 30 orders a minute.",
+      "The receiver catches up exactly at the cut-off."
+    ],
+    "plots": [
+      100,
+      50,
+      0
+    ]
+  },
+  {
+    "file": "_blog/modern-sap-integrations-how-to-choose-between-apis-events-files-queues.md",
+    "anchor": "stock-interaction",
+    "question": "Is holding six units a stock query, a command or an event?",
+    "answers": [
+      "The shop needs a current availability answer.",
+      "The stock owner must accept or reject the hold.",
+      "The warehouse announces a completed dispatch."
+    ],
+    "plots": [
+      "Check",
+      "Reserve",
+      "Dispatch"
+    ]
+  },
+  {
+    "file": "_blog/why-an-api-first-sap-strategy-can-still-create-a-point-to-point.md",
+    "anchor": "document-type-coupling",
+    "question": "Why does one SAP document type change force four API consumers to update?",
+    "answers": [
+      "Every client carries a copy of the rule.",
+      "Only the two legacy clients need a mapping change.",
+      "The provider can update the rule in one place."
+    ],
+    "plots": [
+      100,
+      50,
+      0
+    ]
+  },
+  {
+    "file": "_blog/why-one-technical-user-can-defeat-your-entire-sap-integration-security.md",
+    "anchor": "payment-terms-approval",
+    "question": "Can a shared SAP technical user identify who approved a payment terms change?",
+    "answers": [
+      "The log identifies the executing account.",
+      "The request identifies the calling service.",
+      "The decision records who approved the move to 60 days."
+    ],
+    "plots": [
+      "SAP",
+      "Request",
+      "Decision"
+    ]
+  },
+  {
+    "file": "_blog/why-sap-integration-problems-are-often-ownership-problems.md",
+    "anchor": "unit-handoff",
+    "question": "Which team investigates when five cases become five pieces at the warehouse?",
+    "answers": [
+      "The source team should check how the order was exported.",
+      "The integration team should trace the conversion.",
+      "The warehouse team should compare receipt and posting."
+    ],
+    "plots": [
+      "Source",
+      "Mapping",
+      "Warehouse"
+    ]
+  },
+  {
+    "file": "_blog/how-to-reduce-logistics-costs-in-sap-without-moving-the-problem.md",
+    "anchor": "freight-break-even",
+    "question": "How many express deliveries erase the saving from larger picking batches?",
+    "answers": [
+      "The full €120 saving survives.",
+      "The shift still costs €30 less.",
+      "The shift now costs €15 more than before."
+    ],
+    "plots": [
+      72,
+      90,
+      99
+    ],
+    "reference": {
+      "label": "Before 480",
+      "percent": 96
+    }
+  },
+  {
+    "file": "_blog/sap-business-data-cloud-explained-architecture-data-products-bw.md",
+    "anchor": "schedule-line-grain",
+    "question": "Why do schedule lines double the sales order item value in a Business Data Cloud report?",
+    "answers": [
+      "A single match conceals the error.",
+      "The report counts the same item twice.",
+      "The report adds another €120 without another sale."
+    ],
+    "plots": [
+      33,
+      67,
+      100
+    ],
+    "reference": {
+      "label": "Item 120",
+      "percent": 33
+    }
+  },
+  {
+    "file": "_blog/sap-for-automotive-explained-the-complete-architecture-from-engineering.md",
+    "anchor": "jis-seat-sequence",
+    "question": "How can I trace a reversed seat sequence on a JIS rack?",
+    "answers": [
+      "The supplier received the reversed sequence.",
+      "The call agrees with the line. The packing list reverses the seats.",
+      "The paperwork agrees with the line. The rack presents grey first."
+    ],
+    "plots": [
+      "Call",
+      "List",
+      "Rack"
+    ]
+  },
+  {
+    "file": "_blog/why-sap-car-becomes-the-most-important-retail-system-nobody-can-clearly.md",
+    "anchor": "receipt-reconciliation",
+    "question": "Why is a receipt visible in SAP CAR but missing from the ERP sales total?",
+    "answers": [
+      "CAR received the sale. The audit result is unknown.",
+      "The audit excluded the €15 sale from this batch.",
+      "The outgoing batch totals €100. The gap is downstream."
+    ],
+    "plots": [
+      "Intake",
+      "Audit",
+      "Batch"
+    ]
+  },
+  {
+    "file": "_blog/why-sap-retail-is-not-just-sap-mm-and-sd-the-complete-architecture-from.md",
+    "anchor": "pickup-reservations",
+    "question": "Why can a store with five jackets refuse a pickup order for two?",
+    "answers": [
+      "The order fits with two jackets to spare.",
+      "The order would take the last two available jackets.",
+      "The store is one jacket short for this order."
+    ],
+    "plots": [
+      80,
+      40,
+      20
+    ]
+  },
+  {
+    "file": "_blog/sap-ams-is-not-a-ticket-factory-what-a-better-operating-model-looks-like.md",
+    "anchor": "dispatch-priority",
+    "question": "How do I find urgent deliveries still blocked after warehouse recovery?",
+    "answers": [
+      "Every urgent delivery is still waiting.",
+      "Two deliveries need attention before dispatch.",
+      "Picking can start for the entire urgent group."
+    ],
+    "plots": [
+      0,
+      75,
+      100
+    ]
+  },
+  {
+    "file": "_blog/why-sap-ams-costs-keep-growing-even-when-ticket-volumes-fall.md",
+    "anchor": "hidden-support-hours",
+    "question": "How can automation cut 18 tickets but save no staff hours once review work is counted?",
+    "answers": [
+      "The team saves ten hours across both activities.",
+      "The work has moved to the reviewers.",
+      "The same service now takes twenty extra hours."
+    ],
+    "plots": [
+      75,
+      83,
+      100
+    ],
+    "reference": {
+      "label": "Before 100",
+      "percent": 83
+    }
+  },
+  {
+    "file": "_blog/why-sap-knowledge-disappears-after-every-support-transition.md",
+    "anchor": "handover-invoice",
+    "question": "How do I test an SAP support handover with a blocked invoice during reverse shadowing?",
+    "answers": [
+      "The team knows which rule applies.",
+      "The receipt covers 40 units, leaving ten unmatched.",
+      "The team can take the ten-unit gap to the receiving supervisor."
+    ],
+    "plots": [
+      "Rule",
+      "Match",
+      "Handoff"
+    ]
+  },
+  {
+    "file": "_blog/why-sap-teams-keep-solving-the-same-incidents.md",
+    "anchor": "postcode-recurrence",
+    "question": "How do I tell whether two warehouse delivery failures with a missing postcode share a cause?",
+    "answers": [
+      "The gap already exists in the order.",
+      "Both deliveries lost the postcode between the order and the message.",
+      "The postcode disappeared after the message left the sender."
+    ],
+    "plots": [
+      "Order",
+      "Message",
+      "Warehouse"
+    ]
+  },
+  {
+    "file": "_blog/why-traditional-sap-ams-slas-reward-the-wrong-behaviour.md",
+    "anchor": "response-clock",
+    "question": "How can a 15-minute SAP response SLA hide nine hours of warehouse disruption?",
+    "answers": [
+      "The provider meets the 15-minute response target.",
+      "An hour passed between the alert and the ticket.",
+      "The warehouse had waited nine hours and fifteen minutes by the first reply."
+    ],
+    "plots": [
+      3,
+      14,
+      100
     ]
   }
 ]

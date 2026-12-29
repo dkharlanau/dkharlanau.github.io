@@ -468,6 +468,10 @@ Write a complete finding that makes sense without the highlighted label.
   part. Both labels must count the same population in the same units.
   Keep the total fixed between cases. Never infer missing observations
   from a partial count. See the warehouse productivity example.
+  For a fixed comparison instead, set `benchmark` to a positive value on the
+  scale and `benchmark_label` to a short name such as “Before”. The labelled
+  tick stays still while the bar moves. The freight example compares the cost
+  of each shift with the old cost. Never combine this tick with a partition.
 * `quantity` uses the request in the paragraph's `data` element. The ATP
   example adds `data-later` to `data-early` for the cumulative day 10 result.
   Keep the days and units consistent with the static table.
@@ -476,6 +480,8 @@ Write a complete finding that makes sense without the highlighted label.
 
 The article owns the facts and the accessible fallback. Keep controls optional,
 use a distinct label for each choice and preserve simultaneous answer disclosures.
+The shared include prints the case and its stage or quantity inside each
+disclosure, including the remainder or reference where applicable.
 Check the outputs against the static evidence with
 `node tests/study_comparison.browser.mjs _site` before publication.
 

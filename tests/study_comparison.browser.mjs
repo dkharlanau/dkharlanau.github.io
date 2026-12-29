@@ -10,52 +10,12 @@ const {server,baseUrl} = remote ? {baseUrl:root} : await startStaticServer(resol
 const browser = await launchBrowser();
 // Expected checkpoints or percentages of a common scale, independent of
 // the article's data attributes. A missing observation has no marker.
-const plots = {
-  'triage-timeline': ['History','Log','Request'],
-  'two-recovery-owners': ['In flight','Order',null],
-  'regression-coverage': [25,100],
-  'release-proof': ['Import','Send','Task'],
-  'allowance-cutover': [83,58],
-  'cutover-owner': ['ECC','Transfer','S/4'],
-  'event-ordering': [100,60],
-  'cutover-duplicate': ['Sender','Receiver','Receipt'],
-  'consolidation-window': [50,75,88],
-  'packing-queue': [80,95],
-  'ewm-dock-proof': ['Pick','Stage','Issue'],
-  'scale-break': [99,90,91],
-  'inspection-release': [0,80,100],
-  'usage-reconciliation': [71,100],
-  'mapping-meaning': ['Source','Code','Rule'],
-  'buffer-gap': [100,33],
-  'supplier-scope': ['Scope','Payload','Target'],
-  'missing-task-clock': [25,83],
-  'capacity-gap': [100,67],
-  'friday-promise': [100,60],
-  'delta-handoff': ['Replica', 'Change'],
-  'margin-lineage': ['Cost', 'Report'],
-  'supplier-denominator': [30, 100],
-  'open-order-measures': [40, 20],
-  'replay-decision': ['Mapping', 'Order'],
-  'outbox-crash': ['Order', 'Outbox'],
-  'request-intent': ['Result', 'Intent'],
-  'nested-retry-budget': [25, 100],
-  'invoice-event-evidence': ['Queue', 'Notice', null],
-  'accepted-import': ['Accept', 'Result'],
-  'idoc-direction': ['Port', 'Inbound', 'Posting'],
-  'approval-activation': ['Approval', 'Hub'],
-  'adapter-failure': ['Mapping', 'Call'],
-  'decorator-trace': ['Send', 'Trace'],
-  'partner-eligibility': ['Status', 'Flag', 'Scope'],
-  'rap-failed-key': ['Rule', 'Key', 'Message'],
-  'rollback-boundary': ['Prepare', 'Send'],
-  'invoice-contract': ['Catalog', 'Publish', 'Queue'],
-  'green-order-gap': ['Order', 'Broker', 'Picking'],
-  'price-recovery': [67, 100]
-};
 const fixtures = JSON.parse(await readFile(new URL('fixtures/study_examples.json',import.meta.url)));
+const comparisons = fixtures.filter(item=>item.plots);
+const plots = Object.fromEntries(comparisons.map(({anchor,plots})=>[anchor,plots]));
+assert.equal(Object.keys(plots).length,comparisons.length,'Duplicate comparison anchor');
 const cases = [
-  ...Object.keys(plots).map(anchor => {
-    const {file,answers} = fixtures.find(item=>item.anchor===anchor);
+  ...comparisons.map(({anchor,file,answers}) => {
     assert.equal(answers.length,plots[anchor].length);
     return [anchor,file,answers];
   }),
@@ -79,6 +39,7 @@ try {
   const page = await open({reducedMotion:'no-preference'});
   const plain = await open({javaScriptEnabled:false});
   for (const [name,file,results,fallback] of cases) {
+    const reference = fixtures.find(item=>item.anchor===name)?.reference;
     const source = await readFile(file,'utf8');
     const path = source.match(/^permalink: (\S+)/m)[1];
     const anchor = source.match(/^  anchor: (\S+)/m)[1];
@@ -153,6 +114,11 @@ try {
           if (typeof expected === 'number') assert.deepEqual(check.bars,[expected],name);
           else assert.equal(check.current,expected,name);
         }
+        if (reference) {
+          assert.deepEqual(check.limit,[reference.percent],name+' reference position');
+          assert.equal(await panel.locator('.study-comparison__benchmark').textContent(),reference.label);
+          assert.ok((await status.textContent()).includes(reference.label));
+        }
         if (name==='atp') assert.deepEqual(check.bars,[[33,100],[33,33],[100,100]][i]);
         if (name==='freshness') {
           assert.deepEqual(check.limit,[i===0?100:17]);
@@ -205,7 +171,11 @@ try {
       assert.equal(await disclosures.count(),results.length);
       for (const [i,result] of results.entries()) {
         await disclosures.nth(i).locator('summary').click();
-        assert.ok((await disclosures.nth(i).innerText()).includes(result),name+' fallback');
+        const text = await disclosures.nth(i).innerText();
+        assert.ok(text.includes(result),name+' fallback');
+        assert.ok(text.includes(await buttons.nth(i).textContent()),name+' missing case label');
+        if (reference) assert.ok(text.includes(reference.label),name+' missing reference');
+        if (typeof plots[name][i]==='string') assert.ok(text.includes(plots[name][i]),name+' missing stage');
       }
     }
     assert.ok(await plain.evaluate(id=>[...document.querySelectorAll('script[type="application/ld+json"]')]
@@ -214,6 +184,15 @@ try {
     console.log('PASS',url,windows,results.length,'cases, keyboard, reduced motion, JS off, schema');
   }
   if (!remote) {
+    const cost = (await readFile(fixtures.find(f=>f.anchor==='freight-break-even').file,'utf8'))
+      .match(/^permalink: (\S+)/m)[1];
+    await page.route('**'+cost,async r=>{
+      const response = await r.fetch();
+      await r.fulfill({response,body:(await response.text()).replace('data-benchmark="480"','data-benchmark="501"')});
+    });
+    await page.goto(baseUrl+cost);
+    assert.equal(await page.locator('.study-comparison').count(),0);
+    assert.equal(await page.locator('[data-case]').count(),3);
     const path = (await readFile(fixtures.find(f=>f.anchor==='capacity-gap').file,'utf8'))
       .match(/^permalink: (\S+)/m)[1];
     await page.route('**'+path,async r=>{

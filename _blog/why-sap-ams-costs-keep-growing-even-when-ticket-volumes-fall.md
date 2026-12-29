@@ -14,7 +14,7 @@ tags:
 canonical_url: https://dkharlanau.github.io/blog/why-sap-ams-costs-keep-growing-even-when-ticket-volumes-fall/
 status: reviewed
 verified: true
-last_modified_at: 2026-12-03
+last_modified_at: 2026-12-29
 last_reviewed: 2026-12-03
 robots: index,follow
 sitemap: true
@@ -30,21 +30,47 @@ reading_sections:
   - {label: "Fixed capacity can hide falling demand", id: "fixed-capacity-can-hide-falling-demand"}
   - {label: "How managers should review SAP AMS cost", id: "how-managers-should-review-sap-ams-cost"}
   - {label: "Product documentation", id: "sources-and-further-reading"}
+study_example:
+  comparison: true
+  anchor: hidden-support-hours
+  name: Where did the missing support hours go?
+  description: Suppose 100 tickets used to take one staff hour each. Automation leaves 82 tickets at the same effort per ticket.
+    Add the new review hours outside the queue to those 82 hours. The first 18 hours of review use up all the time saved.
+    Assume all other work stays constant.
+  citation: https://support.sap.com/en/alm/sap-cloud-alm/operations.html
+  reference: SAP Cloud ALM for Operations
+  prompt: How much extra review work is there each month?
+  mode: measure
+  benchmark: 100
+  benchmark_label: Before
+  maximum: 120
+  unit: staff hours
+  cases:
+  - label: 8 hours
+    value: 90
+    finding: The team saves ten hours across both activities.
+    summary: Will the monthly bill fall?
+    detail: The remaining tickets take 82 hours and the reviews take eight. Check whether the contract charges for hours worked
+      or reserves a fixed team. The ten hours may be available for other work.
+  - label: 18 hours
+    value: 100
+    finding: The work has moved to the reviewers.
+    summary: Who absorbed the effort?
+    detail: Match the review log to the people doing the checks. If a business team took over, its 18 hours may have disappeared
+      from the support report.
+  - label: 38 hours
+    value: 120
+    finding: The same service now takes twenty extra hours.
+    summary: Does that make the change a poor investment?
+    detail: Compare the cost of those hours with the errors the review catches. Use actual rates for each role and check whether
+      the extra work is temporary.
+  related_example: /blog/why-traditional-sap-ams-slas-reward-the-wrong-behaviour/#response-clock
+  related_label: Find the hours that disappear from a response SLA
 ---
 
-A company reports good news.
+An SAP support team reports an 18% drop in ticket volume after automating a routine correction. The business now checks the exceptions every afternoon. Whose time appears in the savings calculation?
 
-SAP ticket volume is down by 18%. More incidents are resolved automatically. Users have better self-service instructions. The AMS provider is meeting its SLA.
-
-But the SAP support budget is still growing.
-
-This looks contradictory only if ticket volume is treated as the main driver of SAP Application Management Services cost.
-
-In reality, tickets are only the visible part of the operating workload.
-
-SAP AMS costs are also created by system complexity, integration dependencies, change activity, data corrections, monitoring, security, vendor coordination, knowledge gaps and business controls that may never become formal tickets.
-
-A company can reduce the number of tickets while making the SAP landscape more expensive to operate.
+Trace one month of work across the service desk, the people who maintain the automation and the users who reconcile the results. Then check the contract. Fewer hours of work can free up a specialist without changing the monthly invoice.
 
 ## Ticket volume is a weak measure of support demand
 
@@ -116,6 +142,8 @@ But someone still needs to:
 - prove that the control is safe.
 
 The service desk sees less demand. The operating system may not be cheaper.
+
+{% include study-comparison.html %}
 
 ## The main cost drivers of modern SAP AMS
 

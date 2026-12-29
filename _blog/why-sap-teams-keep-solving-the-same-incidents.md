@@ -14,7 +14,7 @@ tags:
 canonical_url: https://dkharlanau.github.io/blog/why-sap-teams-keep-solving-the-same-incidents/
 status: reviewed
 verified: true
-last_modified_at: 2026-12-03
+last_modified_at: 2026-12-29
 last_reviewed: 2026-12-03
 robots: index,follow
 sitemap: true
@@ -30,9 +30,44 @@ reading_sections:
   - {label: "Metrics that show whether SAP support is improving", id: "metrics-that-show-whether-sap-support-is-improving"}
   - {label: "Practical review checklist", id: "practical-review-checklist"}
   - {label: "Product documentation", id: "sources-and-further-reading"}
+study_example:
+  comparison: true
+  anchor: postcode-recurrence
+  name: Where did the postcode go missing this time?
+  description: Two deliveries reach the warehouse with a blank postcode. On Monday the saved order contained the postcode
+    and the outbound message dropped it. For Tuesday, compare the saved order, the outbound message and the warehouse record
+    for the same delivery attempt. The first blank narrows the search for a recurring fault.
+  citation: https://help.sap.com/docs/cloud-alm/applicationhelp/business-process-monitoring
+  reference: Business process monitoring in SAP Cloud ALM
+  prompt: Where does Tuesday’s postcode first disappear?
+  mode: trace
+  stages: Order|Message|Warehouse
+  cases:
+  - label: Order
+    at: 0
+    finding: The gap already exists in the order.
+    summary: Should the interface team repeat Monday’s fix?
+    detail: Check the address captured when the order was created. A correct address in the customer record today leaves open
+      what the order received at the time.
+  - label: Outbound
+    at: 1
+    finding: Both deliveries lost the postcode between the order and the message.
+    summary: Can I group the two incidents?
+    detail: Group them for investigation. Compare the address versions and the transformation applied to each message before
+      attributing both failures to one rule.
+  - label: Receiver
+    at: 2
+    finding: The postcode disappeared after the message left the sender.
+    summary: Which team needs the evidence next?
+    detail: Give the receiving team the message reference and the corresponding warehouse record. Compare the received payload
+      with the stored address to isolate the next point of loss.
+  related_example: /blog/the-hidden-operational-cost-of-poor-master-data-in-sap/#address-rework
+  related_label: Count repeat work caused by one ship-to address
 ---
 
-When an outbound delivery fails twice for the same reason, the second ticket is evidence. Put both document flows side by side. Which step failed, what restored it, and who could change the condition that made it recur? That distinction determines whether the next shift inherits a workaround or a fix.
+Two outbound deliveries fail at the same warehouse. Both tickets say “missing postcode”. The first consultant corrected the address and the delivery went through. Before repeating the correction, find the first record where the second postcode went missing.
+
+Put the two document flows side by side. A workaround can restore today’s delivery even when the defect belongs to another team. The first difference tells you who can investigate a lasting fix.
 
 ## Incident resolution and problem elimination are different jobs
 
@@ -310,6 +345,8 @@ These states should not be mixed.
 Some fixes require one configuration change. Others require process redesign, data remediation or replacement of a custom interface.
 
 The decision should compare the cost and risk of correction with the ongoing cost of recurrence.
+
+{% include study-comparison.html %}
 
 ## The three-lane SAP support model
 
