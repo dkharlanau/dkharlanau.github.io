@@ -93,6 +93,23 @@ def test_published_example_uses_only_the_reviewed_anchor():
     assert block["signals"] == ["details", "table"]
 
 
+def test_reviewed_atlas_comparisons_reach_plain_text_readers():
+    text = (ROOT / "llms-full.txt").read_text()
+    indexed = set(atlas.discover_atlas_articles())
+    assert "atlas/concepts/retry-and-error-handling.md" in indexed
+    for item in json.loads((ROOT / "tests/fixtures/study_examples.json").read_text()):
+        if item["file"] not in indexed:
+            continue
+        fm, body = atlas.parse_frontmatter(ROOT / item["file"])
+        if "{% include study-comparison.html %}" not in body:
+            continue
+        example = fm["study_example"]
+        url = atlas.canonical_url(fm["permalink"]) + "#" + item["anchor"]
+        section = text.split(url + "\n\n", 1)[1].split("\n## ", 1)[0]
+        assert example["description"] in section and example["citation"] in section
+        assert all(answer in section for answer in item["answers"])
+
+
 def test_worked_examples_match_ask_and_visible_sources():
     site = ROOT / "_site"
     if not (site / "index.html").is_file():

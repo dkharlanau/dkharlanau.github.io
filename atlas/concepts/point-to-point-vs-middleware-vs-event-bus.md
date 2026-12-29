@@ -13,8 +13,8 @@ status: reviewed
 verified: true
 review_method: agent_source_review
 last_reviewed: 2026-12-13
-last_modified_at: 2026-12-27
-content_updated_at: 2026-12-27
+last_modified_at: 2026-12-29
+content_updated_at: 2026-12-29
 search_intent: "When should an SAP integration use a direct connection, middleware or an event broker?"
 related:
   - /atlas/concepts/synchronous-vs-asynchronous-integration/
@@ -23,6 +23,34 @@ related:
   - /atlas/concepts/retry-and-error-handling/
   - /atlas/sap/sap-integration-suite/
   - /atlas/maps/event-driven-architecture-map/
+study_example:
+  comparison: true
+  anchor: price-recovery
+  name: How many applications applied the new price?
+  description: Three applications need the same price by opening time. All three received a message, but one still shows the
+    old price. A direct interface, middleware and an event bus all need a way to find that third application. Count matching
+    price versions in the targets, even when every delivery log is green.
+  citation: https://help.sap.com/docs/SAP_EM/bf82e6b26456494cbdd197057c09979f/df532e8735eb4322b00bfc7e42f84e8d.html
+  reference: SAP Event Mesh
+  prompt: Which target readings do you have?
+  mode: measure
+  maximum: 3
+  unit: matching applications
+  cases:
+  - label: Before repair
+    value: 2
+    finding: One application is still on the old version.
+    summary: How do I identify the missing update?
+    detail: Compare the product, currency, effective time and price version at each target. Ask the owner of the stale application
+      to inspect its import result before replaying anything.
+  - label: After repair
+    value: 3
+    finding: All three now show the intended version.
+    summary: Was the morning deadline met?
+    detail: Check when the third application first displayed the correct price. A clean reading at noon proves recovery but
+      cannot establish what a customer saw at opening time.
+  related_example: /blog/why-green-interfaces-still-produce-broken-business-processes/#green-order-gap
+  related_label: Follow a green delivery into a failed business process
 ---
 
 <header class="note-header">
@@ -59,6 +87,8 @@ In this hypothetical landscape, a sales application needs an immediate response 
 After the order is accepted, fulfillment and analytics may need to react on different schedules. An event can notify them without making the original caller wait for both. One consumer may need a mapping flow, while another reads the event directly. Agree what the notification means, how a missed or duplicate message is handled, and how each consumer verifies its own result. If a consumer must retrieve current source state, that later read may return a newer version than the one that caused the event.
 
 More consumers increase the coordination problem, but the number of logical contracts, physical connections and failure points depends on the actual design. A simple connection-count formula does not establish total cost or reliability.
+
+{% include study-comparison.html %}
 
 ## Compare the lifecycle cost, not just the connection count
 

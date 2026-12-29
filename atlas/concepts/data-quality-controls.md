@@ -22,8 +22,8 @@ related:
 - /atlas/data-quality/master-data-governance-failure-modes/
 - /atlas/diagnostics/sap-cvi-synchronization-diagnostics/
 status: reviewed
-last_modified_at: '2026-12-10'
-content_updated_at: '2026-12-10'
+last_modified_at: 2026-12-29
+content_updated_at: 2026-12-29
 search_intent: How do preventive, detective and corrective data quality controls work
   in SAP?
 atlas_section: concepts
@@ -45,6 +45,33 @@ source_links:
   url: https://help.sap.com/docs/SAP_S4HANA_ON-PREMISE/6d52de87aa0d4fb6a90924720a5b0549/4d523f354bf74b049cfd5f59aa56aac4.html
 - title: Procure-to-pay and three-step verification
   url: https://learning.sap.com/courses/explaining-payables-invoice-processing/exploring-the-procure-to-pay-process_d7a4061e-3d6a-44ff-bab5-e548bc258dfc
+study_example:
+  comparison: true
+  anchor: supplier-denominator
+  name: Can three supplier exceptions mean a worse rate?
+  description: Three failed supplier records give a 3% exception rate across 100 records and 10% across a subset of 30. Only
+    the first run can be compared directly with the earlier 8% if it repeats the same data quality rule on the same 100 suppliers.
+  citation: https://help.sap.com/docs/SAP_S4HANA_ON-PREMISE/6d52de87aa0d4fb6a90924720a5b0549/03f3f2e3d99a47b39fc106e52304e665.html
+  reference: Working with MDG, Data Quality Management
+  prompt: Which population did the rerun cover?
+  mode: measure
+  maximum: 10
+  unit: percent failing
+  cases:
+  - label: All 100
+    value: 3
+    finding: Five fewer records fail across the original population.
+    summary: Did the correction fix five suppliers?
+    detail: Compare the two lists of supplier IDs. Six old failures might have cleared while one new failure appeared. A net
+      drop of five cannot identify the records that changed.
+  - label: Subset of 30
+    value: 10
+    finding: Three divided by 30 gives one failure in ten.
+    summary: Has quality deteriorated?
+    detail: The subset may contain the highest-risk suppliers. Rerun the original rule across all 100 or calculate the earlier
+      rate for exactly these 30 before drawing a trend.
+  related_example: /atlas/concepts/data-lineage/#margin-lineage
+  related_label: Trace a changed input to the reports that use it
 ---
 
 # Data quality controls: prevent, detect and correct
@@ -97,7 +124,9 @@ The last step is often missed. A monitoring rule can be a detective control, but
 
 ## A small measurement example
 
-In a hypothetical review of 100 supplier records in an agreed scope, 8 fail a required-data rule. The exception rate is 8 / 100 = 8%. After correction, rerun the same rule on the same population: if 3 still fail, the rate is 3%. Record the rule version, scope and date; a changed population or rule can make the two rates incomparable. The rate measures that rule, not every aspect of supplier quality.
+Suppose the scope is 100 suppliers in one purchasing organisation. Eight fail a required-data rule, giving a baseline of 8%. Keep the supplier IDs, rule version and run date. After correcting the records, the team reports just three failures. Before calling that an improvement, ask which records the team checked.
+
+{% include study-comparison.html %}
 
 ## What we would check when quality drops
 

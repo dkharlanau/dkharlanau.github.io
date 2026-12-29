@@ -454,9 +454,15 @@ or to show how much of a request a different assumption covers. Set
 `study_example.comparison` to true. Mark an introductory paragraph with
 `data-study-compare` and a `data-question`. Its following siblings up to the
 next heading contain the named `data-case` rows or answer disclosures.
+The shared include gives the anchor a `study-comparison-heading` class.
+Check a direct link from Ask on a fresh load as well as in-page navigation.
+Write a complete finding that makes sense without the highlighted label.
 
 * `trace` uses pipe-separated `data-stages`. A case has a zero-based
   `data-at` and a short `data-finding`. Use `?` when the position is unknown.
+* `measure` animates one non-negative integer `data-value` against a constant
+  `data-max`. Specify the common `data-unit` and state the arithmetic in prose.
+  The scale starts at zero. A position on this scale need not be a target.
 * `quantity` uses the request in the paragraph's `data` element. The ATP
   example adds `data-later` to `data-early` for the cumulative day 10 result.
   Keep the days and units consistent with the static table.

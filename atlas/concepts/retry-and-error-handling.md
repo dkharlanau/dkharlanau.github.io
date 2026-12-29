@@ -21,8 +21,8 @@ level: 2
 expert_context:
   enabled: false
 last_reviewed: '2026-12-13'
-last_modified_at: '2026-12-13'
-content_updated_at: '2026-12-13'
+last_modified_at: 2026-12-29
+content_updated_at: 2026-12-29
 related:
   - /atlas/concepts/idempotency/
   - /atlas/concepts/synchronous-vs-asynchronous-integration/
@@ -43,6 +43,34 @@ source_links:
     url: https://aws.amazon.com/builders-library/timeouts-retries-and-backoff-with-jitter/
   - title: "RFC 9110: Idempotent Methods"
     url: https://www.rfc-editor.org/rfc/rfc9110.html#section-9.2.2
+study_example:
+  comparison: true
+  anchor: nested-retry-budget
+  name: How can three retries become sixteen calls?
+  description: Suppose a caller and a gateway each allow three retries after the first attempt. If every call times out and
+    each layer uses its full budget, the gateway can make 4 × 4 = 16 downstream calls for one request. A single retry owner
+    caps the same example at four calls.
+  citation: https://aws.amazon.com/builders-library/timeouts-retries-and-backoff-with-jitter/
+  reference: 'AWS Builders'' Library: Timeouts, retries, and backoff with jitter'
+  prompt: Who retries after a timeout?
+  mode: measure
+  maximum: 16
+  unit: downstream calls
+  cases:
+  - label: Gateway only
+    value: 4
+    finding: One incoming request starts one set of four attempts.
+    summary: How do I check that limit?
+    detail: Group the gateway attempts by the original request ID. Count the initial send as well as the three retries. A
+      deadline may stop the sequence sooner.
+  - label: Both layers
+    value: 16
+    finding: Four caller attempts each start a fresh set of four.
+    summary: Does that mean sixteen orders?
+    detail: It counts attempts. Check which calls reached the receiver and how it handles duplicate requests before estimating
+      the business impact.
+  related_example: /atlas/concepts/dead-letter-queue/#replay-decision
+  related_label: Decide what to do when retries run out
 ---
 
 # Retry policies for SAP integrations: limits and recovery
@@ -57,7 +85,7 @@ The harder case is an uncertain outcome. A timeout means the caller did not rece
 
 ## Put the retry in one deliberate place
 
-An integration can retry at the application, middleware, adapter, queue, or receiver. Decide which layer owns automatic retries for each failure boundary. If several nested layers retry independently, attempts multiply: two layers allowing three retries each can produce up to 16 calls to the final receiver (four attempts at each layer), depending on where failures occur. This makes load, timing, and support records harder to reason about. Keep a single retry owner where the design allows it, and document any additional layer that performs retries for a different failure boundary.
+Start with one failed request and mark every place that can send it again. Check the application, middleware, adapter, queue and receiver. Assign one owner to each failure boundary. If a second layer also retries, document which failure it handles and how it counts attempts.
 
 SAP Integration Suite has several distinct mechanisms; there is no single Cloud Integration retry setting that describes them all:
 
@@ -68,6 +96,8 @@ SAP Integration Suite has several distinct mechanisms; there is no single Cloud 
 | [OData V2 Receiver adapter](https://help.sap.com/docs/cloud-integration/sap-cloud-integration/configure-odata-v2-receiver-adapter?locale=en-US) | Retrying selected downstream HTTP failures within an integration flow | Its Retry tab supports retries on exceptions and, when `Retry on Error Response` is enabled, selected HTTP status codes. SAP scopes that error-response option to software version 7.18.xx in Neo or 8.x in Cloud Foundry. The documented maximum is three retry attempts and a 60-second interval; if the target returns `Retry-After`, it overrides adapter values. Check the tenant's release and adapter documentation before relying on those controls. |
 
 For JMS, access type also affects recovery: SAP documents exclusive processing as sequential, with a failing message able to block later messages; non-exclusive processing permits parallel consumers but does not guarantee message order. SAP also documents Data Store based retry designs. Choose the mechanism by the required response, persistence, quality of service and recovery ownership; do not infer that one adapter's controls apply to another. The [SAP retry-pattern guide](https://help.sap.com/docs/integration-suite/isuite-integrations-and-apis/apply-retry-pattern) compares these design options.
+
+{% include study-comparison.html %}
 
 ## Bound attempts by time and load
 

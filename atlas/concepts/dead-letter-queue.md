@@ -18,8 +18,8 @@ status: reviewed
 verified: true
 review_method: agent_source_review
 last_reviewed: 2026-12-13
-last_modified_at: 2026-12-13
-content_updated_at: 2026-12-13
+last_modified_at: 2026-12-29
+content_updated_at: 2026-12-29
 search_intent: "How do SAP Event Mesh dead message queues differ from Cloud Integration JMS dead-letter handling?"
 related:
   - /atlas/maps/integration-monitoring-reliability-map/
@@ -29,6 +29,33 @@ related:
   - /atlas/concepts/sap-event-driven-architecture/
   - /atlas/sap/sap-integration-suite/
   - /atlas/sap/business-events/
+study_example:
+  comparison: true
+  anchor: replay-decision
+  name: Should a failed message go back on the queue?
+  description: Imagine an order message with a unit code the receiver cannot map. Sending it again repeats the rejection.
+    A dead-letter queue keeps the message available for investigation while other orders move. Before replay, check the mapping
+    and whether the receiver already created an order.
+  citation: https://help.sap.com/docs/integration-suite/sap-integration-suite/create-queue
+  reference: Create a Queue in SAP Event Mesh
+  prompt: What did the receiver record?
+  mode: trace
+  stages: Queue|Mapping|Order
+  cases:
+  - label: Unknown unit
+    at: 1
+    finding: The mapping still rejects this unit.
+    summary: Why wait before replaying?
+    detail: Capture the original code and the rejected line. Test the corrected translation against that line. Releasing the
+      entire queue could mix unrelated failures into the same repair.
+  - label: Order found
+    at: 2
+    finding: An order already exists for the business key.
+    summary: What needs repair now?
+    detail: Compare its items and quantities with the request. If they match, reconcile the acknowledgement instead of issuing
+      another create. A matching key alone cannot establish that the order is complete.
+  related_example: /atlas/concepts/idempotency/#request-intent
+  related_label: Check whether a repeated request is safe
 ---
 
 # Dead Letter Queue
@@ -46,6 +73,8 @@ A retry is appropriate when failure may be temporary: a receiver is unavailable,
 That boundary must be explicit. If every error is retried forever, one bad message can waste capacity or repeatedly block ordered processing. If messages are moved aside too quickly, temporary outages become manual incidents.
 
 There is no useful universal rule such as “retry three times.” The right policy depends on business urgency, expected outage duration, message ordering, idempotency, and the broker's own delivery semantics.
+
+{% include study-comparison.html %}
 
 ## SAP Event Mesh
 

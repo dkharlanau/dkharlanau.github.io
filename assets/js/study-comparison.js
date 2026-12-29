@@ -24,7 +24,23 @@
       labels.forEach((label,i) => label.classList.toggle('is-current', i === at));
       marker.hidden = c.at === '?';
       marker.style.left = percent((at || 0) / (stages.length - 1));
+      if (intro.previousElementSibling?.classList.contains('study-comparison-heading')) return c.finding;
       return (stages[at] ? stages[at] + '. ' : '') + c.finding;
+    };
+  }
+
+  function measure(plot, intro, cases) {
+    const maximum = number(intro.dataset.max);
+    const unit = intro.dataset.unit?.trim();
+    if (!maximum || !unit || cases.some(c => !c.finding || !(number(c.value) <= maximum))) return;
+    const legend = add(plot, 'div', 'legend');
+    const value = add(legend, 'b', 'age');
+    add(legend, 'span', 'bound', 'Scale 0–' + maximum);
+    const fill = add(add(plot, 'div', 'bar'), 'div', 'fill');
+    return c => {
+      value.textContent = c.value + ' ' + unit;
+      fill.style.transform = 'scaleX(' + number(c.value) / maximum + ')';
+      return value.textContent + '. ' + c.finding;
     };
   }
 
@@ -69,7 +85,7 @@
   }
 
   for (const intro of document.querySelectorAll('[data-study-compare]')) {
-    const build = {trace, quantity, limit}[intro.dataset.studyCompare];
+    const build = {trace, quantity, limit, measure}[intro.dataset.studyCompare];
     const cases = [];
     for (let el = intro.nextElementSibling; el && !el.matches('h2,h3,[data-study-compare]'); el = el.nextElementSibling) {
       if (el.hasAttribute('data-case')) cases.push(el.dataset);
@@ -79,6 +95,20 @@
         cases.some(c => !c.case) || new Set(cases.map(c => c.case)).size !== cases.length) continue;
     const panel = document.createElement('div');
     panel.className = 'study-comparison';
+    // Table hints above an example can reflow after a resize. Only recover
+    // a focused choice that is still on screen but obscured by the header.
+    function keepFocusVisible() {
+      const button = document.activeElement;
+      if (!panel.contains(button)) return;
+      requestAnimationFrame(() => requestAnimationFrame(() => {
+        if (document.activeElement !== button) return;
+        const rect = button.getBoundingClientRect();
+        const edge = document.querySelector('.site-header')?.getBoundingClientRect().bottom || 0;
+        if (rect.top < edge && rect.bottom > 0) {
+          button.scrollIntoView({block:'center', behavior:'instant'});
+        }
+      }));
+    }
     add(panel, 'strong', 'title', intro.dataset.question);
     const controls = add(panel, 'div', 'controls');
     controls.setAttribute('role', 'group');
@@ -102,5 +132,7 @@
     });
     select(0);
     intro.after(panel);
+    panel.addEventListener('focusin', keepFocusVisible);
+    window.addEventListener('resize', keepFocusVisible);
   }
 })();

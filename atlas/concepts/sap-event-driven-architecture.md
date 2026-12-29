@@ -20,8 +20,8 @@ status: reviewed
 verified: true
 review_method: agent_source_review
 last_reviewed: 2026-12-13
-last_modified_at: 2026-12-13
-content_updated_at: 2026-12-13
+last_modified_at: 2026-12-29
+content_updated_at: 2026-12-29
 search_intent: "How do SAP S/4HANA business events reach consumers, and where can the flow fail?"
 related:
   - /atlas/maps/event-driven-architecture-map/
@@ -33,6 +33,39 @@ related:
   - /atlas/concepts/dead-letter-queue/
   - /atlas/sap/business-events/
   - /atlas/sap/sap-integration-suite/
+study_example:
+  comparison: true
+  anchor: invoice-event-evidence
+  name: How far did the supplier invoice event travel?
+  description: A supplier invoice event appears in a subscribed queue. That proves the broker routed a message to that queue.
+    It takes a consumer record linked to the invoice to show that the intended notification was created. An empty queue by
+    itself leaves the outcome unknown.
+  citation: https://help.sap.com/docs/ABAP_PLATFORM_NEW/d28ccbeac239408eb37cd06d3de41ef6/f4ef32b8507241f78dbaefa8f0bf5119.html
+  reference: Monitor Event Queues
+  prompt: Which evidence can you match to the invoice?
+  mode: trace
+  stages: Broker|Queue|Notice
+  cases:
+  - label: Queued event
+    at: 1
+    finding: The event reached the subscription.
+    summary: Who checks the next step?
+    detail: Give the consumer owner the event ID and invoice reference. Check whether the consumer received this event and
+      which processing result it recorded.
+  - label: Notice found
+    at: 2
+    finding: The consumer created the expected notice.
+    summary: Does that prove the recipient read it?
+    detail: Creation is the end of this example. If receipt matters, define a further check with the notification service
+      and keep its delivery reference.
+  - label: Empty queue
+    at: '?'
+    finding: There is no matched record to place on the path.
+    summary: Where should I look first?
+    detail: Check the publication time, subscription and consumer history together. The event could have been consumed already
+      or never routed here.
+  related_example: /atlas/concepts/event-catalog/#invoice-contract
+  related_label: Check the event contract before adding a consumer
 ---
 
 # SAP Event-Driven Architecture
@@ -68,6 +101,8 @@ SAP Event Mesh provides asynchronous event communication between producers and c
 SAP also offers event capabilities within SAP Integration Suite, including Advanced Event Mesh. Current SAP architecture guidance positions the Event Mesh capability of Integration Suite as a way to start with smaller-volume EDA scenarios and transition or bridge to Advanced Event Mesh as requirements grow.
 
 That is architecture guidance, not a universal sizing formula. Entitlements, regions, protocols, topology, throughput, retention, replay, and operational requirements must be checked for the actual service and contract. Avoid choosing a broker from an old payload-limit comparison copied from another release.
+
+{% include study-comparison.html %}
 
 ## A successful publish is not a successful business process
 

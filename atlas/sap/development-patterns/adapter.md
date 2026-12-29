@@ -9,7 +9,7 @@ verified: true
 review_method: agent_source_review
 robots: index,follow
 sitemap: true
-last_modified_at: 2026-12-13
+last_modified_at: 2026-12-29
 last_reviewed: 2026-12-13
 level: 2
 search_intent: "How to use the adapter pattern with ABAP provider interfaces"
@@ -18,6 +18,33 @@ tags: [sap, abap, rap, cap, design-patterns, software-architecture]
 related:
   - /atlas/sap/development-patterns/
   - /labs/enterprise-context/development/
+study_example:
+  comparison: true
+  anchor: adapter-failure
+  name: Did the customer adapter find no record or get no answer?
+  description: A customer lookup adapter can receive a valid empty result or lose the connection before the provider answers.
+    Mapping both to customer missing would let a timeout trigger a duplicate registration. In this example the caller needs
+    a separate outcome for an unavailable lookup.
+  citation: https://refactoring.guru/design-patterns/adapter
+  reference: Adapter — Refactoring.Guru
+  prompt: Where did the lookup stop?
+  mode: trace
+  stages: Call|Reply|Mapping
+  cases:
+  - label: Empty reply
+    at: 2
+    finding: The adapter can map a confirmed absence.
+    summary: What makes an empty result meaningful?
+    detail: Use a provider response that explicitly means no match under the agreed contract. Test both implementations with
+      the same customer key and search scope.
+  - label: Timeout
+    at: 0
+    finding: The call started but absence remains unproven.
+    summary: How would I catch the mapping bug?
+    detail: Make the test double time out. Assert that the caller sees a lookup failure and never invokes registration. Run
+      that test against both the legacy and API adapters.
+  related_example: /atlas/sap/development-patterns/decorator/#decorator-trace
+  related_label: Follow a successful call through a failing wrapper
 ---
 
 <nav class="breadcrumbs" aria-label="Breadcrumb">
@@ -33,6 +60,8 @@ related:
 ## The situation
 
 A service needs to read customer details. A legacy implementation exposes a function module and a newer one exposes a released API. Callers should not depend on those incompatible signatures.
+
+{% include study-comparison.html %}
 
 ## Classes and responsibilities
 

@@ -9,7 +9,7 @@
 
 /* Reading shells own the gutter. Full-width canvases set it on their children. */
 @media (max-width: 40rem) {
-  main.wrapper.page-content--knowledge:is(:has(> .note-detail), :has(> h1):has(> h2):has(> p)):not(:has(.research-canvas, .course-topics)) {
+  main.wrapper.page-content--knowledge:is(:has(> .note-detail), :has(> h1, > .note-header > h1):has(> h2):has(> p)):not(:has(.research-canvas, .course-topics)) {
     width: calc(100% - 2 * var(--reading-gutter));
   }
 }
@@ -747,7 +747,7 @@ body[data-page="/labs/ai-ready/engineering-course/"] .page-content nav p a {
 :where(body[data-page^="/labs/ai-ready/"], body[data-page^="/atlas/"],
        body[data-page^="/skill-hub/"], body[data-page^="/research/"],
        body[data-page^="/agent-skills/"])
-main.page-content--knowledge:has(> h1):has(> h2):has(> p):not(:has(> .course-topics)) {
+main.page-content--knowledge:has(> h1, > .note-header > h1):has(> h2):has(> p):not(:has(> .course-topics)) {
   max-width: min(100%, 45rem);
   margin-inline: auto;
   font-size: var(--text-base, 1.0625rem);

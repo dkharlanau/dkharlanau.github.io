@@ -15,7 +15,7 @@ tags:
 canonical_url: https://dkharlanau.github.io/blog/why-green-interfaces-still-produce-broken-business-processes/
 status: reviewed
 verified: true
-last_modified_at: 2026-12-12
+last_modified_at: 2026-12-29
 search_intent: "Why is an SAP order missing when the interface reports success?"
 last_reviewed: 2026-12-03
 robots: index,follow
@@ -40,6 +40,39 @@ source_links:
     url: https://help.sap.com/docs/sap-btp-guidance-framework/integration-architecture-guide/end-to-end-integration-monitoring
   - title: "Business process monitoring in SAP Cloud ALM"
     url: https://help.sap.com/docs/cloud-alm/applicationhelp/business-process-monitoring
+study_example:
+  comparison: true
+  anchor: green-order-gap
+  name: Where did the green order stop?
+  description: Suppose the shop receives HTTP 200, SAP creates the order and the broker accepts its event. The warehouse rejects
+    a unit of measure on line two. The dashboard can stay green while the order waits. Match the order and line to a warehouse
+    result before promising that picking has started.
+  citation: https://help.sap.com/docs/cloud-alm/applicationhelp/business-process-monitoring
+  reference: Business process monitoring in SAP Cloud ALM
+  prompt: Which record have you matched?
+  mode: trace
+  stages: Order|Broker|Picking
+  cases:
+  - label: SAP order
+    at: 0
+    finding: The order exists in SAP.
+    summary: What would I ask the integration team for?
+    detail: Find the event for this order version and its publication time. Compare that time with the warehouse deadline.
+      A late event and a missing event need different responses.
+  - label: Broker receipt
+    at: 1
+    finding: The broker accepted the event but picking remains unconfirmed.
+    summary: Why follow the line number?
+    detail: The warehouse can accept one line and reject another. Inspect the incoming unit on line two and the expected warehouse
+      unit before correcting the mapping.
+  - label: Picking record
+    at: 2
+    finding: After repair the warehouse released both lines for picking.
+    summary: What counts as recovery in this example?
+    detail: Match the quantities and units on both lines to one warehouse order. Confirm that the first line was not duplicated
+      during repair. Shipment still needs separate evidence.
+  related_example: /atlas/concepts/dead-letter-queue/#replay-decision
+  related_label: Decide whether the rejected line is ready for replay
 # ai-discovery-managed:start
 structured_data:
   type: TechArticle
@@ -137,6 +170,8 @@ Operational logs, traces and reconciliation records may support audit.
 They do not automatically satisfy every audit or legal requirement.
 
 The architecture should distinguish operational evidence from formal business records.
+
+{% include study-comparison.html %}
 
 ## A green message is not a completed business transaction
 

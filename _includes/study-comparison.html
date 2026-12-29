@@ -1,0 +1,13 @@
+{% assign study = page.study_example %}
+<h2 class="study-comparison-heading" id="{{ study.anchor | escape }}">{{ study.name | escape }}</h2>
+<p data-study-compare="{{ study.mode | escape }}" data-question="{{ study.prompt | escape }}"
+  {% if study.mode == 'trace' %}data-stages="{{ study.stages | escape }}"{% else %}data-max="{{ study.maximum | escape }}" data-unit="{{ study.unit | escape }}"{% endif %}>{{ study.description | escape }}</p>
+{% for option in study.cases %}
+<details class="study-answer" data-case="{{ option.label | escape }}" data-finding="{{ option.finding | escape }}"
+  {% if study.mode == 'trace' %}data-at="{{ option.at | escape }}"{% else %}data-value="{{ option.value | escape }}"{% endif %}>
+  <summary>{{ option.summary | escape }}</summary>
+  <div class="study-answer__body"><p>{{ option.finding | escape }} {{ option.detail | escape }}</p></div>
+</details>
+{% endfor %}
+<p>Background reading · <a href="{{ study.citation | escape }}">{{ study.reference | escape }}</a></p>
+<p><a href="{{ study.related_example | relative_url | escape }}">{{ study.related_label | escape }}</a></p>

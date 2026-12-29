@@ -11,8 +11,8 @@ status: reviewed
 verified: true
 review_method: agent_source_review
 last_reviewed: 2026-12-13
-last_modified_at: 2026-12-13
-content_updated_at: 2026-12-13
+last_modified_at: 2026-12-29
+content_updated_at: 2026-12-29
 robots: index,follow
 sitemap: true
 search_intent: "What does a semantic layer do in SAP analytics, and how are measures kept consistent?"
@@ -22,6 +22,34 @@ related:
   - /atlas/concepts/data-contracts/
   - /atlas/sap/sap-datasphere/
   - /atlas/sap/sap-analytics-cloud/
+study_example:
+  comparison: true
+  anchor: open-order-measures
+  name: How much order value is still open?
+  description: Take a single order worth €1,000 in a semantic layer. The customer has received €600 of goods and has been
+    billed €400 for those deliveries. With no returns or other adjustments, €400 remains to deliver and €200 has been delivered
+    but awaits billing. Both teams can be right about their open value.
+  citation: https://help.sap.com/docs/SAP_DATASPHERE/9f804b8efa8043539289f42f372c4862/e5fbe9e2cb93484dab8b1963145e565f.html
+  reference: analytic-model guide
+  prompt: Which work is still waiting?
+  mode: measure
+  maximum: 1000
+  unit: EUR
+  cases:
+  - label: Delivery
+    value: 400
+    finding: Subtract delivered value from the order value.
+    summary: Why exclude billing here?
+    detail: The warehouse still owes goods worth €1,000 − €600. Raising an invoice for a previous delivery would change a
+      financial measure without moving another unit.
+  - label: Billing
+    value: 200
+    finding: Subtract billed value from delivered value.
+    summary: Where does the larger figure of €600 come from?
+    detail: Order value less billed value includes €400 still awaiting delivery. Join each invoice item to its delivery and
+      aggregate at a common level before comparing totals.
+  related_example: /atlas/concepts/data-quality-controls/#supplier-denominator
+  related_label: See how changing the population changes a rate
 ---
 
 # Semantic layers for SAP analytics: measures, meaning and ownership
@@ -45,6 +73,8 @@ A reusable definition needs more than the formula:
 - **Owner and change policy:** who approves a definition, how consumers learn of changes, and which version a report uses.
 
 These are design questions, not default SAP settings. Document a concrete example and reconcile it with source records before treating the measure as a shared business definition. A model can calculate the formula correctly while the formula itself answers the wrong question.
+
+{% include study-comparison.html %}
 
 ## Model the fact and its context
 

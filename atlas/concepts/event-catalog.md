@@ -13,8 +13,8 @@ status: reviewed
 verified: true
 review_method: agent_source_review
 last_reviewed: 2026-12-13
-last_modified_at: 2026-12-13
-content_updated_at: 2026-12-13
+last_modified_at: 2026-12-29
+content_updated_at: 2026-12-29
 search_intent: "How do event catalogs help discover SAP business events and manage their ownership?"
 related:
   - /atlas/concepts/event-contracts/
@@ -22,6 +22,39 @@ related:
   - /atlas/concepts/sap-event-driven-architecture/
   - /atlas/maps/event-driven-architecture-map/
   - /atlas/sap/business-events/
+study_example:
+  comparison: true
+  anchor: invoice-contract
+  name: Can a catalog entry prove an invoice event is live?
+  description: A developer finds a supplier invoice event in a catalog and prepares a consumer. The contract describes what
+    the consumer should receive. To prove this environment delivers the event, match a test invoice to the outbound publication
+    and to a message in the subscribed queue.
+  citation: https://www.asyncapi.com/docs/concepts/asyncapi-document
+  reference: AsyncAPI
+  prompt: What evidence does the team have?
+  mode: trace
+  stages: Catalog|Publish|Queue
+  cases:
+  - label: Contract
+    at: 0
+    finding: The event type is documented.
+    summary: What can we build from that?
+    detail: Use a versioned example to check how the consumer reads the invoice key and amount. Record the amount unit explicitly.
+      A valid sample says nothing about local enablement.
+  - label: Outbound log
+    at: 1
+    finding: The producer recorded a publication attempt.
+    summary: Which route needs checking?
+    detail: Compare the configured destination, topic and subscription for this environment. A consumer attached to a different
+      tenant can be healthy and see none of these events.
+  - label: Queue record
+    at: 2
+    finding: The test invoice reached the subscribed queue.
+    summary: What would close the consumer test?
+    detail: Follow the same invoice reference to the expected consumer result. Retain the contract version so a future payload
+      change can be tested against the same expectation.
+  related_example: /atlas/concepts/sap-event-driven-architecture/#invoice-event-evidence
+  related_label: Trace a queued invoice event to a business notification
 ---
 
 # Event catalogs for SAP integrations: discovery and ownership
@@ -60,6 +93,8 @@ Known consumers are helpful for change impact, but an incomplete list must be la
 SAP's [S/4HANA business-event documentation](https://help.sap.com/docs/SAP_S4HANA_ON-PREMISE/8308e6d301d54584a33cd04a9861bc52/8cbf952e55364254be2da77aa1342aa5.html) describes an event source's catalog and its event payload schemas. The [SAP Business Accelerator Hub](https://help.sap.com/docs/business-accelerator-hub/sap-business-accelerator-hub/discover-and-explore-sap-business-accelerator-hub) exposes event objects and packages for discovery. Use those descriptions to identify candidates, then check the actual product edition, release, event availability, authorization and channel configuration.
 
 SAP also documents discovery and publication of shared events from an Advanced Event Mesh business system to Integration Suite's Developer Hub. That is a particular [discovery workflow](https://help.sap.com/docs/integration-suite/sap-integration-suite/discover-and-publish-events-from-advanced-event-mesh-in-developer-hub), not evidence that every broker topic or private event appears automatically in a single enterprise catalog.
+
+{% include study-comparison.html %}
 
 ## Example: a new invoice consumer
 

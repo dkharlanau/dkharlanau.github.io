@@ -11,8 +11,8 @@ status: reviewed
 verified: true
 review_method: agent_source_review
 last_reviewed: 2026-12-10
-last_modified_at: 2026-12-27
-content_updated_at: 2026-12-27
+last_modified_at: 2026-12-29
+content_updated_at: 2026-12-29
 search_intent: "How can SAP integrations retry safely without duplicate business effects?"
 atlas_section: concepts
 domain: Integration
@@ -38,6 +38,33 @@ source_links:
     url: https://docs.oasis-open.org/odata/odata/v4.02/odata-v4.02-part1-protocol.html
   - title: "RFC 9110: Idempotent Methods"
     url: https://www.rfc-editor.org/rfc/rfc9110.html#section-9.2.2
+study_example:
+  comparison: true
+  anchor: request-intent
+  name: When does req-042 stop being a retry?
+  description: For this idempotency example, req-042 creates an order for ten units. The response is lost. Within the agreed
+    retention window the receiver checks both the request key and the original intent. A second request for ten identical
+    units can reuse the result. Changing the quantity to twelve requires a separate decision.
+  citation: https://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/
+  reference: 'AWS: Making retries safe with idempotent APIs'
+  prompt: What did the second request ask for?
+  mode: trace
+  stages: Key|Intent|Result
+  cases:
+  - label: Ten again
+    at: 2
+    finding: The same intent matches the saved result.
+    summary: Which evidence should the caller get?
+    detail: Return the original order reference under this contract. Check the receiver for one order with ten units even
+      if the transport log shows two calls.
+  - label: Twelve instead
+    at: 1
+    finding: The quantity conflicts with the saved intent.
+    summary: Why refuse a familiar key?
+    detail: Returning the first result would silently discard two units. Creating a fresh order could duplicate the original
+      ten. Resolve whether the buyer wants an amendment or a new purchase.
+  related_example: /atlas/concepts/retry-and-error-handling/#nested-retry-budget
+  related_label: Count the calls a single retry policy can generate
 ---
 
 # Idempotency in SAP integrations: safe retries and duplicate effects
@@ -63,6 +90,8 @@ Assume the receiver protects each key for 24 hours from the first submission and
 If the receiver confirms an order number at any point, attach it to the original request and stop sending.
 
 [Make the call after a 30-second timeout](/decisions/#timeout). Then [switch the route during a retry](/labs/solution-architecture-bytes/integration-cutover/) and check whether the new sender can still identify the original operation.
+
+{% include study-comparison.html %}
 
 ## Design the contract, not just the key
 

@@ -14,8 +14,8 @@ source_links:
     url: https://help.sap.com/docs/SUPPORT_CONTENT/techtsg/3362709543.html
 description: "Check inbound and outbound IDoc status in WE02 or WE05. See when to look at dispatch, background processing, the receiver or BD87."
 permalink: /atlas/diagnostics/sap-idoc-status-diagnostics/
-last_modified_at: 2026-12-12
-content_updated_at: 2026-12-12
+last_modified_at: 2026-12-29
+content_updated_at: 2026-12-29
 schema_updated_at: 2026-11-21
 primary_entity: sap-idoc-status
 entity_mentions:
@@ -60,6 +60,39 @@ related:
 robots: index,follow,max-image-preview:large
 sitemap: true
 level: 2
+study_example:
+  comparison: true
+  anchor: idoc-direction
+  name: How can IDoc status 03 coexist with status 51?
+  description: Outbound IDoc status 03 records a handoff to the port. The matching inbound IDoc can still show status 51 because
+    application posting failed. Trace the same business reference across both systems before interpreting the status numbers.
+    The two systems can assign different IDoc numbers.
+  citation: https://help.sap.com/docs/SUPPORT_CONTENT/abap/3353524012.html
+  reference: IDoc records and status codes
+  prompt: Which status record are you reading?
+  mode: trace
+  stages: Port|Inbound|Posting
+  cases:
+  - label: Sender 03
+    at: 0
+    finding: The sender handed the data to the port.
+    summary: How do I find the receiving record?
+    detail: Use the partner, message type, time window and document reference. Record the inbound IDoc number separately so
+      another person can repeat the match.
+  - label: Receiver 51
+    at: 1
+    finding: The inbound record shows an application error.
+    summary: Why avoid sending a fresh copy?
+    detail: Read the application message and check for any existing document first. Another outbound transmission leaves the
+      original posting problem unresolved.
+  - label: Receiver 53
+    at: 2
+    finding: The receiving application reports a posted document.
+    summary: What would I verify before closing?
+    detail: Open the linked document and compare its business key and items with the request. Any later delivery or billing
+      step needs its own evidence.
+  related_example: /blog/why-green-interfaces-still-produce-broken-business-processes/#green-order-gap
+  related_label: Trace a posted order into warehouse processing
 ---
 <nav class="breadcrumbs" aria-label="Breadcrumb">
   <ol>
@@ -102,6 +135,8 @@ level: 2
         <tr><td>03</td><td>Outbound: data was passed to the port successfully.</td><td>If the receiver has no message, use the TID and SM58 or the relevant downstream monitor; status 03 is not receiver-side posting confirmation.</td></tr>
       </tbody>
     </table>
+
+{% include study-comparison.html %}
 
     <h2>Why 30 and 64 can both look stuck</h2>
     <p>Both can be ordinary waiting states. For 30 the sender still needs to dispatch the IDoc. For 64 the receiver already has it and application processing is pending. If background processing is configured, compare the relevant <a href="/atlas/diagnostics/sap-background-job-diagnostics/">SM37 run, step and selection</a> with the IDoc creation time. A completed job that selected another partner tells you little about this record.</p>

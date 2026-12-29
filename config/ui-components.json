@@ -1074,15 +1074,16 @@
       "status": "candidate",
       "scope": "Reviewed worked examples with a single variable",
       "intent": "Trace a change to its first observation or compare a quantity against a fixed reference.",
-      "selectors": [".study-comparison", ".study-comparison__choice"],
-      "source_files": ["assets/css/study-comparison.css", "assets/js/study-comparison.js"],
+      "selectors": [".study-comparison", ".study-comparison__choice", ".study-comparison-heading"],
+      "source_files": ["assets/css/study-comparison.css", "assets/js/study-comparison.js", "_includes/study-comparison.html"],
       "use_when": ["Two or more supported cases share one ordered path, request or freshness cutoff."],
       "avoid_when": ["The order, amount or causal interpretation would have to be inferred."],
       "accessibility": ["Native buttons report selection. A live text result and the static example explain the visual without motion."],
       "responsive": ["Wrap the controls. Keep stage labels aligned with their markers after resize."],
       "examples": [
         {"route": "/labs/enterprise-context/atp/", "source_file": "labs/enterprise-context/atp/index.html"},
-        {"route": "/atlas/concepts/data-federation/", "source_file": "atlas/concepts/data-federation.md"}
+        {"route": "/atlas/concepts/data-federation/", "source_file": "atlas/concepts/data-federation.md"},
+        {"route": "/atlas/concepts/retry-and-error-handling/", "source_file": "atlas/concepts/retry-and-error-handling.md"}
       ],
       "documentation_anchor": "study-comparison"
     },

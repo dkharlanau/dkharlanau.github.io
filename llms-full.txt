@@ -2496,6 +2496,18 @@ A CDC process normally starts with an initial load. That gives the target its ba
 
 The target also needs enough information to reproduce the source state. An insert must create a record, an update must identify the record that changed, and a delete must remove or invalidate the corresponding target record. Keys, change order, delete handling, and restart behavior therefore matter as much as replication speed. A pipeline that is only “fast” can still be wrong if it misses deletes or resumes from the wrong position.
 
+## How can a green delta load miss a change?
+
+https://dkharlanau.github.io/atlas/concepts/cdc-change-data-capture/#delta-handoff
+
+A change data capture (CDC) example starts with a snapshot at position 100. A balance of 40 becomes 55 at position 101 while the copy runs. If the first delta starts at 102, the replica still shows 40. The job can process every change it received and still miss the one that mattered.
+
+- Start at 101 — The replica reaches 55 when it applies change 101. Compare the same account at a common cutoff. Keep both the snapshot boundary and the first applied change so you can explain how the value arrived.
+
+- Start at 102 — Change 101 falls into the gap. Reading from 102 again skips the same update. Check how the connector defines its starting position before planning a repair. The positions here are illustrative.
+
+Background reading — https://help.sap.com/docs/data-intelligence-cloud/sap-data-intelligence-abap-integration-guide/55b2a17f987744cba62903e97dd99aae.html
+
 ## Separate change capture, delivery and business events
 
 CDC records or exposes changes, which can reduce the amount of data read after an initial load. The mechanism can use database triggers, a source-specific change log, an extraction framework, or another delta implementation. Polling describes how often a consumer checks; it can be used to retrieve captured changes. A periodic full-table read and a periodic read of a change stream are different designs.
@@ -2777,6 +2789,18 @@ This does not mean that every relationship in a landscape is automatically visib
 
 In a hypothetical example, a sales analytic model shows an unexpected net-value figure. Start at the asset and use its lineage to identify candidate views and source objects. Then inspect the relevant model definitions and reconcile a sample against source records to determine where a filter, join or transformation changed the value. If a source field is to be removed, use the impact graph to find known dependent objects, then check the actual field usage and consult their owners. An object-level edge alone does not establish which field is used or prove the cause of an incorrect value.
 
+## Which way should I trace margin lineage?
+
+https://dkharlanau.github.io/atlas/concepts/data-lineage/#margin-lineage
+
+Suppose a report shows a margin of 20 on sales of 100. Its view subtracts a cost of 80. To explain the result, follow the cost field upstream to the source. To assess a proposed change to that field, follow its consumers downstream. The same dependency answers two different questions.
+
+- Unexpected margin — Trace the 80 back to the cost record. Match the item, currency and reporting date first. If they agree, inspect the view for an adjustment or a join that changes the cost. A difference alone cannot tell you which.
+
+- Planned change — Find reports that depend on the cost field. Follow the view into the margin measure. With sales fixed at 100, a cost of 70 should give 30 under this formula. Check exported copies separately if the catalog stops at the report.
+
+Background reading — https://help.sap.com/docs/SAP_DATASPHERE/aca3ccb4b2f84eb8b6154e8fd2812c0e/5772386034824e2ba7146fe7b3109d21.html
+
 ## Granularity changes the answer
 
 Object-level lineage tells us that model A depends on table B. Column-level lineage tries to answer a harder question: which source fields contribute to this particular output field? The second is more useful for precise change impact, but it is also harder to capture across transformations, custom code, external tools, and older systems.
@@ -2965,7 +2989,19 @@ The last step is often missed. A monitoring rule can be a detective control, but
 
 ## A small measurement example
 
-In a hypothetical review of 100 supplier records in an agreed scope, 8 fail a required-data rule. The exception rate is 8 / 100 = 8%. After correction, rerun the same rule on the same population: if 3 still fail, the rate is 3%. Record the rule version, scope and date; a changed population or rule can make the two rates incomparable. The rate measures that rule, not every aspect of supplier quality.
+Suppose the scope is 100 suppliers in one purchasing organisation. Eight fail a required-data rule, giving a baseline of 8%. Keep the supplier IDs, rule version and run date. After correcting the records, the team reports just three failures. Before calling that an improvement, ask which records the team checked.
+
+## Can three supplier exceptions mean a worse rate?
+
+https://dkharlanau.github.io/atlas/concepts/data-quality-controls/#supplier-denominator
+
+Three failed supplier records give a 3% exception rate across 100 records and 10% across a subset of 30. Only the first run can be compared directly with the earlier 8% if it repeats the same data quality rule on the same 100 suppliers.
+
+- All 100 — Five fewer records fail across the original population. Compare the two lists of supplier IDs. Six old failures might have cleared while one new failure appeared. A net drop of five cannot identify the records that changed.
+
+- Subset of 30 — Three divided by 30 gives one failure in ten. The subset may contain the highest-risk suppliers. Rerun the original rule across all 100 or calculate the earlier rate for exactly these 30 before drawing a trend.
+
+Background reading — https://help.sap.com/docs/SAP_S4HANA_ON-PREMISE/6d52de87aa0d4fb6a90924720a5b0549/03f3f2e3d99a47b39fc106e52304e665.html
 
 ## What we would check when quality drops
 
@@ -3016,6 +3052,18 @@ A retry is appropriate when failure may be temporary: a receiver is unavailable,
 That boundary must be explicit. If every error is retried forever, one bad message can waste capacity or repeatedly block ordered processing. If messages are moved aside too quickly, temporary outages become manual incidents.
 
 There is no useful universal rule such as “retry three times.” The right policy depends on business urgency, expected outage duration, message ordering, idempotency, and the broker's own delivery semantics.
+
+## Should a failed message go back on the queue?
+
+https://dkharlanau.github.io/atlas/concepts/dead-letter-queue/#replay-decision
+
+Imagine an order message with a unit code the receiver cannot map. Sending it again repeats the rejection. A dead-letter queue keeps the message available for investigation while other orders move. Before replay, check the mapping and whether the receiver already created an order.
+
+- Unknown unit — The mapping still rejects this unit. Capture the original code and the rejected line. Test the corrected translation against that line. Releasing the entire queue could mix unrelated failures into the same repair.
+
+- Order found — An order already exists for the business key. Compare its items and quantities with the request. If they match, reconcile the acknowledgement instead of issuing another create. A matching key alone cannot establish that the order is complete.
+
+Background reading — https://help.sap.com/docs/integration-suite/sap-integration-suite/create-queue
 
 ## SAP Event Mesh
 
@@ -3271,6 +3319,20 @@ Known consumers are helpful for change impact, but an incomplete list must be la
 SAP's [S/4HANA business-event documentation](https://help.sap.com/docs/SAP_S4HANA_ON-PREMISE/8308e6d301d54584a33cd04a9861bc52/8cbf952e55364254be2da77aa1342aa5.html) describes an event source's catalog and its event payload schemas. The [SAP Business Accelerator Hub](https://help.sap.com/docs/business-accelerator-hub/sap-business-accelerator-hub/discover-and-explore-sap-business-accelerator-hub) exposes event objects and packages for discovery. Use those descriptions to identify candidates, then check the actual product edition, release, event availability, authorization and channel configuration.
 
 SAP also documents discovery and publication of shared events from an Advanced Event Mesh business system to Integration Suite's Developer Hub. That is a particular [discovery workflow](https://help.sap.com/docs/integration-suite/sap-integration-suite/discover-and-publish-events-from-advanced-event-mesh-in-developer-hub), not evidence that every broker topic or private event appears automatically in a single enterprise catalog.
+
+## Can a catalog entry prove an invoice event is live?
+
+https://dkharlanau.github.io/atlas/concepts/event-catalog/#invoice-contract
+
+A developer finds a supplier invoice event in a catalog and prepares a consumer. The contract describes what the consumer should receive. To prove this environment delivers the event, match a test invoice to the outbound publication and to a message in the subscribed queue.
+
+- Contract — The event type is documented. Use a versioned example to check how the consumer reads the invoice key and amount. Record the amount unit explicitly. A valid sample says nothing about local enablement.
+
+- Outbound log — The producer recorded a publication attempt. Compare the configured destination, topic and subscription for this environment. A consumer attached to a different tenant can be healthy and see none of these events.
+
+- Queue record — The test invoice reached the subscribed queue. Follow the same invoice reference to the expected consumer result. Retain the contract version so a future payload change can be tested against the same expectation.
+
+Background reading — https://www.asyncapi.com/docs/concepts/asyncapi-document
 
 ## Example: a new invoice consumer
 
@@ -3628,6 +3690,18 @@ Each boundary can succeed while a later one fails. A producer can publish succes
 
 This is why “the event was sent” is weak evidence. For an important flow, we need to know what state was committed at each boundary.
 
+## What survives a crash before event publication?
+
+https://dkharlanau.github.io/atlas/concepts/event-driven-architecture/#outbox-crash
+
+Imagine a crash after an order commits but before publication of the OrderCreated event. A separate publish call leaves no durable reminder. A transactional outbox stores the event alongside the order in the same local transaction. Both records survive the crash. After restart a relay can find the pending event and publish it.
+
+- Order only — The order survives without a pending event. Compare committed order IDs with publication records for the affected interval. A quiet broker cannot distinguish a missing publication from a morning with no orders.
+
+- Order and event — The pending outbox entry survives the crash. Yes. The relay might publish and then stop before recording success. Retain the event ID across attempts so the consumer can recognise the repeated delivery.
+
+Background reading — https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/transactional-outbox.html
+
 ## One flow contains several contracts
 
 An event-driven design usually depends on three different contracts.
@@ -3760,6 +3834,18 @@ Assume the receiver protects each key for 24 hours from the first submission and
 If the receiver confirms an order number at any point, attach it to the original request and stop sending.
 
 [Make the call after a 30-second timeout](/decisions/#timeout). Then [switch the route during a retry](/labs/solution-architecture-bytes/integration-cutover/) and check whether the new sender can still identify the original operation.
+
+## When does req-042 stop being a retry?
+
+https://dkharlanau.github.io/atlas/concepts/idempotency/#request-intent
+
+For this idempotency example, req-042 creates an order for ten units. The response is lost. Within the agreed retention window the receiver checks both the request key and the original intent. A second request for ten identical units can reuse the result. Changing the quantity to twelve requires a separate decision.
+
+- Ten again — The same intent matches the saved result. Return the original order reference under this contract. Check the receiver for one order with ten units even if the transport log shows two calls.
+
+- Twelve instead — The quantity conflicts with the saved intent. Returning the first result would silently discard two units. Creating a fresh order could duplicate the original ten. Resolve whether the buyer wants an amendment or a new purchase.
+
+Background reading — https://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/
 
 ## Design the contract, not just the key
 
@@ -4247,6 +4333,18 @@ After the order is accepted, fulfillment and analytics may need to react on diff
 
 More consumers increase the coordination problem, but the number of logical contracts, physical connections and failure points depends on the actual design. A simple connection-count formula does not establish total cost or reliability.
 
+## How many applications applied the new price?
+
+https://dkharlanau.github.io/atlas/concepts/point-to-point-vs-middleware-vs-event-bus/#price-recovery
+
+Three applications need the same price by opening time. All three received a message, but one still shows the old price. A direct interface, middleware and an event bus all need a way to find that third application. Count matching price versions in the targets, even when every delivery log is green.
+
+- Before repair — One application is still on the old version. Compare the product, currency, effective time and price version at each target. Ask the owner of the stale application to inspect its import result before replaying anything.
+
+- After repair — All three now show the intended version. Check when the third application first displayed the correct price. A clean reading at noon proves recovery but cannot establish what a customer saw at opening time.
+
+Background reading — https://help.sap.com/docs/SAP_EM/bf82e6b26456494cbdd197057c09979f/df532e8735eb4322b00bfc7e42f84e8d.html
+
 ## Compare the lifecycle cost, not just the connection count
 
 Start by checking that each candidate can meet the same business deadline, access rules and recovery requirements. A synchronous query, a mediated flow and an event are different interactions: price alone cannot make them interchangeable. For a suitable non-blocking update, compare the cost of delivering the business outcome across the whole path, including consumers and support.
@@ -4395,7 +4493,7 @@ The harder case is an uncertain outcome. A timeout means the caller did not rece
 
 ## Put the retry in one deliberate place
 
-An integration can retry at the application, middleware, adapter, queue, or receiver. Decide which layer owns automatic retries for each failure boundary. If several nested layers retry independently, attempts multiply: two layers allowing three retries each can produce up to 16 calls to the final receiver (four attempts at each layer), depending on where failures occur. This makes load, timing, and support records harder to reason about. Keep a single retry owner where the design allows it, and document any additional layer that performs retries for a different failure boundary.
+Start with one failed request and mark every place that can send it again. Check the application, middleware, adapter, queue and receiver. Assign one owner to each failure boundary. If a second layer also retries, document which failure it handles and how it counts attempts.
 
 SAP Integration Suite has several distinct mechanisms; there is no single Cloud Integration retry setting that describes them all:
 
@@ -4406,6 +4504,18 @@ SAP Integration Suite has several distinct mechanisms; there is no single Cloud 
 | [OData V2 Receiver adapter](https://help.sap.com/docs/cloud-integration/sap-cloud-integration/configure-odata-v2-receiver-adapter?locale=en-US) | Retrying selected downstream HTTP failures within an integration flow | Its Retry tab supports retries on exceptions and, when `Retry on Error Response` is enabled, selected HTTP status codes. SAP scopes that error-response option to software version 7.18.xx in Neo or 8.x in Cloud Foundry. The documented maximum is three retry attempts and a 60-second interval; if the target returns `Retry-After`, it overrides adapter values. Check the tenant's release and adapter documentation before relying on those controls. |
 
 For JMS, access type also affects recovery: SAP documents exclusive processing as sequential, with a failing message able to block later messages; non-exclusive processing permits parallel consumers but does not guarantee message order. SAP also documents Data Store based retry designs. Choose the mechanism by the required response, persistence, quality of service and recovery ownership; do not infer that one adapter's controls apply to another. The [SAP retry-pattern guide](https://help.sap.com/docs/integration-suite/isuite-integrations-and-apis/apply-retry-pattern) compares these design options.
+
+## How can three retries become sixteen calls?
+
+https://dkharlanau.github.io/atlas/concepts/retry-and-error-handling/#nested-retry-budget
+
+Suppose a caller and a gateway each allow three retries after the first attempt. If every call times out and each layer uses its full budget, the gateway can make 4 × 4 = 16 downstream calls for one request. A single retry owner caps the same example at four calls.
+
+- Gateway only — One incoming request starts one set of four attempts. Group the gateway attempts by the original request ID. Count the initial send as well as the three retries. A deadline may stop the sequence sooner.
+
+- Both layers — Four caller attempts each start a fresh set of four. It counts attempts. Check which calls reached the receiver and how it handles duplicate requests before estimating the business impact.
+
+Background reading — https://aws.amazon.com/builders-library/timeouts-retries-and-backoff-with-jitter/
 
 ## Bound attempts by time and load
 
@@ -4974,6 +5084,20 @@ SAP Event Mesh provides asynchronous event communication between producers and c
 SAP also offers event capabilities within SAP Integration Suite, including Advanced Event Mesh. Current SAP architecture guidance positions the Event Mesh capability of Integration Suite as a way to start with smaller-volume EDA scenarios and transition or bridge to Advanced Event Mesh as requirements grow.
 
 That is architecture guidance, not a universal sizing formula. Entitlements, regions, protocols, topology, throughput, retention, replay, and operational requirements must be checked for the actual service and contract. Avoid choosing a broker from an old payload-limit comparison copied from another release.
+
+## How far did the supplier invoice event travel?
+
+https://dkharlanau.github.io/atlas/concepts/sap-event-driven-architecture/#invoice-event-evidence
+
+A supplier invoice event appears in a subscribed queue. That proves the broker routed a message to that queue. It takes a consumer record linked to the invoice to show that the intended notification was created. An empty queue by itself leaves the outcome unknown.
+
+- Queued event — The event reached the subscription. Give the consumer owner the event ID and invoice reference. Check whether the consumer received this event and which processing result it recorded.
+
+- Notice found — The consumer created the expected notice. Creation is the end of this example. If receipt matters, define a further check with the notification service and keep its delivery reference.
+
+- Empty queue — There is no matched record to place on the path. Check the publication time, subscription and consumer history together. The event could have been consumed already or never routed here.
+
+Background reading — https://help.sap.com/docs/ABAP_PLATFORM_NEW/d28ccbeac239408eb37cd06d3de41ef6/f4ef32b8507241f78dbaefa8f0bf5119.html
 
 ## A successful publish is not a successful business process
 
@@ -5918,6 +6042,18 @@ A reusable definition needs more than the formula:
 
 These are design questions, not default SAP settings. Document a concrete example and reconcile it with source records before treating the measure as a shared business definition. A model can calculate the formula correctly while the formula itself answers the wrong question.
 
+## How much order value is still open?
+
+https://dkharlanau.github.io/atlas/concepts/semantic-layer/#open-order-measures
+
+Take a single order worth €1,000 in a semantic layer. The customer has received €600 of goods and has been billed €400 for those deliveries. With no returns or other adjustments, €400 remains to deliver and €200 has been delivered but awaits billing. Both teams can be right about their open value.
+
+- Delivery — Subtract delivered value from the order value. The warehouse still owes goods worth €1,000 − €600. Raising an invoice for a previous delivery would change a financial measure without moving another unit.
+
+- Billing — Subtract billed value from delivered value. Order value less billed value includes €400 still awaiting delivery. Join each invoice item to its delivery and aggregate at a common level before comparing totals.
+
+Background reading — https://help.sap.com/docs/SAP_DATASPHERE/9f804b8efa8043539289f42f372c4862/e5fbe9e2cb93484dab8b1963145e565f.html
+
 ## Model the fact and its context
 
 In SAP Datasphere, a fact can hold measures and be associated with dimensions that describe them; an analytic model can expose a fact and its dimensions for analytical consumption. SAP also documents calculated measures and reuse of one analytic model in another. The exact available features and consumption paths depend on the release and connection. See SAP's [data modeling overview](https://help.sap.com/docs/SAP_DATASPHERE/d4f3c5a0bb074d09ae9b42b2b9bd7a08/83a5259b699e4bd4894470adf91192a7.html) and [analytic-model guide](https://help.sap.com/docs/SAP_DATASPHERE/9f804b8efa8043539289f42f372c4862/e5fbe9e2cb93484dab8b1963145e565f.html).
@@ -6064,6 +6200,18 @@ If the user can submit an import and return later for the outcome, the service c
 - **What does success mean?** Interpret a synchronous response using its interface contract. With deferred work, verify the submission and the eventual business outcome separately.
 
 A queue can absorb a temporary difference between arrival and processing rates, but it has limits. Consumers, retention, dead-letter handling and recovery need an owner. Duplicate delivery and out-of-order processing are possible in some queue implementations. For example, Amazon SQS standard queues document at-least-once delivery and possible reordering. Another broker or configuration can have different guarantees. Test the actual route and consumer behavior.
+
+## What does HTTP 202 prove about an import?
+
+https://dkharlanau.github.io/atlas/concepts/synchronous-vs-asynchronous-integration/#accepted-import
+
+A client submits two lines and receives HTTP 202 Accepted. The service has accepted the request for processing. In this example the later result shows that line one posted and line two failed. A single successful submission can therefore leave a partially completed import.
+
+- 202 only — The final line results are still unknown. Save the request reference and use the status mechanism agreed with the service. An HTTP response code cannot tell you which line will fail later.
+
+- Line results — One posted line needs protection from a second create. First match the posted item to its reference. Correct the rejected line and check whether the contract supports a line-level retry or requires reconciliation of the whole import.
+
+Background reading — https://datatracker.ietf.org/doc/html/rfc9110#section-15.3.3
 
 ## A synthetic order example
 
@@ -9196,6 +9344,20 @@ Home
         03Outbound: data was passed to the port successfully.If the receiver has no message, use the TID and SM58 or the relevant downstream monitor; status 03 is not receiver-side posting confirmation.
 
 
+
+## How can IDoc status 03 coexist with status 51?
+
+https://dkharlanau.github.io/atlas/diagnostics/sap-idoc-status-diagnostics/#idoc-direction
+
+Outbound IDoc status 03 records a handoff to the port. The matching inbound IDoc can still show status 51 because application posting failed. Trace the same business reference across both systems before interpreting the status numbers. The two systems can assign different IDoc numbers.
+
+- Sender 03 — The sender handed the data to the port. Use the partner, message type, time window and document reference. Record the inbound IDoc number separately so another person can repeat the match.
+
+- Receiver 51 — The inbound record shows an application error. Read the application message and check for any existing document first. Another outbound transmission leaves the original posting problem unresolved.
+
+- Receiver 53 — The receiving application reports a posted document. Open the linked document and compare its business key and items with the request. Any later delivery or billing step needs its own evidence.
+
+Background reading — https://help.sap.com/docs/SUPPORT_CONTENT/abap/3353524012.html
 
     Why 30 and 64 can both look stuck
     Both can be ordinary waiting states. For 30 the sender still needs to dispatch the IDoc. For 64 the receiver already has it and application processing is pending. If background processing is configured, compare the relevant SM37 run, step and selection with the IDoc creation time. A completed job that selected another partner tells you little about this record.
@@ -14818,6 +14980,18 @@ Home
       Practice decision: what if SWPC returns no workflow?
       Do not conclude that SWPC is broken or that manual completion is safe. Confirm whether the top-level workflow meets SWPC's selection/age criteria; revisit the In Process background item in SWIA and the runtime evidence. SAP KBA 3227538 documents a scenario with no matching SWPC entry after a system copy. Escalate to the workflow/Basis owner with the technical work item, CR status, and supporting logs rather than creating a new approval or activation step by guesswork.
 
+
+## Where did the MDG change stop after approval?
+
+https://dkharlanau.github.io/atlas/diagnostics/sap-workflow-diagnostics/#approval-activation
+
+Imagine an approved supplier address change in SAP MDG. The receiving system still shows the old street. Check the active supplier in the hub first. If the new street is active there, investigate replication. If the hub still shows the old street, inspect the activation step before touching outbound processing.
+
+- Old street — Approval is the last confirmed checkpoint. Open the change request log with background steps visible. Match the request to its activation work item and application log. Confirm that the change was due to take effect by the time of the check.
+
+- New street — The hub already holds the requested change. Check whether this supplier belongs in the target scope. Then follow the outbound record to the receiving application using the same supplier and change reference.
+
+Background reading — https://help.sap.com/docs/SAP_MASTER_DATA_GOVERNANCE/db97296fe85d45f9b846e8cd2a580fbd/c39fd020cc704b3f85d142804ae9f792.html
 
     Safe actions and common traps
 
