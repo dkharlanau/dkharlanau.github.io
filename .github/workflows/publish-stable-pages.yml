@@ -18,6 +18,7 @@ jobs:
     runs-on: ubuntu-latest
     permissions:
       contents: write
+      actions: read
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -133,6 +134,18 @@ jobs:
 
       - name: Check hidden files and agent discovery before packaging
         run: python3 scripts/check_agent_discovery.py _site
+
+      # Wait in the build job, before the github-pages environment creates a deployment.
+      - name: Let native Pages finish for this revision
+        timeout-minutes: 10
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 - <<'PY'
+          import os
+          from scripts.indexnow_pages import wait_for_native
+          wait_for_native(os.environ["GITHUB_REPOSITORY"], os.environ["GITHUB_SHA"])
+          PY
 
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v5

@@ -8,6 +8,7 @@ import re
 import shutil
 import subprocess
 import tarfile
+import time
 
 NATIVE_PAGES = "dynamic/pages/pages-build-deployment"
 PAGES_WORKFLOWS = {NATIVE_PAGES, ".github/workflows/publish-stable-pages.yml"}
@@ -20,6 +21,18 @@ def gh(*args):
 
 def api(route):
     return json.loads(gh("api", route))
+
+
+def wait_for_native(repo, commit):
+    """Let the native publisher finish before stable Pages creates its deployment."""
+    route = f"repos/{repo}/actions/runs?head_sha={commit}&per_page=100"
+    while True:
+        runs = api(route)["workflow_runs"]
+        if not any(run["path"] == NATIVE_PAGES and run["head_sha"] == commit
+                   and run["status"] != "completed" for run in runs):
+            return
+        print("Waiting for native Pages on the same revision", flush=True)
+        time.sleep(10)
 
 
 def pages_artifact(repo, status, commit, destination, *, stable_only=False):
