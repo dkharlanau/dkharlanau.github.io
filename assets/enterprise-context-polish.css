@@ -22,7 +22,7 @@ body[data-page^="/labs/enterprise-context/"] .context-graph {
   --ecg-soft: var(--ec-soft);
   --ecg-accent: var(--ec-blue);
   --rc-signal: var(--ec-blue);
-  --rc-width: min(calc(100% - 2 * var(--space-5)), 74rem);
+  --rc-width: min(calc(100% - 2 * var(--reading-gutter)), 74rem);
   background: transparent;
 }
 

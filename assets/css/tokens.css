@@ -58,6 +58,7 @@
   --radius-lg: 12px;
 
   /* Containers */
+  --reading-gutter: var(--space-5);
   --container-content: 45rem;  /* 720px — article reading measure */
   --container-medium: 57.5rem; /* 920px */
   --container-wide: 75rem;     /* 1200px */
@@ -66,4 +67,11 @@
 
   /* Header */
   --header-height: 4rem;
+}
+
+@media (max-width: 40rem) {
+  :root { --reading-gutter: var(--space-4); }
+}
+@media (max-width: 22.5rem) {
+  :root { --reading-gutter: var(--space-3); }
 }

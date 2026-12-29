@@ -195,7 +195,7 @@ diagrams).
 
 ## Responsive and accessibility rules
 
-- Mobile first; test at 320, 375, 430, 768, 1024, 1280, 1440.
+- Test at 320, 360, 375, 390, 430, 768, 1024, 1280 and 1440 CSS pixels.
 - No horizontal overflow except intentional table/code scroll.
 - Visible `:focus-visible` outline (2px accent) on all interactive elements.
 - Touch targets ≥44px where practical.
@@ -204,6 +204,38 @@ diagrams).
 - `prefers-reduced-motion` disables smooth scroll and transitions.
 - Print: chrome hidden, black text, external link URLs shown, code/quotes/
   tables avoid page breaks.
+
+### Mobile reading width
+
+Follow [Google's responsive layout guidance](https://web.dev/articles/responsive-web-design-basics).
+Set `width=device-width, initial-scale=1`, preserve pinch zoom and reflow the
+page without sideways scrolling. Keep the same primary text, headings, links
+and structured data at every width. Load the explanation with the page even
+when a native disclosure hides extra detail. See [mobile-first indexing](https://developers.google.com/search/docs/crawling-indexing/mobile/mobile-sites-mobile-first-indexing).
+
+The following dimensions are site choices. [Web.dev's typography guide](https://web.dev/learn/design/typography)
+informs the use of relative units and comfortable line lengths. Treat 68ch as
+a ceiling. Let phones wrap naturally while retaining the user's font settings.
+
+| Viewport at default font settings | One gutter on each side | Available prose width |
+|---|---|---|
+| Through 360px | 0.75rem | 296px at 320px |
+| 361–640px | 1rem | 358px at 390px |
+| Above 640px | Existing layout and reading cap | Up to 68ch for body copy |
+
+Use `--reading-gutter` once per side. The reading shell owns it on journal and
+Atlas pages. A full-width canvas delegates it to each reading section. Keep
+headings, prose and process explanations on the same edges. Only the action
+title shares space with a step number in figures up to 30rem wide. An answer
+may spend another 0.5rem and a 2px rule on its leading edge. Keep ordinary
+paragraphs at 18px and supporting explanations at least 17px by default.
+Keep touch targets at least 44px. Never reduce type to fit a fixed line length.
+
+Run `node tests/mobile_reading.browser.mjs _site` on the built site. Check
+the actual text edges inside the component after resizing with an answer open.
+Review 200% text size separately and check that the first line remains visible
+when moving between answers. Use `node tests/study_examples.browser.mjs _site`
+for keyboard, direct links and JavaScript-disabled checks.
 
 ## What is deliberately gone
 

@@ -869,6 +869,13 @@ a.external-link::after {
 .atlas-process-map__steps span { color: var(--color-text-muted); }
 .atlas-process-map__steps small { color: var(--color-text); }
 
+/* On phones only the title shares a row with the step number. */
+@container (max-width: 30rem) {
+  .atlas-process-map__steps :is(span, small) { grid-column: 1 / -1; }
+  .atlas-process-map__steps > li:not(:last-child)::after { content: none; }
+  .atlas-process-map__steps > li + li { border-block-start: 1px solid var(--color-border); }
+}
+
 @container (min-width: 36rem) {
   .atlas-process-map__steps > li {
     grid-template-columns: 2.25rem minmax(0, 2fr) minmax(0, 3fr);
@@ -904,7 +911,7 @@ a.external-link::after {
   .study-table--stacked thead { position: absolute; width: 1px; height: 1px; clip-path: inset(50%); overflow: hidden; }
   .study-table--stacked > .study-table__table tbody tr > :is(td, th) {
     border: 0;
-    padding: .75rem 1rem;
+    padding: .75rem var(--space-3);
     overflow-wrap: anywhere;
     background: var(--color-bg);
   }

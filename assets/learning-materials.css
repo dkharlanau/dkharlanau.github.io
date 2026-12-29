@@ -28,7 +28,7 @@ html body.site #study-title {
 }
 
 .page-content:has(.research-canvas) > :is(.study-workbench, .study-case) {
-  width: min(calc(100% - 2 * var(--space-5)), 48rem);
+  width: min(calc(100% - 2 * var(--reading-gutter)), 48rem);
 }
 
 body.site :is(.study-workbench, .study-case) h2 {
@@ -137,6 +137,15 @@ body.site .study-question h4 {
 .study-case__transfer {
   padding-inline-start: 1rem;
   border-inline-start: 2px solid var(--color-border);
+}
+
+@media (max-width: 40rem) {
+  .page-content:has(> [data-dk-reader]) > :is(.study-workbench, .study-case) {
+    width: min(100%, calc(100vw - 2 * var(--reading-gutter)));
+  }
+  .study-answer__body, .study-review[open] > section, .study-case__transfer {
+    padding-inline-start: var(--space-2);
+  }
 }
 
 .study-answer__label {

@@ -7,6 +7,13 @@
   margin-inline: auto;
 }
 
+/* Reading shells own the gutter. Full-width canvases set it on their children. */
+@media (max-width: 40rem) {
+  main.wrapper.page-content--knowledge:is(:has(> .note-detail), :has(> h1):has(> h2):has(> p)):not(:has(.research-canvas, .course-topics)) {
+    width: calc(100% - 2 * var(--reading-gutter));
+  }
+}
+
 .page-content {
   min-height: 60vh;
   padding-top: var(--space-7);
@@ -1372,6 +1379,10 @@ body.site .semantic-related h2 { margin: 0 0 var(--space-2); font: 600 1.3rem/1.
 
 .journal-article .note-body :is(ol, ul) {
   padding-inline-start: 1.4em;
+}
+
+@media (max-width: 40rem) {
+  .journal-article .note-body .atlas-process-map__steps { padding-inline-start: 0; }
 }
 
 .journal-article .note-body li + li {

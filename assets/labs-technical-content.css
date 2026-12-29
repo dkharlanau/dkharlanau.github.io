@@ -37,7 +37,7 @@ body.site[data-page^="/labs/"] #content .lab-intro .research-canvas__hero-copy >
   font: 600 clamp(1.8rem, 3vw, 2.45rem)/1.14 var(--font-serif) !important; letter-spacing: -.025em;
 }
 body.site[data-page^="/labs/"] #content .lab-intro .research-canvas__hero-copy > p:not(.research-canvas__eyebrow) {
-  display: block; max-width: 66ch; margin: .45rem 0; font-size: clamp(1rem, .98rem + .25vw, 1.15rem); line-height: 1.55; color: var(--color-text-muted);
+  display: block; max-width: 66ch; margin: .45rem 0; font-size: clamp(var(--text-md), .98rem + .25vw, 1.15rem); line-height: 1.55; color: var(--color-text-muted);
 }
 body.site[data-page^="/labs/"] #content .lab-intro .research-canvas__eyebrow {
   margin: 0 0 .45rem; padding: 0; border: 0; background: none; font: 550 .875rem/1.4 var(--font-sans); text-transform: none; letter-spacing: normal;
@@ -65,6 +65,14 @@ body.site[data-page^="/labs/"] #content .context-graph .research-canvas__invento
 }
 body.site[data-page^="/labs/"] #content .context-graph .research-canvas__inventory > header > p:not(.research-canvas__eyebrow) {
   max-width: 68ch; margin: .4rem 0 0; font: 400 1rem/1.6 var(--font-sans); text-align: left;
+}
+@media (max-width: 40rem) {
+  body.site[data-page^="/labs/"] #content .context-graph > .research-canvas__inventory {
+    padding-inline: 0;
+  }
+  body.site[data-page^="/labs/"] #content .context-graph .research-canvas__inventory > header > p:not(.research-canvas__eyebrow) {
+    font-size: var(--text-md);
+  }
 }
 body.site[data-page^="/labs/"] #content .context-graph .research-canvas__inventory > header > .research-canvas__eyebrow {
   display: block; margin: 0 0 .4rem; padding: 0; min-height: 0; border: 0; border-radius: 0; background: none; color: var(--color-text-muted);

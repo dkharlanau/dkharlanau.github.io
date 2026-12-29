@@ -452,6 +452,9 @@ process. Each step pairs a strong action name and an object with the evidence
 needed at that handoff. The component uses the figure width to decide whether
 evidence fits beside the step. On phones it follows the object. Keep steps in
 source order and reserve the connector for sequential relationships.
+At figure widths through 30rem, align the number with the title and let both
+the object and evidence use the whole line below. A divider separates steps.
+Remove inherited list indentation. Follow the [mobile reading width rules](editorial-design-system.md#mobile-reading-width).
 
 Reference implementation:
 /atlas/maps/procure-to-pay-map/

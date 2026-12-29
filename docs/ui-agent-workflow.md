@@ -102,7 +102,8 @@ specificity.
 At minimum check:
 
 - desktop and mobile layout;
-- 320, 375, 430, 768, 1024, and 1280 widths when the change is responsive;
+- 320, 360, 375, 390, 430, 768, 1024, 1280 and 1440 widths for responsive changes
+- For articles, follow [mobile reading width](editorial-design-system.md#mobile-reading-width) and run `node tests/mobile_reading.browser.mjs _site`. Measure inside nested steps and open answers.
 - 100% and 200% zoom for reading components;
 - keyboard focus for interactive elements;
 - no horizontal overflow except explicit table or code scrolling;

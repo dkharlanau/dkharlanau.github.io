@@ -14,6 +14,12 @@
     "metadata_text_min_px": 14,
     "touch_target_min_px": 44,
     "reading_measure_ch": 68,
+    "mobile_reading": {
+      "gutter_token": "--reading-gutter",
+      "gutter_rem_through_22_5rem": 0.75,
+      "gutter_rem_through_40rem": 1,
+      "test": "node tests/mobile_reading.browser.mjs _site"
+    },
     "mobile_table_behavior": "horizontal-scroll",
     "visual_language": "editorial"
   },
@@ -1084,7 +1090,7 @@
         "Keep the figure caption and native ordered list. Connectors are decorative."
       ],
       "responsive": [
-        "Use the available figure width. On narrow screens put evidence below its step."
+        "Through 30rem of figure width keep the number beside the title. Give the object and evidence the full width below, without a connector or a list indent."
       ],
       "examples": [
         {
