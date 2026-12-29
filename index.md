@@ -5,9 +5,10 @@ description: "SAP S/4HANA consulting and systems analysis across logistics, data
 permalink: /
 locale: en
 home_locale: true
+professional_record: true
 hide_global_cta: true
 hide_site_share: true
-last_modified_at: 2026-12-03
+last_modified_at: 2026-12-29
 sections: [home-focus]
 featured_credentials:
   - {name: "SAP Certified - Solution Architect - SAP Business AI Platform", label: "Business AI Platform", logo: sap, badge_image: "sap-business-ai.png"}
