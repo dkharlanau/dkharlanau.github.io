@@ -7,14 +7,14 @@ status: reviewed
 verified: true
 robots: index,follow
 sitemap: true
-last_reviewed: 2026-12-22
-review_method: "Editorial read-aloud, primary OpenTelemetry and Prometheus documentation review, local trace and sampling fixtures, and a Python SDK propagation exercise with an in-memory exporter, plus local freshness and overlapping lookup timing exercises. No broker, Collector, model, or live system was used."
+last_reviewed: 2026-12-29
+review_method: "Editorial read-aloud, primary OpenTelemetry and Prometheus documentation review, local trace and sampling fixtures, and a Python SDK propagation exercise with an in-memory exporter, plus local freshness and overlapping lookup timing exercises. Also reviewed OpenTelemetry sensitive-data guidance and tested controlled event values in local Python. No broker, Collector, model, or live system was used."
 evidence_review_mode: selective_or_heuristic
 primary_topic: ai-architecture
 search_intent: "diagnose an AI workflow timeout or retrieval miss with request tracing"
 career_impact: mapped
 career_skills: [delivery-observability, ai-agents-mcp]
-last_modified_at: 2026-12-26
+last_modified_at: 2026-12-29
 hide_global_cta: true
 tags: [ai, observability, tracing, metrics, logs, cost, latency]
 # ai-discovery-managed:start
@@ -108,6 +108,21 @@ Imagine we are comparing two models because packing checks seem expensive. The n
 Storage has its own costs. A trace can be large, especially when it contains long prompts and tool results. Head sampling makes a sampling decision at the beginning, before the outcome is known. Tail sampling can make a later decision after enough information has arrived, so it can favour failures or unusually slow requests. Keeping more failures is useful for an investigation, but the proportion of failures in the retained traces is no longer the service's failure rate. Count outcomes at the application boundary for that calculation, and track unfinished requests separately.
 
 Before enabling rich model tracing, decide what the team may collect. A prompt can contain a customer record. A tool result can contain a business document. Even an identifier may reveal private information when joined to another dataset. Start with approved fields, restrict access and define how long records may be kept. An audit trail required by the business has a different retention and completeness contract. Sampled diagnostic traces are not a replacement.
+
+## A safe field name is not a safe value
+{: #safe-field-values}
+
+There is another reason to design the telemetry boundary before the first production request. Let's say we have prohibited recording prompts and tool responses. The reservation adapter raises an error, and the tracing library records the exception automatically. Its message contains part of the response that could not be processed. We now have a copy of business data in the trace, even though the application never intentionally recorded the response.
+
+Think of a field called reason. We agreed that support needs a reason when the assistant cannot confirm a reservation. Does that mean it may contain any text that a remote application sends? A message such as “The reservation lookup timed out” is useful. A complete customer address appended to the same field is not. Allowing a field name is only half the decision. We need to control which values may travel in it.
+
+I would separate the reason code from the original exception. The adapter understands its own failure types, so it can map a known network timeout to a code such as reservation timeout. An unknown response gets an unknown-failure code; it is not silently treated as a success. Support still knows where to begin, without receiving the original response or the stack trace. If a deeper investigation genuinely requires the original record, it belongs behind a separate permission and retention boundary.
+
+Apply that rule before the event reaches an exporter, which is the part that sends telemetry to its destination. Review automatic instrumentation too. It may create spans and exception events through a different path from the application's structured logger. A Collector within the trusted environment can provide another filter before outbound delivery, but filtering there does not undo a copy already written to a local log or a different destination. Check the actual records at each destination, not simply the list of fields in one function.
+
+This matters when we change model providers, adapters or tracing libraries. The new version may record more details than the previous one. A useful release check is to put a harmless, recognizable marker into a practice request and an error response, then follow the records through the configured telemetry paths. The marker must not appear in routine exports. At the same time, the correct failure category must arrive. Otherwise, removing the words has also removed the information that support needs.
+
+Remember the distinction: the operational reason is a controlled value, the original error is evidence with its own access rules. We can diagnose the failure without turning the diagnostic system into a second customer database.
 
 ## Choose what to track
 {: #choose-what-to-track}
@@ -228,6 +243,62 @@ if __name__ == "__main__":
 The result is 603 requests, 15 observed bounded label combinations and 603 combinations when request ID is included. All outcomes are counted. The 201 missing-evidence outcomes and one unexpected outcome remain visible as separate categories; none contributes to the 200 successful outcomes. This checks the arithmetic and application-side label projection, not real memory consumption, exporter behavior, a model or provider costs.
 
 Try four deliberate mistakes: pass raw operation names, pass raw outcome values, pass raw profile names, and classify an unknown outcome as successful. Each fails at least one assertion. In production I would also monitor SDK overflow and dropped exports, test the exact aggregation/query path, and ensure the permission and retention policy for trace lookup is implemented. A trace identifier is useful for correlation but must not be an unbounded metric label.
+
+### Check the values that can leave the application
+{: #check-telemetry-export-values}
+
+OpenTelemetry's [guidance on sensitive data](https://opentelemetry.io/docs/security/handling-sensitive-data/) recommends minimizing collection at its origin and reviewing third-party instrumentation. The [exception attribute registry](https://opentelemetry.io/docs/specs/semconv/registry/attributes/exception/) explicitly warns that exception messages may include sensitive information. Its [Collector security guide](https://opentelemetry.io/docs/security/config-best-practices/#scrub-sensitive-data) describes additional filtering before export. Check the specific Collector distribution, signal and processor versions you use. A filter on span attributes does not establish that log bodies, span names, exception events, baggage, metric exemplars or another exporter are safe.
+
+Here is a small local contract for our reservation adapter. It takes a prepared outcome and reason code, emits a bounded event, and drops all other input. An inconsistent or unfamiliar pair becomes a diagnostic failure. The business response and its outcome metric are managed separately; this projection must not rewrite them. The marker is just a string used to check the local output, not personal data.
+
+Save as `telemetry_projection.py` and run `python3 telemetry_projection.py`.
+
+~~~python
+import json
+
+ALLOWED = {
+    "confirmed": {"reservation_confirmed"},
+    "unconfirmed": {"reservation_timeout", "missing_evidence"},
+    "denied": {"not_authorized"},
+}
+
+def project(row):
+    outcome, reason = row.get("outcome"), row.get("reason")
+    if (type(outcome) is not str or type(reason) is not str
+            or reason not in ALLOWED.get(outcome, set())):
+        outcome, reason = "diagnostic_error", "unrecognized_event"
+    return {"stage": "reservation", "outcome": outcome, "reason": reason}
+
+if __name__ == "__main__":
+    marker = "PRACTICE_MARKER_42"
+    fixtures = [
+        {"outcome": "confirmed", "reason": "reservation_confirmed",
+         "prompt": marker},
+        {"outcome": "unconfirmed", "reason": "reservation_timeout",
+         "exception.message": marker},
+        {"outcome": "unconfirmed", "reason": f"timeout: {marker}"},
+        {"outcome": "confirmed", "reason": "not_authorized"},
+        {"outcome": "unconfirmed", "reason": {"error": marker}},
+        {"outcome": marker, "reason": "reservation_confirmed"},
+    ]
+    records = [project(row) for row in fixtures]
+    payload = json.dumps(records)
+    assert marker not in payload
+    assert all(set(record) == {"stage", "outcome", "reason"}
+               for record in records)
+    assert records[0]["reason"] == "reservation_confirmed"
+    assert records[1]["reason"] == "reservation_timeout"
+    assert all(record["outcome"] == "diagnostic_error"
+               and record["reason"] == "unrecognized_event"
+               for record in records[2:])
+    assert marker in json.dumps(
+        {key: fixtures[2][key] for key in ("outcome", "reason")})
+    print("Six checks passed: known categories preserved, raw values refused.")
+~~~
+
+**What the output proves.** A successful lookup and a known timeout survive the projection with their different meanings. The approved key containing free text, inconsistent pair, nested object, and unfamiliar outcome all fail closed. The last assertion exhibits the problem with relying on an allowlist of keys alone. In an actual adapter, map known error types to reason codes in trusted application code; do not let the model choose the diagnostic classification. A trace's generated correlation identity can travel in the telemetry envelope under the approved access policy, not as an arbitrary field containing a customer number.
+
+**What it does not prove.** Python here only serializes a local event object. There is no OpenTelemetry SDK, Collector, model or remote exporter in this exercise. For a deployed application, add an integration test that triggers success, timeout, refused access and malformed tool output, and observes each configured logging, tracing and export path. Test both the absence of the marker and the presence of the expected controlled categories. Keep raw exception capture disabled or separately protected according to the actual instrumentation. A negative marker test is a regression check, not proof that every possible private value will be excluded.
 
 ## After listening: diagnose three requests
 
@@ -510,6 +581,8 @@ print("Six checks passed: overlap, gating and incomplete timing.")
 Before running it, say which lookup you would speed up and why. Then replace the latest required finish with the sum of required durations. The first case should fail. The last valid case is another trap: when the reservation starts late, the duration of the longest call no longer tells you when the gate opens. These checks verify how the timeline is interpreted. They do not benchmark a model, warehouse service or trace exporter.
 
 ## Update log
+
+- **29 December 2026:** Explained why approved telemetry keys can still carry private values; added a local controlled-value export check and distinguished it from testing actual instrumentation and destinations.
 
 - **26 December 2026:** Revised the spoken explanation around three distinct incident outcomes, clarified instrumentation and trace boundaries, and removed repeated signal definitions. Existing practice remains unchanged.
 

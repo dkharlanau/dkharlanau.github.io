@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="440" height="560" viewBox="0 0 440 560" role="img" aria-labelledby="title desc">
+<title id="title">Same position, different proposal</title><desc id="desc">In order one the judge selects first, Event. In reversed order two the judge selects first, Poll. Map positions to proposal IDs and hold conflicting preferences for review.</desc>
+<rect width="440" height="560" rx="18" fill="#f1f5fb"/>
+<g font-family="Inter,Arial,sans-serif" fill="#17366a">
+<text x="20" y="32" font-weight="700" font-size="23">Same position, different ID</text>
+<text x="20" y="57" font-size="18">Same texts and criteria</text>
+<rect x="20" y="74" width="400" height="144" rx="12" fill="white" stroke="#9ab3dc"/>
+<text x="36" y="101" font-size="20" font-weight="700">Order 1</text>
+<rect x="35" y="113" width="178" height="55" rx="8" fill="#dce9fc" stroke="#7194c9"/>
+<rect x="227" y="113" width="178" height="55" rx="8" fill="#f5f6f7" stroke="#b7c0d0"/>
+<text x="124" y="136" text-anchor="middle" font-size="16">First</text><text x="124" y="157" text-anchor="middle" font-size="19" font-weight="700">EVENT</text>
+<text x="316" y="136" text-anchor="middle" font-size="16">Second</text><text x="316" y="157" text-anchor="middle" font-size="19" font-weight="700">POLL</text>
+<text x="36" y="195" font-size="19">Select first → EVENT</text>
+<rect x="20" y="231" width="400" height="144" rx="12" fill="white" stroke="#9ab3dc"/>
+<text x="36" y="258" font-size="20" font-weight="700">Order 2 (reversed)</text>
+<rect x="35" y="270" width="178" height="55" rx="8" fill="#dce9fc" stroke="#7194c9"/>
+<rect x="227" y="270" width="178" height="55" rx="8" fill="#f5f6f7" stroke="#b7c0d0"/>
+<text x="124" y="293" text-anchor="middle" font-size="16">First</text><text x="124" y="314" text-anchor="middle" font-size="19" font-weight="700">POLL</text>
+<text x="316" y="293" text-anchor="middle" font-size="16">Second</text><text x="316" y="314" text-anchor="middle" font-size="19" font-weight="700">EVENT</text>
+<text x="36" y="352" font-size="19">Select first → POLL</text>
+<path d="M220 375 V394" stroke="#496ea5" stroke-width="2.8" fill="none"/>
+<path d="M213 386 L220 396 L227 386" stroke="#496ea5" stroke-width="2.8" fill="none"/>
+<rect x="20" y="409" width="400" height="105" rx="10" fill="#fff0df" stroke="#d29a5e"/>
+<text x="220" y="439" text-anchor="middle" font-size="21" font-weight="700">EVENT ≠ POLL</text>
+<text x="220" y="469" text-anchor="middle" font-size="19">Conflicting preferences</text>
+<text x="220" y="496" text-anchor="middle" font-size="20" font-weight="700">Hold for review</text>
+<text x="220" y="542" text-anchor="middle" font-size="17">Consistency is not correctness.</text>
+</g></svg>

@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="340" height="480" viewBox="0 0 340 480" role="img" aria-labelledby="title desc">
+  <title id="title">Read evidence before suggesting a correction</title>
+  <desc id="desc">Case scope and access policy feed the harness, which calls read adapters. The validated observations reach both the facts panel and LLM. The LLM produces a proposed explanation reviewed by an engineer. No production write operation exists in the first release.</desc>
+  <defs><marker id="arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0L7 3.5L0 7Z" fill="#225d9e"/></marker></defs>
+  <rect x="1" y="1" width="338" height="478" rx="16" fill="#f5f8fc" stroke="#b7cce1"/>
+  <g font-family="Arial, Helvetica, sans-serif" fill="#183249">
+    <text x="17" y="28" font-size="18" font-weight="700">Investigation, not execution</text>
+    <rect x="14" y="43" width="312" height="48" rx="9" fill="#fff" stroke="#b7cce1"/>
+    <text x="25" y="62" font-size="15" font-weight="700">Case scope + access policy</text><text x="25" y="80" font-size="12.5">Engineer · system · record · field</text>
+    <path d="M170 91V108" stroke="#225d9e" stroke-width="2" marker-end="url(#arrow)"/>
+    <rect x="14" y="111" width="312" height="48" rx="9" fill="#e8f1fd" stroke="#93b5de"/>
+    <text x="25" y="130" font-size="15" font-weight="700">Harness / fixed workflow</text><text x="25" y="148" font-size="12.5">Check scope · select permitted reads</text>
+    <path d="M170 159V176" stroke="#225d9e" stroke-width="2" marker-end="url(#arrow)"/>
+    <rect x="14" y="179" width="312" height="50" rx="9" fill="#fff" stroke="#b7cce1"/>
+    <text x="25" y="198" font-size="15" font-weight="700">Restricted read adapters</text><text x="25" y="216" font-size="12.5">Source change · target · order · trace</text>
+    <path d="M170 229V246" stroke="#225d9e" stroke-width="2" marker-end="url(#arrow)"/>
+    <rect x="14" y="249" width="312" height="48" rx="9" fill="#e8f1fd" stroke="#93b5de"/>
+    <text x="25" y="268" font-size="15" font-weight="700">Validate evidence envelope</text><text x="25" y="286" font-size="12.5">Reference · time · outcome · value</text>
+    <path d="M170 297V308H84V321" stroke="#225d9e" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+    <path d="M170 308H255V321" stroke="#225d9e" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+    <rect x="14" y="324" width="140" height="63" rx="9" fill="#fff" stroke="#b7cce1"/>
+    <text x="25" y="344" font-size="15" font-weight="700">Facts panel</text><text x="25" y="363" font-size="12.5">Usable without</text><text x="25" y="378" font-size="12.5">the model</text>
+    <rect x="184" y="324" width="142" height="63" rx="9" fill="#fff" stroke="#b7cce1"/>
+    <text x="195" y="344" font-size="15" font-weight="700">LLM</text><text x="195" y="363" font-size="12.5">Explain evidence</text><text x="195" y="378" font-size="12.5">or suggest a read</text>
+    <path d="M84 387V397H170V410" stroke="#225d9e" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+    <path d="M255 387V397H170" stroke="#225d9e" stroke-width="2" fill="none"/>
+    <rect x="14" y="413" width="312" height="48" rx="9" fill="#eff6ff" stroke="#93b5de"/>
+    <text x="25" y="433" font-size="15" font-weight="700">Engineer reviews the result</text><text x="25" y="451" font-size="12.5" fill="#9a3412">No production write in the first release.</text>
+  </g>
+</svg>

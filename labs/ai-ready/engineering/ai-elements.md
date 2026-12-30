@@ -8,7 +8,7 @@ verified: true
 robots: index,follow
 sitemap: true
 last_reviewed: "2026-12-19"
-last_modified_at: "2026-12-24"
+last_modified_at: "2026-12-30"
 review_method: "Source and editorial review; twelve local checks exercise a deterministic tool-call stub. No model, MCP server, warehouse or SAP test was run."
 evidence_review_mode: selective_or_heuristic
 primary_topic: ai-architecture
@@ -76,6 +76,26 @@ The output of a text-generation model is a distribution over possible next token
 There are two stages worth knowing when you run inference. First the service processes the input. Engineers call this prefill. Then it generates the output step by step, a phase called decoding. A longer input can increase the work before the first visible output; a longer response can increase the work after that. The actual timings depend on the implementation, the hardware and any reusable cached computation. This distinction helps explain why two apparently similar requests can feel very different in a chat interface. The [Hugging Face guides to inference](https://huggingface.co/docs/course/en/chapter1/8) and [generation](https://huggingface.co/docs/transformers/llm_tutorial) explain these stages in more detail.
 
 Notice that the model has not changed its weights just because we sent a new question. If we give it a newer stock record next time, we have changed the input, not trained a new model.
+
+## Why a local model needs more memory than its file
+
+Let us stay with the warehouse assistant and imagine running its model on a small computer near the packing area. Before writing the application, we need to know whether the computer can actually run the model while other work is happening.
+
+The learned weights take up memory. An eight-billion-parameter model would need sixteen billion bytes just to represent its weights if every parameter were stored in sixteen bits. If we could use four bits for every parameter, the ideal weight payload would fall to four billion bytes. That is a calculation about the numbers themselves, not the size of a particular downloaded model or its full memory use.
+
+Reducing the precision of those numbers is called quantization. It can make a model practical on a smaller computer. There may be extra information needed to interpret the compressed values, and some weights or calculations may still use higher precision. A particular runtime may even expand compressed data when loading it. Quality and speed can change, so we have to compare the actual formats our computer supports rather than assume that fewer bits always means a faster or equally capable model.
+
+There is another kind of memory to consider. During generation, many transformer runtimes keep information derived from earlier tokens, so they do not need to calculate all of it again at every new step. This is called a key-value cache, or KV cache. Think of it as working notes for an active conversation. It is not the learned memory of the model, and it is not a database containing current warehouse facts.
+
+In one simple serving process, several requests may share the same loaded model weights while retaining their own working state. Longer conversations, larger responses and more active requests can therefore increase memory demand, even though we have not changed the model. Different attention and caching implementations manage that state differently.
+
+Suppose our inference service has a twelve-gibibyte budget. A gibibyte is a unit of memory based on powers of two. In a prepared example, the loaded model occupies five, and we reserve another two for the runtime's other work. Four short requests need half a gibibyte each for their working state. Together they fit. But if every request needs two gibibytes, the total becomes fifteen, above our budget. The same model that starts successfully when we test it alone may be unsuitable for four longer requests at once.
+
+I would use that calculation to decide what to measure. Start the model with the intended format and runtime; check resident and peak memory, response quality, time to the first token and time to finish. Then repeat with the input and output lengths and concurrency the service must support. The actual peak can exceed the simple estimate. On a shared-memory computer, the operating system and other applications are competing for that same physical resource.
+
+If the model cannot be loaded, reducing the context alone may not solve the problem. If it loads but runs out of memory under several requests, decreasing concurrency or limiting the length of accepted work may be more useful than changing the weights again. A smaller context still has to preserve every required fact. Make that choice at the application boundary rather than silently taking evidence away.
+
+That is how an inference runtime fits into our architecture. It provides predictions within a particular resource envelope. The harness still obtains the current stock observation, and the business rule still decides whether the order is ready.
 
 ## What information does the application give the model?
 
@@ -215,9 +235,70 @@ print(f"{len(cases)} checks passed")
 
 You should see twelve checks pass. The four invalid quantity cases must stop before the decision rule, even though the tool reported success. Change the amount already reserved or the maximum age, then predict which outcomes will change before you run the code again. To connect the ideas to the rest of the course, use [Prompt and Context Engineering](/labs/ai-ready/engineering/prompt-context/) for building inputs and [Follow One Request Before You Change the Model](/labs/ai-ready/engineering/observability/) for finding a broken handoff in a running system.
 
+### After listening: estimate a local inference memory budget
+{: #estimate-local-inference-memory }
+
+Use the ideal packed weight payload to compare representations, then use **separately supplied runtime estimates** to plan one serving instance. For example, an eight-billion-parameter model represented entirely with sixteen bits has an ideal payload of 16,000,000,000 bytes (about 14.90 GiB). At four bits the ideal payload is 4,000,000,000 bytes (about 3.73 GiB). Neither figure includes extra format data, unquantized tensors, allocator overhead, activations, working buffers or the cache.
+
+The local exercise assumes a 12 GiB budget for one instance, a 5 GiB loaded model estimate, and 2 GiB reserved for other runtime memory. Active requests use separately supplied KV-state estimates: 512 MiB for a short request, 2 GiB for a longer one. These are practice inputs, not measurements of a real model or computer. A GiB contains 1,024 MiB. Use integer bytes for the arithmetic; reject an unknown estimate rather than treating it as zero.
+
+Save as `inference_memory.py` and run `python3 inference_memory.py`.
+
+~~~python
+MiB, GiB = 2**20, 2**30
+
+def packed_weight_bytes(parameters, bits):
+    if (type(parameters) is not int or parameters <= 0
+            or type(bits) is not int or bits <= 0):
+        raise ValueError("invalid representation")
+    # Round a partial final byte up in an ideal bit-packed payload.
+    return (parameters * bits + 7) // 8
+
+def budget(capacity, resident, reserve, active):
+    amounts = (capacity, resident, reserve, *active)
+    if (any(type(x) is not int or x < 0 for x in amounts)
+            or capacity == 0 or resident == 0):
+        raise ValueError("missing or invalid byte estimate")
+    total = resident + reserve + sum(active)
+    return total, capacity - total, total <= capacity
+
+assert packed_weight_bytes(8_000_000_000, 16) == 16_000_000_000
+assert packed_weight_bytes(8_000_000_000, 4) == 4_000_000_000
+assert packed_weight_bytes(3, 4) == 2
+assert budget(12*GiB, 5*GiB, 2*GiB, ()) == (7*GiB, 5*GiB, True)
+assert budget(12*GiB, 5*GiB, 2*GiB, (512*MiB,)*4) == (
+    9*GiB, 3*GiB, True)
+assert budget(12*GiB, 5*GiB, 2*GiB, (2*GiB,)*4) == (
+    15*GiB, -3*GiB, False)
+assert budget(12*GiB, 5*GiB, 2*GiB, (2*GiB, 3*GiB)) == (
+    12*GiB, 0, True)
+assert budget(12*GiB, 5*GiB, 2*GiB, (2*GiB, 3*GiB+1)) == (
+    12*GiB+1, -1, False)
+assert budget(6*GiB, 5*GiB, 2*GiB, ()) == (7*GiB, -GiB, False)
+
+for args in [
+    (12*GiB, 5*GiB, 2*GiB, (None,)),
+    (12*GiB, 5*GiB, 2*GiB, (-1,)),
+    (12*GiB, 0, 2*GiB, ()),
+    (0, 5*GiB, 2*GiB, ()),
+]:
+    try:
+        budget(*args)
+    except ValueError:
+        pass
+    else:
+        raise AssertionError("invalid memory estimate accepted")
+print("13 memory planning checks passed")
+~~~
+
+Four short requests leave 3 GiB of nominal headroom. Four longer ones exceed the budget by 3 GiB. An exact fit is true **under the arithmetic assumptions**, not a safe runtime configuration. An instance which already exceeds its budget with no active requests is not fixed by reducing concurrency.
+
+The [Transformers quantization guide](https://huggingface.co/docs/transformers/quantization/overview) explains representation and accuracy, and its [cache strategies guide](https://huggingface.co/docs/transformers/en/kv_cache) describes different cache memory behaviors. A real runtime can allocate per-batch working memory, cache blocks or replicas, reuse state, or offload data; measure its peak memory rather than assuming that this additive estimate is a universal sizing law. Keep hardware, model revision, quantization method, token limits and session count in the record. No actual inference was run here. Continue with [Your Self-Hosted LLM Must Learn to Say No](/labs/ai-ready/video-lessons/llm-admission-control/) to decide which requests should wait or be rejected when capacity is constrained.
+
 ## Update log
 
 <ul class="ai-lesson-log" role="list" aria-labelledby="update-log">
+  <li><time datetime="2026-12-30">2026-12-30</time><span>Explained ideal weight payload, quantization and per-request working memory; added local arithmetic checks with explicit runtime assumptions.</span></li>
   <li><time datetime="2026-12-24">2026-12-24</time><span>Expanded the spoken explanation of tokens, attention, inference, context, tool handlers and MCP; added four local cases for invalid stock quantities.</span></li>
   <li><time datetime="2026-12-19">2026-12-19</time><span>Added a technical walk through context, inference, tool execution and result validation, with a diagram and eight offline checks.</span></li>
 </ul>

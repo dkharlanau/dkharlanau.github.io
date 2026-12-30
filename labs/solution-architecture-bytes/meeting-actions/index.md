@@ -23,7 +23,7 @@ status: reviewed
 verified: true
 robots: index,follow
 sitemap: true
-last_modified_at: '2026-12-24'
+last_modified_at: '2026-12-30'
 last_reviewed: '2026-12-16'
 review_method: Agent review of public sources and the proposed design. The scenario and pilot size are illustrative.
   No implementation or measured result is claimed.
@@ -78,12 +78,16 @@ semantic_links:
 
 {% include labs/solution-byline.html %}
 
-A meeting assistant should turn speech into reviewable evidence before it turns it into work. The most important part of the design is not how quickly the model can generate a summary. It is whether the person reviewing that summary can distinguish a suggestion from an actual commitment.
+**Principle: separate what was said, what the AI proposes and what the organisation actually agrees to.** A meeting assistant should turn speech into reviewable evidence before it turns it into work. This separation determines how we design the models, the storage and the approval process.
 {: .journal-lead}
 
-Imagine a project meeting. Someone says that Maya could take responsibility for a migration. Two minutes later Maya explains that she can review the migration plan, but Arun owns the migration. The discussion moves on to another topic. After the meeting, an AI assistant produces a beautifully formatted action list with Maya assigned to perform the migration by next Friday.
+Start with the basic components. A microphone converts sound into a recording. Automatic speech recognition, often called ASR, estimates which words were spoken. It can produce a transcript with time intervals so that a person can return to the sound. The transcript is an interpretation of the recording, not a definitive account of who accepted an obligation.
 
-The list is useful only if it is correct. In this case it combines a suggestion, a correction and a deadline that may never have been agreed. The error becomes more serious if the application automatically creates a task in a shared work system. It would give Maya an obligation that she did not accept. The meeting chair would have to reconstruct the conversation in order to correct it.
+A large language model, or LLM, has a different job. It can read that transcript and suggest a short list of decisions, actions and open questions. It does not need access to the project management system to do this. The application around the model selects the material, checks the response, stores versions and presents the evidence. That surrounding application, not the model, controls what the user can approve or export.
+
+Picture a review of a data migration. Early in the meeting a colleague suggests that the business analyst could run the migration. Two minutes later the analyst offers to review the plan and explains that the migration itself belongs to the integration team. Nobody from that team confirms the assignment. After the meeting an assistant produces an action list saying that the analyst will run the migration next Friday.
+
+The error is not just the wrong name. There are two distinct pieces of work, and a suggestion was transformed into a commitment. Even a perfect transcript would not be enough if the extraction step misunderstands the conversation. If the output goes directly into a task system, the organisation could begin planning around an obligation that has never been accepted.
 
 The [UK government's account of Minute]({{ page.source_links[0].url }}) describes using AI to take meeting notes in public service contexts. Our proposal concerns a considerably smaller tool for a project team: an authorised recording, a laptop, an offline speech-recognition model and a local language model. The purpose of the example is to explore the process from recording to reviewed action list. We are not claiming that this tool has been deployed or that the government's results apply to it.
 
@@ -117,26 +121,36 @@ For a longer recording, we may divide the transcript into chunks so the model ca
 
 Local processing is an architectural choice, not a complete privacy guarantee. Preload the selected models from verified sources, test that the application runs with the network disconnected, and keep working data under the user's permitted account. Consider temporary files, crash recovery, backups and any optional telemetry. If the chair deletes working audio under the approved retention policy, the application should explain what was removed and which authorised records remain. A managed shared system may provide stronger organizational retention and access controls than a badly configured laptop. The decision depends on the actual environment and policy.
 
-## What happens to Maya’s task?
+## What happens when responsibility changes?
 {: #walkthrough}
 
-Return to the migration discussion. The initial suggestion appears in segment twelve. It should be recorded as a proposal rather than an assigned obligation. The correction in segment nineteen identifies two different pieces of work: Maya offers to review the plan, while responsibility for the migration is attributed to Arun.
+Return to the migration discussion. The initial suggestion appears in segment twelve. It should be recorded as a proposal rather than an assigned obligation. The correction in segment nineteen identifies two different pieces of work: the analyst offers to review the plan, while responsibility for running the migration is attributed to the integration team.
 
 <figure class="atlas-process-map" aria-labelledby="case-flow">
   <figcaption id="case-flow">Two statements about the same migration</figcaption>
   <ol class="atlas-process-map__steps">
-    <li><strong>Segment 12</strong><span>A suggestion</span><small>Keep the exact words about Maya. An assigned owner would be premature.</small></li>
+    <li><strong>Segment 12</strong><span>A suggestion</span><small>Keep the exact words about the suggested owner. An assigned owner would be premature.</small></li>
     <li><strong>Segment 19</strong><span>A correction</span><small>Retrieve both spans. Record plan review and migration as separate proposed actions.</small></li>
-    <li><strong>Chair</strong><span>Check Arun</span><small>Ask whether Arun accepted. Keep ownership unresolved if nobody can show the commitment.</small></li>
+    <li><strong>Chair</strong><span>Check acceptance</span><small>Ask whether an authorised integration-team representative accepted. Keep ownership unresolved if nobody can show the commitment.</small></li>
     <li><strong>Export</strong><span>Reviewed minutes</span><small>Save the plan review if confirmed. Leave a visible question about the migration. No ticket is created.</small></li>
   </ol>
 </figure>
 
 {% include labs/solution-choice.html %}
 
-The application should show both passages so the chair can verify the distinction. Arun is mentioned, but we have not yet heard whether he explicitly accepted responsibility or whether the chair authorised the assignment according to the meeting's rules. The minutes can preserve the question rather than making an unsupported claim. If the chair confirms Maya's plan review and leaves Arun's migration assignment unresolved, those decisions should remain visible in the resulting notes.
+The application should show both passages so the chair can verify the distinction. The integration team is mentioned, but we have not yet heard whether its representative accepted responsibility or whether the chair authorised the assignment under the meeting's rules. The minutes can preserve the question rather than making an unsupported claim. If the chair confirms the analyst's plan review and leaves the migration assignment unresolved, those decisions should remain visible in the resulting notes.
 
-Now imagine the chair corrects the action list and saves the project. The next extraction attempt runs after a transcription correction. It may produce the same mistaken assignment again. An AI regeneration must not overwrite an approved human edit merely because the new text is different. Save model proposals separately from reviewed actions, tied to their source and extraction versions. Show the proposed differences for review. Only an explicit chair decision updates the accepted record.
+The important technical question is how to connect a correction to an earlier action. Two actions may use almost identical words. Reviewing a migration plan, approving that plan and performing the migration are different commitments. A system that groups every sentence containing the word migration may lose one of them. A model can suggest which pieces of evidence belong together, but only a confirmed relationship may revise an accepted record.
+
+I would give each meeting a stable identifier. Each candidate action also needs its own identifier, and the accepted record needs a revision. Those identifiers are owned by the application. They are not generated anew from the latest wording on each run. A transcript segment reference should include the meeting and transcript revision, not just the number nineteen. A segment can change when the recogniser splits the audio differently. Without the revision, a reviewer might open an unrelated passage even though the segment number still exists.
+
+Now follow the review of the migration plan. The chair listens to the evidence and accepts the analyst's offer. The application saves revision one of that action. The other action, running the migration, remains a separate unresolved candidate. A later transcription pass discovers a wrongly recognised word. It creates a new transcript version and a new extraction proposal. The previously accepted review still exists, linked to the earlier evidence. The new proposal is not yet an approved correction.
+
+This is why I prefer two records rather than one editable summary. The first is a history of generated proposals with references to the transcript version. The second is the accepted action with its own revision and evidence references. The chair can confirm a new version, but only after seeing what it changes. When the evidence changes, the interface can indicate that a fresh review is needed. It should not silently mark the old approval as approval of the new words.
+
+There is a simple way to build that boundary on a laptop. A SQLite database can store both records. The application validates the proposed changes and opens a transaction for the approval. Its update requires the exact meeting, action identifier and accepted revision shown to the reviewer. If another reviewer has already changed the action, the condition fails. The first reviewer must read the new version rather than overwrite it. This is a form of optimistic concurrency control. The [SQLite transaction documentation](https://sqlite.org/lang_transaction.html) explains the underlying transaction behaviour; SQLite does not supply the business approval rule for us.
+
+The same distinction applies to exporting. An approved version of the plan review permits precisely that record to enter a proposed export, not every later extraction about the migration. If the exported action already exists and the chair changes it, the system must reconcile that change with the existing external task. It must not treat each revision as a completely new obligation. For the local prototype I would stop before that integration and keep the evidence visible.
 
 If the organisation later wants to export approved minutes into a shared task system, create a separate integration boundary. It must know which actions are approved, the intended recipient, the action identity and the version of the accepted task. If the task export succeeds but the reply is lost, retrying should not create a second task where the target contract allows reliable reconciliation. Until that design has been verified, produce a reviewable local action list rather than automatically creating tickets or notifying people.
 
@@ -151,8 +165,45 @@ If most of the benefit comes from searchable timestamps and accurate speech reco
 
 Remember the sequence: speech, evidence, agreement. Recognition tells us what was probably said. Evidence lets a reviewer return to the source. Agreement determines whether it belongs in the official record. The value of the assistant is making that last decision easier for the human, not making it on their behalf.
 
-**After listening: Keep the correction and the approval.** Review the two statements about Maya, then decide which candidate can be confirmed and which one needs further evidence. Try a regenerated action that would overwrite an earlier approved correction, and an export without authorization. Ten local prepared evidence and export-authority checks passed. No audio was generated or recorded, no transcription or LLM inference was run, and no ticket was created.
+**After listening: Keep the correction and the approval.** Review the two statements about the migration, then decide which candidate can be confirmed and which one needs further evidence. Try a regenerated action that would overwrite an earlier approved correction, and an export without authorization. Ten local prepared evidence and export-authority checks passed. No audio was generated or recorded, no transcription or LLM inference was run, and no ticket was created.
+
+## Check the exact approval boundary
+
+This local Python example checks a simplified approval predicate, not the speech models, SQLite implementation or task export. Each proposal carries its meeting, action, transcript revision and segment. The reviewer must approve the exact proposal and current accepted revision. The application, not the model, supplies the trusted approval and current record. An unmatched reference or stale revision means hold.
+
+~~~python
+def can_accept(current, proposal, approval, evidence):
+    meeting, action, revision = current
+    pm, pa, transcript, segment, candidate = proposal
+    return (
+        (pm, pa) == (meeting, action)
+        and (pm, transcript, segment) in evidence
+        and approval == (
+            meeting, action, revision, transcript, segment, candidate
+        )
+    )
+
+
+current = ("M1", "review", 1)
+evidence = {("M1", "T1", 19), ("M1", "T2", 19)}
+proposal = ("M1", "review", "T1", 19, "P1")
+approval = ("M1", "review", 1, "T1", 19, "P1")
+assert can_accept(current, proposal, approval, evidence)
+assert not can_accept(("M1", "run", 1), proposal, approval, evidence)
+assert not can_accept(("M2", "review", 1), proposal, approval, evidence)
+assert not can_accept(("M1", "review", 2), proposal, approval, evidence)
+assert not can_accept(current, ("M1", "review", "T2", 19, "P1"), approval, evidence)
+assert not can_accept(current, ("M1", "review", "T1", 19, "P2"), approval, evidence)
+assert not can_accept(current, proposal, None, evidence)
+assert not can_accept(current, proposal, approval, set())
+assert not can_accept(current, proposal, approval, {("M2", "T1", 19)})
+assert not can_accept(current, proposal, approval, {("M1", "T1", 12)})
+print("10 exact approval checks passed")
+~~~
+
+The candidate identifier represents an immutable proposal whose full content the reviewer has seen. In a real application, verify that immutability, reviewer authority, source availability and the conditional database write in the same controlled approval operation. If evidence becomes unavailable, the approved record and its provenance do not become proof that the audio can still be replayed. Test those boundaries separately.
 
 ## Update log
 
+- **30 December 2026:** Clarified ASR, LLM and application responsibilities before the example; separated action identity, transcript revisions and exact approval, added a local acceptance predicate.
 - **24 December 2026:** Expanded narrated local transcription, evidence and correction workflow, privacy boundary and approved export.

@@ -116,11 +116,11 @@
           "improve"
         ]
       ],
-      "excerpt": "But I would want to know where the information needed for the answer was lost. If the model never received the right document, a change of model is an expensive way to avoid looking at the actual problem.",
+      "excerpt": "Search relevance, business applicability and the final interpretation are three separate engineering problems. A better language model can help with the last one, but it cannot reliably reconstruct an authoritative fact that never reached its input.",
       "check": "Did the decisive passage reach the model, including the exception to the rule?",
       "url": "https://dkharlanau.github.io/labs/ai-ready/video-lessons/retrieval-before-model-upgrade/#fix-retrieval-before-buying-a-smarter-model",
       "title": "Fix Retrieval Before Buying a Smarter Model",
-      "last_reviewed": "2026-12-19"
+      "last_reviewed": "2026-12-30"
     },
     {
       "question": "When should I use an API or an event?",

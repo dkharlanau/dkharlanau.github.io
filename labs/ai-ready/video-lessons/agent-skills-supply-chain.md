@@ -10,9 +10,9 @@ robots: index,follow
 sitemap: true
 last_reviewed: 2026-12-12
 evidence_review_mode: selective_or_heuristic
-review_method: "Agent page-level editorial review: Review dependency closure, isolation, mock-data test and egress controls; reported investigations remain speaker-attributed. Original recordings were not independently rechecked; no live SAP or vendor experiment claimed."
+review_method: "Agent page-level editorial review: Review dependency closure, isolation, mock-data test and egress controls; reported investigations remain speaker-attributed. Reviewed the Agent Skills format, pip secure installation guidance, SLSA v1.2 and July 2026 MCP security principles; rechecked the existing declared-scope fixture. Original recordings were not independently rechecked; no live SAP, package execution or vendor experiment claimed."
 search_intent: "assess AI agent skills as software supply chain dependencies"
-last_modified_at: 2026-12-24
+last_modified_at: 2026-12-30
 hide_global_cta: true
 tags: [ai, skills, supply-chain, security, prompt-injection, sandbox, video-learning]
 career_impact: mapped
@@ -45,71 +45,67 @@ semantic_links:
 ---
 # A Skill File Is Not a Security Review
 
-You download an AI skill that promises to compare two spreadsheets. It contains a nicely written instruction file, a few examples, and a small script. You give it two exports from your company and run it.
+The principle of a trustworthy agent skill is to separate instructions from authority. A skill describes how to perform a task. It does not establish that every operation mentioned in the instructions is trustworthy or permitted. Before supplying real business data, we need to understand both what the skill asks the agent to do and what the application actually allows it to do.
 
-Here's my question. Do you know which files that script can open?
+First, let's understand what a skill is. In the Agent Skills format, it is a folder with a file called SKILL.md. That file contains a name, a description and instructions. It may also point to reference documents, templates or supporting scripts. Think of it as a small instruction manual for a repeated job that the agent can load when it needs it. We do not have to place every procedure in the general instructions of the application.
 
-The instructions may say that it only needs the two exports. But the program that runs the script might have permission to read much more than that. Today I'd like to talk about agent skills as executable software. We'll follow a simple example and work out what needs to be reviewed before we install or run one.
+Depending on the application, the description can help select a relevant skill. The agent can then read the detailed procedure and ask for additional resources as needed. Loading information in stages is known as progressive disclosure. It helps manage how much context the model receives. However, deciding to read a relevant procedure does not give the model or the application more authority. Discovery and permission are separate decisions.
+
+We need to distinguish a skill from a tool. A tool is a capability that the application exposes to the model, such as reading an approved file or querying an inventory service. It may be implemented directly in the application, by a local process or by a service reached through a protocol such as the Model Context Protocol, or MCP. A skill can describe when and how to use that tool. It can also contain a script, which is an executable program if the application chooses to run it. The file that explains the procedure is not the component that executes it.
+
+Follow the execution path. The model interprets the instructions and proposes an action. The harness receives the proposed action, checks it against the application's rules, and passes permitted arguments to a tool handler. If the tool runs a local command, a process actually executes that command. If the tool invokes a remote service, the service executes its own code. The operating system, application and relevant receiving service determine the effective access rights. The model's description of those rights cannot replace those controls.
+
+A skill can therefore introduce two different security problems. Text may persuade an agent to propose an operation outside the requested job. Executable code may perform operations that the agent did not explicitly describe. Both cases matter. Inspecting only the instructions leaves the second problem unanswered; inspecting only a helper script leaves the first unanswered. Equally, a harmless instruction file does not make an unreviewed tool trustworthy.
+
+That is why I approach a skill as a software dependency with a particular execution boundary. Start with the smallest set of capabilities needed for the business task. Then determine whether this package is needed at all.
 
 ## The comparison that took a detour
 
-Let's say an inventory analyst needs to compare two reports: one taken before a stock count, and one after it. Every row has a part number and a quantity. The analyst wants to see what changed.
+Take an inventory reconciliation task. We have one report taken before a stock count and another after it. Each contains a part number and a quantity. The objective is to identify changes and records that need investigation. A deterministic comparison can match the part numbers, calculate differences and flag duplicate keys instead of quietly choosing one quantity. A language model can help explain those results, but it is not necessary to perform the arithmetic.
 
-It's a straightforward task. We match the rows by part number, compare the quantities and note the parts which only appear in one report. If we see the same part number twice, we need to understand why before using it.
+We could build this as one reviewed function. An inventory skill might use that function, contain instructions for handling exceptions and provide a template for the final report. That is a limited addition. It can improve consistency without introducing a new executable program. The same instruction file could instead tell the agent to install a package, run a separate helper, or use a remote analysis service. Those versions may look almost identical when we read the front page. Their dependencies and access requirements are very different.
 
-I might write a small Python script to do the comparison. A language model could then turn the results into a clear explanation, especially if the analyst wants help understanding several types of differences.
+For the local version, we can trace the reading operation to an existing tool that accepts just the two selected files. For the version that runs a program, ask what the process can access beyond the named inputs. If the process inherits access to the entire documents folder, it is capable of opening other documents whether the skill mentions them or not. If it inherits environment variables containing credentials, the program might be able to use those credentials. An unexpected access may be caused by a programming mistake, not a malicious author. Either way, unnecessary access increases the consequences of a failure.
 
-But suppose a colleague has already prepared a skill which does this. In an agent application, a skill is a way to package instructions and supporting resources for a repeated task. It may contain only text. It may tell the agent to use tools already available in the application. Or it may include a helper program that the application can run.
+The remote version introduces another boundary. It could send the reports to a service and receive a comparison. We then have a data sharing decision, a service identity and a receiving application with its own behavior. A local read restriction does not stop the system from sending permitted data to a remote destination. The application must decide whether that transmission is authorized. The fact that the service advertises a useful capability does not supply the business approval to send those files.
 
-Those are important differences. For instance, imagine that the instructions say to load the first report, run the comparison helper and write a summary. The agent reads those instructions. Its model proposes running the helper. The application passes the request to a process that can execute a program, often called a runner.
-
-The runner is the part that actually opens files and writes the report. So the question I'd ask is not only what the model was told to do. I'd ask what the runner is allowed to do.
-
-If it can read your entire documents folder, that access exists whether the skill needs it or not. If it has permission to contact external services, an instruction saying to compare local files does not enforce a network restriction. This can be a problem even with a well-intentioned piece of code. We may simply have given it more access than the author expected it to have.
+Before installing anything, I would compare these designs to the actual need. If all we need is a calculation on two local files, our existing reviewed function is often the simpler option. The reusable instructions can still guide the agent in preparing inputs and explaining results. A skill should earn its additional dependencies by delivering a useful capability that the simpler solution does not provide.
 
 ## Make the first run deliberately small
 
-Take a look at two versions of our inventory skill. The first has a Markdown file with instructions and uses a Python function we already maintain. The second contains almost the same Markdown, but starts by downloading a package and installing a few dependencies.
+The next question is how we know which software we are reviewing. A dependency is something the program relies on, such as a Python package or a helper executable. That dependency may load other packages. The complete set of relevant components is often called the dependency closure. A review that checks only the first helper can miss code that its installation or execution brings into the environment.
 
-I wouldn't review those two packages in the same way.
+Separate installation from normal use. A package installation may itself execute code or generate files, before we have compared a single spreadsheet. In a Python environment, a requirements file can describe packages and a lock file can record selected versions. That is useful for repeatability, but a version name alone does not identify all the bytes that will actually run. Builds for different platforms may use different archives, and a package may load further components. The review should identify the exact relevant artifacts and how they are resolved.
 
-The second version introduces an installation step. Even before the comparison runs, something can change the environment. So I would follow the path from that line in the instructions to the actual code being executed. Which script runs? Does it install an external library? Does our review identify the exact version and the files that will be used?
+A cryptographic hash is a compact value calculated from bytes. If we compare a downloaded file against a previously trusted hash, we can detect a mismatch between the expected file and the file we received. Python's package installer, pip, provides a hash-checking mode that requires hashes for the complete requirements in that installation. Used with a carefully prepared dependency set, this can help prevent an unreviewed package artifact from being substituted. It does not tell us that the reviewed package is harmless. Copying a hash from an untrusted download next to that same download is not independent evidence of its origin.
 
-A lock file, for example, can record dependency versions selected for an installation. That helps keep later installations consistent. It doesn't mean those dependencies are safe. Similarly, a cryptographic hash can help establish whether a reviewed file matches the file we're about to run; it cannot tell us if the original file was written responsibly.
+Provenance answers a related question: where did the artifact come from, and how was it produced? A build system can publish a verifiable statement, called an attestation, connecting a particular output to its build process and inputs. SLSA, pronounced salsa, is a software supply chain framework. It describes how consumers can verify that a provenance statement is associated with the artifact and matches trusted build expectations. A signature from an unexpected builder does not become trustworthy simply because it is a signature. Nor does verified provenance prove that the code's behavior is appropriate for our task. The source, the exact artifact and the expected build process each need their own assessment.
 
-The useful distinction is between identifying the material and evaluating its behavior. We need both. If the package downloads code each time it runs, I would want to know what specific material is fetched and executed before allowing access to company data. A colleague's successful run last Tuesday might not be evidence about today's version.
+For our inventory comparison, I would prepare and review the required artifacts without granting access to the real exports. The installation environment can be separate from the environment that later runs the comparison. If the reviewed package can work offline, we can provide its checked dependencies locally and deny outgoing network traffic during execution. If the package has an essential network dependency, that changes the design. We need to decide which destination is required, what data is sent and which credential is appropriate, rather than opening unrestricted network access for convenience.
 
-Now imagine that we have reviewed the helper. How could we try it with a meaningful limit on what it can affect?
+Now define a first trial. Prepare two small inventory reports with made-up entries. Part A twelve has ten units in one report and eight in the other. A second part appears twice in the same report. We know before running the comparison that the result should show a reduction of two units and a duplicate-key issue. Both tests matter because a program that calculates a difference correctly could still give a misleading result when a row is repeated.
 
-I would prepare a new folder with two small made-up inventory exports and another empty folder for the result. One sample part, A twelve, has ten units in the first file and eight in the second. Another part appears twice in the same file. We know what the program should report before we run it.
+The runner receives only those approved inputs, an output location and the minimum ability to execute the reviewed helper. It does not need a production account, access to unrelated directories or the ability to send data to the internet. A sandbox is an execution environment with enforced restrictions. A temporary folder with a reassuring name is not a sandbox. A virtual environment that isolates Python packages is also not necessarily a security boundary: a program running inside it may still have the ordinary file and network privileges of its process.
 
-The execution environment should restrict the helper to the approved inputs and output location. The test doesn't need real credentials or network access, so don't give it those capabilities. An isolated process or sandbox is useful when it actually enforces these restrictions. A directory name ending in test does not itself create isolation.
+Apply the same scope at every relevant tool. If the comparison helper cannot read a document but the model can ask an unrestricted file tool to read it instead, we have not protected that document. A remote tool needs its own authorization checks because a local process boundary cannot control the remote service's internal behavior. The July 2026 MCP specification explicitly describes the need for caution even with tool descriptions and annotations. The host must implement the authorization and consent flow; merely using a standardized connection does not provide that enforcement.
 
-This matters in practical agent work. You may have a tool that can execute a shell command, read a repository, or interact with a shared drive. Every one of those capabilities has an access boundary. If the agent can choose another unrestricted tool to reach the same data, we haven't enforced the restriction consistently.
-
-What happens after the test runs? I expect the report to show a reduction of two units for A twelve. I also expect a duplicate warning for the other part. If we get the right numerical answer, that proves only one part of the test.
-
-I also want to inspect what the helper executed, what files it opened and where it produced the result. If the environment records attempted access outside the allowed area, those events are worth looking at too. An unexpected network request, for example, is a reason to investigate. It isn't enough evidence to accuse the author of a malicious intention.
-
-There is also a less obvious information boundary. A malformed line in one of our business exports may contain details the analyst doesn't need in the report. If the helper simply copies the entire line into a general error log, we may expose more information than necessary. I'd rather keep a safe record reference and describe the reason that the line needs review. This is something we can plan before using real business data.
+One other input deserves attention. A spreadsheet cell or a document can contain text. When the model reads it, that text may resemble instructions. A comment such as a request to send the report to an external address is still data from a business record; it is not a new request from the authenticated user. Keep document content separate from trusted application policy. The comparison requires quantities and identifiers, not the authority to follow instructions contained in a cell.
 
 ## Decide what the test actually bought you
 
-I'd keep a small review record alongside the skill. It should say what exact version was reviewed, which helper and dependencies execute, which inputs are allowed, which output is expected, and how the execution environment enforces its restrictions.
+A correct numerical report is one part of the evidence. I also want to know whether the run stayed within its permitted boundary. What executable was started? Which input files did it open? Which files did it write? Did it try to contact a network service? Did it create a configuration change that could survive beyond the trial? The review plan identifies the expected behavior. Runtime observations tell us what happened in the paths we exercised.
 
-Think about why that record is useful when the skill changes. Someone improves the comparison algorithm and replaces the helper, but the Markdown instructions stay the same. Or somebody decides to run it from a different environment with a much wider set of file permissions.
+Not every action is observable in every environment. A process trace may show a network connection without showing the business information transmitted. A file log may record a path without telling us whether the file's contents were later exposed. Do not fill those gaps with assumptions. If a channel matters to the security decision, the relevant restriction needs to be demonstrably enforced, not simply absent from a log. An attempt blocked by policy is useful evidence that the particular operation was refused. It is not proof that all possible attempts will be refused.
 
-The previous test may still be perfectly valid for the old combination of code and runner. We need fresh evidence for the changed combination. This is why I would treat the skill, the helper, the dependencies and the execution boundary as one thing to review.
+There is a trade-off in how much evidence we collect. Logging the contents of each inventory row could help a developer diagnose duplicate keys. It could also put unnecessary business data in a log used by people outside the reconciliation team. Prefer a protected reference to the record and a limited error description. Establish who can access diagnostic information and why before widening the trial. Observability itself introduces access and retention decisions.
 
-The small exercise on my website lets you check whether a recorded setup contains the required evidence for a constrained trial. It's a useful way to reason about the decision, but it doesn't execute the helper or establish that an operating system is enforcing the stated permissions. For a production solution, you still need to validate the actual runner.
+What should happen when the skill is updated? Keep the approval linked to the reviewed instructions, executable artifacts, relevant dependency versions, runner configuration and tool grants. If the instructions remain unchanged but the script is replaced, the old review no longer establishes the new behavior. If the script is identical but the runner now has a production credential or a wider set of tools, the old execution boundary is no longer the boundary we tested. Either change is a reason to reassess the affected scope. A previously passed test is evidence about a particular combination of material and conditions, not permission to run any later combination.
 
-Let's finish by going back to the inventory analyst. Her task was just to understand which parts changed after a stock count. Maybe the little local Python comparison already does everything she needs, and the agent adds a convenient explanation. If another package offers genuine additional value, we can evaluate that package with a precise boundary. We don't have to make a choice between trusting all skills and rejecting all skills.
+The local exercise after this lesson checks whether a declared plan contains the expected versions, file operations and network scope for a restricted trial. A request for a different helper version or another output location is held for review. An unstated network requirement is different from a known empty network allowance. These are checks on a plan. The code does not run the skill or create operating-system restrictions. We deliberately keep that distinction visible, so nobody will mistake a successful checklist for a security certification.
 
-Before I would approve one for a business workflow, I'd like to be able to describe the entire route in plain words: what the agent reads, what program actually runs, what that program can reach and what evidence we're going to collect.
+In an architecture review, I would ask for four pieces of evidence: what the model reads, what executes, what those components can reach, and what we observed at the boundary. The answer may lead us back to a very small local function rather than an elaborate agent package. That is a good result if the inventory comparison still meets its objective. If the larger package is justified, we can grant the required capabilities in stages, after we have checked the specific risks.
 
-Try this on the next skill you consider installing. Find the first executable action behind the instruction file, then check which component controls its access. If you cannot answer either question yet, you have located the next part of your review.
-
-In the next episode, we'll move from an isolated comparison task to an enterprise support incident. We'll see what a useful AI teammate might do without needing the power to change production.
+A reusable skill can be valuable. It can capture an expert's procedure, improve the quality of an agent's proposals and reduce the amount of context needed for each request. Its value comes from better instructions, not from giving it more privileges. Treat the instructions as guidance, the runnable material as software and every access decision as the responsibility of the system that owns the resource. That is a principle we can carry from a spreadsheet comparison to a production support assistant, where the consequences of unnecessary authority become much larger.
 
 ---
 
@@ -125,6 +121,8 @@ Close the article and take about a minute to answer aloud in English. A spreadsh
 </details>
 
 **Source:** Roey Ben Chaim (Zenity / MATS Fellowship), *“You Can't Tell What an Agent Skill Will Do by Reading It”*, AI Engineer, 10 November 2026 (14 min). [Detailed talk notes and chapters](https://www.qabash.com/bash-tv/74559) · [AI Engineer channel](https://www.youtube.com/@aiDotEngineer).
+
+**Technical references (checked 30 December 2026):** [Agent Skills specification](https://agentskills.io/specification) (folder structure and instructions); [pip secure installs](https://pip.pypa.io/en/stable/topics/secure-installs/) (hash-checking and dependencies); [SLSA v1.2 artifact verification](https://slsa.dev/spec/v1.2/verifying-artifacts) (artifact identity, trusted builders and provenance expectations); [Model Context Protocol, 28 July 2026](https://modelcontextprotocol.io/specification/2026-07-28) (tool trust and host authorization boundaries). These sources support the engineering distinctions, not a claim that a particular skill or runtime is secure.
 
 ## Why the first file is not the whole story
 
@@ -239,6 +237,7 @@ Run `python3 review_scope.py`. The first plan is only eligible for a restricted 
 ## Update log
 
 <ul class="ai-lesson-log" role="list" aria-labelledby="update-log">
+  <li><time datetime="2026-12-30">2026-12-30</time><span>Rebuilt the spoken lesson around the difference between skill instructions and authority, portable dependencies, provenance, runtime boundaries and restricted tests. Added current primary references; rechecked the existing local scope fixture.</span></li>
   <li><time datetime="2026-12-24">2026-12-24</time><span>Reworked the read-aloud narrative for the solo episode; retained the practical lesson and stable URL. <a href="https://github.com/dkharlanau/dkharlanau.github.io/pull/740">Publication record</a>.</span></li>
   <li><time datetime="2026-12-19">2026-12-19</time><span>Rewrote the comparison example and added a local decision exercise that does not execute a package.</span></li>
   <li><time datetime="2026-12-18">2026-12-18</time><span>Expanded the spoken lesson with a spreadsheet comparison, a dependency review and a small test with explicit access limits.</span></li>

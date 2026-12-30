@@ -9,11 +9,11 @@
           "url": "/labs/ai-ready/video-lessons/agent-harness-rebuild/",
           "source": "labs/ai-ready/video-lessons/agent-harness-rebuild.md",
           "stop_before": "After listening",
-          "words": 1479,
-          "minutes_low": 10,
-          "minutes_high": 13,
+          "words": 2165,
+          "minutes_low": 14,
+          "minutes_high": 19,
           "number": 1,
-          "teaches": "Choose a deterministic workflow or a bounded agent for an ambiguous warehouse request.",
+          "teaches": "Distinguish model interpretation, workflow, agent, harness and tool execution; choose the smallest reliable design.",
           "educational_level": "Beginner"
         },
         {
@@ -21,11 +21,11 @@
           "url": "/labs/ai-ready/video-lessons/safe-multi-agent-handoffs/",
           "source": "labs/ai-ready/video-lessons/safe-multi-agent-handoffs.md",
           "stop_before": "After listening",
-          "words": 1415,
-          "minutes_low": 9,
-          "minutes_high": 12,
+          "words": 2191,
+          "minutes_low": 15,
+          "minutes_high": 19,
           "number": 2,
-          "teaches": "Recover a lost tool reply without repeating an action blindly.",
+          "teaches": "Recover an uncertain action using operation identity, authoritative status and a bounded retry guarantee.",
           "educational_level": "Beginner"
         },
         {
@@ -33,9 +33,9 @@
           "url": "/labs/ai-ready/video-lessons/agent-identity-delegation/",
           "source": "labs/ai-ready/video-lessons/agent-identity-delegation.md",
           "stop_before": "After listening",
-          "words": 1414,
-          "minutes_low": 9,
-          "minutes_high": 12,
+          "words": 2288,
+          "minutes_low": 15,
+          "minutes_high": 20,
           "number": 3,
           "teaches": "Separate requester identity, execution identity and the authority to act.",
           "educational_level": "Beginner"
@@ -45,11 +45,11 @@
           "url": "/labs/ai-ready/video-lessons/agent-skills-supply-chain/",
           "source": "labs/ai-ready/video-lessons/agent-skills-supply-chain.md",
           "stop_before": "After listening",
-          "words": 1389,
-          "minutes_low": 9,
-          "minutes_high": 12,
+          "words": 2304,
+          "minutes_low": 15,
+          "minutes_high": 20,
           "number": 4,
-          "teaches": "Inspect the executable dependencies and permissions behind an agent skill.",
+          "teaches": "Separate skill guidance from tool authority; verify executable dependencies, provenance and runtime boundaries.",
           "educational_level": "Beginner"
         },
         {
@@ -57,11 +57,11 @@
           "url": "/labs/ai-ready/video-lessons/ai-oncall-sap-ams/",
           "source": "labs/ai-ready/video-lessons/ai-oncall-sap-ams.md",
           "stop_before": "After listening",
-          "words": 1400,
-          "minutes_low": 9,
-          "minutes_high": 12,
+          "words": 2590,
+          "minutes_low": 17,
+          "minutes_high": 23,
           "number": 5,
-          "teaches": "Define evidence and stop conditions for each level of SAP support autonomy.",
+          "teaches": "Separate read-only evidence collection, LLM interpretation and action authority; verify the scope, age and outcome of each observation.",
           "educational_level": "Intermediate"
         },
         {
@@ -69,11 +69,11 @@
           "url": "/labs/ai-ready/video-lessons/llm-admission-control/",
           "source": "labs/ai-ready/video-lessons/llm-admission-control.md",
           "stop_before": "After listening",
-          "words": 1345,
-          "minutes_low": 9,
-          "minutes_high": 12,
+          "words": 2502,
+          "minutes_low": 17,
+          "minutes_high": 22,
           "number": 6,
-          "teaches": "Choose a request admission policy under limited model capacity.",
+          "teaches": "Separate admission from scheduling; use workload, prompt backlog, memory limits and task deadlines to protect useful completions.",
           "educational_level": "Intermediate"
         },
         {
@@ -81,11 +81,11 @@
           "url": "/labs/ai-ready/video-lessons/decision-models-before-llms/",
           "source": "labs/ai-ready/video-lessons/decision-models-before-llms.md",
           "stop_before": "After listening",
-          "words": 1475,
-          "minutes_low": 10,
-          "minutes_high": 13,
+          "words": 2475,
+          "minutes_low": 17,
+          "minutes_high": 22,
           "number": 7,
-          "teaches": "Choose rules, a classifier or an LLM according to the decision and evidence needed.",
+          "teaches": "Choose rules, classifiers or bounded LLM investigations; distinguish probability calibration, evidence and decision authority.",
           "educational_level": "Intermediate"
         },
         {
@@ -105,11 +105,11 @@
           "url": "/labs/ai-ready/video-lessons/retrieval-before-model-upgrade/",
           "source": "labs/ai-ready/video-lessons/retrieval-before-model-upgrade.md",
           "stop_before": "After listening",
-          "words": 1497,
-          "minutes_low": 10,
-          "minutes_high": 13,
+          "words": 2620,
+          "minutes_low": 18,
+          "minutes_high": 23,
           "number": 9,
-          "teaches": "Diagnose retrieval and evidence quality before replacing a language model.",
+          "teaches": "Distinguish retrieval, applicability and interpretation; test hybrid ranking and preserve compatible query/index pairs.",
           "educational_level": "Intermediate"
         },
         {
@@ -129,9 +129,9 @@
           "url": "/labs/ai-ready/video-lessons/evidence-for-every-data-cell/",
           "source": "labs/ai-ready/video-lessons/evidence-for-every-data-cell.md",
           "stop_before": "After listening",
-          "words": 1876,
+          "words": 1957,
           "minutes_low": 13,
-          "minutes_high": 16,
+          "minutes_high": 17,
           "number": 11,
           "teaches": "Trace one approved data correction through execution evidence and current observations; distinguish uncertainty, conflict and later changes.",
           "educational_level": "Intermediate"
@@ -141,11 +141,11 @@
           "url": "/labs/ai-ready/video-lessons/hybrid-ai-review-for-data-changes/",
           "source": "labs/ai-ready/video-lessons/hybrid-ai-review-for-data-changes.md",
           "stop_before": "After listening",
-          "words": 1384,
-          "minutes_low": 9,
-          "minutes_high": 12,
+          "words": 2439,
+          "minutes_low": 17,
+          "minutes_high": 21,
           "number": 12,
-          "teaches": "Separate deterministic verification, AI review and human release authority.",
+          "teaches": "Separate rule checks, LLM review and release authority; verify every required evidence slot even when all reported checks pass.",
           "educational_level": "Intermediate"
         },
         {
@@ -165,11 +165,11 @@
           "url": "/labs/ai-ready/video-lessons/agent-caching-task-economics/",
           "source": "labs/ai-ready/video-lessons/agent-caching-task-economics.md",
           "stop_before": "After listening",
-          "words": 1397,
-          "minutes_low": 9,
-          "minutes_high": 12,
+          "words": 2708,
+          "minutes_low": 19,
+          "minutes_high": 24,
           "number": 14,
-          "teaches": "Compare the cost and latency of complete agent tasks, not just token prices.",
+          "teaches": "Normalize token billing categories without double counting; compare accepted-task cost on comparable workload mixes.",
           "educational_level": "Intermediate"
         },
         {
@@ -189,11 +189,11 @@
           "url": "/labs/ai-ready/video-lessons/evaluating-answers-with-no-ground-truth/",
           "source": "labs/ai-ready/video-lessons/evaluating-answers-with-no-ground-truth.md",
           "stop_before": "After listening",
-          "words": 1402,
-          "minutes_low": 9,
-          "minutes_high": 12,
+          "words": 2245,
+          "minutes_low": 15,
+          "minutes_high": 20,
           "number": 16,
-          "teaches": "Calibrate reviewers and evaluate answers when there is no single ground truth.",
+          "teaches": "Calibrate judges against reviewed criteria and check both proposal orders without confusing consistency with correctness.",
           "educational_level": "Intermediate"
         },
         {
@@ -201,11 +201,11 @@
           "url": "/labs/ai-ready/video-lessons/self-improving-agents-eval-gates/",
           "source": "labs/ai-ready/video-lessons/self-improving-agents-eval-gates.md",
           "stop_before": "After listening",
-          "words": 1364,
-          "minutes_low": 9,
-          "minutes_high": 12,
+          "words": 2381,
+          "minutes_low": 16,
+          "minutes_high": 21,
           "number": 17,
-          "teaches": "Approve an agent improvement only after the exact candidate passes independent checks.",
+          "teaches": "Separate agent repair from release, preserve an independent final assessment, and tie approval to the exact tested candidate.",
           "educational_level": "Intermediate"
         },
         {
@@ -213,11 +213,11 @@
           "url": "/labs/ai-ready/video-lessons/evidence-backed-ai-prs/",
           "source": "labs/ai-ready/video-lessons/evidence-backed-ai-prs.md",
           "stop_before": "After listening",
-          "words": 1413,
-          "minutes_low": 9,
-          "minutes_high": 12,
+          "words": 2350,
+          "minutes_low": 16,
+          "minutes_high": 21,
           "number": 18,
-          "teaches": "Tie an AI-generated code change to its exact reviewed evidence and test result.",
+          "teaches": "Tie a PR claim to the actual checked-out revision and the current head/base combination, without confusing a repaired build with the submitted state.",
           "educational_level": "Intermediate"
         },
         {
@@ -237,11 +237,11 @@
           "url": "/labs/ai-ready/video-lessons/work-oriented-mcp-and-code-mode/",
           "source": "labs/ai-ready/video-lessons/work-oriented-mcp-and-code-mode.md",
           "stop_before": "After listening",
-          "words": 1362,
-          "minutes_low": 9,
-          "minutes_high": 12,
+          "words": 1950,
+          "minutes_low": 13,
+          "minutes_high": 17,
           "number": 20,
-          "teaches": "Choose bounded MCP operations and evaluate code-mode composition.",
+          "teaches": "Choose bounded MCP operations and code-mode composition; distinguish a witnessed result from a complete paginated search.",
           "educational_level": "Intermediate"
         },
         {
@@ -290,10 +290,10 @@
           "url": "/labs/ai-ready/engineering/ai-elements/",
           "source": "labs/ai-ready/engineering/ai-elements.md",
           "stop_before": "After listening",
-          "words": 2088,
-          "minutes_low": 14,
-          "minutes_high": 18,
-          "teaches": "Trace context, inference, a tool request, runtime checks and a verified result.",
+          "words": 2665,
+          "minutes_low": 18,
+          "minutes_high": 23,
+          "teaches": "Trace context, inference and runtime memory, then follow a tool request through checks to a verified result.",
           "educational_level": "Beginner"
         },
         {
@@ -301,11 +301,11 @@
           "url": "/labs/ai-ready/engineering/prompt-context/#brief-and-evidence",
           "source": "labs/ai-ready/engineering/prompt-context.md",
           "stop_before": "After listening",
-          "teaches": "Define a bounded agent task, diagnose prompt versus context failures, and check the candidate against independent acceptance conditions.",
+          "teaches": "Define a bounded agent task, reserve context for complete decision evidence, and check the candidate against independent acceptance conditions.",
           "educational_level": "Beginner",
-          "words": 2094,
-          "minutes_low": 15,
-          "minutes_high": 18
+          "words": 2444,
+          "minutes_low": 16,
+          "minutes_high": 21
         },
         {
           "title": "What Should Drive the Next Change?",
@@ -334,10 +334,10 @@
           "url": "/labs/ai-ready/engineering/observability/",
           "source": "labs/ai-ready/engineering/observability.md",
           "stop_before": "After listening",
-          "words": 2160,
-          "minutes_low": 15,
-          "minutes_high": 18,
-          "teaches": "Design useful traces and operational metrics without collecting unnecessary private data.",
+          "words": 2585,
+          "minutes_low": 18,
+          "minutes_high": 22,
+          "teaches": "Design useful traces and operational metrics; control diagnostic values before exporting them.",
           "educational_level": "Intermediate"
         },
         {
@@ -590,11 +590,11 @@
           "url": "/labs/solution-architecture-bytes/meeting-actions/",
           "source": "labs/solution-architecture-bytes/meeting-actions/index.md",
           "stop_before": "After listening",
-          "words": 1564,
-          "minutes_low": 10,
-          "minutes_high": 14,
+          "words": 2107,
+          "minutes_low": 14,
+          "minutes_high": 19,
           "number": 9,
-          "teaches": "Compare local speech recognition and structured action extraction with human review.",
+          "teaches": "Separate speech recognition, action extraction and exact revision-bound human approval; compare with manual review.",
           "educational_level": "Intermediate"
         },
         {
@@ -602,11 +602,11 @@
           "url": "/labs/solution-architecture-bytes/ticket-routing/",
           "source": "labs/solution-architecture-bytes/ticket-routing/index.md",
           "stop_before": "After listening",
-          "words": 1669,
-          "minutes_low": 11,
-          "minutes_high": 14,
+          "words": 2299,
+          "minutes_low": 15,
+          "minutes_high": 20,
           "number": 10,
-          "teaches": "Evaluate multilingual support routing against simple rules and actual handoff outcomes.",
+          "teaches": "Evaluate multilingual ticket routing, accepted errors and manual review capacity against a service deadline.",
           "educational_level": "Intermediate"
         },
         {
@@ -1329,10 +1329,10 @@
           "url": "/labs/from-electronics-to-product/what-the-circuit-is-doing/",
           "source": "labs/from-electronics-to-product/what-the-circuit-is-doing.md",
           "stop_before": "After listening",
-          "words": 3626,
-          "minutes_low": 25,
-          "minutes_high": 31,
-          "teaches": "Explain voltage, current, resistance, series and parallel paths, branch current limits and the temporary energy reserve of a capacitor.",
+          "words": 3972,
+          "minutes_low": 26,
+          "minutes_high": 35,
+          "teaches": "Explain voltage, current, resistance, series and parallel paths, branch current limits, capacitive reserve and measurement loading.",
           "educational_level": "Beginner"
         },
         {
@@ -1341,10 +1341,10 @@
           "url": "/labs/from-electronics-to-product/a-sensor-is-making-a-measurement/",
           "source": "labs/from-electronics-to-product/a-sensor-is-making-a-measurement.md",
           "stop_before": "After listening",
-          "words": 4235,
-          "minutes_low": 28,
-          "minutes_high": 36,
-          "teaches": "Distinguish physical measurements, analog ratios and digital or timed interfaces; decode a register and reject missing or unsupported observations.",
+          "words": 4523,
+          "minutes_low": 31,
+          "minutes_high": 38,
+          "teaches": "Distinguish physical measurements, analog ratios and digital or timed interfaces; decode a register, understand bus pull-up limits and reject missing observations.",
           "educational_level": "Beginner"
         },
         {
@@ -1365,10 +1365,10 @@
           "url": "/labs/from-electronics-to-product/from-readings-to-states/",
           "source": "labs/from-electronics-to-product/from-readings-to-states.md",
           "stop_before": "After listening",
-          "words": 2698,
-          "minutes_low": 18,
-          "minutes_high": 23,
-          "teaches": "Turn a series of readings into stable states with explicit transitions and unknowns.",
+          "words": 3332,
+          "minutes_low": 23,
+          "minutes_high": 28,
+          "teaches": "Turn readings into stable states, preserving units and reported precision before applying explicit transitions and unknowns.",
           "educational_level": "Beginner"
         },
         {
@@ -1461,11 +1461,11 @@
           "source": "labs/from-electronics-to-product/build-for-the-day-it-fails.md",
           "stop_before": "After listening",
           "number": 12,
-          "teaches": "Reconcile restart evidence and preserve the exact pending event and next identity before delivery; settle only a matching committed receipt.",
+          "teaches": "Verify stored format, integrity and generation; preserve and reconcile the pending event, then verify the physical state.",
           "educational_level": "Beginner",
-          "words": 2936,
-          "minutes_low": 20,
-          "minutes_high": 25
+          "words": 3456,
+          "minutes_low": 23,
+          "minutes_high": 30
         }
       ]
     }

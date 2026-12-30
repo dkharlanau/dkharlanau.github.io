@@ -14,14 +14,14 @@
     "status": "reviewed",
     "verified": true,
     "last_reviewed": "2026-12-18",
-    "last_modified_at": "2026-12-29",
-    "evidence_review_mode": "Editorial and Arduino reference review, with host-side distance and timeout checks; added TMP102 datasheet and 29 prepared register checks plus exhaustive 12-bit code round trips. No physical board measurements claimed.",
+    "last_modified_at": "2026-12-30",
+    "evidence_review_mode": "Editorial and Arduino reference review, with host-side distance and timeout checks; added TMP102 datasheet and 29 prepared register checks plus exhaustive 12-bit code round trips. Reviewed NXP and TI pull-up sizing guidance and checked a nominal two-bound arithmetic fixture. No physical board measurements claimed.",
     "publication_wave": null,
     "date_published": null,
-    "content_updated_at": "2026-12-29",
+    "content_updated_at": "2026-12-30",
     "last_reviewed_at": "2026-12-18",
     "schema_updated_at": null,
-    "significant_lastmod": "2026-12-29"
+    "significant_lastmod": "2026-12-30"
   },
   "search": {
     "intent": "what an ultrasonic sensor measures and why no echo does not mean zero distance",
@@ -76,6 +76,14 @@
     {
       "title": "Texas Instruments TMP102 datasheet",
       "url": "https://www.ti.com/lit/ds/symlink/tmp102.pdf"
+    },
+    {
+      "title": "NXP I2C bus specification, UM10204",
+      "url": "https://www.nxp.com/docs/en/user-guide/UM10204.pdf"
+    },
+    {
+      "title": "TI I2C Bus Pull-Up Resistor Calculation, revision A",
+      "url": "https://www.ti.com/lit/an/slva689a/slva689a.pdf"
     }
   ],
   "factual_review": {

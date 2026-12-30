@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="330" viewBox="0 0 480 330" role="img" aria-labelledby="title desc">
+<title id="title">Keep the unit and precision until the switching comparison</title><desc id="desc">A reported 11.04 centimetres equals 110.4 millimetres. The exact value is above the near limit of 110 and below the far limit of 130. Rounding first to 110 makes it count as near evidence incorrectly.</desc>
+<rect width="480" height="330" rx="16" fill="#f4f8fc"/>
+<g font-family="Arial, sans-serif" fill="#183249">
+ <text x="24" y="34" font-weight="bold" font-size="22">One reported distance</text>
+ <text x="24" y="65" font-size="22">11.04 cm = 110.4 mm</text>
+ <rect x="16" y="84" width="448" height="100" rx="10" fill="#fff" stroke="#a7bed7"/>
+ <text x="32" y="112" font-weight="bold" font-size="19" fill="#205e98">Preserve the value</text>
+ <text x="32" y="144" font-size="23" font-weight="bold">110 &lt; 110.4 &lt; 130 mm</text>
+ <text x="32" y="170" font-size="22">Between limits · no near evidence</text>
+ <rect x="16" y="196" width="448" height="100" rx="10" fill="#fff" stroke="#c89b68"/>
+ <text x="32" y="224" font-weight="bold" font-size="19" fill="#87501a">Round before comparing</text>
+ <text x="32" y="256" font-size="23" font-weight="bold">110 mm = near limit</text>
+ <text x="32" y="282" font-size="22">False near evidence</text>
+ <text x="24" y="316" font-size="18">Reported values · not a physical test</text>
+</g>
+</svg>

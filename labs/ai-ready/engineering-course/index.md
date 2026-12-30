@@ -9,7 +9,7 @@ robots: index,follow
 sitemap: true
 last_reviewed: 2026-12-16
 evidence_review_mode: agent_review_and_synthetic_tests
-last_modified_at: 2026-12-22
+last_modified_at: 2026-12-29
 study_course: engineering
 hide_global_cta: true
 tags: [ai, engineering, learning, agents, evals]
@@ -71,6 +71,8 @@ Open a blank page and draw three columns. Call them **what I saw**, **what I can
 Keep that page. In [chapter 1](./foundations/) you’ll turn it into a rule. In [chapter 2](./connected-systems/#search-desk) you’ll build the evidence for a reply. In [chapter 3](./reliable-systems/#checkpoint) you’ll discover why yesterday’s perfectly good answer can be wrong today. In [chapter 4](./production/#lesson-12) you’ll have to defend your rule on another line.
 
 For a first pass, follow the numbered questions and try each chapter’s cases. You can leave the technology links and commands for the second pass. All the numbers you need are on the page. The [worksheet](/assets/downloads/ai-engineering-worksheet.txt) gives you space to record your decisions.
+
+This lab follows one factory case through twelve lessons. If you prefer to learn the engineering principles first, read the [22-lesson AI Engineering course](/labs/ai-ready/video-lessons/). Its examples cover a wider range of systems; you can return here to apply them to the receiving desk.
 
 ## Why I start with a warehouse
 {: #how-to-learn}
@@ -271,6 +273,6 @@ Coming back to the course? Pick a question you haven’t tried yet. The dates be
 
 **What I still want to test.** Give the same receiving notes to two groups of planners. One gets the fixed handover, the other gets a draft written with a model. Which group reaches the right person sooner? How often does either group mistake a deadline for a release? The lab cannot answer that for them.
 
-[Engineering handbook](/labs/ai-ready/engineering/) · [Course sources on GitHub](https://github.com/dkharlanau/dkharlanau.github.io/tree/main/labs/ai-ready/engineering-course) · [Video lessons](/labs/ai-ready/video-lessons/)
+[Engineering handbook](/labs/ai-ready/engineering/) · [Course sources on GitHub](https://github.com/dkharlanau/dkharlanau.github.io/tree/main/labs/ai-ready/engineering-course) · [AI Engineering: 22 written lessons](/labs/ai-ready/video-lessons/)
 
 </div>

@@ -8,11 +8,11 @@ status: reviewed
 verified: true
 robots: index,follow
 sitemap: true
-last_reviewed: 2026-12-12
+last_reviewed: 2026-12-30
 evidence_review_mode: selective_or_heuristic
-review_method: "Agent page-level editorial review: Review rubric calibration, judge disagreement and critical safety checks; Netflix process remains attributed. Original recordings were not independently rechecked; no live SAP or vendor experiment claimed."
+review_method: "Agent page-level editorial review: Review rubric calibration, judge disagreement and critical safety checks; Netflix process remains attributed. Original recordings were not independently rechecked; current evaluator documentation and position-bias research checked; prepared paired-order exercise, no live SAP or vendor experiment claimed."
 search_intent: "evaluate subjective AI architecture answers with calibrated human rubrics"
-last_modified_at: 2026-12-24
+last_modified_at: 2026-12-30
 hide_global_cta: true
 tags: [ai, video-learning, architecture, sap, evaluation]
 career_impact: mapped
@@ -45,11 +45,17 @@ semantic_links:
 ---
 # How Do You Evaluate an AI Answer with No Single Right Answer?
 
-Suppose I give two solution architects the same business problem. One proposes an event-driven architecture. The other proposes polling a service regularly. Both write a convincing explanation.
+**Principle: define what makes an answer acceptable before asking a model to judge it.** An evaluation should check the requirements and evidence that matter for the decision. It should not reward an answer simply because it looks like the one we expected.
 
-Could an AI model grade their answers?
+An evaluation, or eval, is a way to compare an observed result with an agreed expectation. Sometimes it is quite simple. If a calculation must return one hundred and twenty euros, ordinary code can check that amount. But how do we assess an architecture recommendation? Two engineers may suggest different technologies and still satisfy the same business requirement.
 
-It might help, but before asking it to choose a winner, I would need to decide what makes a proposal acceptable. In architecture, the quality of a solution often depends on the requirements and the evidence behind the design. There may not be one correct technology to put in an answer key.
+This is where a rubric becomes useful. A rubric is a set of criteria that explains what we expect to find in a satisfactory answer. For an architecture proposal, it could ask whether the suggested design addresses a business requirement, explains the dependencies and distinguishes assumptions from established facts.
+
+We can then choose the evaluator. A deterministic check is suitable for a fixed rule or a numerical result. A qualified person can settle a disputed requirement. A large language model, or LLM, can examine an explanation and suggest which criteria it satisfies. When we put a model in that evaluation role, we often call it an LLM judge.
+
+The system around the judge has its own responsibilities. It assembles the question, the approved criteria, the candidate answers and relevant supporting information. It records the model's findings, verifies their format and decides whether the evaluation is complete. The judge can point to evidence in a proposal, but that is not the same as measuring the behavior of a solution or authorizing it for use.
+
+I would distinguish three questions. Does a proposal violate an agreed requirement? Does it describe a credible design worth testing? And has an implementation demonstrated the required behavior? We need different evidence for each answer. Let's work through a familiar integration decision.
 
 ## Two reasonable proposals until we know the deadline
 
@@ -81,7 +87,7 @@ Let's imagine we have several architecture proposals to assess and we want to de
 
 I would first define the decision we are making. Are we choosing a candidate to test, or deciding that the implemented design is ready to put into production?
 
-To select a trial, I might want the proposal to explain how it intends to meet the two-minute requirement, how it will measure the complete route, and how the station protects the business process when the latest address is not confirmed. If the design already contradicts the deadline, it should not be selected.
+To select a trial, I want the proposal to explain how it intends to meet the two-minute requirement and measure the complete route. The design must also say how the station protects the business process when the latest address is not confirmed. If the design already contradicts the deadline, it should not be selected.
 
 For a production release, we need evidence from actual execution. We would want records showing the time the source accepted a correction, the time the station applied that particular version, and the behavior under the failure conditions agreed for the trial. A sensible plan to measure those things does not establish that the result has been achieved.
 
@@ -114,6 +120,35 @@ I would test the judge using examples that people have already reviewed. Include
 This is a kind of calibration: comparing a measuring instrument with a reference we trust for the intended job. Here the reference comes from independently reviewed responses under an agreed rubric. It's not a claim that human reviewers always agree or that an AI judge is always wrong. It's a way to discover whether the instrument preserves the distinctions that actually matter.
 
 Ordinary code can perform some of those checks very directly. It can compare a proposed export interval against a fixed deadline, or calculate the time between two recorded timestamps. A process owner can settle the requirements. A model may help reviewers find and explain differences in written proposals.
+
+## Does the judge prefer the proposal or its position?
+
+We can make the order check much more useful by deciding how to interpret the two results before we run the model.
+
+Return to the warehouse case. We have an event-based design and a polling design. In this example, both explain how to confirm that the station has applied the correct address and how to handle missing confirmation. The business also wants us to consider maintainability. A pairwise comparison asks the evaluator to assess two proposals against that same set of requirements.
+
+Give the judge the event proposal first and polling second. Ask it to say which proposal is stronger for the defined purpose, or to report that there is no meaningful preference or insufficient evidence. Suppose it chooses the first proposal.
+
+Now give it the same two texts, the same evidence and the same rubric in the opposite order. Polling is first, and the event proposal is second. The judge again chooses the first proposal.
+
+This is not two votes in favor of the event design. The first result refers to events, while the second refers to polling. The evaluator's position preference has remained the same, but its preference between the actual proposals has changed.
+
+Imagine that we store the model's answers in a spreadsheet as A and B. If those letters refer to the positions shown to the model, a later calculation cannot treat them as permanent names for the designs. We need an identifier attached to the proposal itself. That identifier stays the same when we swap the presentation order.
+
+<figure>
+  <img src="/assets/img/articles/judge-position-identity.svg" alt="The same two proposals appear in opposite orders. Selecting the first position in both turns selects Event and Poll respectively, so the gate sends the conflicting comparison for review." width="440" height="560" loading="lazy" decoding="async">
+  <figcaption>Map a position back to the proposal identity before combining judgments.</figcaption>
+</figure>
+
+The comparison software should retain the original arrangement for each trial. When the model reports a preference, the software uses that arrangement to identify the selected proposal. In our example, I would hold a comparison with conflicting preferences for review. If the model chooses the event design in both arrangements, the preference is consistent across those two trials. It might still be a bad judgment.
+
+A problem I often see in evaluating systems is that people use consistency as if it meant correctness. Imagine a judge that always prefers hourly batches in this particular warehouse scenario. It might select the hourly proposal regardless of where we place it. Our order test would find a stable preference, even though the agreed deadline rules that proposal out. Stability tells us something about the evaluation process. It doesn't settle whether the business requirement is met.
+
+This is why I'd keep the deterministic checks separate from the comparative score. A proposal that breaks a hard requirement must not become eligible because a model prefers its writing or finds its architecture easier to maintain. We can use a comparison to help choose among designs that are eligible to test. We still need the evidence from the actual trial before approving an implementation.
+
+What would I build to explore this? A small evaluation harness with a set of reviewed proposals, stable identifiers, one version of the rubric and two independent orders. An LLM can return an explicit choice and the supporting text, or report insufficient evidence. The application verifies both judgments refer to the intended pair and that the scheduled orders are complete. It records agreements, conflicting preferences, ties and unresolved results separately.
+
+If one judgment is missing, do not record a completed comparison. If both are ties, don't convert that to a winning proposal. If the two disagree, investigate rather than pretending that two model calls constitute independent human votes. On a real benchmark, random variation can also cause a disagreement. A flipped preference in one pair alone does not establish a persistent position bias. Repeat the experiment with reviewed examples and both orders, account for the additional calls, and compare the results with expert decisions.
 
 I'd investigate the judge's false approvals on hard constraints before allowing it to help with important decisions. If we adjust its instructions based on the failures we found, those examples become development material. We need separate examples to evaluate the revised judge. And we should also check false refusals, because we don't want it to reject valid polling architectures just because our first successful example used events.
 
@@ -298,6 +333,84 @@ Try changing “all three” to “at least one.” The mixed version now appear
 **Explain it aloud:** Both versions passed nine times. Which case would you investigate first in each one? What does the score leave out about its impact on a real order?
 
 
+### Replay an order-sensitive judge without calling a model
+
+The [MT-Bench and Chatbot Arena study](https://arxiv.org/abs/2306.05685) examines position and verbosity effects. The [systematic position-bias study](https://arxiv.org/abs/2406.07791) examines results across different judges and tasks. These motivate checking both arrangements; they are not a measurement of this warehouse scenario.
+
+This small example uses prepared verdicts. The program knows the stable IDs of two proposals and verifies that exactly the two required arrangements were assessed. It handles ties, abstentions and missing or malformed reports separately. A consistent preference is not an eligibility or release decision. Save as `pair_review.py` and run with Python 3.10 or later.
+
+~~~python
+from dataclasses import dataclass
+
+
+@dataclass(frozen=True)
+class Judgment:
+    order: tuple[str, str]
+    verdict: str
+
+
+def compare_pair(ids, results):
+    if (len(ids) != 2 or any(type(i) is not str or not i for i in ids)
+            or ids[0] == ids[1]):
+        raise ValueError("expected two distinct proposal IDs")
+    expected = {tuple(ids), tuple(reversed(ids))}
+    seen = {}
+    for j in results:
+        if j.order not in expected or j.order in seen:
+            raise ValueError("unexpected or duplicate arrangement")
+        if j.verdict == "first":
+            seen[j.order] = j.order[0]
+        elif j.verdict == "second":
+            seen[j.order] = j.order[1]
+        elif j.verdict in ("tie", "abstain"):
+            seen[j.order] = None if j.verdict == "abstain" else ()
+        else:
+            raise ValueError("unknown verdict")
+    if set(seen) != expected:
+        return ("incomplete", None)
+    values = tuple(seen.values())
+    if None in values:
+        return ("unresolved", None)
+    if values == ((), ()):
+        return ("tie", None)
+    if values[0] == values[1]:
+        return ("consistent_preference", values[0])
+    return ("conflicting", None)
+
+
+ids = ("EVENT", "POLL")
+rev = ids[::-1]
+assert compare_pair(ids, [
+    Judgment(ids, "first"), Judgment(rev, "second")
+]) == ("consistent_preference", "EVENT")
+assert compare_pair(ids, [
+    Judgment(ids, "first"), Judgment(rev, "first")
+]) == ("conflicting", None)
+assert compare_pair(ids, [
+    Judgment(ids, "tie"), Judgment(rev, "tie")
+]) == ("tie", None)
+assert compare_pair(ids, [
+    Judgment(ids, "first"), Judgment(rev, "abstain")
+]) == ("unresolved", None)
+assert compare_pair(ids, [Judgment(ids, "first")]) == ("incomplete", None)
+for bad in [
+    [Judgment(ids, "first"), Judgment(ids, "second")],
+    [Judgment(("OTHER", "POLL"), "first")],
+    [Judgment(ids, "winner")],
+]:
+    try:
+        compare_pair(ids, bad)
+    except ValueError:
+        pass
+    else:
+        raise AssertionError("invalid pair accepted")
+print("Eight paired-order checks passed; no model called.")
+~~~
+
+This example assumes the recorded arrangements really correspond to the same candidate text versions, source evidence, rubric and judge settings. A production harness must establish those identities and retain the raw evidence. For a consistent preference, check the selected proposal's eligibility separately with the earlier deterministic trial-review exercise. A repeated preference for a one-hour export does not override the two-minute requirement.
+
+**Implementation options.** Python is sufficient for remapping verdicts and comparing recorded results. To run a larger evaluation suite, [Promptfoo documents rubric-based model graders](https://www.promptfoo.dev/docs/configuration/expected-outputs/model-graded/llm-rubric/) and [custom Python assertions](https://www.promptfoo.dev/docs/configuration/expected-outputs/python/). Configure the judge explicitly, keep deterministic checks independent, and retain each case's record. Model-graded assertions may call a configured model and incur charges; this exercise does not run them. The [OpenAI evaluation best-practices guide](https://developers.openai.com/api/docs/guides/evaluation-best-practices) discusses pairwise evaluation and calibration. Its [Evals migration guide](https://developers.openai.com/api/docs/guides/evals) documents that the hosted Evals service shut down on 30 November 2026; do not base a new integration on the retired endpoints. Current tools can change; the independent evaluation contract remains the same.
+
 ## A 60-minute exercise
 
 Write 12 practice architecture recommendations: four strong, four mediocre, four misleading. Include at least two that sound confident but hide missing master-data or integration dependencies.
@@ -319,6 +432,7 @@ Related: [Assessment Practice](/labs/assessment/) · [Evals and Reliability](/la
 ## Update log
 
 <ul class="ai-lesson-log" role="list" aria-labelledby="update-log">
+  <li><time datetime="2026-12-30">2026-12-30</time><span>Explained rubrics, evaluators and harness responsibilities before the warehouse case. Added a paired-order comparison with stable proposal identities, explicit ties and unresolved judgments; checked current evaluation tooling documentation.</span></li>
   <li><time datetime="2026-12-24">2026-12-24</time><span>Reworked the read-aloud narrative for the solo episode; retained the practical lesson and stable URL. <a href="https://github.com/dkharlanau/dkharlanau.github.io/pull/740">Publication record</a>.</span></li>
   <li><time datetime="2026-12-21">2026-12-21</time><span>Added a repeat-trial exercise comparing case stability at the same overall pass count.</span></li>
   <li><time datetime="2026-12-19">2026-12-19</time><span>Distinguished a trial from a release, added two defensible designs and a replay that catches a polished rule violation.</span></li>

@@ -14,14 +14,14 @@
     "status": "reviewed",
     "verified": true,
     "last_reviewed": "2026-12-19",
-    "last_modified_at": "2026-12-26",
-    "evidence_review_mode": "Editorial and Arduino reference review, with offline checks of the state transitions. No board run claimed.",
+    "last_modified_at": "2026-12-29",
+    "evidence_review_mode": "Editorial and primary reference review, with offline state-transition and unit-contract checks. No board run or physical measurement claimed.",
     "publication_wave": null,
     "date_published": null,
-    "content_updated_at": "2026-12-26",
+    "content_updated_at": "2026-12-29",
     "last_reviewed_at": "2026-12-19",
     "schema_updated_at": null,
-    "significant_lastmod": "2026-12-26"
+    "significant_lastmod": "2026-12-29"
   },
   "search": {
     "intent": "how to turn noisy sensor readings into device states with hysteresis",
@@ -68,6 +68,10 @@
     {
       "title": "Texas Instruments comparator with and without hysteresis",
       "url": "https://www.ti.com/tool/CIRCUIT060073"
+    },
+    {
+      "title": "Python 3.12: rational number arithmetic",
+      "url": "https://docs.python.org/3.12/library/fractions.html"
     }
   ],
   "factual_review": {

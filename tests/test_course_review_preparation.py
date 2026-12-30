@@ -29,3 +29,24 @@ def test_reviewed_course_has_indexable_metadata_and_sidecars():
 def test_promotion_generator_does_not_count_code_comments_as_headings():
     assert trust.source_h1_count('# Page\n~~~python\n# Code comment\n~~~\n') == 1
     assert trust.source_h1_count('# Page\n~~~python\n# Code comment\n~~~\n# Second page heading\n') == 2
+
+
+def test_ai_learning_paths_distinguish_written_course_and_factory_lab():
+    """Both routes are useful; don't present the written course as hosted video."""
+    import re
+
+    base = ROOT / 'labs' / 'ai-ready'
+    overview = (base / 'index.md').read_text()
+    lab = (base / 'engineering-course' / 'index.md').read_text()
+    written = (base / 'video-lessons' / 'index.md').read_text()
+    curriculum = yaml.safe_load((ROOT / '_data' / 'ai_course.yml').read_text())
+    chapters = yaml.safe_load((ROOT / '_data' / 'study_courses.yml').read_text())['engineering']['lessons']
+    written_count = len(curriculum['lessons'])
+    lab_count = sum(len(re.findall(r'\{: #lesson-\d+\}', (base / 'engineering-course' / chapter / 'index.md').read_text())) for chapter in chapters)
+    assert f'>Read the {written_count}-lesson AI Engineering course' in overview
+    assert f'>Work through the {lab_count}-lesson factory lab' in overview
+    assert '[Video lessons](/labs/ai-ready/video-lessons/)' not in lab
+    assert f'[{written_count}-lesson AI Engineering course](/labs/ai-ready/video-lessons/)' in lab
+    assert '[AI Engineering lab course](/labs/ai-ready/engineering-course/)' in written
+    for route, label in [('/labs/ai-ready/video-lessons/', f'Read the {written_count}-lesson'), ('/labs/ai-ready/engineering-course/', f'Work through the {lab_count}-lesson')]:
+        assert f'href="{route}">{label}' in overview

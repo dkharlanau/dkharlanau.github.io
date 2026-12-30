@@ -48,8 +48,8 @@
   concepts:
     - retrieval rag search context
     - model models llm upgrade smarter improve
-  start: But I would want to know where the information
-  end: looking at the actual problem.
+  start: Search relevance, business applicability and the final interpretation
+  end: that never reached its input.
   check: Did the decisive passage reach the model, including the exception to the rule?
   exercise:
     id: "retrieval"

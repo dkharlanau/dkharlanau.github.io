@@ -12,7 +12,7 @@ last_reviewed: 2026-12-12
 evidence_review_mode: selective_or_heuristic
 review_method: "Agent page-level editorial review: Review distinction between detection, recommendation and execution and synthetic review ledger; reported productivity is not a general result. Original recordings were not independently rechecked; no live SAP or vendor experiment claimed."
 search_intent: "audit evidence for individual SAP master data changes"
-last_modified_at: 2026-12-29
+last_modified_at: 2026-12-30
 hide_global_cta: true
 tags: [ai, video-learning, architecture, sap, evaluation]
 career_impact: mapped
@@ -51,15 +51,17 @@ If the only explanation is that the old system contains a value and the new one 
 
 A difference is a fact we can observe. A correction is a decision with a reason. That distinction is especially important when we use AI to help reconcile and prepare mass updates.
 
+The pieces of an AI-assisted reconciliation system follow from that principle. A comparison program identifies differences using complete record keys. An LLM may help interpret the procedure that explains a difference, and the application preserves the quoted evidence and structures a proposed correction. A reviewer decides whether to approve that exact proposal. A loader applies the approved change only under the conditions the target system enforces, and a reconciliation process compares the execution result with the current state. Each component answers a question the others cannot settle on its behalf.
+
 ## One customer, two different places to sell
 
-Let's say Alex is working on a customer data migration. He compares the delivery settings in an old system with the ones in a new system. The old export says Scheduled in one row. The new export contains an empty value for the same customer.
+Consider a data steward working on a customer migration, comparing the delivery settings in an old system with the ones in a new system. The old export says Scheduled in one row. The new export contains an empty value for the same customer.
 
-He could simply fill the blank cell. But I would ask him to look at the complete key of the record.
+We could simply fill the blank cell. But first I would look at the complete key of the record.
 
 The old row comes from a sales area we'll call North. The new row belongs to South. The same customer may buy from both parts of the business, but each sales area can have different business rules. Let's say that North requires scheduled delivery slots and South uses a default delivery method.
 
-If Alex copies North's value into South, he may introduce a new requirement instead of restoring the old behavior. Although the customer number matches, we are comparing different records.
+Copying North's value into South could introduce a new requirement instead of restoring the old behavior. Although the customer number matches, we are comparing different records.
 
 This is what we mean when we talk about the grain of a dataset: what exactly does one row represent? In this case, a row represents a customer in a particular sales area. Depending on the real system, that sales area may itself include several organizational identifiers.
 
@@ -73,13 +75,13 @@ And after we've matched the right row, we still need to establish the meaning of
 
 Let's work on a useful way to represent the proposed correction.
 
-First, Alex has the new North record, which contains a blank field. He also has the matching old North record with the value Scheduled. We have a rule confirmed by the business owner that North requires an explicit delivery setting.
+First, the steward has the new North record, which contains a blank field, alongside the matching old North record with the value Scheduled. We have a rule confirmed by the business owner that North requires an explicit delivery setting.
 
 Now we have the foundation for a proposal. We can say: for customer C two oh four in North, change this particular delivery field from blank to Scheduled, because the matching source record and the applicable rule support that value.
 
-I would give Alex a review sheet that shows the source observation, the target observation, the full matched identifiers and the relevant rule. Include a reference to the old and new extracts, plus the version of the mapping that connects them.
+I would prepare a review sheet that shows the source observation, the target observation, the full matched identifiers and the relevant rule. Include a reference to the old and new extracts, plus the version of the mapping that connects them.
 
-The purpose is to help the next reviewer disagree if necessary. Maybe the person responsible for North tells him that this customer has a special exception. Or somebody notices the wrong mapping version. They should be able to identify exactly which assumption they disagree with instead of reviewing a thousand cells that have been colored green.
+The purpose is to help the next reviewer disagree if necessary. Maybe the person responsible for North points out that this customer has a special exception. Or somebody notices the wrong mapping version. They should be able to identify exactly which assumption they disagree with instead of reviewing a thousand cells that have been colored green.
 
 For South, the result should remain unchanged if we know the blank means use the approved default. If we don't know the rule, the result should ask for clarification rather than make a proposal. A good mass comparison preserves the rows which are not changed as well as the ones we intend to correct.
 
@@ -87,13 +89,13 @@ There is a place for artificial intelligence here, particularly when the rules a
 
 Once the review is ready, there should be a clear separation between what a person sees and what a loader receives. The spreadsheet is a useful review interface. The loader needs explicit structured fields: the record key, field, proposed value, expected target version and the approval reference. Don't rely on color or free-form notes to determine what to write.
 
-I would also keep the exact approved proposal. If Alex changes Scheduled to some other value after review, that is no longer the same proposal. The fact that an approval exists for this row doesn't prove that the new value was approved.
+I would also keep the exact approved proposal. If the steward changes Scheduled to some other value after review, that is no longer the same proposal. The fact that an approval exists for this row doesn't prove that the new value was approved.
 
 ## The blank you approved is no longer blank
 
 Here's the situation I worry about when we start loading the file.
 
-Alex approves the North correction at noon. The record is at version four. A few minutes later another data steward enters Pickup in the same field. The loader starts after that.
+The reviewer approves the North correction at noon. The record is at version four. A few minutes later another data steward enters Pickup in the same field. The loader starts after that.
 
 Should the new program overwrite Pickup because the review file says to write Scheduled?
 
@@ -115,11 +117,11 @@ In the practice accompanying this lesson, we can make a small set of cases befor
 
 After the loader finishes, compare accepted changes and conflicts with what we can observe in the target system. Here we face a different question from the one we asked during approval.
 
-The loader sends Alex's approved change, but the connection breaks before it receives a response. When Alex opens the customer record, the value is Scheduled. Has his correction succeeded? Maybe. Another data steward could have independently entered the same value. A matching value is evidence about the current state, not about who changed it.
+The loader sends the approved change, but the connection breaks before it receives a response. When the steward opens the customer record, the value is Scheduled. Has the correction succeeded? Maybe. Another data steward could have independently entered the same value. A matching value is evidence about the current state, not about who changed it.
 
 There is a useful way to separate these questions. Before sending the update, assign it a unique operation reference. The system that owns the update must keep a trustworthy result linked to that reference and the exact approved action. If the update commits, the owner should be able to identify the committed version. If it refuses because the record has changed, we need that result too. Where the architecture allows it, record the committed update and its execution receipt in the same transaction. That avoids a gap where the data changes but the evidence of the change is lost. A client log showing that a request was sent is not such a receipt.
 
-Come back to North. The original approval was for version four. Our example system moves the record to version five when the update succeeds. Alex now has a receipt for his operation saying that Scheduled was written at version five. He reads the record and sees Pickup at version six. That is not evidence that his original update failed. The receipt tells him his update succeeded; the later observation tells him the value is different now. It might be a legitimate subsequent business decision.
+Come back to North. The original approval was for version four. Our example system moves the record to version five when the update succeeds. The steward now has an operation receipt saying that Scheduled was written at version five. A new read shows Pickup at version six. That is not evidence that the original update failed. The receipt tells us the update succeeded; the later observation tells him the value is different now. It might be a legitimate subsequent business decision.
 
 A reconciliation report needs room for both facts. I would not put this row back into the upload simply because it no longer matches the original spreadsheet. That could undo the later decision. Nor would I mark the row as currently matching the proposed value just because the original execution receipt says it succeeded. Keep the original execution result and the current observation separate.
 
@@ -135,7 +137,7 @@ So when you look at the next large reconciliation spreadsheet, choose one change
 
 <h2 id="speak-it-through">Speak it through</h2>
 
-Close the article and take about a minute to answer aloud in English. Alex approves a change to a blank North delivery rule at version four. Someone enters Pickup and then clears it. In about a minute, explain why the loader still refuses the old approval, and why the South row is a separate decision.
+Close the article and take about a minute to answer aloud in English. A reviewer approves a change to a blank North delivery rule at version four. Someone enters Pickup and then clears it. In about a minute, explain why the loader still refuses the old approval, and why the South row is a separate decision.
 
 <details>
 <summary>What to listen for in your answer</summary>
@@ -456,6 +458,7 @@ Related: [Data Quality Atlas](/atlas/data-quality/) · [Reusable Data Procedures
 ## Update log
 
 <ul class="ai-lesson-log" role="list" aria-labelledby="update-log">
+  <li><time datetime="2026-12-30">2026-12-30</time><span>Clarified the comparison program, LLM, review application and loader responsibilities before the business case, and used professional roles throughout the narration.</span></li>
   <li><time datetime="2026-12-29">2026-12-29</time><span>Separated the original execution receipt from the current observed value; added a reproducible reconciliation exercise for unknown outcomes, conflicts and later record versions.</span></li>
   <li><time datetime="2026-12-24">2026-12-24</time><span>Reworked the read-aloud narrative for the solo episode; retained the practical lesson and stable URL. <a href="https://github.com/dkharlanau/dkharlanau.github.io/pull/740">Publication record</a>.</span></li>
   <li><time datetime="2026-12-19">2026-12-19</time><span>Rebuilt the spoken lesson around one approved field change and added a runnable SQLite exercise that rejects stale approval even when the old value returns.</span></li>

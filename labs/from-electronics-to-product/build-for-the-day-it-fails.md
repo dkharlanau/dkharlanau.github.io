@@ -8,9 +8,9 @@ verified: true
 robots: index,follow
 sitemap: true
 last_reviewed: 2026-12-26
-last_modified_at: 2026-12-27
+last_modified_at: 2026-12-30
 evidence_review_mode: selective_or_heuristic
-review_method: "Editorial and primary source review, original paper recovery checks and temporary SQLite receiver and sender journal replay, rollback and reopen exercises executed in Python; diagrams inspected. No physical power cut, firmware, sensor, storage durability or network test."
+review_method: "Editorial and primary source review, original paper recovery checks and temporary SQLite receiver and sender journal replay, rollback and reopen exercises executed in Python; diagrams inspected. Added application-record format, checksum and generation checks using prepared bytes and documented CRC32 behavior. No physical power cut, firmware, sensor, storage durability or network test."
 search_intent: "how to design a beginner connected device for power loss restart and repair"
 hide_global_cta: true
 tags: [electronics, embedded-systems, industrial-design, product-engineering]
@@ -32,6 +32,8 @@ source_links:
     url: https://github.com/cloudevents/spec/blob/v1.0.2/cloudevents/spec.md
   - title: "SQLite: Atomic Commit"
     url: https://www.sqlite.org/atomiccommit.html
+  - title: "Python: zlib.crc32 checksum"
+    url: https://docs.python.org/3/library/zlib.html
 # ai-discovery-managed:start
 structured_data:
   type: TechArticle
@@ -122,6 +124,18 @@ A successful journal test cannot answer what happened at the mark while the boar
 The simple journal also tells us when to stop. If the one pending slot is occupied, another eligible tray cannot overtake it. For faster operation, we could introduce a queue or store the journal on a computer. Those choices change the resource limits and failure modes. For the first guide, one well-defined slot makes it easier to explain exactly what survives a restart.
 
 On a computer, a single SQLite transaction provides a convenient way to rehearse the combined state change. On an ESP32, a compact versioned record in non-volatile storage is worth considering first. The [ESP-IDF NVS documentation](https://docs.espressif.com/projects/esp-idf/en/latest/esp32/api-reference/storage/nvs_flash.html) describes recovery from interruptions, including the possibility of losing a value being written. The Arduino ESP32 Preferences interface exposes storage operations and their return values. Check the relevant storage format, write result, read result and expected data length before accepting the record. Do not assume that several separate keys are a transaction, or that a power failure outside the specified operating conditions is harmless.
+
+There is a small but important distinction between saving a record and understanding it when the board starts again. New firmware may expect a different format from the one that older firmware saved. A storage error might also leave us with a sequence of bytes that no longer represents the record we wrote. A reading that returns some bytes is not by itself a successful recovery.
+
+Think of a maintenance note in a workshop. At the top, we write which machine and counting round the note belongs to. We also write which version of the form we used. A new version may have a separate box for the pending ticket. If someone reads the old form using the new format, a missing box must not be interpreted as an empty box. The note may describe unfinished work. We need either a known way to translate the old form or a decision to hold it for review.
+
+In firmware we can give a record a small, explicitly defined structure. It can contain a format version, the device identity, the counting round, a record generation and the fields that describe the pending event. The format version explains how to read the fields. The generation tells us which revision of the journal we have, while the event number identifies a particular arrival. Those numbers have different jobs. Clearing a pending event changes the journal's generation but keeps the identity of the next arrival.
+
+A checksum helps with a different problem. Before saving the bytes, the program calculates a short value from them. Later it calculates the value again and compares it with the stored one. A cyclic redundancy check, often called a CRC, is a common way to detect many accidental changes to the bytes. If the values differ, we should not trust the record. A matching checksum is not a guarantee against all possible changes, and it does not prove who wrote the record. It is particularly important not to confuse a checksum with authentication.
+
+Now look at two copies of our maintenance note. The older copy was made just before the seventh arrival. It is readable, and its checksum is correct. That does not establish that it is the newest committed note. If the current record is damaged, choosing the older one merely because it passes a checksum can make us repeat work. To establish whether a record is current we need the storage mechanism's recovery guarantees and appropriate reconciliation evidence. If the latest committed generation cannot be established, do not quietly reset the counter or choose an old clear state.
+
+This is why I would give a recovered record three separate checks. Does it have the expected format and business identity? Does it pass the integrity checks? Is it the revision we can rely on? The exact order of decoding the bytes depends on the format; the three questions still need answers. After those checks, we still have to reconcile any pending arrival with the receiver and verify what the sensor currently sees. An intact journal is evidence about stored work, not proof that another tray is ready to count.
 
 There is one more practical decision. When replacing the board, preserve its old pending work until the receiver has resolved it. Deliberately commission a new source identity, or restore the previous journal with an appropriate migration procedure. A replacement that starts at event number one with the old source identity can collide with a previous event. A new identity changes the event namespace; it does not reconstruct an arrival that happened while the old device was unavailable.
 
@@ -479,6 +493,88 @@ print("Sender journal, interrupted transactions and receipt binding checks passe
 
 **Expected result:** interrupted transactions leave the old coherent record, a reopened journal retains the original pending event and next identity, and an unmatched reply cannot clear it. Change the recovery open mode to allow creation, or make an old receipt clear the newest pending record. The prepared assertions must reject those faulty alternatives. This is not a claim about flash endurance, hardware power loss, or a safe electrical design.
 
+### Paper exercise: distinguish valid bytes from a current record
+{: #check-recovered-record}
+
+A firmware storage library and an application's record format have different responsibilities. The [ESP-IDF NVS documentation](https://docs.espressif.com/projects/esp-idf/en/latest/esp32/api-reference/storage/nvs_flash.html) describes recovery and limitations for that library; the following fixed-width teaching format is **not** the ESP32 storage layout. It only illustrates an application-level admission check on bytes already read from storage. The format is deliberately small: version, numeric device and round, journal generation, pending-state flag, event number, next available number and a tray code. Zero is reserved for fields that must be empty. The checksum is added after the encoded record. We use [Python's `zlib.crc32`](https://docs.python.org/3/library/zlib.html) for detecting accidental changes, not to authenticate the record.
+
+In this prepared comparison, the expected device, round and latest committed generation come from already verified evidence independent of the candidate bytes. That final input is intentionally not available in one case. A real device may not have an independent, exact generation reference, especially after an interrupted local write; a number in the candidate itself cannot supply one. Recover using the documented storage protocol and reconcile when evidence is incomplete. No board, flash write, network, electrical interruption or physical measurement is involved.
+
+Save as `record_admission.py` and run `python3 record_admission.py`. The result only admits or rejects a record for further recovery reasoning; it does not create a new event, authorize an action or arm the guide.
+
+~~~python
+from struct import Struct
+from zlib import crc32
+
+BODY = Struct(">BIIIBIII")  # version, device, round, generation, flag, event, next, tray
+CRC = Struct(">I")
+
+
+def encode(*fields):
+    body = BODY.pack(*fields)
+    return body + CRC.pack(crc32(body))
+
+
+def admit(raw, device, round_id, expected_generation):
+    if raw is None:
+        return "missing record"
+    if len(raw) != BODY.size + CRC.size:
+        return "wrong length"
+    body, check = raw[:-CRC.size], raw[-CRC.size:]
+    if crc32(body) != CRC.unpack(check)[0]:
+        return "checksum mismatch"
+    version, saved_device, saved_round, gen, pending, event, next_id, tray = BODY.unpack(body)
+    if version != 1:
+        return "unsupported format"
+    if (saved_device, saved_round) != (device, round_id):
+        return "wrong identity"
+    # Fixed example invariants, not a general device journal specification.
+    if gen == 0 or next_id == 0 or pending not in (0, 1):
+        return "invalid state"
+    if pending == 0 and (event != 0 or tray != 0):
+        return "invalid state"
+    if pending == 1 and (event == 0 or tray == 0 or event + 1 != next_id):
+        return "invalid state"
+    if expected_generation is None:
+        return "generation unconfirmed"
+    if gen != expected_generation:
+        return "generation mismatch"
+    return "admitted pending" if pending else "admitted empty"
+
+
+pending = encode(1, 41, 3, 8, 1, 7, 8, 21)
+older = encode(1, 41, 3, 7, 0, 0, 7, 0)
+cleared = encode(1, 41, 3, 9, 0, 0, 8, 0)
+changed = bytes([pending[0] ^ 1]) + pending[1:]
+cases = [
+    (pending, 41, 3, 8, "admitted pending"),
+    (cleared, 41, 3, 9, "admitted empty"),
+    (older, 41, 3, 8, "generation mismatch"),
+    (pending, 41, 3, None, "generation unconfirmed"),
+    (None, 41, 3, 8, "missing record"),
+    (pending[:-1], 41, 3, 8, "wrong length"),
+    (changed, 41, 3, 8, "checksum mismatch"),
+    (encode(2, 41, 3, 8, 1, 7, 8, 21), 41, 3, 8, "unsupported format"),
+    (pending, 42, 3, 8, "wrong identity"),
+    (pending, 41, 4, 8, "wrong identity"),
+    (encode(1, 41, 3, 8, 0, 7, 8, 0), 41, 3, 8, "invalid state"),
+    (encode(1, 41, 3, 8, 1, 7, 9, 21), 41, 3, 8, "invalid state"),
+    (encode(1, 41, 3, 8, 1, 7, 8, 0), 41, 3, 8, "invalid state"),
+    (encode(1, 41, 3, 8, 3, 7, 8, 21), 41, 3, 8, "invalid state"),
+    (encode(1, 41, 3, 0, 0, 0, 1, 0), 41, 3, 0, "invalid state"),
+]
+for raw, device, round_id, gen, expected in cases:
+    assert admit(raw, device, round_id, gen) == expected
+print(f"{len(cases)} record-admission checks passed")
+~~~
+
+<figure>
+  <img src="/assets/img/from-electronics-to-product/lesson-12-recovered-record.svg" width="340" height="378" loading="lazy" decoding="async" alt="Three checks: integrity, format and identity, then independently established generation. A damaged record fails the checksum; an old intact generation seven cannot replace expected generation eight. Only an admitted record may be considered for further recovery, not automatic arming.">
+  <figcaption>Integrity does not establish format or freshness. The older record can be intact and still be the wrong revision for recovery.</figcaption>
+</figure>
+
+The expected result is fifteen admission checks. The pending record at generation eight and cleared record at generation nine are admitted only for the respective trusted expected generation. A valid checksum cannot make an unsupported version, another device or a stale record current. A recomputed checksum on maliciously modified bytes can also pass; neither the checksum nor this fixture establishes authenticity or flash durability. Even an admitted empty record must pass the sensor and reconciliation rules from the earlier recovery exercises before any new counted arrival is allowed.
+
 **Speak it through:** The device restarts and sees a tray at the mark. The receiver says it already counted the original arrival. Which part can you close, and what must still happen before the next tray?
 
 <details>
@@ -491,6 +587,7 @@ print("Sender journal, interrupted transactions and receipt binding checks passe
 ## Update log
 
 <ul class="ai-lesson-log" role="list" aria-labelledby="update-log">
+  <li><time datetime="2026-12-30">2026-12-30</time><span>Added a record format, checksum and generation distinction, a checked admission exercise and visual. Kept recovery and physical confirmation separate.</span></li>
   <li><time datetime="2026-12-27">2026-12-27</time><span>Added the save-send-settle sender journal, exact receipt binding and interruption/reopen practice. Distinguished missing storage from a known empty record.</span></li>
   <li><time datetime="2026-12-26">2026-12-26</time><span>Expanded the written recovery lesson with volatile and durable memory, event identity, committed receipts, a SQLite replay and rollback exercise, and a separate admission rule for unresolved work.</span></li>
   <li><time datetime="2026-12-19">2026-12-19</time><span>Added a paper failure rehearsal, recovery diagram and eight offline checks for restart, uncertain receipts and replaced sensors.</span></li>

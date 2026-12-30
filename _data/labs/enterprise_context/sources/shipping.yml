@@ -1,4 +1,4 @@
-updated_at: "2026-09-24"
+updated_at: "2026-12-29"
 scope: "SAP S/4HANA Sales shipping, route determination, delivery scheduling, and execution integration"
 policy: >-
   Primary SAP sources verify product behavior, configuration concepts, integration boundaries,
@@ -210,3 +210,27 @@ sources:
     product_scope: "SAP S/4HANA Sales / Delivery Type and Item Category Control"
     status: source_verified
 
+
+  - id: SRC-SAP-LEARN-SHP-PARALLEL-PREPARATION
+    publisher: SAP
+    source_type: official_learning
+    title: "Posting the Goods Issue for a Sales Order"
+    url: "https://learning.sap.com/courses/exploring-business-processes-for-supply-chain-execution-in-sap-s-4hana-cloud-private-edition/posting-the-goods-issue-for-a-sales-order_c0ec19d1-076a-4974-927d-67f6540aa719"
+    accessed_at: "2026-12-29"
+    verified_at: "2026-12-29"
+    release_scope: "SAP Learning, S/4HANA Cloud Private Edition course (accessed 2026-12-29)"
+    product_scope: "Sales and supply-chain execution; classic scheduling explanation"
+    status: source_verified
+    note: "Backward scheduling, the two preparation branches, delivery creation date and configured delivery-side rescheduling. Not a system execution test."
+
+  - id: SRC-SAP-LEARN-SHP-CONDITION-SOURCE
+    publisher: SAP
+    source_type: official_learning
+    title: "Determining Shipping Data"
+    url: "https://learning.sap.com/courses/configuring-supply-chain-business-scenarios-in-sap-s4hana-cloud-public-edition/determining-shipping-data_e5cff2ff-9cb7-4fa5-84a7-9632877d83c5"
+    accessed_at: "2026-12-29"
+    verified_at: "2026-12-29"
+    release_scope: "SAP Learning, S/4HANA Cloud Public Edition course (accessed 2026-12-29)"
+    product_scope: "Shipping data determination, partner selection and delivery type"
+    status: source_verified
+    note: "Supports the conditional partner source and delivery-type route redetermination; no claim that Public Edition labels apply unchanged to every deployment."

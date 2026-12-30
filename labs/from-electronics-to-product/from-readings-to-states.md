@@ -8,9 +8,9 @@ verified: true
 robots: index,follow
 sitemap: true
 last_reviewed: 2026-12-19
-last_modified_at: 2026-12-26
+last_modified_at: 2026-12-29
 evidence_review_mode: selective_or_heuristic
-review_method: "Editorial and Arduino reference review, with offline checks of the state transitions. No board run claimed."
+review_method: "Editorial and primary reference review, with offline state-transition and unit-contract checks. No board run or physical measurement claimed."
 search_intent: "how to turn noisy sensor readings into device states with hysteresis"
 hide_global_cta: true
 tags: [electronics, embedded-systems, industrial-design, product-engineering]
@@ -25,6 +25,8 @@ source_links:
     url: https://docs.arduino.cc/built-in-examples/digital/StateChangeDetection/
   - title: "Texas Instruments comparator with and without hysteresis"
     url: https://www.ti.com/tool/CIRCUIT060073
+  - title: "Python 3.12: rational number arithmetic"
+    url: https://docs.python.org/3.12/library/fractions.html
 # ai-discovery-managed:start
 structured_data:
   type: TechArticle
@@ -88,6 +90,27 @@ A small sequence number helps us demonstrate the distinction. Let measurement nu
 What if number eleven arrives twice with different values? That is a conflict rather than a normal duplicate. The small exercise below treats this as a loss of confidence, resets the state to unknown and requires a new sequence of reliable observations. It remembers that the conflicting number has already been seen, even if the original content is sent again. And if number ten is followed directly by number twelve, a measurement report has apparently been missed under our assumed consecutive numbering scheme. There is no evidence that the missing report was also near, so we break the confirmation. We can process number twelve as new evidence after resetting the previous state. If number twelve is far, it establishes clear; if it is near, it starts a new confirmation.
 
 The sequence logic here assumes one ordered measurement stream, numbered once per actual acquisition, within a single known session. A restart creates a new session and an unknown state. The sequence number is not a timestamp, it does not prove how recently a measurement happened, and it is not authentication of a source. A real networked system needs a way to establish the session, detect silence and prevent old data from appearing to be fresh. A program that never receives another message will not see a numbering gap. That is why the next lesson introduces the clock and a report age, rather than trying to solve all these questions by counting input values.
+
+## Preserve the unit before you compare the number
+
+Our first example uses centimetres. The ordered stream in the next example uses whole millimetres. Both are reasonable choices, provided that the program knows which unit it is receiving. A sensor library might return eleven as centimetres, while a gateway could report one hundred and ten as millimetres. These values describe the same distance. If a receiver compares the number eleven with a limit defined as one hundred and ten millimetres, it has compared two different scales. A perfectly written state machine will then make a wrong decision.
+
+Think about a parcel label that displays its weight. If the number is three, we need to know whether it represents grams or kilograms before adding it to the total. A change of unit is not a change in the parcel. The same rule applies to a measurement that crosses a software interface. The adapter at that interface should check the source's declared unit, convert it to a common representation, and pass an explicit missing result when the conversion is not supported. It should not guess the unit from the size of the number.
+
+There is a second problem, even when the unit is correct. Return to our entry limit of eleven centimetres, or one hundred and ten millimetres. A report of eleven point zero four centimetres represents one hundred and ten point four millimetres. That reported value lies between our switching limits. If a converter rounds it to one hundred and ten whole millimetres before comparing it, it produces a near observation that was not present in the received data. Two different acquisitions with the same rounded result could now confirm the near state. At the other limit, a report of one hundred and twenty-nine point six millimetres could be rounded to one hundred and thirty and falsely supply a clear observation.
+
+We can keep tenths of a millimetre in an integer instead. One hundred and ten point four millimetres becomes one thousand one hundred and four units of that representation. The near limit becomes one thousand one hundred, and the far limit becomes one thousand three hundred. All three numbers are on the same scale. The reported value stays between the limits. This is sometimes called a fixed-point representation. The advantage is not that the sensor has become more accurate. It is that the firmware can preserve the precision of the number it has received without inventing a transition through rounding.
+
+This is a separate issue from the measurement uncertainty we discussed in Lesson 03. Extra digits are not evidence of greater physical accuracy. If our calibration cannot support the distinction at the threshold, the uncertainty rule must be applied before we use the classification. Preserving the digits avoids introducing another error; it does not remove the existing uncertainty.
+
+In the exercise, we will accept only a small agreed message format, two named units and values expressible in tenths of a millimetre. A timeout stays missing even if an old number is attached to the report. Unknown units, malformed values and results outside the illustrative working range are not treated as clear or near. We keep a short rejection reason for diagnosis. These are deliberately narrow rules for the example, not a specification for a distance sensor. If a real source legitimately reports finer values, agree a finer representation or a documented uncertainty policy instead of silently rounding them.
+
+The state machine should receive the normalized observation and its acquisition identity. The sequence and age checks still belong to the following layers. The adapter cannot prove that a value came from a real acquisition merely because it has the right format. That separation is useful in a physical product and in an enterprise integration: agree the meaning, admit the data, and only then make the decision.
+
+<figure>
+  <img src="/assets/img/from-electronics-to-product/lesson-04-unit-boundary.svg" width="480" height="330" loading="lazy" decoding="async" alt="A report of 11.04 centimetres is 110.4 millimetres, between the near threshold of 110 and the far threshold of 130 millimetres. Rounding to 110 millimetres too early wrongly supplies near evidence.">
+  <figcaption>One reported value, two representations. Preserve the reported value before comparison; additional digits do not establish measurement accuracy.</figcaption>
+</figure>
 
 ## One state can have several outputs
 
@@ -283,9 +306,123 @@ if __name__ == "__main__":
 
 Expected output: `41 illustrative transition checks passed`. Try sending the same identity twice with the same distance, then sending two different identities with the same distance. Next send a conflicting value under an already processed identity. Explain why only the second sequence establishes presence and why the third resets the decision. The following lesson adds age and responsiveness; this example cannot detect a stream that has stopped without a subsequent report.
 
+### Paper exercise: do not round across a switching limit
+{: #preserve-units-before-classifying}
+
+Save the following block as `distance_contract.py` and run `python3 distance_contract.py`. It models a tiny message adapter, not the ultrasonic sensor or a new state machine. The assumed working range is 20 to 500 mm for this exercise. It accepts unsigned decimal **strings** in centimetres or millimetres, with up to three decimal places. That is a chosen wire format; valid messages can use different formats when the producer and consumer agree them. One tick represents 0.1 mm, not an assumed accuracy. The input is intended to have passed the upstream measurement policy; no calibration, acquisition identity, time, transport or authentication is implemented here.
+
+The original practice in whole millimetres remains unchanged. In a finer-scale implementation, both the observation and the switching limits must use the same scale. We test the input classification rather than duplicate the history and transition logic. To preserve decimal inputs exactly, this exercise uses [Python's rational-number arithmetic](https://docs.python.org/3.12/library/fractions.html), parsing a bounded string rather than rounding a binary floating-point value.
+
+~~~python
+"""Offline only: validate a reported distance before classifying it."""
+import re
+from dataclasses import dataclass
+from fractions import Fraction as F
+
+# A bounded teaching contract, not sensor specifications.
+TICKS_PER_UNIT = {"cm": 100, "mm": 10}
+MIN_TICKS, MAX_TICKS = 200, 5000  # 20 to 500 mm
+NEAR_TICKS, FAR_TICKS = 1100, 1300
+DECIMAL_TEXT = re.compile(r"[0-9]{1,4}(?:\.[0-9]{1,3})?")
+
+
+@dataclass(frozen=True)
+class Admission:
+    ticks: int | None
+    reason: str
+
+
+def admit(status, unit, value):
+    if status == "timeout":
+        return Admission(None, "timeout")
+    if status != "ok":
+        return Admission(None, "unusable status")
+    if type(unit) is not str or unit not in TICKS_PER_UNIT:
+        return Admission(None, "unknown unit")
+    if type(value) is not str or not DECIMAL_TEXT.fullmatch(value):
+        return Admission(None, "invalid decimal text")
+    ticks = F(value) * TICKS_PER_UNIT[unit]
+    if ticks.denominator != 1:
+        return Admission(None, "not representable at agreed scale")
+    if not MIN_TICKS <= ticks <= MAX_TICKS:
+        return Admission(None, "outside example range")
+    return Admission(int(ticks), "accepted")
+
+
+def evidence(observation):
+    """Input class only; the existing state machine still owns transitions."""
+    if observation.ticks is None:
+        return "unknown"
+    if observation.ticks <= NEAR_TICKS:
+        return "near"
+    if observation.ticks >= FAR_TICKS:
+        return "far"
+    return "band"
+
+
+def checks():
+    cases = [
+        ("ok", "cm", "11", 1100, "accepted", "near"),
+        ("ok", "mm", "110", 1100, "accepted", "near"),
+        ("ok", "cm", "11.04", 1104, "accepted", "band"),
+        ("ok", "mm", "110.4", 1104, "accepted", "band"),
+        ("ok", "mm", "109.9", 1099, "accepted", "near"),
+        ("ok", "mm", "110.1", 1101, "accepted", "band"),
+        ("ok", "cm", "12.96", 1296, "accepted", "band"),
+        ("ok", "mm", "129.9", 1299, "accepted", "band"),
+        ("ok", "cm", "13", 1300, "accepted", "far"),
+        ("ok", "mm", "130.1", 1301, "accepted", "far"),
+        ("ok", "mm", "20", 200, "accepted", "near"),
+        ("ok", "mm", "500", 5000, "accepted", "far"),
+        ("ok", "mm", "19.9", None, "outside example range", "unknown"),
+        ("ok", "mm", "500.1", None, "outside example range", "unknown"),
+        ("ok", "cm", "0", None, "outside example range", "unknown"),
+        ("timeout", "cm", "10", None, "timeout", "unknown"),
+        ("timeout", None, None, None, "timeout", "unknown"),
+        ("invalid", "cm", "10", None, "unusable status", "unknown"),
+        ("ok", None, "11", None, "unknown unit", "unknown"),
+        ("ok", "m", "0.11", None, "unknown unit", "unknown"),
+        ("ok", "CM", "11", None, "unknown unit", "unknown"),
+        ("ok", "mm", True, None, "invalid decimal text", "unknown"),
+        ("ok", "mm", 110, None, "invalid decimal text", "unknown"),
+        ("ok", "mm", "NaN", None, "invalid decimal text", "unknown"),
+        ("ok", "mm", "Infinity", None, "invalid decimal text", "unknown"),
+        ("ok", "mm", "-1", None, "invalid decimal text", "unknown"),
+        ("ok", "mm", "1e2", None, "invalid decimal text", "unknown"),
+        ("ok", "mm", "110.04", None, "not representable at agreed scale", "unknown"),
+        ("ok", "cm", "11.004", None, "not representable at agreed scale", "unknown"),
+    ]
+    for status, unit, value, ticks, reason, expected in cases:
+        result = admit(status, unit, value)
+        assert result == Admission(ticks, reason), (status, unit, value, result)
+        assert evidence(result) == expected, (status, unit, value, result)
+
+    # Compare 401 consecutive representable values in both unit forms.
+    for ticks in range(1000, 1401):
+        mm = f"{ticks // 10}.{ticks % 10}"
+        cm = f"{ticks // 100}.{ticks % 100:02d}"
+        expected = "near" if ticks <= 1100 else "far" if ticks >= 1300 else "band"
+        for unit, value in [("mm", mm), ("cm", cm)]:
+            result = admit("ok", unit, value)
+            assert result == Admission(ticks, "accepted")
+            assert evidence(result) == expected
+    return len(cases), 2 * 401
+
+
+if __name__ == "__main__":
+    named, sweep = checks()
+    print(f"{named} named cases and {sweep} unit-equivalence cases passed")
+~~~
+
+Expect 29 named cases and 802 unit-equivalence cases to pass. The named cases compare both exact limits, values just inside the band, missing/invalid inputs and the chosen representation boundary. The sweep checks the same reported distance in both units. Try the contrast on paper: 11.04 cm is 110.4 mm, not 110 mm. If two actual acquisitions report that value, rounding first could make the existing two-observation rule confirm near. Keeping the scale preserves the reported comparison without claiming that the sensor is accurate to a tenth of a millimetre.
+
+Any rejected report gives the state machine no new usable distance; apply the existing missing-evidence/reset policy when the report is an admitted acquisition failure, and keep session/identity/age validation separate. No new board, wiring, device measurements or participant tests are involved.
+
 [Back to Module 02](/labs/from-electronics-to-product/#module-behaviour) · [Previous: When a Reading Can Be Trusted](/labs/from-electronics-to-product/when-a-reading-can-be-trusted/)
 
 ## Update log
+
+- **2026-12-29:** Added explicit unit and precision admission, a switching-boundary illustration and 29 named plus 802 unit-equivalence checks. Existing state rules and exercises retained; no physical measurement or hardware test.
 
 - **2026-12-26:** Expanded the spoken lesson with state machines, hysteresis, independent confirmation, a diagram and an offline sequence-identity model with 41 checks. Original practice retained; no board run or network timing claimed.
 

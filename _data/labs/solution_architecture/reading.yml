@@ -352,14 +352,14 @@ meeting-actions:
   terms:
     Segment ID: A reference to an interval in this recording. It lets the chair hear the words behind an action.
     Structured output: A constrained response shape. The contents still need to be checked against the audio.
-  prompt: The model fills in Arun’s name but nobody accepted the task. What should the export show?
+  prompt: The model assigns the migration to the integration team but nobody accepted the task. What should the export show?
   choices:
   - label: Publish the owner
     note: A named colleague can be the subject of a suggestion. The field looks complete while the decision
       is still open.
   - label: Keep an open question
-    note: Link both segments. The chair can ask Arun and confirm the action separately without discarding
-      Maya’s review.
+    note: Link both segments. The chair can ask the integration team and confirm the action separately without discarding
+      the analyst’s plan review.
 subscription-access:
   terms:
     Entitlement: A purchased feature available to a customer. A user still needs permission inside the workspace.

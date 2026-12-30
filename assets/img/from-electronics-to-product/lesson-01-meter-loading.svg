@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="340" height="422" viewBox="0 0 340 422" role="img" aria-labelledby="title desc">
+ <title id="title">Measuring voltage adds a branch</title>
+ <desc id="desc">An ideal 5 volt source and two equal divider resistors. The meter input resistance is parallel to the lower resistor. With an input resistance of 10 megohms, two 10 kilohm divider resistors read 2.499 volts, while two 1 megohm ones read 2.381 volts. Without the meter both junctions are 2.500 volts.</desc>
+ <rect x="1" y="1" width="338" height="420" rx="15" fill="#f5f8fc" stroke="#b7cce1"/>
+ <g font-family="Arial, Helvetica, sans-serif" fill="#183249">
+  <text x="16" y="27" font-size="18" font-weight="700">A meter adds a branch</text>
+  <text x="16" y="46" font-size="12.5">Conceptual divider · ideal 5 V source</text>
+  <g stroke="#225d9e" stroke-width="2.3" fill="none" stroke-linejoin="round">
+   <path d="M76 75H165 M90 75V91 M90 133V155 M90 155V177 M90 219V244 M76 244H280 M90 155H250V177 M250 219V244"/>
+   <rect x="78" y="91" width="24" height="42" rx="2" fill="#e8f1fd"/>
+   <rect x="78" y="177" width="24" height="42" rx="2" fill="#e8f1fd"/>
+   <rect x="238" y="177" width="24" height="42" rx="2" fill="#fff3da" stroke="#a9671b"/>
+   <circle cx="90" cy="155" r="4" fill="#225d9e"/>
+   <circle cx="90" cy="244" r="4" fill="#225d9e"/>
+   <circle cx="250" cy="244" r="4" fill="#225d9e"/>
+  </g>
+  <text x="74" y="66" font-size="13">+5 V</text>
+  <text x="109" y="116" font-size="13">Top R</text>
+  <text x="109" y="199" font-size="13">Lower R</text>
+  <text x="113" y="148" font-size="13" font-weight="700">Junction</text>
+  <text x="169" y="171" font-size="12" fill="#8a4b14">Meter input</text>
+  <text x="180" y="199" font-size="13" font-weight="700" fill="#8a4b14">10 MΩ</text>
+  <text x="76" y="261" font-size="13">Return · 0 V</text>
+  <path d="M14 273H326" stroke="#b7cce1"/>
+  <text x="17" y="294" font-size="15" font-weight="700">Equal resistors, different loading</text>
+  <text x="17" y="313" font-size="12.5">Without meter: 2.500 V in both cases.</text>
+  <rect x="14" y="325" width="312" height="33" rx="7" fill="#e8f1fd"/>
+  <text x="25" y="346" font-size="14">Two 10 kΩ</text><text x="314" y="346" text-anchor="end" font-size="17" font-weight="700">2.499 V</text>
+  <rect x="14" y="365" width="312" height="33" rx="7" fill="#fff3da"/>
+  <text x="25" y="386" font-size="14">Two 1 MΩ</text><text x="314" y="386" text-anchor="end" font-size="17" font-weight="700" fill="#8a4b14">2.381 V</text>
+  <text x="16" y="413" font-size="12">Calculated values · no electrical test.</text>
+ </g>
+</svg>

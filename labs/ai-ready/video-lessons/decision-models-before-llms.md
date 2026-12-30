@@ -10,9 +10,9 @@ robots: index,follow
 sitemap: true
 last_reviewed: 2026-12-22
 evidence_review_mode: selective_or_heuristic
-review_method: "Agent page-level editorial review: Review deterministic routing, calibrated classifiers, abstention and authorization separation; RDM remains speaker research. Original recordings were not independently rechecked; no live SAP or vendor experiment claimed. Added spoken-flow review, a primary Azure Architecture Center source check, and offline fallback route assertions."
+review_method: "Agent page-level editorial review: Review deterministic routing, calibrated classifiers, abstention and authorization separation; RDM remains speaker research. Original recordings were not independently rechecked; no live SAP or vendor experiment claimed. Added spoken-flow review, a primary Azure Architecture Center source check, and offline fallback route assertions. Rebuilt the spoken explanation around decision mechanisms; checked probability calibration and a prepared group comparison, 30 December 2026."
 search_intent: "when to use rules classifiers or LLMs in enterprise agents"
-last_modified_at: 2026-12-24
+last_modified_at: 2026-12-30
 hide_global_cta: true
 tags: [ai, decision-models, classifiers, routing, cost, latency, sap, video-learning]
 career_impact: mapped
@@ -45,75 +45,81 @@ semantic_links:
 ---
 # Not Every Agent Decision Needs a Language Model
 
-If you ask me to design an AI assistant for a support team, I don't usually want to begin with the choice of model. I'd rather look at a few examples of the work. Some decisions will need interpretation. Others are straightforward enough that a small program can make them reliably.
+**Principle: choose the decision mechanism according to the uncertainty in the task, not according to the size of the available model.** When the facts are known and the rule is clear, let software apply the rule. When the facts are expressed in ambiguous language, a model may help interpret them. When the next fact is not yet known, we may need an investigation. These are three different jobs, and they deserve different designs.
 
-Today I'd like to discuss three choices: a deterministic rule, a classifier and a language model. They can all be useful in the same system, but they solve different kinds of problems. By the end of the episode, you should be able to recognize when one of those choices is enough, and when we should move to a different one.
+This distinction matters because the same assistant can receive a question, read a record, select a route, request approval and explain the outcome. From the user's point of view, there is one conversation. Inside the application, each of those operations has a different responsibility. If we send every one of them to a language model, we make it harder to explain which part went wrong and how to correct it.
+
+Take a moment to separate the mechanisms before we build a system. A deterministic rule is a condition and a defined result. It could say that if a particular field is required by the current business policy and has no value, we must stop and show the relevant instructions. A function in Python, a decision table or an existing business application can evaluate that rule. Given the same valid inputs and rule version, we expect the same result. There is no prediction involved.
+
+Notice the word valid. A rule still needs dependable inputs. The function will not discover that the order identifier belongs to another system unless we give it a way to check that fact. The rule should also have an answer for a missing observation. That might be to stop and ask for the record, not to choose the opposite outcome.
+
+A classifier solves a different problem. It receives something whose category is not stated directly, such as a short support message, and predicts a label from a defined set. We can build a simple one from reviewed examples using a library such as scikit-learn. For a text classifier, we might first convert the words into numerical features. A trained model then learns which features are associated with each category. A prediction might be the label shipping, with a score that suggests how strongly the model favors it. We still need to find out whether that score is meaningful for our task.
+
+A large language model, or LLM, is useful when the output is more open than a fixed category. It can interpret an unusual question, construct an explanation or propose which evidence to read next. If all we need is a label, an LLM can also act as a classifier, but that does not mean we need an agent. An agent adds a process around the model in which the next action may depend on an earlier result. The application managing that process is the harness. It exposes permitted tools, validates their inputs, records their outcomes and enforces the limits of the investigation. It should not give the model permission to change a business record simply because the model believes it has found the cause.
+
+There is a fourth mechanism that connects the others: the decision policy. It says which kind of result the application can use, which evidence is required and what to do when the answer is uncertain. In a small service, this could be a few lines of ordinary code. In a larger one, we might use decision tables that business owners can review. The policy belongs to the application. It is not the same as asking the model to be careful.
 
 ## What is missing from this shipment?
 
-Let's take one request from a warehouse. An operator writes that order four eighteen is at the packing desk, but the dispatch screen won't let him complete the operation.
+Let's put those responsibilities into a warehouse support service. An operator reports that order four eighteen is at the packing desk, but dispatch cannot be completed. The support application confirms the order and reads an integration rejection for that particular dispatch update. The receiving service rejected the update because the shipment reference was missing. A current and relevant record confirms that the required value is empty.
 
-The support application receives that message and obtains the current data for the confirmed order. It finds that an integration service rejected a dispatch update because the shipment reference was missing. The rejection is current, it refers to the right order, and the reference field really is empty.
+We already have an answer to one question: which instructions should the operator see? The process owner has a checklist for a missing shipment reference. The application can select it with a deterministic rule. We do not need an LLM to make the same decision from the same facts each time.
 
-The team already has a checklist for handling that situation. What we need is a reliable way to present the checklist to the person who needs it.
+The support service has to obtain the evidence first. An API adapter can read the order and another adapter can read the processing result from the integration service. The decision function receives those observations only after their identity, time and meaning have been checked. If the lookup fails, the adapter returns a failure outcome, not an empty shipment reference. The difference is important. One would justify a checklist and the other tells us that we don't yet know whether the checklist applies.
 
-I would implement this as a small decision function. Give the function the confirmed order, the observed rejection and the field value. If the required conditions are met, the result points to the relevant instructions. If the current record can't be read, return an unknown state. A failed lookup is not evidence of an empty field. If the rejection refers to another order, refuse to use it.
+In an event-driven landscape, the same idea applies when a business change is announced by an event and a separate service saves the new state. We may have a message identifier, an order identifier and a business event status. Each tells us something specific. We should not assume that the first successful technical event proves the last business outcome.
 
-This choice is deterministic: given the same relevant inputs and rule, the function makes the same decision. We don't ask a language model to interpret the result every time somebody needs the checklist.
+What happens when the process changes? Perhaps the shipment reference is optional for certain delivery types. The process owner can define the condition and the relevant effective version. The developer or configurator updates the decision and compares old and new results on prepared orders. The model does not need to learn that new rule from recent conversations. We have a specific place to maintain it.
 
-One reason I like this approach is that it makes changes to the business process easier to inspect. Suppose the warehouse no longer needs that reference under certain conditions. The process owner can explain the new rule, and the developer can change the function and its tests. We can compare the old and new results on a set of example orders. There is a clear place in the application to make this change.
+Now remove the rejection record from our case. The operator's wording is still useful, but we cannot establish the cause. We have another, narrower question: who would be a good first owner for the support request? Here I would consider a classifier. Its task is to suggest shipping, order entry or integration. It needs reviewed examples of first-owner decisions, not a collection of arbitrary predictions from another model.
 
-Now let's start again with the same operator's note but remove the rejection record. We know which order he means, but we don't know why he cannot complete the dispatch. In that situation there is a different task we could help with. Which support team should look at the incident first?
+Remember that we changed the question, not just the technique. A classifier's proposed team is a routing suggestion. It is not a diagnosis. A report of a missing shipment reference made by an operator is also not equivalent to an authoritative observation that the field is empty.
 
-This is where a classifier can be useful. A classifier is a model that predicts a category from a defined set. In our support system, the categories might correspond to teams: shipping, order entry and integration. It can learn, or be configured, to recognize wording associated with each of those categories.
+Suppose the classifier reports a score of eighty percent for integration. How should we use that number? Some classifiers produce scores that are useful for ranking possible labels but cannot be read directly as probabilities. Even when an output is intended as a probability, we must compare it with outcomes from independently reviewed cases. Calibration is the relationship between the predicted probabilities and the actual frequency of the outcomes they predict.
 
-The output is a proposed destination for the ticket. It isn't a diagnosis of which component caused the incident. Remember that distinction, because a classifier can produce a very confident label based on text even when that label tells us nothing about what actually happened in the system.
+Here is a small comparison that makes the problem visible. Take one hundred prepared examples in which the classifier predicts the integration team and assigns the same probability of eighty percent. Reviewers later verify whether integration really was the appropriate first owner. Across the hundred examples, there are eighty correct suggestions. At that particular score, the overall frequency matches the predicted value.
 
-A useful design can provide a person with a suggestion rather than immediately routing the ticket. Or, if there is sufficient evidence from reviewed cases, it may route the clearer examples automatically and leave the difficult ones for human triage.
+But half the examples come from familiar warehouse screens and the other half from a newly introduced self-service portal. In the first group, forty-five out of fifty suggestions are correct. In the second group, only thirty-five are correct. The pooled result still looks like eighty percent. It has concealed a difference between two types of input.
 
-How would I choose when to trust its suggestion? Some classifiers provide a score. We can evaluate the score against a collection of notes that have been reviewed by people who understand the support process. A score of ninety percent does not automatically mean that nine out of ten such suggestions are correct. We need to check how well the scores match observed outcomes if we intend to interpret them as probabilities.
+There are two important lessons. Calibration on one group of inputs does not establish calibration on every other group. And this small sample, even with an exact overall match, does not prove that the classifier is generally well calibrated. We have checked one score, one predicted category and one prepared set of observations. In a real project, I would examine ranges of scores and categories, count the observations in each relevant group and keep a separate test set. The scikit-learn calibration tools help organize that kind of investigation. They don't remove the need for appropriate data.
 
-If we set a high threshold, we might leave too many tickets for the human team. Set it too low and we risk sending more tickets to the wrong owners. The acceptable balance depends on the cost of a wrong route and the work the reviewers can manage.
+The decision to use a probability for automatic routing is also separate from the calibration check. A wrong route for a routine request may cost a few minutes. A wrong route near a dispatch deadline may cause a costly delay. The process owner has to decide what error is tolerable. The engineer has to measure where it occurs. And the support application must provide somewhere for uncertain requests to go. Abstention means deliberately not making a prediction available as an automatic decision when the evidence or policy does not support it.
 
-And sometimes the note itself is so vague that it doesn't support routing at all. If it simply says, "It's broken again," the first useful action might be to ask which order or screen the operator means. A classifier can abstain, which means declining to choose a label when there isn't enough evidence. The rest of the application must know how to handle that outcome.
+We might allow the classifier to suggest a team in both groups while a person confirms the choice, and collect more evidence before automating the new portal. We can keep the same interface even when the model is unavailable: route the affected requests to triage rather than hiding them. The number of reviewed requests and their outcomes should remain visible in the evaluation. Otherwise, a report that contains only successfully automated tickets may make the design look better than it is.
 
 ## When a model starts to earn its place
 
-Let's change the original support case a third time. This time, the operator has found an integration monitor that says the dispatch update was delivered, while the current warehouse screen shows an older state.
+Now take the same shipment and change the observations again. The dispatch screen shows an older state, while an integration monitor says that an update was delivered. Our decision function can detect a disagreement between current observations, but it doesn't explain why those observations disagree.
 
-A rule can detect the disagreement. What should we check next?
+There are several plausible next reads. The destination may have accepted the event but not saved the business change. The screen may be reading a different version of the object. Perhaps a record has changed since the event was emitted. Which possibility is worth investigating first depends on what we already know about the system.
 
-One possibility is that the receiving service accepted the message but hasn't applied the update. Another is that the warehouse screen hasn't refreshed since the change was applied. There could be other explanations, depending on how the system is built.
+This is where a language model with tools can be valuable. The harness provides a summary of the confirmed order, observations, source timestamps and the limited list of available reads. The model proposes checking the processing result for the exact update. Before the adapter contacts the service, the harness checks the scope and arguments. The returned observation includes its reference, read outcome and the time it was obtained. The agent may then propose another read or explain why the evidence is still insufficient.
 
-At this point, the investigation may need to interpret a question and decide which additional evidence would make a difference. A large language model can help with that kind of work.
+This progression is what makes the mechanism an agent rather than a single question to a model. The next step depends on the result of a previous step. The model doesn't need an unrestricted database login or a general tool that can execute any code. A read-only service with a narrow input contract may be all the investigation needs.
 
-The agent application provides the confirmed order, the available observations and a description of the approved read tools. The model might propose looking up the receiving service's processing result for this specific update. The application checks whether that operation is allowed and invokes the tool.
+Suppose the classifier favored integration support, but the authorized source read shows that the update was never created for this order. A high score is not a reason to ignore that fact. We now have an observation about the creation of the event, not merely an interpretation of the original ticket. The investigation should follow that evidence. If the source is unavailable or the identity of a record is uncertain, the agent should make the limitation clear instead of filling the gap with a confident narrative.
 
-If the service returns a result, the agent can use it to explain what that evidence supports. If the lookup times out, we tell the engineer which observation is missing. If the service finds no matching record, we report that finding, taking the lookup's scope and meaning into account. Neither outcome authorizes the model to make a repair.
+What if the agent keeps discovering the same useful sequence of reads? We can make those calls part of an ordinary workflow and retain the LLM for explaining unexpected results. This is one of the ways an initial flexible system can become simpler over time. The purpose of a decision model is to solve a problem, not to preserve a particular architecture forever.
 
-Consider a different result. The classifier suggested integration support with high confidence, but a fresh source record shows that the dispatch update was never created in the first place. Which information should guide our investigation?
-
-I'd give priority to the relevant, verified observation. The score describes the classifier's interpretation of a note. The source record describes what the application actually observed. We should be investigating the creation of the event at the source instead of asking the receiver to look for a message that didn't exist. If there is conflicting evidence, we need to understand the disagreement rather than choose the most convincing explanation.
-
-There is a useful development pattern here. During the early versions of an agent, we may give the model room to explore a few appropriate ways of investigating a problem. Later, once we understand the recurring cases, we may find that the same next lookup is needed every time. At that point I would turn it into a workflow. We can learn from agent-assisted investigation and reduce unnecessary model decisions over time.
+Some research explores recursive decision models, in which a small model selects among actions, calls another bounded decision or hands a more open task to an LLM. It is an interesting approach to the cost of repeatedly asking a large model to choose the next step. But a small model makes mistakes too. When we connect several predictions, an early incorrect route can change every observation that follows. I would compare a fixed decision function first, then evaluate whether the extra flexibility pays for itself. A research demonstration of this design is not evidence that it will work for a configured enterprise process.
 
 ## Build a baseline, not a showcase
 
-How would you compare the three approaches fairly? I would collect a small set of support cases that includes clear, ambiguous and genuinely incomplete requests. Use the same cases whenever possible, but measure each system against the task it is actually meant to perform.
+Before choosing a model, write down the operation you want to improve. In our warehouse example, selecting a known checklist, routing a request to the right team and finding an additional record are three different tasks. We shouldn't give all three the same evaluation score.
 
-For the decision function, check whether it provides the correct checklist when the authoritative facts support it and whether it stops when those facts are missing.
+Start with deterministic decisions and explicit unknown outcomes. Build a list of cases with correct identities, missing records, contradictory observations and requests to write. Verify that each case reaches the intended route, even if a model supplies a plausible but incorrect category. That is a test of the application design, not of a model's intelligence.
 
-For the classifier, look at whether the right team receives the ticket and how often it must be moved again. Check that uncertain cases have an appropriate route.
+For the next version, add a classifier to the text-only cases. One possible baseline is a text-feature pipeline and logistic regression. Evaluate its predicted categories and probabilities on examples that were not used for training or calibration. A reliability diagram compares groups of predictions with the frequency of the corresponding outcome. Inspect the count behind each group. A small collection of successful examples should not create the same confidence as a larger representative test.
 
-For the agent investigation, ask whether the proposed lookup was relevant to the question and whether the result helped the engineer make the next decision. Inspect the actual tool calls and evidence, rather than trusting the explanation alone.
+If probabilities are poorly aligned, there are methods for fitting a separate calibration transformation. It must be fitted without seeing the final test data. After that, choose a routing policy on appropriate validation data and verify the complete system again. Changing the model, its input preparation, the supported languages or the way requests enter the system can change the result. Record those changes and reevaluate the affected cases.
 
-We have to keep those measures separate. A well-routed incident is not a completed investigation. A well-supported diagnosis is not a completed repair. If the business wants to add an automated repair later, that is another capability to evaluate and authorize.
+For the agent, don't start by asking whether its final sentence sounds convincing. Inspect the actual tool calls. Did it request the right record? Did it stay inside the authorized scope? Did it correctly distinguish no matching result from a timed-out read? Did the next step help the engineer decide what to do? Test failure paths as well as successful ones. Measure time, review work and cost for the task as a whole.
 
-The exercise on my website lets you examine these design choices with small support cases. It doesn't establish the quality of a real classifier or model for your own tickets. That's something you would test using representative evidence from the intended environment, with appropriate privacy and access controls.
+A useful implementation record contains the chosen route, the decision rule or model version, the relevant evidence references, the reason it stopped and the next responsible owner. Keep confidential data out of exported logs. If the application cannot justify an automatic route, the record should show why a human was needed. That gives the team something to investigate if the system makes a bad decision.
 
-Here's a short way to remember the choices when you are designing your next assistant. If you have the fact and know the rule, calculate the answer. If you need a likely category, classify. If you need to understand the question and investigate what matters next, consider a language model with bounded tools. In every case, distinguish the model's suggestion from the evidence.
+The practical examples below use prepared inputs and ordinary Python. They check the behavior of a routing policy and show how a pooled evaluation can conceal a local problem. They do not measure a real model. To make a production choice, we would need appropriate data, independent review and a clear definition of what a successful route means.
 
-Next time we'll look at a related source of evidence that receives less attention than models themselves: the documentation we give the people and agents doing this work.
+The mental model I want to keep is simple. Rules apply known facts. Classifiers propose likely categories. Agents can help discover missing facts. The policy decides what we are allowed to do with each result. A useful architecture puts those responsibilities where they can be tested separately, then connects them only when their combination improves the work.
 
 ---
 
@@ -163,6 +169,68 @@ Requested changes go to the approval workflow separately.
 ~~~
 
 If the team manages many stable rules outside the code, a decision table maintained with the process owner can help. The [Object Management Group's DMN overview](https://www.omg.org/dmn/index.htm) explains a standard for representing business decisions. Start with a Python function for the handful of routes here. Do not hardcode an arbitrary confidence threshold and call it “safe”. Calibrate routing on representative test cases, include out-of-distribution examples, monitor false routing, and keep an **abstain** state. A very confident model can still be wrong.
+
+<h2 id="check-calibration-by-group">Check a probability against the outcomes it predicts</h2>
+
+The narrated comparison uses prepared review outcomes, not predictions from a running model. In this exercise every record has the same proposed destination, integration, and the same stated probability of being correct. A Boolean review outcome records whether that destination was actually appropriate. We examine one probability value at a time, not the calibration of a complete classifier.
+
+<figure>
+  <img src="/assets/img/articles/decision-calibration-groups.svg" alt="At a stated probability of 80 percent, 45 of 50 warehouse cases and 35 of 50 portal cases are correct. The pooled 80 of 100 equals 80 percent, concealing group frequencies of 90 and 70 percent." width="400" height="405" loading="lazy">
+  <figcaption>The pooled frequency matches the stated probability, although the two groups differ. The prepared counts illustrate one diagnostic, not a sufficient production calibration test.</figcaption>
+</figure>
+
+The [scikit-learn probability calibration guide](https://scikit-learn.org/stable/modules/calibration.html) describes calibration curves, probability bins and the need for data separate from model training when fitting a calibration transformation. Its binary reliability diagrams compare a predicted probability for an event with the observed frequency of that event. Here the event is that the proposed integration label agrees with the reviewed first owner. This is a deliberately narrow diagnostic. For a complete multiclass model, define precisely whether you are evaluating each class probability or the correctness of the selected label. Calibration of one does not prove the other.
+
+Save this as `one_score.py` and run `python3 one_score.py`. Keep all reviewed outcomes, including incorrect predictions. An unreviewed outcome is not a negative result; the exercise rejects it rather than treating it as false. No model, service or personal data is used.
+
+~~~python
+from collections import Counter, defaultdict
+from fractions import Fraction
+
+
+def one_score(rows, probability_percent):
+    if type(probability_percent) is not int or not 0 <= probability_percent <= 100:
+        raise ValueError("probability must be a whole percent")
+    groups = defaultdict(Counter)
+    for group, score, correct in rows:
+        if (not isinstance(group, str) or not group.strip()
+                or type(score) is not int or not 0 <= score <= 100
+                or type(correct) is not bool):
+            raise ValueError("a fully reviewed outcome is required")
+        if score == probability_percent:
+            groups[group]["total"] += 1
+            groups[group]["correct"] += int(correct)
+    total = sum(v["total"] for v in groups.values())
+    successes = sum(v["correct"] for v in groups.values())
+    by_group = {
+        k: (v["correct"], v["total"],
+            Fraction(v["correct"], v["total"]))
+        for k, v in groups.items()
+    }
+    pooled = (successes, total, Fraction(successes, total)) if total else None
+    return pooled, by_group
+
+
+warehouse = [("warehouse", 80, i < 45) for i in range(50)]
+portal = [("portal", 80, i < 35) for i in range(50)]
+rows = warehouse + portal
+pooled, groups = one_score(rows, 80)
+
+assert pooled == (80, 100, Fraction(4, 5))
+assert groups["warehouse"] == (45, 50, Fraction(9, 10))
+assert groups["portal"] == (35, 50, Fraction(7, 10))
+assert one_score(warehouse, 80)[0][2] == Fraction(9, 10)
+assert one_score(portal, 80)[0][2] == Fraction(7, 10)
+assert one_score(rows, 90) == (None, {})
+assert one_score(rows + [("portal", 90, True)], 80) == (pooled, groups)
+assert one_score(rows + [("portal", 90, True)], 90)[0] == (1, 1, Fraction(1))
+assert one_score([("portal", 80, False)], 80)[0] == (0, 1, Fraction(0))
+assert one_score([], 80) == (None, {})
+print("10 calibration-group checks passed")
+~~~
+
+Try changing the mixture of warehouse and portal rows while preserving the within-group frequencies. The pooled result moves even when the two underlying frequencies remain the same. An empty score group is unknown, not zero percent correct. A single reviewed prediction also provides very weak evidence about future predictions. These counts are a starting point for inspecting an evaluation sample, not a statistical guarantee or a policy for automatically routing a request. Define a representative sampling and review process, assess uncertainty and test the resulting routing policy before using any score for automation.
+
 
 ## One small contract
 
@@ -340,6 +408,7 @@ The exercise checks a routing policy with fixed flags. It doesn't process a phot
 ## Update log
 
 <ul class="ai-lesson-log" role="list" aria-labelledby="update-log">
+  <li><time datetime="2026-12-30">2026-12-30</time><span>Rebuilt the spoken explanation from the decision principle through rules, classifiers, calibration, LLM tool use and application policy. Added a checked comparison of pooled and group-specific outcomes.</span></li>
   <li><time datetime="2026-12-24">2026-12-24</time><span>Reworked the read-aloud narrative for the solo episode; retained the practical lesson and stable URL. <a href="https://github.com/dkharlanau/dkharlanau.github.io/pull/740">Publication record</a>.</span></li>
   <li><time datetime="2026-12-22">2026-12-22</time><span>Added a photo-reader fallback exercise that keeps verified facts separate from decisions that need an image.</span></li>
   <li><time datetime="2026-12-19">2026-12-19</time><span>Rebuilt the spoken lesson around one dispatch ticket, with an offline routing replay and separate checks for routing and investigation.</span></li>

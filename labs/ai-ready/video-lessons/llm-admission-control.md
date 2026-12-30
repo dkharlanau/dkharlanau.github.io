@@ -1,7 +1,7 @@
 ---
 layout: course-lesson
 title: "Your Self-Hosted LLM Must Learn to Say No"
-description: "Practical AI inference admission control: KV cache, overload, deferral, goodput and task priorities, with a synthetic SAP AMS workload."
+description: "Practical AI inference admission control: KV cache, overload, deferral, goodput and task priorities, with an illustrative SAP AMS workload."
 permalink: /labs/ai-ready/video-lessons/llm-admission-control/
 study_course: videos
 status: reviewed
@@ -10,9 +10,9 @@ robots: index,follow
 sitemap: true
 last_reviewed: 2026-12-12
 evidence_review_mode: selective_or_heuristic
-review_method: "Agent page-level editorial review: Review inference workload assumptions, overload and fairness; no hardware performance claim. Original recordings were not independently rechecked; no live SAP or vendor experiment claimed."
+review_method: "Agent page-level editorial review: Review inference workload assumptions, overload and fairness; reviewed version-specific serving limits and added paper-only admission comparisons. No hardware performance claim. Original recordings were not independently rechecked; no live SAP or vendor experiment claimed."
 search_intent: "LLM inference admission control goodput and enterprise workload priorities"
-last_modified_at: 2026-12-24
+last_modified_at: 2026-12-30
 hide_global_cta: true
 tags: [ai, inference, admission-control, kv-cache, latency, cost, gpu, sap, video-learning]
 career_impact: mapped
@@ -45,73 +45,73 @@ semantic_links:
 ---
 # Your Self-Hosted LLM Must Learn to Say No
 
-A language model gives you a good answer, but it arrives two minutes after you needed it. Is that a successful request?
+**Principle: admit work only when the service has a credible way to finish it within the time and resource limits that matter.** A request that is technically accepted but cannot produce a useful result in time has not helped the business. We need to distinguish the decision to accept a request from the actual work of running a language model.
 
-If you are operating a model service for other applications, the answer changes how you should design that service. We might be tempted to accept every request and put the extra work in a queue. But when people depend on a result before a particular deadline, there are times when refusing work early is more useful than accepting it.
+Start with the architecture of an inference service. Inference is the process of using a trained model to produce a result from new input. An application sends a request through an interface, often an HTTP API. A gateway can check the identity, task policy and available capacity before the request reaches the serving engine. If the request is allowed to wait, a queue retains it. A scheduler decides when work in that queue can run. A worker runs the model on the available computing resources, and the application receives the result. These responsibilities can live in a single process or several services. They still represent different engineering decisions.
 
-The mechanism that makes this choice is called admission control. We can understand it using a small scheduling problem without running a language model.
+The admission controller is the component that decides whether the system should accept more work under its current conditions. It may accept a request for immediate service, retain it in a bounded queue, or decline it with an explicit next step. This is not a language-model function. The scheduler and serving engine then make decisions about using the resources they manage. One cannot substitute for the other. A queue that schedules jobs efficiently can still contain more work than the service will deliver on time. A gateway that accepts every request does not remove that limit by promising to retry later.
+
+What makes serving a large language model different from many ordinary APIs? In a common autoregressive transformer, there are two important parts of generation. First the model processes the input tokens, which may represent a short question or several pages of context. This part is called prefill. Then the model produces further tokens using the context and the tokens it has already generated. This part is called decode. The engine can retain intermediate attention information in what we call the key-value cache, or KV cache, so it does not need to reconstruct all of that information for each new token.
+
+Think of a translator reading a long brief before starting the answer, then dictating the translation one phrase at a time. Reading the brief and producing the answer require different kinds of time and resources. A real model server can combine parts of different requests into batches, and its memory use depends on the model and serving implementation. The analogy is useful because it explains why two requests can cost very different amounts of work even when both arrive at the same endpoint.
+
+There are also different ways to measure the time. The time to first token is the elapsed time until the generation begins to become visible to the consumer, from the defined request-start point. The time between output tokens tells us about the pace of the continuing response. The time when the complete usable result reaches the application is yet another measurement. For a support engineer who must read a proposed investigation and check its evidence, the first visible word is not completion. We can improve one of these timings while making another worse.
+
+So when we discuss capacity, do not ask only how many requests the server can handle. Ask how much input work is waiting, what output and memory commitments are already active, and how long the business can wait for the finished result.
 
 ## Four requests at the loading dock
 
-Imagine a warehouse with a truck due to leave in three minutes. The dispatcher has a checklist of customs information, and she wants an AI assistant to turn the missing fields into a short, understandable explanation.
+Let us put this principle into a small enterprise example. A shipment has a departure deadline in three minutes. The dispatcher needs a short explanation of missing customs information. The explanation will not authorize the shipment to leave; it helps the responsible person identify which evidence to check. A manual checklist remains available. If the result arrives just after departure, a technically correct answer may no longer be useful.
 
-The explanation will not authorize the truck to leave. It can help the dispatcher understand which evidence still needs checking. But it only helps if she gets it while she can do something about the problem.
+We will simplify the model service to a single worker that cannot interrupt a job after it starts. In this paper example all four requests arrive together. The time estimates are known exactly, and the deadlines represent the latest completion times we are willing to accept. Imagine that they already leave room for the next business action. None of these figures is a measured inference speed.
 
-For simplicity, our model service can handle one request at a time. Let's pretend that we know how long each request takes. The explanation for the dispatcher needs two minutes.
+The customs explanation needs two minutes and is due at minute three. The training pack for the next shift takes five minutes and is due at minute nine. A stock report takes two minutes and must be ready at minute four. A comparison of exports takes four minutes but is due at minute three.
 
-Now picture three other requests on the same service. One is a training pack for the next shift. It needs five minutes, but it isn't due for another nine. The second is a stock report that takes two minutes and must be ready in four. The third is a comparison of exports. It needs four minutes and is due in three.
+The training pack happens to be first in the arrival order, followed by the others. If the system simply accepts the queue and runs it in that order, the first result is ready at minute five. By then the customs and stock deadlines have passed. All four requests were valid work, but only one would be completed in time. We could celebrate the number of requests accepted at the gateway, although the business received three results too late.
 
-The training request happened to arrive first. If we simply process the queue in arrival order, the training pack finishes in five minutes. By then, the customs deadline and the stock report deadline have already passed. Even a perfect response from the model cannot give those people their time back. In this example, only one of the four requests finishes before its deadline.
-
-Imagine we put these four requests on a desk, on four little cards. If you were the person allocating the service, where would you put the training pack? We don't have to change the model at all to make a different choice.
+Look at the export comparison separately. Even on a completely free worker, four minutes of service cannot fit into a three-minute window. A faster embedding tool or a larger queue would not fix that arithmetic under these assumptions. The proper outcome is an early decline or an agreed alternative, not another promise to complete later.
 
 ## Put the decision before the model
 
-Before we rearrange the cards, let's look at what such a decision means inside an application.
+How do we turn that reasoning into an application? At the entrance, I would first confirm the requester and the permitted task. Access control and admission control answer separate questions. The requester may be allowed to see the shipment, but the inference service may still be unable to perform the work in time. Refusing because capacity is unavailable does not imply that the permission check failed.
 
-A large language model runs on a server that processes the inputs and generates output. That process is called inference. A self-hosted model server has a finite amount of computing capacity, so it cannot always run every job at once. The time required varies with the workload, model configuration, input, output and available resources.
+The request contract should identify its task class, the tenant or application responsible for it, the relevant time limit, and a maximum permitted output. The gateway can estimate the size of the input using the tokenizer of the model and the actual message format. A token count obtained before adding system instructions, retrieved material or tool definitions may not represent the request that will reach the model. The rule needs to account for the complete prepared input, not just the sentence the user typed.
 
-We can put a gateway in front of the serving system. The gateway is able to see which jobs are running, how many are waiting, and what the limits of the service are. A worker takes an admitted job and calls the model server.
+We cannot know the exact future generation length, so we need a bounded maximum and measurements from related workloads. A request for a short category label is not the same as one that asks for an extensive report. Estimate time and resource demand using the relevant model and input/output ranges. The estimate does not establish a guarantee. If the model or context-building process changes, collect the corresponding timings again.
 
-The question of whether to put a new job into the system belongs at this gateway. The decision is called admission control. It asks whether we can start the request, allow it to wait, or refuse it because we cannot reasonably serve it under the agreed conditions.
+A simple gateway can maintain two independent ceilings. One limits the number of outstanding requests, including queued and active work. The other limits the amount of prompt work waiting for prefill. The distinction becomes useful even with a small number of requests. Suppose the service has two outstanding jobs, and it allows three. The first is processing a six-thousand-token prompt. The second is already generating its answer. It no longer needs the original prefill work, but it is still an active request and may occupy cache memory.
 
-This is different from [access control](/labs/ai-ready/video-lessons/agent-identity-delegation/), which we discussed earlier in the series. The dispatcher may be entirely authorized to see the shipment. The fact that the service is too busy to explain it by the deadline does not change her identity or her permission.
+Give the prefill accounting an illustrative limit of nine thousand tokens. A new four-thousand-token prompt fits under the request-count ceiling, because it would be the third request. But adding it to the six thousand already counted would exceed the prefill budget. A different request with a two-thousand-token prompt would fit both of those limits. It might still fail a memory check, a tenant quota or a deadline check. Neither of the two limits tells us everything.
 
-We need two important pieces of information before making a useful admission decision. One is the time the task is expected to require. The other is the time by which it needs to be completed.
+There is a particularly interesting detail in a real serving engine. While a long prompt is processed in parts, the frontend may not have an accurate current view of how much processing remains. If we do not have reliable progress information, we may deliberately keep counting the whole prompt until the prefill phase has ended. Even if five thousand of its six thousand tokens have been processed, the conservative counter can still charge six thousand. This avoids treating uncertain capacity as free. It can also refuse a request that the engine might actually have been able to handle. That is a choice to measure, not a strategy to accept without question.
 
-In a real system, I would estimate the first from measurements of similar jobs. We might group requests by the model, task type and size of the expected response, then choose a conservative estimate when the request is unusual. It is an estimate, not a guaranteed prediction.
+In the December 2026 documentation for vLLM version zero point thirty-six, we can see this distinction implemented through separate limits for outstanding requests and prompt-token backlog. The serving process exposes metrics to observe admissions and rejections. Its scheduler has additional settings for active sequences and the amount of work in a scheduling step. Those controls are useful building blocks, but they do not know our shipment deadline or our organization's rules for prioritizing users. Our application still has to determine which result would be useful and which alternative is permitted.
 
-The second comes from the business process. Read the departure time for the selected shipment, for example, and work out how much time remains for the response and subsequent human action. If a request doesn't have a usable deadline, choose an agreed policy for that class of work. Don't infer an exact deadline from the word urgent in a user's prompt.
+For transformer serving, consider the KV cache and memory footprint as separate constraints too. The two-thousand-token request might fit a prefill budget yet ask for such a long output that the engine could not serve it with the other active requests. A prefix-cache hit may reduce actual input computation, but a gateway should not assume a hit occurred without evidence. And a configured token limit is not a portable measurement of GPU memory. The actual cost depends on the model architecture, cache implementation, data type, output length and concurrent work.
 
-The gateway also has to account for the jobs it has already accepted. Think about the desk with the four cards. It's possible that each job could finish on time by itself, while several of them could never all finish on time together. A capacity check that only looks at the new request misses those previous commitments.
-
-I'd start with two limits: how many jobs can run concurrently, and how many we are willing to keep waiting. Then I would observe the service and adjust them carefully. An enormous queue can make the application look welcoming at the entrance while creating an enormous wait inside.
+This is why I prefer to build a small admission policy before adding a complicated scheduler. Start with bounded queues and known task classes. Use measurements to decide whether a long input, a burst or a long generation is the main problem. In an engine that supports chunked prefill, splitting long input processing into smaller steps can make it easier to share computation with ongoing generation. That changes a scheduling trade-off; it does not make capacity unlimited or guarantee a particular latency. Compare the result against the same workload rather than assuming that a different engine setting is an improvement.
 
 ## Decide what can wait
 
-Let's move those four cards around.
+Return to the four requests at the loading dock. Start the customs explanation first. Under our exact paper assumptions, it finishes at minute two. Then start the stock report, which finishes at minute four. The training pack can run next and finish at minute nine. The export comparison cannot meet its own deadline, so decline it immediately and offer the approved alternative.
 
-Start with the dispatcher's explanation. Assuming our two-minute estimate is correct, it finishes in time. Next, start the stock report. Two more minutes pass, and it finishes at minute four.
+Now we get three timely results out of four original requests instead of one. The fourth remains visible in the denominator. We have not acquired another GPU or improved the model. We have made a different decision about the workload. If we counted only accepted requests, the second policy would appear to achieve one hundred percent success while hiding the business task it could not serve.
 
-We can now start the training pack. It takes five minutes, so it finishes at minute nine, just in time.
+Try changing one assumption. The customs explanation takes three minutes rather than two. It still meets its deadline, but the stock report now finishes at minute five and misses its own. The training pack also becomes late under that same order. The schedule was feasible under its estimates, not under every possible execution time. An admission policy needs room for uncertainty and the time required to deliver a result to the application. A real design might decline one request earlier, adjust the workload, or use an authorized manual alternative.
 
-What about the export comparison? It takes four minutes and its deadline is three minutes away. There isn't a place we can put it in that plan where it meets the deadline. I would tell its owner immediately that the service cannot deliver it in time and offer the agreed manual alternative.
+Now consider a new urgent request that arrives while the training pack is running. Moving it to the top of the queue cannot make the current job stop. We would need a serving capability that can actually interrupt work, a slot reserved for the urgent class, or sufficient spare capacity. Preemption means interrupting a job and making it eligible to resume or recompute later. It has a cost and depends on the particular serving engine. Do not assume that a business priority flag itself will give a request immediate execution. The separate two-worker exercise after listening demonstrates this issue without a real GPU.
 
-So we have three timely results instead of one, without adding a server or changing the language model.
+We should also protect the work that we have already accepted. If every new urgent request is put in front of the training pack, the training pack may never finish. Reserve a share of capacity for lower-priority work where the service commitments justify it. Consider per-tenant limits, fair queueing, or dedicated batch times. A class of work should not monopolize the shared pool merely because its client repeatedly marks every request urgent. The trusted priority comes from the application policy, not the prompt.
 
-Of course, real requests rarely behave like the cards on our desk. Suppose the customs explanation unexpectedly takes three minutes instead of two. The stock report would now finish in minute five, and it would be late. In production, deadlines should allow time for uncertain processing, delivering the result and somebody actually using it. Depending on those margins, it might be more honest to refuse one of the requests earlier. We cannot claim that this schedule will always produce three useful answers.
+What should the caller see when the service refuses? If the gateway retains a job in a queue, return a durable reference and a way to learn its state. If it does not retain the request, tell the caller clearly. An overloaded server may respond with a temporary refusal and suggest waiting before another attempt. The caller has to check whether there is still time, whether retrying is permitted, and whether another operation is already running. A requested delay is not a promise of future capacity. A tight loop that resubmits declined requests can make the overload worse.
 
-There is a second trap. Suppose our service always gives the highest priority to a new urgent request. The training pack might never start if urgent requests keep arriving. For some types of routine work, we could arrange a scheduled batch window or reserve a share of capacity. I'd look at how each class of work gets served, not just the overall average.
+This also matters when an agent performs several operations to complete one task. Suppose the model call uses the whole business time budget before the agent even reaches a necessary read tool. The first model response might satisfy the inference endpoint's latency target, although the complete support investigation cannot finish in time. Use the original task deadline across its steps. Do not give each tool call a fresh full time budget. When the operation has an uncertain effect, follow the earlier recovery rules rather than automatically starting over.
 
-When a request doesn't produce a useful result, I'd like to understand which part of the design was responsible. Was the job refused at the entrance? Did it wait too long? Did it run but take longer than its estimate? The answers lead to different engineering improvements. A faster model may reduce running time, but it won't necessarily correct a poor admission policy.
+How would I evaluate the policy? Count all eligible arrivals, the completed tasks that were actually useful and finished within their deadline, and the visible reasons for declines or delays. Useful completions per unit of time are often called goodput. It is a different measure from raw token throughput or the percentage of accepted jobs that finish. Keep the service-level fraction of all arrivals separate from the rate of useful completions. Compare priority groups and tenants so the average does not hide starvation. Record the queue delay, model service time, first output, full task completion, and cost per accepted business result.
 
-That's why I'd keep a small operational record: the request reference, admission decision, wait, running time and whether it finished before the required deadline. We don't need to record the entire private prompt to understand those timings.
+Trace the failure backward. If the request never ran, examine admission and estimated capacity. If it waited too long, examine the queue, scheduling and competing commitments. If it started promptly but ran too long, examine actual workload, output limits and serving resources. If the model completed but its answer could not be used, investigate the task's quality or downstream process. Different failures call for different changes.
 
-You can compare arrival order and a deadline-based policy in the exercise on the site. It runs with the known times from our example, so we can understand what the policy does separately from the inference service. In your own system, collect real timings and replay realistic arrivals and deadlines. Check the estimates and fallback choices against what users can actually use. The exercise cannot tell you how fast your chosen model is.
-
-Let me end with the truck. Think about the value of telling the dispatcher, before the three minutes are gone, that the AI service cannot give her an explanation in time and that she should use the approved manual checklist. That is a useful response from the application, even though no inference takes place.
-
-A refusal with a timely alternative can be more valuable than a perfect explanation delivered after the truck leaves.
+The mental model is the front door, the waiting room and the workshop. The front door decides what the business can accept. The waiting room protects the order and age of accepted work. The workshop spends real computation and memory. Before increasing the number of people admitted through the front door, work out which of those three places is limiting the useful outcome.
 
 ---
 
@@ -151,6 +151,67 @@ This explains why **request rate** alone is a weak capacity signal. A workload-a
 <img src="/assets/img/articles/llm-admission-gate.svg" alt="Urgent SAP incident diagnosis and bulk data labelling reach a model admission controller that checks priorities, session and KV-memory budgets, and queue pressure. Requests are admitted to GPU inference, deferred for later retry, or rejected before allocation." width="1200" height="510" loading="lazy" decoding="async">
 <figcaption>Admit, defer and reject are distinct operating decisions. Early rejection protects capacity but can also reduce completed work if the policy is too aggressive.</figcaption>
 </figure>
+
+### Paper exercise: admission by count and by prompt backlog
+{: #check-two-admission-limits}
+
+<figure>
+  <img src="/assets/img/articles/llm-two-admission-limits.svg" width="340" height="382" loading="lazy" decoding="async" alt="Two outstanding requests: one prefill prompt of 6,000 tokens and one decoding job. A third request of 4,000 tokens fits the three-request ceiling but exceeds the 9,000-token prefill limit. A separate 2,000-token candidate fits both example limits. Neither result checks memory or task deadline."/>
+  <figcaption>The request ceiling and prompt backlog ceiling protect different things. A result that passes both is eligible for further checks, not automatically a safe commitment.</figcaption>
+</figure>
+
+**Version-specific example, reviewed 30 December 2026.** The [vLLM 0.36.0 serving reference](https://docs.vllm.ai/en/v0.36.0/cli/serve/#schedulerconfig) documents two API-server admission limits: `--max-num-queued-reqs` counts outstanding waiting and running requests across the ranks managed by that server process; `--max-num-queued-tokens` limits accounted prompt tokens in the prefill phase. Both are documented as returning HTTP 503 when the relevant limit prevents admission. Despite the first flag's name, it is not simply the length of a waiting queue. The second may count a partially processed prompt conservatively at its original length until prefill completes. The engine's [scheduling controls](https://docs.vllm.ai/en/stable/configuration/optimization/) and memory limits are separate. Verify the installed release and its documented behavior instead of copying flags from a different version.
+
+The documentation describes a rule of thumb using a latency target and measured prefill throughput to size a backlog cap. That is a planning relationship, not a proof of the time to first token, particularly with mixed requests, contention, changes in cache hits and partial prefill accounting. Measure the actual latency distribution and rejection reasons. The [0.36.0 metrics reference](https://docs.vllm.ai/en/v0.36.0/usage/metrics/) documents `/metrics`, including `vllm:admission_rejections` and the first-token and inter-token latency histograms. Combine these measurements with your own task outcome and deadline record, without logging confidential prompt content.
+
+This offline model deliberately resembles only the two accounting limits, not the vLLM scheduler. It uses prepared snapshots of outstanding requests; all are for one serving pool. A request still in prefill contributes its full prompt length, even if a progress field says some tokens have been processed. A decoding request contributes to the count but not to the prefill total. No computation, cache allocation, batching, preemption, routing or actual deadline is simulated. The exact limits of three requests and nine thousand prompt tokens are teaching values, not recommended server settings.
+
+Save as `two_limits.py` and run `python3 two_limits.py`. Each candidate is an independent decision against the supplied snapshot; this function does not reserve a slot. A real admission service needs an atomic snapshot/reservation update or another demonstrated concurrency mechanism.
+
+~~~python
+def screen(outstanding, candidate_tokens, request_cap=3, prefill_cap=9000):
+    if (type(candidate_tokens) is not int or candidate_tokens <= 0
+            or type(request_cap) is not int or request_cap < 1
+            or type(prefill_cap) is not int or prefill_cap < 1):
+        raise ValueError("positive integer limits and prompt size required")
+    seen, backlog = set(), 0
+    for request_id, phase, prompt, processed in outstanding:
+        if (request_id in seen or phase not in {"prefill", "decode"}
+                or type(prompt) is not int or prompt <= 0
+                or type(processed) is not int or not 0 <= processed <= prompt):
+            raise ValueError("invalid outstanding request")
+        seen.add(request_id)
+        # Deliberately charge the full prompt until its phase changes.
+        if phase == "prefill":
+            backlog += prompt
+    issues = []
+    if len(outstanding) + 1 > request_cap:
+        issues.append("request ceiling")
+    if backlog + candidate_tokens > prefill_cap:
+        issues.append("prefill ceiling")
+    return tuple(issues)
+
+
+busy = (("P", "prefill", 6000, 0), ("D", "decode", 1000, 1000))
+partial = (("P", "prefill", 6000, 5000), busy[1])
+done_prefill = (("P", "decode", 6000, 6000), busy[1])
+
+assert screen(busy, 4000) == ("prefill ceiling",)
+assert screen(busy, 2000) == ()
+assert screen(busy, 3000) == ()       # exactly the example bound
+assert screen(busy, 3001) == ("prefill ceiling",)
+assert screen(partial, 4000) == ("prefill ceiling",)
+assert screen(done_prefill, 4000) == ()
+assert screen(busy, 100, request_cap=2) == ("request ceiling",)
+assert screen(busy, 4000, request_cap=2) == ("request ceiling", "prefill ceiling")
+assert screen((), 9000) == ()
+assert screen((), 9001) == ("prefill ceiling",)
+assert screen(busy + (("X", "decode", 50, 50),), 100) == ("request ceiling",)
+print("11 two-limit admission checks passed")
+~~~
+
+The empty tuple means neither of these two illustrative limits rules out the candidate. It is not an admission decision covering all capacity and business constraints. In particular, the model does not reserve output memory or check whether a result can still meet the task deadline. The original four-request replay and the reserved-worker exercise below answer different questions. They remain necessary for understanding the operational policy.
+
 
 ## The three decisions
 
@@ -318,6 +379,7 @@ Open risk: Long generation may exceed its estimated memory budget.
 ## Update log
 
 <ul class="ai-lesson-log" role="list" aria-labelledby="update-log">
+  <li><time datetime="2026-12-30">2026-12-30</time><span>Rebuilt the read-aloud explanation around admission before inference, prefill and decode, job count versus prompt backlog, task deadlines and version-specific serving controls. Added a checked two-limit example.</span></li>
   <li><time datetime="2026-12-24">2026-12-24</time><span>Reworked the read-aloud narrative for the solo episode; retained the practical lesson and stable URL. <a href="https://github.com/dkharlanau/dkharlanau.github.io/pull/740">Publication record</a>.</span></li>
   <li><time datetime="2026-12-21">2026-12-21</time><span>Added a two-worker exercise on when queue priority is not enough and what reserved capacity costs.</span></li>
   <li><time datetime="2026-12-19">2026-12-19</time><span>Rebuilt the spoken lesson around the dispatch replay, showing where the model runs, how the gateway makes its decision and what a longer job changes.</span></li>

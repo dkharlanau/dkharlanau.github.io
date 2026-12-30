@@ -8,9 +8,9 @@ verified: true
 robots: index,follow
 sitemap: true
 last_reviewed: 2026-12-21
-last_modified_at: 2026-12-28
+last_modified_at: 2026-12-30
 evidence_review_mode: selective_or_heuristic
-review_method: "Editorial and source review of UNO R3 pins, breadboard connections, the 5 V LED path, voltage drop and capacitive reserve. No physical board validation or measured current claimed."
+review_method: "Editorial and source review of UNO R3 pins, breadboard connections, the 5 V LED path, voltage drop, capacitive reserve and illustrative steady-state meter loading; manufacturer instrument documentation reviewed. No physical board validation or measured current claimed."
 search_intent: "how to build and understand a current-limited external Arduino LED circuit"
 hide_global_cta: true
 tags: [electronics, embedded-systems, industrial-design, product-engineering]
@@ -164,6 +164,14 @@ The Arduino provides the controlled signal and the breadboard provides the wirin
 If the light is dark, I would first disconnect the USB cable before moving anything. Confirm that we are using the intended board, the intended pin, the right resistance and the correct LED direction. Look for three separate nodes. Never deliberately create a shortcut to test what happens. It is much safer to identify a mistake on paper or with a continuity check on an unpowered breadboard.
 
 A multimeter in continuity mode can help us see which holes are joined on an unpowered board. In DC voltage mode it can measure potential differences while a properly assembled low-voltage circuit operates. For a stable high output, measuring the voltage across the known resistor lets us estimate the current without breaking the circuit. The probe positions and meter mode matter. Do not put a meter in current mode across a power output and ground: that may create a very low resistance path.
+
+A voltage measurement has another detail that deserves attention. When we touch two points with a meter in voltage mode, the meter becomes part of the circuit. It is a new path between those points. A voltmeter is designed to have a high input resistance, so very little current flows through it. But very little is not the same as none.
+
+Think of two equal resistors in series across an ideal five-volt source. The junction sits halfway between the two supply terminals, at two and a half volts relative to the return. This arrangement is called a voltage divider. Now connect a voltmeter between that junction and the return. The meter provides a second path alongside the lower resistor. We have changed the lower part of the divider from one resistor to two resistances in parallel.
+
+If each original resistor is ten kilohms and the meter has an input resistance of ten megohms, the extra path is very weak compared with the original path. The voltage at the junction falls by only about one millivolt. Change both original resistors to one megohm each and the junction would still be halfway up the supply without a meter. Yet with that same meter attached, the reading is about two point three eight volts. That difference does not mean that either resistor failed or that the instrument is broken. The instrument is reading the voltage of the circuit it has just changed.
+
+Engineers call that effect measurement loading. The useful comparison is between the resistance looking back into the signal source and the input resistance of the instrument receiving it. A larger input resistance changes a steady resistive signal less. In the next lesson, when we turn a light sensor into a voltage and send it to an analog input, we will meet the same question again. An ADC also has timing and input-circuit requirements, so the simple meter model is not sufficient to choose a sensor connection. Check the actual device and selected measurement range, then ask whether the act of observing the signal could change the result.
 
 When we later connect a sensor, the same habit will be useful. The sensor may work, but its output may not be connected to the expected input. The software may work, but the supply may drop when a load switches on. There might be a loose wire on the ground side. These are different faults, and each needs a different test.
 
@@ -573,6 +581,61 @@ No powered circuit or meter is required. The numbers below are prepared examples
 <p>The first set shows a loss of 0.44 V between source and indicator. The two path readings add up to that difference. The positive path accounts for most of it, so start there, but don't name a specific failed part without checking it. In the second set, the two leads account for just 0.02 V and the source itself falls by 0.42 V when the indicator turns on. Investigate the supply and load first. The figures alone don't tell you whether the source is faulty or the load is drawing more than expected.</p>
 </details>
 
+### Paper exercise: the meter is another branch
+{: #paper-meter-loading}
+
+<figure>
+  <img src="/assets/img/from-electronics-to-product/lesson-01-meter-loading.svg" width="340" height="422" loading="lazy" decoding="async" alt="Two equal divider resistors connect a 5 V ideal source and return. A voltmeter's 10 megohm input resistance is parallel to the lower resistor. Two 10 kilohm resistors change from 2.500 V to 2.499 V when measured; two 1 megohm resistors change from 2.500 V to 2.381 V."/>
+  <figcaption>The same voltage source and equal-resistor ratio can give different readings because the meter adds a parallel path. Nominal steady-state calculation, not a wiring plan or bench measurement.</figcaption>
+</figure>
+
+The [OpenStax measuring-instrument explanation](https://openstax.org/books/university-physics-volume-2/pages/10-4-electrical-measuring-instruments) and [Keysight's digital-multimeter explanation](https://www.keysight.com/blogs/en/tech/educ/2023/digital-multimeter) describe the high-resistance input used for voltage measurement. The actual resistance can depend on the instrument, function and range. Ten megohms here is an assumed teaching value, not a specification for every meter. For example, [Fluke's 8842A manual](https://assets.fluke.com/manuals/8842a___imeng0300.pdf#page=94) gives different input resistances for different ranges.
+
+On paper, represent the meter in DC voltage mode by a finite input resistance. The unmeasured divider has an ideal junction voltage of supply times lower resistance divided by the sum of the two resistances. Connecting the meter places the meter resistance in parallel with the lower resistor. Use that smaller equivalent lower resistance in the divider calculation. An independent way to check the result is to treat the divider as an ideal source at its unmeasured voltage with an effective source resistance equal to the original resistors in parallel. The meter and that source resistance form a second divider.
+
+Save as `meter_loading.py` and run `python3 meter_loading.py`. All values are exact rational calculations using a stated ideal source and steady, resistive loads; no meter, board, source or cables are needed.
+
+~~~python
+from fractions import Fraction as F
+
+def parallel(a, b):
+    return a*b/(a+b)
+
+def compare(supply_v, top_ohm, bottom_ohm, meter_ohm):
+    v, a, b, m = map(F, (supply_v, top_ohm, bottom_ohm, meter_ohm))
+    if min(v, a, b, m) <= 0:
+        raise ValueError("positive ideal values required")
+    unloaded = v*b/(a+b)
+    effective = parallel(b, m)
+    loaded = v*effective/(a+effective)
+    source_r = parallel(a, b)
+    relative_drop = (unloaded-loaded)/unloaded
+    return unloaded, loaded, source_r, relative_drop
+
+cases = [
+    (10000, 10000, 10_000_000, F(5000, 2001)),
+    (1_000_000, 1_000_000, 10_000_000, F(50, 21)),
+    (1_000_000, 1_000_000, 1_000_000, F(5, 3)),
+]
+for a, b, m, expected in cases:
+    open_v, measured, source_r, error = compare(5, a, b, m)
+    assert open_v == F(5, 2)
+    assert measured == expected
+    assert measured == open_v*F(m)/(source_r+F(m))
+    assert error == source_r/(source_r+F(m))
+    print(f"{a:g}, {b:g} ohms; meter {m:g}: {float(measured):.3f} V")
+
+assert compare(5, 10000, 10000, 10_000_000)[3] < F(1, 1000)
+assert compare(5, 1_000_000, 1_000_000, 10_000_000)[3] > F(1, 100)
+assert compare(5, 2000, 1000, 10_000_000)[0] == F(5, 3)
+print("15 paper-only meter checks passed")
+~~~
+
+The same ideal 2.500 V junction gives about 2.499 V, 2.381 V and 1.667 V in these three cases. Relative loading error is about 0.050%, 4.762% and 33.333%, respectively. The second meter setting is not an instruction to switch a real instrument to low impedance. Its resistance is merely a comparison input. For this ideal model, if the permitted relative change is one percent, meter resistance must be at least 99 times the effective source resistance. This is a useful design check, but not a total measurement accuracy claim: instrument uncertainty, leakage, component tolerance, voltage rating, transient behaviour and ADC settling have not been included.
+
+Keep this exercise on paper. Never deliberately load an unknown circuit, change a powered connection, or use an instrument beyond its documented ratings. When using an actual meter, follow its instructions for the correct function, terminals and range. The earlier safe low-voltage LED exercise uses a known setup; this calculation does not change that setup.
+
+
 ## What this proves
 
 A blinking LED shows that the sketch, the pin and the light can work together. It tells you nothing yet about whether there is a part at the inspection station. Next time an indicator goes dark, ask which link you've actually checked. That question is just as useful when a green status in an integration monitor hasn't reached the business process.
@@ -584,6 +647,8 @@ A blinking LED shows that the sketch, the pin and the light can work together. I
 This is a bench exercise for a low-voltage USB-powered board. The figures above are expected values, not reported hardware measurements. For the next topic, return to [what a sensor can measure](/labs/from-electronics-to-product/#lesson-02).
 
 ## Update log
+
+- **2026-12-30:** Explained the meter as a parallel resistance, with a diagram, exact paper comparison and independent effective-source check. No new physical connections or measurements.
 
 - **2026-12-28:** Explained series and parallel connections, branch currents, current ratings, and independent LED current-limiting paths. Added an ideal-circuit diagram and 35 paper-only checks.
 

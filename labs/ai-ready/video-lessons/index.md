@@ -9,9 +9,9 @@ verified: true
 robots: index,follow
 sitemap: true
 last_reviewed: 2026-12-12
-review_method: "Agent editorial review of the course directory, exercises and evidence distinctions; individual speaker claims and linked lesson reviews remain separate."
+review_method: "Agent editorial review of the course directory, exercises and evidence distinctions; individual speaker claims and linked lesson reviews remain separate. Checked the 30 December official documentation for persistent reasoning and outcome evaluation beta capabilities; no API execution or performance claim."
 search_intent: "written AI engineering course with sequential lessons on agents, retrieval, evaluation and production"
-last_modified_at: 2026-12-27
+last_modified_at: 2026-12-30
 hide_global_cta: true
 tags: [ai, video-learning, agents, sap, architecture, security, evaluation, tools]
 career_impact: mapped
@@ -282,7 +282,7 @@ These three written exercises extend the core programme. They are optional and d
 
 ## AI engineering trends worth trying
 
-*December 2026 · Four directions to try, not a list of products to buy.*
+*December 2026 · Five directions to try, not a list of products to buy.*
 
 A useful trend changes a decision you have to make. The question here is not what to install next. It is what each approach would let you do better and how you could tell.
 
@@ -309,6 +309,14 @@ A prompt states the task. [Context engineering](https://www.anthropic.com/resear
 [Eval-driven development](https://developers.openai.com/api/docs/guides/evaluation-best-practices) starts with cases that can change a release decision. A higher average can hide a new mistake, such as saying an order is ready using another order’s reservation. Keep that case visible, and keep a trace so you can see which record the system used.
 
 **Try it:** In [When a Better Score Hides a Worse Decision](/labs/ai-ready/engineering/when-a-better-score-hides-a-worse-decision/), replay the same cases before and after a change. Decide which mistake should stop the release.
+
+### Separate a long-running task from the decision to accept its result
+
+*Documentation checked 30 December 2026.* Longer-running reasoning and bounded revision loops are useful only if the application knows when to stop, what to save and how to accept a result. [OpenAI’s persistent reasoning beta](https://developers.openai.com/api/docs/guides/persistent-reasoning) and [session outcomes in the Agents API public beta](https://developers.openai.com/api/docs/guides/agents-api/sessions/outcomes) illustrate these mechanisms. The documented persistent reasoning deadline is 24 hours, including time in the background queue, not a promise that a valid business result will arrive. A separate outcome evaluator can request revisions within a configured iteration limit; a limit of two evaluations allows one revision if the initial evaluation requests it. Availability and exact parameters may change. Neither mechanism replaces independent evidence, authorization, cost limits or an application deadline.
+
+**Try it without any API:** Use [Lesson 19](/labs/ai-ready/video-lessons/agent-platform-beyond-model-harness/) to inspect recovered work, [Lesson 17](/labs/ai-ready/video-lessons/self-improving-agents-eval-gates/) to decide whether a candidate improvement passes, and [One Deadline for the Whole Request](/labs/ai-ready/engineering/one-deadline-for-the-whole-request/) to define a stop rule. Ask what happens when an evaluator requests changes after the business deadline. Keep the local acceptance decision separate from the hosted task status.
+
+*Release note · 30 December 2026:* Added a dated direction connecting new hosted execution and evaluation mechanisms to the existing recoverability, revision and deadline lessons. This is a document review, not a model benchmark.
 
 ## More practice
 
