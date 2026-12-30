@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="420" viewBox="0 0 560 420" role="img" aria-labelledby="title desc">
+  <title id="title">Expected versus observed review coverage</title>
+  <desc id="desc">The approved rule requires five evidence slots. File schema and both checks for record A pass. Two checks for record B have no result. Release is held even though all reported checks passed.</desc>
+  <rect width="560" height="420" rx="20" fill="#f3f7fc"/>
+  <g font-family="Arial, sans-serif" fill="#19346a">
+    <text x="24" y="34" font-size="22" font-weight="700">Five required evidence slots</text>
+    <text x="24" y="60" font-size="16">Defined by the candidate and approved rule</text>
+    <rect x="24" y="80" width="512" height="56" rx="11" fill="#e8f6ed" stroke="#4a9b68"/>
+    <text x="40" y="115" font-size="19" font-weight="700">File schema</text>
+    <text x="475" y="115" text-anchor="end" font-size="18" fill="#18603a" font-weight="700">PASS</text>
+    <text x="24" y="165" font-size="19" font-weight="700">Record A</text>
+    <text x="300" y="165" font-size="19" font-weight="700">Record B</text>
+    <rect x="24" y="180" width="236" height="70" rx="10" fill="#e8f6ed" stroke="#4a9b68"/>
+    <rect x="300" y="180" width="236" height="70" rx="10" fill="#fff2e5" stroke="#c56b32" stroke-dasharray="6 4"/>
+    <text x="40" y="207" font-size="17">Action semantics</text><text x="40" y="233" font-size="18" font-weight="700" fill="#18603a">PASS</text>
+    <text x="316" y="207" font-size="17">Action semantics</text><text x="316" y="233" font-size="18" font-weight="700" fill="#9a3918">MISSING</text>
+    <rect x="24" y="260" width="236" height="70" rx="10" fill="#e8f6ed" stroke="#4a9b68"/>
+    <rect x="300" y="260" width="236" height="70" rx="10" fill="#fff2e5" stroke="#c56b32" stroke-dasharray="6 4"/>
+    <text x="40" y="287" font-size="17">Record protection</text><text x="40" y="313" font-size="18" font-weight="700" fill="#18603a">PASS</text>
+    <text x="316" y="287" font-size="17">Record protection</text><text x="316" y="313" font-size="18" font-weight="700" fill="#9a3918">MISSING</text>
+    <rect x="24" y="346" width="512" height="54" rx="10" fill="#e6eeff" stroke="#517bd1"/>
+    <text x="40" y="369" font-size="18" font-weight="700">Hold release</text>
+    <text x="40" y="389" font-size="15">3 of 5 required results · 2 missing</text>
+  </g>
+</svg>

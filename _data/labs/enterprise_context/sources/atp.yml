@@ -1,4 +1,4 @@
-updated_at: "2026-09-29"
+updated_at: "2026-12-29"
 scope: "SAP S/4HANA Sales ATP and advanced Available-to-Promise"
 policy: >-
   Primary SAP sources verify product behavior, configuration concepts, extensibility,
@@ -413,6 +413,17 @@ sources:
     verified_at: "2026-09-23"
     release_scope: "Current SAP Learning content accessed 2026-09-23"
     product_scope: "SAP S/4HANA Sales ATP, plant/storage-location check level, scheduling, delivery agreements, MRP interaction, and SBC boundary"
+    status: source_verified
+
+  - id: SRC-SAP-AATP-CHECK-INSTRUCTION-LEARNING
+    publisher: SAP
+    source_type: official_learning
+    title: "Exploring the Availability Check in SAP S/4HANA"
+    url: "https://learning.sap.com/courses/exploring-aatp-in-sap-s-4hana/exploring-the-availability-check-in-sap-4hana"
+    accessed_at: "2026-12-29"
+    verified_at: "2026-12-29"
+    release_scope: "SAP Learning content accessed 2026-12-29; S/4HANA overview, no specific feature entitlement asserted"
+    product_scope: "Check instruction and check control in availability checking"
     status: source_verified
 
   - id: SRC-SAP-AATP-CHECK-DETAIL-LEARNING

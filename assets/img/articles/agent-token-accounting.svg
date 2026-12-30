@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="440" height="560" viewBox="0 0 440 560" role="img" aria-labelledby="title desc">
+<title id="title">One input, two accounting formats</title><desc id="desc">Inclusive input total 12000, read 6000, write 2000; separate ordinary 4000, read 6000, write 2000. Normalize to the same three mutually exclusive categories.</desc>
+<rect width="440" height="560" rx="18" fill="#f1f5fb"/>
+<g font-family="Inter,Arial,sans-serif" fill="#17366a">
+<text x="20" y="32" font-size="23" font-weight="700">One input, two reports</text>
+<text x="20" y="57" font-size="18">12,000 input tokens</text>
+<rect x="20" y="76" width="400" height="105" rx="12" fill="white" stroke="#9ab3dc"/>
+<text x="36" y="104" font-size="20" font-weight="700">Inclusive total</text>
+<text x="36" y="132" font-size="19">Total: 12,000</text>
+<text x="36" y="160" font-size="19">Read: 6,000</text><text x="229" y="160" font-size="19">Write: 2,000</text>
+<rect x="20" y="192" width="400" height="105" rx="12" fill="white" stroke="#9ab3dc"/>
+<text x="36" y="220" font-size="20" font-weight="700">Separate counts</text>
+<text x="36" y="248" font-size="19">Ordinary: 4,000</text>
+<text x="36" y="276" font-size="19">Read: 6,000</text><text x="229" y="276" font-size="19">Write: 2,000</text>
+<path d="M220 297 V317" stroke="#496ea5" stroke-width="2.8" fill="none"/>
+<path d="M213 309 L220 319 L227 309" stroke="#496ea5" stroke-width="2.8" fill="none"/>
+<text x="220" y="343" text-anchor="middle" font-size="19" font-weight="700">The same three categories</text>
+<rect x="20" y="354" width="400" height="45" rx="9" fill="#dce9fc" stroke="#7194c9"/>
+<rect x="20" y="407" width="400" height="45" rx="9" fill="#dff2e7" stroke="#83b397"/>
+<rect x="20" y="460" width="400" height="45" rx="9" fill="#fff0df" stroke="#d29a5e"/>
+<text x="36" y="383" font-size="20">Ordinary</text><text x="404" y="383" text-anchor="end" font-weight="700" font-size="23">4,000</text>
+<text x="36" y="436" font-size="20">Cache read</text><text x="404" y="436" text-anchor="end" font-weight="700" font-size="23">6,000</text>
+<text x="36" y="489" font-size="20">Cache write</text><text x="404" y="489" text-anchor="end" font-weight="700" font-size="23">2,000</text>
+<text x="220" y="536" text-anchor="middle" font-size="19" font-weight="700">Apply each rate once</text>
+</g></svg>

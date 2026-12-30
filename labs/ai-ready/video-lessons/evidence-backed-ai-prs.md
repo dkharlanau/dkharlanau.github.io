@@ -8,11 +8,11 @@ status: reviewed
 verified: true
 robots: index,follow
 sitemap: true
-last_reviewed: 2026-12-12
+last_reviewed: 2026-12-30
 evidence_review_mode: selective_or_heuristic
-review_method: "Agent page-level editorial review: Review exact-SHA evidence, stale tests and deterministic migration checks; vendor tools not benchmarked. Original recordings were not independently rechecked; no live SAP or vendor experiment claimed."
+review_method: "Agent page-level editorial review: Review exact-SHA evidence, stale tests and deterministic migration checks; vendor tools not benchmarked. Original recording not independently rechecked; current GitHub event/checkout/merge queue documentation reviewed, public incident references retained, local integration-identity example added; no live SAP or vendor experiment claimed."
 search_intent: "verify AI generated pull request claims with exact commit evidence"
-last_modified_at: 2026-12-27
+last_modified_at: 2026-12-30
 hide_global_cta: true
 tags: [ai, pull-requests, github, testing, evidence, provenance, video-learning]
 career_impact: mapped
@@ -45,13 +45,25 @@ semantic_links:
 ---
 # Your PR Says Tests Passed. Show the Evidence.
 
-## A real example from this site: green CI, stale metadata
+**Principle: test evidence belongs to the material that was actually tested.** A passing result does not automatically apply to a new version of the code, to another environment, or to a combination of changes that the test never examined.
 
-How can a test produce a green result for a change that contains a mistake? I'd like to begin with an example from the public history of this website itself, because the issue is relevant to any team using coding agents.
+A coding agent can help us write a change, prepare tests and explain the results. Its large language model, or LLM, generates suggestions. The application around the model gives it access to the repository and tools such as a terminal. We should still distinguish the description the model produces from the observations recorded by those tools.
+
+A pull request is a proposal to change a repository. It contains the latest commit on the proposed branch, called the head, and a destination branch, often called main. The head is not necessarily the version that will run after the proposal is merged. The destination branch can change while we review the request.
+
+Continuous integration, or CI, is the automated process that checks proposed or committed changes. A runner is the machine or environment that executes a job. It checks out a particular version of the files, installs or loads dependencies and executes commands. Those commands might compile software, run tests or generate additional files from source data.
+
+A generator is a program that derives an output from another source. For example, a website can create an index from its articles. A consistency check can compare the saved index against what the generator should produce. If the goal is to review the state of the submitted files, the check needs to examine those files before repairing them.
+
+What should a reviewer take from a successful run? At a minimum, the result should identify the files that were checked, which test or command was executed, and what behavior was actually observed. A review system can connect these pieces of evidence to the claim in the pull request. It must not turn a model's confident description of a test into a passed test result.
+
+This helps explain a counterintuitive situation: a check can pass correctly and yet fail to establish the point we care about. There is a useful example in the public history of this site.
+
+## A real example from this site: green CI, stale metadata
 
 On December twenty-first, twenty twenty-six, an AI-assisted [change to this site](https://github.com/dkharlanau/dkharlanau.github.io/pull/708) updated the modification date of a lesson. The repository also has companion files which describe pages in a format that software can read. The date in one of those files should have changed as well, but the submitted copy still contained the old date.
 
-The pull request's [CI run passed](https://github.com/dkharlanau/dkharlanau.github.io/actions/runs/50779806867). CI means continuous integration, an automated process which checks the proposed changes and may build or test the project.
+The pull request's [CI run passed](https://github.com/dkharlanau/dkharlanau.github.io/actions/runs/50779806867).
 
 If we only look at the green result, it seems strange that the metadata disagreement could survive. But there is a reason.
 
@@ -85,7 +97,7 @@ There are two separate problems here. We may have a test from a previous revisio
 
 Imagine that the pull request is in front of you. The description says all invalid customer numbers are rejected.
 
-I would locate the relevant code change and the assertion in the test. A test name like Reject invalid customer numbers is helpful for navigating the file, but it doesn't tell us what the test actually checks. We need the input, the expected output and the observed result.
+Start by locating the relevant code change and the assertion in the test. A test name like Reject invalid customer numbers is helpful for navigating the file, but it doesn't tell us what the test actually checks. We need the input, the expected output and the observed result.
 
 For our case, the validator should distinguish rejection from an accepted empty string. The downstream importer needs to know that an invalid row was refused, not merely that the returned value happens to be empty text.
 
@@ -97,6 +109,35 @@ Which version did we examine? A pull request is a proposal to change the reposit
 
 Those are both legitimate test targets, but their identity matters. If the pull request changes again, or the branch it combines with changes, an earlier result may no longer establish the behavior of the latest candidate.
 
+## A passing result can become stale even if the head stays the same
+
+Take the customer import from our example. The proposed branch rejects empty identifiers and prepares valid rows for a receiving service. We test it against the current main branch, whose importer requires a customer number in the output. The result is green.
+
+While the pull request is waiting for review, another team merges a change to main. The importer now requires a sales area as well. The new import contract reflects an agreed change in business requirements. The validator on our proposed branch has not changed, and the developer has not touched any of the files in the other team's change.
+
+Both changes can be merged without a textual conflict. But if our proposed branch prepares a row with only the customer number, the latest receiving application will reject it. This is a dependency between components, not necessarily a conflict between lines of source code.
+
+The head is exactly the same as before. The base has changed. The earlier test tells us that the branch could work with the old version of the destination. It does not tell us that the combined version works with the new import contract.
+
+<figure>
+  <img src="/assets/img/articles/pr-integration-evidence-boundary.svg" alt="The same proposed head H is tested with base B1, producing merge snapshot M1 and a passing run. Base changes to B2 while head H stays unchanged. The new integration snapshot M2 needs fresh evidence; M1 does not establish its behavior." width="440" height="560" loading="lazy" decoding="async">
+  <figcaption>A stable head alone does not identify a stable integration candidate.</figcaption>
+</figure>
+
+There are several legitimate ways to test a proposed change. A head-only test examines the branch itself. It can establish that the validator rejects blank identifiers and preserves the leading zeros of a valid identifier. That is good evidence for those particular cases. A test of an integration candidate examines a proposed combination of changes, including the destination version. It can help us discover a compatibility problem such as the newly required sales area.
+
+Git identifies each commit using a commit identifier. For integration evidence, I would record the head and base that went into the tested combination, together with the actual checked-out commit. That last part matters because a workflow can be configured to check out a different version from the one indicated by the event that triggered it.
+
+For example, with GitHub Actions, a pull request workflow commonly checks out a temporary merge commit by default. A workflow can instead request the pull request head explicitly. If someone changes the checkout step after writing the evidence collector, a report might keep recording the expected merge revision while the test is actually running against the head. Recording the revision observed inside the runner helps avoid that confusion.
+
+The goal is not to insist that every small check must run against a merge commit. A focused unit test and a broader integration test are useful for different questions. The review record should say which type of evidence it contains. We can then decide whether it is enough for the planned action.
+
+Suppose we want to approve the change for integration with the latest main. I would ask a release checker to compare the expected integration candidate with the test target and the result from the runner. If the base moved, if the actual checkout differed, or if the run cannot be found, we need to investigate or rerun the relevant check. A result tied to the older candidate remains useful historical evidence. It just does not authorize a claim about the new one.
+
+Some teams use a merge queue, which combines changes with the current destination and, where applicable, changes already in the queue, then tests that combination. The queue does not magically reveal all business dependencies. It helps ensure the required checks run on the relevant combination. If nobody wrote a test for the new required sales area, a fresh green integration check could still miss the problem.
+
+The two questions travel together. Did the test run against the right material? And would the test detect the failure we are concerned about? We should not choose between those questions. A perfect test on the wrong version is not enough, and the correct checkout cannot compensate for a weak test.
+
 There is a practical constraint on reusing an old test result. Suppose the latest commit only corrects a spelling mistake in the help text. The earlier validator test might still be relevant, if we can establish that the validator, its dependencies and test inputs have not changed. But if a later commit changes even one of those inputs, we need to examine its effect or run the test again. I would not use the original green badge as a blanket statement about all subsequent changes.
 
 I would distinguish different cases in the review. A missing run means we have no corresponding test result. A run from an old revision may be genuine but stale. A result that contradicts our expected behavior is negative evidence. A passing run that covers only a limited case is evidence of that case, not of the broader claim. The status report shouldn't present all four in the same reassuring way.
@@ -105,7 +146,7 @@ I would distinguish different cases in the review. A missing run means we have n
 
 A useful approach is to connect engineering claims with the evidence required to support them.
 
-In our example, the claim is that invalid empty or whitespace-only customer identifiers do not enter the accepted result, and that valid identifiers retain their original representation. For the review, I would attach the exact changed revision, the test command, the relevant inputs and observed outcomes, and the link or reference to the result.
+In our example, the claim is that invalid empty or whitespace-only customer identifiers do not enter the accepted result, and that valid identifiers retain their original representation. For the review, attach the exact changed revision, the test command, the relevant inputs and observed outcomes, and the link or reference to the result.
 
 That doesn't need to be a large platform. A small review record alongside the pull request can make it much easier for someone to investigate a claim.
 
@@ -257,6 +298,64 @@ Expect `8 evidence checks passed`. Predict the result for B before running it: t
 
 For a real pull request, get the run and tested code identity from the CI provider rather than from the PR description. For GitHub, the [check run API](https://docs.github.com/en/rest/checks/runs) exposes the reported check status, conclusion and associated commit. Inspect the job log or have the test job capture the revision actually checked out, especially if the workflow uses a temporary merge or overrides the checkout. A green conclusion is not a substitute for a test report that shows the cases and observations. The local exercise does not contact GitHub, run a model or test a downstream upload.
 
+### Check the identity of the integration run
+
+Keep the original validator exercise. Then distinguish head-only evidence from a check of the current combination. The expected target below is supplied by a trusted integration planner: it contains the proposed head, the selected base and the identity of the prepared merge snapshot. In an actual pipeline, resolve those values from the repository and the CI provider, verify the merge snapshot really corresponds to that combination, capture `git rev-parse HEAD` inside the runner before the test and record any subsequent source changes. Do not derive the target solely from the same report that claims it was tested.
+
+Save this prepared exercise as `integration_evidence.py` and run `python3 integration_evidence.py`. The symbolic identifiers represent Git commits; the example checks the consistency of the declared evidence, not Git ancestry, authenticity, test coverage or release approval.
+
+~~~python
+from dataclasses import dataclass, replace
+
+@dataclass(frozen=True)
+class Target:
+    head: str
+    base: str
+    checkout: str
+
+@dataclass(frozen=True)
+class Run:
+    scope: str
+    target: Target
+    actual_checkout: str | None
+    conclusion: str
+
+def assess(current, report):
+    if report is None or report.actual_checkout is None:
+        return "not captured"
+    if report.scope != "integration":
+        return "not integration evidence"
+    if report.target != current:
+        return "stale target"
+    if report.actual_checkout != current.checkout:
+        return "wrong checkout"
+    if report.conclusion == "failure":
+        return "failed"
+    if report.conclusion != "success":
+        return "not passed"
+    return "integration run passed"
+
+old = Target("H", "B1", "M1")
+current = Target("H", "B2", "M2")
+green = Run("integration", old, "M1", "success")
+fresh = Run("integration", current, "M2", "success")
+
+assert assess(old, green) == "integration run passed"
+assert assess(current, green) == "stale target"
+assert assess(current, replace(fresh, scope="head",
+                               actual_checkout="H")) == "not integration evidence"
+assert assess(current, replace(fresh, actual_checkout="H")) == "wrong checkout"
+assert assess(current, fresh) == "integration run passed"
+assert assess(current, replace(fresh, conclusion="failure")) == "failed"
+assert assess(current, replace(fresh, conclusion="skipped")) == "not passed"
+assert assess(current, replace(fresh, actual_checkout=None)) == "not captured"
+print("Eight integration-identity checks passed")
+~~~
+
+Expected result: all eight checks pass. A previous successful run on the same head and an older base is stale for the new combination. A run with the current target written in its report but the wrong actual checkout must not support the integration claim. In a real test, also record the evaluated inputs, required cases and observations. A separate repository test demonstrates two non-conflicting changes whose combination changes a required-field outcome. In a local checkout with Git and pytest installed, run `python3 -m pytest -q tests/test_pr_integration_evidence.py` to reproduce the two merge snapshots and the changed result.
+
+**Tooling note, 30 December 2026.** The official [GitHub Actions event documentation](https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows#pull_request) distinguishes the pull request merge ref from the head commit. A workflow may override checkout, so keep the observed revision. The separate [merge group event](https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows#merge_group) is relevant when a repository uses a [merge queue](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/configuring-pull-request-merges/managing-a-merge-queue). The prepared example does not replicate the provider's queue, branch protection, or authorization, and does not change site CI.
+
 Now rewrite the claim for C in one sentence: “The validator rejected a missing and a spaces-only customer number and preserved `0042` in the local fixture run on C; the downstream upload was not tested.”
 
 **Architect challenge:** A code-generation agent tested commit A, then changed one line and pushed commit B. Can the PR say “CI passed”? What tests are now stale, and who is authorized to merge?
@@ -272,6 +371,7 @@ The [previous lesson on agent improvement](/labs/ai-ready/video-lessons/self-imp
 ## Update log
 
 <ul class="ai-lesson-log" role="list" aria-labelledby="update-log">
+  <li><time datetime="2026-12-30">2026-12-30</time><span>Put the engineering principle and CI components first. Explain stale integration evidence when the base changes and verify the actual checkout against the intended target. Added a diagram and local integration-evidence exercise.</span></li>
   <li><time datetime="2026-12-27">2026-12-27</time><span>Added a two-copy check for a generator that can mask stale committed output.</span></li>
   <li><time datetime="2026-12-24">2026-12-24</time><span>Reworked the read-aloud narrative for the solo episode; retained the practical lesson and stable URL. <a href="https://github.com/dkharlanau/dkharlanau.github.io/pull/740">Publication record</a>.</span></li>
   <li><time datetime="2026-12-19">2026-12-19</time><span>Rewrote the spoken review walkthrough and added a Python exercise that separates stale, partial and contradictory proof from a supported claim.</span></li>

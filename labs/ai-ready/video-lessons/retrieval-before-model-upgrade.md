@@ -8,11 +8,11 @@ status: reviewed
 verified: true
 robots: index,follow
 sitemap: true
-last_reviewed: 2026-12-19
+last_reviewed: 2026-12-30
 evidence_review_mode: selective_or_heuristic
-review_method: "Editorial and source review plus a deterministic offline trace exercise. No SAP, retrieval engine or model benchmark was run."
+review_method: "Editorial and source review plus a deterministic offline trace exercise. Also reviewed primary vector-index migration and rank-fusion guidance, and checked prepared two-space and hybrid-ranking exercises. No SAP, retrieval engine or model benchmark was run."
 search_intent: "diagnose retrieval failures before upgrading enterprise language models"
-last_modified_at: 2026-12-27
+last_modified_at: 2026-12-30
 hide_global_cta: true
 tags: [ai, video-learning, architecture, sap, evaluation]
 career_impact: mapped
@@ -45,21 +45,31 @@ semantic_links:
 ---
 # Fix Retrieval Before Buying a Smarter Model
 
-When an AI assistant gives us the wrong answer, one of the easier things we can do is try a more powerful language model. We send the same question to the new model, see a nicer response, and conclude that we need to upgrade.
+**Principle: before improving the model's answer, establish that the model received the right evidence.** Search relevance, business applicability and the final interpretation are three separate engineering problems. A better language model can help with the last one, but it cannot reliably reconstruct an authoritative fact that never reached its input.
 
-But I would want to know where the information needed for the answer was lost. If the model never received the right document, a change of model is an expensive way to avoid looking at the actual problem.
+What do we mean by retrieval in an AI application?
+
+Start with a collection of documents, such as signed contracts. The system reads the documents, divides them into searchable passages and gives those passages identifiers. A search index lets us locate the passages without opening every file each time. It should preserve the relationship to the original document, including its revision and the information needed to check access.
+
+There are several ways to find passages. A lexical search engine matches words and terms. It is often a useful starting point when a question contains an exact contract number or a technical identifier. An embedding model converts text into numerical representations. A vector index supports comparing the representation of a question with those of passages. This can help us find related meanings even when the words are different.
+
+We can combine these approaches. That is called hybrid search. A ranking stage orders the candidates, and an optional reranker examines a smaller set of them again against the question. For example, a [cross-encoder reranker](https://www.sbert.net/examples/cross_encoder/applications/README.html) can consider the question and a candidate passage together rather than comparing two separately calculated vectors. Neither a high similarity score nor a reranker is responsible for deciding which contract is legally or operationally in force.
+
+The application then prepares the context for a large language model, or LLM. The context includes the question, the selected evidence and instructions about how to use it. The model interprets that material and proposes an answer. The application checks the response and provides references to the source. This pattern is called retrieval-augmented generation, or RAG.
+
+Think of the distinction as find, admit and interpret. Find suitable evidence. Admit the evidence that is allowed and applicable to the question, in a form that fits the model input. Interpret it without inventing what is missing. Those responsibilities remain separate whether RAG runs inside a fixed workflow or an agent can choose to search again.
 
 <span id="the-citation-that-looked-good"></span>
 
 ## The problem: two quotes, one decision
 
-Consider a contract specialist preparing a notice for January fifteenth. She asks the company assistant how much notice is required under her contract. We'll call it W fourteen.
+A contract specialist is preparing a notice for January fifteenth. The assistant is asked how much notice is required under contract W fourteen.
 
 The response says thirty days, and underneath it there's a reference to the agreement. The specialist opens the document and finds the quoted sentence. It really does say thirty days.
 
 Then a colleague points out that both of them are looking at the previous agreement. The signed renewal, effective January first, says sixty days.
 
-This is a particularly interesting failure because the citation itself is real. Imagine the team responsible for the application sitting down to review it. Somebody says the search must have returned the wrong document. Somebody else argues that the model should have understood the dates. Both are possible, but at the moment we don't know which happened.
+This is a particularly interesting failure because the citation itself is real. The application team could investigate the search index, the way the input was assembled or the model's interpretation of the dates. We do not yet know which part failed.
 
 For this example, we have one rule agreed in advance: the notice period is given by the agreement in force when the notice is issued. In a real system the contract owner would have to confirm that convention and the governing document. If we don't know the notice date or the approved sources disagree, we can't establish the answer merely by asking an LLM which number seems more reasonable.
 
@@ -75,7 +85,7 @@ That is one common pattern for retrieval-augmented generation, often called RAG.
 
 In an agent application, the language model may be able to propose searches of its own. The tool service and the application still enforce access. The model cannot decide to read a contract simply because the clause would help it answer the question.
 
-Now imagine a developer opens the recorded search results for our January question. She sees both versions of the agreement, including the signed renewal. At first glance, that seems to rule out a retrieval problem.
+The developer opens a trace of the January question and finds both versions of the agreement, including the signed renewal. At first glance, that seems to rule out a retrieval problem.
 
 But we haven't yet looked at the actual text passed to the model. The code assembling the context could have included the renewal's heading and the complete old clause, without including the new clause itself. Perhaps there was a limit on how much text could be sent. The older passage survived; the newer one did not.
 
@@ -109,11 +119,43 @@ Now suppose someone says, "I'm looking for that clause about ending the service 
 
 Once the candidate agreement has been identified, however, we must still confirm the agreement and the applicable version. Semantic similarity doesn't replace that step. In a system with a clear business identifier, I would frequently use structured lookup and search together, rather than trying to make a single vector search solve the entire problem.
 
+Here is another useful example. A question about the renewal needs one passage giving the notice period and a second passage defining where the notice must be sent. Keyword search finds the notice period first. Semantic search finds the delivery instruction first. Both also find an older, very well-worded agreement, which ranks second in each list.
+
+How should a hybrid system combine those two lists? Adding a keyword score to a vector similarity is not generally meaningful without a defined score-combination method. They may have different scales. Reciprocal rank fusion, or RRF, is one practical alternative. It rewards a passage for its position in each list and adds those contributions. A passage that appears near the top of both lists can outrank two different passages that each appear first in only one list. [Elasticsearch documents this technique](https://www.elastic.co/docs/reference/elasticsearch/rest-apis/reciprocal-rank-fusion), including the separate result window used by each retriever.
+
+In our example the old agreement therefore ranks first in the combined list. This is not necessarily a faulty ranking algorithm. It has done what we asked it to do. The problem is that the governing revision was not established. If we reserve room for two passages and take the first two, an irrelevant revision takes a place that we need for the delivery instruction or notice period. Filtering it out after that limit leaves an incomplete answer.
+
+For an identified contract and date, I would request the approved revision before searching its passages where the search engine supports that constraint. For less structured discovery, first search within the caller's allowed sources, then confirm the applicable document and revision. If we have only a bounded group of authorized candidates, remove inapplicable versions and rank the remaining candidates before applying the final evidence limit. Check that limit against the information actually needed. No rearrangement of existing results can recover a passage that never entered the candidate pool.
+
+<figure>
+<img src="/assets/img/articles/retrieval-hybrid-admission.svg" alt="Keyword search ranks current notice first and old revision second. Semantic search ranks current delivery address first and old revision second. Fusion ranks the old revision highest, then the application excludes it and retains both current passages before the final two-passage limit." width="560" height="590" loading="lazy" decoding="async">
+<figcaption>Rank and eligibility answer different questions. The old version can score highly while failing the selected date rule.</figcaption>
+</figure>
+
+A reranker may improve the order within a suitable candidate pool. It cannot grant access, confirm that a document is the governing version, or recover an absent candidate. In a real test I would measure whether both necessary passages are found, whether they survive the final selection and whether the answer uses them correctly. That is more informative than asking whether the first ranked document looks good.
+
 There is another place where information can be lost before either of those techniques has a chance to work. Suppose the signed renewal is scanned as a document, with a table showing a notice period of sixty days in the column for one type of termination and a different period for another.
 
 The text extraction process may keep the numbers but lose their column headings. The search could retrieve all the extracted words and still not have enough information to determine which number applies. In that situation I'd check the original page and the region around the relevant table cell. Layout-aware document processing may be worth considering when the position of a word or number is part of its meaning.
 
 The same reasoning applies to an enterprise lookup. A written procedure may tell us which value a customer master record should contain. A current authorized read tells us what the record actually contains. Those are different kinds of evidence. If the question depends on the actual system state, a beautiful passage from a manual isn't enough.
+
+## When the search model changes as well
+{: #keep-query-and-index-in-the-same-space}
+
+There is a different way to lose the renewal. Suppose we improve the embedding model, the part of the search system that turns text into a list of numbers. The search engine compares those numbers to find related passages. This is not the language model that writes the final answer. It is a separate component, and it has its own compatibility requirements.
+
+Think of two maps of the same building. One has north at the top, and the other is turned ninety degrees. Both maps use two coordinates, and both describe the same rooms. If we take a coordinate from one map and look it up on the other without translating it, we can end up in the wrong room.
+
+The same number of coordinates does not establish that two embedding systems represent meaning in the same way. An embedding space is the arrangement of these representations and the relationships between them. A query representation needs to be compatible with the document representations it will be compared with. Some models even use different, jointly designed query and document encoders. Compatibility is a property of that supported pair, not of their dimensions alone.
+
+In our contract example, suppose a new query encoder is deployed while the document index still contains vectors from the previous version. The system might return a passage without producing any error. The search service knows the vector has the right length; it may have no way of knowing that the numbers come from the wrong space. The language model then reads a different passage, although nobody changed the contract.
+
+I would treat the encoder and its document index as a release unit. Record the compatible query and document profiles, the similarity measure, the index generation and the document revisions it covers. Build a new representation of the approved documents beside the old one. A list of source identifiers and revisions tells us whether the new index contains the right membership. Merely comparing document counts will not reveal that the old version of a contract replaced the new one.
+
+Keep the old path available while the new one is prepared. When a document is revised or withdrawn during the rebuild, carry that change to the candidate index too. If the migration cannot safely handle a deletion, pause the affected updates at an agreed boundary. Alternatively, keep the candidate out of service until reconciliation succeeds. Then compare both retrieval paths on the same authorized questions. Confirm the expected passages survive, including rare cases and current versions, before switching traffic. A request should use one compatible pair throughout its search, even if a switch happens while it is running.
+
+It costs additional storage and ingestion work to keep both representations for a time. For a small corpus, rebuilding during a planned maintenance window may be simpler. In either design, never use the old index as a fallback for a query encoded in an incompatible space. Switch the whole pair or report that retrieval is unavailable. A successful search response is not by itself evidence that the migration was correct.
 
 <span id="change-one-thing-and-run-the-same-request"></span>
 
@@ -125,7 +167,7 @@ I would take one authorized test request, use the same model and settings, and r
 
 If the normal input lacks the relevant clause and the controlled one produces sixty days with the correct version, we have a good reason to investigate the handoff that lost the passage. Fix that handoff and then repeat the ordinary request. What we want is a system that finds and delivers the right evidence on its own.
 
-If the complete clause is already present in both cases and the answer is still thirty, I would inspect the model instructions, raw response and any later code that turns the response into the final answer. Perhaps the instructions prioritize the wrong version. Comparing different models might make sense here, but we don't yet know that the model is the only problem.
+If the complete clause is already present in both cases and the answer is still thirty, inspect the model instructions and its raw response. Then examine any code that transforms that response into the final answer. Perhaps the instructions prioritize the wrong version. Comparing different models might make sense here, but we don't yet know that the model is the only problem.
 
 A useful experiment changes one thing at a time. In the local exercise accompanying this episode, we examine traces in which the current agreement is missing from search, lost during context assembly, or present alongside an intentionally wrong answer. There is no actual model or retrieval engine involved; the simple answer stub helps us observe the boundary where each failure occurs.
 
@@ -251,6 +293,111 @@ print("Six evidence-selection checks passed")
 
 Try slicing the list inside `select` before removing duplicates. Then try keeping only one passage per document. Both changes lose the transit paragraph and fail the second check. In a live system, use a bounded candidate pool and count how often required passages survive into model input. If you already use Elasticsearch, [field collapsing](https://www.elastic.co/docs/reference/elasticsearch/rest-apis/collapse-search-results) is one way to return one ranked hit per indexed key. Check where it fits if you combine results from more than one search. This local test does not measure search quality, permissions or model performance.
 
+### Keep an embedding migration coherent
+{: #test-the-embedding-space-boundary}
+
+[Qdrant's embedding migration guide](https://qdrant.tech/documentation/tutorials-operations/embedding-model-migration/) describes parallel collections and, in supported releases, separate named vectors. [Pinecone's index documentation](https://docs.pinecone.io/guides/indexes/index-data-overview) explains how query vectors and document vectors must match the embedding configuration. Use the selected engine's supported metric and query/document encoder pairing; do not assume that equal dimensions mean compatibility.
+
+This small local comparison uses hand-assigned unit vectors, not outputs from a trained model. The two spaces are deliberately rotated so that mixing them produces the wrong first result. Assume both passages are authorized and applicable search candidates for the same January question; the search result still has to pass the lesson's existing contract-version and evidence checks. The release controller selects a pair against an approved snapshot. It does not implement synchronization with a live source.
+
+Use Python 3.10 or later. Save as `embedding_pair.py` and run `python3 embedding_pair.py`.
+
+~~~python
+from dataclasses import dataclass
+
+@dataclass(frozen=True)
+class Index:
+    profile: str
+    rows: dict
+
+def best(query_profile, query, index):
+    if query_profile != index.profile:
+        return "incompatible"
+    if not index.rows:
+        return "empty"
+    return max(index.rows, key=lambda key: sum(
+        a * b for a, b in zip(query, index.rows[key][1], strict=True)))
+
+def ready(index, approved_revisions, quality_accepted):
+    return quality_accepted is True and {
+        key: revision for key, (revision, _) in index.rows.items()
+    } == approved_revisions
+
+approved = {"notice": "v2", "invoice": "v3"}
+old = Index("space-1", {
+    "notice": ("v2", (1, 0)), "invoice": ("v3", (0, 1))})
+new = Index("space-2", {
+    "notice": ("v2", (0, 1)), "invoice": ("v3", (-1, 0))})
+stale = Index("space-2", {
+    "notice": ("v1", (0, 1)), "invoice": ("v3", (-1, 0))})
+wrong_member = Index("space-2", {
+    "invoice": ("v3", (-1, 0)), "withdrawn": ("v4", (0, 1))})
+missing = Index("space-2", {"notice": ("v2", (0, 1))})
+
+assert best("space-1", (1, 0), old) == "notice"
+assert best("space-2", (0, 1), new) == "notice"
+assert best("space-2", (0, 1), old) == "incompatible"
+# If the caller lies about the profile, the wrong result looks normal.
+assert best("space-1", (0, 1), old) == "invoice"
+assert ready(new, approved, True)
+assert not ready(new, approved, False)
+assert len(stale.rows) == len(new.rows) and not ready(stale, approved, True)
+assert len(wrong_member.rows) == len(new.rows) and not ready(wrong_member, approved, True)
+assert not ready(missing, approved, True)
+print("Nine checks passed: paired spaces, required revisions and membership.")
+~~~
+
+The old and new paths both select the notice passage with their own query coordinates. The mismatched pair must be refused; bypassing that guard can select the invoice with no shape error. In the prepared release gate, a successful quality comparison is separate from exact snapshot coverage: the same number of entries cannot prove that all current, approved revisions are present. The toy code uses exact inner products on two-dimensional unit vectors; it does not measure real embedding quality, approximate search, authorization, synchronization, cost or latency.
+
+For an implementation, use a versioned configuration that binds the encoder pair, preprocessing, target index and metric. Record which target was used per request. Reconcile backfill against authoritative document revisions and deletions at a defined cutoff, and handle ongoing changes so they cannot reintroduce withdrawn content. Run the same retrieval evaluation on both paired paths with the same approved source snapshot and access policy. Switch the routing configuration as one operation; test in-flight calls and rollback of both encoder and target rather than redirecting an already encoded query. A rollback also needs the old index to remain current and authorized, or a controlled catch-up before reopening it. Retaining a stale copy is not sufficient. If a backend alias only switches the collection, it cannot switch application-side query encoding for you.
+
+### Rank only evidence that can answer the question
+
+This prepared comparison uses two already-authorized ranked lists. The older revision is permitted for historical work but not applicable to the selected notice date. The two current passages are both needed. We use reciprocal rank contributions with a constant of sixty, as documented by [Elasticsearch](https://www.elastic.co/docs/reference/elasticsearch/rest-apis/reciprocal-rank-fusion). The exact tie-break below is local to this exercise. This is not a search-engine or model benchmark.
+
+~~~python
+from fractions import Fraction
+
+period = "W14/v2/period"
+address = "W14/v2/address"
+old = "W14/v1/period"
+keyword = [period, old]
+semantic = [address, old]
+required = {period, address}
+
+
+def fuse(ranked_lists):
+    scores = {}
+    for ranked in ranked_lists:
+        if len(ranked) != len(set(ranked)):
+            raise ValueError("duplicate identity within a list")
+        for rank, passage in enumerate(ranked, 1):
+            scores[passage] = scores.get(passage, 0) + Fraction(1, 60 + rank)
+    return sorted(scores, key=lambda ID: (-scores[ID], ID))
+
+
+def admit(ranked, applicable, limit):
+    if type(limit) is not int or limit < 0:
+        raise ValueError("invalid limit")
+    return [p for p in ranked if p in applicable][:limit]
+
+
+ranked = fuse([keyword, semantic])
+assert ranked[0] == old
+assert len(admit(ranked[:2], required, 2)) == 1
+assert set(admit(ranked, required, 2)) == required
+assert len(admit(ranked, required, 1)) == 1
+assert admit(ranked, required, 0) == []
+only_keyword = fuse([keyword])
+assert admit(only_keyword, required, 2) == [period]
+assert set(admit(fuse([semantic, keyword]), required, 2)) == required
+assert admit(ranked, set(), 2) == []
+assert admit([], required, 2) == []
+print("9 rank and admission checks passed")
+~~~
+
+The combined ranking favours the old revision because it receives a contribution from both lists. In this example, applying the final limit before the applicability check loses one required passage. Admit only applicable identities before filling the final places. If the address is missing from the candidate pool, report incomplete evidence instead of guessing. Actual engines may implement filtered search, fusion and reranking in different orders; verify the actual authorized candidate window and the final model input. This exercise is not an access-control implementation.
+
 ## Take the test to a real system
 
 For a development or test environment, record the request ID, the permitted source IDs, the selected passage IDs, the version and the exact evidence fields sent to the model. Avoid copying private agreements or conversations into general logs. Use authorized test evidence for replays and access-controlled traces where full passages are genuinely necessary.
@@ -262,6 +409,8 @@ An optional [industry talk on retrieval changes](https://www.youtube.com/watch?v
 ## Update log
 
 <ul class="ai-lesson-log" role="list" aria-labelledby="update-log">
+  <li><time datetime="2026-12-30">2026-12-30</time><span>Explained RAG components before the contract example and added a bounded hybrid-ranking and applicability exercise.</span></li>
+  <li><time datetime="2026-12-30">2026-12-30</time><span>Distinguished compatible embedding spaces from equal vector dimensions and checked the index coverage needed for a paired migration.</span></li>
   <li><time datetime="2026-12-27">2026-12-27</time><span>Connected the renewal trace to a measured fourth-place retrieval failure and a model comparison decision.</span></li>
   <li><time datetime="2026-12-24">2026-12-24</time><span>Reworked the read-aloud narrative for the solo episode; retained the practical lesson and stable URL. <a href="https://github.com/dkharlanau/dkharlanau.github.io/pull/740">Publication record</a>.</span></li>
   <li><time datetime="2026-12-21">2026-12-21</time><span>Added a retrieval exercise on removing duplicate evidence before filling the model input.</span></li>

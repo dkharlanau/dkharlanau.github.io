@@ -317,6 +317,7 @@ source_links:
       <p class="research-canvas__eyebrow">Shipping point</p>
       <h2>Three standard inputs, one operational consequence.</h2>
       <p>Shipping point is not just a field on the order. It identifies the organizational unit that will process the delivery and directly affects scheduling and grouping.</p>
+      <p>For the shipping condition, read the actual sales header value and the document-type setting. Do not assume that the ship-to is always the source. SAP's Private Edition example uses the sold-to; the Public Edition documentation also describes configurable partner selection. A configured document-type shipping condition can override the partner value. See <a href="https://learning.sap.com/courses/configuring-supply-chain-business-scenarios-in-sap-s4hana-cloud-public-edition/determining-shipping-data_e5cff2ff-9cb7-4fa5-84a7-9632877d83c5">SAP Learning: Determining Shipping Data</a> for the deployment-specific configuration.</p>
     </header>
     <div class="ecg-input-grid">
       {% for input in graph.shipping_point_model.inputs %}
@@ -347,7 +348,7 @@ source_links:
     <header>
       <p class="research-canvas__eyebrow">Route</p>
       <h2>Order route and delivery route are two runtime contexts.</h2>
-      <p>I do not assume the route proposed in the sales order must survive unchanged. Delivery processing can have additional information, especially weight-group context.</p>
+      <p>First check the delivery-type setting. An order route can be copied; where delivery-side redetermination is enabled, weight-group information can take part in the later lookup. The two cases must not be diagnosed as if both had run a new determination.</p>
     </header>
     <div class="ecg-decision-columns">
       <div><h3>Sales-order key</h3><ul>{% for value in graph.route_model.sales_order_inputs %}<li>{{ value }}</li>{% endfor %}</ul></div>
@@ -365,7 +366,7 @@ source_links:
       <div class="ecg-rail__branch">
         <span class="ecg-node ecg-node--input">Order Key</span><span class="ecg-arrow" aria-hidden="true">+</span>
         <span class="ecg-node ecg-node--input">Delivery Weight Group</span><span class="ecg-arrow" aria-hidden="true">→</span>
-        <span class="ecg-node ecg-node--decision">Delivery Redetermination</span><span class="ecg-arrow" aria-hidden="true">→</span>
+        <span class="ecg-node ecg-node--decision">Redetermination when enabled</span><span class="ecg-arrow" aria-hidden="true">→</span>
         <span class="ecg-node ecg-node--output">Actual Route</span>
       </div>
     </div>
@@ -434,6 +435,54 @@ source_links:
     <p class="ecg-caption">See <a href="{{ delivery.url | escape }}">{{ delivery.title | escape }}</a> for {{ delivery.release_scope | escape }} and <a href="{{ scheduling.url | escape }}">SAP Learning on precise scheduling and date-level stock checks</a>. The times here are illustrative.</p>
   </section>
 
+  <section class="research-canvas__inventory" id="parallel-preparation-dates" data-reveal>
+    {% assign example = graph.scheduling_worked_example %}
+    {% assign baseline = example.comparison | first %}
+    <header>
+      <p class="research-canvas__eyebrow">One loading date, two preparation paths</p>
+      <h2>The earlier start determines when the delivery document is needed.</h2>
+      <p>A truck can be booked while the warehouse prepares the goods. Neither activity has to wait for the other to finish. Both must be ready when loading begins. That is why we must calculate two preparation dates instead of adding all four durations into one chain.</p>
+    </header>
+    <p><strong>Worked example.</strong> {{ example.scope }} The day numbers are illustrative, not dates from a running SAP system. Arrival on day {{ example.shared_dates.requested }} requires goods issue on day {{ example.shared_dates.goods_issue }}, after allowing {{ example.shared_durations.transit }} days for the journey. Loading must start on day {{ example.shared_dates.loading }} because the example allows {{ example.shared_durations.loading }} day for loading.</p>
+    <div class="ecg-decision-columns" aria-label="Two independent preparations for the same loading date">
+      <div>
+        <h3>Warehouse preparation</h3>
+        <p><strong>Day {{ baseline.material_availability }}</strong> · Material availability</p>
+        <p>Allow {{ baseline.pick_pack }} days for picking and packing before loading on day {{ example.shared_dates.loading }}.</p>
+        <p class="ecg-caption">Shipping point and relevant duration settings. ATP evaluates the material requirement, not the transport booking.</p>
+      </div>
+      <div>
+        <h3>Transport preparation</h3>
+        <p><strong>Day {{ baseline.transportation_planning }}</strong> · Transportation planning</p>
+        <p>Allow {{ baseline.planning }} days to arrange transport before loading on day {{ example.shared_dates.loading }}.</p>
+        <p class="ecg-caption">Route and its planning lead time. This does not require the stock to be ready on day {{ baseline.transportation_planning }}.</p>
+      </div>
+    </div>
+    <div class="research-canvas__boundary">
+      <span class="material-symbols-outlined" aria-hidden="true">event</span>
+      <p><strong>Planned creation: day {{ baseline.planned_creation }}.</strong> The delivery is needed by the earlier preparation date. In this example the transport branch starts first, but the material availability date stays on day {{ baseline.material_availability }}.</p>
+    </div>
+    <h3 id="parallel-preparation-comparison">Compare the three planning outcomes</h3>
+    <p>Requested arrival, transit, loading and pick/pack remain unchanged. Only the transport preparation duration changes.</p>
+    <div class="ecg-input-grid" aria-labelledby="parallel-preparation-comparison">
+      {% for comparison in example.comparison %}
+      <article>
+        <span>{{ comparison.label }}</span>
+        <h3>Creation: day {{ comparison.planned_creation }}</h3>
+        <p><strong>Earlier start:</strong> {{ comparison.earlier_branch }}</p>
+        <ul>
+          <li>Transport lead: {{ comparison.planning }} {% if comparison.planning == 1 %}day{% else %}days{% endif %}</li>
+          <li>Material availability: day {{ comparison.material_availability }}</li>
+          <li>Transport planning: day {{ comparison.transportation_planning }}</li>
+        </ul>
+      </article>
+      {% endfor %}
+    </div>
+    <p>Notice what did not move. Reducing the transportation lead time can change the planned creation date without changing the material requirement or the requested arrival date. It does not prove a new ATP confirmation. If one preparation date has already passed, check whether forward scheduling is allowed, which dates the system recalculated and whether the material is actually available.</p>
+    <p><strong>Diagnostic order:</strong> compare the two preparation dates on the same schedule line; then check the selection date used by delivery creation, the shipping point, delivery relevance, blocks and the actual due-list result. Changing a transit value to make an order appear in the list is not a substitute for finding the exclusion.</p>
+    <p class="ecg-caption">Scope: classic delivery and transportation scheduling. Real calendars, rescheduling, partial quantities, time-of-day settings and TM/BPS can change the result. This is a simple comparison, not an SAP scheduling implementation. Sources: <a href="https://learning.sap.com/courses/exploring-business-processes-for-supply-chain-execution-in-sap-s-4hana-cloud-private-edition/posting-the-goods-issue-for-a-sales-order_c0ec19d1-076a-4974-927d-67f6540aa719">SAP Learning, Private Edition scheduling explanation</a>; <a href="https://learning.sap.com/courses/configuring-delivery-processing-in-sap-s-4hana-sales/adjusting-delivery-and-transportation-scheduling">delivery and transportation scheduling</a>.</p>
+  </section>
+
   <section class="ecg-anatomy" data-reveal>
     <div>
       <p class="research-canvas__eyebrow">Backward vs forward</p>
@@ -480,14 +529,14 @@ source_links:
         <span class="ecg-node ecg-node--output">Confirmed Qty / Date</span>
       </div>
     </div>
-    <p><a href="/labs/enterprise-context/atp/">Open the ATP / aATP Promise Engine →</a></p>
+    <p><a href="#parallel-preparation-dates">Compare the two preparation dates</a> before checking the material promise. <a href="/labs/enterprise-context/atp/">Open the ATP / aATP Promise Engine →</a></p>
   </section>
 
   <section class="research-canvas__inventory" data-reveal>
     <header>
       <p class="research-canvas__eyebrow">Delivery due</p>
       <h2>A correct date does not guarantee a delivery.</h2>
-      <p>Before delivery creation, the order still has to be due, delivery relevant, unblocked, and inside the selection context used by operations.</p>
+      <p>Before delivery creation, the order still has to be due, delivery relevant, unblocked, and inside the selection context used by operations. In the classic scheduling example, the planned creation date comes from the earlier of material availability and transportation planning, not from goods issue alone.</p>
     </header>
     <div class="ecg-rail" aria-label="Delivery due path">
       <div class="ecg-rail__branch">

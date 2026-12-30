@@ -8,9 +8,9 @@ verified: true
 robots: index,follow
 sitemap: true
 last_reviewed: 2026-12-18
-last_modified_at: 2026-12-29
+last_modified_at: 2026-12-30
 evidence_review_mode: selective_or_heuristic
-review_method: "Editorial and Arduino reference review, with host-side distance and timeout checks; added TMP102 datasheet and 29 prepared register checks plus exhaustive 12-bit code round trips. No physical board measurements claimed."
+review_method: "Editorial and Arduino reference review, with host-side distance and timeout checks; added TMP102 datasheet and 29 prepared register checks plus exhaustive 12-bit code round trips. Reviewed NXP and TI pull-up sizing guidance and checked a nominal two-bound arithmetic fixture. No physical board measurements claimed."
 search_intent: "what an ultrasonic sensor measures and why no echo does not mean zero distance"
 hide_global_cta: true
 tags: [electronics, embedded-systems, industrial-design, product-engineering]
@@ -29,6 +29,10 @@ source_links:
     url: https://docs.arduino.cc/tutorials/uno-rev3/AnalogInput
   - title: "Texas Instruments TMP102 datasheet"
     url: https://www.ti.com/lit/ds/symlink/tmp102.pdf
+  - title: "NXP I2C bus specification, UM10204"
+    url: https://www.nxp.com/docs/en/user-guide/UM10204.pdf
+  - title: "TI I2C Bus Pull-Up Resistor Calculation, revision A"
+    url: https://www.ti.com/lit/an/slva689a/slva689a.pdf
 # ai-discovery-managed:start
 structured_data:
   type: TechArticle
@@ -89,6 +93,14 @@ A more interesting connection appears when the sensor does the conversion for us
 Let's follow that conversation. A common interface is I2C, pronounced I squared C. It uses two signal wires: a clock, called SCL, and a data line, called SDA. The clock provides a rhythm so that the receiving circuit knows when a bit is being transferred. The data line carries the address, requests and replies. There is also a power connection and a shared ground in an ordinary sensor circuit. Two signal wires do not mean that the entire sensor needs only two wires.
 
 There is a useful reason why these lines have pull-up resistors. The connected circuits can pull a line low, then release it so that a resistor brings it back up to the bus voltage. Several devices can share that arrangement without each having to drive the line high. The resistors belong to the electrical design of the bus. A sensor breakout may already contain them; blindly adding another pair changes the effective resistance. The signal voltage must be acceptable to each connected device.
+
+Here is a connection problem worth understanding before we add a second sensor. Think of a bus line as a small capacitor spread along the wires, the circuit boards and the connected pins. When a device releases the line, the pull-up resistor charges that capacitance. The voltage does not jump instantly. It rises along a curve. The larger the resistance or the capacitance, the longer the rise takes.
+
+Now imagine two modules with a pull-up resistor on each data line. If both resistors go to the same compatible bus supply, they act in parallel. Two resistors of four point seven kilohms become an effective resistance of two point three five kilohms. The line can rise faster, but the device pulling it low now has to sink more current. This is Ohm's law appearing in a digital conversation. A stronger pull-up is not always better.
+
+We can see the trade-off on paper. Assume a single three-point-three-volt bus, one hundred picofarads of capacitance per line, and devices with an appropriate low-level output rating. Under these assumptions, one four-point-seven-kilohm pull-up gives a calculated rise time of about four hundred nanoseconds. Two in parallel give about two hundred. The first exceeds the three-hundred-nanosecond upper rise-time limit of Fast-mode I2C. The second fits that limit, but a large number of parallel pull-ups can exceed the current a device is specified to sink.
+
+If the clock is slower, the rise-time requirement may be less demanding. That is one option to investigate, not a cure for an incompatible signal voltage or an overloaded output. Before adding a module, check the actual pull-up rail, installed resistors, allowed pin voltages and the weakest output on the bus. A reliable digital connection still begins with an analog circuit.
 
 How does the controller select one sensor if several share those wires? It sends a device address. A temperature sensor such as the Texas Instruments TMP102 can respond at one of several addresses depending on its address pin. Within that sensor there are also registers, small locations where values and settings are stored. A device address selects the sensor. A register number selects information inside it. They are like two parts of a postal address: the building and the room.
 
@@ -572,7 +584,73 @@ if __name__ == "__main__":
 
 Expect 26 supply-interval checks. Eleven deliberately incorrect implementations were rejected locally. The upper bound is not the nominal voltage, and the four-volt absolute maximum is never treated as an operating target. Missing evidence produces an unknown result. A range that fits produces a qualified answer, not a connection instruction.
 
+### Paper exercise: one bus, several pull-up resistors
+{: #check-i2c-pullup-bounds}
+
+Compare just two electrical requirements on one SDA or SCL line: the maximum rise time after release and the low-level sink-current condition. The [NXP I2C specification, section 7.1](https://www.nxp.com/docs/en/user-guide/UM10204.pdf) and [Texas Instruments pull-up calculation, revision A](https://www.ti.com/lit/an/slva689a/slva689a.pdf) derive the bounds.
+
+<figure>
+  <img src="/assets/img/from-electronics-to-product/lesson-02-pullup-bounds.svg" width="560" height="650" loading="lazy" decoding="async" alt="Two resistors from the same rail to one shared signal form parallel pull-ups. The signal capacitance charges when an open-drain output releases it. With 3.3 V, 100 pF and nominal 4.7 kΩ pull-ups, one gives 398 ns, two give 199 ns, and six give 66 ns but demand 3.70 mA at the assumed low output limit.">
+  <figcaption>A weaker pull-up slows the rise; a stronger one increases the low-state load. Calculated examples for a single line, not a wiring diagram or measured bus.</figcaption>
+</figure>
+
+Multiply the effective pull-up resistance (ohms) by the total capacitance on that signal (farads) and then by 0.8473. This gives the ideal rise time (seconds) between 30% and 70% of the supply. For the low-state load, divide the difference between the supply and the allowed low voltage by the effective resistance. Assume 3.3 V, a device guaranteed to sink 3 mA at a low level no greater than 0.4 V, and the Fast-mode maximum rise time of 300 ns. At 100 pF these assumptions give an approximate resistance interval of 967 Ω to 3,540 Ω for whole-ohm values. Standard-mode uses a maximum rise time of 1,000 ns.
+
+The following calculator checks only the upper rise-time and low-level load constraints, using nominal values and an equivalent capacitance. It does not choose a resistor for a particular module or declare electrical compatibility. The selected mode, pin thresholds, minimum edge times, fall time, leakage, tolerance, actual rail and capacitance, power-off behaviour and every connected device still matter. Real boards may have pull-ups to different rails or contain a level translator; this model does not cover those circuits. Never join different power rails through extra resistors as an attempt at level shifting.
+
+Copy the block into `pullup_bounds.py` and run it with Python 3.10 or later. No board, sensor, simulator or package is needed.
+
+~~~python
+from fractions import Fraction
+
+def screen(resistors_ohm, capacitance_pf, limit_ns):
+    # One passive bus line; same known rail, nominal values only.
+    if not resistors_ohm or capacitance_pf is None:
+        return "unknown", None, None
+    if (any(type(r) is not int or r <= 0 for r in resistors_ohm)
+            or type(capacitance_pf) is not int or capacitance_pf <= 0
+            or limit_ns not in (300, 1000)):
+        return "invalid", None, None
+    resistance = 1 / sum(Fraction(1, r) for r in resistors_ohm)
+    rise_ns = Fraction(8473, 10000) * resistance * capacitance_pf / 1000
+    load_ma = Fraction(2900, 1) / resistance
+    issues = []
+    if rise_ns > limit_ns:
+        issues.append("slow rise")
+    if load_ma > 3:
+        issues.append("low-state load")
+    return ", ".join(issues) or "two bounds fit", rise_ns, load_ma
+
+cases = [
+    ([4700], 100, 300, "slow rise"),
+    ([4700], 100, 1000, "two bounds fit"),
+    ([4700, 4700], 100, 300, "two bounds fit"),
+    ([4700, 4700], 200, 300, "slow rise"),
+    ([4700]*6, 100, 300, "low-state load"),
+    ([4700]*6, 500, 300, "slow rise, low-state load"),
+    ([1000], 100, 300, "two bounds fit"),
+    ([900], 100, 300, "low-state load"),
+    ([3540], 100, 300, "two bounds fit"),
+    ([3541], 100, 300, "slow rise"),
+    ([], 100, 300, "unknown"),
+    ([4700], None, 300, "unknown"),
+    ([0], 100, 300, "invalid"),
+    ([4700], 0, 300, "invalid"),
+    ([4700], 100, 500, "invalid"),
+]
+for resistors, capacitance, limit, expected in cases:
+    result, rise, load = screen(resistors, capacitance, limit)
+    assert result == expected, (resistors, capacitance, limit, result)
+    if rise is not None:
+        print(f"{result}: {float(rise):.2f} ns, {float(load):.2f} mA")
+print(f"{len(cases)} two-bound checks passed")
+~~~
+
+The same resistor network can fit at 100 pF but fail the rise-time check at 200 pF. Six parallel resistors fail the low-level condition even though the edge is faster. Use the high end of resistance and capacitance tolerances for the slow-rise calculation; use the low end of resistance and high end of the supply interval for the sink-load check, with the weakest device's verified low-output rating. The calculator assumes fixed nominal rail and output rating. If the documented bounds overlap only narrowly, choose a different bus design rather than trusting the rounded estimate. Reduce unnecessary wiring or bus load, consider a supported slower mode, or investigate segmentation with a documented buffer if justified. A measurement of the actual line is the next evidence needed, not a successful software address scan.
+
 ## Update log
+
+- **2026-12-30:** Explained how parallel I2C pull-ups affect both edge timing and low-state current. Added a conceptual diagram and a two-bound paper calculation; no hardware or bus measurements.
 
 - **2026-12-29:** Explained how a divider and its conversion reference can track together, with a visual comparison and 34 offline arithmetic cases. No board, sensor or supply changes tested.
 

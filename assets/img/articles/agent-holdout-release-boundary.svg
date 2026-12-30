@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 560" role="img" aria-labelledby="title desc">
+<title id="title">Final assessment boundary</title><desc id="desc">Development and validation lead to a frozen candidate. Final assessment is separate. Feedback used for another revision consumes this set as independent evidence.</desc>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#526e9b"/></marker></defs>
+<rect x="0" y="0" width="440" height="560" rx="20" fill="#eff4fa"/>
+<g font-family="system-ui, sans-serif" fill="#18375e" text-anchor="middle">
+<text x="220" y="30" font-size="23" font-weight="700">Evidence has a lifecycle</text>
+<text x="220" y="52" font-size="15">One incident family stays together</text>
+<rect x="18" y="68" width="194" height="88" rx="12" fill="#fff" stroke="#9eb4d4"/><rect x="228" y="68" width="194" height="88" rx="12" fill="#fff" stroke="#9eb4d4"/>
+<text x="115" y="93" font-size="19" font-weight="700">Development</text><text x="115" y="116" font-size="15">Known failures</text><text x="115" y="137" font-size="15">Propose changes</text>
+<text x="325" y="93" font-size="19" font-weight="700">Validation</text><text x="325" y="116" font-size="15">Different cases</text><text x="325" y="137" font-size="15">Select a candidate</text>
+<path d="M115 156V171H325V156" fill="none" stroke="#526e9b" stroke-width="2"/><path d="M220 171V194" fill="none" stroke="#526e9b" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="50" y="195" width="340" height="62" rx="12" fill="#dbe9fc" stroke="#7195cc"/>
+<text x="220" y="219" font-size="18" font-weight="700">Freeze candidate + baseline</text><text x="220" y="241" font-size="15">Record rules, protocol and set</text>
+<path d="M220 257v24" stroke="#526e9b" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="50" y="282" width="340" height="72" rx="12" fill="#fff" stroke="#7195cc"/>
+<text x="220" y="307" font-size="18" font-weight="700">Independent final assessment</text><text x="220" y="329" font-size="15">Previously reserved cases</text><text x="220" y="347" font-size="13">Predeclared runs, no tuning</text>
+<path d="M220 354v12H115v12" fill="none" stroke="#526e9b" stroke-width="2" marker-end="url(#arrow)"/><path d="M220 366H325v12" fill="none" stroke="#526e9b" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="18" y="379" width="194" height="67" rx="12" fill="#dff1e8" stroke="#79a891"/><rect x="228" y="379" width="194" height="67" rx="12" fill="#fff0df" stroke="#d4a15f"/>
+<text x="115" y="404" font-size="17" font-weight="700">Review evidence</text><text x="115" y="427" font-size="14">Separate approval</text>
+<text x="325" y="404" font-size="17" font-weight="700">Revise after result</text><text x="325" y="427" font-size="14">Old set: regression</text>
+<path d="M325 446v24" stroke="#526e9b" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="50" y="471" width="340" height="67" rx="12" fill="#fff" stroke="#d4a15f"/>
+<text x="220" y="496" font-size="20" font-weight="700">Reserve new final cases</text><text x="220" y="519" font-size="15">Do not rename the old evidence</text>
+</g></svg>

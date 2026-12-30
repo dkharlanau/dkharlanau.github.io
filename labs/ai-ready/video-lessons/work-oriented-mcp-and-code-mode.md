@@ -10,9 +10,9 @@ robots: index,follow
 sitemap: true
 last_reviewed: 2026-12-22
 evidence_review_mode: selective_or_heuristic
-review_method: "Agent page-level editorial review: Review task-oriented interfaces, sandbox isolation and deterministic composition; SAP interfaces are hypothetical. Original recordings and external product references were not independently rechecked; no live SAP or vendor experiment claimed. The added preview section received a spoken-flow editorial review, was checked against Kubernetes documentation, and tested locally with in-memory writer and sender stand-ins."
+review_method: "Agent page-level editorial review: Review task-oriented interfaces, sandbox isolation and deterministic composition; SAP interfaces are hypothetical. Original recordings and external product references were not independently rechecked; no live SAP or vendor experiment claimed. The added preview section received a spoken-flow editorial review, was checked against Kubernetes documentation, and tested locally with in-memory writer and sender stand-ins. The added pagination section was agent-reviewed for spoken flow, checked against official OData and GitHub interface documentation, and tested with local bounded-page fixtures; no live service was used."
 search_intent: "design task oriented MCP tools and code mode for enterprise agents"
-last_modified_at: 2026-12-24
+last_modified_at: 2026-12-29
 hide_global_cta: true
 tags: [ai, video-learning, architecture, sap, evaluation]
 career_impact: mapped
@@ -94,6 +94,26 @@ Also, our address-check tool doesn't need to expose an update operation. If the 
 Where should I begin implementation? I would write the business function first, with small read adapters that have the same expected output shape. Test a matching delivery and change reference, a mismatched reference, a successful integration event with an old destination value, and a failed destination lookup. Inspect the evidence and resulting status for each case.
 
 If we later add the MCP adapter, the same tests should still apply. The protocol provides a way to call the function, but it doesn't change the meaning of the result or the responsibility of the service.
+
+## A search result is not a complete search
+
+There is a useful test of a task-oriented tool: can it tell me the difference between finding nothing and not finishing the search?
+
+Return to the delivery with the corrected address. A planner wants to know whether any open packaging exception prevents the warehouse from using that address. The exception service returns the first twenty records and a reference to the next page. Those first twenty records contain no blocking exception. If the model receives only that page, it may confidently conclude that the delivery has no blocker. The missing record could be on page two. The tool did exactly what its interface promised, but the caller asked a question the response could not settle.
+
+The decision here is asymmetric. One verified open exception for the delivery is enough to say that at least one exists. You don't need to count the remaining exceptions to establish its existence. For the opposite answer, you need to cover the relevant search. A list that stops because of a timeout, a call budget or a permission problem cannot support the same claim as a list that ends normally.
+
+I prefer to put this rule in the business service. The model asks for a check of the confirmed delivery. The service sends a narrowly scoped query to the exception system, follows the continuation returned by that system, and validates what each response represents. If it finds a blocker, it can return that record with its observation reference. If it reaches the agreed end without finding one, it can report the result for that search. If it has to stop early, it returns an incomplete check and the reason.
+
+A continuation is a reference for the next part of a query. Some services return a token; others provide a complete next-page link. Let the adapter interpret that reference using the documented API contract. Do not let the model construct a new URL or change the delivery halfway through a search. Bind every continuation to the authorized caller and the original query. Check the destination before following a link, and do not attach credentials to an unexpected host.
+
+But there is a second problem. What happens if the exception list changes between pages? A new exception might be inserted into a part of the list that you have already read. Even reaching the last page would not prove that the combined records describe one consistent state. Check whether the source offers a snapshot, a stable revision, or a direct authoritative existence operation. Some services do not provide that guarantee. In that case, explain the limitation rather than adding a made-up snapshot identifier to the response.
+
+If the source has a supported read that directly answers whether a blocker exists, it may be better than a long paginated search. For a general investigation, pagination may still be necessary. Keep the page traversal inside the approved adapter, set a budget and detect repeated continuation references. The tool should retain the references and scope needed to explain its decision. It doesn't need to pass every page to the language model.
+
+Notice what we are not saying. No packaging exception in the authorized query does not mean the delivery is ready. There may be a credit hold, a missing allocation or a separate warehouse rule. Each check owns one part of the decision.
+
+That is a useful distinction when designing an agent tool: finding one witness and proving coverage are different jobs. Ask the service which job it has actually completed before asking the model to explain the answer.
 
 ## Know when a fixed tool is too narrow
 
@@ -334,9 +354,81 @@ Try adding `sent.append(("P20", "Thursday"))` just after the first preview. The 
 
 [Kubernetes dry-run](https://kubernetes.io/docs/reference/using-api/api-concepts/#dry-run) is a useful API design example: it validates a request without persisting the change and refuses a dry-run request if an admission controller would cause side effects. Its exact permissions and guarantees belong to Kubernetes, not to a warehouse API. For your own tool, ask: *What can this preview calculate, and what can it touch?* The first list should be useful. The second should not include the writer or the sender.
 
+## After listening: distinguish a witness from a complete search
+
+A read-only tool checks whether a delivery has an open packaging exception. In the following local model, each page has already been verified by an adapter to contain blocker references belonging to the same authorized query. The source supports a stable view called `v7`; this is a practice assumption, not a feature promised by OData or MCP. The adapter distinguishes an explicitly valid final page from an incomplete or malformed response. Its opaque page references are local dictionary keys. No network, model, live warehouse or authentication service is involved.
+
+Save this as `page_check.py`. A positive result includes the first observed blocker; a negative result includes the view that was covered. A page budget limits the number of reads, not their duration. A real adapter must also enforce a request deadline and check authorization at each read.
+
+~~~python
+from dataclasses import dataclass
+
+
+@dataclass(frozen=True)
+class Page:
+    delivery: str
+    snapshot: str
+    blockers: tuple[str, ...]
+    continuation: str | None
+    end: bool
+
+
+def check(delivery, allowed, snapshot, read, limit=3):
+    if delivery not in allowed:
+        return "denied", None
+    if not snapshot:
+        return "incomplete", "no_consistent_view"
+    cursor, seen = "start", set()
+    for _ in range(limit):
+        if cursor in seen:
+            return "incomplete", "repeated_cursor"
+        seen.add(cursor)
+        try:
+            page = read(cursor)
+        except (TimeoutError, PermissionError, KeyError):
+            return "incomplete", "read_failed"
+        if (page.delivery, page.snapshot) != (delivery, snapshot):
+            return "incomplete", "wrong_scope_or_view"
+        if page.end != (page.continuation is None):
+            return "incomplete", "invalid_page_contract"
+        if page.blockers:
+            return "found", page.blockers[0]
+        if page.end:
+            return "none_in_view", snapshot
+        cursor = page.continuation
+    return "incomplete", "page_budget"
+
+
+first = Page("D204", "v7", (), "two", False)
+blocker = Page("D204", "v7", ("B9",), None, True)
+clear = Page("D204", "v7", (), None, True)
+pages = {"start": first, "two": blocker}
+
+assert check("D204", {"D204"}, "v7", pages.__getitem__) == ("found", "B9")
+assert check("D204", {"D204"}, "v7", pages.__getitem__, 1) == (
+    "incomplete", "page_budget")
+pages["two"] = clear
+assert check("D204", {"D204"}, "v7", pages.__getitem__) == (
+    "none_in_view", "v7")
+pages["two"] = Page("D204", "v8", (), None, True)
+assert check("D204", {"D204"}, "v7", pages.__getitem__) == (
+    "incomplete", "wrong_scope_or_view")
+pages["two"] = Page("D204", "v7", (), "two", False)
+assert check("D204", {"D204"}, "v7", pages.__getitem__) == (
+    "incomplete", "repeated_cursor")
+assert check("D204", set(), "v7", pages.__getitem__) == ("denied", None)
+print("Six checks passed")
+~~~
+
+Run `python3 page_check.py`. Change the second page from a blocker to a completed empty page, then to a page which belongs to a different view. The outcome must change in each case. Returning `none_in_view` as soon as the first page has no rows would fail the first case. Returning it at the page budget would fail the second. In production, a complete authorized query still cannot establish absence outside that query. If the business needs to rule out exceptions that the caller cannot inspect, use an authorized service with an appropriate existence contract or return an unresolved result.
+
+For API mechanics, [Microsoft's OData server-driven paging documentation](https://learn.microsoft.com/en-us/odata/webapi-8/fundamentals/server-driven-paging) explains following the opaque next link. [GitHub's REST pagination documentation](https://docs.github.com/en/rest/using-the-rest-api/using-pagination-in-the-rest-api) gives another example using the response Link header. These are documented interface examples, not evidence that a particular SAP API offers a stable snapshot. The no-result rule in [When the Record Is Not Enough](/labs/ai-ready/engineering/when-the-record-is-not-enough/) explains the wider evidence contract. This exercise tests the continuation boundary itself.
+
+
 ## Update log
 
 <ul class="ai-lesson-log" role="list" aria-labelledby="update-log">
+  <li><time datetime="2026-12-29">2026-12-29</time><span>Explained why a verified witness and a complete search require different coverage. Added a bounded pagination exercise and documented the limits of consistent views.</span></li>
   <li><time datetime="2026-12-24">2026-12-24</time><span>Reworked the read-aloud narrative for the solo episode; retained the practical lesson and stable URL. <a href="https://github.com/dkharlanau/dkharlanau.github.io/pull/740">Publication record</a>.</span></li>
   <li><time datetime="2026-12-22">2026-12-22</time><span>Added a Python preview exercise that catches an unintended write or notification.</span></li>
   <li><time datetime="2026-12-19">2026-12-19</time><span>Followed one address check from the language model through MCP to the business service. Added an offline Python exercise on change references, unavailable evidence and access checks.</span></li>

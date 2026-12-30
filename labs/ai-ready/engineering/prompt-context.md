@@ -5,13 +5,13 @@ description: "A practical guide to instructions, examples, context selection, ev
 permalink: /labs/ai-ready/engineering/prompt-context/
 status: reviewed
 verified: true
-review_method: "Prior editorial and offline context review; 26 local acceptance-policy checks and 12 rejected faulty variants for the new prepared example. No model, browser or live service ran."
+review_method: "Prior editorial and offline context review; 26 local acceptance-policy checks and 12 rejected faulty variants for the new prepared example. Added 13 nominal complete-evidence budget cases, 144 independent comparisons and four rejected variants; no model, browser or live service ran."
 last_reviewed: 2026-12-18
 evidence_review_mode: selective_or_heuristic
 primary_topic: ai-architecture
 robots: index,follow
 sitemap: true
-last_modified_at: 2026-12-26
+last_modified_at: 2026-12-30
 search_intent: "How to design prompts and select context for AI applications"
 career_impact: mapped
 career_skills: [ai-retrieval, ai-evaluation, ai-security]
@@ -91,6 +91,17 @@ An old conversation saying 'feel free to redesign everything' is not a current a
 Think of a good context packet as the material a colleague needs to pick up an unfinished task. There is the current revision, a short description of what has been agreed, the relevant files, and the checks still to run. There is also a note about unresolved questions. That is more useful than a hundred messages in which the same decision was discussed and changed several times.
 
 When a conversation grows long, a summary is useful, but it can lose a constraint. For a significant task, keep the accepted brief in a separate, versioned working record. If a new conversation begins, check the actual repository and working tree before trusting the summary. Someone may have edited the same component in the meantime. Do not undo that person's work just because it was absent from the old task description.
+
+There is another choice to make before we send the material to the model. A smaller context is valuable only if it still contains what we need to make the decision. I would save space by removing optional material, not by losing half of the evidence for a condition we promised to preserve.
+
+For the footer change, we need the current footer, including the existing link targets, and the current rules for what may be changed. Both are necessary. A screenshot of an earlier design might help with the layout, but it cannot replace either of them. If a search service ranks that screenshot very highly, we should not let it take the space reserved for the actual component and its rules.
+
+Consider a deliberately small request budget. After we allow space for the instruction, tool descriptions, the model's response and a safety margin, we can fit seven hundred tokens of evidence. The current component takes three hundred and eighty, and the acceptance conditions take three hundred. We can send both. A historical design note takes another hundred and eighty, so it stays out. The model can still perform the assigned analysis.
+
+What if the available space falls to six hundred and fifty? Sending only the component would give the model a request it cannot fully evaluate. I would return a specific missing-evidence or budget result to the application instead. A smaller task might be possible, such as finding the footer and identifying the links, without asking the agent to judge or edit the whole design. Make that change to the task explicit. Do not silently remove a condition and retain the original definition of success.
+
+A token is a unit used by the model, often a part of a word. These numbers are illustrative, not measurements of a real model. In practice, count the assembled request using the chosen model's format, including the tool definitions and history. Leave enough space for the response, and check again when a tool returns new material. The useful habit is to reserve room for the decision before spending the rest on helpful detail.
+
 
 ## Make the acceptance criteria observable
 
@@ -409,6 +420,84 @@ The support and one-record cases have no confirmation; neither justifies “deli
 
 **Constraints.** The list is already scoped to one delivery and ordered for the exercise. Real code must enforce resource permissions at the source, check effective times, rank evidence, and track what a token budget excludes. A record being eligible does not prove its claim. Follow with [Graph Engineering in Lesson 10](/labs/ai-ready/video-lessons/graph-engineering-execution-context/) when you first need to establish which records belong to that delivery.
 
+### After listening: fit the evidence, not just the request
+{: #fit-the-complete-evidence-packet }
+
+An input can fit the model's limit and still be unusable. This paper model reserves response capacity and checks a small required evidence bundle before adding optional material. The fixed costs represent prepared token estimates, not a real tokenizer. An upstream trusted application has already checked access to the records; this example does not enforce authorization.
+
+Use one active revision and an all-or-nothing requirement for the current footer and acceptance conditions. No historical note can replace a missing required record. The result `ready` means only that the required packet fits this exercise, not that the design is correct or an edit is authorized.
+
+~~~python
+from dataclasses import dataclass, replace
+
+@dataclass(frozen=True)
+class Record:
+    name: str
+    revision: str
+    tokens: int
+
+REQUIRED = ("footer", "acceptance")
+RECORDS = (
+    Record("design-note", "r7", 180),
+    Record("footer", "r7", 380),
+    Record("acceptance", "r7", 300),
+)
+# Prepared additive estimates: fixed input, response reserve, margin.
+FIXED, RESPONSE, MARGIN = 400, 400, 100
+
+def select_packet(window, records, revision="r7"):
+    if type(window) is not int or window <= 0:
+        return "invalid", ()
+    if any(type(r.tokens) is not int or r.tokens <= 0 for r in records):
+        return "invalid", ()
+    by_name = {r.name: r for r in records}
+    if len(by_name) != len(records):
+        return "invalid", ()
+    current = {n: r for n, r in by_name.items()
+               if r.revision == revision}
+    if not all(n in current for n in REQUIRED):
+        return "missing evidence", ()
+    room = window - FIXED - RESPONSE - MARGIN
+    used = sum(current[n].tokens for n in REQUIRED)
+    if used > room:
+        return "budget", ()
+    chosen = list(REQUIRED)
+    # Optional records arrive in a deliberate, trusted priority order.
+    for r in records:
+        if r.name not in REQUIRED and r.name in current:
+            if used + r.tokens <= room:
+                chosen.append(r.name)
+                used += r.tokens
+    return "ready", tuple(chosen)
+
+checks = [
+    (1600, RECORDS, ("ready", REQUIRED)),
+    (1580, RECORDS, ("ready", REQUIRED)),
+    (1579, RECORDS, ("budget", ())),
+    (1550, RECORDS, ("budget", ())),
+    (1760, RECORDS, ("ready", REQUIRED + ("design-note",))),
+    (1759, RECORDS, ("ready", REQUIRED)),
+    (1600, RECORDS[:2], ("missing evidence", ())),
+    (1600, RECORDS[1:], ("ready", REQUIRED)),
+    (1600, RECORDS[:2] + (replace(RECORDS[2], revision="r6"),),
+     ("missing evidence", ())),
+    (1760, (replace(RECORDS[0], revision="r6"),) + RECORDS[1:],
+     ("ready", REQUIRED)),
+    (1600, RECORDS + (RECORDS[1],), ("invalid", ())),
+    (1600, (replace(RECORDS[0], tokens=-1),) + RECORDS[1:],
+     ("invalid", ())),
+    (0, RECORDS, ("invalid", ())),
+]
+for window, records, expected in checks:
+    assert select_packet(window, records) == expected
+print(f"{len(checks)} context packet checks passed")
+~~~
+
+Expected: thirteen checks passed. A window of 1,600 leaves 700 for evidence; the required 680 fits, the optional 180 does not. At 1,579, even the required bundle is one token too large under the prepared assumptions. With a window of 1,760, all three fit exactly. A missing or stale required record returns no packet.
+
+In a real implementation, per-record token estimates are not always additive. Build the final request and count it in the intended model's representation before sending it. If the count exceeds the remaining capacity, remove optional records, rebuild and recount. If the required packet still does not fit, stop or explicitly choose a narrower task. The [OpenAI conversation-state guide](https://developers.openai.com/api/docs/guides/conversation-state) explains the use of input, output and, for some models, reasoning tokens in the context window. The [Claude token-counting guide](https://platform.claude.com/docs/en/build-with-claude/token-counting) describes estimating structured messages and tools for the selected model. Neither service was called for this example. The provider's actual limits and token accounting are part of the deployment contract.
+
+
 ### Same question, different access
 {: #same-question-different-access }
 
@@ -621,6 +710,8 @@ Useful metadata:
 [OpenAI prompt engineering](https://developers.openai.com/api/docs/guides/prompt-engineering) discusses instruction design and examples. [OWASP’s prompt injection guidance](https://genai.owasp.org/llmrisk/llm01-prompt-injection/) describes direct and indirect attacks and their limits. [Anthropic's context engineering guide](https://www.anthropic.com/research/effective-context-engineering-for-ai-agents) describes selecting and maintaining context across a run. The record-selection exercise tests application behavior, not model quality.
 
 ## Update log
+
+- **2026-12-30:** Explained why a context packet must preserve the complete evidence needed for a decision before including optional material. Added 13 nominal cases, 144 independent comparisons and four rejected faulty variants; no actual tokenizer or model call.
 
 - **2026-12-26:** Added a continuous spoken introduction on scoped task contracts, prompt versus context failures, and independently verified acceptance. Added the prepared footer acceptance example, with 26 offline checks and 12 deliberately incorrect variants rejected. Existing prompt and context reference modules and practice retained. No actual browser or model test was performed.
 

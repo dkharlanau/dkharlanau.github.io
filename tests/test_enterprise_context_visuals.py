@@ -125,3 +125,34 @@ def test_procurement_page_links_process_as_code_projection():
     page = (ROOT / "labs/enterprise-context/procurement/index.html").read_text(encoding="utf-8")
     assert "/labs/enterprise-context/data/procurement-p2p.process.json" in page
     assert "Process as Code v0.2 projection" in page
+
+
+def test_atp_control_comparison_distinguishes_independent_inputs():
+    page = (ROOT / "labs/enterprise-context/atp/index.html").read_text(encoding="utf-8")
+    section = page.split('id="classic-atp-control-chain"', 1)[1].split("</section>", 1)[0]
+    assert 'aria-label="Two independent availability controls"' in section
+    assert 'Requirements class + schedule-line controls</strong>' in section
+    assert 'Checking group + checking rule</strong>' in section
+    assert 'Checking group</span><span class="ecg-arrow"' not in section
+    assert 'class="ecg-node ecg-node--output">Availability-check relevance' in section
+    assert 'class="ecg-node ecg-node--output">Scope of check' in section
+    assert "Neither input determines the other." in section
+    assert "the requirements class determining the schedule line category" in section
+    assert "typically uses checking rule A" in section
+    assert "rather than assuming the scopes must differ" in section
+
+
+def test_atp_control_comparison_sources_belong_to_existing_graph():
+    graph = yaml.safe_load((ROOT / "_data/labs/enterprise_context/graphs/atp.yml").read_text())
+    registry = yaml.safe_load((ROOT / "_data/labs/enterprise_context/sources/atp.yml").read_text())
+    sources = {source["id"]: source for source in registry["sources"]}
+    controls = {control["id"]: control["role"] for control in graph["classic_control_foundation"]["controls"]}
+    assert "combines" in controls["ATP-CTRL-CHECKING-GROUP"]
+    assert "used with the checking group" in controls["ATP-CTRL-CHECKING-RULE"]
+    refs = graph["classic_control_foundation"]["source_refs"]
+    assert set(refs) <= set(graph["source_refs"])
+    page = (ROOT / "labs/enterprise-context/atp/index.html").read_text(encoding="utf-8")
+    for ref in refs:
+        assert sources[ref]["publisher"] == "SAP"
+        assert sources[ref]["status"] == "source_verified"
+        assert sources[ref]["url"] in page

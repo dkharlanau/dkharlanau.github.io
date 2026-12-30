@@ -11,7 +11,7 @@ process_family: "Order-to-Cash"
 process_step: "Plan and Execute Shipping"
 status: researching
 created_at: "2026-08-14"
-updated_at: "2026-09-24"
+updated_at: "2026-12-29"
 verified_at: null
 
 thesis: >-
@@ -286,14 +286,16 @@ runtime_pipeline:
     title: "Resolve shipping condition"
     question: "Which service level or shipping policy reaches determination?"
     inputs:
-      - "ship-to business-partner shipping data"
+      - "shipping condition from the configured partner source (sold-to or ship-to where supported)"
       - "sales document type shipping condition where configured"
       - "document value after proposal/manual processing"
     output:
       - "shipping condition"
-    failure_signal: "Express or standard shipping is selected unexpectedly because the document-type proposal differs from customer data."
+    failure_signal: "Express or standard shipping is selected unexpectedly because the document-type value or configured partner source differs from the expected customer data."
     source_refs:
       - SRC-SAP-SHP-POINTS
+      - SRC-SAP-LEARN-SHP-PARALLEL-PREPARATION
+      - SRC-SAP-LEARN-SHP-CONDITION-SOURCE
 
   - id: SHP-STAGE-POINT
     order: 3
@@ -381,9 +383,10 @@ runtime_pipeline:
       - "loading date"
       - "material availability date"
       - "transportation planning date"
-    failure_signal: "The calculated start date is earlier than expected or lands in the past."
+    failure_signal: "Either preparation start (material availability or transportation planning) is earlier than expected or lands in the past."
     source_refs:
       - SRC-SAP-SHP-SCHEDULING
+      - SRC-SAP-LEARN-SHP-PARALLEL-PREPARATION
 
   - id: SHP-STAGE-FORWARD
     order: 8
@@ -477,12 +480,14 @@ route_model:
     - "factory calendar / work time where configured"
     - "shipping type / means-of-transport context"
   diagnostic_rule: >-
-    I compare the exact order determination key with the delivery determination key before
-    I call route redetermination a defect. Delivery can legitimately have more information,
-    including the weight group.
+    I compare the order route with the delivery-type setting before investigating a later route calculation.
+    If delivery-side redetermination is enabled, the delivery can add weight-group information.
+    If the route was copied, the second lookup is not the explanation.
   source_refs:
     - SRC-SAP-SHP-ROUTE
     - SRC-SAP-ROUTE-CUSTOMIZING-EXIT
+    - SRC-SAP-LEARN-SHP-PARALLEL-PREPARATION
+    - SRC-SAP-LEARN-SHP-CONDITION-SOURCE
 
 scheduling_times:
   - id: SHP-TIME-PICKPACK
@@ -512,7 +517,7 @@ scheduling_times:
     purpose: "Time required to organize transportation before loading or departure."
     common_inputs:
       - "route"
-    drives: "transportation planning date"
+    drives: "transportation planning date from loading date"
     source_refs:
       - SRC-SAP-SHP-SCHEDULING
 
@@ -534,6 +539,57 @@ scheduling_dates:
     business_meaning: "When transportation preparation must start."
     source_refs:
       - SRC-SAP-SHP-SCHEDULING
+
+scheduling_worked_example:
+  id: SHP-EXAMPLE-PARALLEL-PREPARATION
+  synthetic: true
+  scope: "One order item, classic backward scheduling, continuous numbered working days, no closures, no time zones, no partial confirmations."
+  stage_ref: SHP-STAGE-BACKWARD
+  shared_dates:
+    requested: 12
+    goods_issue: 9
+    loading: 8
+  shared_durations:
+    transit: 3
+    loading: 1
+  comparison:
+    - id: transport-longer
+      label: "Transport takes longer"
+      pick_pack: 2
+      planning: 4
+      material_availability: 6
+      transportation_planning: 4
+      planned_creation: 4
+      earlier_branch: "Transport"
+    - id: transport-shorter
+      label: "Only transport lead changes"
+      pick_pack: 2
+      planning: 1
+      material_availability: 6
+      transportation_planning: 7
+      planned_creation: 6
+      earlier_branch: "Material"
+    - id: equal-preparation
+      label: "Both start together"
+      pick_pack: 2
+      planning: 2
+      material_availability: 6
+      transportation_planning: 6
+      planned_creation: 6
+      earlier_branch: "Both"
+  concept_refs:
+    - SHP-DATE-REQUEST
+    - SHP-DATE-GI
+    - SHP-DATE-LOAD
+    - SHP-DATE-MAD
+    - SHP-DATE-TP
+    - SHP-TIME-PICKPACK
+    - SHP-TIME-LOADING
+    - SHP-TIME-TRANSIT
+    - SHP-TIME-PLANNING
+  source_refs:
+    - SRC-SAP-LEARN-SCHEDULING
+    - SRC-SAP-LEARN-SHP-PARALLEL-PREPARATION
 
 architecture_modes:
   - id: SHP-ARCH-CLASSIC
@@ -740,7 +796,7 @@ failure_modes:
       - "wrong shipping point or due-list selection"
       - "goods issue / delivery creation date outside selection"
     first_checks:
-      - "delivery relevance and due date"
+      - "delivery relevance and due date, including the earlier preparation date in classic scheduling"
       - "header/item blocks"
       - "credit status"
       - "shipping-point selection"

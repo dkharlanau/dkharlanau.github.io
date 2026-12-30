@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="340" height="378" viewBox="0 0 340 378" role="img" aria-labelledby="title desc">
+  <title id="title">Three separate checks before relying on a recovered record</title>
+  <desc id="desc">First, verify length and checksum. Second, verify format, device, round and state. Third, compare with an independently established generation. A corrupt record fails the first check and an old intact record fails the third. Admission permits further recovery, not automatic arming.</desc>
+  <rect x="1" y="1" width="338" height="376" rx="16" fill="#f8fafc" stroke="#cbd5e1"/>
+  <g font-family="Arial, Helvetica, sans-serif" fill="#172b4d">
+    <text x="16" y="26" font-size="19" font-weight="700">Can I rely on this record?</text>
+    <text x="16" y="47" font-size="13.5" fill="#42556d">Recovered bytes are only the starting point.</text>
+    <g transform="translate(14 62)">
+      <rect width="312" height="61" rx="10" fill="#fff" stroke="#cbd5e1"/>
+      <circle cx="25" cy="30" r="15" fill="#dbeafe"/><text x="25" y="35" text-anchor="middle" font-size="16" font-weight="700" fill="#1d4ed8">1</text>
+      <text x="48" y="24" font-size="16" font-weight="700">Integrity</text><text x="48" y="43" font-size="13" fill="#42556d">Exact length and matching CRC</text>
+    </g>
+    <path d="M170 125v13m-4-4 4 5 4-5" fill="none" stroke="#1d4ed8" stroke-width="2"/>
+    <g transform="translate(14 141)">
+      <rect width="312" height="61" rx="10" fill="#fff" stroke="#cbd5e1"/>
+      <circle cx="25" cy="30" r="15" fill="#dbeafe"/><text x="25" y="35" text-anchor="middle" font-size="16" font-weight="700" fill="#1d4ed8">2</text>
+      <text x="48" y="24" font-size="16" font-weight="700">Meaning</text><text x="48" y="43" font-size="13" fill="#42556d">Format, device, round and state</text>
+    </g>
+    <path d="M170 204v13m-4-4 4 5 4-5" fill="none" stroke="#1d4ed8" stroke-width="2"/>
+    <g transform="translate(14 220)">
+      <rect width="312" height="72" rx="10" fill="#fff" stroke="#cbd5e1"/>
+      <circle cx="25" cy="35" r="15" fill="#dbeafe"/><text x="25" y="40" text-anchor="middle" font-size="16" font-weight="700" fill="#1d4ed8">3</text>
+      <text x="48" y="23" font-size="16" font-weight="700">Current generation</text><text x="48" y="42" font-size="13" fill="#42556d">Expected 8, stored 7</text><text x="48" y="59" font-size="13" font-weight="700" fill="#9a3412">Hold, even if CRC is valid.</text>
+    </g>
+    <path d="M14 301H326" stroke="#cbd5e1" stroke-dasharray="4 4"/>
+    <g transform="translate(14 310)">
+      <rect width="312" height="54" rx="10" fill="#eff6ff" stroke="#93c5fd"/>
+      <text x="13" y="22" font-size="15" font-weight="700">Only if all pass: admit for recovery</text>
+      <text x="13" y="41" font-size="13" fill="#42556d">Still reconcile the event and sensor.</text>
+    </g>
+  </g>
+</svg>

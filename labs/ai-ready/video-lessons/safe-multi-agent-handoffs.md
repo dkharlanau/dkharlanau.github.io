@@ -12,7 +12,7 @@ last_reviewed: 2026-12-12
 evidence_review_mode: selective_or_heuristic
 review_method: "Agent page-level editorial review: Review unknown write outcomes, reconciliation, typed handoff and shared fanout budget; not a consistency guarantee. Original recordings were not independently rechecked; no live SAP or vendor experiment claimed."
 search_intent: "safe multi agent handoffs idempotency and SAP replication recovery"
-last_modified_at: 2026-12-24
+last_modified_at: 2026-12-30
 hide_global_cta: true
 tags: [ai, agents, distributed-systems, consistency, idempotency, sap, video-learning]
 career_impact: mapped
@@ -45,79 +45,89 @@ semantic_links:
 ---
 # Before You Ask an AI Agent to Try Again
 
-An application sends an email. The connection breaks before it gets a response. Now the application tells you that the request has timed out. Would you send the email again?
+The principle of reliable agent execution is to separate an operation from the response that reports its outcome. A failure to receive that response does not prove that the operation failed. Before repeating a request that may have changed something, establish what actually happened or rely on a verified guarantee that repeating it cannot create a second effect.
 
-I want to spend this episode on that question, because the answer affects much more than email. The same problem appears when we create an order through a web service, reserve a product, or ask another agent to make a change in a business system. We need to understand what we know about an operation before we decide to repeat it.
+This matters whenever an AI application can do more than generate text. A tool might create a sales order, send a notification, reserve an item or update a business record. The language model can propose the request. The harness checks that the request is permitted and passes it to the appropriate tool handler. But the receiving business system, not the language model, owns the effect of the operation.
 
-The boundary is between two pieces of software. One can finish its work and the other may never find out.
+Let's separate the components of this design. A request carries an intention to another system. A worker is a program that performs a recorded job, often in the background. It might take the job from a queue and make an HTTP call to a service. The service receives the call and may perform the requested work. A response carries information back to the caller. These pieces are connected, but they are not a single indivisible action.
+
+A timeout means that the caller stopped waiting within its configured time. The receiving service may still be processing the request. It may have completed it already. Or the request might never have arrived. We have to accommodate all three possibilities in our architecture. Adding a longer timeout can reduce some unnecessary interruptions, but it cannot make a lost response proof that nothing happened.
+
+The risk becomes greater when an agent hands its work to another agent or when the application restarts. The next worker may see the timeout without knowing which request was originally sent, whether the business effect was authorized or how to check its status. For this reason, the application should preserve the operation identity and the best available evidence in durable state. The conversation history is useful context, but it isn't the authoritative record of an external action.
+
+We can now examine a concrete case and follow the request through each component.
 
 ## The email that might already be on its way
 
-Let's follow the organizer of a workshop. His name is Sam. The workshop starts tomorrow, and one participant contacts him because she can't find her confirmation email.
+A booking system needs to send a workshop confirmation to a participant. The email service accepts requests over an API. From the booking application, it looks like a straightforward action: create the message, send a request and receive a status.
 
-Sam opens her booking. Next to the confirmation he sees a timeout. It's tempting to ask the assistant to resend the email, especially if Sam has another fifty participants to help.
+There are two histories that we need to distinguish. In the first, the email service receives the request, accepts the message for sending, and records it. The connection breaks as the service returns its reply. The caller sees a timeout even though the provider may already have submitted the message.
 
-But look at that word from the point of view of the mail service. Imagine it received the request, stored the message, and submitted it for sending. Then, just as the service was returning its response, the network connection broke.
+In the second history, the connection breaks before the request reaches the email service. The caller sees exactly the same timeout, but there is no message in the provider's system. We cannot determine which history occurred by examining the timeout itself.
 
-The booking application has been waiting for an answer. At some point, it stops waiting. From its side, all it can establish is that an answer did not arrive in time.
+Now put an AI agent in front of this flow. Its instructions might say that it should try again when a tool fails. That is a sensible instruction for some read-only requests, under an appropriate time and load budget. For a send operation, it is incomplete. The agent needs to know what failure means in that particular interface. If the application simply submits another send, the first history may produce two messages.
 
-Now imagine a second possibility. The connection broke before the request reached the service. The booking application has exactly the same timeout, even though this time no message was sent.
+The engineering technique we need is reconciliation. Reconciliation means comparing the operation recorded by our application with authoritative evidence from the system that was supposed to execute it. The application can then decide whether the work has already been accepted, is still pending, was definitely rejected, or remains unknown.
 
-That's the tricky part. We have two different events in the outside world, but one observation inside the application. The software that received the timeout cannot distinguish them from that observation alone. Giving the message to a more capable language model won't reveal which event occurred.
-
-There is a useful term for the approach we need here: reconciliation. We bring together what our application recorded and what the receiving service knows about the operation. Only then can we choose the next step.
+We also have to understand what the status actually proves. A provider might accept an email into its own queue without delivering it. An HTTP response saying Accepted is evidence of acceptance for processing, not necessarily evidence that the requested business outcome is complete. A separate delivery event may provide more precise information. It would be a mistake to transform either of these states into a promise that the participant read the email.
 
 ## Decide who gets to act
 
-To do that, we have to prepare before the first send.
+The important design work happens before the first attempt.
 
-The booking application should create an identifier for the particular operation, store it and use it when submitting the request. Let's say we have booking forty-two, and we need to send a confirmation. Later, we might send the same person a separate message with joining instructions. Both belong to booking forty-two, but they are two distinct operations. They need different references.
+Give the intended send an operation identifier. Booking forty-two may require a confirmation, a reminder and a message with joining details. Those are three different operations, even though they belong to the same booking. Each has its own identity. Attempts to complete the original confirmation must continue to refer to that same operation.
 
-On the other hand, if we submit another attempt at the original confirmation, that attempt belongs to the original operation. We keep the same reference and the same intended recipient and message. We can store references to the approved inputs securely rather than copying private email addresses into a general log.
+This is also a useful distinction between correlation and deduplication. A correlation reference can help us find records from several services in a trace. An operation identifier connects attempts to the same intended business action. An idempotency key is a value the receiving interface uses, if its contract supports it, to recognize a repeated submission of the same action. We may use the same underlying reference for more than one purpose, but a trace identifier by itself does not make a write safe to repeat.
 
-The job of contacting the mail service can be assigned to a worker. A worker is simply a program that takes a recorded job and performs its work, possibly in the background while Sam is looking at another screen.
+I would store the operation identity, the permitted action, the version of the intended message and a secure reference to the intended recipient before submitting anything. If the process restarts, the application should recover this record. It should not construct another operation merely because the first worker disappeared. Store the appropriate evidence and access details in controlled systems rather than putting private addresses or complete messages into a general trace log.
 
-If the call times out, I would have the worker look up the original operation, provided that the mail service offers a suitable lookup and the worker has access to it.
+The worker can now call the email service. If a recognized outcome comes back, the application records it. If the reply is lost, the worker attempts an authorized status lookup for the original operation. This lookup must use the right account and the correct operation reference. A record belonging to another send is not evidence about this one.
 
-We might discover that the mail service recorded the send. In that case, we don't need an extra submission just to recover the missing reply. We still can't promise Sam that the participant received or opened her email.
+There are four useful outcomes to return to the caller. If the provider confirms the recorded submission, do not send again merely to recover the reply. If processing is pending, wait or check its status again within an agreed limit. If the service reliably establishes rejection before the effect occurred, correct the cause and consider a retry under the allowed policy. If evidence is missing or inconclusive, retain the unknown outcome and route it to the appropriate owner. A temporary absence of a matching record does not always mean the action never occurred.
 
-We might discover that the message is still waiting in the provider's queue. Then we can check again later, within a reasonable limit. Or the provider could confirm that the message was rejected before sending. Now we have a different situation: somebody can correct the problem and decide whether another attempt is justified.
+Sometimes there is another way to recover. An idempotent interface provides a defined behavior when it receives the same operation again. Think of collecting something with a numbered receipt. Presenting the same receipt a second time should not give you another parcel when the desk still recognizes the original collection.
 
-And what if we cannot find the operation? A record might not be visible yet, or our lookup might be using the wrong account. Unless the provider's contract gives us a reliable guarantee about that situation, we have to treat it as unknown.
+In a software service, this requires more than generating a unique number in the caller. The receiver must enforce the relevant contract, store enough information to recognize a repeat and ensure that recording the operation and creating its effect cannot leave an unsafe gap. The exact mechanism depends on where the effect occurs. In a transactional business database, a uniqueness constraint and a transaction may help. If the effect belongs to an external service, a local database transaction cannot by itself guarantee what that service will do.
 
-There's another tool engineers often use for this type of problem. It's called an idempotency key. I find it helpful to compare it to a receipt at a collection desk. If you show the same receipt twice, the desk should recognize that you came back for the same thing, instead of giving you a second parcel.
+Keep the inputs consistent as well. Changing the recipient or the message while retaining the old operation key does not represent the same action. A receiving interface may reject the conflict; another may return a receipt for its earlier result. Neither behavior establishes that a new recipient has been contacted. A change to the intended action needs a separate explicit decision.
 
-In software, the receiving service needs to recognize that key and handle repeated submissions according to its own contract. Some APIs support this, with rules about the allowed time window and how the inputs must match. Others don't. A key we write in our own database does not magically make a different service safe to call again.
+## The same receipt can become too old
 
-That distinction is important when we integrate an agent with business software. The integration developer needs to find out what the target API actually guarantees. The model cannot invent that guarantee.
+Even when a provider offers an idempotent interface, we need to understand the limit of its guarantee. How long does the receiving service remember the original request? A key whose record has been removed might be treated as a new operation.
+
+Use a small mail service with a deliberately simple contract. It keeps a request key and its result for sixty minutes from first acceptance. The worker submits the confirmation at ten o'clock. The service accepts it a minute later, but the reply is lost. A matching retry within the retention period can recover the earlier receipt. Now the worker goes offline and restarts at eleven fifteen. The service may have removed its record. The same key can produce a second send.
+
+This is distinct from the number of retries or the delay between attempts. Those settings limit the work the caller performs. The retention period defines the receiving service's ability to recognize the earlier operation. Stripe's API version one is a documented example in which reuse of a removed key is treated as a new request. Other APIs may have different guarantees.
+
+Store the original operation with its agreed inputs and a conservative deadline before first submission. In our prepared example, with a shared trusted clock, we choose eleven as the latest permitted arrival, because the service cannot have accepted the first attempt before ten. A retry that reaches the service at ten fifty-nine is inside the intended window. But a retry sitting in an integration queue at ten fifty-nine might arrive at eleven five. A check in the worker alone cannot protect us from that delay.
+
+If we own the receiving service, it can enforce an original, immutable deadline before creating an effect. The retry must not be able to extend the deadline by presenting a new value. The service must also maintain the operation record consistently with the effect it owns. If the external interface does not support the required guarantees, adding a local timer does not give us equivalent protection.
+
+When eligibility for automatic repetition ends, authorized status lookup and reconciliation may still be possible. Business history may survive longer than the retry record. A reliable receipt can resolve uncertainty without a new submission. If the outcome still cannot be established, keep it unknown. Creating a different key simply to bypass uncertainty would create a new operation. On a restart, recover the original expiry rather than starting another sixty-minute period.
 
 ## What the next person needs to hear
 
-Let's return to Sam. There's another participant waiting for an answer, and our worker has finished its investigation. It could return a simple yes or no, but that would hide an important possibility: it might have been unable to establish what happened.
+A safe handoff preserves enough information for the next responsible component to make the same decision as the first. The work is not complete just because a worker produced a paragraph of text.
 
-I would make the handoff preserve the operation reference and the outcome. For this case, there are four useful states. The send was recorded, it is pending, it was rejected, or the outcome is unknown. In a production service, I would also distinguish accepted for processing from an actual send, and use the more precise states provided by the mail service.
+For our booking case, the useful handoff contains the operation reference, the known status, its supporting observation and the next permitted step. It distinguishes accepted for processing from completion, and a missing observation from a confirmed rejection. It also preserves who is authorized to resolve the unknown outcome.
 
-Suppose another worker picks up the same case before the first worker has finished. You could ask both language models to coordinate, but I would solve ownership in the application. A local job lock can prevent two local workers from submitting at the same time. It tells us nothing about whether a call that already left our application had an effect. The provider's evidence and its rules for repeated operations remain important.
+Suppose two workers try to recover the same job. A lock or work lease can help prevent duplicate local submissions. However, a worker can lose its lease while an external request is already in flight. Transferring ownership of the local job cannot undo that request. Recovery still depends on the receiving system's evidence and guarantees.
 
-Now, where does our language model fit? It can read the participant's message and understand that she is asking where her confirmation is. It can turn the investigation result into a friendly explanation for Sam. If nobody managed to verify the original send, the assistant can say that the confirmation request timed out, and that there hasn't been a second submission. Sam then knows that he has a decision to make.
+Where is the language model useful? It can examine the user's message and interpret whether they are asking about an existing confirmation or requesting a new communication. It can explain the verified status in plain English. If the application has not established a result, the explanation should say that the confirmation's outcome is unknown and that no additional submission has been made, if that is supported by the application record. It must not convert uncertainty into a claim that a message was delivered or lost.
 
-One subtle point: if the participant has changed her email address, we cannot quietly send a different message under the original key. We would have to make a new decision about a new intended operation. Otherwise, even a receipt from the first send could be misunderstood as proof that the new address received it.
-
-The model can help explain that situation. The application owns the operation reference, validates the intended action and enforces the rules for when another submission is allowed.
+The harness remains responsible for permissions, execution limits and the next allowed action. A read-only status lookup needs a different permission from sending a message. Separate those tools so that a system designed to investigate an unknown result cannot accidentally create a new operation. The next agent receives the same trusted operation context rather than reconstructing it from a previous model response.
 
 ## One thing to try
 
-We can reproduce the interesting part of the problem in a small Python exercise. We create a pretend mail service that records a send but does not return the expected reply. The local worker receives a timeout. We can inspect both sides separately, which is exactly what makes this a useful experiment.
+The practical section uses a local Python replay. A prepared mail service records a send but does not return the expected reply. The worker receives a timeout. We can inspect the two sides independently and test whether recovery creates a duplicate.
 
-Run the worker once with the original lookup and check how many sends the service recorded. Then let it submit again without checking. The difference is visible in the count.
+One case authorizes a status lookup. The application finds evidence of the original send and makes no new submission. Another denies that lookup. The application should report the outcome as unknown. Our test can inspect the prepared service's internal record to count the sends, but the simulated caller cannot use that privileged information.
 
-There's one more test that I wouldn't leave out. Deny the worker access to the status lookup. Our test can still inspect the pretend service to confirm what really happened; the worker cannot. We should not allow the worker to use that privileged information. It should report that the outcome is unknown.
+The other two exercises show different failure boundaries. One rejects changes to the original recipient or message under the same key. The second distinguishes a request that arrives within the retention guarantee from a late arrival after the receiver deadline. These are local models of specific contracts, not proof that a real mail service implements them.
 
-Now imagine that this was a sales order created through a business API rather than an email. An accidental second message may annoy a customer. An accidental second order could have financial consequences. You'd want to think about the external system's exact rules for recognizing operations and about who is authorized to resolve an uncertain outcome.
+The same thinking applies when an agent calls a business API to create an order, arrange an allocation or initiate another consequential change. Start by defining the intended effect and the evidence that would confirm it. Identify the service that owns that effect, verify its operation and retry contract, then design what the worker can do when the answer is missing.
 
-So next time you design a retry, start with this question: did the action fail, or did we fail to receive the answer? Those are not the same thing.
-
-The practice exercise for this episode lets you see the difference directly, without sending anyone an email. Try explaining the two possible histories of the request to a colleague. If the same timeout appears in both, ask them what additional evidence would justify another submission.
+Keep the action, its status and the evidence separate. That is the mental model I use for handoffs and retries. An agent may help explain what happened, but the application should never turn a missing reply into permission to repeat an unknown action.
 
 ---
 
@@ -163,14 +173,14 @@ Compare both with a blind retry after the same lost reply. It records two sends 
 
 ### Check the assumption before releasing a retry
 
-Suppose Sam changes the address on booking 42 while the first send is still unconfirmed. A colleague suggests trying again with the original request key and the new address. Would you allow it?
+Suppose the organizer changes the address on booking 42 while the first send is still unconfirmed. A colleague suggests trying again with the original request key and the new address. Would you allow it?
 
 Not as a retry. The key identifies one action with one set of inputs. If you change the address, you cannot rely on a guarantee for repeating the same action. The app should keep the first outcome open and have the authorized owner decide whether to start a new send with a new reference. In a real implementation, save the message version and an internal recipient reference with the request so the worker can detect that the inputs have changed. Avoid putting raw addresses or message text in a general-purpose application log. That comparison is a release check for the production design, not behavior implemented by this mock.
 
 ### Run the changed-address check
 {: #retry-the-same-action }
 
-**A retry repeats the same action. It does not edit it.** If the worker reads the latest booking before every attempt, changing Sam's address halfway through can change where the confirmation goes. The identifier has not changed, but the action has. Keep the agreed recipient and message version with the original request. Let the service that records the action compare those values, rather than asking the language model whether the two requests sound similar.
+**A retry repeats the same action. It does not edit it.** If the worker reads the latest booking before every attempt, changing the recipient's address halfway through can change where the confirmation goes. The identifier has not changed, but the action has. Keep the agreed recipient and message version with the original request. Let the service that records the action compare those values, rather than asking the language model whether the two requests sound similar.
 
 Run the example with Python 3. A string such as `recipient-v1` represents an internal reference to an immutable recipient version; it is not an email address. The first action records one simulated send. A matching retry returns the original receipt. A changed recipient or message version is rejected under that same reference without replacing the original record.
 
@@ -216,6 +226,81 @@ Try removing the comparison of the message version. The changed-message test sho
 
 This is an in-memory service model, not proof of safe delivery. In a real service, scope the key to the caller and operation and keep the record through restarts. Check the provider's deduplication and lookup contract, including how long it remembers a key. If the provider might have acted but you cannot check, keep the outcome unknown; a different key does not make a new send safe. See the [Amazon Builders' Library on request identity and retries](https://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/).
 
+### Check whether the retry guarantee still applies
+{: #retry-guarantee-window }
+
+This model uses elapsed minutes on a single prepared clock. The first dispatch is minute zero, the business operation has a fixed receiver-enforced deadline of minute 60, and the service first records the key at minute one. It keeps that record for 60 minutes after first acceptance; the record may therefore be absent at minute 61. A timely local dispatch is not evidence of a timely arrival.
+
+Save as `retry_window.py` and run `python3 retry_window.py`. The immutable operation and receiver deadline are supplied by the fixture, not by a model or a caller-provided expiry. In production the receiving service would have to enforce this property at its protected effect boundary using an authoritative clock and trusted operation data. This code intentionally models one operation and serial arrivals; it does not implement an authenticated or distributed receiver.
+
+~~~python
+from dataclasses import dataclass
+
+
+@dataclass(frozen=True)
+class Operation:
+    key: str
+    message: str
+    deadline: int
+
+
+class Receiver:
+    def __init__(self, operation, retention=60):
+        self.operation = operation
+        self.retention = retention
+        self.record = None
+        self.sends = 0
+
+    def arrive(self, key, message, now):
+        if type(now) is not int or now < 0:
+            raise ValueError("invalid fixture clock")
+        if (key, message) != (self.operation.key,
+                              self.operation.message):
+            return "different_action"
+        # This must be checked at the receiver, before the effect.
+        if now >= self.operation.deadline:
+            return "expired"
+        # The service can discard its record after retention.
+        if self.record is not None:
+            accepted, receipt = self.record
+            if now < accepted:
+                raise ValueError("fixture time moved backwards")
+            if now < accepted + self.retention:
+                return receipt
+        self.sends += 1
+        self.record = (now, f"receipt-{self.sends}")
+        return self.record[1]
+
+
+op = Operation("booking-42-send", "confirmation-v1", 60)
+receiver = Receiver(op)
+assert receiver.arrive(op.key, op.message, 1) == "receipt-1"
+assert receiver.arrive(op.key, op.message, 59) == "receipt-1"
+assert receiver.arrive(op.key, op.message, 60) == "expired"
+assert receiver.arrive(op.key, op.message, 61) == "expired"
+assert receiver.arrive(op.key, "confirmation-v2", 59) == "different_action"
+assert receiver.arrive("new-key", op.message, 59) == "different_action"
+assert receiver.sends == 1
+
+# The retry was dispatched in time but arrived too late.
+delayed = Receiver(op)
+assert delayed.arrive(op.key, op.message, 1) == "receipt-1"
+assert delayed.arrive(op.key, op.message, 65) == "expired"
+assert delayed.sends == 1
+
+# Without the receiver deadline, acceptance after pruning
+# can produce a different receipt for the same action.
+unbounded = Receiver(Operation(op.key, op.message, 10_000))
+assert unbounded.arrive(op.key, op.message, 1) == "receipt-1"
+assert unbounded.arrive(op.key, op.message, 61) == "receipt-2"
+assert unbounded.sends == 2
+print("13 retry-window checks passed")
+~~~
+
+The last case illustrates a deliberately weaker contract. Passing the clock and key checks is not a guarantee that real mail was delivered, that a lookup is authorized or that a remote effect and its record are atomic. The fixture also assumes the retention period covers the original deadline and that the receiver checks it on the same trusted clock; shorter retention or an unknown acceptance/restart state needs a different policy.
+
+The [Amazon Builders' Library discussion of idempotent APIs](https://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/) explains late arrivals and retention as design concerns. The [Stripe idempotency documentation](https://docs.stripe.com/api/idempotent_requests) distinguishes API versions and explains reuse of a pruned key in version one. Neither source promises that a particular mail service supports our fixture's deadline. Verify the API, queue expiry, lookup scope and receiver enforcement before using automatic retries. For the separate question of how much time a request has left across several calls, see [One Deadline for the Whole Request](/labs/ai-ready/engineering/one-deadline-for-the-whole-request/).
+
 **Further reading.** The four handover habits adapt Girish Konda’s SAFE proposal from his AI Engineer talk, [Your Sub-Agents Are a Distributed System. Treat Them Like One](https://ainotes.us/summary/your-sub-agents-are-a-distributed-system-treat-them-like-one-girish-konda). It is a design heuristic, not a delivery guarantee. These examples are for practice. The original recording was not independently rechecked.
 
 **Related:** [Agent Architecture](/labs/ai-ready/agent-architecture/) · [Standard Agents](/labs/ai-ready/standard-agents/) · [ERP Agent Gateway](/labs/business-ai/erp-agent-gateway/).
@@ -223,6 +308,8 @@ This is an in-memory service model, not proof of safe delivery. In a real servic
 ## Update log
 
 <ul class="ai-lesson-log" role="list" aria-labelledby="update-log">
+  <li><time datetime="2026-12-30">2026-12-30</time><span>Reworked the spoken lesson around outcome evidence, operation identity, reconciliation and the worker/receiver boundary; retained the retry-window experiment.</span></li>
+  <li><time datetime="2026-12-30">2026-12-30</time><span>Explained retention limits and delayed retries; added a local receiver-deadline comparison. No live provider tested.</span></li>
   <li><time datetime="2026-12-24">2026-12-24</time><span>Reworked the read-aloud narrative for the solo episode; retained the practical lesson and stable URL. <a href="https://github.com/dkharlanau/dkharlanau.github.io/pull/740">Publication record</a>.</span></li>
   <li><time datetime="2026-12-21">2026-12-21</time><span>Added a local Python exercise that rejects changed recipients and message versions under an old request key.</span></li>
   <li><time datetime="2026-12-18">2026-12-18</time><span>Started with what the learner will build, followed one confirmation through the app and worker, and showed the exact replay results.</span></li>

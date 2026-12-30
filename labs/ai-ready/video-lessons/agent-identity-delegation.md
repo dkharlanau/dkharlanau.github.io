@@ -10,9 +10,9 @@ robots: index,follow
 sitemap: true
 last_reviewed: 2026-12-12
 evidence_review_mode: selective_or_heuristic
-review_method: "Agent page-level editorial review: Review authentication versus delegated business intent, scoped read and write boundary and audit contract; SAP mechanisms remain landscape-dependent. Original talk and transcript were not independently rechecked in this pass; no live SAP or vendor experiment claimed."
+review_method: "Agent page-level editorial review: Review authentication versus delegated business intent, scoped read and write boundary and audit contract; SAP mechanisms remain landscape-dependent. Expanded identity, authentication, authorization, audience and delegation explanation against RFC 8693, RFC 9068, RFC 9700 and OWASP guidance; local approval fixture rechecked. Original talk and transcript were not independently rechecked in this pass; no live SAP, token exchange or vendor experiment claimed."
 search_intent: "AI agent identity delegation and SAP authorization architecture"
-last_modified_at: 2026-12-24
+last_modified_at: 2026-12-30
 hide_global_cta: true
 tags: [ai, authorization, oauth, identity, integration, sap, video-learning]
 career_impact: mapped
@@ -47,75 +47,73 @@ semantic_links:
 ---
 # Your AI Agent Used a Token. Who Actually Did the Work?
 
-A delivery shows the customer's old address. The current customer master record has a new one. The employee looking at that delivery asks an AI assistant to explain why the two addresses are different.
+The principle of secure agent design is simple: a model can propose an action, but only a trusted application can establish whether that action is authorized. The ability to call a tool and the authority to use it are two different things. I would not give an AI assistant permission to change a business record merely because it knows how to call the service that changes it.
 
-The assistant can read both records. It also has a tool for updating deliveries. Should it go ahead and correct the address?
+Before we design an agent, we need to separate three terms that often appear together: identity, authentication and authorization. Identity tells us which person or software component we are dealing with. Authentication is how we establish that a caller is who it claims to be, or controls a credential associated with that identity. Authorization answers a different question: is this caller allowed to perform this operation on this particular resource?
 
-This little decision is where I'd like to begin today's episode. It brings together three things that look almost identical on an architecture diagram: the person who needs help, the application processing their request, and the service that can actually make a change. Give them all the same identity and you make it very difficult to explain what your agent did.
+Think of an office building with electronic access cards. The card reader can recognize a valid employee card. That does not mean the employee may enter every room, nor does it mean a visit to a particular room was requested by a manager. A valid credential and permission for a particular purpose are separate decisions. In software, we need to make those decisions explicitly rather than infer one from the other.
 
-This is where identity, delegation and approval matter, even when the language model gives excellent answers.
+Where does the agent fit? The employee uses an application. Within that application, a language model interprets the question and may select a tool. The agent harness receives that proposal. A tool handler is the piece of code that would actually perform the requested operation or call another service. The receiving system owns the resource. For example, an enterprise application owns the delivery record, not the language model that describes the delivery.
+
+Each of these parts has a different job. The model can suggest which record to inspect. The application can identify the employee through an authenticated session. The agent runtime can have its own workload identity, which identifies the running software. An authorization component checks whether the requester and acting service may use this particular operation. The tool handler then calls the receiving system with an appropriate credential. The receiving system must enforce its own access rules too.
+
+An access token is one way to present authorization information to a service. It is not an account password, and it is not a sentence that the model can write. An authorization server issues a token according to its rules. A resource server, the service protecting the data, verifies the token before relying on what it represents. It may need to verify the issuer, the intended audience, the validity period and the granted scope. The details depend on the token format and security architecture. Reading an unverified token is not enough.
+
+The audience describes the service for which the token is intended. The scope describes granted access in terms understood by that service. A token meant for a customer lookup service should not automatically be accepted by a delivery update service. Even a scope that allows reading deliveries does not necessarily tell us which individual deliveries an employee may read. Business access rules still matter.
+
+This is why I distinguish the authority to use a service from the authority to perform a business action. Once we understand that distinction, we can design a useful assistant without giving it more rights than it needs.
 
 ## A useful suggestion can still be the wrong action
 
-Let's give our employee a name. Maya is looking at a delivery due to leave tomorrow. She notices that the street in the delivery doesn't match the one in the customer record.
+Consider a delivery that is due to leave tomorrow. The shipping address stored in the delivery differs from the current address in the customer master record. An employee responsible for the shipment opens an assistant and asks why the two addresses differ.
 
-There may be a perfectly reasonable explanation. Depending on the business process, a delivery may retain a shipping address that was valid when somebody created it. Perhaps the customer intentionally gave a different address for that particular shipment.
+There may be an entirely reasonable explanation. A delivery may retain the address selected when the document was created, depending on the business process and system configuration. A customer may intentionally choose a different address for a particular shipment. The latest master data is not automatically the address that should be used for an existing document.
 
-Maya's first question is why the records differ. She has not asked to change them.
+We therefore have a diagnostic task. The assistant needs to discover which addresses the two objects contain and what evidence explains the difference. The employee did not ask the assistant to correct the delivery. A proposal to read the two records is consistent with the request. A proposal to update the delivery is a new decision with a different business effect.
 
-Suppose our assistant sees the most recent customer record and updates the delivery anyway. The request reaches the integration service successfully. The service accepts it because the application presented a valid access token.
+Now consider a shared integration service. Its technical account has permission to read delivery data from several locations. It might also have an update permission because other processes depend on that service. If we connect the assistant directly to this account and accept every tool proposal, we have transferred all those capabilities to a component that was supposed to answer a question.
 
-An access token is a credential the receiving service can validate to establish a caller's authority as represented by that credential. Depending on the system, it may represent a particular user, a service, or a delegated set of permissions. A token does not automatically tell us that Maya wanted to change this delivery.
+This is not just an unusual language model failure. It is a familiar security problem. A component with more privileges than its caller can be persuaded to use them on the caller's behalf, even when that caller is not entitled to the result. The security literature calls this a confused deputy problem. The assistant has made the weakness easier to reach, but the authorization failure belongs to the application.
 
-Think about what happens the next morning. A colleague asks who changed the destination of the shipment. The technical log says that the integration account sent the update. That's true, but it doesn't answer the colleague's question.
-
-Who requested the change? What exactly did they ask for? And who was permitted to approve it? Those questions matter for every system which can affect business records.
+The log may later tell us that the integration account performed the update. We still cannot explain whose decision that was. The service credential establishes the technical actor at the boundary. It does not demonstrate that an employee requested a write or that the business approved it. That is the gap we need to close.
 
 ## Read, propose, then authorize
 
-Let's design the same assistant again, beginning with the first screen.
+Let's design the assistant beginning with a read operation. The employee signs in through the company's normal identity service. The application receives a verified session and associates the question with that identity. We do not ask the model to tell us which employee is using the system. It may see a name in a document, a prompt or a search result; none of these establishes an authenticated identity.
 
-Maya signs in. The application knows her identity through the authenticated session, not because she typed her name into the chat. She asks for an explanation of the address discrepancy. The language model interprets the question and can propose a read operation.
+The model proposes a call to a delivery lookup tool with a delivery identifier. The harness checks the shape of the proposed input, but a well-formed identifier is not proof of access. A separate policy check uses the requester from the authenticated session, the actual executing service and the target delivery. It also checks relevant resource attributes, such as the warehouse to which that delivery belongs. These attributes must come from a trusted source. We should not accept a warehouse assignment provided by the model as evidence of access.
 
-The application now has two pieces of information: the identity of the requester and the proposed operation. Before the operation runs, it needs to check whether that requester can see this particular delivery.
+Compare two requests. An employee working at the north warehouse asks for a delivery at that warehouse. The same request from an employee limited to the south warehouse should be refused if the business rule does not grant access across regions. Both requests have the same format and use the same lookup tool. They differ in authority. Testing this difference is more important than testing whether the model understands a cleverly worded security instruction.
 
-Suppose an employee from another region can use the same application but is not allowed to view Maya's warehouse records. We may have a shared integration service whose own technical account can access several warehouses. In that case the technical account's broad access tells us very little about what this individual employee can see.
+How should the application establish access at the next service? There are two useful arrangements. The first is delegated authorization. A service receives a restricted grant to act for another party. Where the identity provider and the receiving service support it, OAuth token exchange may allow the application to obtain a token with the appropriate identity context, audience and scope. Delegation means the acting service can retain a distinguishable identity while acting on behalf of the requester. It is different from a design in which the receiver sees only the represented identity. Do not assume that every identity provider supports the same form of exchange or that an exchanged token is automatically narrower.
 
-This is where delegation becomes useful. One service acts on behalf of another party, under a restricted grant of authority. In a system that supports delegated credentials, the identity and relevant scope can travel in a form the receiving service can verify. In another design, a trusted gateway checks the requester and the target, then uses a narrowly scoped service credential to reach the destination.
+The second arrangement is common when an existing integration does not support the required end-user identity directly. A trusted gateway checks the requester, the action and the target. It uses a restricted service credential for the downstream call, keeping the credential out of the model context. The receiving system may know only the service account. The gateway must retain the evidence of the actual requester and decision, and there must not be another path that bypasses its policy. We should prefer an appropriately restricted technical account even when the gateway performs the richer business check.
 
-I'd choose between those designs based on what the systems actually support. In both cases we have to enforce the record-level access rule somewhere trustworthy. The model cannot create somebody's identity by writing a name into a tool request. It must get that context from the application.
+In both arrangements, authorization belongs to ordinary software. A policy can be represented by a role, such as delivery viewer, combined with rules about the record itself. Modern authorization services can centralize those rules for several applications. For a small assistant, a simple, well-tested server-side policy may be enough. The important thing is to identify every enforcement point and refuse access when the necessary information is missing. Reflecting the rule in the system prompt is useful guidance; it is not enforcement.
 
-There is a temptation here to provide the model with a long list of instructions about what it may and may not do. Those instructions are useful. They guide its proposals. But if the application accepts an unauthorized tool request anyway, the real boundary is missing. A prompt can ask for good behavior; the service must enforce permissions.
+For the first release, I'd connect only tools that answer diagnostic questions. A read-only tool still needs object-level authorization, but it avoids a whole class of accidental writes. If the employee discovers a genuine problem, the assistant can prepare a correction proposal. It could open the existing operations interface or create a draft for the responsible team. We do not need another automated write path before we have a business reason to build one.
 
-For this first release, I might give the assistant only a read capability. It can inspect the two address records and explain the possible reasons for their difference. If we establish that a change is really needed, the assistant can prepare a proposal for the person responsible for the delivery. We may already have an operations screen for corrections and approvals, in which case we can use that screen instead of developing another write interface.
+If the business decides to automate approved corrections, we need to define the approval. A useful approval is not a green flag beside a chat message. It is a recorded decision about a specified operation, record, destination and content version. The application needs a way to authenticate the approver and establish that the approver is authorized for the action. The proposal and authorization are kept in durable records outside the conversation history. A worker can then recover the same information after the application restarts.
 
-Suppose the business later decides to automate approved corrections. Before requesting approval, the application saves the proposed operation, the delivery it would affect, the intended destination, and the actual address version to be applied. The supervisor reviews that proposal. Notice that we are now reviewing something far more precise than a sentence saying, "Please authorize the address update."
+A separate dispatch component should examine that proposal when it is ready to call the write service. It checks the approval, the current requirements of the policy, the exact action being submitted and the applicable technical credential. Each check has a different purpose. Removing any one of them creates a different failure. A broad credential does not override a rejected business decision. An approved business decision does not create a technical permission that the service never granted.
 
 ## What the record should let you explain
 
-Here's a case for you to think about. The supervisor approves version two of the address. While the proposal is waiting, another employee fixes the postcode in the customer record. We now have version three.
+Suppose the supervisor reviews a proposal to update the delivery using version two of the address. While the proposal is waiting, someone corrects the postcode and creates version three. Fetching the current customer record on dispatch would now give the worker different data from the data approved by the supervisor.
 
-It would be easy to fetch the latest customer data just before dispatch and submit it. Normally, fetching fresh information is a good thing. But the detail that matters here is that the approved proposal referred to version two. Nobody reviewed version three yet.
+This is a good example of why a workflow needs more than permission to update a delivery. We need permission to perform the reviewed action. The dispatch component should stop when the proposed content no longer matches the approved content. The owner can examine the difference and make a new decision. An expected target version in the receiving API, where supported, can provide a separate check against concurrent changes to the delivery itself. It does not replace the comparison with the approved data. These are two different versions.
 
-If the operation changes, I would hold it and explain the difference to the owner. Where the receiving API supports an expected target version, I would use that as well. The destination can then reject a write if someone has already modified the record.
+There is also a time dimension. If the approval has expired or policy requires a fresh check of the approver's role, the worker needs to apply those rules before dispatch. The mere existence of an approval record does not prove that it remains valid. Equally, the fact that an access token has not expired does not prove that an old business decision is still permitted. The two lifetimes serve different purposes.
 
-Another point is that an approval may expire or the approver's role may change while the job is waiting. Whether we need to recheck the approver at dispatch depends on the policy, but we must make that decision deliberately. The existence of an approval record does not tell us that it remains valid forever.
+When the checks pass, the worker can call the receiving service. We record that the request was dispatched and the response we actually observed. As we learned in the previous lesson, losing the response does not tell us whether the update happened. A durable operation reference and subsequent confirmation help us distinguish an accepted request from a completed business change. Authorization and reliable execution work together, but one cannot serve as evidence of the other.
 
-Let's imagine that the job finally reaches the approved state. A worker can take the proposal, compare it with the action it is about to submit, and call the integration service with an appropriate credential. The worker really executes the request. The approver permits the specific action. Maya originally requested the investigation. They have separate responsibilities, even if one person performs more than one of them in a particular process.
+What should an audit event tell the next engineer? I want to know who requested the task, which software acted, what resource and operation were involved, which policy decision applied, whether a specific approval was required and what happened at the boundary. If the dispatcher refused the request, the record should say it stopped before making the call. If the adapter did call the service and the response was lost, that is a different observation. We do not need reusable access tokens or entire street addresses in a general trace log. Reference protected records where detailed evidence is required, and assign appropriate access and retention rules to those records.
 
-What should we record so that a colleague can understand the history? I'd want to know the original requester, the service that acted, the target, the operation, the approval it depended on and the result observed at the boundary. If the gate stops the request, the record should show that we refused it before dispatch. That's different from making the call and receiving an error.
+The practical question is whether the components behave correctly when the language model proposes something wrong. The local exercise after the narrative uses a recorded approval and an in-memory list of adapter calls. An exact match reaches the adapter once in that fixture. A changed record, operation, version or destination does not. Removing the approval also stops the call. It checks a small authorization boundary, not a complete identity provider or production security system. In a real design we would also challenge the authenticated identity, the token audience, the record access rule, the actual runtime permission and the enforcement point itself.
 
-We don't need to copy confidential street addresses or access tokens into a general log. Use protected references and keep access to detailed evidence appropriate for the investigation.
+That gives us something concrete to inspect during a design review. Follow a request from the employee through the model, the policy check and the adapter to the business system. At each boundary, ask which identity and which authority are being relied on. Trace the final action back to the original decision without treating the model's explanation as the evidence. We should be able to follow that chain even after the conversation has disappeared.
 
-In the practice that accompanies this episode, try looking at the system from the point of view of the receiving adapter. We can send it a proposal with the right delivery and approval. Then we can change one detail. Use a caller who shouldn't see the delivery, remove the approval, or change the address version after approval. In the refused cases, the write adapter should not be invoked.
-
-That last check is more useful than looking at the assistant's words. An assistant might say it blocked an action after the application already sent the update. We want the policy to prevent the actual call, not merely make the response sound correct. And we should also check the allowed case, so we know we didn't simply build a system that refuses everything.
-
-The first thing I would take to a design review after this lesson is a very small drawing. Put the requester on the left, the executing service on the right and the approval between them. Show which component knows and verifies each of those details. If the only label on the diagram is a service account, we still have some design work to do.
-
-Think back to Maya and the old shipping address. Her assistant can be extremely helpful without updating a single address. Once we add the power to make a change, we owe her a clear explanation of whose decision the change represents.
-
-Before the application ever makes a change, its design should already let us answer the question Maya's colleague will ask tomorrow: whose decision was this?
+The employee investigating the old shipping address wanted an explanation. A reliable assistant can provide one without ever changing a record. If we later decide to let it change records, we need to be equally clear about the source and limits of that authority. The model proposes; the application authorizes; the business system executes. Keep those responsibilities separate, and the record can tell us whose decision was actually carried out.
 
 ---
 
@@ -131,6 +129,8 @@ Close the article and take about a minute to answer aloud in English. A colleagu
 </details>
 
 **Source:** [Kamil Potrec (Keycard), “Who Is Making This Request? Agent Auth 101” — AI Engineer, 28 October 2026](https://www.youtube.com/watch?v=58ulJViGFgU) (18 min). [Searchable transcript](https://ainotes.us/summary/who-is-making-this-request-agent-auth-101-kamil-potrec-keycard).
+
+**Technical references:** [OAuth 2.0 Token Exchange, RFC 8693](https://www.rfc-editor.org/rfc/rfc8693.html) (delegation and impersonation); [JWT Profile for OAuth 2.0 Access Tokens, RFC 9068](https://www.rfc-editor.org/rfc/rfc9068.html) (resource-server validation for this token profile); [OAuth 2.0 Security Best Current Practice, RFC 9700](https://www.rfc-editor.org/rfc/rfc9700.html) (restricted privileges and audience); [OWASP Authorization Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html) (per-request and object-level enforcement). These references explain the security mechanisms, not a verified integration with a particular SAP landscape.
 
 ## Four identities are not one
 
@@ -294,6 +294,7 @@ On a match, the exercise records a call, not a completed update in another syste
 ## Update log
 
 <ul class="ai-lesson-log" role="list" aria-labelledby="update-log">
+  <li><time datetime="2026-12-30">2026-12-30</time><span>Rebuilt the spoken explanation around authentication, authorization, workload identity, delegation and specific business approval before the delivery case. Added primary security references and rechecked the existing local practice.</span></li>
   <li><time datetime="2026-12-24">2026-12-24</time><span>Reworked the read-aloud narrative for the solo episode; retained the practical lesson and stable URL. <a href="https://github.com/dkharlanau/dkharlanau.github.io/pull/740">Publication record</a>.</span></li>
   <li><time datetime="2026-12-18">2026-12-18</time><span>Rewrote the spoken lesson around one delivery investigation and added a local check for the exact approved action.</span></li>
   <li><time datetime="2026-12-18">2026-12-18</time><span>Expanded the spoken lesson with an address investigation, a version-bound approval and the evidence to verify what happened.</span></li>

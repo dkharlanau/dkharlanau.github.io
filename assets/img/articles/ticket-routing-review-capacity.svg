@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="340" height="442" viewBox="0 0 340 442" role="img" aria-labelledby="title desc">
+  <title id="title">Same eight tickets, different review capacity</title>
+  <desc id="desc">Wider with one reviewer: two of five automatic assignments wrong, zero of three manual reviews late, nine reviewer minutes. Narrower with one reviewer: zero of two automatic assignments wrong, four of six manual reviews late, eighteen reviewer minutes. Narrower with two reviewers: zero of two automatic assignments wrong, zero of six manual reviews late, eighteen reviewer minutes.</desc>
+  <rect x="1" y="1" width="338" height="440" rx="16" fill="#f8fafc" stroke="#cbd5e1"/>
+  <g font-family="Arial, Helvetica, sans-serif" fill="#172b4d">
+    <text x="17" y="27" font-weight="700" font-size="19">Same eight tickets</text>
+    <text x="17" y="48" font-size="13.5" fill="#42556d">Manual completion deadline: 5 minutes</text>
+    <g transform="translate(12 61)">
+      <rect width="316" height="115" rx="12" fill="#fff" stroke="#cbd5e1"/>
+      <text x="13" y="23" font-size="16" font-weight="700">A · Wider policy</text><text x="303" y="23" text-anchor="end" font-size="13" fill="#42556d">1 reviewer</text>
+      <path d="M105 37V106 M211 37V106" stroke="#e2e8f0"/>
+      <text x="53" y="54" text-anchor="middle" font-size="13" fill="#42556d">Auto wrong</text><text x="158" y="54" text-anchor="middle" font-size="13" fill="#42556d">Manual late</text><text x="265" y="54" text-anchor="middle" font-size="13" fill="#42556d">Reviewer min</text>
+      <text x="53" y="81" text-anchor="middle" font-size="25" font-weight="700" fill="#9a3412">2/5</text><text x="158" y="81" text-anchor="middle" font-size="25" font-weight="700" fill="#1d4ed8">0/3</text><text x="265" y="81" text-anchor="middle" font-size="25" font-weight="700">9</text>
+      <text x="53" y="102" text-anchor="middle" font-size="12" fill="#9a3412">wrong</text><text x="158" y="102" text-anchor="middle" font-size="12" fill="#1d4ed8">late</text><text x="265" y="102" text-anchor="middle" font-size="12" fill="#42556d">minutes</text>
+    </g>
+    <g transform="translate(12 185)">
+      <rect width="316" height="115" rx="12" fill="#fff" stroke="#cbd5e1"/>
+      <text x="13" y="23" font-size="16" font-weight="700">B · Narrower policy</text><text x="303" y="23" text-anchor="end" font-size="13" fill="#42556d">1 reviewer</text>
+      <path d="M105 37V106 M211 37V106" stroke="#e2e8f0"/>
+      <text x="53" y="54" text-anchor="middle" font-size="13" fill="#42556d">Auto wrong</text><text x="158" y="54" text-anchor="middle" font-size="13" fill="#42556d">Manual late</text><text x="265" y="54" text-anchor="middle" font-size="13" fill="#42556d">Reviewer min</text>
+      <text x="53" y="81" text-anchor="middle" font-size="25" font-weight="700" fill="#1d4ed8">0/2</text><text x="158" y="81" text-anchor="middle" font-size="25" font-weight="700" fill="#9a3412">4/6</text><text x="265" y="81" text-anchor="middle" font-size="25" font-weight="700">18</text>
+      <text x="53" y="102" text-anchor="middle" font-size="12" fill="#1d4ed8">wrong</text><text x="158" y="102" text-anchor="middle" font-size="12" fill="#9a3412">late</text><text x="265" y="102" text-anchor="middle" font-size="12" fill="#42556d">minutes</text>
+    </g>
+    <g transform="translate(12 309)">
+      <rect width="316" height="115" rx="12" fill="#eff6ff" stroke="#93c5fd"/>
+      <text x="13" y="23" font-size="16" font-weight="700">C · Same narrower policy</text><text x="303" y="42" text-anchor="end" font-size="13" fill="#42556d">2 reviewers</text>
+      <path d="M105 50V106 M211 50V106" stroke="#bfdbfe"/>
+      <text x="53" y="61" text-anchor="middle" font-size="13" fill="#42556d">Auto wrong</text><text x="158" y="61" text-anchor="middle" font-size="13" fill="#42556d">Manual late</text><text x="265" y="61" text-anchor="middle" font-size="13" fill="#42556d">Reviewer min</text>
+      <text x="53" y="86" text-anchor="middle" font-size="25" font-weight="700" fill="#1d4ed8">0/2</text><text x="158" y="86" text-anchor="middle" font-size="25" font-weight="700" fill="#1d4ed8">0/6</text><text x="265" y="86" text-anchor="middle" font-size="25" font-weight="700">18</text>
+      <text x="53" y="104" text-anchor="middle" font-size="12" fill="#1d4ed8">wrong</text><text x="158" y="104" text-anchor="middle" font-size="12" fill="#1d4ed8">late</text><text x="265" y="104" text-anchor="middle" font-size="12" fill="#42556d">minutes</text>
+    </g>
+  </g>
+</svg>

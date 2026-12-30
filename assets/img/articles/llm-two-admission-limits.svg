@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="340" height="382" viewBox="0 0 340 382" role="img" aria-labelledby="title desc">
+  <title id="title">Two independent ceilings on inference admission</title>
+  <desc id="desc">Two outstanding requests: six thousand prefill tokens and one decoding request. Candidate four thousand tokens fits the count limit of three but exceeds the prefill limit of nine thousand. An independent candidate of two thousand fits both. Memory and deadline are still untested.</desc>
+  <rect x="1" y="1" width="338" height="380" rx="15" fill="#f5f8fc" stroke="#b7cce1"/>
+  <g font-family="Arial, Helvetica, sans-serif" fill="#183249">
+    <text x="16" y="27" font-size="19" font-weight="700">Two admission ceilings</text>
+    <text x="16" y="47" font-size="13">Example pool · not measured capacity</text>
+    <rect x="14" y="60" width="312" height="59" rx="9" fill="#fff" stroke="#b7cce1"/>
+    <text x="25" y="81" font-size="15" font-weight="700">Already outstanding: 2</text>
+    <text x="25" y="99" font-size="12.5">Prefill: 6,000 tokens · Decode: 1 job</text>
+    <text x="25" y="114" font-size="12.5">Compare each new request separately.</text>
+    <rect x="14" y="132" width="312" height="102" rx="10" fill="#fff" stroke="#c8a477"/>
+    <text x="25" y="154" font-size="16" font-weight="700">Candidate A · 4,000 tokens</text>
+    <text x="25" y="176" font-size="13">Outstanding</text>
+    <text x="314" y="176" text-anchor="end" font-size="15" font-weight="700" fill="#245e96">3 / 3 · fits</text>
+    <text x="25" y="196" font-size="13">Prefill charge</text>
+    <text x="314" y="196" text-anchor="end" font-size="15" font-weight="700" fill="#9a3412">10,000 / 9,000</text>
+    <text x="25" y="219" font-size="13" font-weight="700" fill="#9a3412">Decline: prompt backlog exceeds limit</text>
+    <rect x="14" y="246" width="312" height="102" rx="10" fill="#eff6ff" stroke="#93b5de"/>
+    <text x="25" y="268" font-size="16" font-weight="700">Candidate B · 2,000 tokens</text>
+    <text x="25" y="290" font-size="13">Outstanding</text>
+    <text x="314" y="290" text-anchor="end" font-size="15" font-weight="700" fill="#245e96">3 / 3 · fits</text>
+    <text x="25" y="310" font-size="13">Prefill charge</text>
+    <text x="314" y="310" text-anchor="end" font-size="15" font-weight="700" fill="#245e96">8,000 / 9,000</text>
+    <text x="25" y="333" font-size="13" font-weight="700" fill="#245e96">Both fit: check other limits next.</text>
+    <text x="16" y="369" font-size="12.5">Memory and task deadline are separate.</text>
+  </g>
+</svg>

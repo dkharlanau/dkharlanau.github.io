@@ -8,11 +8,11 @@ status: reviewed
 verified: true
 robots: index,follow
 sitemap: true
-last_reviewed: 2026-12-12
+last_reviewed: 2026-12-30
 evidence_review_mode: selective_or_heuristic
-review_method: "Agent page-level editorial review: Review deterministic checks, contextual review and protected decisions; avoid copying a company-reported automation rate. Original recordings were not independently rechecked; no live SAP or vendor experiment claimed."
+review_method: "Agent page-level editorial review: Review deterministic checks, contextual review and protected decisions; avoid copying a company-reported automation rate. Original recordings were not independently rechecked; checked current official CI and policy-test documentation and the prepared release-evidence exercise; no live SAP or vendor experiment claimed."
 search_intent: "risk based AI review of master data changes"
-last_modified_at: 2026-12-24
+last_modified_at: 2026-12-30
 hide_global_cta: true
 tags: [ai, video-learning, architecture, sap, evaluation]
 career_impact: mapped
@@ -45,9 +45,21 @@ semantic_links:
 ---
 # Let Rules Prove Facts, AI Review Context, and Humans Own Risk
 
-A team has a pull request containing a file of customer-data updates. The automated checks are green. An AI reviewer has looked at the changes and says everything appears consistent.
+**Principle: let each component make only the kind of decision it can justify.** A program can verify an explicit rule. A language model can help us understand a change in its wider context. An authorized business owner can decide whether a new rule or unresolved risk is acceptable. I would not combine these three responsibilities into a single AI approval.
 
-What would I need to see before allowing that file to be released? I'd like to separate three jobs: checking facts about the actual change, finding questions which need investigation, and deciding whether a business risk is acceptable. Giving those jobs to the right components is the idea behind this episode.
+What exactly are we building when we add an AI reviewer to a data engineering process? We need a description of the proposed change, the rules that govern it, and a way to evaluate the evidence before the change is released.
+
+A rule is a statement about expected behavior. If the rule says that only three action values are allowed, we can write code that compares each input with that list. We call this a deterministic check because the same input and rule will produce the same result. It does not require a large language model.
+
+An LLM has a different job. It can read a proposed change alongside documentation and explain a possible inconsistency. For example, the code might use a new field that another application interprets differently. The model can suggest what to investigate and show the relevant passages. It cannot establish that every downstream system has been checked merely by saying that the change looks safe.
+
+The application around the model, sometimes called a harness, chooses the permitted sources and tools, assembles the context, validates the model response and keeps the findings. The model could return a proposed dependency with the reference that supports it. The harness checks whether the reference really belongs to the retrieved material. It does not grant the model permission to change the business rule or publish the file.
+
+Continuous integration, or CI, is a useful place to run these different checks. It builds and tests a specific version of the changes. A separate release gate reads the evidence from those tasks and checks whether the required conditions have actually been satisfied. A person approves the changes that require human authority. That approval is connected to the exact proposed change, not just a general ticket about the work.
+
+Notice that the gate is ordinary application logic. It should be possible to explain its decision without asking a model why it gave a particular answer. This is a useful arrangement even if we later replace the LLM with another model.
+
+Let's follow a small customer-data update through that architecture. It will help us understand why a green report can mean something quite different from a justified release.
 
 ## The blank cell with two meanings
 
@@ -106,6 +118,37 @@ There's still a gap between a legitimate release and the later action against pr
 For an initial trial, I would test the gate itself on four straightforward examples. A valid file with matching results and policy can become eligible when the required approval is present. A required result that is missing must block it. A different file with old passing results must block it. And a changed policy needs new evidence, even if the file hasn't changed.
 
 The exercise in the lesson helps you explore this kind of behavior without a real customer-data deployment. In a production process, the checks need to be connected to the real interpreter, exact release artifact, current policy and actual authorization.
+
+## What was actually covered by the checks?
+
+There is another failure I would investigate before introducing automatic approvals. Even when a report belongs to the right file and rule version, it may describe only part of the work.
+
+Return to our delivery update. This time the file contains two records. On the first, the action is blank and the existing value should be preserved. On the second, the action is Clear. We have already agreed that clearing a protected record is prohibited.
+
+The runner checks the shape of the whole file. It also checks the meaning of the action and the protection rule for the first record. But a filter in the review pipeline accidentally excludes the second record from those checks. The program reports that every test it executed passed. The file has not changed, the policy version is correct, and the approval may be genuine.
+
+What is missing? Not another model opinion. We need evidence for the second record.
+
+Before running the checks, let the application identify all the records and their required checks using an approved policy. In this deliberately small example, there is one schema check for the whole file and two checks for every record: action semantics and record protection. For the two records that gives us five obligations. The report has three passing results, not five. The missing two results cannot be filled by a sentence from the AI reviewer.
+
+This gives us a distinction between expected coverage and observed coverage. Expected coverage is the work we require. Observed coverage tells us which parts were actually evaluated. In a real system, not every rule applies to every record. We should determine whether a rule applies using the agreed policy and the actual properties of the record. A check which is not applicable for a documented reason is different from one which was silently skipped.
+
+Think of a set of seats in a small review room. The policy assigns a seat to each piece of necessary evidence before the results arrive. A passing result occupies only the seat corresponding to its actual record and check. Two copies of the same passing result cannot occupy two different seats. This is more useful to remember than the total number of passing tests.
+
+<figure>
+  <img src="/assets/img/articles/ai-review-expected-coverage.svg" alt="Five required evidence slots: file schema, action semantics and protection for record A, action semantics and protection for record B. Three have passing results and two are missing, so the gate holds the release." width="560" height="420" loading="lazy" decoding="async">
+  <figcaption>All reported checks can pass while required checks remain missing.</figcaption>
+</figure>
+
+The same problem can arise at the level of a CI job. [GitHub's documentation](https://docs.github.com/en/actions/how-tos/write-workflows/choose-when-workflows-run/control-jobs-with-conditions) explains that a job skipped by a condition can still report a successful status for merge protection. This is useful when the job really is irrelevant. For a required business check, however, I would inspect the actual result rather than interpret a green status as proof that an evaluator ran.
+
+How could we implement this? A manifest identifies the candidate, the approved policy, and the expected set of evidence keys. Each result uses the same identities and names the record and the check it evaluated. A gate compares those keys with the expected set. Missing results, duplicates, an unexpected scope and a refused or skipped check have distinct explanations. The result producer must be trusted; accepting a report written by the unreviewed file or by the AI would defeat the purpose.
+
+The important detail is who establishes the expected set. If we build it from the results that happened to arrive, it will always look complete. We must derive it independently from the candidate and approved rules. We should also validate that the candidate itself has unique record identities. Otherwise two rows with the same identifier might collapse into one obligation.
+
+We can start with a Python program to make that comparison explicit. In a larger environment, a policy engine such as [Open Policy Agent](https://www.openpolicyagent.org/docs/policy-testing) can express deterministic rules and test them. A CI runner executes the relevant checks, while the release gate verifies their evidence. Policy test coverage and the candidate's required business checks are related, but measuring which pieces of policy code ran is not the same as proving that every required record was assessed.
+
+I would test both the evaluator and the final gate. Give the gate the complete prepared set, then omit one required check, duplicate another, or replace a result with one for an unrelated record. All three changes should prevent eligibility. That doesn't prove the business rule is right. It proves that the gate refuses a report whose evidence does not meet the requirement we stated.
 
 Now consider the cost of adding another AI reviewer. If it makes long lists of suggestions but nobody can use them to find a real issue, we might create more work for human reviewers. If it consistently finds important inconsistencies that would otherwise be missed, it can be a valuable addition. I'd compare those findings on reviewed cases instead of assuming that more review comments mean a better release.
 
@@ -254,6 +297,75 @@ For a failure rehearsal, remove only the check that waits for missing results an
 
 A tool such as [GitHub branch protection](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-protected-branches/about-protected-branches#require-status-checks-before-merging) can require named checks before a merge. Configure a final check that verifies the presence and outcome of the expected results. The merge checks and the approval to release a particular file are separate controls.
 
+### Check the scope of passing results
+{: #check-required-evidence-scope}
+
+Save as `review_coverage.py` and run `python3 review_coverage.py`. This example receives unique record identities from an independent, trusted parsing step and prepared results already bound to the same candidate and approved policy. Every record requires both checks under the chosen example policy. It does not execute a loader, verify report provenance, inspect permissions or approve a real release.
+
+~~~python
+from dataclasses import dataclass
+
+CHECKS = ("action_semantics", "protected_records")
+
+
+@dataclass(frozen=True)
+class Result:
+    record: str
+    check: str
+    status: str
+
+
+def expected_keys(records):
+    records = tuple(records)
+    if not records or any(not r or r == "@file" for r in records):
+        raise ValueError("invalid record identity")
+    if len(set(records)) != len(records):
+        raise ValueError("duplicate candidate record")
+    return {("@file", "schema")} | {
+        (record, check) for record in records for check in CHECKS
+    }
+
+
+def evidence_gate(records, results):
+    required = expected_keys(records)
+    observed = {}
+    for result in results:
+        key = (result.record, result.check)
+        if key not in required:
+            return "UNEXPECTED_SCOPE"
+        if key in observed:
+            return "DUPLICATE_RESULT"
+        observed[key] = result.status
+    if any(status == "fail" for status in observed.values()):
+        return "FAILED_CHECK"
+    if any(observed.get(key) != "pass" for key in required):
+        return "INCOMPLETE_EVIDENCE"
+    return "COVERAGE_COMPLETE"
+
+
+records = ("A", "B")
+complete = [Result(*key, "pass") for key in sorted(expected_keys(records))]
+only_a = [r for r in complete if r.record != "B"]
+assert len(complete) == 5 and len(only_a) == 3
+assert evidence_gate(records, complete) == "COVERAGE_COMPLETE"
+assert evidence_gate(records, only_a) == "INCOMPLETE_EVIDENCE"
+assert evidence_gate(records, only_a + [only_a[-1]]) == "DUPLICATE_RESULT"
+assert evidence_gate(records, complete + [
+    Result("C", "protected_records", "pass")
+]) == "UNEXPECTED_SCOPE"
+assert evidence_gate(records, [
+    Result(r.record, r.check, "skipped") if r.record == "B" else r
+    for r in complete
+]) == "INCOMPLETE_EVIDENCE"
+assert evidence_gate(records, [
+    Result(r.record, r.check, "fail") if r.record == "B" else r
+    for r in complete
+]) == "FAILED_CHECK"
+print("Seven coverage checks passed; no release performed.")
+~~~
+
+A complete evidence set is only one input to the earlier release gate. The real pipeline must also authenticate the checked artifact, rule revision, result producer and required approval. A complete set of passing results does not prove the policy covers every real-world risk.
+
 ## A 60-minute lab for data architecture
 
 Create 12 practice PRs that change field mappings, input column order, deletion handling, data-type widths and access tags. Write deterministic checks for at least four. Give the AI reviewer the PR diff plus verified metadata, not imaginary environment access.
@@ -273,6 +385,7 @@ Related: [Data Relationship Map](https://github.com/dkharlanau/data-relationship
 ## Update log
 
 <ul class="ai-lesson-log" role="list" aria-labelledby="update-log">
+  <li><time datetime="2026-12-30">2026-12-30</time><span>Explained deterministic rules, LLM review, harness and release authority before the case; added an independently enumerated evidence-coverage example, diagram and executable check.</span></li>
   <li><time datetime="2026-12-24">2026-12-24</time><span>Reworked the read-aloud narrative for the solo episode; retained the practical lesson and stable URL. <a href="https://github.com/dkharlanau/dkharlanau.github.io/pull/740">Publication record</a>.</span></li>
   <li><time datetime="2026-12-19">2026-12-19</time><span>Rebuilt the spoken case and added a Python release gate for the exact file, policy, required check results and protected approval.</span></li>
   <li><time datetime="2026-12-18">2026-12-18</time><span>Expanded the spoken lesson to separate a valid file, an agreed business rule, a check that did not run and evidence for the exact release file.</span></li>

@@ -10,7 +10,7 @@ process_family: "Order-to-Cash"
 process_step: "Confirm Sales Order Requirement"
 status: researching
 created_at: "2026-08-14"
-updated_at: "2026-09-29"
+updated_at: "2026-12-29"
 verified_at: null
 
 thesis: >-
@@ -120,6 +120,9 @@ memory_model:
       answer: "ABC can evaluate alternative plants, storage locations, or products when configured."
 
 classic_control_foundation:
+  source_refs:
+    - SRC-SAP-AATP-CHECK-INSTRUCTION-LEARNING
+    - SRC-SAP-AATP-CHECK-DETAIL-LEARNING
   title: "The control chain underneath both ATP and aATP"
   summary: >-
     I separate activation/control questions from supply questions. If the document is not
@@ -997,6 +1000,8 @@ assessment_drills:
       - "regression impact across other segments and strategies"
 
 source_refs:
+  - SRC-SAP-AATP-CHECK-INSTRUCTION-LEARNING
+  - SRC-SAP-AATP-CHECK-DETAIL-LEARNING
   - SRC-SAP-ATP-CONTROL
   - SRC-SAP-AATP-PAC
   - SRC-SAP-AATP-SCOPE

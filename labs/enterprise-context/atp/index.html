@@ -324,20 +324,22 @@ source_links:
       <p>In classic SD availability checking, requirement relevance and scope come from different places. The requirement type points to a requirements class. The requirements class provides global controls for availability checking and transfer of requirements. The sales schedule line can apply finer control. Separately, the material-plant checking group combines with the business-process checking rule to define the scope of check.</p>
     </header>
 
-    <div class="ecg-rail" aria-label="Classic ATP control model">
-      <div class="ecg-rail__branch">
-        <span class="ecg-node ecg-node--input">Sales item</span><span class="ecg-arrow" aria-hidden="true">→</span>
-        <span class="ecg-node ecg-node--decision">Requirement type</span><span class="ecg-arrow" aria-hidden="true">→</span>
-        <span class="ecg-node ecg-node--decision">Requirements class</span><span class="ecg-arrow" aria-hidden="true">→</span>
-        <span class="ecg-node ecg-node--decision">Schedule-line fine control</span>
+    <div class="ecg-decision-columns" aria-label="Two independent availability controls">
+      <div>
+        <h3>Check instruction: is the requirement eligible?</h3>
+        <p><strong>Requirement type</strong> identifies the requirements class. <strong>Schedule line category</strong> supplies the separate document-level control.</p>
+        <p class="ecg-question"><strong>Requirements class + schedule-line controls</strong><br><span aria-hidden="true">↓</span> <span class="ecg-node ecg-node--output">Availability-check relevance</span></p>
+        <p>Do not read the relationship as the requirements class determining the schedule line category.</p>
       </div>
-      <div class="ecg-rail__branch">
-        <span class="ecg-node ecg-node--input">Material + plant</span><span class="ecg-arrow" aria-hidden="true">→</span>
-        <span class="ecg-node ecg-node--decision">Checking group</span><span class="ecg-arrow" aria-hidden="true">→</span>
-        <span class="ecg-node ecg-node--decision">Checking rule</span><span class="ecg-arrow" aria-hidden="true">→</span>
-        <span class="ecg-node ecg-node--output">Scope of check</span>
+      <div>
+        <h3>Check control: which quantities count?</h3>
+        <p><strong>Checking group:</strong> supplied by the material and plant. <strong>Checking rule:</strong> supplied by the business operation.</p>
+        <p class="ecg-question"><strong>Checking group + checking rule</strong><br><span aria-hidden="true">↓</span> <span class="ecg-node ecg-node--output">Scope of check</span></p>
+        <p>Neither input determines the other. The two keys select one configured scope.</p>
       </div>
     </div>
+    <p>Imagine the same material and plant in a sales order and then an outbound delivery. The checking group stays the same if the material setting has not changed. SAP typically uses checking rule A for a sales document and B for a delivery document in classic SD. If the two group-and-rule combinations have different scopes, the quantities considered can differ even without a stock movement. Compare the actual settings rather than assuming the scopes must differ or that a delivery inherits the order's scope.</p>
+    <p><a href="https://learning.sap.com/courses/exploring-aatp-in-sap-s-4hana/outlining-availability-check-in-detail" target="_blank" rel="noopener">SAP Learning: selecting check control</a> · <a href="https://learning.sap.com/courses/exploring-aatp-in-sap-s-4hana/exploring-the-availability-check-in-sap-4hana" target="_blank" rel="noopener">SAP Learning: check instruction and check control</a>.</p>
 
     <div class="ecg-decision-columns">
       <div>
@@ -360,7 +362,7 @@ source_links:
 
     <div class="research-canvas__boundary">
       <span class="material-symbols-outlined" aria-hidden="true">account_tree</span>
-      <p><strong>Assessment shortcut:</strong> explain the two branches separately. Requirement type → requirements class → schedule-line fine control answers <em>whether this sales requirement is relevant</em>. Checking group + checking rule → scope of check answers <em>what supply and demand the check can see</em>.</p>
+      <p><strong>Assessment shortcut:</strong> explain the two branches separately. Requirement type identifies the requirements class; the class and schedule-line controls together answer <em>whether this sales requirement is relevant</em>. Checking group + checking rule → scope of check answers <em>what supply and demand the check can see</em>.</p>
     </div>
   </section>
 

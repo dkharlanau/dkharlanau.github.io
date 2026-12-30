@@ -7,7 +7,7 @@ status: reviewed
 verified: true
 robots: index,follow
 sitemap: true
-last_modified_at: 2026-11-26
+last_modified_at: 2026-12-29
 hide_global_cta: true
 tags: [ai, architecture, mcp, agents, rag, evals, security, automation]
 last_reviewed: 2026-08-16
@@ -76,8 +76,9 @@ semantic_links:
 
   <section class="research-canvas__boundary" data-reveal>
     <span class="material-symbols-outlined" aria-hidden="true">school</span>
-    <div><p><strong>Can the assembly line start at 09:00?</strong> A scanner lost its connection. Design a read-only assistant, check its evidence and defend a pilot decision in 12 lessons for consultants and systems analysts. Start in the browser or run the optional Python lab.</p>
-      <a href="/labs/ai-ready/engineering-course/">Start the AI Engineering course <span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span></a></div>
+    <div><p><strong>Two ways to study AI Engineering.</strong> The 22 written lessons explain how to design, test and operate an AI system. Follow them in order to learn the principles, or study one factory case in depth to see how those principles work together.</p>
+      <p><a href="/labs/ai-ready/video-lessons/">Read the 22-lesson AI Engineering course <span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span></a></p>
+      <p><a href="/labs/ai-ready/engineering-course/">Work through the 12-lesson factory lab</a> · Can the assembly line start at 09:00? Build a read-only assistant, check its evidence and defend a pilot decision. Use the browser or the optional Python lab.</p></div>
   </section>
 
   <section class="research-canvas__inventory" data-reveal>
