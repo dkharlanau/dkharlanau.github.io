@@ -8,11 +8,11 @@ status: reviewed
 verified: true
 robots: index,follow
 sitemap: true
-last_reviewed: 2026-12-12
+last_reviewed: 2026-12-30
 evidence_review_mode: selective_or_heuristic
-review_method: "Agent page-level editorial review: Review harness versus runtime/control-plane responsibilities and four recovery cases; vendor experience remains attributed. Original talk and transcript were not independently rechecked in this pass; no live SAP or vendor experiment claimed."
+review_method: "Agent page-level editorial review: Review harness versus runtime/control-plane responsibilities and four recovery cases; vendor experience remains attributed. Original talk and transcript were not independently rechecked in this pass; public AWS outbox and PostgreSQL queue-selection documentation reviewed, local durable admission and delivery-retry practice added; no live SAP, broker or vendor experiment claimed."
 search_intent: "reliable enterprise agent platform sandbox state and recovery"
-last_modified_at: 2026-12-27
+last_modified_at: 2026-12-30
 hide_global_cta: true
 tags: [ai, video-learning, architecture, sap, evaluation]
 career_impact: mapped
@@ -45,45 +45,50 @@ semantic_links:
 ---
 # The Agent Was Fine. The Platform Failed.
 
-**A reliable agent platform must be able to recover a result without letting an obsolete worker change it.**
+**A reliable agent platform must be able to recover a result without letting an obsolete worker change it.** The principle is to keep the durable job state and permission to complete separate from the program that is doing the work.
+
+Before we look at a failure, let us build a mental picture of the system. A language model, or LLM, interprets a request and may suggest a tool. The agent is the application that manages this reasoning process. Its harness connects the model to the tools, instructions and controls that surround it. A worker is the process that actually runs the assigned task. It can run this agent or a much simpler program. We need these distinctions because changing the model cannot repair a fault in the mechanism that assigns or saves a job.
+
+When work takes time, the application needs a place to keep track of it. A job store holds a durable record, meaning that it survives the end of one worker process. A queue identifies work awaiting processing. The dispatcher is responsible for making it available to a worker. A scheduler can decide when work is eligible to start, based on such things as priority and available resources. These roles can be implemented in one program; they do not necessarily need separate servers.
+
+A hook is code that the application calls at a defined moment. We will use one to save a result after a calculation. A lease is a temporary claim to perform a job. If the lease expires, another worker may be given the work. Fencing means that a receiving service refuses changes from an attempt that is no longer current. It does not mean that the old process has disappeared. A job can have more than one attempt, but only a current, authorized attempt should be allowed to finish it.
+
+The important question is what survives interruption and who can make the next change. Let us put these parts together.
+
+<figure>
+  <img src="/assets/img/articles/agent-durable-dispatch-boundary.svg" alt="The application commits the job record and outgoing notice together. A relay sends the job ID to a queue. A dispatcher uses the job store to claim an attempt; the worker runs the agent and tools, and a save hook conditionally writes the result. A repeated message goes through the claim again rather than granting another attempt." width="440" height="680" loading="lazy" decoding="async">
+  <figcaption>Keep an accepted job, its dispatch signal and permission to complete distinct. The job store owns the durable status.</figcaption>
+</figure>
 
 ## The problem: a good answer can disappear
 
-A sales analyst asks an assistant to compare two monthly reports. The calculation is simple. April shows a hundred and twenty-eight units, May shows a hundred and seventeen. May is down by eleven.
+A sales analyst asks an assistant to compare two monthly reports. April shows a hundred and twenty-eight units, May shows a hundred and seventeen. May is down by eleven.
 
-The worker finishes the calculation, but its process stops before the answer reaches the browser. The analyst refreshes the page. The screen still says Running.
-
-Where would you start investigating? We could examine the prompt and the language model, but neither explains why a result that we already calculated has disappeared.
-
-To build an agent people can depend on, we have to look beyond the model. Which software accepts the request, runs the work and saves the result? How can the user recover it after something goes wrong? Those responsibilities belong to the platform around the agent.
+The worker finishes the calculation, but its process stops before the answer reaches the browser. After refreshing the page, the analyst still sees Running. Where would you look first? A better prompt could improve a calculation or an explanation, but it cannot recover a result that was never saved. We need to know which part of the platform last recorded reliable information about this task.
 
 ## Where the LLM, agent and worker fit
 
-Let's follow the analyst's request from the beginning. She chooses a product and two versions of its monthly report. She presses a button to start the comparison.
+The analyst selects a product and two report versions. If this is a chat interface, the LLM can help interpret the request, and the agent harness can confirm the references and control the tool calls. The actual subtraction can be ordinary code. A form with explicit selections may not require a model at all.
 
-The browser can immediately acknowledge the click. But that only tells the user that the browser responded. It doesn't establish that the server has recorded the job.
+Before the application says that the request has been accepted, I would store a job ID, the selected report versions and its initial state. A browser click is not the same thing as a durable acceptance. The application can return the job ID so that a refresh finds the same comparison. A later correction to May's report changes the inputs for a different job; it should not silently change the original calculation.
 
-I would have the application store a small job record with a job identifier, the chosen report references and its current status. After it has done that, the application can return a meaningful acceptance reference. If the user refreshes the page, the application can use that identifier to find the existing job rather than create another one.
+Now consider a platform in which a separate message broker carries job IDs to the workers. It may be useful when many tasks are waiting or several services need to react to an event. The broker is not necessarily the authority on the business state of the job. In our design, the job store remains that authority.
 
-The report references matter because they define the question. If the May report is updated after the job was accepted, we don't silently switch to the latest numbers. That would be a different comparison. Pin the job to the actual source versions it was meant to use.
+There is a surprisingly easy failure to overlook. The job is saved, and the application stops before it sends the notification to the queue. The analyst already has a valid job ID. Nobody starts the work. An automatic retry of the calculation cannot help, because no worker has been told about this job in the first place.
 
-A worker is a program assigned to perform the job. It can be an ordinary Python process, or a service operating in a container. It reads the saved job, obtains the relevant reports and computes the difference. If the job is already completed and its result is stored, the worker can retrieve that result instead of repeating the calculation.
+For a small application, the dispatcher can periodically look for eligible jobs directly in the database and claim one. That avoids the need to maintain a separate queue. If we do choose a separate broker, one useful pattern is a transactional outbox. The application writes a job record and a small outgoing message in the same database transaction. A separate relay reads committed outgoing messages and sends them to the broker. If the application stops before that happens, the notice is still waiting to be delivered.
 
-Now, where does the agent appear in this architecture? If the analyst uses a chat interface and asks an open-ended question, the language model can help identify the requested month, product and intended comparison. The agent application manages the conversation, confirms the relevant references and controls the proposed tool calls.
+A relay can also stop after sending but before recording that the broker accepted its message. It may then send the same notice again. We should design the worker to look up and claim the existing job, not create a new job because a notification arrived. The transport of the message and the right to start work are separate decisions.
 
-The function that compares the agreed reports can still be ordinary code. If the user selected them on a form, there might be no need to use a language model at all. But we still need a reliable way of handling the job if the operation runs in the background.
+We can now follow the report through the worker. The platform gives it an attempt to run, and the worker obtains the pinned reports and calculates the difference. If the job is already completed, the application can return the saved result. The same reasoning applies whether that calculation was performed by an LLM-assisted workflow or a Python function.
 
-This is one reason I wouldn't begin a platform design by picking an agent framework. I'd first decide what the application must be able to promise to the user. We can do a surprisingly useful local experiment with a Python function and a SQLite database, which is a database that can store the job records in a file.
-
-For a larger shared platform, we would need to think about additional responsibilities. A scheduler decides which waiting jobs can start. The system must allocate work to workers, avoid uncontrolled simultaneous attempts, and define what happens when a worker becomes unavailable. Quotas limit the resources one caller can consume. Isolation controls the data and tools a particular job can access. Observability helps the team see whether a request failed during calculation, while saving or during delivery of the result.
-
-None of those responsibilities needs to be delegated to the language model simply because the application uses one. We can implement the controls in the platform.
+For a larger shared platform, quotas limit the resources one caller can consume; isolation controls which tools and data a job may access. Observability lets the operator distinguish an accepted job still waiting to be dispatched from one that is running, one with a saved result, and one whose reply was lost. None of these controls needs to be delegated to a language model. This is why I would start with the promise the application must make to the user, not with the choice of an agent framework.
 
 ## What the hook saves
 
 Now let's return to our little comparison. The worker has just calculated minus eleven. Before it announces that the job is complete, it calls a function named after compare.
 
-This is an example of a hook. A hook is code which an application invokes at a defined point in its execution. It can be a way to extend or organize the behavior of a program without mixing every responsibility into the main calculation.
+This is our save hook. It keeps the responsibility for recording a result separate from the calculation itself.
 
 For this worker, the after-compare hook receives the job identifier and the result. It opens the database and saves the value, then changes the job's state to completed as part of the same transaction.
 
@@ -115,7 +120,7 @@ Now the first worker comes back at six past nine. It may still be perfectly capa
 
 This is why a timeout cannot be our only control. It allows the platform to try again. It does not physically stop another process from running.
 
-We need two pieces of information in the job record. The first is a lease, which is a claim to work on the job for a limited time. The second is an attempt number. When the platform assigns the first worker, it saves attempt one and an expiry. If that claim expires and the platform assigns another worker, it creates attempt two. Reassigning the work changes the current attempt in the job record.
+The lease tells us when recovery may be considered. We also need an attempt number so that we can distinguish the old worker from the new one. When the platform assigns the first worker, it saves attempt one and an expiry. If that claim expires and the platform assigns another worker, it creates attempt two. Reassigning the work changes the current attempt in the job record.
 
 When a worker finishes, the save hook needs more than the job identifier and the result. It also needs the attempt it received when it started. The application checks the job's current status, current attempt and whether the claim has expired. We can store the result and the completed state only while that claim is valid.
 
@@ -123,7 +128,7 @@ Notice the timing here. A worker might read the job and see that attempt one is 
 
 The useful control is at the place that accepts the result. The job service makes a conditional database update. It asks the database to store the report and mark the job complete only if this is still the active attempt and the lease is still valid. The condition and the update belong to one database operation. If no row changed, the worker has no successful completion to announce.
 
-You may hear this called fencing. The new attempt number acts as a fence between work that is current and work that used to be current. The number itself is not magic. It works because the receiving service checks it before accepting a write. Nor is the number a password. The application must also establish the caller's identity and bind the attempt to the correct job.
+This is where fencing takes effect. The new attempt number separates work that is current from work that used to be current. The number itself is not magic. It works because the receiving service checks it before accepting a write. Nor is the number a password. The application must also establish the caller's identity and bind the attempt to the correct job.
 
 The learner's experiment uses two connections to the same local SQLite file. First, one connection claims the report job. A second connection tries to claim it before expiry, and gets no new assignment. At the expiry boundary, the first claim is no longer valid. The second connection can acquire the job and receives attempt two. Now we can deliberately send the old worker's result, using a clearly different number to make an accidental overwrite visible.
 
@@ -386,6 +391,80 @@ References: [SQLite transactions](https://www.sqlite.org/lang_transaction.html) 
 
 Two November talks examine this boundary: Joey Wang (Harvey), [The Agents Were Fine. Everything Around Them Broke](https://aietalks.com/talks/the-agents-were-fine-everything-around-them-broke), and Akshat Bubna (Modal), [Don't Vibe Code Your Agent Infrastructure](https://aietalks.com/talks/dont-vibe-code-your-agent-infrastructure). Both are vendor perspectives; the failure questions apply outside their products.
 
+### Recover an accepted job that was never dispatched
+
+Run this small SQLite rehearsal as `admission.py`. The list represents a broker accepting notices. It is deliberately not a real message broker. The transaction and its persistence across separate database connections are real. The existing two-worker exercise covers conditional claims and completion; this one tests the earlier admission boundary.
+
+~~~python
+import sqlite3
+import tempfile
+from contextlib import closing
+from pathlib import Path
+
+
+def accept(db, job, fail=False):
+    with db:
+        db.execute("INSERT INTO jobs VALUES (?, 'waiting')", (job,))
+        if fail:
+            raise RuntimeError("interrupted admission")
+        db.execute("INSERT INTO outbox VALUES (?, 0)", (job,))
+
+
+def pending(db):
+    return [row[0] for row in db.execute(
+        "SELECT job FROM outbox WHERE sent = 0 ORDER BY job"
+    )]
+
+
+def relay(db, notices, stop_after_send=False):
+    for job in pending(db):
+        notices.append(job)  # broker accepts this notice in the rehearsal
+        if stop_after_send:
+            return
+        with db:
+            db.execute("UPDATE outbox SET sent = 1 WHERE job = ?", (job,))
+
+
+def verify():
+    with tempfile.TemporaryDirectory() as directory:
+        path = Path(directory) / "jobs.sqlite"
+        with closing(sqlite3.connect(path)) as app:
+            app.execute("CREATE TABLE jobs (id TEXT PRIMARY KEY, status TEXT)")
+            app.execute("CREATE TABLE outbox (job TEXT PRIMARY KEY, sent INTEGER)")
+            try:
+                accept(app, "failed", fail=True)
+            except RuntimeError:
+                pass
+            assert app.execute("SELECT id FROM jobs").fetchall() == []
+            assert pending(app) == []
+            accept(app, "compare-april-may")
+        notices = []
+        # The application closed without sending anything.
+        with closing(sqlite3.connect(path)) as service:
+            assert pending(service) == ["compare-april-may"]
+            assert notices == []
+            relay(service, notices, stop_after_send=True)
+            assert pending(service) == ["compare-april-may"]
+            assert notices == ["compare-april-may"]
+        with closing(sqlite3.connect(path)) as recovered:
+            relay(recovered, notices)
+            assert pending(recovered) == []
+            assert notices == ["compare-april-may", "compare-april-may"]
+            assert recovered.execute("SELECT * FROM jobs").fetchall() == [
+                ("compare-april-may", "waiting")
+            ]
+            relay(recovered, notices)
+            assert len(notices) == 2
+    print("Ten admission and dispatch checks passed")
+
+
+verify()
+~~~
+
+The rollback leaves neither a job nor an outgoing notice. Closing the application after successful acceptance leaves both. Stopping the relay after a send leaves a notice eligible for another send. The repeated ID must go through the same conditional claim in the previous exercise. This rehearsal does not implement a distributed broker, acknowledgments from real workers, retention, backoff or recovery of external effects. For a real service, monitor the age of pending notices and expired claims and establish a recovery owner.
+
+For an implementation using a single relational database, PostgreSQL documents [row locking and queue-like selection](https://www.postgresql.org/docs/current/sql-select.html) with `FOR UPDATE SKIP LOCKED`. That option can help several consumers avoid waiting for a locked row; it is not a general consistent snapshot or a replacement for the lease and conditional completion rules. For a separate broker, see [AWS's transactional outbox guidance](https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/transactional-outbox.html). The fuller approval and external-delivery boundary is developed in [A Rollback Does Not Empty the Queue](/labs/ai-ready/engineering/a-rollback-does-not-empty-the-queue/).
+
 ## Separate three layers
 
 | Layer | Owns | Does not automatically own |
@@ -553,6 +632,7 @@ Related: [Build and Operate](/labs/ai-ready/build-operate/) · [Safe Handoffs](/
 ## Update log
 
 <ul class="ai-lesson-log" role="list" aria-labelledby="update-log">
+  <li><time datetime="2026-12-30">2026-12-30</time><span>Defined the model, harness, job store, queue, dispatcher, worker, hook and fencing before the report case. Added a visual dispatch boundary and a local SQLite rehearsal of interrupted admission and repeated notices. No broker or live model was used.</span></li>
   <li><time datetime="2026-12-27">2026-12-27</time><span>Expanded the read-aloud report case with lease expiry, attempt fencing and conditional completion. Added a two-connection SQLite practice with 41 checks and ten deliberately incorrect variants; retained the single-worker and status/version exercises. No production concurrency or model test.</span></li>
   <li><time datetime="2026-12-24">2026-12-24</time><span>Reworked the read-aloud narrative for the solo episode; retained the practical lesson and stable URL. <a href="https://github.com/dkharlanau/dkharlanau.github.io/pull/740">Publication record</a>.</span></li>
   <li><time datetime="2026-12-22">2026-12-22</time><span>Added a status replay for late, duplicate and conflicting report updates.</span></li>

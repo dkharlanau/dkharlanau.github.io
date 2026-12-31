@@ -8,11 +8,11 @@ status: reviewed
 verified: true
 robots: index,follow
 sitemap: true
-last_reviewed: 2026-12-12
+last_reviewed: 2026-12-30
 evidence_review_mode: selective_or_heuristic
-review_method: "Agent page-level editorial review: Review decision provenance, rejected alternatives and ownership; product workflow remains speaker-attributed. Original recordings were not independently rechecked; no live SAP or vendor experiment claimed."
+review_method: "2026-12-30 manuscript and local conditional-update exercise reviewed against SQLite and Python documentation. Agent page-level editorial review: Review decision provenance, rejected alternatives and ownership; product workflow remains speaker-attributed. Original recordings were not independently rechecked; no live SAP or vendor experiment claimed."
 search_intent: "preserve product intent and architecture decision history in AI coding"
-last_modified_at: 2026-12-24
+last_modified_at: 2026-12-30
 hide_global_cta: true
 tags: [ai, video-learning, architecture, sap, evaluation]
 career_impact: mapped
@@ -45,6 +45,20 @@ semantic_links:
 ---
 # The Code Is Correct. Is It the Right Change?
 
+**Principle: change the requested behavior, but preserve every business rule that the owner has not agreed to change.** That is the difference between delivering a feature and changing the policy of an organization. A coding agent can be very good at the first task while accidentally doing the second.
+
+Product intent is the reason behind a change. It describes who needs it, what they should be able to do afterwards, and what must still be protected. Think about a door at the entrance to a warehouse. If employees ask for a door that opens faster, we can improve the mechanism. We have not been asked to remove the lock or to let anyone enter.
+
+There are several parts to an AI-assisted software development system that matter here. The large language model, or LLM, interprets instructions and proposes code. The coding agent combines that model with tools for searching a repository, editing files and running commands. The harness is the surrounding software that provides those tools, limits their permissions and collects results. None of these components automatically knows which business decisions are still valid.
+
+A requirement describes the outcome that the team wants. An invariant is a rule that must remain true across allowed changes. For example, a payment must not be released without the required approval. An architecture decision record, often called an ADR, explains a significant choice, the alternatives and the reasons. A business policy may instead live in a process specification or another approved record. The important question is where the team can find the current rule and its responsible owner.
+
+Acceptance criteria describe observable behavior that must be true before a change is accepted. An acceptance test turns a particular criterion into an executable example. It can run with predefined inputs and check the actual result. These tests complement unit tests, which often examine the behavior of individual functions. A unit test can demonstrate that a function does what the developer intended. It cannot establish that the developer interpreted the business requirement correctly.
+
+Git preserves changes to a repository, and a pull request presents a proposed change for review. An automated test runner can execute the acceptance tests during continuous integration. The agent may produce new tests of its own, but it should not quietly replace the evidence that determines whether its work is acceptable. I prefer to give the agent the agreed example before it writes the implementation. The result then has a meaning outside the model's own interpretation.
+
+These parts work together. The owner decides the business policy, the specification records the permitted change, the agent proposes an implementation, the service enforces the rule, and the tests provide evidence for review. Let's see what happens when a small convenience feature crosses those boundaries.
+
 ## Forty orders and one tempting button
 
 A team of order reviewers has a problem. They need to open forty orders one by one and press the same confirmation button. Somebody proposes a new feature: Confirm all.
@@ -75,6 +89,10 @@ In the old issue, somebody recorded that the batch operation was removed because
 
 That does not mean every historical issue describes current policy. The project may have changed since it was closed, and the existing process documentation may say something else. If there is a conflict, I would bring the two sources to the process owner and resolve the relevant question before implementation.
 
+A practical way to handle this is to distinguish a decision from a piece of evidence about a decision. A closed issue may be evidence that a rule existed. A current, approved specification tells us which rule to apply now. A newer discussion is not necessarily a replacement for an approved record. It may simply describe an idea that the team has not accepted.
+
+For a coding agent, put the decision reference and revision in the work item. Include its scope, for example online sales order confirmation, and the owner responsible for changes to that scope. If the current decision conflicts with a historical note, ask for clarification rather than telling the model to combine the two. Do not ask the model to infer an approval from the date of a comment.
+
 Then write down a short intent statement for the new work. In our case, it could explain that reviewers need to confirm a selection of already reviewed orders without opening each one again. The existing requirement for valid review of each order remains unchanged. For a mixed selection, confirm eligible rows and report why any other rows were held.
 
 This gives the developer and the agent more than a title. It describes the goal, the constraints and a decision about an important edge case. Include a reference to the earlier rule and who owns it, so that someone returning to the project can understand the reasoning. A giant transcript of every discussion isn't a substitute for a short, current decision that the team can verify.
@@ -86,6 +104,12 @@ Before asking a coding agent to edit the application, I would ask it to describe
 Next, let's consider the service that actually changes order status. It could receive a list of selected order references. For each order it checks the current eligibility, including whether its review is valid for that order's version. It either confirms the order or reports why this particular order did not advance.
 
 Why the version? Suppose a reviewer checks the delivery address and accepts the order. A colleague changes the address afterwards. The previous review was based on the earlier version, so it doesn't necessarily establish that the new details were reviewed. We need to know what state the decision referred to.
+
+This is where the technical design becomes important. An agent might build the right check in the wrong place. It might read the order, decide it is eligible, and send a separate command to confirm it. Between the check and the command, the state may change. The model does not have to be involved for this failure to occur; it is a familiar problem in ordinary concurrent software.
+
+If the same database row holds the order version and the reviewed version, we can make coverage of the current version a condition of the write. The update asks the database to set the status only if the order is open, the version observed for the operation still matches, and the review belongs to that version. A database update with a condition can affect zero rows without being an error. That result must not be reported to the reviewer as a successful confirmation.
+
+There is a useful distinction between two versions here. The document version identifies the state that was selected and reviewed. The decision record revision identifies the policy the team agreed to implement. One protects a runtime operation. The other helps the development team understand the specification. Updating a design note does not automatically reapprove a changed sales order, and a correct order version does not establish that a new policy has been authorized.
 
 The response should describe the mixed outcome. If the system returns a single success message for an entire selection, the user may assume that every selected order was confirmed. Instead, the response can distinguish items confirmed, already processed, missing a valid review, or changed since review. The exact states belong to the agreed service contract.
 
@@ -108,6 +132,12 @@ Also test the response to the user. A correctly refused operation with a confusi
 When reviewing the resulting pull request, I would want to see evidence for both the new convenience and the unchanged protection. Confirming one eligible row in the mixed case is evidence that useful work can proceed. Holding the two ineligible ones is evidence of the safety condition. A green result showing that forty statuses have changed doesn't tell us whether any of those changes was justified.
 
 Later, when the business deliberately changes the review requirement, preserve the reason for the original decision and record the new one with its owner. That is valuable history for the next person or agent that works on the application.
+
+There is another test worth making, and it is easy to miss. Read an order that is eligible. Before the confirmation command runs, make a committed change to the order. Now send the original command. If the command changes the status anyway, the version check is only a suggestion. If it affects no rows and the order stays open, the version condition has protected the operation in this particular example.
+
+The accompanying SQLite example gives us a small way to observe that difference without an ERP system. One connection reads the order and another commits a change. We then attempt the first operation with its original version. No model is required, and we can inspect the database after the command. This is not a full design for order locking. If approval records live in another database or an external service, a condition on one order row alone may not protect the complete rule. We have to decide how the review state is represented and kept consistent with the order.
+
+In a real implementation the caller's permission must also be checked. A valid review does not give every caller the right to confirm the order. Nor does a conditional update establish that stock allocation, credit checks or later delivery processing have finished. Those are different business outcomes with their own controls.
 
 Bring this example back to your own repository. Look for a feature request that sounds like a simple interface change. Ask which business rule is being protected by the existing behavior and whether the requested improvement is intended to change that rule. If it isn't, make the invariant and its evidence part of the task.
 
@@ -256,6 +286,85 @@ For the remaining thirty minutes, choose a public pull request you own. Read the
 
 If you later compare agent runs with and without the decision record, keep the same starting code and the same acceptance examples for both. Inspect the actual diff and run the examples independently of the agent's own tests. Keep the rejected option and its reason in the decision record. The exercise here compares three functions, not three agent runs and not the time saved by a production workflow.
 
+### Enforce current intent at the write boundary
+
+The first exercise tests eligibility as a pure decision. This second, local SQLite example tests a write after the selected order has changed. It uses a temporary database, not an ERP system. It deliberately separates the read and the later update; it does not model simultaneous uncommitted writes, authorization, workflow recovery or SAP locking. The selected version and reviewed version must both match the order at the write boundary.
+
+Save as `confirm_current_version.py` and run `python3 confirm_current_version.py`.
+
+~~~python
+import sqlite3
+from contextlib import closing
+from pathlib import Path
+from tempfile import TemporaryDirectory
+
+
+def confirm(db, ref, expected_version):
+    cursor = db.execute(
+        """UPDATE orders SET status = 'confirmed'
+           WHERE ref = ? AND status = 'open'
+             AND version = ? AND reviewed_version = version""",
+        (ref, expected_version),
+    )
+    return cursor.rowcount
+
+
+def state(db, ref):
+    return db.execute(
+        "SELECT version, reviewed_version, status FROM orders WHERE ref = ?",
+        (ref,),
+    ).fetchone()
+
+
+with TemporaryDirectory() as folder:
+    path = Path(folder) / "orders.sqlite3"
+    with closing(sqlite3.connect(path)) as reviewer, closing(
+        sqlite3.connect(path)
+    ) as editor:
+        reviewer.execute(
+            """CREATE TABLE orders (
+                ref TEXT PRIMARY KEY, version INTEGER NOT NULL,
+                reviewed_version INTEGER, status TEXT NOT NULL
+            )"""
+        )
+        reviewer.executemany(
+            "INSERT INTO orders VALUES (?, ?, ?, ?)",
+            [
+                ("ready", 2, 2, "open"),
+                ("edited", 2, 2, "open"),
+                ("unchecked", 2, None, "open"),
+                ("finished", 2, 2, "confirmed"),
+                ("reviewed_again", 2, 2, "open"),
+            ],
+        )
+        reviewer.commit()
+        selected = state(reviewer, "edited")[0]
+        selected_again = state(reviewer, "reviewed_again")[0]
+        editor.execute("UPDATE orders SET version = 3 WHERE ref = 'edited'")
+        editor.execute(
+            """UPDATE orders SET version = 3, reviewed_version = 3
+               WHERE ref = 'reviewed_again'"""
+        )
+        editor.commit()
+
+        assert confirm(reviewer, "ready", 2) == 1
+        assert confirm(reviewer, "edited", selected) == 0
+        assert confirm(reviewer, "unchecked", 2) == 0
+        assert confirm(reviewer, "finished", 2) == 0
+        assert confirm(reviewer, "reviewed_again", selected_again) == 0
+        reviewer.commit()
+        assert state(editor, "ready") == (2, 2, "confirmed")
+        assert state(editor, "edited") == (3, 2, "open")
+        assert state(editor, "unchecked") == (2, None, "open")
+        assert state(editor, "finished") == (2, 2, "confirmed")
+        assert state(editor, "reviewed_again") == (3, 3, "open")
+        assert confirm(reviewer, "ready", 2) == 0
+        reviewer.commit()
+print("Eleven conditional-update checks passed.")
+~~~
+
+The last open order has a valid new review, but the original selection still refers to version two. The earlier command must not silently act on version three. A new operation can explicitly select the current version. The zero-row result is deliberately not a detailed rejection reason: production code needs an appropriate consistent state read and error contract. For the SQL semantics, see [SQLite UPDATE](https://www.sqlite.org/lang_update.html), [transaction behavior](https://www.sqlite.org/lang_transaction.html) and [Python sqlite3 rowcount](https://docs.python.org/3/library/sqlite3.html#sqlite3.Cursor.rowcount).
+
 **Lead question:** When the best code implementation conflicts with a previously approved architecture decision, who can authorize the exception? What evidence would justify reopening that decision?
 
 **Takeaway:** Before asking for a patch, give the agent the decision it must preserve and a case that would expose a violation.
@@ -326,6 +435,7 @@ Related: [Evidence-backed PRs](/labs/ai-ready/video-lessons/evidence-backed-ai-p
 ## Update log
 
 <ul class="ai-lesson-log" role="list" aria-labelledby="update-log">
+  <li><time datetime="2026-12-30">2026-12-30</time><span>Explained product intent, invariants and coding-agent components before the order case; added an independently testable conditional write boundary.</span></li>
   <li><time datetime="2026-12-24">2026-12-24</time><span>Reworked the read-aloud narrative for the solo episode; retained the practical lesson and stable URL. <a href="https://github.com/dkharlanau/dkharlanau.github.io/pull/740">Publication record</a>.</span></li>
   <li><time datetime="2026-12-21">2026-12-21</time><span>Added a local exercise that separates keeping, setting and clearing a field.</span></li>
   <li><time datetime="2026-12-19">2026-12-19</time><span>Compared two green but incorrect batch designs with the approved rule. Added a runnable mixed-order exercise and explained how the service checks order versions.</span></li>

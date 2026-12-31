@@ -225,11 +225,11 @@
           "url": "/labs/ai-ready/video-lessons/agent-platform-beyond-model-harness/",
           "source": "labs/ai-ready/video-lessons/agent-platform-beyond-model-harness.md",
           "stop_before": "After listening",
-          "words": 2345,
-          "minutes_low": 16,
-          "minutes_high": 20,
+          "words": 2632,
+          "minutes_low": 18,
+          "minutes_high": 22,
           "number": 19,
-          "teaches": "Trace the application, model, worker and save hook through a recoverable task; use a lease, attempt number and conditional completion to reject an obsolete worker.",
+          "teaches": "Trace the application, job store, dispatcher, worker and save hook; preserve accepted jobs through a dispatch interruption, and reject an obsolete attempt with conditional completion.",
           "educational_level": "Intermediate"
         },
         {
@@ -237,11 +237,11 @@
           "url": "/labs/ai-ready/video-lessons/work-oriented-mcp-and-code-mode/",
           "source": "labs/ai-ready/video-lessons/work-oriented-mcp-and-code-mode.md",
           "stop_before": "After listening",
-          "words": 1950,
-          "minutes_low": 13,
-          "minutes_high": 17,
+          "words": 2529,
+          "minutes_low": 17,
+          "minutes_high": 22,
           "number": 20,
-          "teaches": "Choose bounded MCP operations and code-mode composition; distinguish a witnessed result from a complete paginated search.",
+          "teaches": "Choose task-oriented MCP or bounded code mode; separate communication, tool outcome and business evidence, and distinguish a witnessed result from a complete search.",
           "educational_level": "Intermediate"
         },
         {
@@ -249,11 +249,11 @@
           "url": "/labs/ai-ready/video-lessons/product-intent-for-coding-agents/",
           "source": "labs/ai-ready/video-lessons/product-intent-for-coding-agents.md",
           "stop_before": "After listening",
-          "words": 1386,
-          "minutes_low": 9,
-          "minutes_high": 12,
+          "words": 2419,
+          "minutes_low": 17,
+          "minutes_high": 21,
           "number": 21,
-          "teaches": "Turn product intent into constraints and tests a coding agent can follow.",
+          "teaches": "Turn approved product intent into constraints and independent acceptance tests; enforce a version-bound review at the write boundary.",
           "educational_level": "Intermediate"
         },
         {
@@ -261,11 +261,11 @@
           "url": "/labs/ai-ready/video-lessons/scaling-ai-beyond-the-power-user/",
           "source": "labs/ai-ready/video-lessons/scaling-ai-beyond-the-power-user.md",
           "stop_before": "After listening",
-          "words": 1356,
-          "minutes_low": 9,
-          "minutes_high": 12,
+          "words": 2576,
+          "minutes_low": 18,
+          "minutes_high": 22,
           "number": 22,
-          "teaches": "Evaluate AI adoption through shared delivery outcomes rather than individual speed.",
+          "teaches": "Evaluate team AI adoption through accepted work, rework, shared evidence, flow accounting and total cost.",
           "educational_level": "Intermediate"
         }
       ]

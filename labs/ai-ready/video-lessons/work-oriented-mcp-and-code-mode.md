@@ -8,11 +8,11 @@ status: reviewed
 verified: true
 robots: index,follow
 sitemap: true
-last_reviewed: 2026-12-22
+last_reviewed: 2026-12-30
 evidence_review_mode: selective_or_heuristic
-review_method: "Agent page-level editorial review: Review task-oriented interfaces, sandbox isolation and deterministic composition; SAP interfaces are hypothetical. Original recordings and external product references were not independently rechecked; no live SAP or vendor experiment claimed. The added preview section received a spoken-flow editorial review, was checked against Kubernetes documentation, and tested locally with in-memory writer and sender stand-ins. The added pagination section was agent-reviewed for spoken flow, checked against official OData and GitHub interface documentation, and tested with local bounded-page fixtures; no live service was used."
+review_method: "Agent page-level editorial review: Review task-oriented interfaces, sandbox isolation and deterministic composition; SAP interfaces are hypothetical. Original recordings and external product references were not independently rechecked; no live SAP or vendor experiment claimed. The added preview section received a spoken-flow editorial review, was checked against Kubernetes documentation, and tested locally with in-memory writer and sender stand-ins. The added pagination section was agent-reviewed for spoken flow, checked against official OData and GitHub interface documentation, and tested with local bounded-page fixtures; no live service was used. The opening and response-boundary exercise were reviewed against the MCP 2026-07-28 tools and architecture documentation; the fixture uses local normalized result records, not an actual MCP SDK or deployment."
 search_intent: "design task oriented MCP tools and code mode for enterprise agents"
-last_modified_at: 2026-12-29
+last_modified_at: 2026-12-30
 hide_global_cta: true
 tags: [ai, video-learning, architecture, sap, evaluation]
 career_impact: mapped
@@ -45,11 +45,22 @@ semantic_links:
 ---
 # Stop Exposing Every API Method as an Agent Tool
 
-Imagine an agent that has access to forty different customer, order and delivery service methods. It can search records, look at integration messages and read the result from another system.
+**Principle: expose a business operation with a clear contract, not every method that happens to exist behind it.** Give the agent a reliable way to ask whether a task has succeeded, and let the application establish what the answer means.
 
-When somebody asks a common support question, the model has to decide which methods to use, in what order, and how to interpret their responses.
+First, let us separate the components. An application programming interface, or API, is an agreement between software components about what they can ask for and how the other component responds. A large language model, or LLM, can interpret a question and propose a call. The agent application decides which tools are available, checks the proposed call and receives the result. It is not the model itself that reads the warehouse database.
 
-Would it make the agent more capable if we added twenty more methods? Before extending the tool catalog, I would look at the actual tasks people want to perform. Some are well understood and deserve a reusable business tool. Others are more exploratory and need a different kind of flexibility.
+The Model Context Protocol, or MCP, provides a common way for an application to discover and call tools exposed by another program. In MCP terminology, the agent application is the host. Inside it, a client handles communication with a particular server. The server exposes tool definitions and routes calls to their implementation. A business service behind it might use several APIs to answer one question. Those boundaries matter: MCP provides the connection, not permission to inspect every business record.
+
+A tool definition can describe the expected inputs and, where the server provides one, a schema for its structured output. A schema describes what a value should look like. It does not tell us whether that value is true. We also need to decide what the result actually means. The service should do the comparison, return evidence and report what it could not confirm.
+
+There is another approach called code mode. Instead of presenting every low-level operation as a separate choice for the model, the application allows it to propose a small program. A runner executes the program under defined restrictions, such as access to particular data, approved tools, and a time limit. A sandbox is the restricted execution environment, not a guarantee that any program it runs is safe. Code mode is an application design pattern; it is not a requirement of MCP.
+
+It is useful to keep these alternatives in mind before selecting the technology. The same business function could be called from a dashboard without a model, wrapped as an MCP tool, or used by an approved program inside a sandbox. The question is how much freedom the task actually needs.
+
+<figure>
+  <img src="/assets/img/articles/mcp-business-result-boundary.svg" alt="A host checks the request and calls the MCP client. The client communicates with a server adapter; the business service reads source, monitor and warehouse. On the return path the host distinguishes communication, tool execution and business evidence before presenting a result to the person and model." width="440" height="660" loading="lazy" decoding="async">
+  <figcaption>The protocol connects the components. The business service owns the evidence, and the host checks the returned contract.</figcaption>
+</figure>
 
 ## The address that reached the monitor, not the warehouse
 
@@ -81,9 +92,7 @@ Now put the operation inside an agent application. The support analyst confirms 
 
 The same function could also be called by a button on a support dashboard, without any language model at all.
 
-Suppose several compatible applications need the same operation. This is one place where the Model Context Protocol, or MCP, can be useful. It gives applications a way to connect to servers and discover and invoke tools through a defined protocol.
-
-In this design, the support application is the host. Its MCP client communicates with a server that exposes the address-check tool. The server has an adapter that calls the service which performs the actual investigation. The service is where we implement the business comparison and enforce the relevant record access.
+If several compatible applications need the same operation, we can expose it through an MCP server. The host uses its client to obtain the available tool definitions and then to invoke the chosen tool. The server's address-check adapter calls the business service. The service implements the actual investigation and enforces record access. We can test it without starting an MCP server.
 
 A tool description helps a caller understand what the tool does, what information to provide and what kind of result to expect. It is not an access credential. Two employees might discover the same address-check tool, but one could be authorized to inspect a warehouse record while the other isn't.
 
@@ -94,6 +103,20 @@ Also, our address-check tool doesn't need to expose an update operation. If the 
 Where should I begin implementation? I would write the business function first, with small read adapters that have the same expected output shape. Test a matching delivery and change reference, a mismatched reference, a successful integration event with an old destination value, and a failed destination lookup. Inspect the evidence and resulting status for each case.
 
 If we later add the MCP adapter, the same tests should still apply. The protocol provides a way to call the function, but it doesn't change the meaning of the result or the responsibility of the service.
+
+### Three meanings of a successful response
+
+A useful distinction becomes visible when the host receives the tool response. First ask whether communication worked. A time-out is not a normal business answer. The protocol can also reject the request, for example when the named tool does not exist.
+
+Second, examine whether the tool could complete its own work. An MCP call may return an execution error inside a response. The July twenty twenty-six protocol revision also allows a server to indicate that it needs additional input. A completed response and an input request are different outcomes. A host must not pretend that the requested investigation finished simply because it received a message from a server.
+
+Only then should we read the business result. The address-check service may have finished correctly and returned that the destination is unverified. That is a legitimate outcome, not a transport error. The warehouse lookup was unavailable, and the service has explained which evidence it could not obtain.
+
+Think of the difference between a parcel arriving, its contents being usable, and those contents answering our question. The first two qualities are necessary for the third, but they do not establish it.
+
+For the address investigation, I would use a result containing the requested delivery and change references, the source and warehouse observations, and a precise status. If the server reports that the address is confirmed but the receiving change reference is different, we cannot show a confirmation. Even a perfectly shaped response can refer to the wrong delivery. A typed result is easier for the host to inspect than a paragraph it must ask the model to interpret.
+
+The client and service should maintain this contract together. The server returns the agreed meaning; the host checks the result shape and compares its identity to the question it sent. If a reply is inconsistent, show that the investigation could not be verified instead of passing an optimistic summary to the model. The local exercise checks these distinctions without making an actual MCP call.
 
 ## A search result is not a complete search
 
@@ -425,9 +448,91 @@ Run `python3 page_check.py`. Change the second page from a blocker to a complete
 For API mechanics, [Microsoft's OData server-driven paging documentation](https://learn.microsoft.com/en-us/odata/webapi-8/fundamentals/server-driven-paging) explains following the opaque next link. [GitHub's REST pagination documentation](https://docs.github.com/en/rest/using-the-rest-api/using-pagination-in-the-rest-api) gives another example using the response Link header. These are documented interface examples, not evidence that a particular SAP API offers a stable snapshot. The no-result rule in [When the Record Is Not Enough](/labs/ai-ready/engineering/when-the-record-is-not-enough/) explains the wider evidence contract. This exercise tests the continuation boundary itself.
 
 
+### Verify the tool result before asking the model to explain it
+
+A host may use an SDK to handle protocol details. The [MCP 2026-07-28 tools specification](https://modelcontextprotocol.io/specification/2026-07-28/server/tools) distinguishes protocol errors, tool execution errors and input-required results. It also defines structured results and optional output schemas. The earlier [2025-11-25 specification](https://modelcontextprotocol.io/specification/2025-11-25/server/tools) is still relevant to deployments using that revision. Check the version actually supported by your application and server rather than assuming identical wire formats. The [architecture overview for 2026-07-28](https://modelcontextprotocol.io/docs/2026-07-28/learn/architecture) describes the host, client and server.
+
+The following fixture models an application adapter that has already normalized the outcome of its SDK call. It is not an MCP protocol parser. For a successful, completed read it expects a structured record with the requested delivery and change, plus the verified adapter's observation. The result shape alone cannot authenticate a server or establish the warehouse's real state.
+
+Save as `result_boundary.py` and run it using Python 3.
+
+~~~python
+from dataclasses import dataclass, replace
+
+
+@dataclass(frozen=True)
+class Reply:
+    outcome: str       # normalized by the host's SDK adapter
+    is_error: bool
+    data: dict | None
+
+
+def interpret(delivery, change, reply):
+    if reply.outcome == "input_required":
+        return "await_input"
+    if reply.outcome != "complete":
+        return "no_usable_reply"
+    if reply.is_error:
+        return "tool_error"
+    d = reply.data
+    if not isinstance(d, dict):
+        return "invalid_result"
+    if (d.get("delivery"), d.get("change")) != (delivery, change):
+        return "wrong_request"
+    status = d.get("status")
+    source = d.get("source_number")
+    wh, wh_change = d.get("warehouse_number"), d.get("warehouse_change")
+    if type(source) is not int:
+        return "invalid_result"
+    if status == "unverified":
+        return "destination_unverified" if wh is None and wh_change is None else "invalid_result"
+    if type(wh) is not int or not isinstance(wh_change, str) or not wh_change:
+        return "invalid_result"
+    expected = "different" if wh != source else (
+        "confirmed" if wh_change == change else "value_only"
+    )
+    return status if status == expected else "inconsistent_result"
+
+
+fields = {
+    "delivery": "D204", "change": "C8", "source_number": 24,
+    "warehouse_number": 24, "warehouse_change": "C8",
+    "status": "confirmed",
+}
+ok = Reply("complete", False, fields)
+
+def data(**changes):
+    return replace(ok, data={**fields, **changes})
+
+
+def check(reply):
+    return interpret("D204", "C8", reply)
+
+
+assert check(ok) == "confirmed"
+assert check(replace(ok, outcome="input_required")) == "await_input"
+assert check(replace(ok, outcome="protocol_error")) == "no_usable_reply"
+assert check(replace(ok, outcome="time_out")) == "no_usable_reply"
+assert check(replace(ok, is_error=True)) == "tool_error"
+assert check(replace(ok, data=None)) == "invalid_result"
+assert check(data(delivery="D205")) == "wrong_request"
+assert check(data(change="C7")) == "wrong_request"
+assert check(data(warehouse_number=42, status="different")) == "different"
+assert check(data(warehouse_change="C7", status="value_only")) == "value_only"
+assert check(data(warehouse_change="C7")) == "inconsistent_result"
+assert check(data(warehouse_number=None, warehouse_change=None,
+                  status="unverified")) == "destination_unverified"
+assert check(data(warehouse_number=None, warehouse_change=None)) == "invalid_result"
+assert check(data(source_number=True)) == "invalid_result"
+print("Fourteen result-boundary checks passed")
+~~~
+
+Try removing the check for the execution error, the comparison with the request, or the conditional check of the reported status. Each change should allow a misleading answer in at least one case. The exercise tests application-level interpretation of an already received reply. It does not demonstrate authorization, real SDK validation, a fresh observation or the correctness of the upstream service. In a real implementation, reject malformed results at the client boundary, carry observation identifiers and timestamps, and use a trusted adapter and service for the actual evidence.
+
 ## Update log
 
 <ul class="ai-lesson-log" role="list" aria-labelledby="update-log">
+  <li><time datetime="2026-12-30">2026-12-30</time><span>Introduced the API, host, MCP client, server, tool schema, runner and sandbox before the case. Added a response-boundary exercise for communication, tool and business outcomes, with the dated MCP 2026-07-28 source. No real model or MCP deployment tested.</span></li>
   <li><time datetime="2026-12-29">2026-12-29</time><span>Explained why a verified witness and a complete search require different coverage. Added a bounded pagination exercise and documented the limits of consistent views.</span></li>
   <li><time datetime="2026-12-24">2026-12-24</time><span>Reworked the read-aloud narrative for the solo episode; retained the practical lesson and stable URL. <a href="https://github.com/dkharlanau/dkharlanau.github.io/pull/740">Publication record</a>.</span></li>
   <li><time datetime="2026-12-22">2026-12-22</time><span>Added a Python preview exercise that catches an unintended write or notification.</span></li>

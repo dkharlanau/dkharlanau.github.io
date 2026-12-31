@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="440" height="660" viewBox="0 0 360 540" role="img" aria-labelledby="title desc">
+<title id="title">One business tool, three result checks</title>
+<desc id="desc">The host with a language model and client sends a checked tool call to an MCP server adapter. A business service reads source, monitor and warehouse. On return the host distinguishes communication, tool outcome and business evidence.</desc>
+<defs><marker id="a" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0L7 3.5L0 7Z" fill="#315b90"/></marker></defs>
+<rect width="360" height="540" rx="15" fill="#f1f5fb"/>
+<g font-family="system-ui,sans-serif" fill="#16345b" text-anchor="middle">
+<text x="180" y="28" font-size="20" font-weight="700">One business tool</text>
+<rect x="20" y="42" width="320" height="102" rx="10" fill="#dceafa" stroke="#739ccc"/>
+<text x="180" y="65" font-size="18" font-weight="700">Host application</text>
+<rect x="32" y="77" width="132" height="48" rx="7" fill="#fff" stroke="#739ccc"/>
+<text x="98" y="96" font-size="16" font-weight="700">LLM</text><text x="98" y="114" font-size="14">Propose a tool</text>
+<path d="M164 101H191" stroke="#315b90" stroke-width="2" marker-end="url(#a)"/>
+<rect x="196" y="77" width="132" height="48" rx="7" fill="#fff" stroke="#739ccc"/>
+<text x="262" y="96" font-size="16" font-weight="700">MCP client</text><text x="262" y="114" font-size="14">Checked call</text>
+<path d="M262 144V165" stroke="#315b90" stroke-width="2" marker-end="url(#a)"/>
+<rect x="126" y="170" width="202" height="49" rx="9" fill="#fff" stroke="#739ccc"/><text x="227" y="190" font-size="17" font-weight="700">MCP server</text><text x="227" y="208" font-size="14">Tool adapter</text>
+<path d="M227 219V238" stroke="#315b90" stroke-width="2" marker-end="url(#a)"/>
+<rect x="32" y="243" width="296" height="87" rx="10" fill="#d7eee6" stroke="#78ab97"/><text x="180" y="265" font-size="17" font-weight="700">Business service</text>
+<g font-size="14"><rect x="42" y="277" width="80" height="38" rx="6" fill="#fff" stroke="#78ab97"/><text x="82" y="301">Source</text>
+<rect x="140" y="277" width="80" height="38" rx="6" fill="#fff" stroke="#78ab97"/><text x="180" y="301">Monitor</text>
+<rect x="238" y="277" width="80" height="38" rx="6" fill="#fff" stroke="#78ab97"/><text x="278" y="301">Warehouse</text></g>
+<path d="M180 330V351" stroke="#315b90" stroke-width="2" marker-end="url(#a)"/>
+<rect x="32" y="356" width="296" height="137" rx="10" fill="#fff" stroke="#739ccc"/>
+<text x="180" y="378" font-size="17" font-weight="700">Host checks the reply</text>
+<g font-size="15" text-anchor="start"><text x="48" y="404" font-weight="700">1. Communication</text><text x="48" y="425" font-weight="700">2. Tool outcome</text><text x="48" y="446" font-weight="700">3. Business evidence</text>
+<text x="48" y="473" font-size="14">Unknown ≠ confirmed</text></g>
+<path d="M32 424H12V95H20" fill="none" stroke="#315b90" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#a)"/>
+<text x="180" y="520" font-size="15" font-weight="700">Return only what is established.</text>
+</g>
+</svg>
