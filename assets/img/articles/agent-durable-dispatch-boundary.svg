@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="440" height="680" viewBox="0 0 360 556" role="img" aria-labelledby="title desc">
+  <title id="title">Accept, dispatch, finish</title>
+  <desc id="desc">Accept request; commit job and outbox together; relay notice to the queue; dispatcher claims current attempt in job store; worker runs agent and tools; hook conditionally completes the attempt in the job store. Repeated notice does not grant authority.</desc>
+  <defs><marker id="arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0L7 3.5L0 7Z" fill="#315b90"/></marker></defs>
+  <rect width="360" height="556" rx="15" fill="#f1f5fb"/>
+  <g font-family="system-ui,sans-serif" text-anchor="middle" fill="#16345b">
+  <text x="180" y="27" font-size="21" font-weight="700">Accept · dispatch · finish</text>
+  <rect x="57" y="43" width="246" height="48" rx="8" fill="#fff" stroke="#90a9ce"/>
+  <text x="180" y="63" font-size="18" font-weight="700">Application</text><text x="180" y="81" font-size="15">Accept the request</text>
+  <path d="M180 91V109" stroke="#315b90" stroke-width="2" marker-end="url(#arrow)"/>
+  <rect x="14" y="114" width="332" height="106" rx="10" fill="#dceafa" stroke="#739ccc"/>
+  <text x="180" y="135" font-size="16" font-weight="700">One transaction</text>
+  <rect x="24" y="145" width="146" height="51" rx="7" fill="#fff" stroke="#739ccc"/><text x="97" y="165" font-size="17" font-weight="700">Job store</text><text x="97" y="183" font-size="15">ID · waiting</text>
+  <rect x="190" y="145" width="146" height="51" rx="7" fill="#fff" stroke="#739ccc"/><text x="263" y="165" font-size="17" font-weight="700">Outbox</text><text x="263" y="183" font-size="15">ID · pending</text>
+  <text x="180" y="213" font-size="14" font-weight="600">Both saved, or neither</text>
+  <path d="M263 220V238" stroke="#315b90" stroke-width="2" marker-end="url(#arrow)"/>
+  <rect x="128" y="243" width="208" height="49" rx="8" fill="#fff" stroke="#739ccc"/>
+  <text x="232" y="263" font-size="18" font-weight="700">Relay → queue</text><text x="232" y="282" font-size="15">Notice may repeat</text>
+  <path d="M232 292V310" stroke="#315b90" stroke-width="2" marker-end="url(#arrow)"/>
+  <rect x="128" y="315" width="208" height="49" rx="8" fill="#fff" stroke="#739ccc"/>
+  <text x="232" y="335" font-size="17" font-weight="700">Dispatcher</text><text x="232" y="354" font-size="15">Claim + lease</text>
+  <path d="M128 339H76V197" fill="none" stroke="#315b90" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#arrow)"/>
+  <rect x="34" y="253" width="83" height="39" rx="6" fill="#f1f5fb"/>
+  <text x="75" y="269" font-size="14" font-weight="600">Read and</text><text x="75" y="285" font-size="14" font-weight="600">claim job</text>
+  <path d="M232 364V382" stroke="#315b90" stroke-width="2" marker-end="url(#arrow)"/>
+  <rect x="128" y="387" width="208" height="49" rx="8" fill="#fff" stroke="#739ccc"/>
+  <text x="232" y="407" font-size="18" font-weight="700">Worker</text><text x="232" y="426" font-size="15">Harness · LLM · tool</text>
+  <path d="M232 436V454" stroke="#315b90" stroke-width="2" marker-end="url(#arrow)"/>
+  <rect x="128" y="459" width="208" height="49" rx="8" fill="#d7eee6" stroke="#78ab97"/>
+  <text x="232" y="479" font-size="18" font-weight="700">Save hook</text><text x="232" y="498" font-size="15">Conditional result</text>
+  <path d="M128 483H27V197" fill="none" stroke="#315b90" stroke-width="2" marker-end="url(#arrow)"/>
+  <rect x="36" y="419" width="86" height="40" rx="6" fill="#f1f5fb"/>
+  <text x="79" y="435" font-size="14" font-weight="600">Reject old</text><text x="79" y="451" font-size="14" font-weight="600">attempt</text>
+  <text x="180" y="538" font-size="16" font-weight="700">A notice is not authority.</text>
+  </g>
+</svg>

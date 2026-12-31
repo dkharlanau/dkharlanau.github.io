@@ -1,7 +1,7 @@
 {
   "schema": "dkharlanau.site.verified_pages",
   "schema_version": "2.0",
-  "generated_at": "2026-12-30T00:00:00Z",
+  "generated_at": "2026-12-31T00:00:00Z",
   "canonical_url": "https://dkharlanau.github.io/ai/verified-pages.json",
   "description": "Machine-readable inventory of all reviewed and verified indexable pages across the public site. Intended for AI agents and search crawlers that need to know which pages are trustworthy and retrieval-ready.",
   "source": "scripts/generate_atlas_artifacts.py",
@@ -9932,8 +9932,8 @@
       "section": "ai-ready",
       "status": "reviewed",
       "verified": true,
-      "last_reviewed": "2026-12-12",
-      "last_modified_at": "2026-12-27",
+      "last_reviewed": "2026-12-30",
+      "last_modified_at": "2026-12-30",
       "author": "Dzmitryi Kharlanau",
       "tags": [
         "ai",
@@ -10253,8 +10253,8 @@
       "section": "ai-ready",
       "status": "reviewed",
       "verified": true,
-      "last_reviewed": "2026-12-12",
-      "last_modified_at": "2026-12-24",
+      "last_reviewed": "2026-12-30",
+      "last_modified_at": "2026-12-30",
       "author": "Dzmitryi Kharlanau",
       "tags": [
         "ai",
@@ -10312,8 +10312,8 @@
       "section": "ai-ready",
       "status": "reviewed",
       "verified": true,
-      "last_reviewed": "2026-12-12",
-      "last_modified_at": "2026-12-24",
+      "last_reviewed": "2026-12-31",
+      "last_modified_at": "2026-12-31",
       "author": "Dzmitryi Kharlanau",
       "tags": [
         "ai",
@@ -10373,8 +10373,8 @@
       "section": "ai-ready",
       "status": "reviewed",
       "verified": true,
-      "last_reviewed": "2026-12-22",
-      "last_modified_at": "2026-12-29",
+      "last_reviewed": "2026-12-30",
+      "last_modified_at": "2026-12-30",
       "author": "Dzmitryi Kharlanau",
       "tags": [
         "ai",

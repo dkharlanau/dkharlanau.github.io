@@ -8,11 +8,11 @@ status: reviewed
 verified: true
 robots: index,follow
 sitemap: true
-last_reviewed: 2026-12-12
+last_reviewed: 2026-12-31
 evidence_review_mode: selective_or_heuristic
-review_method: "Agent page-level editorial review: Review system bottlenecks, shared playbooks and end-to-end value measurement; no productivity guarantee. Original recordings were not independently rechecked; no live SAP or vendor experiment claimed."
+review_method: "2026-12-31 manuscript and local flow-accounting example reviewed against DORA work visibility and Kanban Guide flow definitions. Agent page-level editorial review: Review system bottlenecks, shared playbooks and end-to-end value measurement; no productivity guarantee. Original recordings were not independently rechecked; no live SAP or vendor experiment claimed."
 search_intent: "scale AI adoption from individual consultant to SAP delivery team"
-last_modified_at: 2026-12-24
+last_modified_at: 2026-12-31
 hide_global_cta: true
 tags: [ai, video-learning, architecture, sap, evaluation]
 career_impact: mapped
@@ -45,6 +45,20 @@ semantic_links:
 ---
 # One Consultant Gets Faster. Why Does the Team Still Work the Same?
 
+**Principle: optimize the flow of accepted work, not the speed of producing individual outputs.** Saving time on one step is valuable if it removes a constraint on something the organization actually needs. Otherwise we may produce a growing queue of unfinished work.
+
+Think about a small workshop. One station prepares wooden parts and another checks them before they leave the building. The first station buys a faster machine. Now it produces twice as many parts each hour, but the second station can still check only the same number. The owner may see a very busy workshop and many impressive piles of parts. The customer sees no improvement in delivery.
+
+The same problem can happen when a team introduces AI. A large language model, or LLM, generates text or code from instructions and context. An agent uses the model together with tools, such as a connector to an issue tracker or a read-only business API. The surrounding application manages access, records tool results and decides what happens next. These are useful capabilities. They are not yet a delivery process.
+
+A value stream is the sequence of activities through which a request becomes something useful for someone else. It includes preparation, waiting, decisions, corrections and handoffs. A work item is the unit we follow through that stream. In a support process it could be one investigation. Define its start and finish before measuring it. If we change the definition halfway through a pilot, the comparison no longer tells us what we think it does.
+
+A team's throughput describes how many work items complete within a period. Work in progress describes items that have started but have not reached the defined finish. A backlog can include requests that have arrived but have not started. These terms depend on the boundary we choose. For our investigation example, I'll use a wider measure called open cases: everything received and not currently accepted. Some of those cases may be waiting for someone to start.
+
+A bottleneck is the constraint that limits the flow through the system. It might be a person who can review only a certain number of cases, a slow source system, a decision that waits for approval, or an unnecessarily complicated process. The intervention depends on the real constraint. A faster model is one option, not the default answer.
+
+The architecture therefore needs more than a prompt and a chat window. It needs a work item with a stable identity, an agreed path through the workflow, a way to retrieve reliable evidence, a definition of acceptance, and a record of those events. Then we can ask a useful question: does the assistant make that path better for the people who depend on the result?
+
 ## The diagnosis that saved thirty minutes and waited overnight
 
 A consultant used to spend forty minutes preparing the first diagnosis of an integration incident. With an AI assistant, the draft is ready after ten minutes. At last, we have a measurable improvement.
@@ -62,6 +76,12 @@ Both clocks can tell us something useful. The first is a measure of part of the 
 We also need to define a usable handoff. For our integration incident, the support team might need the customer record, reference to the relevant change or message, the observed destination state, and an appropriate next step.
 
 If the receiving system is unavailable, a good diagnosis might say exactly which evidence is missing and which owner can investigate it. That is a useful handoff, even though the underlying business issue remains unresolved. We should distinguish the accepted investigation result from an update that has actually reached its destination.
+
+Let's make the architecture concrete. The incident arrives in a ticket system. A task-oriented read service retrieves the relevant message and the destination record, using the access assigned to the incident team. A deterministic check compares the returned identifiers with the ticket. The agent passes the observations to the LLM for an explanation, and the harness keeps the references so that the reviewer can inspect them.
+
+If the message is missing, the service must represent absence or uncertainty rather than quietly supplying a similar message. The model may explain why the evidence is insufficient. The application does not mark the investigation accepted until a reviewer, or an explicitly authorized automated check, confirms the defined standard. Any action that modifies a business document is a separate operation with its own policy.
+
+This is a reusable task rather than a personal collection of clever prompts. The next consultant gets the same evidence contract, the same checks and the same way to handle uncertainty. The model can change without forcing the organization to invent its support process again.
 
 Where could a model help? It might organize the permitted incident notes, interpret an unfamiliar error or make the evidence easier for the next person to understand. Ordinary code can verify known record identifiers and retrieve agreed observations. The support reviewer decides whether the findings meet the accepted standard. The process owner determines what should happen to the affected business records.
 
@@ -87,6 +107,16 @@ If we measure only the time taken for the one accepted AI-supported case, the ne
 
 This is a reason to measure both elapsed time and the number of accepted results, including the cases still open at a defined observation point. Important errors, such as using the wrong customer record, should also be visible independently of the averages.
 
+There is another trap when we measure a team over several days. A ticket can be accepted in the morning and reopened in the afternoon because the evidence turns out to refer to the wrong change. A dashboard that counts every acceptance event can report two completed items when the same case is accepted twice. That is a different measure from the number of cases currently accepted.
+
+A practical solution is to keep a small flow ledger. Record each relevant event with a stable event identifier, the case identifier, time, type of transition and evidence reference. An accepted event moves one open case to the accepted state. A reopened event moves the same case back. A duplicate delivery of an event must not create another transition. Decide how to account for other exits, such as a withdrawn request. They may reduce the open count, but they do not represent successful investigations.
+
+We can reconcile the work at the end of a measurement period. Start with the open cases at the beginning. Add new arrivals and cases reopened during the period. Subtract valid acceptances and any other separately defined exits. The remainder should match the open cases at the end. This is simple accounting, not a prediction about how fast the team will work.
+
+Suppose we begin a review window with four open investigations and one earlier accepted investigation. Three new cases arrive. The team accepts two, but the previously accepted case is reopened. We should end with six open investigations. The team performed two acceptance actions, yet the net accepted population increased by just one. Neither number is wrong. They answer different questions.
+
+In the local example after the spoken lesson, we reconstruct those transitions from events and reject a repeated acceptance, unless the case was genuinely reopened first. We also ignore an exact duplicate event and exclude events beyond the observation cutoff. This prevents a retry of an export from inflating the report. A real export must establish the opening state and the completeness of the event stream. Without those, the accounting can be internally consistent and still describe only part of what happened.
+
 Now consider two other situations. In the first, an assistant reduces drafting time by thirty minutes, but the reviewer spends twenty additional minutes looking for evidence. The active work has moved around the team. We need to improve the handoff. In the second, preparation and review both take only a few minutes, yet tickets wait until a weekly scheduled meeting. A better model would not solve that waiting time. We should discuss when review is available and whether the work can arrive in smaller batches.
 
 Notice how the same observation, faster AI-assisted drafting, can lead to completely different next decisions.
@@ -102,6 +132,12 @@ Suppose we test a template and a deterministic check of the customer and change 
 The next observation might show that the biggest delay is no longer preparation at all. It is the time the cases spend waiting for a reviewer. Continuing to optimize the preparation step may be less valuable than addressing the review schedule.
 
 This is a useful idea from systems thinking: the performance of one component matters in relation to the flow of work it contributes to. The fastest component may not be the one that determines how quickly a useful outcome arrives.
+
+There is also a financial question. Count the effort of the people preparing and reviewing the work, the model and tool calls, the maintenance of the shared workflow and any additional investigation that the assistant creates. If the same money now produces more useful accepted results under the same quality standard, that may be an improvement. If one pays for a subscription while another person spends extra time checking unreliable output, the subscription price alone tells very little.
+
+One useful unit is the total cost of the pilot divided by the number of accepted results within its defined scope. If there are no accepted results, the cost per accepted result is undefined, not zero. Keep the open work and costs visible alongside the ratio. Never treat the model's response count as the number of successful cases. Do not assume a lower measured cost immediately becomes cash savings: time released from one task may be spent elsewhere, or it may be needed to deal with existing demand.
+
+The team must also decide what to do with new capacity. If review is the constraint, limit how many new drafts enter the review queue while it is full. A shared workflow can expose which items wait, what evidence is missing and who owns the next step. The number of permitted open review items should be based on observed workload and adjusted with the people who do that work, not selected by the LLM.
 
 I would be careful about generalizing the findings of a small trial. Different teams have different incident types, access restrictions, experience and review processes. A result on a few familiar cases can justify another bounded experiment. It does not establish savings across the company. Keep the assumptions visible, and don't expand a capability if critical errors or missing evidence are increasing.
 
@@ -230,6 +266,100 @@ As a negative control, change `if marked and evidence_ok:` to `if marked:` and r
 
 For a real comparison, export basic ticket events to a spreadsheet or a small script. Use the same case types and window for both approaches, then check a sample of approvals against their evidence. Record rework and cases that are still waiting. The [DORA guide to work visibility](https://dora.dev/capabilities/work-visibility-in-value-stream/) explains how to examine upstream and downstream steps together.
 
+### Reconcile the flow before trusting the dashboard
+
+The earlier exercise compares a fixed cohort at one deadline. This example reconstructs the open and accepted case sets from a small chronological event stream. It covers only arrivals, evidence-approved acceptance and reopenings. There are no cancellations, transfers or withdrawals in this fixture. The opening snapshot must describe the same boundary as the events. Every event is already normalized and ordered by its source; the timestamps in minutes are illustrative. The example does not establish the completeness of a real ticket export.
+
+Save as `flow_ledger.py` and run `python3 flow_ledger.py`.
+
+~~~python
+from dataclasses import dataclass
+
+
+@dataclass(frozen=True)
+class Event:
+    event_id: str
+    minute: int
+    case: str
+    kind: str
+    evidence_ok: bool = False
+
+
+def reconcile(opening, accepted_before, events, cutoff):
+    opened = set(opening)
+    accepted = set(accepted_before)
+    if opened & accepted:
+        raise ValueError("Overlapping opening states")
+    seen = {}
+    arrivals = completions = reopenings = 0
+    previous_minute = -1
+    for e in events:
+        if e.event_id in seen:
+            if seen[e.event_id] != e:
+                raise ValueError("Conflicting event identity")
+            continue
+        if e.minute < previous_minute:
+            raise ValueError("Events not ordered")
+        previous_minute = e.minute
+        if e.minute > cutoff:
+            break
+        seen[e.event_id] = e
+        if e.kind == "arrival" and e.case not in opened | accepted:
+            opened.add(e.case)
+            arrivals += 1
+        elif (e.kind == "accepted" and e.case in opened
+              and e.evidence_ok):
+            opened.remove(e.case)
+            accepted.add(e.case)
+            completions += 1
+        elif e.kind == "reopened" and e.case in accepted:
+            accepted.remove(e.case)
+            opened.add(e.case)
+            reopenings += 1
+        else:
+            raise ValueError("Invalid transition or missing evidence")
+
+    assert len(opened) == len(opening) + arrivals + reopenings - completions
+    assert len(accepted) == len(accepted_before) + completions - reopenings
+    return opened, accepted, (arrivals, completions, reopenings)
+
+
+opening = {"A", "B", "C", "D"}
+accepted_before = {"X"}
+e = [
+    Event("1", 1, "E", "arrival"),
+    Event("2", 2, "F", "arrival"),
+    Event("3", 3, "G", "arrival"),
+    Event("4", 4, "A", "accepted", True),
+    Event("5", 5, "B", "accepted", True),
+    Event("6", 6, "X", "reopened"),
+    Event("7", 11, "C", "accepted", True),
+]
+expected = ({"C", "D", "E", "F", "G", "X"}, {"A", "B"}, (3, 2, 1))
+assert reconcile(opening, accepted_before, e, 10) == expected
+assert reconcile(opening, accepted_before, e[:5] + [e[4]] + e[5:], 10) == expected
+assert reconcile(opening, accepted_before, e, 0) == (opening, accepted_before, (0, 0, 0))
+assert reconcile(opening, accepted_before, e, 11)[2] == (3, 3, 1)
+reaccepted = e[:6] + [Event("8", 7, "X", "accepted", True)]
+assert reconcile(opening, accepted_before, reaccepted, 10)[2] == (3, 3, 1)
+
+invalid = [
+    Event("8", 7, "C", "accepted"),       # No evidence.
+    Event("8", 7, "A", "accepted", True), # Already accepted.
+    Event("5", 7, "C", "accepted", True), # Conflicting event ID.
+    Event("8", 7, "Z", "reopened"),       # Unknown case.
+]
+for bad in invalid:
+    try:
+        reconcile(opening, accepted_before, e[:6] + [bad], 10)
+    except ValueError:
+        continue
+    raise AssertionError("Invalid event accepted")
+print("Nine flow-ledger checks passed.")
+~~~
+
+With the agreed cutoff, six cases remain open. The accepted population is two, compared with one when the period started. The three totals describe transitions, not three distinct new completions. The next acceptance of a reopened case is valid, but a repeated acceptance without a reopening is not. For a real system, also define event ordering when times are equal, validate the entire input before stopping at the first future event, determine how to handle late events and incomplete exports, and separate withdrawn work from completed work. The [Kanban Guide](https://kanbanguides.org/the-kanban-guide/) describes workflow boundaries and flow metrics; the ledger above is a tailored accounting exercise, not a standard Kanban metric or a measured productivity study.
+
 ## A 30-day experiment
 
 Choose **one repeated team problem**, not five AI products. For example, preparing a diagnostic response to a failed master-data replication.
@@ -251,6 +381,7 @@ Related: [Business AI](/labs/business-ai/) · [Decision Design](/ddd/) · [Talk 
 ## Update log
 
 <ul class="ai-lesson-log" role="list" aria-labelledby="update-log">
+  <li><time datetime="2026-12-31">2026-12-31</time><span>Explained value stream, work items, bottlenecks and agent architecture before the case; added local flow accounting with reopened cases and duplicate events.</span></li>
   <li><time datetime="2026-12-24">2026-12-24</time><span>Reworked the read-aloud narrative for the solo episode; retained the practical lesson and stable URL. <a href="https://github.com/dkharlanau/dkharlanau.github.io/pull/740">Publication record</a>.</span></li>
   <li><time datetime="2026-12-19">2026-12-19</time><span>Separated model, service and reviewer responsibilities. Added a local exercise that measures accepted diagnoses, reviewer effort and cases still waiting at the cutoff.</span></li>
   <li><time datetime="2026-12-18">2026-12-18</time><span>Expanded the spoken lesson with a handoff case and a team pilot that measures review effort and time to acceptance.</span></li>

@@ -1,7 +1,7 @@
 {
   "schema": "dkharlanau.markdown_clusters",
   "schema_version": "1.0",
-  "generated_at": "2026-12-30T00:00:00Z",
+  "generated_at": "2026-12-31T00:00:00Z",
   "canonical_url": "https://dkharlanau.github.io/ai/markdown-clusters.json",
   "source": "scripts/generate_atlas_artifacts.py",
   "description": "Cluster-aware Markdown inventory for AI search routing. Readiness is structural; retrieval eligibility still requires the repository's reviewed, verified, indexable policy.",
@@ -34152,7 +34152,7 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 40485,
+        "body_characters": 46365,
         "heading_count": 16,
         "headings": [
           "The problem: a good answer can disappear",
@@ -34163,16 +34163,16 @@
           "Build it: one worker and one database",
           "Speak it through",
           "Practice: give a recovered job only one current owner",
+          "Recover an accepted job that was never dispatched",
           "Separate three layers",
           "A safe enterprise architecture",
           "Four checks for an agent platform",
           "Stop the worker one line earlier",
           "Resume the job under the rules it started with",
           "After listening: test the upgrade and the rollback",
-          "A late update is not the latest state",
-          "After listening: replay the status messages"
+          "A late update is not the latest state"
         ],
-        "internal_link_count": 4,
+        "internal_link_count": 5,
         "decision": "ready",
         "reason": "Markdown has the minimum title, description, permalink, heading, and substantive-content signals.",
         "indexable": true,
@@ -35081,8 +35081,8 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 21897,
-        "heading_count": 10,
+        "body_characters": 32047,
+        "heading_count": 11,
         "headings": [
           "Forty orders and one tempting button",
           "Give the agent the decision and its limits",
@@ -35092,6 +35092,7 @@
           "SAP example: a one-field change with hidden consequences",
           "Compact decision record",
           "A 40-minute practice loop",
+          "Enforce current intent at the write boundary",
           "Leave it alone is not the same as clear it",
           "Update log"
         ],
@@ -35240,8 +35241,8 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 13497,
-        "heading_count": 10,
+        "body_characters": 25749,
+        "heading_count": 11,
         "headings": [
           "The diagnosis that saved thirty minutes and waited overnight",
           "Compare work under the same review standard",
@@ -35251,6 +35252,7 @@
           "Three patterns that scale better than private prompts",
           "The architecture is also an operating model",
           "A 15-minute exercise: measure the handoff",
+          "Reconcile the flow before trusting the dashboard",
           "A 30-day experiment",
           "Update log"
         ],
@@ -35407,11 +35409,12 @@
         "permalink_present": true,
         "h1_present": true,
         "substantive": true,
-        "body_characters": 31919,
-        "heading_count": 13,
+        "body_characters": 40341,
+        "heading_count": 15,
         "headings": [
           "The address that reached the monitor, not the warehouse",
           "Follow one request through the system",
+          "Three meanings of a successful response",
           "A search result is not a complete search",
           "Know when a fixed tool is too narrow",
           "Speak it through",
@@ -35422,6 +35425,7 @@
           "A preview must not send anything",
           "After listening: test both places a change can escape",
           "After listening: distinguish a witness from a complete search",
+          "Verify the tool result before asking the model to explain it",
           "Update log"
         ],
         "internal_link_count": 3,
