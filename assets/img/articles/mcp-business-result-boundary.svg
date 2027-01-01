@@ -1,30 +1,56 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="440" height="660" viewBox="0 0 360 540" role="img" aria-labelledby="title desc">
-<title id="title">One business tool, three result checks</title>
-<desc id="desc">The host with a language model and client sends a checked tool call to an MCP server adapter. A business service reads source, monitor and warehouse. On return the host distinguishes communication, tool outcome and business evidence.</desc>
-<defs><marker id="a" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0L7 3.5L0 7Z" fill="#315b90"/></marker></defs>
-<rect width="360" height="540" rx="15" fill="#f1f5fb"/>
-<g font-family="system-ui,sans-serif" fill="#16345b" text-anchor="middle">
-<text x="180" y="28" font-size="20" font-weight="700">One business tool</text>
-<rect x="20" y="42" width="320" height="102" rx="10" fill="#dceafa" stroke="#739ccc"/>
-<text x="180" y="65" font-size="18" font-weight="700">Host application</text>
-<rect x="32" y="77" width="132" height="48" rx="7" fill="#fff" stroke="#739ccc"/>
-<text x="98" y="96" font-size="16" font-weight="700">LLM</text><text x="98" y="114" font-size="14">Propose a tool</text>
-<path d="M164 101H191" stroke="#315b90" stroke-width="2" marker-end="url(#a)"/>
-<rect x="196" y="77" width="132" height="48" rx="7" fill="#fff" stroke="#739ccc"/>
-<text x="262" y="96" font-size="16" font-weight="700">MCP client</text><text x="262" y="114" font-size="14">Checked call</text>
-<path d="M262 144V165" stroke="#315b90" stroke-width="2" marker-end="url(#a)"/>
-<rect x="126" y="170" width="202" height="49" rx="9" fill="#fff" stroke="#739ccc"/><text x="227" y="190" font-size="17" font-weight="700">MCP server</text><text x="227" y="208" font-size="14">Tool adapter</text>
-<path d="M227 219V238" stroke="#315b90" stroke-width="2" marker-end="url(#a)"/>
-<rect x="32" y="243" width="296" height="87" rx="10" fill="#d7eee6" stroke="#78ab97"/><text x="180" y="265" font-size="17" font-weight="700">Business service</text>
-<g font-size="14"><rect x="42" y="277" width="80" height="38" rx="6" fill="#fff" stroke="#78ab97"/><text x="82" y="301">Source</text>
-<rect x="140" y="277" width="80" height="38" rx="6" fill="#fff" stroke="#78ab97"/><text x="180" y="301">Monitor</text>
-<rect x="238" y="277" width="80" height="38" rx="6" fill="#fff" stroke="#78ab97"/><text x="278" y="301">Warehouse</text></g>
-<path d="M180 330V351" stroke="#315b90" stroke-width="2" marker-end="url(#a)"/>
-<rect x="32" y="356" width="296" height="137" rx="10" fill="#fff" stroke="#739ccc"/>
-<text x="180" y="378" font-size="17" font-weight="700">Host checks the reply</text>
-<g font-size="15" text-anchor="start"><text x="48" y="404" font-weight="700">1. Communication</text><text x="48" y="425" font-weight="700">2. Tool outcome</text><text x="48" y="446" font-weight="700">3. Business evidence</text>
-<text x="48" y="473" font-size="14">Unknown ≠ confirmed</text></g>
-<path d="M32 424H12V95H20" fill="none" stroke="#315b90" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#a)"/>
-<text x="180" y="520" font-size="15" font-weight="700">Return only what is established.</text>
-</g>
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="706" viewBox="0 0 480 706" role="img" aria-labelledby="title desc">
+  <title id="title">How a delivery check travels and returns</title>
+  <desc id="desc">A support analyst asks the host. The model proposes the call. The host checks it and its MCP client communicates with the server adapter. The business service checks access, reads the order, integration monitor and warehouse, and compares evidence. The reply returns on the same path. The host checks communication, tool outcome and business evidence.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="8" markerHeight="8" refX="6.2" refY="4" orient="auto-start-reverse" markerUnits="userSpaceOnUse">
+      <path d="M0 0 8 4 0 8Z" fill="#38536f"/>
+    </marker>
+  </defs>
+  <rect width="480" height="706" rx="22" fill="#f4f7fb"/>
+  <g font-family="system-ui, sans-serif" text-anchor="middle" fill="#172b43">
+    <rect x="91" y="22" width="298" height="65" rx="13" fill="#fff" stroke="#8b9caf"/>
+    <text x="240" y="49" font-size="19" font-weight="700">Support analyst</text>
+    <text x="240" y="71" font-size="15">Checks a delivery and a change</text>
+
+    <rect x="30" y="111" width="420" height="205" rx="17" fill="#e7effd" stroke="#8aa5c7"/>
+    <text x="240" y="141" font-size="21" font-weight="700">Host application</text>
+    <rect x="52" y="158" width="166" height="64" rx="10" fill="#fff" stroke="#8aa5c7"/>
+    <text x="135" y="185" font-size="18" font-weight="700">Language model</text>
+    <text x="135" y="207" font-size="15">Proposes the call</text>
+    <rect x="262" y="158" width="166" height="64" rx="10" fill="#fff" stroke="#8aa5c7"/>
+    <text x="345" y="185" font-size="18" font-weight="700">MCP client</text>
+    <text x="345" y="207" font-size="15">Sends the checked call</text>
+    <rect x="52" y="237" width="376" height="60" rx="10" fill="#fff" stroke="#8aa5c7"/>
+    <text x="240" y="261" font-size="17" font-weight="700">Host checks the reply before use</text>
+    <text x="240" y="283" font-size="15">Communication · tool outcome · business evidence</text>
+
+    <rect x="86" y="369" width="308" height="66" rx="13" fill="#fff" stroke="#8b9caf"/>
+    <text x="240" y="396" font-size="19" font-weight="700">MCP server adapter</text>
+    <text x="240" y="418" font-size="15">Routes the request and returns the result</text>
+
+    <rect x="57" y="469" width="366" height="82" rx="14" fill="#dceee7" stroke="#74a294"/>
+    <text x="240" y="500" font-size="20" font-weight="700">Business service</text>
+    <text x="240" y="525" font-size="15">Checks access, then compares evidence</text>
+
+    <rect x="25" y="612" width="130" height="66" rx="11" fill="#fff" stroke="#74a294"/>
+    <text x="90" y="639" font-size="17" font-weight="700">Order system</text>
+    <text x="90" y="661" font-size="14">Requested change</text>
+    <rect x="175" y="612" width="130" height="66" rx="11" fill="#fff" stroke="#74a294"/>
+    <text x="240" y="639" font-size="17" font-weight="700">Monitor</text>
+    <text x="240" y="661" font-size="14">Message event</text>
+    <rect x="325" y="612" width="130" height="66" rx="11" fill="#fff" stroke="#74a294"/>
+    <text x="390" y="639" font-size="17" font-weight="700">Warehouse</text>
+    <text x="390" y="661" font-size="14">Observed address</text>
+
+    <g fill="none" stroke="#38536f" stroke-width="2">
+      <path d="M240 89V108" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
+      <path d="M223 190H254" marker-end="url(#arrow)"/>
+      <path d="M240 320V365" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
+      <path d="M240 439V465" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
+      <path d="M240 554V607" marker-end="url(#arrow)"/>
+      <path d="M240 579H90V607" marker-end="url(#arrow)"/>
+      <path d="M240 579H390V607" marker-end="url(#arrow)"/>
+    </g>
+    <text x="256" y="349" text-anchor="start" font-size="15" fill="#38536f">Tool request and reply</text>
+  </g>
 </svg>

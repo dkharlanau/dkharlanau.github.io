@@ -1,7 +1,7 @@
 {
   "schema": "dkharlanau.site.verified_pages",
   "schema_version": "2.0",
-  "generated_at": "2026-12-31T00:00:00Z",
+  "generated_at": "2027-01-01T00:00:00Z",
   "canonical_url": "https://dkharlanau.github.io/ai/verified-pages.json",
   "description": "Machine-readable inventory of all reviewed and verified indexable pages across the public site. Intended for AI agents and search crawlers that need to know which pages are trustworthy and retrieval-ready.",
   "source": "scripts/generate_atlas_artifacts.py",
@@ -10368,13 +10368,13 @@
     {
       "url": "https://dkharlanau.github.io/labs/ai-ready/video-lessons/work-oriented-mcp-and-code-mode/",
       "title": "Stop Exposing Every API Method as an Agent Tool",
-      "description": "Practical AI Engineer lesson on MCP design, code mode, tool composition, sandboxes. Source-based insights, SAP decisions and an exercise.",
+      "description": "Design a read-only MCP tool for a corporate delivery case. Separate tool execution from business evidence and choose when to use bounded code mode.",
       "type": "labs",
       "section": "ai-ready",
       "status": "reviewed",
       "verified": true,
-      "last_reviewed": "2026-12-30",
-      "last_modified_at": "2026-12-30",
+      "last_reviewed": "2027-01-01",
+      "last_modified_at": "2027-01-01",
       "author": "Dzmitryi Kharlanau",
       "tags": [
         "ai",

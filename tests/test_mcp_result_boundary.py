@@ -21,7 +21,7 @@ def load():
 
 def test_public_fixture(capsys):
     load()
-    assert "Fourteen result-boundary checks passed" in capsys.readouterr().out
+    assert "Eighteen result-boundary checks passed" in capsys.readouterr().out
 
 
 def test_business_status_and_observations():
@@ -38,7 +38,7 @@ def test_business_status_and_observations():
             expected = "wrong_request"
         elif status == "unverified":
             expected = "destination_unverified" if value is None and wh_change is None else "invalid_result"
-        elif value is None or wh_change is None:
+        elif value is None:
             expected = "invalid_result"
         else:
             correct = "different" if value != 24 else ("confirmed" if wh_change == "C8" else "value_only")
@@ -52,6 +52,8 @@ def test_business_status_and_observations():
     ('return status if status == expected else "inconsistent_result"', 'return status'),
     ('if reply.outcome != "complete":', 'if False:'),
     ('if type(source) is not int:', 'if not isinstance(source, int):'),
+    ('if wh_change is not None and (not isinstance(wh_change, str) or not wh_change):',
+     'if False:'),
 ])
 def test_mutant_is_rejected(before, after):
     src = example()
