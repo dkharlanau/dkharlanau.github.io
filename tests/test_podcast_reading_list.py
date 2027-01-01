@@ -35,7 +35,7 @@ def test_course_and_case_order_remains_accessible():
     groups = {group["id"]: group for group in data()}
     course = yaml.safe_load((ROOT / "_data/ai_course.yml").read_text())
     expected = [f"/labs/ai-ready/video-lessons/{x['slug']}/" for x in course["lessons"]]
-    assert [x["url"] for x in groups["ai-engineering"]["items"]] == expected
+    assert [x["url"].partition("#")[0] for x in groups["ai-engineering"]["items"]] == expected
     for key in ("ai-engineering", "architecture-bytes"):
         items = groups[key]["items"]
         assert [x["number"] for x in items] == list(range(1, len(items) + 1))

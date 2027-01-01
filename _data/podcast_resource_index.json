@@ -230,13 +230,13 @@
       "image": "/assets/og/ai-engineering/agent-platform-beyond-model-harness.jpg"
     },
     "/labs/ai-ready/video-lessons/work-oriented-mcp-and-code-mode/": {
-      "url": "/labs/ai-ready/video-lessons/work-oriented-mcp-and-code-mode/",
+      "url": "/labs/ai-ready/video-lessons/work-oriented-mcp-and-code-mode/#podcast-script",
       "title": "Stop Exposing Every API Method as an Agent Tool",
-      "teaches": "Choose task-oriented MCP or bounded code mode; separate communication, tool outcome and business evidence, and distinguish a witnessed result from a complete search.",
+      "teaches": "Design a read-only delivery check, verify the returned evidence, and choose between a fixed tool and bounded code mode.",
       "educational_level": "Intermediate",
-      "words": 2529,
-      "minutes_low": 17,
-      "minutes_high": 22,
+      "words": 1388,
+      "minutes_low": 9,
+      "minutes_high": 12,
       "stop_before": "After listening",
       "group": "ai-engineering",
       "image": "/assets/og/ai-engineering/work-oriented-mcp-and-code-mode.jpg"
